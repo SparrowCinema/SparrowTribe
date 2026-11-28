@@ -12,7 +12,7 @@ const VALID_AUDIENCE = new Set(['public', 'industry', 'press', 'free']);
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const IMDB_RE = /^tt\d{6,10}$/;
 const DOUBAN_RE = /^\d{5,12}$/;
-const DATE_RE = /^(\d{1,2})\/(\d{1,2})$/;
+const DATE_RE = /^([1-9]\d?)\/([1-9]\d?)$/;
 const TIME_RE = /^(\d{1,2}):(\d{2})$/;
 
 function validTZ(tz) {
