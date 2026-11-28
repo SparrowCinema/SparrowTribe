@@ -70,7 +70,7 @@
         "获奖｜2024 意大利银丝带奖 · 最佳女配角：伊莎贝拉·罗西里尼"
       ],
       "screeningNotes": {
-        "12/05-10:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒（含映前导览，官方场次时段 10:00–12:30）"
+        "12/5-10:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒（含映前导览，官方场次时段 10:00–12:30）"
       },
       "warnings": [
         "丧亲与哀悼",
@@ -160,7 +160,7 @@
         "提名｜2019 第64届意大利电影大卫奖 · 最佳影片、最佳导演、最佳原创剧本等9项提名"
       ],
       "screeningNotes": {
-        "12/06-10:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
+        "12/6-10:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
       },
       "warnings": [
         "剥削与贫困",
@@ -244,7 +244,7 @@
         "获奖｜2014 塞维利亚欧洲电影节 · 评审团特别奖"
       ],
       "screeningNotes": {
-        "12/06-18:30-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
+        "12/6-18:30-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
       },
       "warnings": [
         "家庭争执与严厉父权压力",
@@ -434,8 +434,8 @@
         }
       ],
       "screeningNotes": {
-        "12/05-20:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒",
-        "12/06-17:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
+        "12/5-20:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒",
+        "12/6-17:00-sz-mixc-bay-dolby": "映前导览 · 马可·穆勒"
       },
       "warnings": [],
       "contentReview": {
@@ -471,7 +471,7 @@
       "cast": [],
       "writers": [],
       "screeningNotes": {
-        "12/05-14:00-sz-mixc-bay-hall-1": "免费放映 · 需提前报名审核（嘉宾：张之琪、荞麦；主持：杨婧）"
+        "12/5-14:00-sz-mixc-bay-hall-1": "免费放映 · 需提前报名审核（嘉宾：张之琪、荞麦；主持：杨婧）"
       },
       "warnings": [],
       "contentReview": {
@@ -500,7 +500,7 @@
       "cast": [],
       "writers": [],
       "screeningNotes": {
-        "12/05-17:00-sz-mixc-bay-hall-1": "免费放映 · 需提前报名审核（嘉宾：岗珍、林诣涵、孙坤；主持：杨婧）"
+        "12/5-17:00-sz-mixc-bay-hall-1": "免费放映 · 需提前报名审核（嘉宾：岗珍、林诣涵、孙坤；主持：杨婧）"
       },
       "warnings": [],
       "contentReview": {
@@ -529,7 +529,7 @@
       "cast": [],
       "writers": [],
       "screeningNotes": {
-        "12/06-14:00-sz-mixc-bay-dolby": "免费放映 · 需提前报名审核（推荐人：童瑶）"
+        "12/6-14:00-sz-mixc-bay-dolby": "免费放映 · 需提前报名审核（推荐人：童瑶）"
       },
       "warnings": [],
       "contentReview": {
@@ -543,7 +543,7 @@
   ],
   "shows": [
     [
-      "12/05",
+      "12/5",
       "10:00",
       "la-chimera-2023",
       "sz-mixc-bay",
@@ -551,7 +551,7 @@
       "s1p8ckgp9"
     ],
     [
-      "12/05",
+      "12/5",
       "14:00",
       "shanyi26-ev-hervoice-creators",
       "sz-mixc-bay",
@@ -559,7 +559,7 @@
       "s2czc5ihu"
     ],
     [
-      "12/05",
+      "12/5",
       "17:00",
       "shanyi26-ev-hervoice-directors",
       "sz-mixc-bay",
@@ -567,7 +567,7 @@
       "sgahk2ttn"
     ],
     [
-      "12/05",
+      "12/5",
       "20:00",
       "rohrwacher-shorts-2026",
       "sz-mixc-bay",
@@ -575,7 +575,7 @@
       "s2lw9s8cr"
     ],
     [
-      "12/06",
+      "12/6",
       "10:00",
       "happy-as-lazzaro-2018",
       "sz-mixc-bay",
@@ -583,7 +583,7 @@
       "s1xxw6h3u"
     ],
     [
-      "12/06",
+      "12/6",
       "14:00",
       "shanyi26-ev-shorts-incubator-2026",
       "sz-mixc-bay",
@@ -591,7 +591,7 @@
       "suyaxhwll"
     ],
     [
-      "12/06",
+      "12/6",
       "17:00",
       "rohrwacher-shorts-2026",
       "sz-mixc-bay",
@@ -599,7 +599,7 @@
       "sienamlka"
     ],
     [
-      "12/06",
+      "12/6",
       "18:30",
       "the-wonders-2014",
       "sz-mixc-bay",
