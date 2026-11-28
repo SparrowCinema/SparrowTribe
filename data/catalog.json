@@ -1498,6 +1498,150 @@
         "py26-only-the-river-flows": "平遥十年",
         "py26-lili-alone": "平遥十年"
       }
+    },
+    {
+      "id": "shanyi-2026",
+      "name": "2026山一女性影展",
+      "sub": "山一盛放时刻 · 日常奇迹",
+      "en": "THE ONE INTERNATIONAL WOMEN'S FILM FESTIVAL 2026",
+      "kind": "影展专题",
+      "period": "2026.12.05 – 12.06",
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "city": "深圳",
+      "cover": "programmes/shanyi-2026.jpg",
+      "file": "data/programmes/shanyi-2026.json",
+      "ticketPlatform": "淘票票 / 猫眼",
+      "ticketHint": "展映在淘票票、猫眼购票（选择深圳 · 万象影城深圳湾万象城旗舰店）；山一说与短片扶植计划首映需提前免费报名审核。",
+      "blurb": "2026年12月5日至6日，深圳南山 · 万象影城（深圳湾万象城旗舰店），年度主题「日常奇迹」。「山一盛放时刻」由三大板块构成：「看不见放映厅」首次在国内举办意大利女导演阿莉切·罗尔瓦赫个人作品展映（《奇迹》《幸福的拉扎罗》《奇美拉》及四部短片合辑），特邀马可·穆勒担纲推荐人与映前导览；「山一说」带来两场创作者与青年导演文化分享会；「2026山一女导演短片扶植计划」将迎来5部孵化短片首映（推荐人童瑶）。",
+      "sections": {
+        "la-chimera-2023": "看不见放映厅：致敬阿莉切·罗尔瓦赫",
+        "happy-as-lazzaro-2018": "看不见放映厅：致敬阿莉切·罗尔瓦赫",
+        "the-wonders-2014": "看不见放映厅：致敬阿莉切·罗尔瓦赫",
+        "rohrwacher-shorts-2026": "看不见放映厅：致敬阿莉切·罗尔瓦赫"
+      },
+      "sectionNotes": {
+        "看不见放映厅：致敬阿莉切·罗尔瓦赫": {
+          "intro": "今年「看不见放映厅」特别致敬意大利备受瞩目的女导演阿莉切·罗尔瓦赫（Alice Rohrwacher）。1981年生于意大利托斯卡纳的她，学习文学、哲学和编剧，作品常把乡村生活、女性经验、神话与魔幻现实主义揉在一起，风格温柔又锋利。她用胶片捕捉了这份震颤，没有把花果当成抒情的符号，而始终保持一种思辨——无论是关于农民和土地的离散，还是人与神话的理解与超越。本次是国内首次举办阿莉切·罗尔瓦赫个人作品展映，涵盖「乡村三部曲」《奇迹》《幸福的拉扎罗》《奇美拉》及四部短片合辑，并特邀意大利著名电影制片人、学者、策展人马可·穆勒担纲推荐人与全部场次映前导览。",
+          "en": "This year's Invisible Screening Room pays tribute to acclaimed Italian filmmaker Alice Rohrwacher (born 1981 in Tuscany), presenting the first solo retrospective of her work in mainland China. Trained in literature, philosophy and screenwriting, she weaves rural life, women's experience, myth and magical realism on celluloid with both tenderness and critical rigor. The showcase brings together her rural trilogy—The Wonders (2014), Happy as Lazzaro (2018) and La Chimera (2023)—alongside a four-short programme (Omelia Contadina, Ad una mela, Quattro strade, An Urban Allegory), with every screening introduced live by Italian producer, scholar and curator Marco Müller.",
+          "curator": "山一国际女性电影展 · 看不见放映厅",
+          "curatorEn": "THE ONE · Invisible Screening Room"
+        }
+      },
+      "eventKinds": [
+        {
+          "id": "hervoice",
+          "name": "山一说 · 文化分享会"
+        },
+        {
+          "id": "incubator",
+          "name": "山一女导演短片扶植计划首映"
+        }
+      ],
+      "events": [
+        {
+          "id": "hervoice-creators",
+          "kind": "hervoice",
+          "title": "山一说·创作者分享会：庆祝人的微小的胜利",
+          "desc": "“山一说”聚焦女性议题与女性创作者的主体性发展与创作方法论。由珑骧LONGCHAMP联合呈现，本场邀请文化工作者张之琪、荞麦，与山一创始人杨婧展开对谈，围绕“庆祝人的微小的胜利”探讨日常经验中的女性声音与表达。",
+          "lines": [
+            [
+              "时间",
+              "12 月 05 日〈六〉14:00 – 16:00"
+            ],
+            [
+              "地点",
+              "万象影城（深圳湾万象城旗舰店）1号厅"
+            ],
+            [
+              "嘉宾",
+              "张之琪（媒体人、播客主播）、荞麦（作家、博主）"
+            ],
+            [
+              "主持",
+              "杨婧（山一创始人）"
+            ],
+            [
+              "参加方式",
+              "免费参加；需提前通过官方报名通道登记，主办方按报名顺序及资料审核通知。"
+            ]
+          ],
+          "dates": [
+            "2026-12-05"
+          ],
+          "free": true,
+          "hall": "hall-1",
+          "start": "14:00"
+        },
+        {
+          "id": "hervoice-directors",
+          "kind": "hervoice",
+          "title": "山一说·青年导演创作分享会：在第一部长片之前，短片创作应该解决哪些问题？",
+          "desc": "由珑骧LONGCHAMP联合呈现。邀请青年女导演兼编剧岗珍、林诣涵、孙坤，与山一创始人杨婧围绕电影创作之路上的切实议题展开交流，共同探讨在迈向第一部长片之前，短片创作应该解决哪些关键问题与职业发展经验。",
+          "lines": [
+            [
+              "时间",
+              "12 月 05 日〈六〉17:00 – 19:00"
+            ],
+            [
+              "地点",
+              "万象影城（深圳湾万象城旗舰店）1号厅"
+            ],
+            [
+              "嘉宾",
+              "岗珍（导演、编剧）、林诣涵（导演、编剧）、孙坤（导演、编剧）"
+            ],
+            [
+              "主持",
+              "杨婧（山一创始人）"
+            ],
+            [
+              "参加方式",
+              "免费参加；需提前通过官方报名通道登记，主办方按报名顺序及资料审核通知。"
+            ]
+          ],
+          "dates": [
+            "2026-12-05"
+          ],
+          "free": true,
+          "hall": "hall-1",
+          "start": "17:00"
+        },
+        {
+          "id": "shorts-incubator-2026",
+          "kind": "incubator",
+          "title": "2026山一女导演短片扶植计划首映及创作者分享会",
+          "desc": "“山一女导演短片扶植计划”每年从近500份报名资料中选拔5位入围导演，助力完成从剧本到电影短片的孵化诞生。本届迎来山一助力孵化的第25—30部短片首映，特邀演员童瑶担任2026年度推荐人，现场举行5部入围短片联映及创作者分享会。",
+          "lines": [
+            [
+              "时间",
+              "12 月 06 日〈日〉14:00 – 16:00"
+            ],
+            [
+              "地点",
+              "万象影城（深圳湾万象城旗舰店）杜比影院厅"
+            ],
+            [
+              "推荐人",
+              "童瑶（中国内地女演员）"
+            ],
+            [
+              "首映短片",
+              "邓思怡《蝉还在叫》、胡玉兰《妈妈想飞，没飞了》、沈艺敏《无忧地》、于非《夜公园》、朱司帷《1/1200生1/1200世》"
+            ],
+            [
+              "参加方式",
+              "免费报名；需提前通过官方报名通道登记，主办方按报名顺序及资料审核通知。"
+            ]
+          ],
+          "dates": [
+            "2026-12-06"
+          ],
+          "free": true,
+          "hall": "dolby",
+          "start": "14:00"
+        }
+      ]
     }
   ],
   "venues": [
@@ -2361,6 +2505,38 @@
         113.938738
       ],
       "addr": "深圳市南山区西丽街道创智云城"
+    },
+    {
+      "id": "sz-mixc-bay",
+      "short": "万象影城·深圳湾",
+      "name": "万象影城（深圳湾万象城旗舰店）",
+      "brand": "万象影城",
+      "store": "深圳湾万象城旗舰店",
+      "fmt": [
+        "杜比影院"
+      ],
+      "halls": [
+        {
+          "id": "dolby",
+          "short": "杜比厅",
+          "name": "杜比影院厅"
+        },
+        {
+          "id": "hall-1",
+          "short": "1号厅",
+          "name": "1号厅"
+        }
+      ],
+      "city": "深圳",
+      "geo": [
+        22.514753,
+        113.943481
+      ],
+      "addr": "深圳市南山区科苑南路2888号深圳湾万象城A区L3层-L4层",
+      "transit": {
+        "subway": "地铁2号线 / 11号线 / 13号线后海站，出站步行约5分钟直达深圳湾万象城A区",
+        "note": "影城位于华润深圳湾万象城A区L3–L4层（杜比影院厅与1号厅均在影城内）"
+      }
     },
     {
       "id": "tour-jn-bld",
