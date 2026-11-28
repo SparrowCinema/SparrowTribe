@@ -1,0 +1,441 @@
+{
+  "checked": "2026-11-28",
+  "scope": "2026 第八届海南岛国际电影节「特别展映」国别与地区展映单元（埃及、塞尔维亚、希腊、挪威、东盟共21部，其中18部新增 + 3部复用站内既有片目）核查记录",
+  "ratingOrder": [
+    "Douban",
+    "IMDb",
+    "Rotten Tomatoes Tomatometer",
+    "Metacritic critic score",
+    "Letterboxd"
+  ],
+  "linkedExistingFilms": [
+    {
+      "id": "four-seasons-in-java-2026",
+      "cn": "爪哇四季",
+      "sourceProgramme": "hainan-2026",
+      "linkMode": "extraSections['东盟电影特别展映'] (retaining primary section '海上明月')"
+    },
+    {
+      "id": "ky-nam-inn",
+      "cn": "奇南客栈",
+      "sourceProgramme": "tiantan-tour-2026",
+      "linkMode": "sections['ky-nam-inn'] = '东盟电影特别展映'"
+    },
+    {
+      "id": "gr26-036",
+      "cn": "沧海琴声",
+      "sourceProgramme": "golden-rooster-2026",
+      "linkMode": "sections['gr26-036'] = '东盟电影特别展映'"
+    }
+  ],
+  "verifiedRecords": {
+    "alexandria-new-york-2004": {
+      "cn": "纽约的亚历山大",
+      "status": "partial",
+      "date": "2004-05",
+      "festival": "第57届戛纳国际电影节",
+      "festivalEn": "57th Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alexandria..._New_York",
+        "https://en.wikipedia.org/wiki/2004_Cannes_Film_Festival",
+        "https://www.wikidata.org/wiki/Q2834252",
+        "https://letterboxd.com/film/alexandria-new-york/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        3.22
+      ],
+      "notes": "2004年5月入围第57届戛纳国际电影节一种关注单元（戛纳影展日期2004-05-12至05-23，媒体拍照会见于05-21，按严谨口径标为2004-05 partial）。片长128分钟，Letterboxd 3.22，豆瓣 subject/1828565、IMDb tt0416465。"
+    },
+    "cairo-station-1958": {
+      "cn": "开罗车站",
+      "status": "verified",
+      "date": "1958-01-20",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cairo_Station",
+        "https://www.wikidata.org/wiki/Q765535",
+        "https://www.metacritic.com/movie/cairo-station/",
+        "https://www.rottentomatoes.com/m/cairo-station",
+        "https://letterboxd.com/film/cairo-station/"
+      ],
+      "scores": [
+        7.5,
+        null,
+        100,
+        87,
+        3.82
+      ],
+      "notes": "1958-01-20 埃及首映，同年入围第8届柏林国际电影节主竞赛单元。海南展映为4K修复版。片长77分钟，豆瓣 7.5（subject/2979522），烂番茄 100%，Metacritic 87（10篇影评），Letterboxd 3.82。"
+    },
+    "destiny-1997": {
+      "cn": "命运",
+      "status": "verified",
+      "date": "1997-05-09",
+      "festival": "第50届戛纳国际电影节",
+      "festivalEn": "50th Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Destiny_(1997_film)",
+        "https://en.wikipedia.org/wiki/1997_Cannes_Film_Festival",
+        "https://www.wikidata.org/wiki/Q1170237",
+        "https://www.rottentomatoes.com/m/destiny_1998",
+        "https://letterboxd.com/film/al-massir/"
+      ],
+      "scores": [
+        null,
+        null,
+        83,
+        null,
+        3.7
+      ],
+      "notes": "1997-05-09 于第50届戛纳国际电影节非竞赛单元首映，同年夏因获戛纳50周年特别纪念奖。海南展映为4K修复版（中国大陆首映）。片长135分钟，烂番茄 83%，Letterboxd 3.70，豆瓣 subject/1466065、IMDb tt0119629。"
+    },
+    "hand-of-justice-2026": {
+      "cn": "正义之手",
+      "status": "verified",
+      "date": "2026-10-10",
+      "festival": "第53届贝尔格莱德国际电影节（FEST）",
+      "festivalEn": "53rd Belgrade International Film Festival (FEST)",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://fest.rs/en/film/hand-of-justice/",
+        "https://www.fcs.rs/en/the-hand-of-justice-by-nemanja-ceranic-in-the-competition-program-of-thethessaloniki-international-film-festival/",
+        "https://letterboxd.com/film/hand-of-justice/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2026-10-10 于第53届贝尔格莱德国际电影节（FEST）Sava Centar Blue Hall 盛大首映，随后入围11月第67届塞萨洛尼基国际电影节国际竞赛单元。官方片长117分钟，IMDb tt35351081。"
+    },
+    "how-come-its-all-green-out-here-2025": {
+      "cn": "绿意何所生",
+      "status": "verified",
+      "date": "2025-07-07",
+      "festival": "第59届卡罗维发利国际电影节",
+      "festivalEn": "59th Karlovy Vary International Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/How_Come_It%27s_All_Green_Out_Here%3F",
+        "https://havc.hr/eng/info-centre/news/world-premieres-of-how-come-it-s-all-green-out-here-and-the-other-side-of-summer-at-59th-karlovy-vary-iff",
+        "https://letterboxd.com/film/how-come-its-all-green-out-here/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        3.42
+      ],
+      "notes": "2025-07-07 于第59届卡罗维发利国际电影节 Proxima 竞赛单元全球首映。片长114分钟，Letterboxd 3.42，IMDb tt29344915。"
+    },
+    "the-home-resort-2026": {
+      "cn": "家庭度假胜地",
+      "status": "verified",
+      "date": "2026-02-24",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://tsmedia.rs/a22748/en/production/movies/The-Home-Resort.html",
+        "https://www.adriafilmfest.com/en/portfolio-item/bicenovihleta/",
+        "https://www.euronews.rs/kultura/aktuelno-iz-kulture/211668/reditelj-gvozden-duric-o-filmu-bice-novih-leta/vest",
+        "https://letterboxd.com/film/the-home-resort/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2026-02-24 于贝尔格莱德 Cineplexx Galerija 举行盛大院线首映，后入选维也纳 Adria Film Fest。TS Media / FCS / Adria Film Fest 均确认电影版片长95分钟，IMDb tt33247323。"
+    },
+    "wind-talk-to-me-2025": {
+      "cn": "且听风言",
+      "status": "verified",
+      "date": "2025-02-04",
+      "festival": "第54届鹿特丹国际电影节",
+      "festivalEn": "54th International Film Festival Rotterdam",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wind,_Talk_to_Me",
+        "https://letterboxd.com/film/wind-talk-to-me/"
+      ],
+      "scores": [
+        6.9,
+        null,
+        null,
+        null,
+        3.72
+      ],
+      "notes": "2025-02-04 于第54届鹿特丹国际电影节金虎奖主竞赛单元全球首映；2025-08-17 获第31届萨拉热窝电影节萨拉热窝之心最佳剧情长片；同年获温哥华国际电影节 Vanguard Award。片长100分钟，豆瓣 6.9（subject/36678125），Letterboxd 3.72，IMDb tt30327772。"
+    },
+    "exile-s-tales-from-an-island-2026": {
+      "cn": "流亡（者）：一座岛屿的故事",
+      "status": "verified",
+      "date": "2026-03-08",
+      "festival": "第28届塞萨洛尼基国际纪录片节",
+      "festivalEn": "28th Thessaloniki International Documentary Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://filmfestival.gr/en/films/exiles-tales-from-an-island/",
+        "https://fipresci.org/awards/exiles-tales-from-an-island/",
+        "https://www.imedd.org/three-incubator-projects-at-the-thessaloniki-international-documentary-festival/",
+        "https://letterboxd.com/film/exiles-tales-from-an-island/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2026-03-08 于第28届塞萨洛尼基国际纪录片节新人国际竞赛单元全球首映，获费比西最佳希腊影片奖、ERT大奖及PACE人权荣誉提及。官方片长119分钟，IMDb tt39947462。"
+    },
+    "kyuka-before-summers-end-2024": {
+      "cn": "穿越无尽的海洋前往月球",
+      "status": "partial",
+      "date": "2024-05",
+      "festival": "第77届戛纳国际电影节 · ACID平行单元",
+      "festivalEn": "77th Cannes Film Festival (ACID)",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://www.screendaily.com/reviews/kyuka-before-summers-end-cannes-review/5192867.article",
+        "https://cinobo.com/en/distribution/kyuka-before-summers-end",
+        "https://www.ekkomed.gr/successful_stories/kyuka-before-summers-end/",
+        "https://letterboxd.com/film/kyuka-before-summers-end/"
+      ],
+      "scores": [
+        7.4,
+        null,
+        null,
+        null,
+        3.59
+      ],
+      "notes": "2024年5月于第77届戛纳国际电影节 ACID 平行单元作为开幕片全球首映，同年获第65届塞萨洛尼基国际电影节 Film Forward 观众奖等四项荣誉。片长103分钟（Letterboxd；LAGFF标注101分钟），豆瓣 7.4（subject/36749546），Letterboxd 3.59，IMDb tt32135407。"
+    },
+    "the-way-elsewhere-2026": {
+      "cn": "驶向别处",
+      "status": "verified",
+      "date": "2026-03-14",
+      "festival": "第28届塞萨洛尼基国际纪录片节",
+      "festivalEn": "28th Thessaloniki International Documentary Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://long-run.gr/portfolio-item/the-way-elsewhere/",
+        "https://www.imedd.org/three-incubator-projects-at-the-thessaloniki-international-documentary-festival/",
+        "https://beyondborders.gr/guests/",
+        "https://letterboxd.com/film/the-way-elsewhere/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2026-03-14 晚8点于第28届塞萨洛尼基国际纪录片节 Olympion 影院国际竞赛单元全球首映，后入选 CPH:DOX 2026 Next:Wave。制作方 Long Run 官方片长83分钟，IMDb tt31193220。"
+    },
+    "north-an-epic-journey-of-friendship-2025": {
+      "cn": "冰雪坏皇后",
+      "status": "partial",
+      "date": "2025-11",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://www.studio100film.com/en/catalog/north/",
+        "https://www.screendaily.com/news/studio-100s-animations-miss-moxy-and-north-charm-buyers-exclusive/5201840.article",
+        "https://www.wikidata.org/wiki/Q136412875",
+        "https://letterboxd.com/film/north-2025/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "Studio 100 Film 与 Screen Daily 确认2025年11月全球首映并于北欧公映（标为 2025-11 partial）。官方片长85分钟，IMDb tt35485979。"
+    },
+    "titina-2022": {
+      "cn": "探险小狗媞蒂娜",
+      "status": "verified",
+      "date": "2022-10-21",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Titina_(film)",
+        "https://www.oslopix.no/en/film/2023-oslo-pix-junior/titina",
+        "https://letterboxd.com/film/titina/"
+      ],
+      "scores": [
+        7.8,
+        null,
+        null,
+        null,
+        3.51
+      ],
+      "notes": "2022-10-21 挪威公映并亮相2022年弗雷德里克斯塔动画节及洛杉矶 Animation Is Film。片长91分钟，豆瓣 7.8（subject/34953773），Letterboxd 3.51，IMDb tt11225228。"
+    },
+    "dunder-2016": {
+      "cn": "峻达岭的小怪物",
+      "status": "partial",
+      "date": "2016-01",
+      "festival": "第26届特罗姆瑟国际电影节",
+      "festivalEn": "26th Tromsø International Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://rushprint.no/2016/01/a-skape-et-monsterunivers/",
+        "https://pragueshorts.com/en/program/film/28003-Dunder",
+        "https://www.amiff.no/program-no-database/2016/10/30/dunder-txrbl",
+        "https://letterboxd.com/film/dunder/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2016年1月于第26届特罗姆瑟国际电影节首映（标为 2016-01 partial）。AMIFF / Pragueshorts / NFI 确认片长10分钟，IMDb tt6180062。"
+    },
+    "maybe-elephants-2024": {
+      "cn": "也许是大象",
+      "status": "verified",
+      "date": "2024-06-11",
+      "festival": "第48届安纳西国际动画电影节",
+      "festivalEn": "48th Annecy International Animation Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://www.annecyfestival.com/about/archives/2024/official-selection/film-index:film-20242111",
+        "https://www.awn.com/news/awn-exclusive-torill-koves-maybe-elephants-trailer",
+        "https://en.wikipedia.org/wiki/Maybe_Elephants",
+        "https://letterboxd.com/film/maybe-elephants/"
+      ],
+      "scores": [
+        8.0,
+        null,
+        null,
+        null,
+        3.35
+      ],
+      "notes": "2024-06-11 于第48届安纳西国际动画电影节短片官方竞赛单元全球首映。安纳西档案片长16分44秒（记17分钟），豆瓣 8.0（subject/36847474），Letterboxd 3.35，IMDb tt32601294。"
+    },
+    "noras-ark-2026": {
+      "cn": "诺亚方舟",
+      "status": "verified",
+      "date": "2026-01-19",
+      "festival": "第36届特罗姆瑟国际电影节",
+      "festivalEn": "36th Tromsø International Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "http://www.fabelfjord.no/news/2026/1/1/noras-ark-fr-premiere-p-tiff",
+        "https://www.tiff.no/film/aa676ef4-aafc-4ae7-a2a4-5a8d170bbb27",
+        "https://barnefilmfestivalen.no/en/program/noras-ark/",
+        "https://letterboxd.com/film/noras-ark/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "2026-01-19 09:15 于第36届特罗姆瑟国际电影节户外儿童影院开幕放映并入围北方影像（Films from the North）特罗姆瑟棕榈奖竞赛；7月在意大利吉福尼电影节国际首映。片长20分钟。"
+    },
+    "the-danish-poet-2006": {
+      "cn": "丹麦诗人",
+      "status": "verified",
+      "date": "2006-02-15",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Danish_Poet",
+        "https://www.wikidata.org/wiki/Q1557388",
+        "https://letterboxd.com/film/the-danish-poet/"
+      ],
+      "scores": [
+        8.4,
+        null,
+        null,
+        null,
+        3.89
+      ],
+      "notes": "2006-02-15 发布，2007-02-25 获第79届奥斯卡金像奖最佳动画短片及加拿大吉尼奖最佳动画短片。片长15分钟，豆瓣 8.4（subject/1963066），Letterboxd 3.89，IMDb tt0933357。"
+    },
+    "the-fox-king-2025": {
+      "cn": "他叫我狐狸",
+      "status": "verified",
+      "date": "2025-09-09",
+      "festival": "第50届多伦多国际电影节",
+      "festivalEn": "50th Toronto International Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Fox_King",
+        "https://letterboxd.com/film/the-fox-king/"
+      ],
+      "scores": [
+        6.7,
+        null,
+        null,
+        null,
+        3.3
+      ],
+      "notes": "2025-09-09 于第50届多伦多国际电影节 Centrepiece 单元全球首映，代表马来西亚角逐第99届奥斯卡最佳国际影片。片长94分钟，豆瓣 6.7（subject/36575384），Letterboxd 3.30，IMDb tt29495236。"
+    },
+    "white-building-2021": {
+      "cn": "白色大厦",
+      "status": "verified",
+      "date": "2021-09-07",
+      "festival": "第78届威尼斯国际电影节",
+      "festivalEn": "78th Venice International Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/White_Building_(film)",
+        "https://www.rottentomatoes.com/m/white_building",
+        "https://www.metacritic.com/movie/white-building/critic-reviews/",
+        "https://letterboxd.com/film/white-building/"
+      ],
+      "scores": [
+        null,
+        null,
+        95,
+        69,
+        3.33
+      ],
+      "notes": "2021-09-07 于第78届威尼斯国际电影节地平线单元全球首映，男主角皮塞斯·春获地平线最佳男演员奖，后代表柬埔寨选送第94届奥斯卡最佳国际影片。片长90分钟，烂番茄 95%，Metacritic 69，Letterboxd 3.33，豆瓣 subject/35031562、IMDb tt11813228。"
+    }
+  }
+}

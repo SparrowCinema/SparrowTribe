@@ -1199,7 +1199,27 @@
         "earth-light-1970": "致敬·经典",
         "land-and-freedom-1995": "致敬·经典",
         "gr26-058": "致敬·经典",
-        "a-day-in-the-life-of-jo-chapter-phaedra-2026": "延伸片单"
+        "a-day-in-the-life-of-jo-chapter-phaedra-2026": "延伸片单",
+        "alexandria-new-york-2004": "埃及电影特别展映：纪念尤瑟夫·夏因",
+        "cairo-station-1958": "埃及电影特别展映：纪念尤瑟夫·夏因",
+        "destiny-1997": "埃及电影特别展映：纪念尤瑟夫·夏因",
+        "hand-of-justice-2026": "塞尔维亚电影特别展映",
+        "how-come-its-all-green-out-here-2025": "塞尔维亚电影特别展映",
+        "the-home-resort-2026": "塞尔维亚电影特别展映",
+        "wind-talk-to-me-2025": "塞尔维亚电影特别展映",
+        "exile-s-tales-from-an-island-2026": "希腊电影特别展映",
+        "kyuka-before-summers-end-2024": "希腊电影特别展映",
+        "the-way-elsewhere-2026": "希腊电影特别展映",
+        "north-an-epic-journey-of-friendship-2025": "挪威电影特别展映",
+        "titina-2022": "挪威电影特别展映",
+        "dunder-2016": "挪威电影特别展映",
+        "maybe-elephants-2024": "挪威电影特别展映",
+        "noras-ark-2026": "挪威电影特别展映",
+        "the-danish-poet-2006": "挪威电影特别展映",
+        "ky-nam-inn": "东盟电影特别展映",
+        "the-fox-king-2025": "东盟电影特别展映",
+        "gr26-036": "东盟电影特别展映",
+        "white-building-2021": "东盟电影特别展映"
       },
       "sectionNotes": {
         "天涯海角": {
@@ -1217,6 +1237,26 @@
         "延伸片单": {
           "intro": "麻雀观影护照收录的延伸观影片目。海南放映待确认，官方入选与场次以电影节公告为准。",
           "en": "Further viewing from Sparrow Cinema Passport. Hainan screenings are unconfirmed. Consult the festival announcement for official selections and dates."
+        },
+        "埃及电影特别展映：纪念尤瑟夫·夏因": {
+          "intro": "作为埃及电影的重要代表人物，尤瑟夫·夏因的创作始终与社会现实、个人命运及文化身份紧密相连。他的镜头既关注普通人的生活，也常常触及社会观念、宗教与历史之间的复杂关系。\n\n今年恰逢尤瑟夫·夏因诞辰100周年，本次展映精选其三部作品——《开罗车站》（4K修复）、《命运》（4K修复，中国大陆首映）与《纽约的亚历山大》（中国首映），从开罗的市井生活到历史哲学的思想碰撞，再到跨越半个世纪的爱情故事，呈现这位导演丰富的创作面貌。",
+          "en": "A towering figure of Egyptian cinema, Youssef Chahine consistently linked everyday lives with social reality, personal destiny and cultural identity, probing the intricate tensions between society, faith and history.\n\nMarking the centenary of Chahine’s birth, this tribute brings together three landmarks—Cairo Station (4K restoration), Destiny (4K restoration, Chinese Mainland premiere) and Alexandria... New York (China premiere)—spanning Cairo street life, philosophical conflict in 12th-century Andalusia and a half-century love story."
+        },
+        "塞尔维亚电影特别展映": {
+          "intro": "来自塞尔维亚的四部作品，将视线放在历史记忆与日常生活之间。有人在异国他乡面对一段沉重的历史，有人踏上归乡之路，重新理解家庭与记忆，也有人在一次意外的旅途中，寻找与过去和解的可能。\n\n本单元汇聚《正义之手》（亚洲首映）、《绿意何所生》（中国首映）、《家庭度假胜地》（亚洲首映）与《且听风言》，在冷峻的历史惊悚、克制的公路返乡、尖锐的都市讽刺喜剧与诗意的家庭哀悼之间，呈现当代塞尔维亚电影的多元肌理。",
+          "en": "Four contemporary Serbian films positioned between historical memory and everyday life—confronting heavy pasts abroad, returning home to re-examine family ties, satirising modern prestige anxiety, and searching for reconciliation along an unexpected journey.\n\nThe selection pairs Hand of Justice (Asian premiere), How Come It’s All Green Out Here? (China premiere), The Home Resort (Asian premiere) and Wind, Talk to Me."
+        },
+        "希腊电影特别展映": {
+          "intro": "希腊的电影似乎总能让人与海洋、岛屿和漫长的时间联系在一起。本次展映的三部作品，从一个家庭的夏日旅行出发，延伸至城市生活与阶级的讨论，以及一座岛屿背后难以消散的历史记忆。\n\n从《穿越无尽的海洋前往月球》的波罗斯岛夏日重逢，到《驶向别处》里三位雅典出租车司机的昼夜浮世绘，再到《流亡（者）：一座岛屿的故事》对《洛桑条约》百年后因布罗斯岛的深沉回望，三部作品勾勒出当代希腊剧情片与纪实影像的丰富光谱。",
+          "en": "Greek cinema continually evokes the sea, islands and the long sweep of time. These three selections move from a family’s summer voyage to urban class life and the enduring historical memory of an island.\n\nTogether, Kyuka: Before Summer’s End, The Way Elsewhere and EXILE (S), tales from an island map a vivid spectrum of contemporary Greek fiction and documentary filmmaking."
+        },
+        "挪威电影特别展映": {
+          "intro": "从奇妙的童话世界，到充满未知的冒险旅程，挪威特别展映将带来一组适合不同年龄观众的作品。这里有关于成长与家庭的故事，也有经典童话的重新演绎，在想象力与现实生活之间，为观众打开一扇通往北欧世界的窗口。\n\n单元精选六部挪威动画长短片：两部长片《冰雪坏皇后》（中国大陆首映）与《探险小狗媞蒂娜》，以及《峻达岭的小怪物》《也许是大象》《诺亚方舟》（中国首映）与奥斯卡获奖短片《丹麦诗人》。",
+          "en": "From enchanted fairy tales to uncharted adventures, the Norway Film Section gathers six animated works for audiences of all ages—reimagining Nordic classics alongside tender stories of family, memory and growing up.\n\nThe programme features North: An Epic Journey of Friendship (Chinese Mainland premiere) and Titina, paired with four acclaimed shorts: Dunder, Maybe Elephants, Nora’s Ark (China premiere) and Academy Award winner The Danish Poet."
+        },
+        "东盟电影特别展映": {
+          "intro": "国家、地区、民族、语言或许构成了电影最初的边界，但影像的情动能够跨越任何隔阂。本单元聚焦东南亚当代影人的多元表达，汇聚来自印度尼西亚、越南、马来西亚、新加坡与柬埔寨的五部精选作品。\n\n片单涵盖《爪哇四季》《奇南客栈》《他叫我狐狸》《沧海琴声》与《白色大厦》，在时代变迁、海滨青春、旧城拆迁与跨世代音乐记忆之间，展现东盟电影温柔而锋利的当代生命力。",
+          "en": "Nations, regions and languages may draw cinema’s earliest borders, yet the emotional resonance of images crosses every divide. This showcase gathers five contemporary works from Indonesia, Vietnam, Malaysia, Singapore and Cambodia.\n\nFeaturing Four Seasons in Java, Ky Nam Inn, The Fox King, The Violinist and White Building, the section traces Southeast Asian cinema across intimate coming-of-age stories, urban transformation and musical memory."
         }
       },
       "filmTitles": {
@@ -1228,6 +1268,9 @@
           "gr26-011",
           "cassowary-2026",
           "9-temples-to-heaven-2026"
+        ],
+        "东盟电影特别展映": [
+          "four-seasons-in-java-2026"
         ]
       }
     },
