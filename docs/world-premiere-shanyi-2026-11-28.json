@@ -1,0 +1,171 @@
+{
+  "checked": "2026-11-28",
+  "scope": "2026山一女性影展（山一盛放时刻 · 日常奇迹）「看不见放映厅：致敬阿莉切·罗尔瓦赫」3部长片 + 4部短片合辑核查记录",
+  "ratingOrder": [
+    "Douban",
+    "IMDb",
+    "Rotten Tomatoes Tomatometer",
+    "Metacritic critic score",
+    "Letterboxd"
+  ],
+  "verifiedRecords": {
+    "la-chimera-2023": {
+      "cn": "奇美拉",
+      "status": "verified",
+      "date": "2023-05-26",
+      "festival": "第76届戛纳国际电影节",
+      "festivalEn": "76th Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/La_chimera",
+        "https://www.wikidata.org/wiki/Q113860622",
+        "https://www.festival-cannes.com/en/p/alice-rohrwacher/",
+        "https://letterboxd.com/film/la-chimera/",
+        "https://www.classification.gov.au/titles/la-chimera",
+        "https://www.thepaper.cn/newsDetail_forward_34559442"
+      ],
+      "ratingLinks": {
+        "douban": "https://movie.douban.com/subject/35448539/",
+        "imdb": "https://www.imdb.com/title/tt14561712/",
+        "rottenTomatoes": "https://www.rottentomatoes.com/m/la_chimera",
+        "metacritic": "https://www.metacritic.com/movie/la-chimera/",
+        "letterboxd": "https://letterboxd.com/film/la-chimera/"
+      },
+      "scores": [
+        7.7,
+        7.3,
+        95,
+        91,
+        4.1
+      ],
+      "notes": "2023-05-26 于第76届戛纳国际电影节主竞赛单元全球首映。片长133分钟（Wikipedia / 澳洲分级 DCP 133 分钟；山一官方场次 10:00-12:30 含马可·穆勒映前导览）。豆瓣 7.7（subject/35448539），IMDb 7.3（Wikidata P444 21,000票），烂番茄 95%（151篇影评），Metacritic 91（31篇影评），Letterboxd 4.09→4.1（la-chimera）。"
+    },
+    "happy-as-lazzaro-2018": {
+      "cn": "幸福的拉扎罗",
+      "status": "verified",
+      "date": "2018-05-13",
+      "festival": "第71届戛纳国际电影节",
+      "festivalEn": "71st Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Happy_as_Lazzaro",
+        "https://www.wikidata.org/wiki/Q52988787",
+        "https://en.wikipedia.org/wiki/64th_David_di_Donatello",
+        "https://letterboxd.com/film/happy-as-lazzaro/",
+        "https://www.thepaper.cn/newsDetail_forward_34559442"
+      ],
+      "ratingLinks": {
+        "douban": "https://movie.douban.com/subject/27072795/",
+        "imdb": "https://www.imdb.com/title/tt6752992/",
+        "rottenTomatoes": "https://www.rottentomatoes.com/m/happy_as_lazzaro",
+        "metacritic": "https://www.metacritic.com/movie/happy-as-lazzaro/",
+        "letterboxd": "https://letterboxd.com/film/happy-as-lazzaro/"
+      },
+      "scores": [
+        8.5,
+        7.5,
+        91,
+        87,
+        4.1
+      ],
+      "notes": "2018-05-13 于第71届戛纳国际电影节主竞赛单元全球首映并获最佳编剧奖（与《三张面孔》并列），第64届意大利电影大卫奖获9项提名。片长取127分钟（匹配山一官方排片 10:00–12:07 与意大利/韩国发行版127分钟）。豆瓣 8.5（12.8万人评价），IMDb 7.5，烂番茄 91%（89篇影评），Metacritic 87（27篇影评），Letterboxd 4.09→4.1。"
+    },
+    "the-wonders-2014": {
+      "cn": "奇迹",
+      "status": "verified",
+      "date": "2014-05-18",
+      "festival": "第67届戛纳国际电影节",
+      "festivalEn": "67th Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-11-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Wonders_(film)",
+        "https://www.wikidata.org/wiki/Q16448753",
+        "https://letterboxd.com/film/the-wonders-2014/",
+        "https://www.thepaper.cn/newsDetail_forward_34559442"
+      ],
+      "ratingLinks": {
+        "douban": "https://movie.douban.com/subject/25733490/",
+        "imdb": "https://www.imdb.com/title/tt3044244/",
+        "rottenTomatoes": "https://www.rottentomatoes.com/m/the_wonders_2015",
+        "metacritic": "https://www.metacritic.com/movie/the-wonders/",
+        "letterboxd": "https://letterboxd.com/film/the-wonders-2014/"
+      },
+      "scores": [
+        7.4,
+        null,
+        96,
+        76,
+        3.8
+      ],
+      "notes": "2014-05-18 于第67届戛纳国际电影节主竞赛单元全球首映并获评审团大奖（Grand Prix）。片长110分钟（Wikipedia / Wikidata / 山一官方排片 18:30–20:20 一致）。豆瓣 7.4，烂番茄 96%（72篇影评），Metacritic 76（17篇影评），Letterboxd 3.75→3.8；IMDb 分数未直接核实留空。"
+    }
+  },
+  "shortAnthologySources": {
+    "rohrwacher-shorts-2026": [
+      {
+        "cn": "农民布道",
+        "en": "Omelia Contadina",
+        "runtime": 10,
+        "premiere": "2020-09-07 · 77th Venice Film Festival (Out of Competition)",
+        "sources": [
+          "https://www.labiennale.org/en/cinema/2020/out-competition/omelia-contadina",
+          "https://letterboxd.com/film/omelia-contadina/"
+        ],
+        "ids": {
+          "imdb": "tt12792516",
+          "lb": "omelia-contadina",
+          "douban": "35161165"
+        }
+      },
+      {
+        "cn": "致苹果",
+        "en": "Ad una mela",
+        "runtime": 2,
+        "premiere": "2020 · 58th Viennale Official Trailer",
+        "sources": [
+          "https://www.viennale.at/en/film/viennale-trailer-2020-ad-una-mela",
+          "http://www.sixpackfilm.com/en/catalogue/2829/",
+          "https://letterboxd.com/film/ad-una-mela/"
+        ],
+        "ids": {
+          "imdb": "tt14555906",
+          "lb": "ad-una-mela"
+        }
+      },
+      {
+        "cn": "四条道路",
+        "en": "Quattro strade",
+        "runtime": 8,
+        "premiere": "2021-05-14 · MUBI global premiere",
+        "sources": [
+          "https://www.visionsdureel.ch/en/film/2023/quattro-strade/",
+          "https://cinecittanews.it/quattro-strade-rohrwacher-in-corto-su-mubi/",
+          "https://letterboxd.com/film/four-roads/"
+        ],
+        "ids": {
+          "imdb": "tt14556014",
+          "lb": "four-roads"
+        }
+      },
+      {
+        "cn": "都市寓言",
+        "en": "Allégorie Citadine",
+        "runtime": 21,
+        "premiere": "2024-09-01 · 81st Venice Film Festival (Out of Competition)",
+        "sources": [
+          "https://www.labiennale.org/en/cinema/2024/out-competition/all%C3%A9gorie-citadine",
+          "https://en.wikipedia.org/wiki/An_Urban_Allegory_(film)",
+          "https://letterboxd.com/film/an-urban-allegory/"
+        ],
+        "ids": {
+          "imdb": "tt33029917",
+          "lb": "an-urban-allegory",
+          "douban": "36975856"
+        }
+      }
+    ]
+  }
+}
