@@ -382,10 +382,10 @@ document.addEventListener('click',e=>{
   const wl=e.target.closest('[data-want-list]');
   if(wl){fmine='want';ffilt=fcity=fyear=freg=flen=ftrait='all';fq='';if(location.hash==='#films')films();else location.hash='films';return;}
   const sv=e.target.closest('[data-seen]');
-  if(sv){const id=sv.dataset.seen;if(!(watched[id]&&watched[id].d))stat('watched',id);if(watched[id]&&watched[id].d){if(!confirm(tr('移出观影护照？这部电影的印章和评分会一起删除。')))return;unstamp(id);return;}else{watched[id]=Object.assign({r:0,t:Date.now()},watchGuess(id));saveWatched();toast('已盖章 · 加入观影护照');}refreshMyRate(id);return;}
+  if(sv){const id=sv.dataset.seen;if(!(watched[id]&&watched[id].d))stat('watched',id);if(watched[id]&&watched[id].d){if(!confirm(tr('移出观影护照？这部电影的印章和评分会一起删除。')))return;unstamp(id);return;}else{watched[id]=Object.assign({r:0,t:Date.now()},watchGuess(id));saveWatched();toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();}refreshMyRate(id);return;}
   const taste=e.target.closest('[data-taste]');if(taste){const id=taste.dataset.taste,k=taste.dataset.key,v=+taste.dataset.value,rec=watched[id];if(rec&&rec.d&&['fun','bore'].includes(k)&&window.SparrowTaste.valid(v)){watched[id]=window.SparrowTaste.rateForCommunity(rec,k,v);saveWatched();refreshMyRate(id);}return;}
   const rt=e.target.closest('[data-rate]');
-  if(rt){const id=rt.dataset.rate,v=+rt.dataset.v,isNew=!(watched[id]&&watched[id].d);if(isNew)watched[id]=Object.assign({r:0},watchGuess(id));{const G=window.SparrowGrowth,vs=G.views(watched[id]);if(vs.length>1){vs[vs.length-1].r=vs[vs.length-1].r===v?0:v;watched[id].v=vs;G.normRec(watched[id]);}else watched[id].r=watched[id].r===v?0:v;}watched[id].t=Date.now();saveWatched();if(isNew)toast('已盖章 · 加入观影护照');refreshMyRate(id);return;}
+  if(rt){const id=rt.dataset.rate,v=+rt.dataset.v,isNew=!(watched[id]&&watched[id].d);if(isNew)watched[id]=Object.assign({r:0},watchGuess(id));{const G=window.SparrowGrowth,vs=G.views(watched[id]);if(vs.length>1){vs[vs.length-1].r=vs[vs.length-1].r===v?0:v;watched[id].v=vs;G.normRec(watched[id]);}else watched[id].r=watched[id].r===v?0:v;}watched[id].t=Date.now();saveWatched();if(isNew){toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();}refreshMyRate(id);return;}
   const pp=e.target.closest('[data-pp]');
   if(pp){if(performance.now()<ppSuppress){e.preventDefault();return;}const a=pp.dataset.pp;
     if(a==='recap'){openRecap();return;}

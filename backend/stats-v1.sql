@@ -22,9 +22,11 @@ revoke all on all tables in schema sparrow_stats from public, anon, authenticate
 -- 上报：p = 'web' | 'mini'；vid = 当天的随机标识；evs = [{e:事件, k:键}]，一次最多 60 条
 create or replace function public.ss_hit(p text, vid text, evs jsonb)
 returns integer language plpgsql security definer set search_path = '' as $$
+-- 2026-11-29 修复：原来的变量名 ev / k 与 daily 表的列 ev 同名，on conflict (… ev …) 报「column reference "ev" is ambiguous」，
+-- 整次调用回滚（连访客也没记上），客户端收到 400 后停止上报，所以统计一直是 0。变量改名为 v_ev / v_key，冲突目标改用约束名。
 declare
   d date := (now() at time zone 'Asia/Shanghai')::date;
-  e jsonb; ev text; k text; c integer := 0;
+  e jsonb; v_ev text; v_key text; c integer := 0;
 begin
   if p is null or p not in ('web', 'mini') or vid is null or vid !~ '^[a-z0-9]{8,32}$'
      or evs is null or jsonb_typeof(evs) <> 'array' then
@@ -33,12 +35,12 @@ begin
   insert into sparrow_stats.visitors values (d, p, vid) on conflict do nothing;
   for e in select value from jsonb_array_elements(evs) limit 60 loop
     if jsonb_typeof(e) <> 'object' then continue; end if;
-    ev := e->>'e';
-    k := coalesce(left(e->>'k', 80), '');
-    if ev is null or ev !~ '^(pv|film|prog|plan_add|plan_remove|want|watched|share|export|remind|sync_link|search)$' then continue; end if;
-    if k !~ '^[A-Za-z0-9_:.\-]{0,80}$' then k := ''; end if;
-    insert into sparrow_stats.daily values (d, p, ev, k, 1)
-      on conflict (day, platform, ev, key) do update set n = sparrow_stats.daily.n + 1;
+    v_ev := e->>'e';
+    v_key := coalesce(left(e->>'k', 80), '');
+    if v_ev is null or v_ev !~ '^(pv|film|prog|plan_add|plan_remove|want|watched|share|export|remind|sync_link|search)$' then continue; end if;
+    if v_key !~ '^[A-Za-z0-9_:.\-]{0,80}$' then v_key := ''; end if;
+    insert into sparrow_stats.daily values (d, p, v_ev, v_key, 1)
+      on conflict on constraint daily_pkey do update set n = sparrow_stats.daily.n + 1;
     c := c + 1;
   end loop;
   return c;

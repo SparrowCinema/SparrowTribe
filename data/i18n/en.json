@@ -213,7 +213,9 @@
     "票根": "Ticket",
     "隐藏": "Hidden",
     "签名": "Signed",
-    "现场": "Live"
+    "现场": "Live",
+    "保存你的观影记录": "Keep your film records safe",
+    "下载备份": "Download backup"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -18753,6 +18755,11 @@
     "全岛嘉年华：午夜惊途": "All Around the Island: Midnight Journey",
     "全岛嘉年华：我与电影的一切": "All Around the Island: Cinephile",
     "海南岛国际电影节新增「全岛嘉年华」五大子单元片单": "Hainan Island International Film Festival adds 5 All Around the Island sections",
-    "第八届海南岛国际电影节专题新增「全岛嘉年华」单元，涵盖「一种姿态」「音浪之间」「造梦现场」「午夜惊途」「我与电影的一切」五个切面共二十六部影片，已补全各片深度资料、国际影展获奖记录与全平台评分。": "The 8th Hainan Island International Film Festival programme adds All Around the Island across five strands—Her Stance, Between the Waves, Dream in Motion, Midnight Journey and Cinephile—bringing 26 films with full metadata, festival accolades and multi-platform ratings."
+    "第八届海南岛国际电影节专题新增「全岛嘉年华」单元，涵盖「一种姿态」「音浪之间」「造梦现场」「午夜惊途」「我与电影的一切」五个切面共二十六部影片，已补全各片深度资料、国际影展获奖记录与全平台评分。": "The 8th Hainan Island International Film Festival programme adds All Around the Island across five strands—Her Stance, Between the Waves, Dream in Motion, Midnight Journey and Cinephile—bringing 26 films with full metadata, festival accolades and multi-platform ratings.",
+    "记录只存在这台设备的浏览器里": "Your records live only in this browser",
+    "开启云端同步或下载一份备份，换手机、清理浏览器也不会丢。": "Turn on cloud sync or download a backup so a new phone or cleared browser data won't wipe them.",
+    "记录默认只存在这台浏览器里；iPhone Safari 长时间不打开可能被清掉。第一次排片或盖章后会提示一次，建议开同步或下载备份。": "Records live only in this browser by default, and iPhone Safari may clear them if you don't visit for a while. After your first plan or stamp you'll get a one-time reminder to turn on sync or download a backup.",
+    "网页新增防丢提醒": "Data-safety reminder on the website",
+    "网页第一次加入排片、盖章或存票根后，会提示一次开启云端同步或下载备份，并向浏览器申请持久保存；备份提醒也开始计入个人排片和票根。": "After your first screening, stamp or ticket on the website, you'll get a one-time reminder to turn on cloud sync or download a backup, and the browser is asked to keep the data persistently. Backup reminders now also count your plan and tickets."
   }
 }
