@@ -1218,7 +1218,32 @@
         "ky-nam-inn": "东盟电影特别展映",
         "the-fox-king-2025": "东盟电影特别展映",
         "gr26-036": "东盟电影特别展映",
-        "white-building-2021": "东盟电影特别展映"
+        "white-building-2021": "东盟电影特别展映",
+        "extra-geography-2026": "全岛嘉年华：一种姿态",
+        "forever-your-maternal-animal-2026": "全岛嘉年华：一种姿态",
+        "i-built-a-rocket-imagining-your-arrival-2026": "全岛嘉年华：一种姿态",
+        "gh63-104": "全岛嘉年华：一种姿态",
+        "shana-2026": "全岛嘉年华：一种姿态",
+        "small-talk-2026": "全岛嘉年华：一种姿态",
+        "everybody-digs-bill-evans-2026": "全岛嘉年华：音浪之间",
+        "providence-and-the-guitar-2026": "全岛嘉年华：音浪之间",
+        "rider-2026": "全岛嘉年华：音浪之间",
+        "rock-weed-and-wheels-2025": "全岛嘉年华：音浪之间",
+        "the-moment-2026": "全岛嘉年华：音浪之间",
+        "gr26-080": "全岛嘉年华：造梦现场",
+        "gr26-009": "全岛嘉年华：造梦现场",
+        "gh63-125": "全岛嘉年华：造梦现场",
+        "still-standing-still-stuffed-2026": "全岛嘉年华：造梦现场",
+        "gh63-082": "全岛嘉年华：造梦现场",
+        "american-dollhouse-2026": "全岛嘉年华：午夜惊途",
+        "gr26-067": "全岛嘉年华：午夜惊途",
+        "py26-022": "全岛嘉年华：午夜惊途",
+        "imposters-2026": "全岛嘉年华：午夜惊途",
+        "silenced-nights-2026": "全岛嘉年华：午夜惊途",
+        "snapshot-2026": "全岛嘉年华：午夜惊途",
+        "crocodile-2026": "全岛嘉年华：我与电影的一切",
+        "the-peril-at-pincer-point-2026": "全岛嘉年华：我与电影的一切",
+        "this-is-not-a-french-film-2026": "全岛嘉年华：我与电影的一切"
       },
       "sectionNotes": {
         "天涯海角": {
@@ -1252,11 +1277,34 @@
         "东盟电影特别展映": {
           "intro": "国家、地区、民族、语言或许构成了电影最初的边界，但影像的情动能够跨越任何隔阂。本单元聚焦东南亚当代影人的多元表达，汇聚来自印度尼西亚、越南、马来西亚、新加坡与柬埔寨的五部精选作品。\n\n片单涵盖《爪哇四季》《奇南客栈》《他叫我狐狸》《沧海琴声》与《白色大厦》，在时代变迁、海滨青春、旧城拆迁与跨世代音乐记忆之间，展现东盟电影温柔而锋利的当代生命力。",
           "en": "Nations, regions and languages may draw cinema’s earliest borders, yet the emotional resonance of images crosses every divide. This showcase gathers five contemporary works from Indonesia, Vietnam, Malaysia, Singapore and Cambodia.\n\nFeaturing Four Seasons in Java, Ky Nam Inn, The Fox King, The Violinist and White Building, the section traces Southeast Asian cinema across intimate coming-of-age stories, urban transformation and musical memory."
+        },
+        "全岛嘉年华：一种姿态": {
+          "intro": "「女性电影」并非一个泾渭分明的概念。它可以从女性角色与女性经验出发，也可以体现在创作者观察世界的角度与表达方式之中。「一种姿态」并不试图界定怎样的电影才是真正的「女性电影」，而是希望通过影片中的人物与世界，以及影片背后的创作者，寻找这个宏大而复杂命题的不同注脚。从青春期的友谊与欲望，到家庭关系中的疏离与创伤，从底层女性的现实困境到对传统性别秩序的解构与讽刺，这些姿态各不相同，也不应该只有「一种」。",
+          "en": "'Women's cinema' has no single boundary: it can emerge from female characters and lived experience, or from a filmmaker's way of seeing. Her Stance does not try to define what a 'women's film' must be; instead, it looks through characters, worlds and creators for varied footnotes—spanning teenage friendship and desire, family estrangement, working-class resilience and sly critiques of traditional gender codes."
+        },
+        "全岛嘉年华：音浪之间": {
+          "intro": "电影的表达从来不止于画面，音乐同样能为影像打开另一重空间。音乐可以是穿越时间的奇想，也可以是一代人的共同记忆；它既记录个人命运，也塑造城市文化与时代风潮。本届全岛嘉年华「音浪之间」汇集五部风格各异的作品，从古典游吟民谣到爵士、摇滚，再到当代说唱与Hyperpop，听见旋律背后不同的生活与时代。",
+          "en": "Cinema never speaks through images alone—music opens another dimension of time, memory and cultural momentum. Between the Waves gathers five distinct works spanning itinerant folk, jazz, 1970s rock, contemporary Italian rap and hyperpop, listening for the lives and eras pulsing beneath each melody."
+        },
+        "全岛嘉年华：造梦现场": {
+          "intro": "动画从来不只是童年的专属。几笔手绘可以描摹成长的细微褶皱，一场木偶戏也能演出成年人的失意，数字影像更可以将现实变成一场荒诞的思想游戏。本届全岛嘉年华增设「造梦现场」，六部风格各异的作品，从温暖明快的成长故事，到历史记忆与成人世界的奇想，展现动画在形式与题材上的丰富可能。",
+          "en": "Animation has never belonged only to childhood: hand-drawn strokes trace the folds of growing up, puppetry stages adult disillusionment, and digital imagery turns reality into an absurdist thought experiment. Newly introduced this year, Dream in Motion showcases six richly varied animated and puppet works spanning coming-of-age warmth, wartime memory and surreal adult fantasy."
+        },
+        "全岛嘉年华：午夜惊途": {
+          "intro": "午夜是一个奇妙的时刻。熟悉的事物开始变得陌生，日常秩序悄然松动，藏在生活表面之下的秘密与恐惧，也终于有了现身的机会。本届「午夜惊途」集结六部风格迥异的作品，从经典砍杀到科幻惊悚，从荒诞血浆到残酷写实与伪纪录实验，在类型传统与全新想象之间，呈现恐惧不断变形的面貌。",
+          "en": "Midnight is when the familiar turns uncanny and hidden fears step into view. Midnight Journey brings together six wildly distinct genre visions—from classic Christmas slasher thrills and twisty sci-fi paranoia to darkly comic Indonesian horror, stark Manila realism, Victorian found footage and Na Hong-jin's Cannes contender."
+        },
+        "全岛嘉年华：我与电影的一切": {
+          "intro": "在这个媒介爆炸的时代，摄影机早已不再是人们接近电影的唯一途径，元电影——即关于电影的电影——由此拥有了更加丰富的表达形式。今年的海南岛国际电影节希望通过以下三部作品，让那些属于迷影情结的、对于电影媒介本身的悸动，以更拥抱观众的姿态在银幕上得以延续。",
+          "en": "In an era of media abundance, meta-cinema—films about filmmaking—has taken on ever richer shapes. Cinephile gathers three crowd-embracing works that renew our fascination with cinema itself, from Nigerian teenagers crafting DIY sci-fi to a monochrome ode to sound recordists and a razor-sharp Belgian meta-satire."
         }
       },
       "filmTitles": {
         "gh63-102": "15/18",
-        "gh63-116": "当地最孤单的男人"
+        "gh63-116": "当地最孤单的男人",
+        "gh63-104": "悲伤女孩",
+        "gh63-082": "眩晕",
+        "gr26-067": "牢笼鬼魂"
       },
       "extraSections": {
         "香港国际电影节特别展映": [
@@ -1266,6 +1314,9 @@
         ],
         "东盟电影特别展映": [
           "four-seasons-in-java-2026"
+        ],
+        "全岛嘉年华：造梦现场": [
+          "gr26-036"
         ]
       }
     },
