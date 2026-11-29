@@ -209,7 +209,11 @@
     "稍后": "Later",
     "影院地图": "Venue map",
     "资料页与分册": "Data page & volumes",
-    "一键排片": "Auto-plan"
+    "一键排片": "Auto-plan",
+    "票根": "Ticket",
+    "隐藏": "Hidden",
+    "签名": "Signed",
+    "现场": "Live"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -17991,6 +17995,10 @@
     "挪威电影特别展映": "Norway Film Section",
     "东盟电影特别展映": "ASEAN Film Section",
     "海南岛国际电影节新增国别与地区「特别展映」片单": "HIIFF adds Country & Region Special Screenings lineup",
-    "第八届海南岛国际电影节专题新增埃及（纪念尤瑟夫·夏因）、塞尔维亚、希腊、挪威及东盟五个国别与地区特别展映单元，共二十一部影片（含《开罗车站》《命运》4K修复版）。": "Added five country & region special screening sections to the 8th HIIFF programme—Egypt (Youssef Chahine tribute), Serbia, Greece, Norway and ASEAN—featuring 21 films including 4K restorations of Cairo Station and Destiny."
+    "第八届海南岛国际电影节专题新增埃及（纪念尤瑟夫·夏因）、塞尔维亚、希腊、挪威及东盟五个国别与地区特别展映单元，共二十一部影片（含《开罗车站》《命运》4K修复版）。": "Added five country & region special screening sections to the 8th HIIFF programme—Egypt (Youssef Chahine tribute), Serbia, Greece, Norway and ASEAN—featuring 21 films including 4K restorations of Cairo Station and Destiny.",
+    "「我的 › 我的海报墙」把看过的影片排成海报墙，可以筛选、导出；有现场认证、嘉宾签名、隐藏款或满贯票根的影片带金框，点海报右上角「票根」直接打开那张典藏票根。": "Me › My poster wall lays out the films you've watched; filter and export it. Films whose collector's tickets are checked in on site, signed by a guest, a hidden edition or part of a complete set get a thin gold frame; tap Ticket at the top right of a poster to open that collector's ticket.",
+    "海报墙新增荣誉边框与票根入口": "Poster wall honor frames and ticket shortcut",
+    "典藏票根有现场认证、嘉宾签名、隐藏款或满贯的影片，海报墙上的海报带细金框和角标；有票根的海报点右上角「票根」即可打开那张票根，「放映」视图里正面的海报停稳时会扫过一道光。": "Films whose collector's tickets are checked in on site, signed by a guest, a hidden edition or part of a complete set now get a thin gold frame and corner tag on the poster wall. Tap Ticket at the top right of a poster to open that ticket, and in Reel view the front poster catches a sweep of light when it settles.",
+    "还没有加入本片的场次": "You haven't added any screenings of this film"
   }
 }

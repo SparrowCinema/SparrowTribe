@@ -48,6 +48,7 @@
 .fd-mine-chip.on { background: var(--accent); border-color: var(--accent); color: #fffaf0; }
 .fd-mine-chip.on .mc-i { background: #fffaf0; border-color: #fffaf0; color: var(--accent); }
 .fd-mine-chip.on .mc-n { color: #fffaf0; opacity: .85; }
+.fd-mine-chip.off { opacity: .45; }
 .ticket { position: relative; display: flex; overflow: hidden; margin-bottom: calc(12 * var(--r)); border-radius: calc(20 * var(--r)); }
 .td { position: relative; flex: none; width: calc(116 * var(--r)); background: var(--fc); color: #fffaf0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(16 * var(--r)) 0; }
 .td::after { content: ''; position: absolute; right: calc(-2 * var(--r)); top: calc(16 * var(--r)); bottom: calc(16 * var(--r)); border-right: calc(4 * var(--r)) dashed var(--surface); }

@@ -28,6 +28,9 @@ assert(main.innerHTML.includes(`1 / ${cinUp.length} 场`),'开启只看我的应
 assert(main.innerHTML.includes(`data-k="${keyOf(cinUp[0])}"`)&&!main.innerHTML.includes(`data-k="${keyOf(cinUp[1])}"`));
 picked.clear();main.innerHTML='';sandbox.detail('legend-of-1900');
 assert(main.innerHTML.includes('你还没有加入本片的排片')&&main.innerHTML.includes('查看全部场次'),'未选任何场次时应显示友好空状态');
+{const chip=h=>(h.match(/<button[^>]*data-sf-mine[^>]*>/)||[''])[0];assert(!/ disabled/.test(chip(main.innerHTML)),'已打开时即使 0 场也能关掉');
+sandbox.sfState(F['legend-of-1900']).mine=false;main.innerHTML='';sandbox.detail('legend-of-1900');assert(/ disabled/.test(chip(main.innerHTML)),'一场都没加入时只看我的置灰');
+picked.add(keyOf(cinUp[0]));main.innerHTML='';sandbox.detail('legend-of-1900');assert(!/ disabled/.test(chip(main.innerHTML)),'加入场次后可点');picked.clear();}
 const fest=Object.values(F).find(f=>PG[f.prog]&&PG[f.prog].kind!=='院线'&&SH.filter(s=>s.id===f.id&&!isPast(s)).length>1);if(fest){main.innerHTML='';sandbox.detail(fest.id);assert(!main.innerHTML.includes('class="fd-sf"'),'影展片不应有场次筛选');assert(main.innerHTML.includes('data-sf-mine'),'影展片有待映场次时也应有只看我的开关');assert(!sandbox.sfState(fest).mine,'切换影片后只看我的应自动重置');}
 console.log('PASS: cinema film screening filters render only for 院线 films, and per-film "只看我的" toggle works across cinema and festival films');
 

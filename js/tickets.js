@@ -246,8 +246,9 @@ function ticketClearFacets(){TE.FACETS.forEach(k=>{ticketQ[k]=[];});ticketQ.badg
 // 只看某部电影（从影片页「已盖章」菜单进来）时，待制作也只算这部
 function ticketPendingNow(){const {pending}=ticketAll();return ticketQ.film?pending.filter(p=>p.filmId===ticketQ.film):pending;}
 // 影片页「已盖章 › 查看典藏票根」：打开票根册，只看这部电影（其他筛选和搜索清空）
-let ticketFilmJump=false;
-function ticketOpenFilm(id){ticketClearFacets();ticketQ.text="";ticketQ.year="";ticketQ.film=id;ticketDraft=null;ticketMode="album";ticketPick=null;ticketFilmJump=true;
+let ticketFilmJump=false,ticketJumpKey="";
+/* key：同时直接打开这一张票根（海报墙点「票根」），返回时停在只看这部电影的收藏册 */
+function ticketOpenFilm(id,key){ticketJumpKey=key||"";ticketClearFacets();ticketQ.text="";ticketQ.year="";ticketQ.film=id;ticketDraft=null;ticketMode="album";ticketPick=null;ticketFilmJump=true;
   if(location.hash==="#ticket-wall"){ticketFilmJump=false;ticketWallPage();}else location.hash="#ticket-wall";}
 function ticketWallPage(){
   ticketAll();
@@ -259,6 +260,7 @@ function ticketWallPage(){
   panel.addEventListener("change",ticketChange);
   panel.addEventListener("input",ticketInput);
   ticketRender();
+  if(ticketJumpKey){const k=ticketJumpKey;ticketJumpKey="";const row=ticketByKey&&ticketByKey.get(k);if(row)ticketOpen(row);}
 }
 function ticketRender(){
   const body=main.querySelector("#ticket-body");if(!body)return;
