@@ -312,6 +312,9 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "screeningNotes": {
+        "11/19-21:00-tp-vieshow-xinyi-hall-11": "映前开场 · 影人出席（监制叶如芬、演员白小樱）"
       }
     },
     {
@@ -14170,6 +14173,14 @@
       "tp-vieshow-xinyi",
       "hall-10",
       "sznrkgrf7"
+    ],
+    [
+      "11/19",
+      "21:00",
+      "gh63-004",
+      "tp-vieshow-xinyi",
+      "hall-11",
+      "s8f84dnd7"
     ],
     [
       "11/19",
