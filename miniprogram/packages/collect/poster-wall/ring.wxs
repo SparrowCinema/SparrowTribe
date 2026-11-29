@@ -49,6 +49,14 @@ function apply(owner, s) {
   var far = s.tT > 0.5;
   if (far !== s.far) { s.far = far; owner.callMethod('ringFar', { far: far }); }
 }
+// 正面那张停稳时扫过一道光（同一时刻只有一张，荣誉影片是金色光，页面 .pr-sheen.go 的 CSS 动画）；与网页 pwrSheen 一致
+function sheen(owner, ins, s) {
+  if (!s.M || s.t > 0.05 || s.tT > 0.5) return;
+  var list = owner.selectAllComponents('.pr-sheen'); if (!list.length) return;
+  var j = mod(Math.round(s.rot / s.step), s.M), el = list[j]; if (!el || !el.addClass) return;
+  for (var k = 0; k < list.length; k++) if (list[k].removeClass) list[k].removeClass('go');
+  ins.requestAnimationFrame(function () { el.addClass('go'); });
+}
 function frame(owner, ins, s) {
   var at = now(), dt = s.last ? Math.min(3, (at - s.last) / 16.67) : 1; s.last = at;
   if (!s.drag) {
@@ -58,7 +66,7 @@ function frame(owner, ins, s) {
   var dT = s.tT - s.t; s.t += dT * (1 - Math.pow(0.88, dt)); if (Math.abs(dT) < 0.002) s.t = s.tT;
   apply(owner, s);
   if (s.drag || s.target !== null || s.vel || s.t !== s.tT) ins.requestAnimationFrame(function () { frame(owner, ins, s); });
-  else { s.anim = 0; s.last = 0; }
+  else { s.anim = 0; s.last = 0; sheen(owner, ins, s); }
 }
 function kick(owner, ins, s) { if (s.anim) return; s.anim = 1; s.last = 0; ins.requestAnimationFrame(function () { frame(owner, ins, s); }); }
 function go(owner, ins, s, deg) { s.vel = 0; s.target = deg; kick(owner, ins, s); }
@@ -123,6 +131,7 @@ function cfg(value, old, owner, ins) {
   layout(owner, ins, s, value);
   apply(owner, s);
   owner.callMethod('ringFront', { p: s.front });
+  sheen(owner, ins, s);
 }
 function cmd(value, old, owner, ins) {
   if (!value || !value.n) return;

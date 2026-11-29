@@ -304,16 +304,26 @@ function posterSelectorRows(type){const all=posterArchive(),lib=window.SparrowLi
 }
 function pwScores(){try{return localStorage.getItem('sparrow-pw-score')!=='0';}catch(e){return true;}} /* 海报墙导出是否画评分（本机记住，默认显示） */
 function wallTitle(){const pid=selList(posterProgramme)[0];return window.SparrowLibrary.posterTitle({en:typeof LANG!=='undefined'&&LANG==='en',holder:typeof holderName==='function'?holderName():'',period:posterSelection,programmeName:pid?(PG[pid]?.name||pid):''});} /* 海报墙导出标题：专题或年/季/月二选一（shared/library.js posterTitle） */
-function posterWallPage(){pwrStop();const all=posterArchive(),lib=window.SparrowLibrary,periods=lib.posterPeriods(all,posterMode);if(!periods.includes(posterSelection))posterSelection=periods[0]||'';const list=lib.posterEntries(all,posterMode,posterSelection,posterProgramme,libraryContext()),cols=lib.posterColumns(innerWidth,innerHeight),title=POSTER_MODES.find(x=>x[0]===posterMode)[1],programmeLabel=selLabel(posterProgramme,'全部专题',id=>PG[id]?.name||id,'个专题'),sub=[posterSelection,posterProgramme!=='all'?selList(posterProgramme).map(id=>PG[id]?.name||id).join('、'):''].filter(Boolean).join(' · ');
+/* 荣誉边框（2026-11-29）：典藏票根有现场认证、嘉宾签名、隐藏款或满贯的影片，海报加细烫金框和角标（隐藏款为幻彩框）；
+   有票根的海报右上角有「票根」按钮，直接打开那张票根（荣誉最高、其次最近一次）。规则在 shared/tickets.js 的 wallHonors。 */
+let PW_HON={};
+const PW_HON_LABEL={hidden:'隐藏款',autograph:'嘉宾签名',checkin:'现场认证',slam:'满贯'},PW_HON_SHORT={hidden:'隐藏',autograph:'签名',checkin:'现场',slam:'满贯'};
+const PW_TIX_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5V6h18v1.5a2.5 2.5 0 0 0 0 5V18H3v-5.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 1.8"/></svg>';
+function pwHonors(){try{return typeof ticketAll==='function'&&TE&&TE.wallHonors?TE.wallHonors(ticketAll().tickets):{};}catch(e){return {};}}
+function pwHonorHTML(id){const h=PW_HON[id];return h&&h.tier?'<span class="pw-honor-frame pw-h-'+h.tier+'" aria-hidden="true"></span><em class="pw-honor-tag pw-h-'+h.tier+'" aria-hidden="true">'+esc(tr(PW_HON_SHORT[h.tier]))+'</em>':'';}
+function pwHonorText(id){const h=PW_HON[id];return h&&h.keys.length?' · '+h.keys.map(k=>tr(PW_HON_LABEL[k])).join(' · '):'';}
+function pwOpenTicket(id){const h=PW_HON[id];if(h&&h.key&&typeof ticketOpenFilm==='function')ticketOpenFilm(id,h.key);}
+function posterWallPage(){pwrStop();PW_HON=pwHonors();const all=posterArchive(),lib=window.SparrowLibrary,periods=lib.posterPeriods(all,posterMode);if(!periods.includes(posterSelection))posterSelection=periods[0]||'';const list=lib.posterEntries(all,posterMode,posterSelection,posterProgramme,libraryContext()),cols=lib.posterColumns(innerWidth,innerHeight),title=POSTER_MODES.find(x=>x[0]===posterMode)[1],programmeLabel=selLabel(posterProgramme,'全部专题',id=>PG[id]?.name||id,'个专题'),sub=[posterSelection,posterProgramme!=='all'?selList(posterProgramme).map(id=>PG[id]?.name||id).join('、'):''].filter(Boolean).join(' · ');
  const fields=[['programme','专题',programmeLabel,false],['mode','海报墙',tr(title),false],['period','观影时间',posterSelection?lib.posterPeriodLabel(posterSelection,typeof LANG!=='undefined'&&LANG==='en'):'—',!periods.length]];
  main.innerHTML='<section class="view gut poster-wall-page">'+subBackHTML()+'<div class="page-heading"><div><small>MY CINEMA POSTER WALL</small><h1 class="sec">我的影院观影海报墙</h1></div></div>'+
  '<div class="schedule-filterbar poster-wall-filterbar" aria-label="'+tr('海报墙筛选')+'">'+fields.map(([key,label,value,disabled])=>'<button type="button" class="schedule-filter'+(key==='programme'&&posterProgramme!=='all'?' active':'')+'" data-poster-filter="'+key+'" aria-haspopup="dialog" aria-label="'+esc(tr(label)+'：'+tr(value))+'" '+(disabled?'disabled':'')+'><span><small>'+tr(label)+'</small><b>'+esc(tr(value))+'</b></span>'+filterChevron+'</button>').join('')+'</div><div class="pw-actions"><p class="pw-hint pw-count">'+tr(list.length+' 部影片')+((typeof LANG!=='undefined'&&LANG==='en')?', ':'，')+tr('按最近观影排列')+'</p><label class="pw-score-toggle"><input type="checkbox" id="pw-score" '+(pwScores()?'checked':'')+'>'+tr('导出时显示评分')+'</label><button id="pw-export" class="secondary-button" '+(list.length?'':'disabled')+'>'+tr('导出海报墙')+'</button></div>'+
- (list.length?pwViewBarHTML()+(posterView==='ring'?pwRingHTML():'<p class="pw-hint">'+tr('点击海报查看影片，向下浏览更多。')+'</p><div class="pw-grid" style="--cols:'+cols+'">'+list.map(e=>{const score=e.rec.r?e.rec.r+'/10':tr('未评分');return '<a class="pw-card" href="#film-'+esc(e.id)+'" aria-label="'+esc(e.f.cn+' · '+tr('我的评分')+' '+score)+'"><div class="pw-poster"><span class="pw-placeholder">'+esc(e.f.cn)+'</span>'+(pst(e.id)?pimgMine(e.id,360,'loading="lazy" class="pw-image" alt="'+esc(e.f.cn)+'"'):'')+'</div><span class="pw-stars" role="img" aria-label="'+esc(score)+'">'+[0,1,2,3,4].map(k=>'<u>★<b style="width:'+(Math.max(0,Math.min(2,(e.rec.r||0)-2*k))*50)+'%">★</b></u>').join('')+'</span></a>';}).join('')+'</div>'):
+ (list.length?pwViewBarHTML()+(posterView==='ring'?pwRingHTML():'<p class="pw-hint">'+tr('点击海报查看影片，向下浏览更多。')+'</p><div class="pw-grid" style="--cols:'+cols+'">'+list.map(e=>{const score=e.rec.r?e.rec.r+'/10':tr('未评分'),h=PW_HON[e.id];return '<div class="pw-cell'+(h&&h.tier?' honored':'')+'"><a class="pw-card" href="#film-'+esc(e.id)+'" aria-label="'+esc(e.f.cn+' · '+tr('我的评分')+' '+score+pwHonorText(e.id))+'"><div class="pw-poster"><span class="pw-placeholder">'+esc(e.f.cn)+'</span>'+(pst(e.id)?pimgMine(e.id,360,'loading="lazy" class="pw-image" alt="'+esc(e.f.cn)+'"'):'')+pwHonorHTML(e.id)+'</div><span class="pw-stars" role="img" aria-label="'+esc(score)+'">'+[0,1,2,3,4].map(k=>'<u>★<b style="width:'+(Math.max(0,Math.min(2,(e.rec.r||0)-2*k))*50)+'%">★</b></u>').join('')+'</span></a>'+(h?'<button type="button" class="pw-tix" data-pw-tix="'+esc(e.id)+'" aria-label="'+esc(tr('查看典藏票根')+' · '+e.f.cn)+'" title="'+esc(tr('查看典藏票根'))+'">'+PW_TIX_SVG+'</button>':'')+'</div>';}).join('')+'</div>'):
  '<div class="empty-plan"><h3>'+tr(posterProgramme==='all'?'海报墙还没有影片':'所选条件下暂无影片')+'</h3><p>'+tr(posterProgramme==='all'?'在影片页标记看过，海报和评分就会收进这里。':'试试其他专题或观影时间。')+'</p><button class="primary-button" data-tab="films">'+tr('去选电影')+'</button></div>')+'</section>';
  const pwBox=main.querySelector('#pw-score');if(pwBox)pwBox.onchange=e=>{try{localStorage.setItem('sparrow-pw-score',e.target.checked?'1':'0');}catch(_){}};
  main.querySelector('#pw-export').onclick=()=>makeRecap({list,...wallTitle(),cols:window.SparrowLibrary.posterColumns(innerWidth,innerHeight),scores:pwBox?pwBox.checked:pwScores()});
  main.querySelectorAll('.pw-image').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;}));
  main.querySelectorAll('[data-pw-view]').forEach(b=>b.onclick=()=>{if(b.dataset.pwView!==posterView)pwSetView(b.dataset.pwView);});
+ main.querySelector('.poster-wall-page')?.addEventListener('click',e=>{const b=e.target.closest('[data-pw-tix]');if(!b)return;e.preventDefault();pwOpenTicket(b.dataset.pwTix);});
  if(list.length&&posterView==='ring')pwrMount(main.querySelector('#pw-ring'),list);
 }
 /* 海报墙「放映」视图（2026-11-25）：同一个 3D 圆环，用两种距离看。
@@ -332,7 +342,7 @@ function pwrMount(el,list){if(!el)return;pwrStop();const L=list.length,M=Math.mi
  S.world.innerHTML=Array.from({length:M},(_,j)=>'<div class="pwr-face pwr-front" data-slot="'+j+'"></div><div class="pwr-face pwr-back" aria-hidden="true"></div>').join('');
  const faces=S.world.children;for(let j=0;j<M;j++)S.slots.push({f:faces[2*j],b:faces[2*j+1],idx:-1});
  el.addEventListener('error',e=>{const img=e.target;if(img&&img.tagName==='IMG'&&!img.dataset.full)img.hidden=true;},true);
- pwrLayout();pwrBind();pwrApply();pwrInfo(true);}
+ pwrLayout();pwrBind();pwrApply();pwrInfo(true);setTimeout(pwrSheen,320);}
 function pwrLayout(){const S=PWR;if(!S)return;const w=S.stage.clientWidth||360,h=S.stage.clientHeight||480,narrow=w<600;
  let W=Math.max(130,Math.min(narrow?w*.52:w*.27,260));W=Math.min(W,h*.7/1.48);const H=W*1.48;
  S.W=W;S.H=H;S.w=w;S.h=h;S.R=Math.max(W*1.12*S.M/(2*Math.PI),W*.9);S.P=Math.max(900,Math.min(1500,w*1.2));
@@ -342,7 +352,9 @@ function pwrLayout(){const S=PWR;if(!S)return;const w=S.stage.clientWidth||360,h
  S.Df=Df;S.stage.style.setProperty('--pwr-w',W+'px');S.stage.style.setProperty('--pwr-h',H+'px');S.stage.style.perspective=S.P+'px';
  S.slots.forEach((x,j)=>{x.a=j*S.step;});}
 function pwrItemAt(j){const S=PWR,p=S.rot/S.step;return pwrMod(j+S.M*Math.round((p-j)/S.M),S.L);}
-function pwrFace(e,back){const sc=e.rec.r?e.rec.r+'/10':tr('未评分');return '<span class="pwr-ph">'+esc(e.f.cn)+'</span>'+(pst(e.id)?pimgMine(e.id,360,'class="pwr-img" alt="'+(back?'':esc(e.f.cn+' · '+tr('我的评分')+' '+sc))+'" draggable="false" decoding="async"'):'')+'<span class="pwr-shade"></span>';}
+function pwrFace(e,back){const sc=e.rec.r?e.rec.r+'/10':tr('未评分'),h=PW_HON[e.id];return '<span class="pwr-ph">'+esc(e.f.cn)+'</span>'+(pst(e.id)?pimgMine(e.id,360,'class="pwr-img" alt="'+(back?'':esc(e.f.cn+' · '+tr('我的评分')+' '+sc+pwHonorText(e.id)))+'" draggable="false" decoding="async"'):'')+pwHonorHTML(e.id)+(back?'':'<span class="pwr-sheen'+(h&&h.tier?' gold':'')+'" aria-hidden="true"></span>')+'<span class="pwr-shade"></span>';}
+/* 正面那张停稳时扫过一道光（同一时刻只有一张；荣誉影片是金色光）。减少动态效果时不扫。 */
+function pwrSheen(){const S=PWR;if(!S||S.reduce||S.t>.05||S.tT>.5)return;const j=pwrMod(Math.round(S.rot/S.step),S.M);S.slots.forEach((x,k)=>{const sh=x.f.querySelector('.pwr-sheen');if(!sh)return;sh.classList.remove('go');if(k===j){void sh.offsetWidth;sh.classList.add('go');}});}
 /* 每个位置的位置与朝向在两种布局间插值：近看是弧形排开（两侧往后退、转开角度、彼此叠压），拉远是真正的圆环。 */
 function pwrApply(){const S=PWR;if(!S)return;const t=S.t,D=S.Dn+(S.Df-S.Dn)*t,tilt=-5-13*t,RAD=Math.PI/180;
  const pv=S.R*(1-t);S.world.style.transform='translateZ('+(pv-D)+'px) rotateX('+tilt+'deg) translateZ('+(-pv)+'px)';
@@ -357,6 +369,7 @@ function pwrApply(){const S=PWR;if(!S)return;const t=S.t,D=S.Dn+(S.Df-S.Dn)*t,ti
   x.f.style.opacity=x.b.style.opacity=op.toFixed(3);x.f.style.pointerEvents=op>.3?'':'none';
   const shade=t<.5?Math.min(.55,as*.16):Math.min(.6,(1-Math.cos(d*RAD))*.32);if(x.sf)x.sf.style.opacity=shade.toFixed(3);if(x.sb)x.sb.style.opacity=(.35+shade*.5).toFixed(3);}
  pwrInfo(false);}
+function pwrHonorInfo(id){const h=PW_HON[id];if(!h)return '';return (h.keys.length?'<div class="pwi-hon">'+h.keys.map(k=>'<span class="pwi-hon-chip pw-h-'+k+'">'+esc(tr(PW_HON_LABEL[k]))+'</span>').join('')+'</div>':'')+'<button type="button" class="pwi-tix" data-pw-tix="'+esc(id)+'">'+PW_TIX_SVG+tr('查看典藏票根')+' ›</button>';}
 function pwrFrontIdx(){const S=PWR;return pwrMod(Math.round(S.rot/S.step),S.L);}
 function pwrInfo(force){const S=PWR;const i=pwrFrontIdx(),far=S.tT>.5;if(!force&&i===S.front&&far===S.far)return;S.front=i;S.far=far;const e=S.list[i],f=e.f,en=typeof LANG!=='undefined'&&LANG==='en';
  const G=window.SparrowGrowth,n=G?G.views(e.rec).length:1,r=e.rec.r||0;
@@ -364,7 +377,7 @@ function pwrInfo(force){const S=PWR;const i=pwrFrontIdx(),far=S.tT>.5;if(!force&
  const rows=[['导演',f.dir],['年份',f.y],['地区',f.c&&tr(f.c)]].filter(x=>x[1]);
  const seen=[e.rec.d,e.venue,n>1?(en?'Seen '+n+' times':'看过 '+n+' 次'):''].filter(Boolean).join(' · ');
  S.info.innerHTML='<div class="pwi-k mono">'+(en?'MY FILM ARCHIVE':'MY FILM ARCHIVE · 观影档案')+'</div><h3 class="pwi-t">'+esc(f.cn)+(f.version?' <small>'+esc(f.version)+'</small>':'')+'</h3>'+(f.en&&f.en!==f.cn?'<div class="pwi-o">'+esc(f.en)+'</div>':'')+
-  '<dl class="pwi-dl">'+rows.map(([k,v])=>'<div><dt>'+tr(k)+'</dt><dd>'+esc(String(v))+'</dd></div>').join('')+'</dl><div class="pwi-me">'+stars+(r?'<b class="mono pwi-score">'+r+'</b><small>/10</small>':'<small>'+tr('未评分')+'</small>')+'</div><div class="pwi-seen">'+esc(seen)+'</div>';
+  '<dl class="pwi-dl">'+rows.map(([k,v])=>'<div><dt>'+tr(k)+'</dt><dd>'+esc(String(v))+'</dd></div>').join('')+'</dl><div class="pwi-me">'+stars+(r?'<b class="mono pwi-score">'+r+'</b><small>/10</small>':'<small>'+tr('未评分')+'</small>')+'</div><div class="pwi-seen">'+esc(seen)+'</div>'+pwrHonorInfo(e.id);
  S.el.querySelector('.pwr-pos').textContent=(i+1)+' / '+S.L;
  S.el.querySelector('.pwr-zoom').textContent=tr(far?'近看':'全景');
  S.el.querySelector('.pwr-tip').textContent=tr(far?'点任意一张拉近查看':'左右拖动转动，点正面的海报查看影片');
@@ -373,7 +386,7 @@ function pwrFrame(now){const S=PWR;if(!S||!S.el.isConnected){PWR=null;return;}co
  if(!S.drag){if(S.target!=null){const d=S.target-S.rot;S.rot+=d*(1-Math.pow(.84,dt));if(Math.abs(d)<.03){S.rot=S.target;S.target=null;}}
   else if(S.vel){S.rot+=S.vel*dt;S.vel*=Math.pow(.95,dt);if(Math.abs(S.vel)<.04)S.vel=0;}}
  const dT=S.tT-S.t;S.t+=dT*(1-Math.pow(.88,dt));if(Math.abs(dT)<.002)S.t=S.tT;
- pwrApply();S.raf=(S.drag||S.target!=null||S.vel||S.t!==S.tT)?requestAnimationFrame(pwrFrame):0;if(!S.raf)S.last=0;}
+ pwrApply();S.raf=(S.drag||S.target!=null||S.vel||S.t!==S.tT)?requestAnimationFrame(pwrFrame):0;if(!S.raf){S.last=0;pwrSheen();}}
 function pwrKick(){const S=PWR;if(!S)return;if(S.reduce){if(S.target!=null){S.rot=S.target;S.target=null;}S.vel=0;S.t=S.tT;pwrApply();return;}if(!S.raf)S.raf=requestAnimationFrame(pwrFrame);}
 function pwrGo(deg){const S=PWR;S.vel=0;S.target=deg;pwrKick();}
 function pwrStepBy(d){const S=PWR;const base=S.target!=null?S.target:S.rot;pwrGo((Math.round(base/S.step)+d)*S.step);}

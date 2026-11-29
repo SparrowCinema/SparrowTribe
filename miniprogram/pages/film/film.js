@@ -331,7 +331,7 @@ Page({
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
   seeDay(e) { app.globalData.jumpDay = e.currentTarget.dataset.d; wx.switchTab({ url: '/pages/schedule/schedule' }); },
-  toggleMine() { const st = this.sf || (this.sf = { d: [], v: [], mine: false }); st.mine = !st.mine; this.build(); },
+  toggleMine() { const st = this.sf || (this.sf = { d: [], v: [], mine: false }); if (!st.mine && !(this.data.sf && this.data.sf.mineN)) return; /* 本片一场都没加入时置灰，点了不动 */ st.mine = !st.mine; this.build(); },
   sfTap(e) { const st = this.sf || (this.sf = { d: [], v: [], mine: false }); st.d = []; st.v = []; st.mine = false; this.build(); },
   sfRows(type, q) { const x = this._sf; if (!x) return []; const st = this.sf || { d: [], v: [], mine: false }, all = x.shows;
     const rows = type === 'date' ? [{ id: 'all', name: t('全部日期'), sub: t(all.length + ' 场'), selected: !st.d.length }, ...x.dates.map(d => { const xs = all.filter(s => s.sd === d); return { id: d, name: x.dLabel(d), sub: t(xs.length + ' 场') + ' · ' + xs.map(s => s.t || '').join(' '), selected: st.d.includes(d) }; })]

@@ -886,6 +886,22 @@ function badgeKeys(row) {
   if (row.slam) out.push("slam");
   return out;
 }
+// 海报墙「荣誉边框」（2026-11-29）：只认现场认证、嘉宾签名、隐藏款、满贯四项，按影片汇总。
+// 返回 {影片id:{n 票根张数, keys 荣誉（按 WALL_HONORS 排序）, tier 最高一项, key 点海报时打开的票根（荣誉最高、其次最近一次）}}
+const WALL_HONORS=["hidden","autograph","checkin","slam"];
+function wallHonors(rows) {
+  const out={},rank={};
+  for (const r of rows||[]) {
+    if (!r||!r.filmId||!r.key) continue;
+    const ks=badgeKeys(r).filter(k=>WALL_HONORS.includes(k)),best=ks.length?Math.min(...ks.map(k=>WALL_HONORS.indexOf(k))):99,date=String(r.date||"");
+    const o=out[r.filmId]||(out[r.filmId]={n:0,keys:[],tier:"",key:""});
+    o.n++;for (const k of ks) if (!o.keys.includes(k)) o.keys.push(k);
+    const cur=rank[r.filmId];
+    if (!cur||best<cur.best||(best===cur.best&&date>cur.date)) {rank[r.filmId]={best,date};o.key=r.key;}
+  }
+  for (const id in out) {const o=out[id];o.keys.sort((a,b)=>WALL_HONORS.indexOf(a)-WALL_HONORS.indexOf(b));o.tier=o.keys[0]||"";}
+  return out;
+}
 function filterTickets(rows,q={}) {
   const terms=String(q.text||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
   return rows.filter(row=>(!q.year || row.date.slice(0,4)===q.year) && (!q.film || row.filmId===q.film) &&
@@ -2364,6 +2380,6 @@ function applySeatPreset(current,preset,tr=x=>x) {
 }
 
 const shineOf=key=>{const f=finishes[key]||finishes.matte;return {kind:f.kind,fx:fxOf(key),highlight:f.stops[f.stops.length-2]};};
-return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
+return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,WALL_HONORS,wallHonors,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
   ticketKey,parseKey,cleanStore,mergeStore,packLook,unpackLook,normArt,viewings,build,reconcile,draft,entryFrom,migrateV1,filterTickets,facetCounts,groupByMonth,swatch};
 });

@@ -48,3 +48,19 @@
 .pr-zoom{margin-left:calc(12 * var(--r));padding:calc(12 * var(--r)) calc(28 * var(--r));border-radius:999px;border:calc(2 * var(--r)) solid var(--fg);color:var(--fg);font-size:calc(21 * var(--fr));font-weight:700}
 .pr.far .pr-zoom{background:var(--fg);color:var(--bg)}
 .pr-tip{text-align:center;margin-top:calc(12 * var(--r))}
+
+/* 荣誉边框与票根入口（2026-11-29，与网站 app.css 的 .pw-honor-frame / .pw-tix 一致）。WXSS 不用 mask-composite，用两道内阴影描金边。 */
+.wall-honor{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 calc(3 * var(--r)) #d1a24a,inset 0 0 0 calc(5 * var(--r)) rgba(255,241,194,.55)}
+.wall-honor.h-hidden{box-shadow:inset 0 0 0 calc(3 * var(--r)) #c6b5ff,inset 0 0 0 calc(5 * var(--r)) rgba(185,226,255,.7)}
+.wall-honor-tag{position:absolute;left:calc(3 * var(--r));top:calc(3 * var(--r));padding:calc(2 * var(--r)) calc(8 * var(--r)) calc(3 * var(--r));font-size:calc(18 * var(--fr));font-weight:600;line-height:1.25;color:#3b2707;background:linear-gradient(135deg,#f6e2a2,#d1a24a);border-bottom-right-radius:calc(10 * var(--r));white-space:nowrap}
+.wall-honor.h-hidden .wall-honor-tag{background:linear-gradient(135deg,#ffe0f0,#d6ecff 50%,#fff6c8)}
+.wall-tix{position:absolute;top:calc(6 * var(--r));right:calc(6 * var(--r));padding:calc(4 * var(--r)) calc(10 * var(--r));border-radius:calc(99 * var(--r));background:rgba(20,13,6,.58);color:#fff6e2;font-size:calc(17 * var(--fr));line-height:1.3}
+.wall-tix.gold{color:#f6dd96}
+.pr-sheen{position:absolute;left:-60%;right:-60%;top:-10%;bottom:-10%;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.08) 56%,transparent 62%);transform:translateX(-60%)}
+.pr-sheen.gold{background:linear-gradient(105deg,transparent 38%,rgba(255,226,150,.12) 44%,rgba(255,236,180,.6) 50%,rgba(255,226,150,.12) 56%,transparent 62%)}
+.pr-sheen.go{animation:prSheen 1.1s cubic-bezier(.3,.6,.3,1) both}
+@keyframes prSheen{0%{opacity:0;transform:translateX(-60%)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(60%)}}
+.pr-hon{display:flex;flex-wrap:wrap;gap:calc(10 * var(--r));margin-top:calc(14 * var(--r))}
+.pr-hon-chip{padding:calc(3 * var(--r)) calc(14 * var(--r));border-radius:calc(99 * var(--r));font-size:calc(19 * var(--fr));color:#3b2707;background:linear-gradient(135deg,#f6e2a2,#d1a24a)}
+.pr-hon-chip.h-hidden{background:linear-gradient(135deg,#ffe0f0,#d6ecff 50%,#fff6c8)}
+.pr-tix{display:inline-block;margin-top:calc(16 * var(--r));padding:calc(10 * var(--r)) calc(22 * var(--r));border:calc(2 * var(--r)) solid var(--line);border-radius:calc(99 * var(--r));background:var(--surface);color:var(--fg);font-size:calc(21 * var(--fr))}

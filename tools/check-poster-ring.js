@@ -99,7 +99,22 @@ page.ringOpen({p:-1});assert.equal(wx.lastNav,'/pages/film/film?id='+encodeURICo
 page.ringFar({far:true});assert.equal(page.data.ring.far,true);
 page.ringBtn({currentTarget:{dataset:{a:'zoom'}}});assert.deepEqual(page.data.ringCmd,{n:1,a:'zoom'});
 page.setView({currentTarget:{dataset:{v:'grid'}}});assert.equal(store['sk-pw-view'],'grid');assert.equal(page.data.view,'grid');
+// 荣誉边框（2026-11-29）：wallHonors 规则、页面数据、点「票根」打开那张票根
+{const T=require('../shared/tickets.js');const h=T.wallHonors([{filmId:'a',key:'a|1',date:'2026-01-01'},{filmId:'a',key:'a|2',date:'2026-02-01',checkedIn:true},{filmId:'a',key:'a|3',date:'2026-03-01',edition:3,limited:true},{filmId:'b',key:'b|1',date:'2026-01-01',hidden:true,slam:true,autographs:[{}]},{filmId:'c',key:'c|1',date:'2026-01-01'},{filmId:'c',key:'c|2',date:'2026-05-01'}]);
+assert.deepEqual(h.a,{n:3,keys:['checkin'],tier:'checkin',key:'a|2'},'honored ticket wins over newer plain ticket; sealed / limited do not count');
+assert.deepEqual(h.b.keys,['hidden','autograph','slam']);assert.equal(h.b.tier,'hidden');
+assert.deepEqual(h.c,{n:2,keys:[],tier:'',key:'c|2'},'no honor: frame off, newest ticket opens');
+const id=list[3].id;page._hon={[id]:{n:1,keys:['autograph','checkin'],tier:'autograph',key:id+'|2026-01-02'}};page._honRev=require('../miniprogram/utils/ticketstore.js').rev();page._ringSig='';page.build();
+const it=page.data.items.find(x=>x.id===id);assert.equal(it.hon,'autograph');assert.equal(it.honS,'签名');assert.equal(it.tix,true);
+assert(page.data.items.filter(x=>x.id!==id).every(x=>!x.hon&&!x.tix),'only films with tickets get frame / button');
+page.setView({currentTarget:{dataset:{v:'ring'}}});page.ringFront({p:3});assert.deepEqual(page.data.ring.info.hon.map(x=>x.k),['autograph','checkin']);assert.equal(page.data.ring.info.tix,true);
+assert.equal(page.data.ring.slots[3].hon,'autograph','ring face carries the frame');
+page.openTicket({currentTarget:{dataset:{id}}});assert.equal(wx.lastNav,'/packages/collect/ticket-edit/ticket-edit?key='+encodeURIComponent(id+'|2026-01-02'),'opens that ticket');
+// ring.wxs：停稳后只给正面那张加扫光
+const sh=Array.from({length:M},()=>({cls:new Set(),addClass(c){this.cls.add(c);},removeClass(c){this.cls.delete(c);}}));const o2={...owner,selectAllComponents:s=>s==='.pr-sheen'?sh:owner.selectAllComponents(s)};const st2=comp();
+R.cfg({w:390,h:440,M,L,key:'k2'},null,o2,st2);run();R.cmd({n:1,a:'next'},null,o2,st2);run();
+assert.deepEqual(sh.map((x,j)=>x.cls.has('go')?j:-1).filter(j=>j>=0),[1],'sheen on the settled front face only');}
 // 网页版同名规则
 const web=require('./web-source').read();
-for(const k of ['function pwrMount','function pwrApply','PW_RING_MAX=36',"sparrow-pw-view"])assert(web.includes(k),'web reel view: '+k);
+for(const k of ['function pwrMount','function pwrApply','PW_RING_MAX=36',"sparrow-pw-view",'function pwrSheen','function pwHonors','data-pw-tix','TE.wallHonors','ticketOpenFilm(id,h.key)'])assert(web.includes(k),'web reel view: '+k);
 console.log('PASS: poster wall reel view — ring.wxs drag, snap, vertical scroll pass-through, tap side / front, prev / next, overview zoom, pinch; mini-program info panel, 24-slot ring with swapping, wrap-around, view toggle.');

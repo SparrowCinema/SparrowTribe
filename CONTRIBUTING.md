@@ -74,7 +74,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 - 专题页影片卡与小程序一致：海报 + 单行片名（超长省略）+ 一行小字「版本 · 下一场日期时间」（`progFilmSub`；无场次显示「场次待公布」，已结束只显示版本），完整场次点进影片页；海报网格手机 3 列 / 桌面 5–7 列。
 - 专题页（网站 `progFilmsHTML` / 小程序 `pages/programme`）把影片分为「即将放映」（含场次待公布，按下一场先后）和「已结束」（按最近一场由近及远，可折叠；没有待映影片时默认展开）。
-- 专题头图放在 `programmes/<专题id>.jpg`（建议 1860×660），在 `data/catalog.json` 的 `cover` 里填路径；小程序另放一份缩小图到 `miniprogram/images/brand/prog-<专题id>.jpg`，然后运行 `node tools/build-bundled.js` 和 `node tools/build-fallback.js`。
+- 专题头图放在 `programmes/<专题id>.jpg`（建议 1860×660），在 `data/catalog.json` 的 `cover` 里填路径即可。小程序联网时用网站在线图，离线兜底只含常设专题，所以**不要再往小程序安装包里放专题头图**（2026-11-29 删掉了山一、吴天明、天坛巡展三张，约 115KB）；只有常设专题且 catalog 没填 `cover` 时才需要 `miniprogram/images/brand/prog-<专题id>.jpg`，放了要运行 `node tools/build-bundled.js`。
 - 小程序联网时头图用网站在线图（2026-11-20 起）：部署时 `tools/build-thumbs.py` 生成 `programmes/w930/<名>.jpg`（不提交），getData 云函数返回这个地址，所以**换头图只要改网站，不用重新上传小程序**。包内那份只在离线兜底时用。微信可能缓存旧图，换图时把该专题的 `coverV` 加 1（如 `"coverV": "3"`）。
 
 ## 英文版（网站）
@@ -154,7 +154,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 院线新片专题按自然年命名：`cinema-2026`（名称「2026院线新片」，档期 2026.01–2026.12）。每年年底新建下一年的专题：
 1. 复制 `data/programmes/cinema-2026.json` 为 `cinema-2027.json`，清空影片与场次后录入新数据；
 2. 在 `data/catalog.json` 新增 `cinema-2027`（名称「2027院线新片」、`start` 2027-01-01、`end` 2027-12-31、`period`、`cover`）；
-3. 运行 `node tools/make-cinema-cover.js 2027` 生成中/英头图（`programmes/cinema-2027.jpg` / `-en.jpg`），再缩成 930×330 放到 `miniprogram/images/brand/prog-cinema-2027.jpg`；
+3. 运行 `node tools/make-cinema-cover.js 2027` 生成中/英头图（`programmes/cinema-2027.jpg` / `-en.jpg`）（小程序不用另放缩小图）；
 4. `data/i18n/en.json` 的 `programmes` 里补英文名（如「2027 Now Showing」）。
 2026 专题结束（12.31 之后）会自动进入片目的「往期专题」。
 
