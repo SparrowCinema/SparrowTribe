@@ -1,0 +1,288 @@
+{
+  "checked": "2026-11-29",
+  "programme": "hainan-2026",
+  "section": "全岛嘉年华 (All Around the Island — 5 sub-sections, 26 films: 18 new + 8 linked existing)",
+  "officialAnnouncement": "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g",
+  "linkedExistingFilms": {
+    "gh63-104": "Sad Girlz / 悲伤女孩 (linked from golden-horse-2026 under 全岛嘉年华：一种姿态; title override applied)",
+    "gr26-080": "Carmen (Viva Carmen!) / 浓情卡门 (linked from golden-rooster-2026 under 全岛嘉年华：造梦现场)",
+    "gr26-009": "Iron Boy / 钢铁男孩 (linked from golden-rooster-2026 under 全岛嘉年华：造梦现场)",
+    "gh63-125": "Mu Yi and the Handsome General / 牧一：女人村传奇 (linked from golden-horse-2026 under 全岛嘉年华：造梦现场)",
+    "gr26-036": "The Violinist / 沧海琴声 (already in hainan-2026 under 东盟电影特别展映; cross-listed via extraSections in 全岛嘉年华：造梦现场)",
+    "gh63-082": "Vertiginous / 眩晕 (linked from golden-horse-2026 under 全岛嘉年华：造梦现场; title override applied)",
+    "gr26-067": "Ghost in the Cell / 牢笼鬼魂 (linked from golden-rooster-2026 under 全岛嘉年华：午夜惊途; title override applied)",
+    "py26-022": "HOPE / 希望 (linked from pingyao-2026 under 全岛嘉年华：午夜惊途)"
+  },
+  "verifiedRecords": {
+    "extra-geography-2026": {
+      "date": "2026-01-23",
+      "festival": "42nd Sundance Film Festival (World Cinema Dramatic Competition)",
+      "ratings": {
+        "imdb": 6.4,
+        "rt": 100,
+        "mc": 74,
+        "lb": 3.55
+      },
+      "sources": [
+        "https://www.sundance.org/blogs/female-friendship-takes-center-stage-in-molly-manners-extra-geography/",
+        "https://www.rottentomatoes.com/m/extra_geography",
+        "https://www.metacritic.com/movie/extra-geography/",
+        "https://letterboxd.com/film/extra-geography/",
+        "https://www.moviemeter.nl/film/1176698",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "forever-your-maternal-animal-2026": {
+      "date": "2026-05-16",
+      "festival": "79th Cannes Film Festival (Un Certain Regard — Best Actress ensemble win)",
+      "ratings": {
+        "imdb": 5.9,
+        "rt": 93,
+        "lb": 3.33
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Forever_Your_Maternal_Animal",
+        "https://www.rottentomatoes.com/m/forever_your_maternal_animal",
+        "https://www.metacritic.com/movie/forever-your-maternal-animal/",
+        "https://letterboxd.com/film/forever-your-maternal-animal/",
+        "https://www.theoneswelove.ch/movies/forever-your-maternal-animal-2026",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "i-built-a-rocket-imagining-your-arrival-2026": {
+      "date": "2026-02-17",
+      "festival": "76th Berlin International Film Festival (Forum — Tagesspiegel Readers' Jury Award)",
+      "ratings": {
+        "lb": 3.46
+      },
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202604046.html",
+        "https://www.berlinale.de/de/2026/programm/202604046.html",
+        "https://letterboxd.com/film/i-built-a-rocket-imagining-your-arrival/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "shana-2026": {
+      "date": "2026-05-16",
+      "festival": "79th Cannes Film Festival (Directors' Fortnight / Quinzaine des Cineastes)",
+      "ratings": {
+        "douban": 6.6,
+        "imdb": 6.2,
+        "lb": 3.41
+      },
+      "sources": [
+        "https://www.quinzaine-cineastes.fr/en/film/shana",
+        "https://loudandclearreviews.com/shana-film-review/",
+        "https://m.douban.com/movie/subject/36338749/",
+        "https://timepilot.co/film/shana",
+        "https://letterboxd.com/film/shana/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "small-talk-2026": {
+      "date": "2026-08",
+      "festival": "79th Locarno Film Festival (Concorso Cineasti del Presente)",
+      "ratings": {},
+      "sources": [
+        "https://www.locarnofestival.ch/festival/programme/film.html?fid=35f7f974-7c44-4f10-ac4b-4a180715de4c&eid=",
+        "https://www.urbandistrib.com/films/small-talk/",
+        "https://letterboxd.com/film/small-talk-2026-1/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "everybody-digs-bill-evans-2026": {
+      "date": "2026-02-13",
+      "festival": "76th Berlin International Film Festival (Competition — Silver Bear for Best Director)",
+      "ratings": {
+        "douban": 6.2,
+        "imdb": 6.9,
+        "rt": 100,
+        "mc": 82,
+        "lb": 3.35
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Everybody_Digs_Bill_Evans_(film)",
+        "https://www.rottentomatoes.com/m/everybody_digs_bill_evans",
+        "https://www.metacritic.com/movie/everybody-digs-bill-evans/",
+        "https://m.douban.com/movie/subject/37105480/",
+        "https://www.moviemeter.nl/film/1177978",
+        "https://letterboxd.com/film/everybody-digs-bill-evans/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "providence-and-the-guitar-2026": {
+      "date": "2026-01-29",
+      "festival": "55th International Film Festival Rotterdam (Opening Film)",
+      "ratings": {
+        "imdb": 5.5,
+        "lb": 3.07
+      },
+      "sources": [
+        "https://www.moviemeter.com/movies/drama/a-providencia-e-a-guitarra",
+        "https://www.filmvandaag.nl/film/149628-a-providencia-e-a-guitarra",
+        "https://letterboxd.com/film/providence-and-the-guitar/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "rider-2026": {
+      "date": "2026-09-11",
+      "festival": "83rd Venice International Film Festival (41st International Film Critics' Week Closing Film)",
+      "ratings": {},
+      "sources": [
+        "https://sicvenezia.it/en/films/rider/",
+        "https://www.labiennale.org/it/cinema/2026/programma-cinema-2026-pubblico/rider-2026-09-11-13-30",
+        "https://it.wikipedia.org/wiki/Rider_(film)",
+        "https://letterboxd.com/film/rider-2026/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "rock-weed-and-wheels-2025": {
+      "date": "2025-06-07",
+      "festival": "40th Guadalajara International Film Festival (Best Performance — Emiliano Zurita)",
+      "ratings": {
+        "imdb": 7.2,
+        "lb": 3.51
+      },
+      "sources": [
+        "https://m.douban.com/movie/subject/37647495/",
+        "https://www.justwatch.com/us/movie/rock-weed-and-wheels",
+        "https://letterboxd.com/film/rock-weed-and-wheels/",
+        "https://cinemagavia.es/autos-mota-y-rocanrol-pelicula-documental-critica-estreno-cine/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "the-moment-2026": {
+      "date": "2026-01-23",
+      "festival": "42nd Sundance Film Festival (World Premiere; Berlinale 2026 Panorama)",
+      "ratings": {
+        "douban": 6.7,
+        "imdb": 6.0,
+        "rt": 67,
+        "mc": 53,
+        "lb": 3.42
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Moment_(2026_film)",
+        "https://www.rottentomatoes.com/m/the_moment_2026",
+        "https://www.metacritic.com/movie/the-moment-2026/",
+        "https://m.douban.com/movie/subject/37207219/",
+        "https://www.moviemeter.nl/film/1176041",
+        "https://letterboxd.com/film/the-moment-2026/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "still-standing-still-stuffed-2026": {
+      "date": "2026-06-20",
+      "festival": "32nd IFF Art Film Kosice (Slovak Season)",
+      "ratings": {},
+      "sources": [
+        "https://iffartfilm.com/en/blog/news/2026/06/the-world-premiere-of-still-standing-still-stuffed-by-the-iff-art-film-the-second-screening-takes-place-on-tuesday-23-june/",
+        "https://letterboxd.com/film/still-standing-still-stuffed/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "american-dollhouse-2026": {
+      "date": "2026-03-14",
+      "festival": "2026 SXSW Film & TV Festival (Midnighters)",
+      "ratings": {
+        "imdb": 6.3,
+        "lb": 3.16
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/American_Dollhouse",
+        "https://www.rottentomatoes.com/m/american_dollhouse",
+        "https://www.mafab.hu/movies/american-dollhouse-744567.html",
+        "https://letterboxd.com/film/american-dollhouse/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "imposters-2026": {
+      "date": "2026-03-15",
+      "festival": "2026 SXSW Film & TV Festival",
+      "ratings": {
+        "imdb": 6.8,
+        "rt": 100,
+        "lb": 3.33
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Imposters_(film)",
+        "https://www.rottentomatoes.com/m/imposters",
+        "https://www.moviemeter.nl/film/1177791",
+        "https://letterboxd.com/film/imposters/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "silenced-nights-2026": {
+      "date": "2026-09-13",
+      "festival": "51st Toronto International Film Festival (Platform)",
+      "ratings": {
+        "imdb": 5.2,
+        "lb": 3.33
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silenced_Nights",
+        "https://www.tasteray.com/movie/silenced-nights-tmdb-1735910",
+        "https://letterboxd.com/film/silenced-nights/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "snapshot-2026": {
+      "date": "2026-08-15",
+      "festival": "79th Edinburgh International Film Festival (Official Competition)",
+      "ratings": {
+        "lb": 3.31
+      },
+      "sources": [
+        "https://www.edfilmfest.org/film/snapshot/",
+        "https://www.alief.co.uk/snapshot",
+        "https://bloody-disgusting.com/movie/3963227/snapshot-clip-captures-19th-century-supernatural-murder-mystery-through-pinhole-camera/",
+        "https://letterboxd.com/film/snapshot-2026-1/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "crocodile-2026": {
+      "date": "2026-02-14",
+      "festival": "76th Berlin International Film Festival (Forum; Tribeca 2026 Best Film - Viewpoints)",
+      "ratings": {
+        "imdb": 6.5,
+        "lb": 3.55
+      },
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202606803.html",
+        "https://pietrabrettkellyfilms.com/portfolio/crocodile/",
+        "https://www.thepublicgood.co.nz/",
+        "https://myshows.me/movie/1074496/",
+        "https://letterboxd.com/film/crocodile-2026/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "the-peril-at-pincer-point-2026": {
+      "date": "2026-03-14",
+      "festival": "2026 SXSW Film & TV Festival (Visions — NEON Auteur Award)",
+      "ratings": {
+        "rt": 100,
+        "lb": 3.61
+      },
+      "sources": [
+        "https://schedule.sxsw.com/2026/events/FS19409",
+        "https://www.austinchronicle.com/screens/the-sincerity-of-silliness-in-the-peril-at-pincer-point/",
+        "https://www.rottentomatoes.com/m/the_peril_at_pincer_point",
+        "https://letterboxd.com/film/the-peril-at-pincer-point/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    },
+    "this-is-not-a-french-film-2026": {
+      "date": "2026-03",
+      "festival": "23rd CPH:DOX (Next:Wave Competition — Special Mention); 2026 BRIFF Belgian Competition Grand Prize",
+      "ratings": {
+        "lb": 3.54
+      },
+      "sources": [
+        "https://cphdox.dk/film/this-is-not-a-french-film/",
+        "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/",
+        "https://letterboxd.com/film/this-is-not-a-french-film/",
+        "https://mp.weixin.qq.com/s/gm26wHjyKIBv2xJ3KuLH9g"
+      ]
+    }
+  }
+}
