@@ -167,8 +167,18 @@ return M.runArrive(env).then(function(v){return v||M.runDepart(env)})["catch"](f
 <div style="position:absolute;left:-9999px;top:0;width:0;height:0;overflow:hidden" aria-hidden="true"><img src="brand/og-square.jpg" alt="" width="300" height="300"></div>
 <div class="app">
   <header class="topbar gut" id="topbar"></header>
-  <main id="main"></main>
+  <main id="main"><p class="boot-wait" id="boot-wait" role="status">加载中… · Loading…</p></main>
 </div>
+<script>
+/* 启动兜底（2026-11-29）：页面脚本没下载下来或启动时报错，以前是一片空白。路由第一次渲染会替换掉 #boot-wait；
+   12 秒后它还在 → 提示加载慢、可重新加载；核心脚本（app.js / js/ / shared/）下载失败 → 立即提示。只用 ES5，旧浏览器也能跑。 */
+(function(){var en=false;try{en=/[?&]lang=en/.test(location.search)||localStorage.getItem("sparrow-lang")==="en";}catch(e){}
+function show(failed){var w=document.getElementById("boot-wait");if(!w||!w.parentNode)return;var box=document.createElement("section");box.className="view gut boot boot-fail";box.setAttribute("role","alert");
+box.innerHTML=(en?'<h1 class="sec">'+(failed?"The page didn\u2019t load completely":"Loading is taking longer than usual")+'</h1><p class="sub">Check your connection and reload. Your saved plans and stamps stay on this device.</p>':'<h1 class="sec">'+(failed?"页面没有加载完整":"加载比平时慢")+'</h1><p class="sub">请检查网络后重新加载，已保存的排片和印章不会丢。也可以在微信里搜索「麻雀观影护照」小程序。</p>')+'<button type="button" class="primary-button" onclick="location.reload()">'+(en?"Reload":"重新加载")+'</button>';
+w.parentNode.replaceChild(box,w);}
+window.addEventListener("error",function(e){var t=e&&e.target;if(t&&t.tagName==="SCRIPT"&&/(app\.js|\/js\/|\/shared\/)/.test(t.src||""))show(true);},true);
+setTimeout(function(){show(false);},12000);})();
+</script>
 <button type="button" class="to-top" id="to-top" aria-label="回到顶部" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>
 <nav class="tabbar" aria-label="主导航"><div class="in">
   <button class="tab" data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10 2.4 6.6a1 1 0 0 1 .8-1.2l15.9-3a1 1 0 0 1 1.2.8l.7 3.6z" fill="none"/><path d="m7.4 8.6-1.5-4.9M12.4 7.7l-1.5-4.9M17.4 6.8l-1.5-4.9"/><path d="M7 15h5M7 18h8"/></svg>排片</button>

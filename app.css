@@ -1878,3 +1878,16 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .pwi-hon-chip.pw-h-hidden{background:linear-gradient(135deg,#ffe0f0,#d6ecff 50%,#fff6c8)}
 .pwi-tix{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--fg);font-size:var(--t-s);cursor:pointer;touch-action:manipulation}
 .pwi-tix svg{width:15px;height:15px;color:var(--gold)}
+
+/* 防丢提示（2026-11-29，js/sync.js 的 showSafeNudge）：底部导航上方的卡片，只出现一两次 */
+#safe-nudge{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 32px));transform:translate(-50%,16px);opacity:0;transition:opacity .2s,transform .2s;z-index:101;box-sizing:border-box;padding:14px 40px 14px 16px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);color:var(--fg);box-shadow:0 12px 32px -12px rgba(40,25,10,.35)}
+#safe-nudge.on{opacity:1;transform:translate(-50%,0)}
+#safe-nudge b{display:block;font-size:var(--t-m)}
+#safe-nudge p{margin:4px 0 10px;font-size:var(--t-s);color:var(--muted);line-height:1.6}
+#safe-nudge .sn-act{display:flex;gap:8px;flex-wrap:wrap}
+#safe-nudge .sn-act button{min-height:34px;padding:0 14px;font-size:var(--t-s)}
+#safe-nudge .sn-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#safe-nudge{transition:none}}
+/* 启动占位与兜底（2026-11-29，index.html 的 #boot-wait） */
+.boot-wait{margin:0;padding:56px 16px;text-align:center;color:var(--muted);font-size:var(--t-s)}
+.boot-fail .primary-button{margin-top:16px}

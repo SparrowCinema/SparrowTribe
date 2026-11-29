@@ -109,6 +109,11 @@ assert.strictEqual(h2.codeWarning, false);
 assert.strictEqual(h2.backupWarning, true);
 const h3 = Eco.backupHealth({ syncCode: 'SP-AAAA-BBBB-CCCC-DDDD-EEEE-FFFF', codeSaved: true, watchedCount: 8, notesCount: 2, lastExportAt: Date.now() - 86400000, lastExportCount: 10 });
 assert.strictEqual(h3.level, 'good');
+// 2026-11-29：只排片、存票根不盖章的用户也会被提醒（otherCount）
+{const hp = Eco.backupHealth({ syncCode: '', watchedCount: 0, notesCount: 0, otherCount: 6, lastExportAt: 0, lastExportCount: 0 });
+assert(hp.backupWarning && /6 条记录/.test(hp.backupReason), 'plans / tickets count toward the backup reminder');
+const hq = Eco.backupHealth({ syncCode: '', watchedCount: 0, notesCount: 0, lastExportAt: 0, lastExportCount: 0 });
+assert(!hq.backupWarning, 'no records, no reminder');}
 
 // 6. Recap optional includeNotes increases height only when opted in
 const baseRecap = {

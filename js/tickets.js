@@ -829,6 +829,7 @@ function ticketSave(stay){
     ticketDrawEditor();ticketArtSaveState();
   }
   toast(tr(stamped?"已同时盖章 · 加入观影护照":wasExisting||stay?"已保存":"已收进典藏票根册"));
+  if(!wasExisting&&typeof safeNudge==="function")safeNudge();
 }
 
 // ——— 导出 ———

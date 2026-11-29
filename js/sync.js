@@ -80,6 +80,8 @@ function mergeCloudNotes(remoteNotes){
   filmNotes=merged; saveFilmNotes();
 }
 function activeNotesCount(){return Object.keys(filmNotes).filter(id=>filmNotes[id]&&!filmNotes[id].del&&(filmNotes[id].s||filmNotes[id].enc)).length;}
+/* 个人排片场次 + 典藏票根张数：也算进备份提醒的记录数（2026-11-29） */
+function backupOtherCount(){let n=typeof picked!=='undefined'?picked.size:0;try{if(typeof ticketStore==='function'){const st=ticketStore();for(const k in st)if(st[k]&&!st[k].del)n++;}}catch{}return n;}
 function currentBackupHealth(){
   if(typeof SparrowEcosystem==='undefined')return {level:'good',codeWarning:false,backupWarning:false};
   const watchedN=Object.keys(watched).filter(id=>watched[id]&&!watched[id].del&&watched[id].d).length;
@@ -89,6 +91,7 @@ function currentBackupHealth(){
     codeSaved:!!(code&&backupMeta.codeSavedFor===code),
     watchedCount:watchedN,
     notesCount:activeNotesCount(),
+    otherCount:backupOtherCount(),
     lastExportAt:backupMeta.lastExportAt||0,
     lastExportCount:backupMeta.lastExportCount||0
   });
@@ -96,7 +99,7 @@ function currentBackupHealth(){
 function markSyncCodeSaved(){if(!syncSt?.code)return;backupMeta.codeSavedFor=syncSt.code;saveBackupMeta();}
 function markBackupExported(){
   const watchedN=Object.keys(watched).filter(id=>watched[id]&&!watched[id].del&&watched[id].d).length;
-  backupMeta.lastExportAt=Date.now(); backupMeta.lastExportCount=watchedN+activeNotesCount(); saveBackupMeta();
+  backupMeta.lastExportAt=Date.now(); backupMeta.lastExportCount=watchedN+activeNotesCount()+backupOtherCount(); saveBackupMeta();
 }
 try{syncSt=JSON.parse(localStorage.getItem(SYNC_KEY)||'null');}catch{}
 function syncSave(){try{syncSt?localStorage.setItem(SYNC_KEY,JSON.stringify(syncSt)):localStorage.removeItem(SYNC_KEY);}catch{}}
@@ -351,3 +354,26 @@ function syncStart(){syncPrint=profilePrint();if(syncSt&&syncSt.code)syncQuiet()
   setInterval(()=>{if(!syncSt||!syncSt.code||syncBusy||profileClearing)return;const p=profilePrint();if(p!==syncPrint){syncPrint=p;clearTimeout(syncTimer);syncTimer=setTimeout(syncQuiet,3000);}},2000);
   document.addEventListener('visibilitychange',()=>{if(syncSt&&syncSt.code&&document.visibilityState==='visible'&&Date.now()-(syncSt.at||0)>30000)syncQuiet();});
   setInterval(()=>{if(syncStatus.state==='ok')syncPaint();},60000);}
+
+/* ===== 防丢（2026-11-29）=====
+   个人排片、印章、票根默认只存在这台浏览器里；iPhone Safari 7 天不访问可能清掉网站数据（添加到主屏幕的不会），换手机、清缓存也会丢。
+   ① 第一次加入排片 / 盖章 / 存票根后申请浏览器「持久存储」（navigator.storage.persist，Chrome / Safari 静默判定，Firefox 会问一次），被拒后 7 天内不再申请；
+   ② 没开云端同步时轻提示一次「开启同步 / 下载备份」：第一条记录时一次，记录满 10 条、距上次 14 天以上且还没备份过时再一次，最多两次（本机 sparrow-safe-nudge）。
+   小程序默认用微信登录自动同步，不需要这个提示。 */
+const SAFE_KEY='sparrow-safe-nudge';
+function safeState(){try{return JSON.parse(localStorage.getItem(SAFE_KEY)||'{}')||{};}catch{return {};}}
+function safeSave(o){try{localStorage.setItem(SAFE_KEY,JSON.stringify(o));}catch{}}
+function askPersist(){try{const S=navigator.storage;if(!S||!S.persist||!S.persisted)return;S.persisted().then(ok=>{if(ok)return;const st=safeState();if(st.p&&Date.now()-st.p<7*864e5)return;st.p=Date.now();safeSave(st);return S.persist().then(g=>{if(g){const s2=safeState();s2.pg=1;safeSave(s2);}});}).catch(()=>{});}catch{}}
+function safeTotal(){const w=Object.keys(watched).filter(id=>watched[id]&&!watched[id].del&&watched[id].d).length;return w+backupOtherCount();}
+/* 用户刚加入排片、盖章或存票根后调用（不在启动、同步、导入时调用） */
+function safeNudge(){askPersist();
+  if(typeof syncSt!=='undefined'&&syncSt&&syncSt.code)return;
+  const st=safeState(),n=st.n||0,total=safeTotal();if(n>=2||total<1)return;
+  if(n===1&&(total<10||Date.now()-(st.t||0)<14*864e5||backupMeta.lastExportAt))return;
+  st.n=n+1;st.t=Date.now();safeSave(st);setTimeout(showSafeNudge,1200);}
+function showSafeNudge(){if(document.getElementById('safe-nudge'))return;const el=document.createElement('div');el.id='safe-nudge';el.setAttribute('role','dialog');el.setAttribute('aria-label',tr('保存你的观影记录'));
+  el.innerHTML='<button type="button" class="sn-x" data-sn="close" aria-label="'+esc(tr('关闭'))+'">×</button><b>'+esc(tr('记录只存在这台设备的浏览器里'))+'</b><p>'+esc(tr('开启云端同步或下载一份备份，换手机、清理浏览器也不会丢。'))+'</p><div class="sn-act"><button type="button" class="primary-button" data-sn="sync">'+esc(tr('开启同步'))+'</button><button type="button" class="secondary-button" data-sn="backup">'+esc(tr('下载备份'))+'</button></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!b)return;const a=b.dataset.sn;el.remove();
+    if(a==='backup'){downloadProfile();return;}
+    if(a==='sync'){const open=()=>{const d=document.querySelector('.sync-disclosure');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'});}};if(location.hash==='#my')open();else{location.hash='#my';setTimeout(open,120);}}});}

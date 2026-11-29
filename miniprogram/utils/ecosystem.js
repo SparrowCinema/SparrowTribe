@@ -190,7 +190,9 @@
     var codeSaved = !!o.codeSaved;
     var watchedCount = Number(o.watchedCount || 0);
     var notesCount = Number(o.notesCount || 0);
-    var totalItems = watchedCount + notesCount;
+    // 2026-11-29：个人排片场次与典藏票根也算进记录数（很多影展用户只排片不盖章，以前永远不会被提醒）
+    var otherCount = Number(o.otherCount || 0);
+    var totalItems = watchedCount + notesCount + otherCount;
     var lastExportAt = Number(o.lastExportAt || 0);
     var lastExportCount = Number(o.lastExportCount || 0);
     var daysSinceBackup = lastExportAt ? Math.floor((now - lastExportAt) / 86400000) : -1;
