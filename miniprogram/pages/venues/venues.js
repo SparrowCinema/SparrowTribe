@@ -7,6 +7,8 @@ const plan = require('../../utils/plan.js');
 const Remind = require('../../utils/remind.js');
 const t = I.tr;
 const app = getApp();
+// 离我最近的距离文字（与网站 vmFmtKm 一致）
+const kmText = km => km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(km < 10 ? 1 : 0) + ' km';
 
 Page({
   data: {
@@ -19,7 +21,8 @@ Page({
     canReset: false,
     transfers: [],
     panel: null,
-    intoView: ''
+    intoView: '',
+    nearOn: false
   },
   onLoad(q) {
     this.setData({ i: I.dict() });
@@ -45,6 +48,18 @@ Page({
   onFilmsScroll(e) { this._fx = e.detail.scrollLeft; },
   onDaysScroll(e) { this._dx = e.detail.scrollLeft; },
   toTop() { this.scrollInto('vn-head'); },
+  // 离我最近（与网站一致）：点一次取模糊位置（gcj02，与影院坐标同一坐标系，app.json 已声明），之后切换不再重复定位；位置只在本页内存里算距离
+  sortBy(e) {
+    const on = e.currentTarget.dataset.on === 'on';
+    if (!on) { this.setData({ nearOn: false }, () => this.build()); return; }
+    if (this._here) { this.setData({ nearOn: true }, () => this.build()); return; }
+    if (typeof wx.getFuzzyLocation !== 'function') { wx.showToast({ title: t('当前浏览器不支持定位，按默认顺序显示'), icon: 'none' }); return; }
+    wx.getFuzzyLocation({
+      type: 'gcj02',
+      success: r => { this._here = { lat: r.latitude, lng: r.longitude }; this.setData({ nearOn: true }, () => this.build()); },
+      fail: () => wx.showToast({ title: t('没有获得定位权限，按默认顺序显示'), icon: 'none' })
+    });
+  },
   makeMarkers(geoRows, activeId) {
     return geoRows.map((r, i) => {
       const hi = r.id === activeId;
@@ -79,7 +94,7 @@ Page({
     const en = I.isEn();
     const shows = data.shows.filter(s => idx.F[s.id] && U.progForShow(s, idx).id === p.id);
     const vIds = [...new Set(shows.map(s => s.v))];
-    const venueRows = data.venues.filter(v => vIds.includes(v.id)).map((v, i) => {
+    let venueRows = data.venues.filter(v => vIds.includes(v.id)).map((v, i) => {
       const vs = shows.filter(s => s.v === v.id), up = vs.filter(s => !U.ended(s, idx));
       const hIds = [...new Set(vs.map(s => s.h))];
       const halls = (v.halls || []).filter(h => hIds.includes(h.id)).map(h => ({
@@ -111,6 +126,17 @@ Page({
         geo
       };
     });
+
+    if (this.data.nearOn && this._here) {
+      venueRows = venueRows.map(r => ({ ...r, km: r.geo ? U.distKm(this._here, r.geo) : null }))
+        .sort((a, b) => (a.km == null) - (b.km == null) || (a.km || 0) - (b.km || 0))
+        .map((r, i) => ({
+          ...r,
+          idx: String(i + 1).padStart(2, '0'),
+          domIdx: i,
+          addr: [r.addr, r.km != null ? t('距离') + ' ' + kmText(r.km) : ''].filter(Boolean).join(' · ')
+        }));
+    }
 
     const geoRows = venueRows.filter(r => r.geo);
     this._geoRows = geoRows;

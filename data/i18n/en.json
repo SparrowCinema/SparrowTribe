@@ -1,5 +1,11 @@
 {
   "exact": {
+    "离我最近": "Nearest to me",
+    "默认顺序": "Default order",
+    "距离": "Distance",
+    "影院排序": "Sort venues",
+    "没有获得定位权限，按默认顺序显示": "Location access not granted; showing the default order",
+    "当前浏览器不支持定位，按默认顺序显示": "Location is not supported in this browser; showing the default order",
     "放映版本新增露天放映": "Outdoor screening format",
     "典藏": "Collectible",
     "嘉宾签名": "Guest autograph",
