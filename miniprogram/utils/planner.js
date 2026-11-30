@@ -531,10 +531,59 @@
     };
   }
 
+  // 加入排片之前的冲突预警（2026-11-30）：候选场次与已选场次时间重叠、跨城市，或相邻两场间隔不够转场时，
+  // 返回最严重的一条；没有问题返回 null。转场所需时间沿用 transfer()：同影院约 10 分钟，跨影院按距离估算（无坐标约 45 分钟）。
+  // existing：已加入排片的场次（可含候选本身与已散场场次，会被跳过）。
+  function preAddCheck(cand, existing, ctx) {
+    if (!cand || !existing || !existing.length) return null;
+    const key = ctx && ctx.keyOf ? ctx.keyOf : (s => s.d + '|' + s.t + '|' + s.id + '|' + s.v + '|' + s.h);
+    const past = ctx && ctx.isPast ? ctx.isPast : (() => false);
+    const ck = key(cand);
+    const cS = getStartMs(cand, ctx), cE = cS + getDur(cand, ctx) * 60000;
+    let best = null;
+    const rank = r => r.level === 'overlap' ? 3e6 + r.min : r.level === 'city' ? 2e6 : 1e6 - r.gap;
+    const take = r => { if (!best || rank(r) > rank(best)) best = r; };
+    let prev = null, next = null;
+    for (let i = 0; i < existing.length; i++) {
+      const s = existing[i];
+      if (!s || key(s) === ck || past(s)) continue;
+      const sS = getStartMs(s, ctx), sE = sS + getDur(s, ctx) * 60000;
+      const reason = pairConflict(cand, s, ctx);
+      if (reason === 'overlap') { take({ level: 'overlap', other: s, min: Math.round((Math.min(cE, sE) - Math.max(cS, sS)) / 60000) }); continue; }
+      if (reason === 'city') { take({ level: 'city', other: s }); continue; }
+      if (s.d !== cand.d) continue;
+      if (sS <= cS) { if (!prev || sS > getStartMs(prev, ctx)) prev = s; }
+      else if (!next || sS < getStartMs(next, ctx)) next = s;
+    }
+    if (!best || best.level === 'tight') {
+      [[prev, cand, prev], [cand, next, next]].forEach(([a, b, other]) => {
+        if (!other) return;
+        const t = transfer(a, b, ctx);
+        if (t.clash || t.kind === 'city') return; // 已在上面按重叠 / 跨城市处理
+        if (t.tight) take({ level: 'tight', other, gap: Math.max(0, t.gap), need: t.need, same: t.kind === 'same', before: other === prev });
+      });
+    }
+    return best;
+  }
+
+  // 预警文字：title(s) 返回片名（不含书名号）。
+  function preAddText(r, opt) {
+    if (!r) return '';
+    opt = opt || {};
+    const en = !!opt.en;
+    const name = opt.title ? opt.title(r.other) : '';
+    const q = en ? '“' + name + '”' : '《' + name + '》';
+    if (r.level === 'overlap') return en ? 'Overlaps ' + q + ' by ' + r.min + ' min' : '与' + q + '重叠 ' + r.min + ' 分钟';
+    if (r.level === 'city') return en ? q + ' is in another city that day' : '与' + q + '不在同一城市，当天难以衔接';
+    return en
+      ? 'Only ' + r.gap + ' min ' + (r.before ? 'after ' : 'before ') + q + (r.same ? ' (same cinema, ~' : ' (~') + r.need + ' min needed)'
+      : (r.before ? '距' + q + '散场' : '离' + q + '开场') + '只有 ' + r.gap + ' 分钟，' + (r.same ? '换厅' : '赶场') + '约需 ' + r.need + ' 分钟';
+  }
+
   return {
     POST_MIN, EV_RE, toMin, geoOf, distKm, isOverseasGeo, mapURL,
     qaOf, evOf, postMinOf, transfer, formatGap,
-    pairConflict, findConflicts, conflictSwaps, suggestPlan,
+    pairConflict, findConflicts, conflictSwaps, suggestPlan, preAddCheck, preAddText,
     TIERS, TIER_LABEL, normTier
   };
 });

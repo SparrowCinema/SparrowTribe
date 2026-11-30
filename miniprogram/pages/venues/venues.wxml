@@ -66,7 +66,7 @@
                 <view class="vp-go" data-id="{{r.id}}" bindtap="openFilm">
                   <view class="vp-tm mono"><text class="vp-st">{{r.t}}</text><text class="vp-et">{{r.end}}</text></view>
                   <view class="vp-bar" style="background:{{r.tone.bar}}" />
-                  <view class="vp-ti"><text class="vp-b">{{r.cn}}<text wx:if="{{r.version}}" class="vp-ed">{{r.version}}</text></text><view class="vp-tags"><text class="vp-hall">{{r.hall}}</text><text wx:for="{{r.tags}}" wx:for-item="tg" wx:key="*this" class="vp-tag">{{tg}}</text></view></view>
+                  <view class="vp-ti"><text class="vp-b">{{r.cn}}<text wx:if="{{r.version}}" class="vp-ed">{{r.version}}</text></text><view class="vp-tags"><text class="vp-hall">{{r.hall}}</text><text wx:for="{{r.tags}}" wx:for-item="tg" wx:key="*this" class="vp-tag">{{tg}}</text></view><text wx:if="{{r.warn}}" class="prewarn {{r.warnLv}}">{{r.warn}}</text></view>
                 </view>
                 <view class="vp-pick {{r.picked ? 'on' : ''}}" data-key="{{r.key}}" catchtap="toggle">{{r.picked ? L.t(i,'✓ 已加入') : L.t(i,'+ 加入排片')}}</view>
               </view>

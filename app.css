@@ -311,6 +311,12 @@ h1.sec,h2.sec{font-size:var(--t-xl);letter-spacing:.01em}
 .pgap.tight{color:var(--ochre)}
 .pgap.clash{color:#c4372d;border-left:2px solid #c4372d;font-weight:600}
 .pgap.clash span::before{content:"⚠ "}
+/* 加入排片之前的冲突预警（场次备注位置的一行字） */
+.pre-warn{display:block;margin:4px 0 0;font-size:var(--t-xs);line-height:1.45;font-weight:600}
+.pre-warn.tight{color:var(--ochre)}
+.pre-warn.clash{color:var(--bad-fg,#c4372d)}
+.pre-warn.clash::before{content:"⚠ "}
+.vb-nm .pre-warn{margin-top:3px}
 
 /* export & share */
 .shared-banner{border-radius:var(--r-m);background:var(--fg);color:var(--bg);padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -1891,3 +1897,14 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 /* 启动占位与兜底（2026-11-29，index.html 的 #boot-wait） */
 .boot-wait{margin:0;padding:56px 16px;text-align:center;color:var(--muted);font-size:var(--t-s)}
 .boot-fail .primary-button{margin-top:16px}
+
+/* 推文链接工具页 #links（2026-11-30） */
+.plk .plk-q{width:100%;margin:4px 0 14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:16px}
+.plk-prog{border-top:1px solid var(--line);padding:10px 0}
+.plk-prog summary{cursor:pointer;font-weight:700;font-size:var(--t-m)}
+.plk-prog summary small{font-weight:400;color:var(--muted);font-size:var(--t-xs)}
+.plk-list{list-style:none;margin:8px 0 0;padding:0}
+.plk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.plk-row:last-child{border-bottom:0}
+.plk-n{min-width:0}.plk-n b{display:block;font-size:var(--t-s)}.plk-n small{color:var(--muted);font-size:var(--t-xs)}
+.plk-a{display:flex;gap:6px;flex-shrink:0}

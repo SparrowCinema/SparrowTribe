@@ -217,4 +217,26 @@ assert.deepStrictEqual(cl.want, { a: { t: 100, p: 1 }, b: { t: 100 }, c: { t: 10
 const mg = PS.merge({ v: 1, want: { a: { t: 100, p: 1 }, c: { t: 200, p: 3 } } }, { v: 1, want: { a: { t: 200 }, c: { t: 100, p: 1 } } });
 assert.deepStrictEqual(mg.want, { a: { t: 200 }, c: { t: 200, p: 3 } });
 
+// 4j. 加入排片之前的冲突预警（preAddCheck / preAddText）
+{
+  const t = s => s.cn || F[s.id].cn;
+  const ex = [{ d: '11/21', t: '14:00', id: 'b', v: 'v1', h: 'h1' }]; // B 14:00–15:50 同影院
+  const ov = P.preAddCheck({ d: '11/21', t: '15:20', id: 'c', v: 'v1', h: 'h2' }, ex, ctx);
+  assert.strictEqual(ov.level, 'overlap'); assert.strictEqual(ov.min, 30);
+  assert.strictEqual(P.preAddText(ov, { title: t }), '与《电影B》重叠 30 分钟');
+  assert.strictEqual(P.preAddText(ov, { en: true, title: t }), 'Overlaps “电影B” by 30 min');
+  const tightSame = P.preAddCheck({ d: '11/21', t: '15:55', id: 'c', v: 'v1', h: 'h2' }, ex, ctx);
+  assert.strictEqual(tightSame.level, 'tight'); assert.strictEqual(tightSame.gap, 5); assert.strictEqual(tightSame.need, 10);
+  assert.ok(P.preAddText(tightSame, { title: t }).includes('换厅约需 10 分钟'));
+  assert.strictEqual(P.preAddCheck({ d: '11/21', t: '16:05', id: 'c', v: 'v1', h: 'h2' }, ex, ctx), null, 'same cinema 15 min gap is enough');
+  const before = P.preAddCheck({ d: '11/21', t: '12:00', id: 'c', v: 'v1', h: 'h2' }, ex, ctx); // C 12:00–13:30，离 B 开场 30 分钟，同影院够
+  assert.strictEqual(before, null);
+  assert.strictEqual(P.preAddCheck({ d: '11/21', t: '14:00', id: 'b', v: 'v1', h: 'h1' }, ex, ctx), null, 'already picked show is skipped');
+  assert.strictEqual(P.preAddCheck({ d: '11/22', t: '14:00', id: 'c', v: 'v1', h: 'h1' }, ex, ctx), null, 'other day');
+  const city = P.preAddCheck({ d: '11/21', t: '17:00', id: 'c', v: 'v3', h: 'h1' }, ex, ctx);
+  assert.strictEqual(city.level, 'city');
+  const pastCtx = Object.assign({}, ctx, { isPast: () => true });
+  assert.strictEqual(P.preAddCheck({ d: '11/21', t: '15:20', id: 'c', v: 'v1', h: 'h2' }, ex, pastCtx), null, 'ended shows ignored');
+}
+
 console.log('PASS: planner & tz — ' + geoVenues.length + ' venues with geo, multi-TZ/DST, Q&A 30-min transfer, conflict swaps, smart want-list suggestion, must/maybe/whatever tiers & trade-offs.');

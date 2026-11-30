@@ -117,6 +117,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 共有模块：`shared/tz.js`（多时区场次时间、红线、日历 `VTIMEZONE` 与订阅提醒时区，由 `node tools/build-fallback.js` 复制到 `miniprogram/utils/tz.js` 与 `cloudfunctions/remind/tz.js`）与 `shared/planner.js`（转场估算、映后 30 分钟提醒、地图链接、冲突一键换场、基于「想看」清单的智能排片建议，复制到 `miniprogram/utils/planner.js`）。测试在 `tools/check-planner-tz.js`（随 `check-companion.js` 运行）。
 - 有 `geo` 的影院：网页与小程序的影片页场次旁出现「📍 地图」，个人排片页转场行出现「地图 ›」（小程序调 `wx.openLocation`，网页按大陆/海外自动打开高德或 Google Maps）。
 - 个人排片里相邻两场之间的转场行：同影院约 10 分钟（换厅/取票）；跨影院按直线距离 ×1.35 估算地铁与打车用时，无坐标按 30–45 分钟；跨城市提示无法衔接。含映后活动（`映后活动 · ` 或 `qaStart`/`qaEnd`）的场次会把约 30 分钟映后纳入提醒，若留步映后会导致换场偏紧或冲突会明确标橙提醒。
+- 加入排片之前的冲突预警（2026-11-30）：还没加入、未散场的场次，如果和已选场次时间重叠（容忍 2 分钟）、当天跨城市，或相邻两场间隔不够转场（同上，同影院约 10 分钟、跨影院按距离估算），在场次备注位置显示一行「与《XX》重叠 30 分钟」/「距《XX》散场只有 15 分钟，赶场约需 40 分钟」（红色为冲突，橙色为偏紧）。规则 `shared/planner.js` 的 `preAddCheck` / `preAddText`（测试在 `tools/check-planner-tz.js` 4j）。网站：影片页场次、排片清单视图、影院地图的影院排片（`preWarnHTML`，`js/plan.js`）；甘特图色块放不下，改在加入后的轻提示里带上同一句（`js/share-export.js`）。小程序：`utils/util.js` 的 `showView` 统一算出 `warn` / `warnLv`，影片页、排片清单、影院地图三处模板显示（`.prewarn`，`app.wxss`），需上传小程序新版本。
 - 冲突一键换场与想看一键排片：个人排片出现时间冲突时，冲突卡片内给出同片无冲突替代场次的一键换场按钮；点「✦ 想看一键排片」可基于「想看」清单在不改动已有排片的前提下给出可勾选的无冲突排片建议。
 
 ## 影院地图与交通：地图固定、点影院看排片（2026-11-26，网站与小程序同步）
@@ -359,7 +360,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
   | `js/router.js` | 路由、数据加载与自动更新、定位、启动（必须最后加载） |
 
 - 这些都是普通脚本（不是 ES module），共用全局作用域，和拆分前的单文件一样；拆分只是按原顺序切开，没有改写或调换代码。**顶层立即执行的代码不能调用排在后面文件里才定义的函数**（单文件里函数声明会提升，拆开后不会）；放在事件回调、`boot()` 里调用不受影响。新功能放进对应文件，跨端共用的纯逻辑继续放 `shared/`。
-- 部署时 `node tools/build-assets.js` 按同样顺序把 `js/*.js` 合并成一个 `app.js`（生成物，已在 `.gitignore`，不要提交），并把 `index.html` 的这一段换成 `<script src="app.js?v=内容哈希">`；`app.css` 也加哈希。service worker 对带哈希的文件缓存优先，本地预览逐个加载 `js/*.js` 时网络优先，所以改脚本**不需要**升级 `sw.js` 的缓存名。部署时 `build-assets.js` 还会把代码哈希写进 `sw.js` 的 `BUILD`：代码一变 `sw.js` 就变，已装到桌面的 App（iOS 常从后台恢复、不重新打开页面）切回前台时会装上新 service worker 并自动刷新（`js/install.js` 的 `controllerchange`），不会一直跑旧代码（2026-11-26：桌面 App 里影院地图修复不生效就是这个原因）。
+- 部署时 `node tools/build-assets.js` 按同样顺序把 `js/*.js` 合并成一个 `app.js`（生成物，已在 `.gitignore`，不要提交），并把 `index.html` 的这一段换成 `<script src="app.js?v=内容哈希">`；`app.css` 也加哈希。service worker 对带哈希的文件缓存优先，本地预览逐个加载 `js/*.js` 时网络优先，所以改脚本**不需要**升级 `sw.js` 的缓存名。部署时 `build-assets.js` 还会把代码哈希写进 `sw.js` 的 `BUILD`：代码一变 `sw.js` 就变，已装到桌面的 App（iOS 常从后台恢复、不重新打开页面）会装上新 service worker，并在页面切到后台时（或后台冻结没刷成、下次切回前台时）自动刷新（`js/install.js` 的 `controllerchange` + `visibilitychange`），不会一直跑旧代码（2026-11-26：桌面 App 里影院地图修复不生效就是这个原因）。**不要改回新 service worker 一接管就 `location.reload()`**：用户刚打开或正在点的时候会突然整页重载、再等一遍「正在载入排片」（2026-11-30 修复）。
 - 检查脚本需要「整页源码」时用 `require('./web-source').read()`（把 `app.css` 和全部 `js/*.js` 按原位置内嵌回 `index.html`），只要主脚本用 `appJS()`。新写检查脚本时不要直接读某一个 js 文件找函数。
 - 本文档其他小节里说的「`index.html` / `app.js` 里的某函数」，现在在对应的 `js/*.js` 里（可用编辑器全局搜索函数名）。
 
@@ -619,4 +620,10 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **链接失效**：`#film-<id>` / `#prog-<id>` 找不到时显示「找不到这部影片 / 这个专题」（`notFoundPage`），不再悄悄跳到片目或排片。站点根目录 `404.html` 处理 GitHub Pages 找不到的文件（已下架影片的独立页、旧分享页），并给出「在网站里查找这部影片」的链接。
 - **页面标题**：每个页面的主标题用 `<h1 class="sec">`（样式与原来的 `h2.sec` 相同），一页只放一个 `h1`。
 - **外链海报容错**：`tools/localize-posters.py` 从外站下载失败时，先从线上 `https://sparrowcinema.org/posters/x-<id>.jpg` 取回上次部署的同一张。
+- **启动数据并行下载（2026-11-30）**：`loadData` 首次启动时 `version.json`、`catalog.json`、`cities.json`、`lite.json`、`changes.json` 同时请求（`prefetch`），不再一个接一个等往返；后台自动更新仍先只读 `version.json`，版本变了再同时取其余文件。实测服务器每个请求慢 3 秒时，首次打开从约 18 秒降到约 6 秒。
+- **网络慢时先用缓存（2026-11-30，`sw.js`）**：页面和 `data/` 下的 JSON 仍是网络优先，但页面超过 `SLOW_NAV_MS`（2 秒）、数据超过 `SLOW_DATA_MS`（1.5 秒）还没回来且有上次缓存时，先用缓存画出页面；网络请求在后台继续完成并更新缓存，`boot()` 8 秒后再核对一次版本（`refreshProgrammeData`），有新排片自动更新。实测服务器慢 3 秒时，回访打开从约 18 秒降到约 4 秒。部署后带哈希的 `app.js` / `app.css` 仍是缓存优先，不受影响。
 - **PR 检查**：`.github/workflows/pr-checks.yml` 在 PR 上运行与部署相同的四个检查脚本和 JS 语法检查，合并前就能看到是否会让部署失败。
+
+## 推文链接（2026-11-30，网站工具页）
+
+- 网站 `#links`（不在导航里，直接打开 `https://sparrowcinema.org/#links`）：按专题列出每个专题和每部影片的「小程序路径」（`pages/programme/programme?id=…` / `pages/film/film?id=…`，公众号插入小程序时填页面路径）和「网页链接」（`/?go=prog-…` / `/?go=film-…`，有些 App 会去掉 `#` 后面的部分，`?go=` 由 `index.html` 换回 `#…`），点按钮即复制。可搜片名、导演或专题。代码 `js/programmes.js` 的 `linksPage`，样式 `.plk-*`（注意 `.lk-*` 是顶栏品牌标志在用的类名）。

@@ -284,7 +284,7 @@ function vbRowHTML(s,pid){
   const aud=SS?SS.audienceType(s,f):"public",audLbl=(aud==="industry"||aud==="press")?SS.audienceLabel(aud,LANG==="en"):"",acc=SS?SS.accessList(s,f,VN[s.v]):[];
   const end=f.minTbd?"":fmt(toMin(s.t)+durationOf(s)),hall=hallOf(s)?.name||s.h;
   const tags=(EV_RE.test(note)?`<em class="ev-tag">${esc(tr("映后活动"))}</em>`:"")+(subOf(note)?`<em class="ev-tag sub-tag">${esc(tr("字幕机"))}</em>`:"")+(audLbl?`<em class="aud-tag">${esc(audLbl)}</em>`:"")+(acc.length?`<em class="acc-pill" title="${esc(acc.map(tr).join(" · "))}">${esc(tr("无障碍"))}</em>`:"");
-  return `<div class="vb-row${gone?" past":""}"><button type="button" class="vb-go" data-film="${esc(s.id)}"><span class="vb-tm"><b>${s.t}</b>${end?`<small>${end}</small>`:""}</span><span class="vb-bar fc" style="--h:${fhue(s.id)}"></span><span class="vb-nm"><b>${esc(vbTitle(f,pid))}${editionHTML(f)}</b><small><span class="hall-tag">${esc(hall)}</span>${tags}</small></span></button>${gone?"":planToggleHTML(s)}</div>`;
+  return `<div class="vb-row${gone?" past":""}"><button type="button" class="vb-go" data-film="${esc(s.id)}"><span class="vb-tm"><b>${s.t}</b>${end?`<small>${end}</small>`:""}</span><span class="vb-bar fc" style="--h:${fhue(s.id)}"></span><span class="vb-nm"><b>${esc(vbTitle(f,pid))}${editionHTML(f)}</b><small><span class="hall-tag">${esc(hall)}</span>${tags}</small>${gone?"":preWarnHTML(s,"small")}</span></button>${gone?"":planToggleHTML(s)}</div>`;
 }
 // 一家影院的影片与排片（只显示即将放映和正在放映的）：海报条（点海报只看这部，再点取消）、日期条、待映场次（按日期分组，可加入排片）
 function venueBoardHTML(pid,vid){
@@ -440,3 +440,29 @@ function about(){
     <p>从伯格曼的公路回忆到塔可夫斯基的末日祈祷，从费穆的城墙到徐克的江湖，十七部作品横跨 1947 至 2025 年，排在同一块银幕上，恰好是一份关于“风格”的地图。</p>
     <p class="src">后续场次公布后将补充至排片表。</p></section>`;
 }
+
+/* 推文链接（2026-11-30）：不在导航里出现的工具页 #links，给写公众号 / 小红书时取每个专题、每部影片的直达链接。
+   网页链接用 ?go=（有些 App 会去掉 # 后面的部分，?go= 在 index.html 里换回 #film-… / #prog-…）；
+   小程序路径填在公众号「插入小程序」的页面路径里，打开就是这部片 / 这个专题（小程序 film / programme 页按 id 打开）。 */
+let linksQ="";
+function linksURL(h){return location.origin+"/?go="+encodeURIComponent(h);}
+function linksRowHTML(name,sub,web,mp){
+  return `<li class="plk-row"><div class="plk-n"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><div class="plk-a"><button type="button" class="ps-btn" data-copy="${esc(mp)}">${esc(tr("小程序路径"))}</button><button type="button" class="ps-btn" data-copy="${esc(web)}">${esc(tr("网页链接"))}</button></div></li>`;
+}
+function linksPage(){
+  const q=linksQ.trim().toLowerCase(),ord={live:0,soon:1,ended:2};
+  const progs=[...PROGRAMMES].sort((a,b)=>ord[progStatus(a)]-ord[progStatus(b)]);
+  const firstMs=(f,pid)=>{const xs=SH.filter(s=>s.id===f.id&&s.p===pid);const up=xs.filter(s=>!isPast(s));const pick=(up.length?up:xs).map(s=>showDate(s).getTime());return pick.length?(up.length?0:1e15)+Math.min(...pick):2e15;};
+  const body=progs.map((p,i)=>{
+    const films=FILMS.filter(f=>filmProgsOf(f).some(x=>x.p&&x.p.id===p.id)).sort((a,b)=>firstMs(a,p.id)-firstMs(b,p.id));
+    const hit=f=>!q||[f.cn,f.o,f.en,f.id,f.dir].filter(Boolean).join(" ").toLowerCase().includes(q);
+    const shown=films.filter(hit),progHit=!q||[p.name,p.id].join(" ").toLowerCase().includes(q);
+    if(q&&!progHit&&!shown.length)return "";
+    const st=progStatus(p),stTxt=st==="live"?tr("进行中"):st==="soon"?tr("即将开始"):tr("已结束");
+    const rows=linksRowHTML(p.name,tr("专题")+" · "+stTxt,linksURL("prog-"+p.id),"pages/programme/programme?id="+p.id)+
+      (progHit&&q?films:shown).map(f=>linksRowHTML(f.cn+(f.version?" "+f.version:""),[f.o&&f.o!==f.cn?f.o:"",f.y].filter(Boolean).join(" · "),linksURL("film-"+f.id),"pages/film/film?id="+f.id)).join("");
+    return `<details class="plk-prog"${q||(i<2&&st!=="ended")?" open":""}><summary>${esc(p.name)} <small>${films.length} ${esc(tr("部"))}</small></summary><ul class="plk-list">${rows}</ul></details>`;
+  }).join("");
+  main.innerHTML=`<section class="view gut plk"><h1 class="sec">${esc(tr("推文链接"))}</h1><p class="sub">${esc(tr("写公众号时，在「插入小程序」的页面路径里粘贴小程序路径；小红书简介、阅读原文等用网页链接。打开就是这部影片或这个专题。"))}</p><input class="plk-q" type="search" id="plk-q" value="${esc(linksQ)}" placeholder="${esc(tr("搜索片名、导演或专题"))}" autocomplete="off">${body||`<p class="sub">${esc(tr("没有匹配的影片或专题"))}</p>`}</section>`;
+}
+document.addEventListener("input",e=>{if(e.target.id!=="plk-q")return;linksQ=e.target.value;const pos=e.target.selectionStart;linksPage();const i=document.getElementById("plk-q");if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch{}}});
