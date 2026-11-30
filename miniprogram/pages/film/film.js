@@ -112,7 +112,7 @@ Page({
     const hintOf = (pl, lb, h) => t([pl ? pl + '扫码' + (lb || '购票') : '', (h || '').replace(/^淘票票扫码购票\s*[·・]?\s*/, '')].filter(Boolean).join(' · '));
     // 去重只看文件路径（2026-11-24）：影片自带的码由 getData 拼地址、专题的码在这里拼，换域名期间两边站点前缀可能不同（旧 github.io / 新 sparrowcinema.org），同一张码会显示两次
     const tkKey = u => String(u).replace(/^https?:\/\/[^/]+\/(SparrowTribe\/)?/i, '').replace(/[?#].*$/, '');
-    const addTk = (url, pl, lb, h, p) => { if (!url || seenTk[tkKey(url)]) return; seenTk[tkKey(url)] = 1; tks.push({ url, hint: hintOf(pl, lb, h), label: t(lb || '购票'), prog: p ? p.name : '' }); };
+    const addTk = (url, pl, lb, h, p, sl, jl) => { if (!url || seenTk[tkKey(url)]) return; seenTk[tkKey(url)] = 1; tks.push({ url, hint: hintOf(pl, lb, h), label: t(lb || '购票'), prog: p ? p.name : '', shortLink: sl || '', jumpLabel: jl ? t(jl) : '' }); };
     // 专题已结束 / 影片已下映 / 全部场次已放映后，不再显示购票码（待排片的保留）
     const progEnded = p => !!p && U.progInfo(p, data, idx).status === 'ended';
     // 按专题分开算（与网站 ticketLive 相同）：影展专题里本片在该专题还有未散场场次、或场次未公布时显示，全部放完隐藏，加场后自动恢复；院线专题看本片全部场次
@@ -120,7 +120,7 @@ Page({
     const filmLive = tkLive(idx.progOf(f));
     if (filmLive) addTk(U.ticket(f), f.ticketPlatform, f.ticketLabel, f.ticketHint, idx.progOf(f));
     (f.tickets || []).forEach(x => { const pp = (idx.progsOf(f).find(y => y.p && y.p.id === x.prog) || {}).p; if (pp && x.ticket && tkLive(pp)) addTk(/^https?:|^\//.test(x.ticket) ? x.ticket : SITE + x.ticket, x.ticketPlatform, x.ticketLabel, x.ticketHint, pp); }); // 同一部影片在其他专题另有报名码（与网站 ticketsOf 一致）
-    if (!f.ev) idx.progsOf(f).forEach(x => { if (x.p.ticket && tkLive(x.p) && !(f.hideProgTickets || []).includes(x.p.id)) addTk(/^https?:|^\//.test(x.p.ticket) ? x.p.ticket : SITE + x.p.ticket, x.p.ticketPlatform, '', x.p.ticketHint, x.p); });
+    if (!f.ev) idx.progsOf(f).forEach(x => { if (x.p.ticket && tkLive(x.p) && !(f.hideProgTickets || []).includes(x.p.id)) addTk(/^https?:|^\//.test(x.p.ticket) ? x.p.ticket : SITE + x.p.ticket, x.p.ticketPlatform, '', x.p.ticketHint, x.p, x.p.ticketShortLink, x.p.ticketLabel); });
     if (tks.length < 2) tks.forEach(x => { x.prog = ''; });
     this.setData({
       tickets: tks,
@@ -325,7 +325,15 @@ Page({
       fail: (err) => { if (!/cancel/.test(err.errMsg || '')) wx.showToast({ title: t('未能加入日历'), icon: 'none' }); }
     });
   },
-  previewTicket(e) { const k = (e && e.currentTarget.dataset.k) || 0, x = (this.data.tickets || [])[k], u = x ? x.url : (this.data.f && this.data.f.ticket); if (u) wx.previewImage({ urls: [u], current: u }); },
+  previewTicket(e) {
+    const k = (e && e.currentTarget.dataset.k) || 0, x = (this.data.tickets || [])[k], u = x ? x.url : (this.data.f && this.data.f.ticket);
+    const prev = () => { if (u) wx.previewImage({ urls: [u], current: u }); };
+    if (x && x.shortLink && typeof wx.navigateToMiniProgram === 'function') {
+      wx.navigateToMiniProgram({ shortLink: x.shortLink, fail: err => { if (!/cancel/i.test((err && err.errMsg) || '')) prev(); } });
+      return;
+    }
+    prev();
+  },
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
