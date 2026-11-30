@@ -1211,10 +1211,6 @@
         "the-way-elsewhere-2026": "希腊电影特别展映",
         "north-an-epic-journey-of-friendship-2025": "挪威电影特别展映",
         "titina-2022": "挪威电影特别展映",
-        "dunder-2016": "挪威电影特别展映",
-        "maybe-elephants-2024": "挪威电影特别展映",
-        "noras-ark-2026": "挪威电影特别展映",
-        "the-danish-poet-2006": "挪威电影特别展映",
         "ky-nam-inn": "东盟电影特别展映",
         "the-fox-king-2025": "东盟电影特别展映",
         "gr26-036": "东盟电影特别展映",
@@ -1245,7 +1241,12 @@
         "the-peril-at-pincer-point-2026": "全岛嘉年华：我与电影的一切",
         "this-is-not-a-french-film-2026": "全岛嘉年华：我与电影的一切",
         "hn26-ostlund-bank-involuntary": "焦点影人",
-        "hn26-ostlund-6882-guitar": "焦点影人"
+        "hn26-ostlund-6882-guitar": "焦点影人",
+        "gh63-050": "天涯海角",
+        "wtm26-west-chamber": "特别展映",
+        "hn26-norway-animated-shorts": "挪威电影特别展映",
+        "hn26-god-skin": "东盟电影特别展映",
+        "hn26-slow-road-to-hainan": "特别展映"
       },
       "sectionNotes": {
         "天涯海角": {
@@ -1306,7 +1307,8 @@
         "gh63-116": "当地最孤单的男人",
         "gh63-104": "悲伤女孩",
         "gh63-082": "眩晕",
-        "gr26-067": "牢笼鬼魂"
+        "gr26-067": "牢笼鬼魂",
+        "gh63-050": "峡湾"
       },
       "extraSections": {
         "香港国际电影节特别展映": [

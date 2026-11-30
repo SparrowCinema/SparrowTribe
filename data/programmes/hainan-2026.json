@@ -5459,164 +5459,140 @@
       "poster": "posters/titina-2022.jpg"
     },
     {
-      "id": "dunder-2016",
-      "cn": "峻达岭的小怪物",
-      "o": "Dunder",
-      "en": "Dunder",
-      "y": 2016,
-      "c": "挪威",
-      "min": 10,
+      "id": "hn26-norway-animated-shorts",
+      "cn": "挪威动画短片合辑",
+      "o": "Norwegian Animated Shorts",
+      "en": "Norwegian Animated Shorts",
+      "y": 2026,
+      "min": 61,
+      "c": "挪威 / 克罗地亚 / 加拿大",
       "reg": "eu",
-      "dir": "安德烈·斯坎德森",
-      "dirO": "Endre Skandfer",
-      "dirLife": "1976– · 挪威",
-      "r": [
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "syn": "改编自挪威人气儿童绘本「峻达岭的小怪物」系列，讲述雪地里一场由嫉妒与淘气引发的友谊考验。\n\n小怪物布尔德原本正与最好的朋友莫迪卡在雪中打雪仗，却被爱安静玩耍的莱克斯抢走了同伴的注意力。心生沮丧与醋意的布尔德一心想把莫迪卡赢回来，于是策划了一场调皮捣蛋的恶作剧——没想到很快玩过了头，也让他学会了什么是真正的分享与友谊。",
-      "writers": [
-        "恩德雷·伦德·埃里克森"
-      ],
-      "cast": [
-        "拉斯穆斯·阿贝尔森",
-        "佩德·芬德鲁德·斯科格旺",
-        "艾芙琳·文耶·恩伯兰"
-      ],
+      "dir": "安德烈·斯坎德森 / 恩德雷·伦德·埃里克森 / 伊萨克·耶特森 / 托里尔·科夫",
+      "dirO": "Endre Skandfer / Endre Lund Eriksen / Isak Gjertsen / Torill Kove",
+      "syn": "合辑放映，共 4 部短片，总片长 61 分钟。依序为：《峻达岭的小怪物》、《诺亚方舟》、《丹麦诗人》、《也许是大象》。",
+      "writers": [],
+      "cast": [],
       "genre": [
-        "动画",
         "短片",
-        "家庭"
+        "动画"
       ],
-      "language": "无对白",
+      "language": "无对白 / 挪威语 / 英语",
       "honors": [
-        "入选｜2016 第26届特罗姆瑟国际电影节",
-        "入选｜2017 布拉格国际短片电影节",
         "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
       ],
+      "parts": [
+        {
+          "cn": "峻达岭的小怪物",
+          "en": "Dunder",
+          "y": 2016,
+          "c": "挪威",
+          "min": 10,
+          "dir": "安德烈·斯坎德森",
+          "dirO": "Endre Skandfer",
+          "syn": "改编自挪威人气儿童绘本「峻达岭的小怪物」系列，讲述雪地里一场由嫉妒与淘气引发的友谊考验。\n\n小怪物布尔德原本正与最好的朋友莫迪卡在雪中打雪仗，却被爱安静玩耍的莱克斯抢走了同伴的注意力。心生沮丧与醋意的布尔德一心想把莫迪卡赢回来，于是策划了一场调皮捣蛋的恶作剧——没想到很快玩过了头，也让他学会了什么是真正的分享与友谊。",
+          "synEn": "Adapted from the beloved Norwegian Dunderly picture-book universe, this playful animated short follows a snowy test of friendship among mischievous forest monsters.\n\nWhen Bulder’s snowball fight with best friend Modika is interrupted by quiet newcomer Lex, a jealous Bulder hatches a cheeky prank to win Modika back—only for his plan to go a little too far.",
+          "honors": [
+            "入选｜2016 第26届特罗姆瑟国际电影节",
+            "入选｜2017 布拉格国际短片电影节",
+            "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
+          ],
+          "poster": "posters/dunder-2016.jpg",
+          "bio": "安德烈·斯坎德森（Endre Skandfer）是挪威资深动画导演、艺术总监与插画家，在动画行业深耕逾十五年，曾效力于Qvisten Animation、Storm Studios及Mikrofilm等挪威顶级动画公司，后与作家恩德雷·伦德·埃里克森在特罗姆瑟共同创立Fabelfjord工作室，代表作包括《峻达岭的小怪物》、剧集《Kutoppen》及2025年获TIFF Junior观众奖的长片《不会游泳的海蛇鲁芬》。",
+          "bioEn": "Endre Skandfer is a veteran Norwegian animation director, art director and illustrator with over fifteen years across major studios including Qvisten Animation, Storm Studios and Mikrofilm. Co-founder of Tromsø studio Fabelfjord with author Endre Lund Eriksen, he directed shorts Dunder and Rudy and the Lightning Monster as well as the 2025 feature Ruffen.",
+          "links": {
+            "imdb": "tt6180062",
+            "lb": "dunder"
+          }
+        },
+        {
+          "cn": "诺亚方舟",
+          "en": "Nora's Ark",
+          "y": 2026,
+          "c": "挪威 / 克罗地亚",
+          "min": 20,
+          "dir": "恩德雷·伦德·埃里克森 / 伊萨克·耶特森",
+          "dirO": "Endre Lund Eriksen / Isak Gjertsen",
+          "syn": "十岁女孩诺拉有一位不同寻常的挚友——甲虫比利。当气候变化引发的洪水步步逼近村庄，父亲忙着把动物送上大船，却嫌昆虫是会带来疾病的害虫而坚决拒之门外。\n\n为了拯救比利和村里所有渺小却不可或缺的昆虫，诺拉决定秘密打造属于自己的小船「诺拉方舟」。在洪水与风暴中，执拗的父女陷入正面冲突，既考验着两代人的理解，也关乎整座微小生态系统的存亡。",
+          "synEn": "Ten-year-old Nora has an unusual best friend: Billy the beetle. When climate-driven flooding threatens her village and her father loads his ark with animals, he refuses to let insects aboard, dismissing them as pests.\n\nDetermined to rescue Billy and every tiny creature her father leaves behind, Nora builds her own vessel—sparking a clash with her stubborn dad that puts both their bond and a fragile miniature ecosystem at stake.",
+          "honors": [
+            "入围｜2026 第36届特罗姆瑟国际电影节 · 北方影像单元特罗姆瑟棕榈奖",
+            "入选｜2026 克里斯蒂安桑国际儿童电影节",
+            "入选｜2026 意大利吉福尼电影节（国际首映）",
+            "入选｜2026 弗雷德里克斯塔动画节",
+            "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映（中国首映）"
+          ],
+          "poster": "posters/noras-ark-2026.jpg",
+          "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺亚方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺亚方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
+          "bioEn": "Endre Lund Eriksen (born 1977) is an acclaimed Norwegian children's author, screenwriter and co-founder of Tromsø studio Fabelfjord, known for beloved books including Pitbull-Terje and the Dunderly series. Co-director Isak Gjertsen is a rising Norwegian animator; together they bring Eriksen's illustrated story Noras Ark to the screen.",
+          "links": {
+            "lb": "noras-ark"
+          }
+        },
+        {
+          "cn": "丹麦诗人",
+          "en": "The Danish Poet",
+          "y": 2006,
+          "c": "挪威 / 加拿大",
+          "min": 15,
+          "dir": "托里尔·科夫",
+          "dirO": "Torill Kove",
+          "syn": "一位陷入创作瓶颈的年轻丹麦诗人凯斯珀听从心理医生建议，远赴挪威寻找仰慕已久的诺贝尔文学奖得主西格丽德·温塞特，却在阴雨连绵的挪威乡村意外邂逅了农家姑娘英格堡。\n\n一只暴躁的看门狗、一场迟来的大雨、一把没来得及修的剪刀、一封被粗心邮递员遗落的信……旁白娓娓追问：究竟是多少个看似微不足道的阴差阳错，才最终促成了外祖父母的相遇，也让「我」得以降生于世？",
+          "synEn": "Suffering from writer’s block, young Danish poet Kasper travels to Norway to meet his literary idol, Nobel laureate Sigrid Undset, only to encounter a farmer’s daughter named Ingeborg on a rain-soaked hillside.\n\nNarrated by Liv Ullmann, the film traces how an unruly dog, a misplaced letter, a broken thumb and a string of tiny coincidences conspire across generations to bring the narrator’s own parents together.",
+          "honors": [
+            "获奖｜2007 第79届奥斯卡金像奖 · 最佳动画短片",
+            "获奖｜2007 第27届加拿大吉尼奖 · 最佳动画短片",
+            "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
+          ],
+          "poster": "posters/the-danish-poet-2006.jpg",
+          "bio": "托里尔·科夫（Torill Kove，1958–）出生于挪威哈马尔，1982年移居加拿大蒙特利尔并在康考迪亚大学学习动画。作为加拿大国家电影局与挪威Mikrofilm工作室的长期合作导演，她以淡雅灵动的手绘水彩线条和机智温暖的私密叙事闻名全球，凭借《丹麦诗人》摘得第79届奥斯卡最佳动画短片奖，并另有两部作品获奥斯卡提名。",
+          "bioEn": "Torill Kove (born 1958 in Hamar, Norway) moved to Montreal in 1982 and studied animation at Concordia University. Across a celebrated career with the NFB and Oslo's Mikrofilm, she has earned three Academy Award nominations and won the Oscar for The Danish Poet.",
+          "links": {
+            "imdb": "tt0933357",
+            "lb": "the-danish-poet",
+            "douban": "1963066",
+            "rt": "the-danish-poet"
+          }
+        },
+        {
+          "cn": "也许是大象",
+          "en": "Maybe Elephants",
+          "y": 2024,
+          "c": "挪威 / 加拿大",
+          "min": 17,
+          "dir": "托里尔·科夫",
+          "dirO": "Torill Kove",
+          "syn": "二十世纪七十年代，三个叛逆的青春期女儿、一个心怀躁动的母亲与一个整日和土豆打交道的父亲，举家从挪威迁往繁华陌生的肯尼亚内罗毕——也许，还有几头大象。\n\n奥斯卡获奖动画导演托里尔·科夫以温柔幽默的自传式笔触，回望自己少女时期随家庭远赴东非的奇异岁月。色彩明快的二维手绘在记忆的真假虚实之间自由流动，勾勒出一位渴望突破主妇宿命的母亲，以及一个家庭在异国阳光下悄然发生的不可逆转的变化。",
+          "synEn": "In the 1970s, three rebellious teenage daughters, a restless mother, a father struggling with potatoes—and maybe a few elephants—relocate from Norway to bustling Nairobi, changing their family forever.\n\nAcademy Award winner Torill Kove reflects on her own adolescence in Kenya with buoyant 2D animation and wry narration, capturing a mother’s yearning for freedom and the unreliable glow of family memory.",
+          "honors": [
+            "入围｜2024 第48届安纳西国际动画电影节 · 短片官方竞赛单元",
+            "获奖｜2024 温哥华火花动画节（Spark Animation）· 加拿大影片奖",
+            "入围｜第97届奥斯卡金像奖 · 最佳动画短片初选长名单",
+            "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
+          ],
+          "poster": "posters/maybe-elephants-2024.jpg",
+          "bio": "托里尔·科夫（Torill Kove，1958–）生于挪威哈马尔、定居加拿大蒙特利尔，是享誉国际的挪威-加拿大手绘动画作者。她先后凭借《祖母熨烫国王的衬衫》（1999）、《我和我的莫顿自行车》（2014）与《丹麦诗人》（2006）三度获得奥斯卡最佳动画短片提名，并以《丹麦诗人》斩获第79届奥斯卡金像奖。她的作品以灵动简洁的二维线条、亲切幽默的自传旁白与真挚家庭情感独树一帜。",
+          "bioEn": "Torill Kove (born 1958 in Hamar, Norway; based in Montreal) is a three-time Oscar-nominated Norwegian-Canadian animator who won the 79th Academy Award for Best Animated Short Film for The Danish Poet (2006), alongside acclaimed shorts My Grandmother Ironed the King's Shirts and Me and My Moulton.",
+          "links": {
+            "imdb": "tt32601294",
+            "lb": "maybe-elephants",
+            "douban": "36847474"
+          }
+        }
+      ],
       "section": "挪威电影特别展映",
-      "highlights": [
-        "由挪威北部特罗姆瑟独立动画工作室Fabelfjord出品，导演安德烈·斯坎德森与知名儿童文学作家恩德雷·伦德·埃里克森联合将两人大受欢迎的《峻达岭》绘本宇宙搬上银幕。",
-        "融合挪威传统童书插画质感与精致三维光影，以极富亲和力的怪物造型温柔探讨儿童友谊中的嫉妒、孤独与接纳。",
-        "入选意大利吉福尼国际电影节（Giffoni）等多项世界知名青少年与动画影展，堪称挪威当代全龄动画短片的口碑代表。"
-      ],
-      "st": "《峻达岭的小怪物》（Dunder）由位于挪威北极圈名城特罗姆瑟的独立动画厂牌Fabelfjord制作，梅蕾特·科斯贝格制片，是导演安德烈·斯坎德森与编剧恩德雷·伦德·埃里克森这对长期搭档将双方合著的畅销儿童绘本系列《峻达岭》（Dunderly）首次改编为银幕动画的作品。斯坎德森早年曾为《峻达岭》系列童书与畅销漫画《Krügher & Krogh》担任插画与主创，此次亲手把平面书页里的毛绒怪物森林转化为充满触感的立体动画世界。\n\n影片跳脱了说教式童话套路，以轻巧细腻的喜剧节奏刻画小怪物布尔登在好友交到新朋友后滋生的醋意与失落，让孩子与成年观众都能感同身受。短片于2016年面世后巡展全球，入选享有盛誉的意大利吉福尼国际电影节等重要青少年影展。",
-      "bio": "安德烈·斯坎德森（Endre Skandfer）是挪威资深动画导演、艺术总监与插画家，在动画行业深耕逾十五年，曾效力于Qvisten Animation、Storm Studios及Mikrofilm等挪威顶级动画公司，后与作家恩德雷·伦德·埃里克森在特罗姆瑟共同创立Fabelfjord工作室，代表作包括《峻达岭的小怪物》、剧集《Kutoppen》及2025年获TIFF Junior观众奖的长片《不会游泳的海蛇鲁芬》。",
-      "warnings": [],
-      "contentReview": {
-        "status": "synopsis-reviewed",
-        "checked": "2026-11-28",
-        "sensory": "unverified",
-        "note": "面向儿童与家庭的10分钟无对白动画短片，主题围绕小伙伴间的嫉妒、恶作剧与和解，无惊悚或暴力元素；灯光与频闪未逐帧核验。"
-      },
-      "contentNote": "全龄友好的10分钟亲子动画短片，无对白、画风温暖俏皮，无刺激或惊悚内容。",
-      "editorial": "短短十分钟出头的北欧动画短片，却精准戳中了每个人童年里最隐秘的那根刺——“当最好的朋友有了新玩伴，自己会不会被丢下？”留意这座隐藏在北极圈森林里的怪物小镇“峻达岭（Dunderly）”：没有尖牙利爪的刻板恐吓，毛茸茸的小怪物们有着浓浓的绘本肌理和孩子气的嫉妒与笨拙，让人在会心一笑间重温学会分享与信任的温柔瞬间。",
-      "links": {
-        "imdb": "tt6180062",
-        "lb": "dunder"
-      },
-      "metadataChecked": "2026-11-28",
-      "worldPremiere": {
-        "status": "partial",
-        "date": "2016-01",
-        "festival": "第26届特罗姆瑟国际电影节",
-        "festivalEn": "26th Tromsø International Film Festival",
-        "kind": "festival",
-        "checked": "2026-11-28"
-      },
-      "poster": "posters/dunder-2016.jpg"
-    },
-    {
-      "id": "maybe-elephants-2024",
-      "cn": "也许是大象",
-      "o": "Kanskje det var elefanter",
-      "en": "Maybe Elephants",
-      "y": 2024,
-      "c": "挪威 / 加拿大",
-      "min": 17,
-      "reg": "eu",
-      "dir": "托里尔·科夫",
-      "dirO": "Torill Kove",
-      "dirLife": "1958– · 挪威 / 加拿大",
-      "r": [
-        8,
-        null,
-        null,
-        null,
-        3.35
-      ],
-      "syn": "二十世纪七十年代，三个叛逆的青春期女儿、一个心怀躁动的母亲与一个整日和土豆打交道的父亲，举家从挪威迁往繁华陌生的肯尼亚内罗毕——也许，还有几头大象。\n\n奥斯卡获奖动画导演托里尔·科夫以温柔幽默的自传式笔触，回望自己少女时期随家庭远赴东非的奇异岁月。色彩明快的二维手绘在记忆的真假虚实之间自由流动，勾勒出一位渴望突破主妇宿命的母亲，以及一个家庭在异国阳光下悄然发生的不可逆转的变化。",
-      "writers": [
-        "托里尔·科夫"
-      ],
-      "cast": [
-        "托里尔·科夫",
-        "安德烈娅·布莱恩·霍维格",
-        "帕尔·斯维尔·哈根",
-        "艾拉·奥弗比"
-      ],
-      "genre": [
-        "动画",
-        "短片",
-        "家庭"
-      ],
-      "language": "英语 / 挪威语",
-      "honors": [
-        "入围｜2024 第48届安纳西国际动画电影节 · 短片官方竞赛单元",
-        "获奖｜2024 温哥华火花动画节（Spark Animation）· 加拿大影片奖",
-        "入围｜第97届奥斯卡金像奖 · 最佳动画短片初选长名单",
-        "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
-      ],
-      "section": "挪威电影特别展映",
-      "highlights": [
-        "凭借《丹麦诗人》荣膺奥斯卡最佳动画短片的挪威-加拿大名导托里尔·科夫最新自传力作，于2024年安锡国际动画节全球首映并强势入围第97届奥斯卡最佳动画短片短名单。",
-        "延续加拿大国家电影局（NFB）与挪威Mikrofilm工作室长达二十余年的黄金跨国合作，由科夫本人亲自编剧、执导、绘制并配音旁白。",
-        "以举重若轻的幽默感回望七十年代一家五口迁居内罗毕的青春往事，细腻触及母亲的抑郁阴影、少女的成长阵痛与“现实和记忆之间的迷人缝隙”。"
-      ],
-      "st": "《也许是大象》由加拿大国家电影局（NFB）与挪威奥斯陆Mikrofilm工作室再度强强联合出品，是托里尔·科夫继《丹麦诗人》《我和我的莫顿自行车》之后，延续双方二十多年合作默契的最新个人自传动画短片。故事灵感直接源自科夫自己七十年代的少女经历——当年她的父母突发奇想，举家从宁静的挪威搬到肯尼亚内罗毕生活。在访谈中科夫提到，自己刻意探索“真实发生过的事与家族口耳相传的记忆之间的缝隙”，并借略带不确定的片名“也许是大象”，温柔包容青春期里未能看懂的母亲抑郁与家庭裂痕。\n\n科夫不仅包揽编剧、导演与标志性的手绘2D视觉设计，还罕见地亲自担任英文旁白配音，赋予全片宛如老友闲聊般的私密温度。影片于2024年6月在安锡国际动画电影节全球首映，口碑大热并入围第97届奥斯卡最佳动画短片15强短名单。",
-      "bio": "托里尔·科夫（Torill Kove，1958–）生于挪威哈马尔、定居加拿大蒙特利尔，是享誉国际的挪威-加拿大手绘动画作者。她先后凭借《祖母熨烫国王的衬衫》（1999）、《我和我的莫顿自行车》（2014）与《丹麦诗人》（2006）三度获得奥斯卡最佳动画短片提名，并以《丹麦诗人》斩获第79届奥斯卡金像奖。她的作品以灵动简洁的二维线条、亲切幽默的自传旁白与真挚家庭情感独树一帜。",
       "warnings": [
+        "洪水灾害与轻度冒险紧张场面",
         "家庭情绪困扰与婚姻裂痕"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
-        "checked": "2026-11-28",
-        "sensory": "unverified",
-        "note": "自传式二维动画短片，温和触及母亲的压抑情绪、青春期叛逆与家庭关系变迁；灯光与频闪未逐帧核验。"
+        "checked": "2026-11-30",
+        "sensory": "unverified"
       },
-      "contentNote": "画风柔和明朗的17分钟成长与家庭记忆短片，温和触及父母情感裂痕，适合青少年及成人观众。",
-      "editorial": "奥斯卡动画得主托里尔·科夫把青春期一段荒诞又真实的全家“出走”——七十年代父母一时兴起带着三个女儿从挪威搬去肯尼亚内罗毕——画成了一首轻快、自嘲又带着一丝忧伤的记忆小诗。留意科夫本人亲自献声的温暖旁白与水彩铅笔般的灵动线条：到底有没有大象？当母亲在异国陷入低谷、女儿在青春期里格格不入，影片最动人之处恰恰在于承认“家族记忆永远半真半假”，却正是那些被时间柔化过的片段，把不完美的一家人紧紧系在一起。",
-      "links": {
-        "imdb": "tt32601294",
-        "lb": "maybe-elephants",
-        "douban": "36847474"
-      },
-      "metadataChecked": "2026-11-28",
-      "worldPremiere": {
-        "status": "verified",
-        "date": "2024-06-11",
-        "festival": "第48届安纳西国际动画电影节",
-        "festivalEn": "48th Annecy International Animation Film Festival",
-        "kind": "festival",
-        "checked": "2026-11-28"
-      },
-      "poster": "posters/maybe-elephants-2024.jpg"
-    },
-    {
-      "id": "noras-ark-2026",
-      "cn": "诺亚方舟",
-      "o": "Noras ark",
-      "en": "Nora's Ark",
-      "y": 2026,
-      "c": "挪威 / 克罗地亚",
-      "min": 20,
-      "reg": "eu",
-      "dir": "恩德雷·伦德·埃里克森 / 伊萨克·耶特森",
-      "dirO": "Endre Lund Eriksen / Isak Gjertsen",
-      "dirLife": "挪威",
+      "contentNote": "合辑整体面向家庭观众。《诺亚方舟》有洪水灾害与轻度冒险紧张场面，《也许是大象》涉及家庭情绪困扰与婚姻裂痕。依据各片简介与公开资料整理，具体画面与声光强度尚未核实。",
+      "editorial": "四部挪威动画短片从孩子的友情一路看到大人的家族往事。前两部讲小伙伴间的嫉妒和一场护虫冒险，后两部出自托里尔·科夫，一部讲父母如何相识，一部讲少女时代随家人搬到内罗毕。可以对照科夫相隔十八年的这两部作品，看旁白式的家族叙述如何延续下来。",
+      "poster": "posters/noras-ark-2026.jpg",
+      "posterNote": "短片合辑封面选用收录作品《诺亚方舟》的海报。",
       "r": [
         null,
         null,
@@ -5624,132 +5600,18 @@
         null,
         null
       ],
-      "syn": "十岁女孩诺拉有一位不同寻常的挚友——甲虫比利。当气候变化引发的洪水步步逼近村庄，父亲忙着把动物送上大船，却嫌昆虫是会带来疾病的害虫而坚决拒之门外。\n\n为了拯救比利和村里所有渺小却不可或缺的昆虫，诺拉决定秘密打造属于自己的小船「诺拉方舟」。在洪水与风暴中，执拗的父女陷入正面冲突，既考验着两代人的理解，也关乎整座微小生态系统的存亡。",
-      "writers": [
-        "恩德雷·伦德·埃里克森"
-      ],
-      "cast": [
-        "维耶娜·佩尔托佩拉·奥斯特旺",
-        "恩德雷·伦德·埃里克森",
-        "特鲁德·厄伊内斯"
-      ],
-      "genre": [
-        "动画",
-        "短片",
-        "奇幻",
-        "冒险"
-      ],
-      "language": "挪威语",
-      "honors": [
-        "入围｜2026 第36届特罗姆瑟国际电影节 · 北方影像单元特罗姆瑟棕榈奖",
-        "入选｜2026 克里斯蒂安桑国际儿童电影节",
-        "入选｜2026 意大利吉福尼电影节（国际首映）",
-        "入选｜2026 弗雷德里克斯塔动画节",
-        "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映（中国首映）"
-      ],
-      "section": "挪威电影特别展映",
-      "highlights": [
-        "挪威特罗姆瑟Fabelfjord工作室携手克罗地亚团队打造的2026年最新动画短片，由知名童书作家恩德雷·伦德·埃里克森与伊萨克·耶特森联合执导。",
-        "改编自埃里克森2025年出版、由荷兰-挪威知名插画家琳德·法斯（Linde Faas）绘制插图的同名人气儿童绘本《诺亚方舟》（Noras Ark）。",
-        "于2026年夏在意大利吉福尼国际电影节完成国际首映，并荣膺挪威专业评审团颁发的“最佳挪威短片”大奖。"
-      ],
-      "st": "《诺亚方舟》（Noras ark）由挪威北极圈独立工作室Fabelfjord领衔制作（恩德雷·伦德·埃里克森出任制片并与伊萨克·耶特森联合执导），并与克罗地亚动画团队跨国合拍完成。影片脱胎于埃里克森2025年推出、由旅挪荷兰人气绘本画家琳德·法斯（Linde Faas）担纲插画的同名儿童图书，延续了Fabelfjord自《峻达岭的小怪物》以来将优质北欧当代童书文学与高水准动画工艺紧密结合的创作传统。\n\n创作者保留了原书温润灵动的插画神韵，借小女孩诺拉构建方舟的奇思妙想，轻盈折射出孩子面对外界风浪时的同理心与行动勇气。影片于2026年6月在意大利吉福尼国际电影节（Giffoni）举行国际首映，并一举斩获挪威专业评审团“最佳挪威短片”殊荣，随后登陆海南岛国际电影节。",
-      "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺亚方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺亚方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
-      "warnings": [
-        "洪水灾害与轻度冒险紧张场面"
-      ],
-      "contentReview": {
-        "status": "synopsis-reviewed",
-        "checked": "2026-11-28",
-        "sensory": "unverified",
-        "note": "克里斯蒂安桑儿童电影节推荐6+观看，包含洪水涨潮、风暴航行与父女争执等轻度冒险紧张场面；灯光与频闪未逐帧核验。"
-      },
-      "contentNote": "面向6岁以上儿童与成人的20分钟生态童话动画，含洪水险情与父女冲突，整体温暖富有希望。",
-      "editorial": "当世界仿佛要被洪水与不确定感淹没，一个孩子会如何建造属于自己的“方舟”？这部2026年新鲜出炉的挪威-克罗地亚合拍动画短片，把北欧绘本特有的澄澈想象力注入当代生态与情感寓言之中。留意画面的手绘绘本笔触与富有呼吸感的节奏：诺拉的冒险并不靠宏大说教打动人，而是在细腻灵动的角色神态里，为年轻观众与大人同时留出一处安放勇气与温柔的避风港。",
-      "links": {
-        "lb": "noras-ark"
-      },
-      "metadataChecked": "2026-11-28",
+      "bio": "本场为多位导演的短片合辑。每部作品的导演与创作履历分别列于「收录短片」，请按单片阅读。",
+      "metadataChecked": "2026-11-30",
       "worldPremiere": {
-        "status": "verified",
-        "date": "2026-01-19",
-        "festival": "第36届特罗姆瑟国际电影节",
-        "festivalEn": "36th Tromsø International Film Festival",
-        "kind": "festival",
-        "checked": "2026-11-28"
-      },
-      "poster": "posters/noras-ark-2026.jpg"
-    },
-    {
-      "id": "the-danish-poet-2006",
-      "cn": "丹麦诗人",
-      "o": "Den danske dikteren",
-      "en": "The Danish Poet",
-      "y": 2006,
-      "c": "挪威 / 加拿大",
-      "min": 15,
-      "reg": "eu",
-      "dir": "托里尔·科夫",
-      "dirO": "Torill Kove",
-      "dirLife": "1958– · 挪威 / 加拿大",
-      "r": [
-        8.4,
-        null,
-        null,
-        null,
-        3.89
-      ],
-      "syn": "一位陷入创作瓶颈的年轻丹麦诗人凯斯珀听从心理医生建议，远赴挪威寻找仰慕已久的诺贝尔文学奖得主西格丽德·温塞特，却在阴雨连绵的挪威乡村意外邂逅了农家姑娘英格堡。\n\n一只暴躁的看门狗、一场迟来的大雨、一把没来得及修的剪刀、一封被粗心邮递员遗落的信……旁白娓娓追问：究竟是多少个看似微不足道的阴差阳错，才最终促成了外祖父母的相遇，也让「我」得以降生于世？",
-      "writers": [
-        "托里尔·科夫"
-      ],
-      "cast": [
-        "丽芙·乌曼"
-      ],
-      "genre": [
-        "动画",
-        "短片",
-        "爱情"
-      ],
-      "language": "英语",
-      "honors": [
-        "获奖｜2007 第79届奥斯卡金像奖 · 最佳动画短片",
-        "获奖｜2007 第27届加拿大吉尼奖 · 最佳动画短片",
-        "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映"
-      ],
-      "section": "挪威电影特别展映",
-      "highlights": [
-        "一举摘得第79届奥斯卡最佳动画短片金像奖与加拿大吉尼奖最佳动画短片，是二十一世纪最具人文浪漫气息的二维手绘动画经典之一。",
-        "英格玛·伯格曼御用传奇影后丽芙·乌曼（Liv Ullmann）倾情献声旁白，以温润沉静又略带顽皮的声线为整段关于巧合与命运的故事注入迷人魔力。",
-        "由托里尔·科夫携手加拿大国家电影局（NFB）与挪威Mikrofilm打造，巧妙将诺贝尔文学奖得主西格丽德·温塞特的真实文坛身影织入导演家族的浪漫缘起。"
-      ],
-      "st": "《丹麦诗人》（Den danske dikteren）由加拿大国家电影局（NFB）与挪威Mikrofilm工作室联合出品，托里尔·科夫自编、自导并亲手绘制二维手绘动画。创作灵感源于科夫对“人生究竟被多少微不足道的巧合悄悄决定”的思索：她借一位陷入创作瓶颈的丹麦青年诗人远赴挪威拜访诺贝尔文学奖女作家西格丽德·温塞特（Sigrid Undset）的奇遇，用充满北欧幽默感的连锁反应，温柔串联起爱情、艺术灵感与自己父母奇妙结缘的家族回响。\n\n影片特邀挪威国宝级演员丽芙·乌曼（Liv Ullmann）担任旁白，凯文·迪恩担任美术合作，清新淡雅的铅笔线条与水彩敷色历久弥新。本片于2006年面世后横扫国际影展，最终荣膺2007年第79届奥斯卡金像奖最佳动画短片，成为挪威与加拿大合拍动画的标杆之作。",
-      "bio": "托里尔·科夫（Torill Kove，1958–）出生于挪威哈马尔，1982年移居加拿大蒙特利尔并在康考迪亚大学学习动画。作为加拿大国家电影局与挪威Mikrofilm工作室的长期合作导演，她以淡雅灵动的手绘水彩线条和机智温暖的私密叙事闻名全球，凭借《丹麦诗人》摘得第79届奥斯卡最佳动画短片奖，并另有两部作品获奥斯卡提名。",
-      "warnings": [],
-      "contentReview": {
-        "status": "synopsis-reviewed",
-        "checked": "2026-11-28",
-        "sensory": "unverified",
-        "note": "含一处以柔和幽默方式带过的意外离世转折，整体风格清新浪漫、充满北欧冷幽默，适合全龄观看；灯光与频闪未逐帧核验。"
-      },
-      "contentNote": "清新浪漫的15分钟奥斯卡获奖手绘动画，全龄友好，仅含轻微童话式幽默转折。",
-      "editorial": "十五分钟里竟能装下一段横跨丹麦、挪威、诺贝尔文学奖得主与两代人命运的浪漫传奇！挪威影坛传奇女星丽芙·乌曼温柔笃定的英文旁白一响起，你便会被拉进托里尔·科夫用铅笔与水彩绘出的童话世界：一只爱咬人的狗、一场突如其来的雨、一本没带够的日记和一个滑稽的拇指意外，如何像多米诺骨牌般促成了一段爱情与生命的诞生？看完这部奥斯卡金奖短片，你会忍不住重新审视自己人生里那些看似荒唐的小巧合。",
-      "links": {
-        "imdb": "tt0933357",
-        "lb": "the-danish-poet",
-        "douban": "1963066",
-        "rt": "the-danish-poet"
-      },
-      "metadataChecked": "2026-11-28",
-      "worldPremiere": {
-        "status": "verified",
-        "date": "2006-02-15",
+        "status": "not-applicable",
+        "date": null,
         "festival": null,
         "festivalEn": null,
-        "kind": "theatrical",
-        "checked": "2026-11-28"
+        "kind": "collection"
       },
-      "poster": "posters/the-danish-poet-2006.jpg"
+      "screeningNotes": {
+        "12/11-16:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      }
     },
     {
       "id": "the-fox-king-2025",
@@ -7300,6 +7162,108 @@
         "checked": "2026-11-29"
       },
       "poster": "posters/this-is-not-a-french-film-2026.jpg"
+    },
+    {
+      "id": "hn26-god-skin",
+      "cn": "神拳赌约",
+      "o": "God Skin",
+      "en": "God Skin",
+      "y": 2026,
+      "min": 127,
+      "c": "泰国",
+      "reg": "as",
+      "dir": "巴域·普瑞克潘也",
+      "syn": "年轻的外卖骑手马温为了凑母亲的医药费，经老友引荐走进地下拳赛。每场比赛前，拳手都要刺上名为「GOD SKIN」的符印，借动物之力增强战斗力，身体也会因此衰竭、遭到反噬。马温在拳场重遇旧爱帕瓦，也渐渐发现这股力量正在吞噬自己。比赛一场比一场致命，他必须在力量变成死刑判决之前找到活路。",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "动作",
+        "奇幻"
+      ],
+      "language": "泰语",
+      "release": "2026年8月27日 泰国上映",
+      "honors": [
+        "入选｜2026 第八届海南岛国际电影节 · 东盟电影特别展映"
+      ],
+      "section": "东盟电影特别展映",
+      "warnings": [
+        "地下拳赛暴力",
+        "身体衰竭与反噬",
+        "亲人重病"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-11-30",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据公开剧情，影片涉及地下拳赛暴力、身体衰竭与反噬、亲人重病。具体呈现及声光强度待核实。",
+      "editorial": "这部泰国动作奇幻片把地下拳赛和刺符放在一起。可以留意每场比赛前的刺符：力量越强，身体付出的代价越大，所以每一场打斗也是马温在拿自己的身体换母亲的医药费。",
+      "poster": "https://p0.pipi.cn/mediaplus/bigdata_mmdb_mmdbtask/e429585c7f0e328d3efcf43e680bf39d6e999.jpg",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "metadataChecked": "2026-11-30",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "hn26-slow-road-to-hainan",
+      "cn": "慢慢到达",
+      "o": "慢慢到达",
+      "en": "Slow Road to Hainan",
+      "y": 2026,
+      "min": 107,
+      "c": "中国",
+      "reg": "cn",
+      "dir": "傅进 / 贺蕾",
+      "dirO": "Fu Jin / He Lei",
+      "syn": "影片走过海南四处海岸。千年渔业小镇潭门，世代出海的渔民何达亮和合作社伙伴在渔业资源日渐稀缺时，到岸上和深海寻找新出路。万宁日月湾从荒滩变成知名冲浪点，田新村走出了数十位冲浪运动员，曾四处打工的黄文育如今开起冲浪俱乐部。儋州湾位于东亚—澳大利西亚候鸟迁飞路线的中点，护林员陈正平组建「护鸟队」，妻子和女儿也加入进来。乐东莺歌海的环岛公路驿站，韩寒与纪实摄影师孙诺发起公益项目「让渔回家」，邀请渔民来看拍下他们的摄影展。",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "普通话",
+      "honors": [
+        "入选｜2026 第八届海南岛国际电影节 · 特别展映"
+      ],
+      "section": "特别展映",
+      "warnings": [],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-11-30",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据公开简介，影片记录海南渔民、冲浪者与护鸟人的日常，未见明确的敏感情节。这只是依据简介的判断，具体画面与声光强度待核实。",
+      "editorial": "四段故事分别落在潭门、日月湾、儋州湾和莺歌海。可以留意片中人怎样从世代出海捕鱼，转向冲浪、护鸟和记录渔村，海岸线上的生计变化就是片名「慢慢到达」的来处。",
+      "poster": "https://p0.pipi.cn/mediaplus/bigdata_mmdb_mmdbtask/e429585cd8a15dd8a1374c7a0c918389ed80c.jpeg",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "metadataChecked": "2026-11-30",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "screeningNotes": {
+        "12/12-13:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      }
     }
   ],
   "shows": [
@@ -7354,6 +7318,14 @@
     [
       "12/6",
       "13:00",
+      "gr26-036",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s95w9a1s6"
+    ],
+    [
+      "12/6",
+      "13:00",
       "titina-2022",
       "hn-yinxing-gaoxingli",
       "hall-5",
@@ -7390,6 +7362,14 @@
       "hn-xingyue-summer",
       "hall-5",
       "s1cb4rfw3"
+    ],
+    [
+      "12/6",
+      "15:00",
+      "hn26-god-skin",
+      "hn-haifeng-lingshui",
+      "hall-1",
+      "s1pkn6f6i"
     ],
     [
       "12/6",
@@ -7505,6 +7485,14 @@
     ],
     [
       "12/6",
+      "20:00",
+      "py26-022",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "s1uqwki4q"
+    ],
+    [
+      "12/6",
       "20:30",
       "the-peril-at-pincer-point-2026",
       "hn-bona-sanya-joycity",
@@ -7550,6 +7538,14 @@
       "hn-bona-sanya-joycity",
       "hall-1",
       "sh2lho2wi"
+    ],
+    [
+      "12/7",
+      "12:00",
+      "gr26-009",
+      "hn-xingyue-summer",
+      "hall-5",
+      "syh2znp53"
     ],
     [
       "12/7",
@@ -7649,11 +7645,27 @@
     ],
     [
       "12/7",
+      "19:00",
+      "hn26-god-skin",
+      "hn-zy-shangbang",
+      "hall-3",
+      "s29t2vt3x"
+    ],
+    [
+      "12/7",
       "19:30",
       "days-of-being-wild-1990",
       "hn-1x-mangrove",
       "hall-1",
       "s28wgm43s"
+    ],
+    [
+      "12/7",
+      "19:30",
+      "hn26-slow-road-to-hainan",
+      "hn-bona-haikou-longhu",
+      "hall-10",
+      "s1i5ntsjc"
     ],
     [
       "12/7",
@@ -7746,6 +7758,14 @@
     [
       "12/8",
       "14:00",
+      "gh63-104",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "s1cwlknsp"
+    ],
+    [
+      "12/8",
+      "14:00",
       "exile-s-tales-from-an-island-2026",
       "hn-xingyue-summer",
       "hall-5",
@@ -7774,6 +7794,14 @@
       "hn-xingyue-summer",
       "hall-4",
       "srd8vy60r"
+    ],
+    [
+      "12/8",
+      "16:30",
+      "gh63-050",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "s271pcs7v"
     ],
     [
       "12/8",
@@ -7818,6 +7846,14 @@
     [
       "12/8",
       "19:30",
+      "gh63-050",
+      "hn-cgv-youyi",
+      "hall-5",
+      "s1o8xva2h"
+    ],
+    [
+      "12/8",
+      "19:30",
       "cassowary-2026",
       "hn-wanda-riyue",
       "hall-8",
@@ -7854,6 +7890,14 @@
       "hn-xingyue-summer",
       "hall-6",
       "syls8mk6d"
+    ],
+    [
+      "12/8",
+      "21:00",
+      "gr26-067",
+      "hn-bona-sanya-joycity",
+      "hall-6",
+      "s1z4vdcy5"
     ],
     [
       "12/9",
@@ -8002,6 +8046,14 @@
     [
       "12/9",
       "20:00",
+      "gr26-058",
+      "hn-1x-mangrove",
+      "hall-1",
+      "spwdd64tu"
+    ],
+    [
+      "12/9",
+      "20:00",
       "wall-engravings-1968",
       "hn-bona-sanya-joycity",
       "hall-6",
@@ -8121,6 +8173,14 @@
     ],
     [
       "12/10",
+      "19:45",
+      "gh63-125",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "sl10lszis"
+    ],
+    [
+      "12/10",
       "19:50",
       "hn26-ostlund-6882-guitar",
       "hn-xingyue-summer",
@@ -8161,6 +8221,14 @@
     ],
     [
       "12/11",
+      "11:30",
+      "gh63-082",
+      "hn-bona-sanya-joycity",
+      "hall-6",
+      "s1vgnrmeu"
+    ],
+    [
+      "12/11",
       "12:00",
       "i-built-a-rocket-imagining-your-arrival-2026",
       "hn-xingyue-summer",
@@ -8190,6 +8258,14 @@
       "hn-xingyue-summer",
       "hall-4",
       "s141p5spo"
+    ],
+    [
+      "12/11",
+      "16:30",
+      "hn26-norway-animated-shorts",
+      "hn-bona-sanya-joycity",
+      "hall-6",
+      "s2830wen9"
     ],
     [
       "12/11",
@@ -8226,6 +8302,14 @@
     [
       "12/11",
       "19:30",
+      "hn26-god-skin",
+      "hn-bona-haikou-longhu",
+      "hall-10",
+      "s1qs3k97v"
+    ],
+    [
+      "12/11",
+      "19:30",
       "north-an-epic-journey-of-friendship-2025",
       "hn-haifeng-lingshui",
       "hall-1",
@@ -8254,6 +8338,14 @@
       "hn-xingyue-summer",
       "hall-4",
       "sh8u2l6up"
+    ],
+    [
+      "12/11",
+      "19:30",
+      "hn26-norway-animated-shorts",
+      "hn-xingyue-yazhou",
+      "hall-7",
+      "srz67b7o8"
     ],
     [
       "12/11",
@@ -8297,6 +8389,14 @@
     ],
     [
       "12/12",
+      "10:30",
+      "wtm26-west-chamber",
+      "hn-xingyue-summer",
+      "hall-4",
+      "sncd7uzeu"
+    ],
+    [
+      "12/12",
       "11:30",
       "woman-unknown-2026",
       "hn-bona-sanya-joycity",
@@ -8321,11 +8421,27 @@
     ],
     [
       "12/12",
+      "13:00",
+      "gr26-080",
+      "hn-mixc-haikou",
+      "hall-5",
+      "sm9wmn7ln"
+    ],
+    [
+      "12/12",
       "13:30",
       "rider-2026",
       "hn-xingyue-summer",
       "hall-5",
       "sqs58ctqr"
+    ],
+    [
+      "12/12",
+      "13:30",
+      "hn26-slow-road-to-hainan",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s12s2lj2z"
     ],
     [
       "12/12",
@@ -8358,6 +8474,14 @@
       "hn-bona-haikou-longhu",
       "hall-10",
       "sak8mogbx"
+    ],
+    [
+      "12/12",
+      "15:00",
+      "hn26-norway-animated-shorts",
+      "hn-haifeng-lingshui",
+      "hall-1",
+      "sfimjgo88"
     ],
     [
       "12/12",
@@ -8446,6 +8570,14 @@
       "hn-bona-sanya-joycity",
       "hall-1",
       "s12lafoua"
+    ],
+    [
+      "12/12",
+      "19:00",
+      "gh63-104",
+      "hn-xingyue-summer",
+      "hall-5",
+      "srzb9mnz5"
     ],
     [
       "12/12",
