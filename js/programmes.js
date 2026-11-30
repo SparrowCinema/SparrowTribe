@@ -110,6 +110,26 @@ function venuesEntryHTML(p){
    选中的影院、筛选和地图视角按专题记在内存里：加入排片、数据自动更新时只换影院列表，地图不重建。 */
 let vmState=null, vmMode="street", vmPid="", vmSel="", vmPick={film:"",day:undefined}, vmTapAt=0, vmTapId="", vmWatch=()=>{};
 function vmUse(pid,rows){ if(vmPid===pid)return; vmPid=pid; vmSel=rows.length===1?rows[0].v.id:""; vmPick={film:"",day:undefined}; vmState=null; }
+/* 离我最近（2026-11-30）：位置只在本机算距离，不上传、不保存；刷新页面后回到默认顺序。
+   排序在 rows 上完成，地图编号与列表编号都跟着新顺序走。没有坐标的影院排在最后。 */
+let vmNear=false, vmHere=null;
+function vmOrder(rows){
+  if(!vmNear||!vmHere||typeof SparrowPlanner==="undefined")return rows;
+  return rows.map(r=>{const g=SparrowPlanner.geoOf(r.v);return {...r,km:g?SparrowPlanner.distKm(vmHere,g):null};})
+    .sort((a,b)=>(a.km==null)-(b.km==null)||(a.km||0)-(b.km||0));
+}
+function vmFmtKm(km){return km<1?Math.round(km*1000)+" m":km.toFixed(km<10?1:0)+" km";}
+function vmNearBarHTML(){
+  if(!navigator.geolocation)return "";
+  return `<div class="vm-seg vm-sort" role="group" aria-label="${esc(tr("影院排序"))}"><button type="button" data-vnear="off" aria-pressed="${!vmNear}" class="${vmNear?"":"on"}">${esc(tr("默认顺序"))}</button><button type="button" data-vnear="on" aria-pressed="${vmNear}" class="${vmNear?"on":""}">${esc(tr("离我最近"))}</button></div>`;
+}
+function vmNearSet(on){
+  if(!on){vmNear=false;venuesPage(vmPid);return;}
+  if(vmHere){vmNear=true;venuesPage(vmPid);return;}
+  if(!navigator.geolocation){toast(tr("当前浏览器不支持定位，按默认顺序显示"));return;}
+  navigator.geolocation.getCurrentPosition(pos=>{vmHere={lat:pos.coords.latitude,lng:pos.coords.longitude};vmNear=true;venuesPage(vmPid);},
+    ()=>toast(tr("没有获得定位权限，按默认顺序显示")),{enableHighAccuracy:false,timeout:10000,maximumAge:6e5});
+}
 function vmMercX(lon,z){return ((lon+180)/360)*256*Math.pow(2,z);}
 function vmMercY(lat,z){const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*Math.pow(2,z);}
 function vmUseOverseas(pts,lat,lon,z){
@@ -297,16 +317,16 @@ function venueBoardHTML(pid,vid){
   return films+filt+days+`<div class="vb-list">${groups(b.up)}</div>`;
 }
 function venueCardsHTML(pid,rows){
-  return rows.map((r,i)=>{
+  return vmNearBarHTML()+(rows.map((r,i)=>{
     const v=r.v, num=String(i+1).padStart(2,"0"), mapUrl=typeof SparrowPlanner!=="undefined"?SparrowPlanner.mapURL(v):"", sel=vmSel===v.id, id=esc(v.id);
     const trRows=v.transit?[["地铁",v.transit.metro],["公交",v.transit.bus],["停车",v.transit.parking],["提示",v.transit.note]].filter(x=>x[1]):[];
     const cnt=r.up?[r.filmN?tr(r.filmN+" 部"):"",tr("待映 "+r.up+" 场")].filter(Boolean).join(" · "):tr("暂无待映场次");
-    return `<article class="vm-card${sel?" hi open":""}" id="vc-${id}"><header class="vm-ch" data-vsel="${id}"><button type="button" class="vm-idx mono" data-vfocus="${id}" title="${esc(tr("在地图上定位"))}">${num}</button><div class="vm-ct"><h3><button type="button" class="vm-name" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}">${esc(v.name)}</button></h3><small>${esc([v.city?tr(v.city):"",v.addr||""].filter(Boolean).join(" · "))}</small></div>${mapUrl?`<a class="secondary-button vm-nav" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(tr("地图导航"))} ↗</a>`:""}</header>${r.halls.length?`<div class="vm-halls">${r.halls.map(h=>{const acc=[...(v.access||[]),...(h.access||[])];return `<span class="vm-hall">${esc(h.name)}${acc.length?` <em>${esc(tr("无障碍"))}</em>`:""}</span>`;}).join("")}</div>`:""}${trRows.length?`<dl class="vm-tr">${trRows.map(([k,val])=>`<dt>${esc(tr(k))}</dt><dd>${esc(val)}</dd>`).join("")}</dl>`:""}<button type="button" class="vm-open" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}" aria-label="${esc(tr(sel?"收起本院影片与排片":"看本院影片与排片"))}"><span>${sel?`<b>${esc(stripCity(v.short||v.name,v))}</b>`:esc(tr("看本院影片与排片"))}</span><em class="mono">${esc(cnt)}</em>${vbChevron}</button>${sel?`<div class="vm-board" id="vb-${id}">${venueBoardHTML(pid,v.id)}</div>`:""}</article>`;
-  }).join("")||`<div class="fd-noshow"><b>${esc(tr("暂无影院排片信息"))}</b></div>`;
+    return `<article class="vm-card${sel?" hi open":""}" id="vc-${id}"><header class="vm-ch" data-vsel="${id}"><button type="button" class="vm-idx mono" data-vfocus="${id}" title="${esc(tr("在地图上定位"))}">${num}</button><div class="vm-ct"><h3><button type="button" class="vm-name" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}">${esc(v.name)}</button></h3><small>${esc([v.city?tr(v.city):"",v.addr||"",r.km!=null?tr("距离")+" "+vmFmtKm(r.km):""].filter(Boolean).join(" · "))}</small></div>${mapUrl?`<a class="secondary-button vm-nav" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(tr("地图导航"))} ↗</a>`:""}</header>${r.halls.length?`<div class="vm-halls">${r.halls.map(h=>{const acc=[...(v.access||[]),...(h.access||[])];return `<span class="vm-hall">${esc(h.name)}${acc.length?` <em>${esc(tr("无障碍"))}</em>`:""}</span>`;}).join("")}</div>`:""}${trRows.length?`<dl class="vm-tr">${trRows.map(([k,val])=>`<dt>${esc(tr(k))}</dt><dd>${esc(val)}</dd>`).join("")}</dl>`:""}<button type="button" class="vm-open" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}" aria-label="${esc(tr(sel?"收起本院影片与排片":"看本院影片与排片"))}"><span>${sel?`<b>${esc(stripCity(v.short||v.name,v))}</b>`:esc(tr("看本院影片与排片"))}</span><em class="mono">${esc(cnt)}</em>${vbChevron}</button>${sel?`<div class="vm-board" id="vb-${id}">${venueBoardHTML(pid,v.id)}</div>`:""}</article>`;
+  }).join("")||`<div class="fd-noshow"><b>${esc(tr("暂无影院排片信息"))}</b></div>`);
 }
 function venuesPage(pid){
   const p=PG[pid]; if(!p){go("programmes");return;}
-  const rows=progVenuesOf(pid);
+  const rows=vmOrder(progVenuesOf(pid));
   vmUse(pid,rows);
   if(vmSel&&!rows.some(r=>r.v.id===vmSel))vmSel="";
   topEl.innerHTML=`<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>${esc(tr("返回"))}</button><span class="sp"></span><span class="pill">${esc(p.name)}</span></div>`;
@@ -369,7 +389,7 @@ function vmSelect(id,zoom){
     if(pt){vmState.lat=pt.geo[0];vmState.lon=pt.geo[1];vmState.z=Math.max(vmState.z,zoom?15:13);}
     renderVenueMap();
   }
-  const box=document.querySelector(".vm-cards"); if(box)box.innerHTML=venueCardsHTML(vmPid,progVenuesOf(vmPid));
+  const box=document.querySelector(".vm-cards"); if(box)box.innerHTML=venueCardsHTML(vmPid,vmOrder(progVenuesOf(vmPid)));
   if(vmSel)vmScrollTo(vmSel);
 }
 // 重画排片面板时保留海报条、日期条的横向滚动位置（影片多时点后面的海报，不会跳回最前面），并让选中的那张露在可视范围内
@@ -403,6 +423,8 @@ document.addEventListener("click",e=>{
   if(vf){vmSelect(vf.dataset.vfocus,true);return;}
   const pin=e.target.closest("[data-vpin]");
   if(pin){if(!(vmTapId===pin.dataset.vpin&&Date.now()-vmTapAt<800))vmSelect(pin.dataset.vpin);return;}
+  const nb=e.target.closest("[data-vnear]");
+  if(nb){vmNearSet(nb.dataset.vnear==="on");return;}
   const sel=e.target.closest("[data-vsel]");
   if(sel){vmSelect(vmSel===sel.dataset.vsel?"":sel.dataset.vsel);return;}
   const fb=e.target.closest("[data-vbfilm]");

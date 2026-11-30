@@ -1570,6 +1570,7 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .vm-zbtns button:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
 .vm-wrap figcaption{padding:10px 14px;border-top:1px solid var(--line-soft);font-size:10.5px;color:var(--muted)}
 .vm-cards{display:flex;flex-direction:column;gap:12px}
+.vm-sort{align-self:flex-start;box-shadow:none;backdrop-filter:none;background:var(--surface)}
 .vm-card{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .2s,box-shadow .2s}
 .vm-card.hi{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
 .vm-ch{display:flex;align-items:flex-start;gap:12px}
