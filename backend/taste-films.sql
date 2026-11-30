@@ -286,6 +286,8 @@ insert into sparrow_taste.films(id) values
 ('happy-birthday'),
 ('head-to-head-2026'),
 ('hideaway-the-dossiers'),
+('hn26-ostlund-6882-guitar'),
+('hn26-ostlund-bank-involuntary'),
 ('how-come-its-all-green-out-here-2025'),
 ('hunger-games-sunrise-on-the-reaping'),
 ('i-am-001'),
