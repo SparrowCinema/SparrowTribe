@@ -150,8 +150,8 @@ function venueMapFit(pts,W,H){
   const lats=pts.map(p=>p.geo[0]), lons=pts.map(p=>p.geo[1]);
   const cLat=(Math.min(...lats)+Math.max(...lats))/2, cLon=(Math.min(...lons)+Math.max(...lons))/2;
   if(pts.length===1)return {lat:cLat,lon:cLon,z:15};
-  let bestZ=11;
-  for(let z=16;z>=9;z--){
+  let bestZ=6;
+  for(let z=16;z>=5;z--){
     const xs=pts.map(p=>vmMercX(p.geo[1],z)), ys=pts.map(p=>vmMercY(p.geo[0],z));
     if(Math.max(...xs)-Math.min(...xs)<W-130&&Math.max(...ys)-Math.min(...ys)<H-110){bestZ=z;break;}
   }
@@ -213,7 +213,7 @@ function renderVenueMap(){
   }).join("");
   const mPerPx=156543.03392*Math.cos(lat*Math.PI/180)/Math.pow(2,z);
   const targetM=mPerPx*76;
-  const nice=[100,200,500,1000,2000,5000,10000,20000].find(v=>v>=targetM)||5000;
+  const nice=[100,200,500,1000,2000,5000,10000,20000,50000,100000,200000].find(v=>v>=targetM)||50000;
   const barPx=Math.max(34,Math.min(120,nice/mPerPx));
   const barTxt=nice>=1000?(nice/1000)+" km":nice+" m";
   const compass=`<g class="vm-compass" transform="translate(${W-32},34)" aria-hidden="true"><circle cx="0" cy="0" r="14"/><path d="M0,-10 L3,0 L0,-2 L-3,0 Z" class="vm-cn"/><path d="M0,10 L2.5,0 L0,2 L-2.5,0 Z" class="vm-cs"/><text x="0" y="-16" text-anchor="middle">N</text></g>`;
@@ -366,7 +366,7 @@ function vmSelect(id,zoom){
   if(vmState){
     const pt=vmSel&&vmState.pts.find(x=>x.v.id===vmSel);
     vmState.activeId=pt?vmSel:"";
-    if(pt){vmState.lat=pt.geo[0];vmState.lon=pt.geo[1];if(zoom)vmState.z=Math.max(vmState.z,15);}
+    if(pt){vmState.lat=pt.geo[0];vmState.lon=pt.geo[1];vmState.z=Math.max(vmState.z,zoom?15:13);}
     renderVenueMap();
   }
   const box=document.querySelector(".vm-cards"); if(box)box.innerHTML=venueCardsHTML(vmPid,progVenuesOf(vmPid));
@@ -394,7 +394,7 @@ document.addEventListener("click",e=>{
   if(act&&vmState){
     const a=act.dataset.vmAct;
     if(a==="in")vmState.z=Math.min(17,vmState.z+1);
-    else if(a==="out")vmState.z=Math.max(8,vmState.z-1);
+    else if(a==="out")vmState.z=Math.max(5,vmState.z-1);
     else if(a==="fit"){vmState.z=vmState.fit.z;vmState.lat=vmState.fit.lat;vmState.lon=vmState.fit.lon;}
     renderVenueMap();return;
   }

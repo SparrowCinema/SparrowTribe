@@ -188,6 +188,7 @@ Page({
       const m = this.data.venueMap, same = m.lat === row.geo.lat && m.lng === row.geo.lng;
       Object.assign(up, { 'venueMap.lat': row.geo.lat + (same ? 1e-7 : 0), 'venueMap.lng': row.geo.lng, 'venueMap.points': [] }); // 坐标没变时微调一点，地图才会重新居中
       if (o.zoom) up['venueMap.scale'] = 15;
+      else if ((m.scale || 11) < 13) up['venueMap.scale'] = 13;
     }
     this.setData(up, () => {
       this.buildPanel();
