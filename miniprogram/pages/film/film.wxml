@@ -62,9 +62,9 @@
         <text class="bk mono">BOOK YOUR SEAT{{item.prog ? ' · ' + item.prog : ''}}</text>
         <text class="bh">{{L.t(i,'银幕见')}}</text>
         <text class="bs">{{item.hint || L.t(i,'长按右侧小程序码，选择「识别小程序码」即可')}}</text>
-        <view class="bx" hover-class="hv" data-k="{{index}}" bindtap="previewTicket">{{i.__en ? item.label + ' code ↗' : '查看' + item.label + '码 ↗'}}</view>
+        <view class="bx" hover-class="hv" data-k="{{index}}" bindtap="previewTicket">{{item.shortLink ? (item.jumpLabel || item.label) + ' ↗' : (i.__en ? item.label + ' code ↗' : '查看' + item.label + '码 ↗')}}</view>
       </view>
-      <image class="qr" src="{{item.url}}" mode="aspectFit" show-menu-by-longpress />
+      <image class="qr" src="{{item.url}}" mode="aspectFit" show-menu-by-longpress data-k="{{index}}" bindtap="previewTicket" />
     </view>
 
     <view wx:if="{{!f.ev}}" class="mr card {{mine.seen ? 'on' : ''}}">
