@@ -2559,7 +2559,7 @@
       "en": "Water of the Sea",
       "y": 2026,
       "c": "中国",
-      "min": null,
+      "min": 90,
       "reg": "cn",
       "dir": "周立冬",
       "dirO": "Zhou Lidong",
