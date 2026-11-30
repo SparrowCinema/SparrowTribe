@@ -10330,7 +10330,9 @@
     "clayface": {
       "title": "Clayface",
       "screeningNotes": {
-        "11/28-16:35-hz-cgv-olympic-4dx": "4DX poster screening"
+        "11/28-16:35-hz-cgv-olympic-4dx": "4DX poster screening",
+        "12/6-14:10-hz-cgv-olympic-dolby": "English original version",
+        "12/6-15:10-hz-cgv-olympic-4dx": "4DX poster screening"
       },
       "c": "United States",
       "dir": "James Watkins",
@@ -16277,6 +16279,10 @@
         "4dx": {
           "short": "4DX Hall",
           "name": "4DX Hall"
+        },
+        "dolby": {
+          "short": "Dolby Cinema",
+          "name": "Dolby Cinema Hall"
         }
       }
     },

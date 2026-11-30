@@ -2995,7 +2995,9 @@
    "c": "美国",
    "min": 109,
    "screeningNotes": {
-    "11/28-16:35-hz-cgv-olympic-4dx": "4DX海报场"
+    "11/28-16:35-hz-cgv-olympic-4dx": "4DX海报场",
+    "12/6-14:10-hz-cgv-olympic-dolby": "英语原声",
+    "12/6-15:10-hz-cgv-olympic-4dx": "4DX海报场"
    },
    "reg": "us",
    "release": "2026年11月27日 内地上映",
@@ -4305,6 +4307,22 @@
    "premiere",
    "luxe",
    "s282xckzt"
+  ],
+  [
+   "12/6",
+   "14:10",
+   "clayface",
+   "hz-cgv-olympic",
+   "dolby",
+   "s1bb34ain"
+  ],
+  [
+   "12/6",
+   "15:10",
+   "clayface",
+   "hz-cgv-olympic",
+   "4dx",
+   "s16unwb1i"
   ],
   [
    "12/9",
