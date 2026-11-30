@@ -10675,7 +10675,7 @@
       "ticketHint": "Free screening | Wutianming Film Festival | MQ Cinema, 3F, Shuangxihu Cultural Centre",
       "screeningNotes": {
         "11/23-19:00-sparrow-tribe-screening-room": "Post-screening event · Director: Elaine Huang; producer: Ding Yu · Discussion of approximately 30 minutes (subject to actual attendance) · Free admission",
-        "12/9-20:00-premiere-tbd": "Post-screening event · Director: Elaine Huang; producer: Ding Yu (subject to actual attendance) · Hangzhou roadshow · Post-screening Q&A 22:07–22:37"
+        "12/9-20:00-premiere-hall-7-laser": "Post-screening event · Director: Elaine Huang; producer: Ding Yu (subject to actual attendance) · Hangzhou roadshow · Post-screening Q&A 22:07–22:37"
       },
       "version": "Full version"
     },
@@ -16217,10 +16217,6 @@
         "hall-7-laser": {
           "name": "Hall 7 (Laser)",
           "short": "Hall 7 Laser"
-        },
-        "tbd": {
-          "name": "Auditorium TBA",
-          "short": "TBA"
         }
       }
     },
