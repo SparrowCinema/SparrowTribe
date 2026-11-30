@@ -1,0 +1,38 @@
+{
+  "checked": "2026-11-30",
+  "scope": "Hainan 2026 special screening addition: 我的马鞍岭",
+  "ratingOrder": [
+    "douban",
+    "imdb",
+    "rt",
+    "mtc",
+    "letterboxd"
+  ],
+  "linkedExistingFilms": [],
+  "verifiedRecords": {
+    "hn26-my-maan-ridge": {
+      "cn": "我的马鞍岭",
+      "status": "verified",
+      "date": "2026-05-01",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-11-30",
+      "sources": [
+        "https://www.cnr.cn/hn/tp/20260501/t20260501_527607747.shtml",
+        "https://www.cnr.cn/hn/yzhn/20260429/t20260429_527605246.shtml",
+        "https://v.hinews.cn/xinwen/show-1530849.html",
+        "https://news.hainan.net/wenti/wentiliebiao/2026/05/27/4804581.shtml",
+        "https://hea.china.com/articles/20260708/202607081911799.html"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "央广网2026-05-01：5月1日微电影《我的马鞍岭》正式全网上线，当天在红色娘子军纪念园数百名观众观看完整版（最早公开放映，非影展）；4月29日预告“5月1日上映”。主创：中共海南省委宣传部指导，红色娘子军纪念园管理中心、海南软件职业技术学院联合出品；江平艺术指导，沈东监制，巴熹（王冀攀）编剧导演；高可人饰阿梅班长（王居梅）。海南日报5/27：5月6日校园首发，90%演员为在校大学生，1932年马鞍岭阻击战。中华网/实况网7/8：“档案里的海南”2025—2026档案宣传项目“跟着档案‘看’海南”全国影像大赛，6月24日终审，本片获唯一最佳导演奖。片长未见公开报道，暂缺；豆瓣、IMDb、Letterboxd 未找到条目。外婆角色名“符玉香”取自电影节公布简介。"
+    }
+  }
+}
