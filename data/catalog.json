@@ -1211,10 +1211,6 @@
         "the-way-elsewhere-2026": "希腊电影特别展映",
         "north-an-epic-journey-of-friendship-2025": "挪威电影特别展映",
         "titina-2022": "挪威电影特别展映",
-        "dunder-2016": "挪威电影特别展映",
-        "maybe-elephants-2024": "挪威电影特别展映",
-        "noras-ark-2026": "挪威电影特别展映",
-        "the-danish-poet-2006": "挪威电影特别展映",
         "ky-nam-inn": "东盟电影特别展映",
         "the-fox-king-2025": "东盟电影特别展映",
         "gr26-036": "东盟电影特别展映",
@@ -1243,7 +1239,14 @@
         "snapshot-2026": "全岛嘉年华：午夜惊途",
         "crocodile-2026": "全岛嘉年华：我与电影的一切",
         "the-peril-at-pincer-point-2026": "全岛嘉年华：我与电影的一切",
-        "this-is-not-a-french-film-2026": "全岛嘉年华：我与电影的一切"
+        "this-is-not-a-french-film-2026": "全岛嘉年华：我与电影的一切",
+        "hn26-ostlund-bank-involuntary": "焦点影人",
+        "hn26-ostlund-6882-guitar": "焦点影人",
+        "gh63-050": "天涯海角",
+        "wtm26-west-chamber": "特别展映",
+        "hn26-norway-animated-shorts": "挪威电影特别展映",
+        "hn26-god-skin": "东盟电影特别展映",
+        "hn26-slow-road-to-hainan": "特别展映"
       },
       "sectionNotes": {
         "天涯海角": {
@@ -1304,7 +1307,8 @@
         "gh63-116": "当地最孤单的男人",
         "gh63-104": "悲伤女孩",
         "gh63-082": "眩晕",
-        "gr26-067": "牢笼鬼魂"
+        "gr26-067": "牢笼鬼魂",
+        "gh63-050": "峡湾"
       },
       "extraSections": {
         "香港国际电影节特别展映": [
@@ -2757,6 +2761,247 @@
           "name": "站台-露天剧场"
         }
       ]
+    },
+    {
+      "id": "hn-zy-shangbang",
+      "short": "中影上邦",
+      "name": "中影国际影城（上邦百汇城CINITY店）",
+      "brand": "中影国际影城",
+      "store": "上邦百汇城CINITY店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-3",
+          "short": "3号厅",
+          "name": "3号厅"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市龙华路98号上邦百汇城三号楼C区3楼"
+    },
+    {
+      "id": "hn-zhongshi-guoxiu",
+      "short": "中视国秀城",
+      "name": "中视国际影城IMAX（国秀城店）",
+      "brand": "中视国际影城",
+      "store": "国秀城IMAX店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-4",
+          "short": "4号厅",
+          "name": "4号厅"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市国兴大道68号国秀城二楼"
+    },
+    {
+      "id": "hn-1x-mangrove",
+      "short": "1+X红树林",
+      "name": "1+X红树林影城（CINITY LED店）",
+      "brand": "1+X红树林影城",
+      "store": "CINITY LED店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1号CINITY厅",
+          "name": "1号CINITY LED杜比全景声巨幕厅"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市凤凰路155号红树林酒店1号楼2层"
+    },
+    {
+      "id": "hn-wanda-riyue",
+      "short": "万达日月广场",
+      "name": "万达影城IMAX（海口日月广场店）",
+      "brand": "万达影城",
+      "store": "海口日月广场IMAX店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-8",
+          "short": "8号厅",
+          "name": "8号厅(4K,激光)"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市国兴大道海航日月广场水瓶座L3A4楼"
+    },
+    {
+      "id": "hn-cgv-youyi",
+      "short": "CGV友谊阳光城",
+      "name": "CGV影城（友谊阳光城IMAX店）",
+      "brand": "CGV影城",
+      "store": "友谊阳光城IMAX店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-5",
+          "short": "5号激光厅",
+          "name": "5号激光厅"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市金龙路2号友谊阳光城8层"
+    },
+    {
+      "id": "hn-mixc-haikou",
+      "short": "海口万象影城",
+      "name": "万象影城（海口万象城杜比巨幕店）",
+      "brand": "万象影城",
+      "store": "海口万象城杜比巨幕店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-5",
+          "short": "5号激光厅",
+          "name": "5号激光厅"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市金贸东路4号海口万象城L555"
+    },
+    {
+      "id": "hn-zhongshi-lanhai",
+      "short": "中视蓝海",
+      "name": "中视国际影城（蓝海店）",
+      "brand": "中视国际影城",
+      "store": "蓝海店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-vip1",
+          "short": "VIP1号厅",
+          "name": "VIP1号厅"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市新风街261号蓝海购物广场4楼"
+    },
+    {
+      "id": "hn-xingyue-summer",
+      "short": "星悦夏日站",
+      "name": "Online 星悦电影汇（三亚夏日站）",
+      "brand": "Online 星悦电影汇",
+      "store": "三亚夏日站",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1号LED杜比厅",
+          "name": "1号LED杜比全景声厅"
+        },
+        {
+          "id": "hall-4",
+          "short": "4号厅",
+          "name": "4号厅"
+        },
+        {
+          "id": "hall-5",
+          "short": "5号厅",
+          "name": "5号厅"
+        },
+        {
+          "id": "hall-6",
+          "short": "6号厅",
+          "name": "6号厅"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市育秀路2号夏日站4楼"
+    },
+    {
+      "id": "hn-yinxing-gaoxingli",
+      "short": "银兴高兴里",
+      "name": "银兴国际影城（高兴里HEYLED店）",
+      "brand": "银兴国际影城",
+      "store": "高兴里HEYLED店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-5",
+          "short": "5号杜比厅",
+          "name": "5号杜比全景声厅（5楼）"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市高登西街高兴里商业区10号楼2-8层"
+    },
+    {
+      "id": "hn-bona-haikou-longhu",
+      "short": "博纳海口龙湖天街",
+      "name": "博纳国际影城海口龙湖天街激光IMAX店",
+      "brand": "博纳国际影城",
+      "store": "海口龙湖天街激光IMAX店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-10",
+          "short": "10号厅",
+          "name": "10号厅"
+        }
+      ],
+      "city": "海口",
+      "addr": "海南省海口市南海大道15号龙湖海口天街A馆5楼"
+    },
+    {
+      "id": "hn-bona-sanya-joycity",
+      "short": "博纳三亚大悦城",
+      "name": "博纳国际影城三亚大悦城店",
+      "brand": "博纳国际影城",
+      "store": "三亚大悦城店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1号BONA ONE",
+          "name": "1号 BONA ONE杜比全景声巨幕厅"
+        },
+        {
+          "id": "hall-6",
+          "short": "6号激光厅",
+          "name": "6号激光厅"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市吉阳区迎宾路大悦城购物广场五楼"
+    },
+    {
+      "id": "hn-xingyue-yazhou",
+      "short": "星悦崖州",
+      "name": "Online 星悦电影汇（崖州文体中心）",
+      "brand": "Online 星悦电影汇",
+      "store": "崖州文体中心",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-7",
+          "short": "7号厅",
+          "name": "7号厅"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市崖州区崖州大道文体中心电影院"
+    },
+    {
+      "id": "hn-haifeng-lingshui",
+      "short": "海风影院",
+      "name": "海风影院（CINITY LED店）",
+      "brand": "海风影院",
+      "store": "CINITY LED店",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1号厅",
+          "name": "1号厅"
+        }
+      ],
+      "city": "陵水",
+      "addr": "海南省陵水黎族自治县黎安镇尔蔚街海风小镇商业街2号楼2单元1层"
     }
   ],
   "reg": {
