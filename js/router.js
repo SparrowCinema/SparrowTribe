@@ -61,6 +61,7 @@ function route(){
   else if(h==="my"||h==="about") myPage();
   else if(h==="plan") planPage();
   else if(h==="stats") statsPage();
+  else if(h==="links") linksPage();
   else if(h==="poster-wall") posterWallPage();
   else if(h==="ticket-wall") {if(changing){ticketDraft=null;ticketMode="album";ticketPick=null;ticketExportOpen=false;if(ticketFilmJump)ticketFilmJump=false;else ticketQ.film="";}ticketWallPage();}
   else if(h==="taste-map") { if(window.SparrowTasteReport&&window.SparrowTastePortrait) tasteMapPage(); else { main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载中…")+'</p>'; Promise.all([loadLib("tasteReport"),loadLib("tastePortrait")]).then(()=>{ if((location.hash.slice(1)||"schedule")==="taste-map") tasteMapPage(); }).catch(()=>{ main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载失败，请检查网络后刷新")+'</p>'; }); } }
@@ -154,12 +155,18 @@ async function loadData(){
  /* 精简启动：部署时 tools/build-lite.js 生成 data/version.json（数据版本号）和 data/lite.json（去掉详情页长文字段的全部专题数据）。
     先读版本号，没变就什么都不下载；变了只读 catalog + lite 两个文件。影片详情的长文字段在打开影片页时按需补全（ensureFull）。
     没有这两个文件（本地预览、未构建）或读取失败时，退回原来的整份加载。 */
+ /* 并行请求（2026-11-30）：以前 version → catalog → cities → lite → changes 五个文件一个接一个下载，
+    网络慢时每个都要等一次往返（国内访问 GitHub Pages 实测每次 1 秒以上）。首次启动五个同时发出；
+    后台自动更新仍先只读 version.json，版本变了再同时取其余文件。 */
+ const prefetch=()=>{const o={cat:get("data/catalog.json"),cit:Object.keys(CITIES).length?null:get("data/cities.json"),lite:get("data/lite.json"),ch:get("data/changes.json")};Object.values(o).forEach(x=>x&&x.catch(()=>{}));return o;};
+ let pre=dataSignature?null:prefetch();
  let ver="";try{const vj=await get("data/version.json");ver=vj.v||"";THUMBS=!!vj.th;}catch(e){}
  if(ver&&"v:"+ver===dataSignature)return false;
- const cat=await get("data/catalog.json"),programmes=cat.programmes||[],venues=cat.venues||[];
- if(!Object.keys(CITIES).length)try{CITIES=(await get("data/cities.json")).cities||{};}catch(e){console.warn("城市坐标未加载，定位仅用影院坐标",e);}
+ if(!pre)pre=prefetch();
+ const cat=await pre.cat,programmes=cat.programmes||[],venues=cat.venues||[];
+ if(!Object.keys(CITIES).length)try{CITIES=(await (pre.cit||get("data/cities.json"))).cities||{};}catch(e){console.warn("城市坐标未加载，定位仅用影院坐标",e);}
  let packs=null,signature="";
- if(ver)try{const lite=await get("data/lite.json");if(lite.v===ver&&lite.packs){packs=programmes.map(p=>p.file?lite.packs[p.id]||null:null);if(programmes.some((p,i)=>p.file&&!packs[i]))packs=null;else{signature="v:"+ver;LITE_DETAIL=lite.detail||LITE_DETAIL;}}}catch(e){console.warn("精简数据未加载，改用完整数据",e);}
+ if(ver)try{const lite=await pre.lite;if(lite.v===ver&&lite.packs){packs=programmes.map(p=>p.file?lite.packs[p.id]||null:null);if(programmes.some((p,i)=>p.file&&!packs[i]))packs=null;else{signature="v:"+ver;LITE_DETAIL=lite.detail||LITE_DETAIL;}}}catch(e){console.warn("精简数据未加载，改用完整数据",e);}
  if(!packs){packs=await Promise.all(programmes.map(p=>p.file?get(p.file):null));signature=JSON.stringify([cat,packs]);if(signature===dataSignature)return false;}
  fullPacks={};
  applyEN(cat,packs);
@@ -177,7 +184,7 @@ async function loadData(){
  shows.sort((a,b)=>showDate(a)-showDate(b)||rank[a.v]-rank[b.v]);
  VENUES=venues;VN=vn;PROGRAMMES=programmes;PG=Object.fromEntries(programmes.map(p=>[p.id,p]));
  Object.entries(cat.aliases||{}).forEach(([o,n])=>{if(filmMap[n]&&!filmMap[o])filmMap[o]=filmMap[n];});
- {let ch=null;try{ch=await get("data/changes.json");}catch(e){}MOVES=(ch&&ch.moves)||{};} /* 场次变更记录：没有（本地预览）时为空，照旧按本机记录识别 */
+ {let ch=null;try{ch=await pre.ch;}catch(e){}MOVES=(ch&&ch.moves)||{};} /* 场次变更记录：没有（本地预览）时为空，照旧按本机记录识别 */
  F=filmMap;SH=shows;{const t=now();films.forEach(f=>{if(autoEnded(f,shows,t)){f.ended=true;f.endedAuto=1;}else if(cinemaEnded(f,shows,t))f.cinEnded=1;});}FILMS=films.filter(f=>!f.ev);days=[...new Set(SH.map(s=>s.d))];validKeys=new Set(SH.map(keyOf));planTrack();picked=readSelection();watched=readWatched();want=readWant();wantSeen=readWantSeen();migrateAliases(cat.aliases);dataSignature=signature;return true;
 }
 // 用户正在点、拖、翻页时，后台触发的整页重绘（排片更新、云端同步）往后推：
@@ -227,7 +234,8 @@ async function boot(){
   main.innerHTML='<section class="view gut boot"><p class="sub">正在载入排片…</p></section>';
   try{ await loadData(); }
   catch(e){ console.error(e); main.innerHTML='<section class="view gut boot"><h1 class="sec">排片数据加载失败</h1><p class="sub">请检查网络后重新打开。</p><button class="primary-button" data-reload>重新加载</button></section>'; return; }
-  pfilt="all"; READY=true; route(); syncStart(); tasteChanged(); TC.flush(); geoBoot();  // 首页（含扫分享二维码进入）默认显示全部专题
+  pfilt="all"; READY=true; route(); syncStart(); tasteChanged(); TC.flush(); geoBoot();
+  setTimeout(refreshProgrammeData,8000); // 网络慢时 service worker 可能先给了上次缓存的排片，几秒后再核对一次版本  // 首页（含扫分享二维码进入）默认显示全部专题
   moveNotice(mv);
 }
 // 换域名搬家的提示：刚从旧网址搬来记录时轻提示一次；在旧网址的主屏幕 App 里时，常驻提示新网址（App 模式不自动跳转）

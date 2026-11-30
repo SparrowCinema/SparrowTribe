@@ -19014,6 +19014,15 @@
     "开启云端同步或下载一份备份，换手机、清理浏览器也不会丢。": "Turn on cloud sync or download a backup so a new phone or cleared browser data won't wipe them.",
     "记录默认只存在这台浏览器里；iPhone Safari 长时间不打开可能被清掉。第一次排片或盖章后会提示一次，建议开同步或下载备份。": "Records live only in this browser by default, and iPhone Safari may clear them if you don't visit for a while. After your first plan or stamp you'll get a one-time reminder to turn on sync or download a backup.",
     "网页新增防丢提醒": "Data-safety reminder on the website",
-    "网页第一次加入排片、盖章或存票根后，会提示一次开启云端同步或下载备份，并向浏览器申请持久保存；备份提醒也开始计入个人排片和票根。": "After your first screening, stamp or ticket on the website, you'll get a one-time reminder to turn on cloud sync or download a backup, and the browser is asked to keep the data persistently. Backup reminders now also count your plan and tickets."
+    "网页第一次加入排片、盖章或存票根后，会提示一次开启云端同步或下载备份，并向浏览器申请持久保存；备份提醒也开始计入个人排片和票根。": "After your first screening, stamp or ticket on the website, you'll get a one-time reminder to turn on cloud sync or download a backup, and the browser is asked to keep the data persistently. Backup reminders now also count your plan and tickets.",
+    "加入排片前先提示撞场": "Clash warnings before you add a screening",
+    "影片页、排片清单和影院地图里，还没加入的场次如果和你已选的场次时间重叠，或间隔不够赶场（同影院约 10 分钟，跨影院按距离估算），会在场次下方提前标出「与《某片》重叠 30 分钟」；从时间表加入时也会提示。": "On film pages, the schedule list and cinema maps, a screening you haven't added now shows a warning such as “Overlaps ‘Film’ by 30 min” if it clashes with your plan or leaves too little time to get there (about 10 min within one cinema, estimated by distance between cinemas). Adding from the timetable shows the same warning.",
+    "点色块或场次旁的「+」加入；还没加入的场次如果和已选场次撞场或来不及赶场，会提前标出「与《某片》重叠 30 分钟」。「我的 › 个人排片」按天列出。": "Tap a block or the + next to a screening. Screenings that would clash with your plan, or leave too little time to get there, are flagged before you add them. Me › My plan lists them by day.",
+    "推文链接": "Links for posts",
+    "写公众号时，在「插入小程序」的页面路径里粘贴小程序路径；小红书简介、阅读原文等用网页链接。打开就是这部影片或这个专题。": "Paste the mini-program path into the page-path field when inserting the mini program in a WeChat article; use the web link elsewhere. Each link opens that film or programme directly.",
+    "搜索片名、导演或专题": "Search films, directors or programmes",
+    "小程序路径": "Mini-program path",
+    "网页链接": "Web link",
+    "没有匹配的影片或专题": "No matching films or programmes"
   }
 }

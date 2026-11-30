@@ -114,7 +114,28 @@ function markAutoEnded(data, now = Date.now()) {
 }
 
 // 一场放映的展示用对象
+// 加入排片之前的冲突预警（2026-11-30，与网站共用 shared/planner.js 的 preAddCheck / preAddText）：
+// 未加入、未散场的场次，与已选场次重叠 / 跨城市 / 间隔不够转场时返回 { lv: 'clash'|'tight', txt }。
+const _preAdd = new WeakMap();
+function preWarn(s, idx, data, picked) {
+  if (!picked || !picked.size || !data || !Planner.preAddCheck || picked.has(keyOf(s)) || ended(s, idx)) return null;
+  const sig = Array.from(picked).join(',');
+  let m = _preAdd.get(picked);
+  if (!m || m.sig !== sig || m.data !== data || m.idx !== idx) {
+    m = { sig, data, idx, ctx: plannerCtx(idx), rows: data.shows.filter(x => picked.has(keyOf(x)) && idx.F[x.id] && !ended(x, idx)) };
+    _preAdd.set(picked, m);
+  }
+  const r = Planner.preAddCheck(s, m.rows, m.ctx);
+  if (!r) return null;
+  return { lv: r.level === 'tight' ? 'tight' : 'clash', txt: Planner.preAddText(r, { en: I.isEn(), title: x => (idx.F[x.id] || {}).cn || '' }) };
+}
 function showView(s, idx, data, picked) {
+  const v = showViewBase(s, idx, data, picked);
+  const w = v.picked || v.past ? null : preWarn(s, idx, data, picked);
+  v.warn = w ? w.txt : ''; v.warnLv = w ? w.lv : '';
+  return v;
+}
+function showViewBase(s, idx, data, picked) {
   const f = idx.F[s.id]; const st = toMin(s.t);
   return {
     key: keyOf(s), y: year(s.d, s.year), d: s.d, t: s.t, end: fmt(st + durationOf(s, idx)), wk: wk(s.d, s.year), id: s.id,
@@ -165,4 +186,4 @@ const SITE_URL = 'https://sparrowcinema.org/';
 const webTip = (hash, lines, t, title) => {
   wx.setClipboardData({ data: SITE_URL + (hash || ''), success: () => wx.showModal({ title: t(title || '网页版地址已复制'), content: lines.map(x => t(x)).join('\n'), showCancel: false, confirmText: t('知道了') }) });
 };
-module.exports = { TZ, Planner, plannerCtx, tzOf, progTz, showIso, markAutoEnded, endedIn, thumb, localFirst, homeCity, ymd: showYmd, geoCity, localProg, webTip, calSub, geoOf, distKm, transfer, openMap, progForShow, durationOf, progInfo, qaOf, ended, isFest, keepPast, relTime, nextShowOf, filmOrder, filmTone, langSub, WK, year, wk, toMin, fmt, keyOf, showDate, poster, ticket, durText, index, showView };
+module.exports = { TZ, Planner, plannerCtx, preWarn, tzOf, progTz, showIso, markAutoEnded, endedIn, thumb, localFirst, homeCity, ymd: showYmd, geoCity, localProg, webTip, calSub, geoOf, distKm, transfer, openMap, progForShow, durationOf, progInfo, qaOf, ended, isFest, keepPast, relTime, nextShowOf, filmOrder, filmTone, langSub, WK, year, wk, toMin, fmt, keyOf, showDate, poster, ticket, durText, index, showView };

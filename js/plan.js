@@ -67,7 +67,7 @@ document.addEventListener('click',async e=>{
   const cu=e.target.closest('[data-copyurl]');
   if(cu){await copyText(cu.dataset.copyurl);toast('订阅链接已复制');}
 });
-function toast(message){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=message;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),2800);}
+function toast(message,ms){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=message;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),ms||2800);}
 function saveSelection(){try{localStorage.setItem(PLAN_KEY,JSON.stringify([...picked]));touchMeta('picks');wjson(PLAN_MEMO_KEY,planMemoFor([...picked]));return true;}catch{toast('当前浏览器无法保存，离开页面后可能丢失');return false;}}
 let planFilt="all";
 function planSelectorOptions(query=''){
@@ -84,6 +84,16 @@ function plannerCtx(){return {F,VN,PG,keyOf,durationOf,showMs:s=>SparrowTZ.showM
 function planToggleHTML(s){const k=keyOf(s),yes=picked.has(k);return '<button class="plan-toggle '+(yes?'selected':'')+'" data-plan="'+esc(k)+'" aria-pressed="'+yes+'" aria-label="'+(yes?'移出排片 ':'加入排片 ')+esc(F[s.id].cn)+' '+esc(s.d)+' '+s.t+'">'+(yes?'✓ 已加入':'+ 加入排片')+'</button>';}
 function showChoiceHTML(s){return '<div class="show-choice"><button class="show" data-jump="'+keyOf(s)+'"><span class="dt">'+s.d+' '+s.t+'</span><span class="x">'+wk(s.d,s.year)+' · '+placeHTML(s)+' · 散场 '+fmt(toMin(s.t)+durationOf(s))+'</span><span class="go">查看排片 ›</span></button>'+planToggleHTML(s)+'</div>';}
 function conflicts(list){return SparrowPlanner.findConflicts(list,plannerCtx());}
+/* 加入排片之前的冲突预警（2026-11-30）：未加入、未散场的场次，如与已选场次重叠 / 跨城市 / 间隔不够转场，
+   在场次的备注位置显示一行「与《XX》重叠 30 分钟」。规则在 shared/planner.js 的 preAddCheck / preAddText（小程序共用）。 */
+let preAddMemo={sig:null,rows:[]};
+function preAddInfo(s){
+  if(typeof SparrowPlanner==="undefined"||!SparrowPlanner.preAddCheck||!picked.size)return null;
+  const sig=[...picked].join(",");if(preAddMemo.sig!==sig)preAddMemo={sig,rows:selectedRows().filter(x=>!isPast(x))};
+  const r=SparrowPlanner.preAddCheck(s,preAddMemo.rows,plannerCtx());if(!r)return null;
+  return {cls:r.level==="tight"?"tight":"clash",txt:SparrowPlanner.preAddText(r,{en:LANG==="en",title:x=>F[x.id]?.cn||""})};
+}
+function preWarnHTML(s,tag="p"){if(picked.has(keyOf(s))||isPast(s))return "";const w=preAddInfo(s);return w?`<${tag} class="pre-warn ${w.cls}">${esc(w.txt)}</${tag}>`:"";}
 const regColor = f => ({cn:"#8e2a22",eu:"#2f6f6c",us:"#b26a1f",as:"#5d6b2e"})[f.reg]||"#8e2a22";
 const endMin = s => toMin(s.t)+durationOf(s);
 const durText = m => m<60 ? m+" 分钟" : Math.floor(m/60)+" 小时"+(m%60?" "+m%60+" 分":"");

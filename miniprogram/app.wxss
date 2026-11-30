@@ -73,3 +73,9 @@ input, textarea { color: var(--fg); }
 .home-tip-s{font-size:calc(20 * var(--fr));opacity:.75;line-height:1.35}
 .home-tip-x{flex:none;font-size:calc(34 * var(--r));line-height:1;padding:calc(4 * var(--r)) calc(10 * var(--r));opacity:.6}
 @keyframes homeTipIn{from{opacity:0;transform:translateY(calc(-10 * var(--r)))}to{opacity:1;transform:none}}
+
+/* 加入排片之前的冲突预警（2026-11-30，与网站 .pre-warn 一致） */
+.prewarn{display:block;margin-top:calc(6 * var(--r));font-size:calc(17 * var(--fr));line-height:1.45;font-weight:600}
+.prewarn.tight{color:var(--ochre)}
+.prewarn.clash{color:#c4372d}
+.prewarn.clash::before{content:"⚠ "}

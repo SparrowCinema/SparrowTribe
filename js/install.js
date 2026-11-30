@@ -5,8 +5,14 @@ let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;if(location.hash==="#install")installPage();});
 window.addEventListener("appinstalled",()=>{installPrompt=null;toast("已添加到手机桌面");if(location.hash==="#install")installPage();});
 if("serviceWorker" in navigator&&location.protocol==="https:"){
-  const hadController=!!navigator.serviceWorker.controller;let updatingPage=false;
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadController&&!updatingPage){updatingPage=true;location.reload();}});
+  /* 新版本上线后不在用户操作中途整页刷新（2026-11-30）：以前新 service worker 一接管就 location.reload()，
+     刚打开或正在点的时候会突然重载、再等一遍「正在载入排片」。现在只记下「有新版本」，等页面切到后台（锁屏、切 App、
+     切标签页）时再刷新；后台冻结没刷成的，下次切回前台时刷新——桌面 App 从后台恢复仍能装上新代码。
+     页面本身每次打开都从网络取最新的 index.html，新代码在下次打开时也会自然生效。 */
+  const hadController=!!navigator.serviceWorker.controller;let updatingPage=false,swPending=false;
+  const swReload=()=>{if(updatingPage)return;updatingPage=true;location.reload();};
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadController&&!updatingPage){swPending=true;if(document.visibilityState==="hidden")swReload();}});
+  document.addEventListener("visibilitychange",()=>{if(swPending)swReload();});
   window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const check=()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{});};
     document.addEventListener("visibilitychange",check);window.addEventListener("pageshow",check);check();
