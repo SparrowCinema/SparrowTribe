@@ -86,7 +86,15 @@ Page({
   closeSel() { this.setData({ selOpen: false, selQuery: '' }); },
   stopMove() {},
   subCal() { U.calSub(this.id, I.isEn(), t); },
-  copyTicket() { wx.setClipboardData({ data: this.data.p.ticketUrl, success: () => wx.showToast({ title: t('购票链接已复制，请在浏览器打开'), icon: 'none' }) }); },
+  copyTicket() {
+    const p = this.data.p || {};
+    const copy = () => wx.setClipboardData({ data: p.ticketUrl, success: () => wx.showToast({ title: t('购票链接已复制，请在浏览器打开'), icon: 'none' }) });
+    if (p.ticketShortLink && typeof wx.navigateToMiniProgram === 'function') {
+      wx.navigateToMiniProgram({ shortLink: p.ticketShortLink, fail: err => { if (!/cancel/i.test((err && err.errMsg) || '')) copy(); } });
+      return;
+    }
+    copy();
+  },
   previewTicket() { wx.previewImage({urls:["https://sparrowcinema.org/"+this.data.p.ticket]}); },
   toggleGone() { this.setData({ goneOpen: !this.data.goneOpen }); },
   open(e) { wx.navigateTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
