@@ -1,5 +1,6 @@
 {
   "exact": {
+    "排片显示全部城市": "Schedule shows every city",
     "标准": "Standard",
     "时刻表密度": "Timetable density",
     "片目可以搜影展": "Search the film list by festival",
@@ -16905,6 +16906,8 @@
     }
   },
   "ui": {
+    "按日期、城市、影院、专题筛选。默认显示全部城市；点「定位」后，所在城市的影院和场次排在最前，片目和专题页也把所在城市的专题排前面。": "Filter by date, city, cinema or programme. All cities are shown by default; tap “Locate” and your city’s cinemas and screenings come first, and the film list and programmes put your city’s programmes on top.",
+    "排片页不再默认只看一座城市，打开就显示全部城市的排片。点排片页的「定位」后，所在城市的影院和场次排在最前，片目、专题页也会把所在城市的专题排到前面。": "The schedule no longer shows just one city by default – it opens with every city. Tap “Locate” on the schedule and your city’s cinemas and screenings come first; the film list and programme pages also put your city’s programmes on top.",
     "搜片名、导演、演员或影展（如「戛纳」「金马奖 最佳导演」），按专题、城市、版本或想看、看过筛选。": "Search by title, director, cast or festival (e.g. “Cannes”, “Golden Horse Best Director”), and filter by programme, city, edition, or want-to-see / watched.",
     "片目搜索框可以直接搜影展名字，如「戛纳」「圣丹斯」「金马奖 最佳导演」，列出在影展与荣誉里出现过的影片，并在片名下标出命中的那一条。同一影展的不同叫法（戛纳影展 / 戛纳电影节 / Cannes）都能搜到。": "The film-list search now finds festivals: try “Cannes”, “Sundance” or “金马奖 最佳导演” to list films that appear in that festival’s selections or awards, with the matching entry shown under the title. Different names for the same festival (戛纳影展 / 戛纳电影节 / Cannes) all work.",
     "搜索片名、导演、演员、影展": "Search title, director, cast, festival",
@@ -18839,7 +18842,6 @@
     "微信搜「麻雀观影护照」打开小程序，网页和小程序可以连成同一份档案。": "Search 麻雀观影护照 in WeChat for the mini-program; it can share one profile with the website.",
     "一个色块是一场放映，红线是当前时间。": "Each block is one screening; the red line marks the current time.",
     "右上角可以切换时间轴和清单。": "Switch between timeline and list at the top right.",
-    "按日期、城市、影院、专题筛选，默认只看你所在的城市。": "Filter by date, city, cinema or programme. By default you see your own city.",
     "黄色「映后活动」，蓝色「字幕机」；免费放映、产业放映等写在备注里。": "Yellow means a post-screening event, blue means subtitle display; free or industry screenings are noted below.",
     "点色块或场次旁的「+」加入；「我的 › 个人排片」按天列出，撞场会提醒。": "Tap a block or the + next to a screening. Me › My plan lists them by day and flags clashes.",
     "相邻两场会估算转场和映后时间，来不及标橙色；点「地图」可以导航。": "Travel and Q&A time between screenings is estimated; tight gaps turn orange. Tap Map to navigate.",
