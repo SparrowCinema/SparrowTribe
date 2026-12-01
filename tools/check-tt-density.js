@@ -64,6 +64,12 @@ try{
   assert(!/<scroll-view[\s\S]*class="th"><text class="tv">[\s\S]*<\/scroll-view>/.test(wxml),'no header cells left inside the scroll-view');
   assert(/bindscroll="\{\{TS\.scroll\}\}"/.test(wxml)&&/change:k="\{\{TS\.reset\}\}"/.test(wxml),'header follows horizontal scroll via ttsync.wxs');
   assert(/\.tt-hbar\s*\{[^}]*position:\s*sticky/.test(wxss),'header row is sticky');
+  // 总览时左上角「时间」格与时间轴等宽（2026-12-01 修复：.tt-hbar.dense .th 给角格也加了内边距，表头整体右移）
+  assert(!/\.tt-hbar\.dense \.th\b/.test(wxss)&&/\.tt-hbar\.dense \.hcol \{ padding/.test(wxss),'overview padding only on auditorium cells, not the corner');
+  assert(/\.corner \{ padding: 0;/.test(wxss)&&/\.tt-hbar \.corner \{ box-sizing: content-box; \}/.test(wxss),'corner = 96rpx + 2rpx border, same as the time axis');
+  // 开场线：色块顶边用本片深色加粗
+  assert(/border-top:calc\(6 \* var\(--r\)\) solid \{\{item\.tone\.ink\}\}/.test(wxml),'mini-program start-time line');
+  assert(/\.tt-b\.fc\{border-top:3px solid var\(--i\)\}/.test(fs.readFileSync(path.join(root,'app.css'),'utf8')),'web start-time line');
   assert(/class="cap"[^\n]*class="dens"[^\n]*data-mode="std"[^\n]*data-mode="overview"/.test(wxml)&&!/tt-zoom/.test(wxml),'「标准 / 总览」 text toggle next to the date, no icon button');
   assert(/scroll-left="\{\{ttLeft\}\}"/.test(wxml)&&/change:left="\{\{TS\.left\}\}"/.test(wxml),'scroll-view and header follow ttLeft');
   // ttsync.wxs：滚动时表头跟着平移，重建时归位
