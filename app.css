@@ -1932,3 +1932,5 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .tt-wrap.dense .tt-post,.tt-wrap.dense .tt-qa{left:3px;right:3px;padding:1px 6px;border-radius:6px}
 .tt-wrap.dense .tt-post b,.tt-wrap.dense .tt-qa b{font-size:var(--t-xs)}
 .tt-wrap.dense .tt-post small,.tt-wrap.dense .tt-qa small{display:none}
+/* 片目搜索：只靠影展与荣誉搜到时，显示命中的那条荣誉（js/films.js honorHitHTML） */
+.fcard .info .fhit{display:block;margin-top:3px;font-size:var(--t-xs);line-height:1.45;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -45,6 +45,7 @@ require('./check-mp-update.js');
 require('./check-planner-tz.js');
 require('./check-prewarn-mp.js');
 require('./check-tt-density.js');
+require('./check-fest-search.js');
 require('./check-recommend.js');
 require('./check-handbook.js');
 require('./check-notes-eco.js');

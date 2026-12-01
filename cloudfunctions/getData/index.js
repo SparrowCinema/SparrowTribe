@@ -211,9 +211,13 @@ function detailPart(data, i, en = true) {
 // 不带 v 的旧版小程序仍拿到原来的格式，不受影响。
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const activeIds = data => new Set((data.programmes || []).filter(p => p.ongoing || !p.end || p.end >= todayBJ()).map(p => p.id));
+// 片目搜索影展名（2026-12-01）：honors 是长文、不进首屏，另给一份「年份 影展名」清单 fx 供搜索（规则与 shared/library.js 的 festList 一致）
+const honorBase = h => { const t = String(h == null ? '' : h), i = t.indexOf('｜'); return (i >= 0 ? t.slice(i + 1) : t).trim().split(/\s+[·•]\s+/)[0].trim(); };
+const festList = honors => { const out = []; (honors || []).forEach(h => { const b = honorBase(h); if (b && !out.includes(b)) out.push(b); }); return out; };
+const lean = f => { const r = drop(f, HEAVY), fx = festList(f.honors); if (fx.length) r.fx = fx; return r; };
 function packOf(data, keep) {
   const shows = data.shows.filter(s => keep(s.p)), used = new Set(shows.map(s => s.id));
-  const films = data.films.filter(f => keep(f.prog) || used.has(f.id)).map(f => drop(f, HEAVY));
+  const films = data.films.filter(f => keep(f.prog) || used.has(f.id)).map(lean);
   const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], HEAVY); });
   return { films, shows, e };
 }

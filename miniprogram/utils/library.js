@@ -5,7 +5,77 @@
  const list=v=>Array.isArray(v)?v.map(String).filter(Boolean):(v==null||v===''||v==='all'?[]:String(v).split(',').filter(x=>x&&x!=='all'));
  const has=(v,id)=>{const a=list(v);return !a.length||a.includes(String(id));};
  const toggle=(v,id)=>{const a=list(v),i=a.indexOf(String(id));if(i<0)a.push(String(id));else a.splice(i,1);return a.length?a.join(','):'all';};
- function matches(f,query){const hay=[f.cn,f.cnZh,f.cnDb,...(f.titleAliases||[]),f.en,f.o,f.dir,f.dirO,f.c,(f.cast||[]).join(' '),f.version].filter(Boolean).join(' ').toLocaleLowerCase();return String(query||'').toLocaleLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));}
+ /* 影展搜索（2026-12-01）：片目搜索也查影片的「影展与荣誉」。同一影展在资料里写法不一（戛纳国际电影节 / 戛纳影展 / 戛纳电影节、
+    日舞影展＝圣丹斯、Cannes），FESTS 每组是同一影展的各种叫法：荣誉里出现其中一个，整组都算进可搜索的文字，搜任一叫法都能找到。
+    别名只写不会误配的全称或专名（不要写「金像奖」这种会同时命中奥斯卡金像奖的短词）。影片的 honors 没有载入时（小程序首屏）用 fx：
+    由 honors 提取的「年份 影展名」清单，getData 云函数随首屏下发（规则同 festList）。 */
+ const FESTS=[
+  ['戛纳国际电影节','戛纳电影节','戛纳影展','坎城影展','Cannes'],
+  ['柏林国际电影节','柏林电影节','柏林影展','Berlinale','Berlin International Film Festival'],
+  ['威尼斯国际电影节','威尼斯电影节','威尼斯影展','Venice Film Festival','Venice International Film Festival','Mostra'],
+  ['多伦多国际电影节','多伦多电影节','多伦多影展','Toronto International Film Festival'],
+  ['圣丹斯电影节','日舞影展','圣丹斯','Sundance'],
+  ['釜山国际电影节','釜山电影节','釜山影展','Busan International Film Festival'],
+  ['鹿特丹国际电影节','鹿特丹电影节','鹿特丹影展','Rotterdam','IFFR'],
+  ['洛迦诺国际电影节','洛迦诺电影节','洛迦诺影展','罗卡诺影展','Locarno'],
+  ['卡罗维发利国际电影节','卡罗维发利电影节','卡罗维瓦利影展','卡罗维发利','Karlovy Vary'],
+  ['圣塞巴斯蒂安国际电影节','圣塞巴斯蒂安电影节','圣塞巴斯蒂安影展','San Sebastián','San Sebastian'],
+  ['东京国际电影节','东京电影节','东京影展','Tokyo International Film Festival'],
+  ['金马奖','金马影展','金马国际影展','台北金马','Golden Horse'],
+  ['金鸡奖','金鸡影展','金鸡百花电影节','中国电影金鸡奖','Golden Rooster'],
+  ['奥斯卡金像奖','奥斯卡','Academy Award','Oscar'],
+  ['香港电影金像奖','Hong Kong Film Award'],
+  ['香港国际电影节','香港电影节','HKIFF','Hong Kong International Film Festival'],
+  ['上海国际电影节','上海电影节','金爵奖','金爵国际影展','Shanghai International Film Festival','SIFF'],
+  ['北京国际电影节','北京电影节','天坛奖','Beijing International Film Festival','BJIFF'],
+  ['平遥国际电影展','平遥电影展','平遥影展','Pingyao'],
+  ['FIRST青年电影展','FIRST影展','FIRST International Film Festival'],
+  ['海南岛国际电影节','海南国际电影节','Hainan Island International Film Festival'],
+  ['吴天明青年电影展','吴天明青年电影','Wu Tianming'],
+  ['金球奖','Golden Globe'],
+  ['英国电影学院奖','英国学院奖','BAFTA'],
+  ['欧洲电影奖','European Film Award'],
+  ['纽约电影节','纽约影展','New York Film Festival','NYFF'],
+  ['伦敦电影节','伦敦影展','BFI London Film Festival','London Film Festival'],
+  ['特柳赖德电影节','特柳赖德影展','Telluride'],
+  ['翠贝卡电影节','翠贝卡影展','Tribeca'],
+  ['西南偏南','SXSW'],
+  ['新西兰国际电影节','新西兰电影节','纽西兰影展','New Zealand International Film Festival'],
+  ['蒙特利尔','蒙特娄','Montréal','Montreal'],
+  ['墨尔本国际电影节','墨尔本电影节','墨尔本影展','Melbourne International Film Festival'],
+  ['悉尼电影节','悉尼影展','Sydney Film Festival'],
+  ['温哥华国际电影节','温哥华电影节','温哥华影展','Vancouver International Film Festival'],
+  ['耶路撒冷电影节','耶路撒冷影展','Jerusalem Film Festival'],
+  ['苏黎世电影节','苏黎世影展','Zurich Film Festival'],
+  ['锡切斯','Sitges'],
+  ['安纳西国际动画电影节','安纳西','Annecy'],
+  ['戈雅奖','Goya Award'],
+  ['独立精神奖','Independent Spirit'],
+  ['凯撒奖','César Award','Cesar Award'],
+  ['大卫奖','意大利大卫','David di Donatello'],
+  ['电影旬报','Kinema Junpo']
+ ].map(g=>g.map(a=>a.toLocaleLowerCase()));
+ const HON_SEP='｜';
+ const honorText=h=>{const t=String(h==null?'':h),i=t.indexOf(HON_SEP);return (i>=0?t.slice(i+1):t).trim();};
+ // 「获奖｜2025 翠贝卡电影节 · 最佳剧本」→「2025 翠贝卡电影节」
+ const honorBase=h=>honorText(h).split(/\s+[·•]\s+/)[0].trim();
+ function festList(honors){const out=[];(honors||[]).forEach(h=>{const b=honorBase(h);if(b&&!out.includes(b))out.push(b);});return out;}
+ function festHay(f){
+  const parts=(f.honors||[]).map(honorText).concat(f.fx||[]);if(!parts.length)return '';
+  const t=parts.join(' ').toLocaleLowerCase(),ext=[];
+  FESTS.forEach(g=>{if(g.some(a=>t.includes(a)))ext.push(...g);});
+  return t+' '+ext.join(' ');
+ }
+ const words=q=>String(q||'').toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ function baseHay(f){return [f.cn,f.cnZh,f.cnDb,...(f.titleAliases||[]),f.en,f.o,f.dir,f.dirO,f.c,(f.cast||[]).join(' '),f.version].filter(Boolean).join(' ').toLocaleLowerCase();}
+ /* 片名、导演等字段没有的词，必须落在同一条荣誉里：「金马奖 最佳导演」只找金马奖最佳导演，不把金马奖某项提名和别的奖的最佳导演拼在一起 */
+ function honorHit(f,query){
+  const w=words(query);if(!w.length)return '';const base=baseHay(f);if(w.every(x=>base.includes(x)))return '';
+  const rest=w.filter(x=>!base.includes(x)),list=(f.honors&&f.honors.length?f.honors:(f.fx||[])).map(String);
+  return list.find(h=>{const t=festHay({honors:[h]});return rest.every(x=>t.includes(x));})||'';
+ }
+ function matches(f,query){const w=words(query);if(!w.length)return true;const base=baseHay(f);return w.every(x=>base.includes(x))||!!honorHit(f,query);}
+ /* honorHit：只靠影展与荣誉命中时，返回命中的那条荣誉，片目卡片上显示「为什么搜到这部」；片名、导演等已命中则返回 '' */
  function catalogueFilm(f){return !f.ev&&!f.screeningParts?.length;}
  function inSection(programme,id,section){
   return programme.sections?.[id]===section||Boolean(programme.extraSections?.[section]?.includes(id));
@@ -172,5 +242,5 @@
   years.forEach((g,i)=>{g.defOpen=!byYear||i===0||opened<PAST_OPEN_MIN;opened+=g.defOpen?g.items.length:0;});
   return {byYear,years,batchSize};
  }
- const api={catalogueFilm,inSection,screeningGroups,matches,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
+ const api={catalogueFilm,inSection,screeningGroups,matches,honorHit,festList,festHay,FESTS,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
 })(typeof window!=='undefined'?window:this);

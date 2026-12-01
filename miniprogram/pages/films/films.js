@@ -45,7 +45,13 @@ Page({
     const wanted=status.wanted,fresh=wanted&&Want.newCount(f.id,data.shows.filter(s=>s.id===f.id&&!U.ended(s,idx)).map(U.keyOf))>0;
     const wTier=wanted?Want.tierOf(f.id):2,wantTag=wTier===1?t('必看'):wTier===3?t('随缘'):t('想看');
     return {wanted,wTier,wantTag,fresh,planned:status.planned,watched:status.watched,event:status.event,lastChance:status.lastChance,id:f.id, cn: f.cn, en: f.en || f.o, dir: f.dir, c: t(f.c), y: f.y, version: t(f.version || ''), db: f.r && f.r[0] != null ? f.r[0] : '—',
-      release: f.ended ? t('已下映') : t(f.release || ''), poster: U.thumb(f), color: (data.reg[f.reg] || {}).c, next: nxl ? U.ymd(nxl) + ' ' + nxl.t : '' };
+      release: f.ended ? t('已下映') : t(f.release || ''), poster: U.thumb(f), color: (data.reg[f.reg] || {}).c, next: nxl ? U.ymd(nxl) + ' ' + nxl.t : '', hit: this.hitOf(f) };
+  },
+  // 只靠「影展与荣誉」搜到的影片，多一行命中的荣誉（与网站 honorHitHTML 一致）；honors 还没载入时用 getData 首屏带的 fx（年份 + 影展名）
+  hitOf(f) {
+    const q = this.data.q; if (!q) return '';
+    const h = Library.honorHit(f, q); if (!h) return '';
+    const i = h.indexOf('｜'); return i >= 0 ? t(h.slice(0, i)) + ' · ' + h.slice(i + 1) : h;
   },
   build() {
     const data = app.globalData.data, idx = U.index(data), {mine,pf,q}=this.data,ctx=this.context();
@@ -97,7 +103,9 @@ Page({
     const pastN = past.reduce((n, x) => n + x.n, 0);
     const pastMinis = past.slice(0, 5).map(x => ({ id: x.id, bg: x.bg }));
     const pastAnyWatched = past.some(x => x.hasWatched);
-    const pastPool = this.pastWatchedOnly ? past.filter(x => x.hasWatched) : past;
+    // 「我看过的」：只留看过的影片（书脊部数、展开的片单都只算看过的），与网站一致
+    const seenRow = r => { const w = watchedMap[r.id]; return !!(w && !w.del && w.d); }, seenRows = {};
+    const pastPool = this.pastWatchedOnly ? past.filter(x => x.hasWatched).map(x => { const rs = (full.past[x.id] || []).filter(seenRow); seenRows[x.id] = rs; return Object.assign({}, x, { n: rs.length, sub: t(rs.length + ' 部'), stack: stack(rs) }); }) : past;
     const grouped = Library.groupPastByYear ? Library.groupPastByYear(pastPool, x => x.year) : { byYear: false, years: [{ year: 'all', items: pastPool }], batchSize: 12 };
     const pastYearPills = grouped.byYear ? grouped.years.map(g => ({ year: g.year, label: g.year === '其他' ? t('其他') : g.year, cnt: g.items.length })) : [];
     const curYearFilt = grouped.byYear && this.pastYearFilt && grouped.years.some(g => g.year === this.pastYearFilt) ? this.pastYearFilt : '';
@@ -110,7 +118,7 @@ Page({
     if (pastDrawerOpen && pickId) {
       const hit = visItems.find(x => x.id === pickId);
       if (hit) {
-        const hitRows = full.past[hit.id] || [];
+        const hitRows = seenRows[hit.id] || full.past[hit.id] || [];
         hit.open = true; hit.rows = hitRows;
         pastPanel = { id: hit.id, kind: hit.kind, name: hit.name, meta: t(hit.n + ' 部') + (hit.period ? ' · ' + hit.period : ''), rows: hitRows };
       }

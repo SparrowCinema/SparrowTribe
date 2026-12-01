@@ -50,11 +50,13 @@ const progGroupOrder = () => PROGRAMMES.slice().sort((x,y)=>(localProg(y)?1:0)-(
 /* 定位城市里的进行中/即将开始专题（专题城市或有未散场场次在该城）排最前；没有定位或该城没有专题时保持默认顺序 */
 function geoActiveCity(){return (GEO_CITY&&GEO_CITY.c)||"";}
 function localProg(p){const c=geoActiveCity();if(!c||progStatus(p)==="ended")return false;return p.city===c||SH.some(x=>x.p===p.id&&VN[x.v]&&VN[x.v].city===c&&!isPast(x));}
+// 只靠「影展与荣誉」搜到的影片，卡片上多一行命中的荣誉（如「入围 · 2025 东京国际电影节 · 亚洲未来单元」）
+function honorHitHTML(f){if(!fq)return "";const h=window.SparrowLibrary.honorHit(f,fq);if(!h)return "";const i=h.indexOf("｜");return `<span class="fhit">${esc(i>=0?tr(h.slice(0,i))+" · "+h.slice(i+1):h)}</span>`;}
 function filmCardHTML(f, ns){
   const sub = ns ? `<span class="nx">下一场 ${ns.d} ${wk(ns.d)} ${ns.t} · ${esc(vShort(VN[ns.v]))}</span>` : f.ended ? `<span class="rel">已下映</span>` : f.release ? `<span class="rel">${esc(f.release)}</span>` : "";
   return `<button class="fcard" data-film="${f.id}">
       ${slateHTML(f)}
-      <span class="info"><b>${esc(f.cn)}${editionHTML(f)}</b><span class="o">${esc([LANG!=="en"&&f.cnDb&&f.cnDb!==f.cn?f.cnDb:"",f.en||f.o||""].filter(Boolean).join(" · "))}</span><span class="d">${[f.dir,f.c].filter(Boolean).map(esc).join(" · ")}</span>${f.language||f.subtitles?`<span class="film-language">${[f.language,f.subtitles].filter(Boolean).map(esc).join(" · ")}</span>`:""}${sub}${libraryBadges(f)}</span>
+      <span class="info"><b>${esc(f.cn)}${editionHTML(f)}</b><span class="o">${esc([LANG!=="en"&&f.cnDb&&f.cnDb!==f.cn?f.cnDb:"",f.en||f.o||""].filter(Boolean).join(" · "))}</span><span class="d">${[f.dir,f.c].filter(Boolean).map(esc).join(" · ")}</span>${f.language||f.subtitles?`<span class="film-language">${[f.language,f.subtitles].filter(Boolean).map(esc).join(" · ")}</span>`:""}${sub}${honorHitHTML(f)}${libraryBadges(f)}</span>
       <span class="score"><b>${f.r[0]??"—"}</b>豆瓣</span></button>`;
 }
 /* 片目分组折叠：
@@ -95,9 +97,10 @@ function filmsPastHTML(endedGroups,autoOpen){
   const header=`<button type="button" class="past-drawer-h" data-fl-past-toggle aria-expanded="${drawerOpen}"><span class="pd-copy"><b>${esc(tr("往期专题"))}</b><small>${esc(tr(endedGroups.length+" 个专题"))} · ${esc(tr(totalFilms+" 部影片"))}</small></span>${miniHTML}<span class="fold-btn" aria-hidden="true">${CHEV}</span></button>`;
   if(!drawerOpen)return `<section class="past-drawer" id="fl-past-drawer">${header}</section>`;
 
-  const hasWatchedIn=rows=>rows.some(f=>{const r=watched[f.id];return !!(r&&!r.del&&r.d);});
+  const seen=f=>{const r=watched[f.id];return !!(r&&!r.del&&r.d);},hasWatchedIn=rows=>rows.some(seen);
   const anyWatched=endedGroups.some(([,r])=>hasWatchedIn(r));
-  const pool=flPastWatchedOnly?endedGroups.filter(([,r])=>hasWatchedIn(r)):endedGroups;
+  /* 「我看过的」：只留看过的影片（书脊部数、展开的片单都只算看过的），一部没看过的专题不显示 */
+  const pool=flPastWatchedOnly?endedGroups.map(([p,r])=>[p,r.filter(seen)]).filter(([,r])=>r.length):endedGroups;
   const grouped=L?.groupPastByYear?L.groupPastByYear(pool,([p])=>L.progEndYear(p,progRange(p)[1])):{byYear:false,years:[{year:"全部",items:pool}],batchSize:12};
   const showYears=grouped.byYear;
   const showTools=showYears||(endedGroups.length>=6&&anyWatched);
@@ -190,7 +193,7 @@ function filmsIntroHTML(){const total=catalogueFilms().length,live=catalogueFilm
     '<p class="sub fi-sub">按专题分组，每个专题可收起；已放映的收进专题内，专题结束后归入「往期专题」。右侧为豆瓣评分。</p>';}
 function films(){
   main.innerHTML = `<section class="view gut"><h1 class="sec">片目</h1>${filmsIntroHTML()}
-    <label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="fq" aria-label="搜索片名、导演、演员" placeholder="搜索片名、导演、演员" value="${esc(fq)}" autocomplete="off" enterkeyhint="search"></label>
+    <label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="fq" aria-label="搜索片名、导演、演员、影展" placeholder="搜索片名、导演、演员、影展" value="${esc(fq)}" autocomplete="off" enterkeyhint="search"></label>
     <div id="fl-filters">${libraryFiltersHTML()}</div>
     <div id="flist-wrap">${filmsListHTML()}</div>${presentersHTML()}</section>`;
 }
