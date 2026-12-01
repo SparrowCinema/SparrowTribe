@@ -53,6 +53,13 @@ exports.main = async (event) => {
   if (event.action === 'set') {
     const keys = Array.isArray(event.keys) ? event.keys.filter(k => typeof k === 'string').slice(0, 500) : [];
     await upsert(OPENID, { keys });
+    // 兜底：任何方式移出排片后，顺手撤销云端已不在最新排片里的待发场次提醒
+    try {
+      const where = keys.length
+        ? { openid: OPENID, kind: 'show', state: 'wait', key: _.nin(keys) }
+        : { openid: OPENID, kind: 'show', state: 'wait' };
+      await db.collection('remind').where(where).update({ data: { state: 'cancel' } });
+    } catch (e) { }
     return { ok: true, n: keys.length };
   }
   if (event.action === 'setWatched') {

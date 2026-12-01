@@ -73,10 +73,29 @@ async function tick() {
   const cache = await readCache(); if (!cache) return { ok: false, msg: 'no data' };
   const idx = R.index(cache.data), trusted = now - cache.at < 2 * R.HOUR && idx.shows.length > 0;
   const tid = await tmplId(); let sent = 0;
+  const planCache = new Map(); // openid -> Set(keys) | null（没有 plans 文档时不误拦）
+  async function planKeysOf(openid) {
+    if (planCache.has(openid)) return planCache.get(openid);
+    let set = null;
+    try {
+      const r = await db.collection('plans').doc(openid).get();
+      if (r && r.data && Array.isArray(r.data.keys)) set = new Set(r.data.keys);
+    } catch (e) { }
+    planCache.set(openid, set);
+    return set;
+  }
   for (const d of docs) {
     const r = R.decide(d, idx, now, trusted);
     if (r.act === 'wait') continue;
     if (r.act === 'expire') { await col.doc(d._id).update({ data: { state: 'expired' } }); continue; }
+    // 发送场次提醒前二次核对云端最新排片：已移出排片则自动标 cancel，不发误提醒
+    if (d.kind === 'show') {
+      const pkeys = await planKeysOf(d.openid);
+      if (pkeys && !pkeys.has(d.key)) {
+        await col.doc(d._id).update({ data: { state: 'cancel' } });
+        continue;
+      }
+    }
     try {
       await cloud.openapi.subscribeMessage.send({ touser: d.openid, templateId: tid, page: r.page, data: r.data, miniprogramState: STATE[d.env] || 'formal', lang: 'zh_CN' });
       await col.doc(d._id).update({ data: { state: 'sent', sentAt: now, sentKind: r.kind } }); sent++;
@@ -102,7 +121,10 @@ exports.main = async (event) => {
   if (a === 'add') return add(OPENID, event);
   if (a === 'cancel') {
     const kind = event.kind === 'want' ? 'want' : 'show', where = { openid: OPENID, kind, state: 'wait' };
-    if (kind === 'show') where.key = String(event.key || ''); else where.film = String(event.film || '');
+    if (kind === 'show') {
+      const keys = Array.isArray(event.keys) ? event.keys.filter(k => typeof k === 'string' && k).slice(0, 500) : [];
+      where.key = keys.length ? _.in(keys) : String(event.key || '');
+    } else where.film = String(event.film || '');
     try { await db.collection(COL).where(where).update({ data: { state: 'cancel' } }); } catch (e) { }
     return { ok: true };
   }
