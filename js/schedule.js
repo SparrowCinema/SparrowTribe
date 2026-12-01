@@ -69,10 +69,10 @@ function dayStripHTML(ds, list){
 }
 // 单日时刻表：纵轴为时间，横向每列一个影厅
 const POST_MIN=30;
-const TT_PAD=10;
+const TT_PAD=10; // 时刻表顶部留白：第一个整点刻度也能居中压在格线上 // 映后活动：甘特图在影片结束后预留 30 分钟
 // 时刻表密度（2026-12-01）：标准＝每分钟 1.8px；总览＝每分钟 1.0px、列更窄，色块只留开场时间与片名，一屏看更多影厅。记在本机 sparrow-tt-density
 let ttDense=false;try{ttDense=localStorage.getItem('sparrow-tt-density')==='overview';}catch{}
-const TT_DENSE={K:1,minH:40},TT_STD={K:1.8,minH:78}; // 时刻表顶部留白：第一个整点刻度也能居中压在格线上 // 映后活动：甘特图在影片结束后预留 30 分钟
+const TT_DENSE={K:1,minH:40},TT_STD={K:1.8,minH:78};
 function timetableHTML(day, list, tz){
   const ds = list.filter(x=>x.d===day);
   if(!ds.length) return "";
