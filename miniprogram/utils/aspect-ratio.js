@@ -5,27 +5,27 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const LABELS = {
     '0.56:1': ['竖屏 9:16', 'Vertical 9:16'],
-    '0.75:1': ['竖屏 3:4', 'Vertical 3:4'],
-    '1.00:1': ['方形 1:1', 'Square 1:1'],
-    '1.19:1': ['早期有声画幅', 'Movietone'],
-    '1.20:1': ['早期有声画幅', 'Early Sound'],
-    '1.31:1': ['默片标准画幅', 'Silent Standard'],
-    '1.33:1': ['4:3 标准画幅', '4:3 Standard'],
-    '1.37:1': ['学院画幅', 'Academy'],
-    '1.43:1': ['IMAX 1.43', 'IMAX 1.43'],
-    '1.50:1': ['3:2 / VistaVision', '3:2 / VistaVision'],
-    '1.66:1': ['欧洲宽银幕', 'European Widescreen'],
-    '1.75:1': ['宽银幕', 'Widescreen'],
-    '1.78:1': ['16:9 宽银幕', '16:9 Widescreen'],
-    '1.85:1': ['遮幅宽银幕', 'Flat'],
-    '1.90:1': ['IMAX 1.90', 'IMAX 1.90'],
-    '2.00:1': ['Univisium 2:1', 'Univisium 2:1'],
-    '2.20:1': ['70mm 宽银幕', '70mm'],
-    '2.35:1': ['变形宽银幕', 'Scope'],
-    '2.39:1': ['变形宽银幕', 'Scope'],
-    '2.40:1': ['变形宽银幕', 'Scope'],
+    '0.75:1': ['竖屏', 'Vertical'],
+    '1.00:1': ['方形', 'Square'],
+    '1.19:1': ['早期有声', 'Movietone'],
+    '1.20:1': ['早期有声', 'Early sound'],
+    '1.31:1': ['默片', 'Silent'],
+    '1.33:1': ['4:3', '4:3'],
+    '1.37:1': ['学院', 'Academy'],
+    '1.43:1': ['IMAX', 'IMAX'],
+    '1.50:1': ['3:2', '3:2'],
+    '1.66:1': ['欧洲遮幅', 'European flat'],
+    '1.75:1': ['遮幅', 'Flat'],
+    '1.78:1': ['16:9', '16:9'],
+    '1.85:1': ['遮幅', 'Flat'],
+    '1.90:1': ['IMAX', 'IMAX'],
+    '2.00:1': ['2:1', '2:1'],
+    '2.20:1': ['70mm', '70mm'],
+    '2.35:1': ['宽银幕', 'Scope'],
+    '2.39:1': ['宽银幕', 'Scope'],
+    '2.40:1': ['宽银幕', 'Scope'],
     '2.55:1': ['CinemaScope', 'CinemaScope'],
-    '2.66:1': ['早期变形宽银幕', 'Early CinemaScope'],
+    '2.66:1': ['早期 CinemaScope', 'Early CinemaScope'],
     '2.76:1': ['Ultra Panavision 70', 'Ultra Panavision 70']
   };
 
@@ -107,16 +107,15 @@
     }
     const ratios = Array.isArray(a.ratios) ? a.ratios.filter(Boolean) : [];
     if (!ratios.length || a.status === 'pending') return t('待核实', 'To be verified');
-    const note = en ? (a.noteEn || a.note || '') : (a.note || '');
-    if (ratios.length === 1) {
-      const r = ratios[0];
-      const tag = note || labelOf(r, en);
-      if (!tag) return r;
-      return en ? `${r} (${tag})` : `${r}（${tag}）`;
-    }
-    const joined = ratios.join(' / ');
-    if (note) return `${joined} · ${note}`;
-    return en ? `${joined} (Variable)` : `${joined}（多画幅）`;
+    // 每个画幅一行：「1.85:1（遮幅）」；填了 uses / usesEn（与 ratios 一一对应的版本或影厅）时括号里写版本，
+    // 如「1.43:1（IMAX 70mm 与双激光 IMAX）」。不显示 note 备注。
+    const uses = (en ? a.usesEn : a.uses) || [];
+    return ratios.map((r, i) => {
+      const n = String(r);
+      const tag = (typeof uses[i] === 'string' && uses[i].trim()) || labelOf(r, en);
+      if (!tag) return n;
+      return en ? `${n} (${tag})` : `${n}（${tag}）`;
+    }).join('\n');
   }
 
   function rows(f, en) {

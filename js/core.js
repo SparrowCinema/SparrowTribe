@@ -200,7 +200,6 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const paragraphsHTML = value => String(value||"").split(/\n{2,}/).map(p=>`<p>${esc(p)}</p>`).join("");
 const creditsHTML = f => [
   ...SparrowPremiere.rows(f,LANG==="en"),
-  ...(typeof SparrowAspect!=="undefined"?SparrowAspect.rows(f,LANG==="en"):[]),
   ["导演", f.dir],
   ["联合导演", f.coDirector],
   [f.writerLabel||"编剧", (f.writers||[]).join(" / ")],
@@ -209,13 +208,14 @@ const creditsHTML = f => [
   ["类型", (f.genre||[]).join(" / ")],
   ["国别", f.c],
   ["放映语言", f.language],
+  ...(typeof SparrowAspect!=="undefined"?SparrowAspect.rows(f,LANG==="en"):[]),
   ["字幕", f.subtitles],
   ["影片版权", LANG==="en"&&f.printSourceEn?f.printSourceEn:f.printSource],
   ["放映格式", f.medium],
   ["海报说明", f.posterNote],
   ["年龄提示", f.ageRating],
   ["无障碍", (f.access||[]).join(" / ")]
-].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value)}</dd>`).join("");
+].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
 
 const chevron = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
 const topEl = document.getElementById("topbar"), main = document.getElementById("main");
