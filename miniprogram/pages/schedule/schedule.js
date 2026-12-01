@@ -13,7 +13,9 @@ const sl = Lib.list, sh = Lib.has;
 const summ = (v, all, one, unit) => { const a = sl(v); return !a.length ? all : a.length === 1 ? one(a[0]) : t(a.length + ' ' + (I.isEn() && unit === '家影院' ? '家' : unit)); };
 const app = getApp();
 const PAD = 20; // 时刻表顶部留白（rpx）：第一个整点刻度也能居中压在格线上
-const K = 3.4; // 每分钟 3.4rpx（每小时约 204rpx，片名与版本标签都能完整显示）
+// 时刻表密度（2026-12-01，与网站一致）：标准每分钟 3.4rpx（每小时约 204rpx，片名与版本标签都能完整显示）；
+// 总览每分钟 2rpx、列更窄，色块只留开场时间与片名，一屏看更多影厅。选择记在本机 sk-tt-density
+const DENS = { std: { K: 3.4, minH: 150, qaH: 60 }, dense: { K: 2, minH: 80, qaH: 36 } };
 
 const vShort = v => (v.city ? t(v.city) + ' · ' : '') + (v.short || v.brand || v.name).replace(new RegExp('^(' + [v.city,t(v.city||'')].filter(Boolean).join('|') + ')\\s*[·・]?\\s*'), '');
 const hShort = h => h.short || h.name;
@@ -21,8 +23,9 @@ const hShort = h => h.short || h.name;
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
+  setDense(){const dense=!this.data.dense;this.setData({dense});try{wx.setStorageSync('sk-tt-density',dense?'overview':'standard');}catch(e){}this.build();},
   setView(e){const view=e.currentTarget.dataset.view;this.setData({view});try{wx.setStorageSync('sk-schedule-view',view);}catch{}},
-  data: {view:wx.getStorageSync('sk-schedule-view')||'gantt', onlyMine: false, hideRestricted: false, onlyAccess: false, restN: 0, accN: 0, selectorType: '', selectorQuery: '', selectorRows: [], programmeName: '', cityName: '', city: 'all', cityIndex: 0, cities: [], venueQuery: '', venueName: '', pf: 'all', vf: 'all', day: '', days: [], nowLine: null, todayOpen: false, myToday: [], myTodayTitle: '', progs: [], vchips: [], venues: [], vOpen: false, cols: [], ticks: [], H: 0, dayList: [], legend: [], span: '', count: 0, dayTitle: '', empty: '', scrollInto: '' },
+  data: {view:wx.getStorageSync('sk-schedule-view')||'gantt', dense:wx.getStorageSync('sk-tt-density')==='overview', ttHH:204, onlyMine: false, hideRestricted: false, onlyAccess: false, restN: 0, accN: 0, selectorType: '', selectorQuery: '', selectorRows: [], programmeName: '', cityName: '', city: 'all', cityIndex: 0, cities: [], venueQuery: '', venueName: '', pf: 'all', vf: 'all', day: '', days: [], nowLine: null, todayOpen: false, myToday: [], myTodayTitle: '', progs: [], vchips: [], venues: [], vOpen: false, cols: [], ticks: [], H: 0, dayList: [], legend: [], span: '', count: 0, dayTitle: '', empty: '', scrollInto: '' },
 
   onLoad(q) {
     let om = false, hr = false; try { om = !!wx.getStorageSync('sk-only-mine'); hr = !!wx.getStorageSync('sk-hide-restricted'); } catch (e) { }
@@ -46,7 +49,7 @@ Page({
   nowLineOf(c) {
     if (!c.isToday) return null;
     const p = U.TZ.nowParts(Date.now(), c.tz || U.TZ.DEFAULT_TZ), m = p.min;
-    return m >= c.S && m <= c.E ? { top: PAD + Math.round((m - c.S) * K), label: U.fmt(m) } : null;
+    return m >= c.S && m <= c.E ? { top: PAD + Math.round((m - c.S) * c.K), label: U.fmt(m) } : null;
   },
   onShow() { Stats.stat('pv', 'schedule'); wx.setNavigationBarTitle({ title: t('麻雀观影护照') }); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } this.build(); },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
@@ -105,6 +108,7 @@ Page({
     // 单日时刻表：纵轴时间，横向影厅
     const dl = list.filter(s => s.d === day).sort((x, y) => U.toMin(x.t) - U.toMin(y.t));
     let cols = [], ticks = [], H = 0, nowLine = null;
+    const D = this.data.dense ? DENS.dense : DENS.std, K = D.K;
     this.ttCtx = null;
     if (dl.length) {
       let S = Math.min(...dl.map(s => U.toMin(s.t))), E = Math.max(...dl.map(s => Math.max(U.toMin(s.t) + U.durationOf(s, idx) + (U.showView(s, idx, data, picked).ev ? 30 : 0), (U.qaOf(idx.F[s.id]) || {}).end || 0)));
@@ -113,7 +117,7 @@ Page({
       // Leave 30–59 minutes before the first screening.
       S = Math.max(0, Math.floor((S - 15) / 60) * 60); // 从整点开始，刻度与粗线都落在整点（与网站一致）
       E = Math.ceil(E / 60) * 60; if (E - S < 180) E = S + 180;
-      this.ttCtx = { day, S, E, isToday, today: todayKey, tz: dayTz };
+      this.ttCtx = { day, S, E, isToday, today: todayKey, tz: dayTz, K };
       nowLine = this.nowLineOf(this.ttCtx);
       H = PAD + Math.round((E - S) * K) + 30;
       for (let m = S; m <= E; m += 60) ticks.push({ y: PAD + Math.round((m - S) * K), t: U.fmt(m) });
@@ -123,9 +127,9 @@ Page({
         const qas = [];
         cols.push({ key: v.id + h.id, vn: vShort(v), hn: hShort(h), qas, blocks: hs.map(s => {
           const vw = U.showView(s, idx, data, picked), st = U.toMin(s.t), qa = U.qaOf(idx.F[s.id]);
-          if (qa) qas.push({ key: vw.key + '-qa', nm: '映后交流', id: s.id, top: PAD + Math.round((qa.start - S) * K), h: Math.max(60, Math.round((qa.end - qa.start) * K) - 6), label: qa.label });
+          if (qa) qas.push({ key: vw.key + '-qa', nm: '映后交流', id: s.id, top: PAD + Math.round((qa.start - S) * K), h: Math.max(D.qaH, Math.round((qa.end - qa.start) * K) - 6), label: qa.label });
           else if (vw.ev) { const pe = st + U.durationOf(s, idx), nx = Math.min(Infinity, ...hs.map(y => U.toMin(y.t)).filter(m => m > st)), pm = Math.min(30, nx - pe); if (pm >= 10) qas.push({ key: vw.key + '-post', nm: '映后', id: s.id, top: PAD + Math.round((pe - S) * K), h: Math.round(pm * K) - 6, label: U.fmt(pe) + '–' + U.fmt(pe + pm) }); }
-          return Object.assign(vw, { top: PAD + Math.round((st - S) * K), h: Math.max(150, Math.round(U.durationOf(s, idx) * K) - 6) });
+          return Object.assign(vw, { top: PAD + Math.round((st - S) * K), h: Math.max(D.minH, Math.round(U.durationOf(s, idx) * K) - 6) });
         }) });
       }));
     }
@@ -147,7 +151,7 @@ Page({
     const venueGroups=data.venues.filter(v=>dl.some(s=>s.v===v.id)).map(v=>({id:v.id,name:vShort(v),halls:v.halls.filter(h=>dl.some(s=>s.v===v.id&&s.h===h.id)).map(h=>({id:h.id,name:h.short||h.name,rows:dl.filter(s=>s.v===v.id&&s.h===h.id).map(s=>{const r=U.showView(s,idx,data,picked);r.mpa=idx.F[s.id].mpa?.rating||'';return r;})}))}));
     this.setData({
       city, cityAuto: !!this.cityAuto && city !== 'all', cityAutoName: t(city),
-      venueGroups,day, days, cols, ticks, H, nowLine, progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
+      venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day + (this.data.dense ? '-d' : '-s'), progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
       myTodayDay: nkey.replace('/', '/') + ' ' + U.wk(nkey), myTodayRange: myToday.length ? myToday[0].t + ' – ' + myToday[myToday.length - 1].end : '',
       todayHead: t(off <= 0 ? '今日我的排片' : off === 1 ? '明日我的排片' : '近期我的排片'),
       myTodayTitle: t(nkey.replace('/', '月') + '日') + ' ' + U.wk(nkey) + ' · ' + t(off <= 0 ? '接下来 ' + myToday.length + ' 场' : off === 1 ? myToday.length + ' 场' : off + ' 天后 · ' + myToday.length + ' 场'),

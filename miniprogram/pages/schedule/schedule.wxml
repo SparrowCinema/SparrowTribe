@@ -1,5 +1,6 @@
 <page-meta page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
+<wxs src="./ttsync.wxs" module="TS" />
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
   <text class="x">×</text>
@@ -60,6 +61,7 @@
 
   <view class="sched-tools">
     <view class="mine-only"><view class="mine-chip {{onlyMine?'on':''}}" hover-class="hv" bindtap="toggleMine"><view class="mc-i"><text>✓</text></view><text class="mc-t">{{L.t(i,'只看我的排片')}}</text><text class="mc-n mono">{{mineN}}</text></view><view class="mine-chip geo-chip {{geoOn?'on':''}}" hover-class="hv" bindtap="locate"><text class="geo-pin">⌖</text><text class="mc-t">{{geoText}}</text></view></view>
+    <view wx:if="{{view==='gantt'}}" class="view-switch tt-zoom"><view class="{{dense?'on':''}}" bindtap="setDense" aria-role="button" aria-label="{{L.t(i,'总览')}}"><view class="zoom-icon"><view /></view></view></view>
     <view class="view-switch"><view class="{{view==='gantt'?'on':''}}" data-view="gantt" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'时间轴')}}"><view class="grid-icon"><view/><view/><view/><view/></view></view><view class="{{view==='list'?'on':''}}" data-view="list" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'清单')}}"><view class="list-icon"><view/><view/><view/></view></view></view>
   </view>
   <view wx:if="{{restN || hideRestricted || accN || onlyAccess}}" class="ctx-strip">
@@ -84,22 +86,27 @@
     </scroll-view>
 
     <view class="cap"><text class="ct">{{dayTitle}}</text><text class="cs">{{L.n(i,dayList.length,'sc')}} · {{L.n(i,hallCount,'h')}}</text></view>
-    <view class="legend"><text>{{L.t(i,'每部影片一种颜色 · 色块标注版本、对白语言与字幕')}}</text></view>
+    <view class="legend"><text>{{view==='gantt'&&dense ? L.t(i,'总览 · 色块只显示开场时间与片名，点色块看详情或加入排片') : L.t(i,'每部影片一种颜色 · 色块标注版本、对白语言与字幕')}}</text></view>
 
     <!-- 单日时刻表：纵轴时间，横向影厅 -->
-    <view wx:if="{{view==='gantt'}}" class="tt card">
+    <!-- 影厅表头单独一条，吸顶；横向位置由 ttsync.wxs 跟随下方时刻表 -->
+    <view wx:if="{{view==='gantt'}}" class="tt-hbar {{dense?'dense':''}}">
+      <view class="th corner">{{L.t(i,'时间')}}</view>
+      <view class="hb-clip"><view class="hb-row" change:k="{{TS.reset}}" k="{{ttKey}}">
+        <view wx:for="{{cols}}" wx:for-item="col" wx:key="key" class="th hcol {{cols.length===1?'solo':''}}"><text class="tv">{{col.vn}}</text><text class="thn">{{col.hn}}</text></view>
+      </view></view>
+    </view>
+    <view wx:if="{{view==='gantt'}}" class="tt card {{dense?'dense':''}}" style="--hh:calc({{ttHH}} * var(--r));--hlf:calc({{ttHH/2}} * var(--r))">
       <view class="axis">
-        <view class="th corner">{{L.t(i,'时间')}}</view>
         <view class="ticks" style="height:calc({{H}} * var(--r))">
           <text wx:for="{{ticks}}" wx:key="t" class="tick mono" style="top:calc({{item.y}} * var(--r))">{{item.t}}</text>
           <view wx:if="{{nowLine}}" class="nowlab mono" style="top:calc({{nowLine.top}} * var(--r))">{{nowLine.label}}</view>
         </view>
       </view>
-      <scroll-view scroll-x class="cols-scroll" enhanced show-scrollbar="{{false}}">
+      <scroll-view wx:for="{{[ttKey]}}" wx:for-item="tk" wx:key="*this" scroll-x class="cols-scroll" enhanced show-scrollbar="{{false}}" bindscroll="{{TS.scroll}}">
         <view class="cols">
-          <view wx:if="{{nowLine}}" class="nowline" style="top:calc({{92 + nowLine.top}} * var(--r))"><view class="nowdot" /></view>
+          <view wx:if="{{nowLine}}" class="nowline" style="top:calc({{nowLine.top}} * var(--r))"><view class="nowdot" /></view>
           <view wx:for="{{cols}}" wx:for-item="col" wx:key="key" class="col {{cols.length===1?'solo':''}}">
-            <view class="th"><text class="tv">{{col.vn}}</text><text class="thn">{{col.hn}}</text></view>
             <view class="body" style="height:calc({{H}} * var(--r))">
               <view wx:for="{{col.blocks}}" wx:key="key" class="blk {{item.picked?'mine':''}} {{item.past?'past':''}}" style="top:calc({{item.top}} * var(--r));height:calc({{item.h}} * var(--r));background:{{item.tone.bg}};color:{{item.tone.ink}};border:calc(2 * var(--r)) solid {{item.tone.line}};{{item.picked?'box-shadow:inset 0 0 0 calc(4 * var(--r)) '+item.tone.ink:''}}" data-id="{{item.id}}" bindtap="openFilm">
                 <view class="bhd"><text class="bs mono">{{item.t}}</text><text wx:if="{{item.ev}}" class="bev">{{L.t(i,'映后')}}</text></view>
