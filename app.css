@@ -1934,3 +1934,5 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .tt-wrap.dense .tt-post small,.tt-wrap.dense .tt-qa small{display:none}
 /* 片目搜索：只靠影展与荣誉搜到时，显示命中的那条荣誉（js/films.js honorHitHTML） */
 .fcard .info .fhit{display:block;margin-top:3px;font-size:var(--t-xs);line-height:1.45;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 甘特图开场线（2026-12-01，网站与小程序）：色块顶边加粗一条，用本片色块的深色（与片名同色，暗色模式自动变浅），一眼看出几点开场 */
+.tt-b.fc{border-top:3px solid var(--i)}
