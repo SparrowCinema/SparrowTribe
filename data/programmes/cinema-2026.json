@@ -3833,7 +3833,46 @@
    "c": "美国",
    "min": 114,
    "reg": "us",
-   "release": "已确认引进中国内地，档期待公布 · 2026年11月20日北美及英国上映",
+   "release": "2026年12月4日中国内地上映 · 2026年11月20日北美及英国上映",
+   "screeningNotes": {
+    "12/2-19:40-premiere-hall-7-laser": "点映 · 限定周边每人一份",
+    "12/3-19:20-premiere-hall-1-laser": "点映 · 限定周边每人一份",
+    "12/3-19:30-hz-xgjy-raffles-hall-8": "点映 · 限定周边每人一份",
+    "12/4-19:30-hz-xgjy-raffles-hall-6": "首周 · 限定周边每人一份",
+    "12/4-19:40-premiere-hall-1-laser": "首周 · 限定周边每人一份",
+    "12/5-19:40-premiere-hall-4-laser": "首周 · 限定周边每人一份",
+    "12/5-19:40-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份",
+    "12/6-19:40-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份"
+   },
+   "gifts": [
+    {
+     "label": "点映限定周边 · 每人一份",
+     "items": [
+      "A3海报 1 款",
+      "纪念票根",
+      "抱抱卡",
+      "《我仍在此》大礼包"
+     ]
+    },
+    {
+     "label": "首周限定周边 · 每人一份",
+     "items": [
+      "A3海报 2 款",
+      "纪念票根",
+      "透光卡",
+      "打卡透卡",
+      "《我仍在此》大礼包",
+      "抱抱卡"
+     ]
+    },
+    {
+     "label": "先到先得",
+     "items": [
+      "场刊",
+      "冰箱贴"
+     ]
+    }
+   ],
    "version": "",
    "poster": "posters/josephine-2026-en.jpg",
    "posterLabel": "英文海报",
@@ -4331,6 +4370,70 @@
    "premiere",
    "hall-7-laser",
    "s1b1i9gy7"
+  ],
+  [
+   "12/2",
+   "19:40",
+   "josephine-2026",
+   "premiere",
+   "hall-7-laser",
+   "sgleyygia"
+  ],
+  [
+   "12/3",
+   "19:20",
+   "josephine-2026",
+   "premiere",
+   "hall-1-laser",
+   "srx5pq38u"
+  ],
+  [
+   "12/3",
+   "19:30",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-8",
+   "s13hhzvem"
+  ],
+  [
+   "12/4",
+   "19:30",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-6",
+   "s2kpglj0k"
+  ],
+  [
+   "12/4",
+   "19:40",
+   "josephine-2026",
+   "premiere",
+   "hall-1-laser",
+   "s2cc49nva"
+  ],
+  [
+   "12/5",
+   "19:40",
+   "josephine-2026",
+   "premiere",
+   "hall-4-laser",
+   "s1qbis3pt"
+  ],
+  [
+   "12/5",
+   "19:40",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-5",
+   "s9cvky24s"
+  ],
+  [
+   "12/6",
+   "19:40",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-5",
+   "s2ck08268"
   ]
  ]
 }
