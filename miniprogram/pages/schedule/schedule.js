@@ -15,7 +15,7 @@ const app = getApp();
 const PAD = 20; // 时刻表顶部留白（rpx）：第一个整点刻度也能居中压在格线上
 // 时刻表密度（2026-12-01，与网站一致）：标准每分钟 3.4rpx（每小时约 204rpx，片名与版本标签都能完整显示）；
 // 总览每分钟 2rpx、列更窄，色块只留开场时间与片名，一屏看更多影厅。选择记在本机 sk-tt-density
-const DENS = { std: { K: 3.4, minH: 150, qaH: 60 }, dense: { K: 2, minH: 80, qaH: 36 } };
+const DENS = { std: { K: 3.4, minH: 150, qaH: 60, col: 300 }, dense: { K: 2, minH: 80, qaH: 36, col: 200 } }; // col：影厅列宽（与 wxss 的 .col / .hcol 一致）
 
 const vShort = v => (v.city ? t(v.city) + ' · ' : '') + (v.short || v.brand || v.name).replace(new RegExp('^(' + [v.city,t(v.city||'')].filter(Boolean).join('|') + ')\\s*[·・]?\\s*'), '');
 const hShort = h => h.short || h.name;
@@ -23,7 +23,37 @@ const hShort = h => h.short || h.name;
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  setDense(){const dense=!this.data.dense;this.setData({dense});try{wx.setStorageSync('sk-tt-density',dense?'overview':'standard');}catch(e){}this.build();},
+  // 「标准 / 总览」切换（日期标题右侧，与网站一致）：切换后同一个影厅仍贴在左边、吸顶表头下方还是同一时刻（按影厅与时间定位）
+  setDense(e) {
+    const mode = e && e.currentTarget && e.currentTarget.dataset.mode, dense = mode ? mode === 'overview' : !this.data.dense;
+    if (dense === this.data.dense) return;
+    const apply = a => {
+      this.setData({ dense }); try { wx.setStorageSync('sk-tt-density', dense ? 'overview' : 'standard'); } catch (err) { }
+      this.build();
+      if (!a) return;
+      const c = this.ttCtx, nk = dense ? DENS.dense : DENS.std, left = a.solo ? 0 : Math.round((a.ci + a.fr) * nk.col * a.u);
+      const ttLeft = left === this.data.ttLeft ? left + 0.5 : left; // 同值不会触发 scroll-view 重新定位
+      this.setData({ ttLeft }, () => {
+        if (a.tm == null || !c) { this._ttLast = { a, left: ttLeft, top: a.top }; return; }
+        wx.createSelectorQuery().in(this).select('.tt').boundingClientRect().selectViewport().scrollOffset().exec(r => {
+          if (!r || !r[0] || !r[1]) return;
+          const want = a.ref - (PAD + (a.tm - c.S) * c.K) * a.u, top = Math.max(0, r[1].scrollTop + (r[0].top - want));
+          this._ttLast = { a, left: ttLeft, top };
+          wx.pageScrollTo({ scrollTop: top, duration: 0 });
+        });
+      });
+    };
+    wx.createSelectorQuery().in(this).select('.cols-scroll').scrollOffset().select('.col').boundingClientRect().select('.tt-hbar').boundingClientRect().select('.tt').boundingClientRect().selectViewport().scrollOffset().exec(r => {
+      const [sv, col, hb, tt, vp] = r || [];
+      if (!sv || !col || !hb || !tt || !vp || !this.ttCtx) return apply(null);
+      const L = this._ttLast; // 滚到最右时靠后的影厅贴不到左边：没再滚动就来回切换时沿用上次的定位
+      if (L && Math.abs(L.left - sv.scrollLeft) < 1 && Math.abs(L.top - vp.scrollTop) < 2) return apply(L.a);
+      const ok = this.data.dense ? DENS.dense : DENS.std, u = col.width / ok.col, cw = col.width;
+      const ci = Math.floor(sv.scrollLeft / cw + 1e-6), fr = Math.max(0, Math.min(1, (sv.scrollLeft - ci * cw) / cw));
+      const ref = hb.bottom, c = this.ttCtx;
+      apply({ u, ci, fr, solo: (this.data.cols || []).length === 1, ref, top: vp.scrollTop, tm: tt.top < ref ? c.S + ((ref - tt.top) / u - PAD) / c.K : null });
+    });
+  },
   setView(e){const view=e.currentTarget.dataset.view;this.setData({view});try{wx.setStorageSync('sk-schedule-view',view);}catch{}},
   data: {view:wx.getStorageSync('sk-schedule-view')||'gantt', dense:wx.getStorageSync('sk-tt-density')==='overview', ttHH:204, onlyMine: false, hideRestricted: false, onlyAccess: false, restN: 0, accN: 0, selectorType: '', selectorQuery: '', selectorRows: [], programmeName: '', cityName: '', city: 'all', cityIndex: 0, cities: [], venueQuery: '', venueName: '', pf: 'all', vf: 'all', day: '', days: [], nowLine: null, todayOpen: false, myToday: [], myTodayTitle: '', progs: [], vchips: [], venues: [], vOpen: false, cols: [], ticks: [], H: 0, dayList: [], legend: [], span: '', count: 0, dayTitle: '', empty: '', scrollInto: '' },
 
@@ -149,9 +179,10 @@ Page({
     });
     const vname = sl(vf).length === 1 && idx.VN[sl(vf)[0]] ? idx.VN[sl(vf)[0]].name : t('当前筛选');
     const venueGroups=data.venues.filter(v=>dl.some(s=>s.v===v.id)).map(v=>({id:v.id,name:vShort(v),halls:v.halls.filter(h=>dl.some(s=>s.v===v.id&&s.h===h.id)).map(h=>({id:h.id,name:h.short||h.name,rows:dl.filter(s=>s.v===v.id&&s.h===h.id).map(s=>{const r=U.showView(s,idx,data,picked);r.mpa=idx.F[s.id].mpa?.rating||'';return r;})}))}));
+    const ttLeft0 = day !== this._ttDay ? 0 : (this.data.ttLeft || 0); this._ttDay = day;
     this.setData({
       city, cityAuto: !!this.cityAuto && city !== 'all', cityAutoName: t(city),
-      venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day + (this.data.dense ? '-d' : '-s'), progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
+      venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, ttLeft: ttLeft0, // 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
       myTodayDay: nkey.replace('/', '/') + ' ' + U.wk(nkey), myTodayRange: myToday.length ? myToday[0].t + ' – ' + myToday[myToday.length - 1].end : '',
       todayHead: t(off <= 0 ? '今日我的排片' : off === 1 ? '明日我的排片' : '近期我的排片'),
       myTodayTitle: t(nkey.replace('/', '月') + '日') + ' ' + U.wk(nkey) + ' · ' + t(off <= 0 ? '接下来 ' + myToday.length + ' 场' : off === 1 ? myToday.length + ' 场' : off + ' 天后 · ' + myToday.length + ' 场'),

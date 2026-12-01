@@ -187,11 +187,6 @@
 .hcol.solo { flex: 1; width: auto; min-width: 100%; }
 .hcol:last-child { border-right: 0; }
 .tt.card { border-top: 0; border-radius: 0 0 calc(24 * var(--r)) calc(24 * var(--r)); }
-.tt-zoom { margin-right: calc(-6 * var(--r)) !important; }
-.zoom-icon { position: relative; width: calc(34 * var(--r)); height: calc(34 * var(--r)); }
-.zoom-icon::before { content: ''; position: absolute; left: 0; top: 0; width: calc(22 * var(--r)); height: calc(22 * var(--r)); box-sizing: border-box; border: calc(4 * var(--r)) solid currentColor; border-radius: 50%; }
-.zoom-icon::after { content: ''; position: absolute; left: calc(20 * var(--r)); top: calc(24 * var(--r)); width: calc(14 * var(--r)); height: calc(4 * var(--r)); background: currentColor; border-radius: calc(2 * var(--r)); transform: rotate(45deg); transform-origin: left center; }
-.zoom-icon > view { position: absolute; left: calc(6 * var(--r)); top: calc(9 * var(--r)); width: calc(10 * var(--r)); height: calc(4 * var(--r)); background: currentColor; }
 .tt-hbar.dense .hcol, .tt.dense .col { width: calc(200 * var(--r)); }
 .tt-hbar.dense .hcol.solo, .tt.dense .col.solo { width: auto; }
 .tt-hbar.dense .th { padding: 0 calc(12 * var(--r)); }
@@ -204,3 +199,7 @@
 /* 表头与时刻表列宽逐像素一致：列都按含边框计宽，表头左角与时间轴同为 96rpx + 2rpx 边线 */
 .col, .hcol { box-sizing: border-box; }
 .tt-hbar .corner { box-sizing: content-box; }
+.cap { flex-wrap: wrap; row-gap: calc(8 * var(--r)); }
+.dens { margin-left: auto; align-self: center; display: flex; padding: calc(4 * var(--r)); border: calc(2 * var(--r)) solid var(--line); border-radius: calc(99 * var(--r)); background: var(--surface); }
+.dens > view { padding: calc(8 * var(--r)) calc(22 * var(--r)); border-radius: calc(99 * var(--r)); font-size: calc(19.7 * var(--fr)); font-weight: 600; color: var(--muted); line-height: 1.2; }
+.dens > view.on { background: var(--fg); color: var(--surface); }

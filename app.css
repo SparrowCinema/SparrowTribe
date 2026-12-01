@@ -1916,7 +1916,12 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .tt-hbar .tt-h{background:var(--surface)}
 .tt-hbar .tt-corner{position:sticky;left:0;z-index:3;border-right:1px solid var(--line)}
 .tt-wrap .tt{border-top:0;border-radius:0 0 var(--r-m) var(--r-m)}
-.view-switch.tt-zoom{margin-right:-1px}
+.tt-cap{flex-wrap:wrap;row-gap:6px}
+.tt-dens{margin-left:auto;align-self:center;display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface)}
+.tt-dens button{border:0;background:none;padding:5px 12px;border-radius:var(--r-pill);font:600 var(--t-xs)/1.2 var(--f-body);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tt-dens button[aria-pressed=true]{background:var(--fg);color:var(--surface)}
+.tt-dens button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:650px){.tt-cap{align-items:center}.tt-cap>span{order:3;flex-basis:100%}.tt-dens button{padding:5px 11px}}
 .tt-wrap.dense .tt-grid{--col:104px}
 @media (min-width:900px){.tt-wrap.dense .tt-grid{--col:132px}}
 .tt-wrap.dense .tt-h{padding:0 7px}

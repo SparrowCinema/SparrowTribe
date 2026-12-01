@@ -7,4 +7,8 @@ var scroll = function (e, ins) {
 var reset = function (nv, ov, ins, inst) {
   if (nv !== ov) inst.setStyle({ transform: 'translateX(0px)' });
 };
-module.exports = { scroll: scroll, reset: reset };
+// 切换「标准 / 总览」时页面用 scroll-left 定位到原来的影厅，表头同时跟过去（不依赖 scroll 事件是否触发）
+var left = function (nv, ov, ins, inst) {
+  if (typeof nv === 'number' && nv !== ov) inst.setStyle({ transform: 'translateX(' + (-nv) + 'px)' });
+};
+module.exports = { scroll: scroll, reset: reset, left: left };

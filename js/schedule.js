@@ -192,17 +192,24 @@ function myTodayHTML(){
 let todayOpen=false;
 let scheduleView='gantt';try{scheduleView=localStorage.getItem('sparrow-schedule-view')||'gantt';}catch{}
 const VIEW_GRID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>',VIEW_LIST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v3H3zM9 4h12v3H9zM3 10.5h3v3H3zM9 10.5h12v3H9zM3 17h3v3H3zM9 17h12v3H9z"/></svg>';
-const VIEW_DENSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.93 12.1l5.24 5.23-1.42 1.42-5.23-5.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM7 9.5h7v2H7z"/></svg>';
-function denseBtnHTML(){return scheduleView==="gantt"?`<div class="view-switch tt-zoom"><button data-tt-dense aria-pressed="${ttDense}" aria-label="${tr("总览")}" title="${tr(ttDense?"总览 · 点按回到标准":"总览 · 缩小时间轴，一屏看更多影厅")}">${VIEW_DENSE}</button></div>`:"";}
-function scheduleViewsHTML(){return `<div class="schedule-tools">${mineOnlyHTML()}${denseBtnHTML()}<div class="view-switch" role="group" aria-label="排片视图">${[['gantt','时间轴',VIEW_GRID],['list','清单',VIEW_LIST]].map(([id,name,icon])=>`<button data-schedule-view="${id}" aria-label="${name}" title="${name}" aria-pressed="${scheduleView===id}">${icon}</button>`).join('')}</div></div>`;}
+function scheduleViewsHTML(){return `<div class="schedule-tools">${mineOnlyHTML()}<div class="view-switch" role="group" aria-label="排片视图">${[['gantt','时间轴',VIEW_GRID],['list','清单',VIEW_LIST]].map(([id,name,icon])=>`<button data-schedule-view="${id}" aria-label="${name}" title="${name}" aria-pressed="${scheduleView===id}">${icon}</button>`).join('')}</div></div>`;}
 function mpaBadgeHTML(f){const code=f.mpa?.rating,known=['G','PG','PG-13','R','NC-17'].includes(code);if(!known)return '';return `<abbr class="mpa-badge" title="${tr(known?'美国MPA分级，参考美国发行版本':'未查到美国MPA分级，不代表全年龄适宜')}">${known?code:'—'}</abbr>`;}
 function compactScheduleHTML(list){return VENUES.filter(v=>list.some(x=>x.v===v.id)).map(v=>`<section class="cinema-list"><h3>${esc(venueLabel(v))}</h3>${v.halls.filter(h=>list.some(x=>x.v===v.id&&x.h===h.id)).map(h=>`<section class="hall-list"><h4>${esc(h.name)}${(h.access?.length||v.access?.length)?` <span class="acc-pill">${esc(tr("无障碍"))}</span>`:""}</h4>${list.filter(x=>x.v===v.id&&x.h===h.id).map(x=>{const f=F[x.id],aud=SparrowScreenings.audienceType(x,f),audLbl=aud==='industry'||aud==='press'?SparrowScreenings.audienceLabel(aud,LANG==="en"):'';return `<div class="agenda-choice"><button class="ag-row" data-film="${x.id}"><span class="tm">${x.t}</span><span class="bar fc" style="--h:${fhue(x.id)}"></span><span class="nm"><b>${esc(f.cn)}${editionHTML(f)}${audLbl?` <em class="aud-tag">${esc(audLbl)}</em>`:""}</b><small>${f.mpa?.rating?'':esc(f.dir||'')+(f.dir?' · ':'')}${minText(f)}${evOf(x,f)?' · '+tr('主创映后'):''}</small>${preWarnHTML(x,'small')}</span>${mpaBadgeHTML(f)}</button>${planToggleHTML(x)}</div>`;}).join('')}</section>`).join('')}</section>`).join('')+(list.some(x=>F[x.id].mpa?.rating)?`<p class="rating-key">${tr('分级参考美国MPA发行版本，实际放映版本可能不同。')}</p>`:'');}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tt-dense]');if(!b)return;
-  /* 切换后保持横向滚到的影厅比例与当前看着的时间点不跳走 */
-  const g=document.getElementById('gantt'),fx=g&&g.scrollWidth>g.clientWidth?g.scrollLeft/(g.scrollWidth-g.clientWidth):0,ty=g?Math.max(0,-g.getBoundingClientRect().top+80):0,ok=g?+g.dataset.k:1;
-  ttDense=!ttDense;try{localStorage.setItem('sparrow-tt-density',ttDense?'overview':'standard');}catch{}
-  const y=window.scrollY;schedule();const n=document.getElementById('gantt');if(!n){window.scrollTo(0,y);return;}
-  n.scrollLeft=fx*(n.scrollWidth-n.clientWidth);window.scrollTo(0,y+(g?(ty*(+n.dataset.k/ok)-ty):0));document.querySelector('[data-tt-dense]')?.focus({preventScroll:true});});
+// 「标准 / 总览」切换（日期标题右侧）：切换后同一个影厅仍贴在左边、屏幕顶部还是同一时刻（按影厅与时间定位，不按滚动比例）
+function denseSegHTML(){return `<div class="tt-dens" role="group" aria-label="${tr("时刻表密度")}">${[["std","标准"],["overview","总览"]].map(([m,t])=>`<button type="button" data-tt-dense="${m}" aria-pressed="${(m==="overview")===ttDense}">${tr(t)}</button>`).join("")}</div>`;}
+function ttAnchor(){const g=document.getElementById("gantt"),hb=document.querySelector(".tt-hbar");if(!g||!hb)return null;
+  const cols=[...g.querySelectorAll(".tt-col")],ax=g.querySelector(".tt-axis").offsetWidth,vis=g.scrollLeft+ax;let ci=0,fr=0;
+  for(let i=0;i<cols.length;i++){const c=cols[i];if(c.offsetLeft+c.offsetWidth>vis+1){ci=i;fr=Math.max(0,(vis-c.offsetLeft)/c.offsetWidth);break;}}
+  const ref=hb.getBoundingClientRect().bottom,top=g.getBoundingClientRect().top,K=+g.dataset.k,S=+g.dataset.s;
+  return {ci,fr,ref,tm:top<ref?S+((ref-top)-TT_PAD)/K:null};}
+function ttRestore(a){const g=document.getElementById("gantt");if(!g||!a)return;const ax=g.querySelector(".tt-axis").offsetWidth,c=g.querySelectorAll(".tt-col")[a.ci];
+  if(c)g.scrollLeft=Math.round(c.offsetLeft+a.fr*c.offsetWidth-ax);
+  if(a.tm!=null){const K=+g.dataset.k,S=+g.dataset.s,want=a.ref-(TT_PAD+(a.tm-S)*K);window.scrollBy(0,g.getBoundingClientRect().top-want);}}
+/* 时刻表滚到最右时，靠后的影厅贴不到左边；没再滚动就来回切换时沿用上次的定位，不会一次次往前偏 */
+let ttLast=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tt-dense]');if(!b)return;const want=b.dataset.ttDense==="overview";if(want===ttDense)return;
+  const g0=document.getElementById("gantt"),y=window.scrollY,a=ttLast&&g0&&ttLast.left===g0.scrollLeft&&ttLast.y===y?ttLast.a:ttAnchor();ttDense=want;try{localStorage.setItem('sparrow-tt-density',ttDense?'overview':'standard');}catch{}
+  schedule();window.scrollTo(0,y);ttRestore(a);const g1=document.getElementById("gantt");ttLast=g1?{a,left:g1.scrollLeft,y:window.scrollY}:null;document.querySelector(`[data-tt-dense="${b.dataset.ttDense}"]`)?.focus({preventScroll:true});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-schedule-view]');if(!b)return;scheduleView=b.dataset.scheduleView;try{localStorage.setItem('sparrow-schedule-view',scheduleView);}catch{}const y=window.scrollY;schedule();window.scrollTo(0,y);});
 let onlyMine=false;try{onlyMine=localStorage.getItem('sparrow-only-mine')==='1';}catch{}
 let hideRestricted=false;try{hideRestricted=localStorage.getItem('sparrow-hide-restricted')==='1';}catch{}
@@ -243,7 +250,7 @@ function schedule(){
     ${scheduleViewsHTML()}
     ${schedContextBarHTML(restN, accN)}
     ${ds.length?dayStripHTML(ds,list):""}
-    ${sday?`<div class="tt-cap"><b>${sday.replace("/","月")}日 ${wk(sday,dayList[0]&&dayList[0].year)}</b><span>${dayList.length} 场 · ${new Set(dayList.map(x=>x.v+x.h)).size} 个影厅${tzNote}</span></div>
+    ${sday?`<div class="tt-cap"><b>${sday.replace("/","月")}日 ${wk(sday,dayList[0]&&dayList[0].year)}</b><span>${dayList.length} 场 · ${new Set(dayList.map(x=>x.v+x.h)).size} 个影厅${tzNote}</span>${scheduleView==="gantt"?denseSegHTML():""}</div>
     ${scheduleView==="gantt"?`<div class="legend"><span>${ttDense?"总览 · 色块只显示开场时间与片名，点色块看详情或加入排片":"每部影片一种颜色 · 色块标注版本、对白语言与字幕"}</span></div>`:''}
     ${scheduleView==="gantt"?timetableHTML(sday,list,dayTz):compactScheduleHTML(dayList)}`:onlyMine?`<div class="g-empty"><b>当前筛选下还没有你加入的场次</b><span>关掉「只看我的排片」，在排片表点色块右上角的 + 加入</span></div>`:`<div class="g-empty"><b>${vfilt!=="all"&&VN[vfilt]?esc(VN[vfilt].name):"当前筛选"}暂无排片</b><span>排片公布后会更新到这里</span></div>`}
     ${presentersHTML()}</section>`;
