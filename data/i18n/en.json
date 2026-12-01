@@ -1,5 +1,7 @@
 {
   "exact": {
+    "标准": "Standard",
+    "时刻表密度": "Timetable density",
     "片目可以搜影展": "Search the film list by festival",
     "总览": "Overview",
     "时间表总览": "Timetable overview",
@@ -16907,10 +16909,8 @@
     "片目搜索框可以直接搜影展名字，如「戛纳」「圣丹斯」「金马奖 最佳导演」，列出在影展与荣誉里出现过的影片，并在片名下标出命中的那一条。同一影展的不同叫法（戛纳影展 / 戛纳电影节 / Cannes）都能搜到。": "The film-list search now finds festivals: try “Cannes”, “Sundance” or “金马奖 最佳导演” to list films that appear in that festival’s selections or awards, with the matching entry shown under the title. Different names for the same festival (戛纳影展 / 戛纳电影节 / Cannes) all work.",
     "搜索片名、导演、演员、影展": "Search title, director, cast, festival",
     "总览 · 色块只显示开场时间与片名，点色块看详情或加入排片": "Overview · blocks show only start time and title; tap a block for details or to add it",
-    "总览 · 点按回到标准": "Overview · tap to return to standard",
-    "总览 · 缩小时间轴，一屏看更多影厅": "Overview · shrink the timeline to see more auditoriums at once",
-    "排片时间表右上角的放大镜按钮可以切换到「总览」：时间轴压缩、影厅列变窄，色块只显示开场时间和片名，一屏能看到更多影厅，适合影厅多的影展；再点一次回到标准。影厅名称这一行现在会吸在顶部，往下滚也知道每一列是哪个厅。": "The magnifier button at the top right of the timetable switches to Overview: the timeline is compressed and auditorium columns are narrower, and blocks show only start time and title, so you can see many more auditoriums at once – handy for big festivals. Tap again to return to standard. The auditorium name row now sticks to the top, so you always know which column is which.",
-    "右上角的放大镜按钮切换「总览」，一屏看更多影厅，色块只留开场时间和片名，再点回到标准；影厅名称一行吸在顶部。": "The magnifier button at the top right switches to Overview to see more auditoriums at once, with blocks showing only start time and title; tap again for standard. The auditorium name row sticks to the top.",
+    "排片时间表日期右侧的「标准 / 总览」可以切换到「总览」：时间轴压缩、影厅列变窄，色块只显示开场时间和片名，一屏能看到更多影厅，适合影厅多的影展；点「标准」回来，切换时停在刚才看的影厅和时间。影厅名称这一行现在会吸在顶部，往下滚也知道每一列是哪个厅。": "Use “Standard / Overview” next to the date on the timetable to switch to Overview: the timeline is compressed and auditorium columns are narrower, and blocks show only start time and title, so you can see many more auditoriums at once – handy for big festivals. Tap “Standard” to go back; switching keeps the auditorium and time you were looking at. The auditorium name row now sticks to the top, so you always know which column is which.",
+    "日期右侧点「总览」，一屏看更多影厅，色块只留开场时间和片名，点「标准」回来，切换时停在刚才看的影厅；影厅名称一行吸在顶部。": "Tap “Overview” next to the date to see more auditoriums at once, with blocks showing only start time and title; tap “Standard” to go back, staying on the auditorium you were viewing. The auditorium name row sticks to the top.",
     "伴侣失踪与情感操控": "Partner’s disappearance and emotional manipulation",
     "恐怖与惊悚元素": "Horror and suspense elements",
     "突发惊吓画面与音效": "Sudden jump-scare images and sound",
