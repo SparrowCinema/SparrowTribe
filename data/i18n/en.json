@@ -19109,7 +19109,7 @@
     "小程序路径": "Mini-program path",
     "网页链接": "Web link",
     "没有匹配的影片或专题": "No matching films or programmes",
-    "每部影片详情页的资料表里现在都会列出画幅比例（如 1.85:1、2.39:1、1.37:1，以及 IMAX 1.90:1 / 1.43:1 等多画幅规格），方便选厅与观影参考；暂未公开或待核实的影片会标出状态。": "Every film page now lists its aspect ratio in the credits table (such as 1.85:1, 2.39:1, 1.37:1, and multi-ratio IMAX 1.90:1 / 1.43:1 presentations) to help you pick a screen; titles whose aspect ratio is unannounced or pending verification are labeled accordingly.",
+    "每部影片详情页的资料表里现在都会列出画幅比例（如 1.85（遮幅）、2.39（宽银幕）、1.37（学院）；多画幅逐个标注，如 2.39（宽银幕）/ 1.90（IMAX）），方便选厅与观影参考；暂未公开或待核实的影片会标出状态。": "Every film page now lists its aspect ratio in the credits table (such as 1.85 (Flat), 2.39 (Scope) or 1.37 (Academy); multi-ratio films list each, e.g. 2.39 (Scope) / 1.90 (IMAX)) to help you pick a screen; titles whose aspect ratio is unannounced or pending verification are labeled accordingly.",
     "场次、购票码、简介、主创、画幅比例（含 IMAX 多画幅规格）、荣誉、内容提示和各站评分都在这里；放映场次旁可切「只看我的」，快速查看已加入排片的场次。": "Screenings, ticket QR codes, synopsis, credits, aspect ratio (including IMAX multi-ratio specs), honours, content notes and ratings all live here. Use “Only mine” next to Screenings to focus on shows already in your plan."
   }
 }
