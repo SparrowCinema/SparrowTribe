@@ -59,6 +59,13 @@ try{
   page.setDense({currentTarget:{dataset:{mode:'std'}}});assert.equal(page.data.dense,false);assert.equal(store['sk-tt-density'],'standard');
   assert.equal(page.data.ttLeft,Math.round(9.3*300*u),'back to standard: same auditorium');
   const ttKey=page.data.ttKey;page.build();assert.equal(page.data.ttKey,ttKey,'rebuilding the same day keeps the timetable (no jump to the left)');
+  // 点 + 加入 / 移出排片会触发 build()：同一天刷新时 setData 不能带 ttLeft，否则小程序按旧值把时刻表拉回去（2026-12-01 修复，#752 引入的回归）
+  { const sent=[],orig=page.setData;page.setData=function(o,cb){sent.push(Object.keys(o));return orig.call(this,o,cb);};
+    assert(page.data.ttLeft>0,'precondition: a horizontal position is stored');
+    page.build();assert(!sent.some(k=>k.includes('ttLeft')),'same-day rebuild (e.g. tapping +) must not resend ttLeft');
+    sent.length=0;page.data.day='12/11';page.build();
+    assert(sent.some(k=>k.includes('ttLeft'))&&page.data.ttLeft===0,'changing the day resets the timetable to the left');
+    page.setData=orig;page.data.day='12/12';page.build(); }
   const wxml=fs.readFileSync(path.join(dir,'schedule.wxml'),'utf8'),wxss=fs.readFileSync(path.join(dir,'schedule.wxss'),'utf8');
   assert(/class="tt-hbar[^"]*"/.test(wxml)&&wxml.indexOf('tt-hbar')<wxml.indexOf('class="tt card'),'auditorium header row sits above the timetable, outside the horizontal scroll-view');
   assert(!/<scroll-view[\s\S]*class="th"><text class="tv">[\s\S]*<\/scroll-view>/.test(wxml),'no header cells left inside the scroll-view');
