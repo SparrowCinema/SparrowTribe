@@ -426,8 +426,11 @@
         "douban": "4303769"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -741,11 +744,19 @@
         "douban": "3893421"
       },
       "aspectRatio": {
-        "status": "verified",
+        "status": "partial",
         "ratios": [
-          "1.85:1"
+          "1.37:1"
         ],
-        "checked": "2026-12-01"
+        "checked": "2026-12-02",
+        "uses": [
+          "IMDb 技术资料"
+        ],
+        "usesEn": [
+          "IMDb technical data"
+        ],
+        "note": "IMDb列1.37:1，家用影碟资料另见1.33:1及1.85:1。海南DCP规格待确认。",
+        "noteEn": "IMDb lists 1.37:1. Home-video listings also give 1.33:1 and 1.85:1. The Hainan DCP specification remains unconfirmed."
       }
     },
     {
@@ -966,8 +977,11 @@
         "12/9-19:30-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -1599,8 +1613,17 @@
       },
       "poster": "https://www.cinemaclock.com/images/posters/1000x1500/87/time-and-water-2026-orig-poster.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "影院放映规格"
+        ],
+        "usesEn": [
+          "Theatrical projection"
+        ]
       }
     },
     {
@@ -2503,8 +2526,22 @@
       },
       "poster": "posters/hainan26-asian-four-seasons-in-java-2026-poster.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1",
+          "2.35:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "印尼院线资料",
+          "IMDb 技术资料"
+        ],
+        "usesEn": [
+          "Indonesian theatrical listing",
+          "IMDb technical data"
+        ],
+        "note": "印尼影视资料库列2.39:1，IMDb列2.35:1。海南展映拷贝的精确比例待确认。",
+        "noteEn": "The Indonesian database lists 2.39:1 and IMDb lists 2.35:1. The exact Hainan screening specification remains unconfirmed."
       }
     },
     {
@@ -2876,8 +2913,22 @@
         "12/10-15:00-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.85:1",
+          "1.78:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "南特三大洲电影节放映规格",
+          "IMDb 技术资料"
+        ],
+        "usesEn": [
+          "Festival des 3 Continents projection",
+          "IMDb technical data"
+        ],
+        "note": "南特三大洲电影节将DCP列为1.85:1，IMDb另列1.78:1。海南放映的画面有效区域待确认。",
+        "noteEn": "Festival des 3 Continents lists a 1.85:1 DCP and IMDb lists 1.78:1. The active image in the Hainan screening remains unconfirmed."
       }
     },
     {
@@ -3306,8 +3357,11 @@
       },
       "dirLife": "1957– · 波兰",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -4601,8 +4655,11 @@
         "checked": "2026-11-27"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -5964,6 +6021,13 @@
             "lb": "the-danish-poet",
             "douban": "1963066",
             "rt": "the-danish-poet"
+          },
+          "aspectRatio": {
+            "status": "verified",
+            "ratios": [
+              "1.85:1"
+            ],
+            "checked": "2026-12-02"
           }
         },
         {
@@ -6107,8 +6171,11 @@
       },
       "poster": "posters/the-fox-king-2025.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6361,8 +6428,11 @@
       },
       "poster": "posters/forever-your-maternal-animal-2026.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.50:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6696,8 +6766,11 @@
       },
       "poster": "posters/everybody-digs-bill-evans-2026.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -7191,8 +7264,11 @@
       },
       "poster": "posters/american-dollhouse-2026.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -7353,8 +7429,11 @@
       },
       "poster": "posters/silenced-nights-2026.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

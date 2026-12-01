@@ -260,8 +260,17 @@
         "lb": "gemstones-2026"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "葡萄牙 Caminhos 影展规格"
+        ],
+        "usesEn": [
+          "Caminhos Film Festival presentation"
+        ]
       }
     },
     {
@@ -335,8 +344,17 @@
       ],
       "ratingChecked": "2026-11-25",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "意大利 DVD"
+        ],
+        "usesEn": [
+          "Italian DVD"
+        ]
       }
     },
     {
@@ -682,8 +700,11 @@
         "lb": "against-nature-2026"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -1316,8 +1337,19 @@
         "lb": "suzhou-quartet"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "四格合成银幕画幅"
+        ],
+        "usesEn": [
+          "Four-panel composite"
+        ],
+        "note": "合成画面16:9，四个竖幅并排叙事。",
+        "noteEn": "The 16:9 composite contains four side-by-side vertical panels."
       }
     },
     {
@@ -1552,8 +1584,11 @@
       ],
       "ratingChecked": "2026-11-25",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -2415,8 +2450,13 @@
         "董劼"
       ],
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02",
+        "note": "IMDb 指向同一短片的索引均列1.78:1，部分索引另列1.85:1且未注明版本。",
+        "noteEn": "IMDb indexes consistently list 1.78:1 for the same film. Some index snapshots additionally show an unlabeled 1.85:1 entry."
       }
     },
     {
@@ -2689,9 +2729,18 @@
       "aspectRatio": {
         "status": "verified",
         "ratios": [
-          "1.78:1"
+          "1.78:1",
+          "1.85:1"
         ],
-        "checked": "2026-12-01"
+        "checked": "2026-12-02",
+        "uses": [
+          "原版／中国版蓝光",
+          "北美 Vinegar Syndrome 蓝光"
+        ],
+        "usesEn": [
+          "Original / Chinese Blu-ray",
+          "North American Vinegar Syndrome Blu-ray"
+        ]
       }
     },
     {
@@ -2882,8 +2931,11 @@
         "与《河边的错误》联看，可对照两部片中的寻找。少年找一个可能借钱的人，警察找能解释案件的证据；两人都不断经过一些不会给他答案的人。"
       ],
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

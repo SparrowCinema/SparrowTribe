@@ -366,8 +366,17 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "中国内地院线数字2D"
+        ],
+        "usesEn": [
+          "Mainland China digital 2D"
+        ]
       }
     },
     {
@@ -1390,8 +1399,11 @@
       },
       "dirLife": "1957– · 波兰",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -3645,8 +3657,11 @@
       },
       "dirLife": "中国香港",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

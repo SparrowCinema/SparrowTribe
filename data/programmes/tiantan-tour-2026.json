@@ -165,8 +165,11 @@
     "11/29-15:50-hz-mixc-yaao-dolby": "票价65元"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.37:1"
+    ],
+    "checked": "2026-12-02"
    }
   },
   {
@@ -408,8 +411,11 @@
     "11/29-18:40-hz-mixc-yaao-dolby": "字幕机 · 票价60元"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02"
    }
   },
   {

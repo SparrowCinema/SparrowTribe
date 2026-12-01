@@ -592,8 +592,20 @@
    "ticketPlatform": "微信小程序",
    "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）",
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "2.35:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "院线宽银幕",
+     "法国蓝光规格"
+    ],
+    "usesEn": [
+     "Theatrical Scope",
+     "French Blu-ray listing"
+    ]
    }
   },
   {

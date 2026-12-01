@@ -1,9 +1,11 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const A = require('../shared/aspect-ratio.js');
 const root = path.resolve(__dirname, '..'), read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-const cat = read('data/catalog.json'), evidence = {};
+const cat = read('data/catalog.json'), evidence = {}, partEvidence = {};
 for (const n of fs.readdirSync(path.join(root, 'docs')).filter(n => /^aspect-ratio.*\.json$/.test(n))) {
-  Object.assign(evidence, read('docs/' + n).verifiedRecords || {});
+  const records = read('docs/' + n);
+  Object.assign(evidence, records.verifiedRecords || {});
+  Object.assign(partEvidence, records.verifiedPartRecords || {});
 }
 const seen = new Map(), counts = {};
 function validDate(s) {
@@ -49,6 +51,17 @@ for (const prog of cat.programmes) {
     if (a.status === 'not-applicable') {
       assert(a.kind === 'collection' && f.parts && f.parts.length, label + ' not-applicable aspectRatio must be a short-film collection with parts');
       assert(a.ratios.length === 0, label + ' collection not-applicable aspectRatio should have empty ratios');
+    }
+    for (const m of f.parts || []) {
+      if (!m.aspectRatio) continue;
+      const part = m.aspectRatio;
+      const label = f.id + ' / ' + m.cn;
+      const record = partEvidence[m.links?.imdb];
+      assert(part.status === 'verified' && validDate(part.checked), label + ' needs a verified aspect ratio and ISO date');
+      assert(Array.isArray(part.ratios) && part.ratios.length > 0 && part.ratios.every(A.isValidRatio), label + ' has invalid aspect ratios');
+      assert(new Set(part.ratios).size === part.ratios.length, label + ' has duplicate aspect ratios');
+      assert(record && record.cn === m.cn && record.checked === part.checked && record.sources?.length, label + ' has no matching aspect ratio evidence');
+      assert.deepStrictEqual(part.ratios, record.ratios, label + ' aspect ratios differ from the evidence');
     }
     if (seen.has(f.id)) {
       assert.deepStrictEqual(a, seen.get(f.id), label + ' aspectRatio differs between programmes');

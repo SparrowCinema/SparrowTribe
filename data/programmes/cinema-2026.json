@@ -186,8 +186,19 @@
     "checked": "2026-11-07"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线数字2D"
+    ],
+    "usesEn": [
+     "Mainland China digital 2D"
+    ],
+    "note": "中国内地上映通知标注92分钟数字2D版为遮幅。",
+    "noteEn": "The mainland China release notice lists flat projection for the 92-minute digital 2D release."
    }
   },
   {
@@ -278,8 +289,17 @@
     "checked": "2026-11-07"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线数字2D"
+    ],
+    "usesEn": [
+     "Mainland China digital 2D"
+    ]
    }
   },
   {
@@ -836,8 +856,19 @@
    },
    "ratingChecked": "2026-11-25",
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线版"
+    ],
+    "usesEn": [
+     "Mainland China theatrical"
+    ],
+    "note": "发行影讯列101分钟公映版为遮幅，另列FIRST影展版105分钟。",
+    "noteEn": "The release notice lists flat projection for the 101-minute theatrical release and separately lists a 105-minute FIRST Festival cut."
    }
   },
   {
@@ -1497,8 +1528,19 @@
     "lb": "not-published"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线数字2D"
+    ],
+    "usesEn": [
+     "Mainland China digital 2D"
+    ],
+    "note": "124分钟院线发行通知注明遮幅，IMDb 另列16:9，未注明版本。",
+    "noteEn": "The 124-minute theatrical delivery notice specifies flat projection. IMDb lists 16:9 without identifying a version."
    }
   },
   {
@@ -1683,8 +1725,19 @@
     "lb": "not-published"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线宽银幕"
+    ],
+    "usesEn": [
+     "Mainland China theatrical Scope"
+    ],
+    "note": "公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+    "noteEn": "The mainland China release specifies digital widescreen, listed here as the modern Scope projection format."
    }
   },
   {
@@ -2142,8 +2195,19 @@
     "lb": "verified"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线宽银幕"
+    ],
+    "usesEn": [
+     "Mainland China theatrical Scope"
+    ],
+    "note": "160分钟公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+    "noteEn": "The 160-minute theatrical release specifies digital widescreen, listed here as the modern Scope projection format."
    }
   },
   {
@@ -3772,8 +3836,19 @@
     "12/9-20:00-premiere-hall-7-laser": "映后活动 · 导演：黄绮玲；制片人：丁宇（以实际到场为准） · 杭州路演 · 映后主创互动22:07–22:37"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地127分钟完整版"
+    ],
+    "usesEn": [
+     "127-minute mainland China cut"
+    ],
+    "note": "发行通知的遮幅规格对应127分钟公映完整版。金鸡100分钟版仅列片长。",
+    "noteEn": "The flat projection specification is for the 127-minute mainland theatrical cut. The 100-minute Golden Rooster version is listed by runtime only."
    }
   },
   {
@@ -3872,8 +3947,17 @@
    ],
    "contentNote": "根据官方剧情简介与影展资料核对：故事涉及教授女儿失踪、母子隔阂与两代人的家庭隐秘，情绪基调偏感伤。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。",
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线数字2D"
+    ],
+    "usesEn": [
+     "Mainland China digital 2D"
+    ]
    }
   },
   {
@@ -4069,8 +4153,19 @@
     "11/26-19:00-hz-zy-xiguang-hall-1": "映后活动 · 导演：侯逍遥 · 映后见面会20:50–21:10（以实际到场为准） · 免费放映"
    },
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "中国内地院线宽银幕"
+    ],
+    "usesEn": [
+     "Mainland China theatrical Scope"
+    ],
+    "note": "106分钟公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+    "noteEn": "The 106-minute theatrical release specifies digital widescreen, listed here as the modern Scope projection format."
    }
   },
   {

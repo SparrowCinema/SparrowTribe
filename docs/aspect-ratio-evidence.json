@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "note": "Internal verification evidence for film aspectRatio fields. Public UI does not display source URLs.",
   "verifiedRecords": {
     "wild-strawberries": {
@@ -1932,12 +1932,16 @@
     "the-guitar-mongoloid": {
       "cn": "吉他蒙古人",
       "ratios": [
-        "1.85:1"
+        "1.37:1"
       ],
-      "checked": "2026-12-01",
+      "checked": "2026-12-02",
       "sources": [
-        "https://www.blu-ray.com/movies/The-Guitar-Mongoloid-Blu-ray/338455/"
-      ]
+        "https://www.imdb.com/title/tt0447641/",
+        "https://www.blu-ray.com/The-Guitar-Mongoloid/1700930/",
+        "https://www.cinemaparadiso.co.uk/rentals/the-guitar-mongoloid-288275.html"
+      ],
+      "note": "IMDb列1.37:1，家用影碟资料另见1.33:1及1.85:1。海南DCP规格待确认。",
+      "noteEn": "IMDb lists 1.37:1. Home-video listings also give 1.33:1 and 1.85:1. The Hainan DCP specification remains unconfirmed."
     },
     "let-us-through-dear-ancestors": {
       "cn": "先祖，借过一下",
@@ -2594,11 +2598,14 @@
     "py26-journey-to-the-west": {
       "cn": "宇宙探索编辑部",
       "ratios": [
-        "1.78:1"
+        "1.78:1",
+        "1.85:1"
       ],
-      "checked": "2026-12-01",
+      "checked": "2026-12-02",
       "sources": [
-        "https://www.blu-ray.com/movies/Journey-to-the-West-Blu-ray/348743/"
+        "https://diceplus.online/feature/309",
+        "https://www.blu-ray.com/movies/Journey-to-the-West-Blu-ray/340424/",
+        "https://vinegarsyndrome.com/collections/science-fiction/products/journey-to-the-west"
       ]
     },
     "py26-only-the-river-flows": {
@@ -2644,6 +2651,566 @@
       "checked": "2026-12-01",
       "sources": [
         "https://www.blu-ray.com/dvd/The-Wonders-DVD/118095/"
+      ]
+    },
+    "happy-birthday": {
+      "cn": "生日快乐",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://weibo.com/2/detail/5344117462664613"
+      ],
+      "note": "中国内地上映通知标注92分钟数字2D版为遮幅。",
+      "noteEn": "The mainland China release notice lists flat projection for the 92-minute digital 2D release."
+    },
+    "linka-linka": {
+      "cn": "一个夜晚与三个夏天",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://weibo.com/2/detail/5352083402262141",
+        "https://www.sina.cn/news/detail/5352083402262141.html"
+      ]
+    },
+    "for-better-or-worse": {
+      "cn": "夫妻一场",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://weibo.com/2/detail/5358615152035182"
+      ],
+      "note": "发行影讯列101分钟公映版为遮幅，另列FIRST影展版105分钟。",
+      "noteEn": "The release notice lists flat projection for the 101-minute theatrical release and separately lists a 105-minute FIRST Festival cut."
+    },
+    "toddling-youths": {
+      "cn": "浪花儿",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://m.6huo.com/?id=47179&view=bbs_topic",
+        "https://www.imdb.com/title/tt38345349/"
+      ],
+      "note": "124分钟院线发行通知注明遮幅，IMDb 另列16:9，未注明版本。",
+      "noteEn": "The 124-minute theatrical delivery notice specifies flat projection. IMDb lists 16:9 without identifying a version."
+    },
+    "the-great-skull": {
+      "cn": "燃烧吧！爸爸",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://ent.sina.cn/2026-09-01/detail-iniqixxs3427158.d.html",
+        "https://k.sina.com.cn/article_7857201856_1d45362c001908lot8.html"
+      ],
+      "note": "公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+      "noteEn": "The mainland China release specifies digital widescreen, listed here as the modern Scope projection format."
+    },
+    "empty-gun": {
+      "cn": "空枪",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.sina.cn/news/detail/5331874232927234.html"
+      ],
+      "note": "160分钟公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+      "noteEn": "The 160-minute theatrical release specifies digital widescreen, listed here as the modern Scope projection format."
+    },
+    "24-flavors": {
+      "cn": "二十四味",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.sina.cn/news/detail/5366947416903144.html"
+      ],
+      "note": "发行通知的遮幅规格对应127分钟公映完整版。金鸡100分钟版仅列片长。",
+      "noteEn": "The flat projection specification is for the 127-minute mainland theatrical cut. The 100-minute Golden Rooster version is listed by runtime only."
+    },
+    "all-quiet-at-sunrise": {
+      "cn": "世界日出时",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.sina.cn/news/detail/5369546569679248.html"
+      ]
+    },
+    "love-test": {
+      "cn": "试探",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://m.weibo.cn/2/detail/5364053603254693"
+      ],
+      "note": "106分钟公映发行规格为数字宽银幕，按现代 Scope 放映规格登记。",
+      "noteEn": "The 106-minute theatrical release specifies digital widescreen, listed here as the modern Scope projection format."
+    },
+    "four-springs": {
+      "cn": "四个春天",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.zhihu.com/topic/20681750/intro"
+      ]
+    },
+    "gr26-015": {
+      "cn": "故土",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt37304295/technical/",
+        "https://www.rottentomatoes.com/m/fatherland_2026",
+        "https://britishcinematographer.co.uk/lukasz-zal-psc-fatherland/"
+      ]
+    },
+    "gr26-040": {
+      "cn": "浪花男女",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt37615065/"
+      ]
+    },
+    "karla": {
+      "cn": "卡拉的审判",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://bluray-disc.de/blu-ray-filme/202064-karla_2025",
+        "https://www.filmportal.de/node/1741373/availability"
+      ]
+    },
+    "gh63-010": {
+      "cn": "UFO离奇命案",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt38857175/"
+      ]
+    },
+    "gh63-014": {
+      "cn": "谎言生活",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt37301443/"
+      ]
+    },
+    "gh63-036": {
+      "cn": "搭错车",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.yesasia.com/global/%E6%90%AD%E9%8C%AF%E8%BB%8A-dvd-%E6%A8%82%E8%B2%BF%E7%89%88-%E9%A6%99%E6%B8%AF%E7%89%88/1022590451-0-0-0-zh_TW/info.html"
+      ]
+    },
+    "gh63-037": {
+      "cn": "孽子",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.yesasia.com/us/the-outsiders-taiwan-version/1004089447-0-0-0-en/info.html"
+      ]
+    },
+    "gh63-040": {
+      "cn": "顺风顺水",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://embed.letterboxd.com/film/the-water-will-carry-us-2026/",
+        "https://hkmovie6.com/movie/d296f387-3104-41ea-bc41-4d3b2ea9658c/%E9%A0%86%E9%A2%A8%E9%A0%86%E6%B0%B4_%28bc30%29"
+      ],
+      "note": "观众记录了谢票场上导演对4:3构图的解释。",
+      "noteEn": "Audience accounts of the Q&A report the director explaining the 4:3 framing."
+    },
+    "gh63-074": {
+      "cn": "余烬青春",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt38765198/"
+      ]
+    },
+    "gh63-077": {
+      "cn": "蓝色是太阳的颜色",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.esquire.com/it/cultura/film/a74284662/the-color-of-the-sun-film-xavier-tera-okinawa/"
+      ]
+    },
+    "gh63-083": {
+      "cn": "迷雾中的大象",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://cdn.festival-cannes.com/media/uploads/2026/05/206668.pdf#page=2",
+        "https://www.outlookindia.com/art-entertainment/interview/abinash-bikram-shah-interview-on-elephants-in-the-fog-shedding-assumptions-and-crafting-intimacy"
+      ]
+    },
+    "gh63-085": {
+      "cn": "通灵少年神游中",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt31382021/"
+      ]
+    },
+    "gh63-088": {
+      "cn": "失落残响",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.3continents.com/en/film/hearing/",
+        "https://www.imdb.com/title/tt38857159/"
+      ]
+    },
+    "gh63-090": {
+      "cn": "最初的世界",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.3continents.com/en/film/the-world-before/",
+        "https://cinemacomcritica.com.br/2026/09/the-world-before/"
+      ]
+    },
+    "gh63-115": {
+      "cn": "Pulp：安可要唱哪一首",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://bluray-disc.de/blu-ray-uk-importe/210499-pulp_what_do_you_do_for_an_encore_uk_import_ohne_dt_ton"
+      ]
+    },
+    "gh63-131": {
+      "cn": "镜头之外：凡尔赛拜金女",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt43656794/"
+      ]
+    },
+    "gh63-143": {
+      "cn": "黑雨",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.americangenrefilm.com/theatrical-film-catalog/black-rain/",
+        "https://www.imdb.com/title/tt0097694/technical/"
+      ]
+    },
+    "gh63-147": {
+      "cn": "非常母亲",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt1216496/technical/",
+        "https://shop.madman.com.au/products/mother"
+      ]
+    },
+    "incident-by-a-bank": {
+      "cn": "银行事件",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt1521791/"
+      ]
+    },
+    "from-dawn-to-dawn-2026": {
+      "cn": "昨夜的歌",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt41740085/"
+      ]
+    },
+    "time-and-water-2026": {
+      "cn": "逝水与流年",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.theavalon.org/films/time-and-water/"
+      ]
+    },
+    "four-seasons-in-java-2026": {
+      "cn": "爪哇四季",
+      "ratios": [
+        "2.39:1",
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://datasinema.com/film/3775-empat-musim-pertiwi",
+        "https://www.imdb.com/title/tt36459577/"
+      ],
+      "note": "印尼影视资料库列2.39:1，IMDb列2.35:1。海南展映拷贝的精确比例待确认。",
+      "noteEn": "The Indonesian database lists 2.39:1 and IMDb lists 2.35:1. The exact Hainan screening specification remains unconfirmed."
+    },
+    "whispers-in-may-2026": {
+      "cn": "春日幻游",
+      "ratios": [
+        "1.85:1",
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.3continents.com/en/film/whispers-in-may/",
+        "https://www.imdb.com/pt/title/tt39793111/"
+      ],
+      "note": "南特三大洲电影节将DCP列为1.85:1，IMDb另列1.78:1。海南放映的画面有效区域待确认。",
+      "noteEn": "Festival des 3 Continents lists a 1.85:1 DCP and IMDb lists 1.78:1. The active image in the Hainan screening remains unconfirmed."
+    },
+    "love-at-sea-1963": {
+      "cn": "海上的爱",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.blu-ray.com/movies/LAmour-a-la-mer-Blu-ray/289186/",
+        "https://www.imdb.com/es/title/tt0193715/technical/"
+      ]
+    },
+    "the-fox-king-2025": {
+      "cn": "他叫我狐狸",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt29495236/"
+      ]
+    },
+    "forever-your-maternal-animal-2026": {
+      "cn": "永恒的母性本能",
+      "ratios": [
+        "1.50:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/fr/title/tt41592077/"
+      ]
+    },
+    "everybody-digs-bill-evans-2026": {
+      "cn": "人人都爱比尔·埃文斯",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt34347792/"
+      ]
+    },
+    "american-dollhouse-2026": {
+      "cn": "美国玩偶屋",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://podcasts.apple.com/tw/podcast/s4e189-a-slice-of-cinema-john-valley-and-american-dollhouse/id1512692313?i=1000773872768",
+        "https://www.cinedump.com/reviews/2026/american-dollhouse"
+      ]
+    },
+    "silenced-nights-2026": {
+      "cn": "暗夜噤声",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/fr/title/tt43699618/"
+      ]
+    },
+    "three-goodbyes": {
+      "cn": "三声再见",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt35705184/technical/",
+        "https://www.fred.fm/three-goodbyes-interview-with-director-isabel-coixet-at-cinema-made-in-italy-2026/"
+      ]
+    },
+    "ky-nam-inn": {
+      "cn": "奇南客栈",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/fr/title/tt36616095/technical/"
+      ]
+    },
+    "les-miserables-2019": {
+      "cn": "悲惨世界",
+      "ratios": [
+        "2.39:1",
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://medias.unifrance.org/medias/18/35/205586/presse/les-miserables-dossier-de-presse-francais.pdf#page=2",
+        "https://shotonwhat.com/les-miserables-3-2019",
+        "https://www.allocine.fr/film/fichefilm-273579/dvd-blu-ray/?cproduct=3611130"
+      ]
+    },
+    "py26-004": {
+      "cn": "宝石劫",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.caminhos.info/filmes/32ccp-759_gemstones_simon-velez/"
+      ]
+    },
+    "py26-005": {
+      "cn": "罗西里尼",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.lafeltrinelli.it/rossellinis-dvd-film-alessandro-rossellini/e/8031179985869"
+      ]
+    },
+    "py26-010": {
+      "cn": "反自然",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt43329730/"
+      ]
+    },
+    "py26-018": {
+      "cn": "四分之四",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.jwview.cn/cul/2026/09-25/10703735.shtml"
+      ],
+      "note": "合成画面16:9，四个竖幅并排叙事。",
+      "noteEn": "The 16:9 composite contains four side-by-side vertical panels."
+    },
+    "py26-021": {
+      "cn": "林中密语",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt39381659/technical/"
+      ]
+    },
+    "py26-break": {
+      "cn": "课间休息",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt11312110/"
+      ],
+      "note": "IMDb 指向同一短片的索引均列1.78:1，部分索引另列1.85:1且未注明版本。",
+      "noteEn": "IMDb indexes consistently list 1.78:1 for the same film. Some index snapshots additionally show an unlabeled 1.85:1 entry."
+    },
+    "py26-on-the-border": {
+      "cn": "延边少年",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt8296620/",
+        "https://www.zhihu.com/topic/23301856/intro"
+      ]
+    }
+  },
+  "verifiedPartRecords": {
+    "tt0933357": {
+      "cn": "丹麦诗人",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt0933357/",
+        "https://www.allocine.fr/film/fichefilm_gen_cfilm=125851.html"
+      ]
+    },
+    "tt33029917": {
+      "cn": "都市寓言",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt33029917/technical/"
       ]
     }
   }

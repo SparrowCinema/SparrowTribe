@@ -454,7 +454,14 @@
             null,
             null,
             3.7
-          ]
+          ],
+          "aspectRatio": {
+            "status": "verified",
+            "ratios": [
+              "1.85:1"
+            ],
+            "checked": "2026-12-02"
+          }
         }
       ],
       "screeningNotes": {
