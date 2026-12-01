@@ -138,10 +138,10 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
    assert.equal(page.data.pastList.length, 0);
   }
  }
- // 往期书架工具条（年份 / 我看过的）：高度随内容，不用 enable-flex + 固定高度（2026-12-01：小程序把「我看过的」胶囊上沿裁掉了）
+ // 往期书架工具条（年份 / 我看过的）：普通 view、放不下换行、高度随内容（2026-12-01：scroll-view 固定高度裁掉胶囊上沿，不定高度又多出一大块空白）
  for (const pg of ['films', 'programmes']) {
   const wx = fs.readFileSync(path.join(root, 'miniprogram/pages/' + pg + '/' + pg + '.wxml'), 'utf8'), ws = fs.readFileSync(path.join(root, 'miniprogram/pages/' + pg + '/' + pg + '.wxss'), 'utf8');
-  assert(!/scroll-view[^>]*enable-flex[^>]*class="past-ybar"/.test(wx), pg + ': past-ybar scroll-view without enable-flex');
+  assert(/<view wx:if="[^"]*" class="past-ybar">/.test(wx) && !/<scroll-view[^>]*class="past-ybar"/.test(wx), pg + ': past-ybar is a plain wrapping view, not a scroll-view (clipped pill / big gap)');
   const bar = (ws.match(/\.past-ybar\s*\{[^}]*\}/) || [''])[0];
   assert(bar && !/height\s*:/.test(bar), pg + ': past-ybar has no fixed height');
  }
