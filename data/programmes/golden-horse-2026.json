@@ -655,8 +655,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -975,8 +978,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -2720,8 +2726,17 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "香港乐贸 DVD"
+        ],
+        "usesEn": [
+          "Hong Kong Joy Sales DVD"
+        ]
       }
     },
     {
@@ -2801,8 +2816,17 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "台湾豪客 DVD"
+        ],
+        "usesEn": [
+          "Taiwan Hoker DVD"
+        ]
       }
     },
     {
@@ -3024,8 +3048,13 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02",
+        "note": "观众记录了谢票场上导演对4:3构图的解释。",
+        "noteEn": "Audience accounts of the Q&A report the director explaining the 4:3 framing."
       }
     },
     {
@@ -5493,8 +5522,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -5734,8 +5766,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6160,8 +6195,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6319,8 +6357,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6576,8 +6617,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6737,8 +6781,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -8940,8 +8987,17 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "英国蓝光版"
+        ],
+        "usesEn": [
+          "UK Blu-ray"
+        ]
       }
     },
     {
@@ -10118,8 +10174,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -11110,8 +11169,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -11463,8 +11525,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

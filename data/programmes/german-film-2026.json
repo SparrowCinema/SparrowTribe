@@ -360,8 +360,17 @@
     }
    ],
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "partial",
+    "ratios": [
+     "1.78:1"
+    ],
+    "checked": "2026-12-02",
+    "uses": [
+     "德国蓝光版"
+    ],
+    "usesEn": [
+     "German Blu-ray"
+    ]
    }
   },
   {
