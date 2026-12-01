@@ -107,9 +107,9 @@
     }
     const ratios = Array.isArray(a.ratios) ? a.ratios.filter(Boolean) : [];
     if (!ratios.length || a.status === 'pending') return t('待核实', 'To be verified');
-    // 显示为「1.85（遮幅）」「2.39（宽银幕）」；多画幅逐个标注，不显示备注
+    // 显示为「1.85:1（遮幅）」「2.39:1（宽银幕）」；多画幅逐个标注，不显示备注
     return ratios.map((r) => {
-      const n = String(r).replace(/:1$/, '');
+      const n = String(r);
       const tag = labelOf(r, en);
       if (!tag) return n;
       return en ? `${n} (${tag})` : `${n}（${tag}）`;
