@@ -19,6 +19,12 @@ try{
   page.onLoad({});
   page.setData({pf:'hainan-2026',city:'all',vf:'all',day:'12/12'});page.cityManual&&page.cityManual('all');page.build();
   const std=JSON.parse(JSON.stringify(page.data));
+  // build() 一次 setData 要把筛选、今日我的排片等全部字段都交给页面（2026-12-01：一行中间的 // 注释曾吃掉后半行，首页筛选空白、我的排片消失）
+  for(const k of ['programmeName','cityName','venueName','progs','venues','cities','cityIndex','myToday','myTodayTitle','todayHead','dayTitle','hallCount','span','count','mineN','geoText','legend','dayList','scrollInto'])
+    assert(std[k]!==undefined,'schedule build() must set '+k);
+  assert(std.programmeName&&std.cityName&&std.venueName,'filter labels are not blank');
+  const src=fs.readFileSync(path.join(dir,'schedule.js'),'utf8').split('\n');
+  src.forEach((l,i)=>{const m=l.match(/\/\/(.*)$/);if(m&&!/https?:$/.test(l.slice(0,m.index))&&/[A-Za-z_]\w*\s*[:,]\s*[A-Za-z_(]/.test(m[1].replace(/[\u3000-\u9fff\uff00-\uffef]+/g,' ')))throw new Error('schedule.js:'+(i+1)+' a // comment swallows code: '+l.trim().slice(0,90));});
   assert.equal(std.day,'12/12');assert.equal(std.cols.length,17,'17 auditoriums on 12/12');
   assert.equal(std.dense,false,'standard by default');assert.equal(std.ttHH,204);
   const blocks=d=>d.cols.flatMap(c=>c.blocks);
