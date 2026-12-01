@@ -138,6 +138,13 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
    assert.equal(page.data.pastList.length, 0);
   }
  }
+ // 往期书架工具条（年份 / 我看过的）：高度随内容，不用 enable-flex + 固定高度（2026-12-01：小程序把「我看过的」胶囊上沿裁掉了）
+ for (const pg of ['films', 'programmes']) {
+  const wx = fs.readFileSync(path.join(root, 'miniprogram/pages/' + pg + '/' + pg + '.wxml'), 'utf8'), ws = fs.readFileSync(path.join(root, 'miniprogram/pages/' + pg + '/' + pg + '.wxss'), 'utf8');
+  assert(!/scroll-view[^>]*enable-flex[^>]*class="past-ybar"/.test(wx), pg + ': past-ybar scroll-view without enable-flex');
+  const bar = (ws.match(/\.past-ybar\s*\{[^}]*\}/) || [''])[0];
+  assert(bar && !/height\s*:/.test(bar), pg + ': past-ybar has no fixed height');
+ }
  console.log('PASS: 3-layer past-programme spine archive folding (120-programme multi-year scale + mini-program drawer/spine toggle).');
 }
 

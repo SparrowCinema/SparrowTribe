@@ -40,7 +40,7 @@
       <view class="past-go"><view class="past-ar {{pastOpen ? 'open' : ''}}" /></view>
     </view>
     <view wx:if="{{pastOpen}}" class="past-drawer-b">
-      <scroll-view wx:if="{{pastYearPills.length}}" scroll-x enable-flex class="past-ybar">
+      <scroll-view wx:if="{{pastYearPills.length}}" scroll-x class="past-ybar">
         <view class="past-ypill {{!pastYearFilt ? 'on' : ''}}" data-year="" bindtap="setPastYear"><text>{{L.t(i,'全部年份')}}</text></view>
         <view wx:for="{{pastYearPills}}" wx:key="year" class="past-ypill {{pastYearFilt === item.year ? 'on' : ''}}" data-year="{{item.year}}" bindtap="setPastYear"><text>{{item.label}}</text><text class="yp-n mono">{{item.cnt}}</text></view>
       </scroll-view>
