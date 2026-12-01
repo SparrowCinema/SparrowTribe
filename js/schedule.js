@@ -115,7 +115,7 @@ setInterval(()=>{ if(document.visibilityState==="visible") updateNowLine(); },30
 const filterChevron='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>';
 function scheduleFiltersHTML(){
  const fields=[["programme","专题",selLabel(pfilt,"全部专题",i=>PG[i]?.name||i,"个专题"),pfilt],["city","城市",selLabel(cityFilt,"全部城市",i=>tr(i),"座城市"),cityFilt],["venue","影院",selLabel(vfilt,"全部影院",i=>VN[i]?venueLabel(VN[i]):i,"家影院"),vfilt]];
- return `<div class="schedule-filterbar" aria-label="排片筛选">${fields.map(([type,label,value,id])=>`<button class="schedule-filter${id!=="all"?" active":""}" data-schedule-filter="${type}" aria-haspopup="dialog" aria-label="${esc(label+"："+value)}"><span><small>${label}</small><b>${esc(value||"")}</b></span>${filterChevron}</button>`).join("")}</div>${cityAuto&&cityFilt!=="all"?`<div class="filter-reset-row city-hint"><span>${tr("默认只看所在城市")} · <b>${esc(tr(cityFilt))}</b></span><button class="filter-reset" data-city-all>${tr("看全部城市")} ›</button></div>`:fields.some(x=>x[3]!=="all")?`<div class="filter-reset-row"><button class="filter-reset" data-reset-schedule>重置筛选 ↺</button></div>`:""}`;
+ return `<div class="schedule-filterbar" aria-label="排片筛选">${fields.map(([type,label,value,id])=>`<button class="schedule-filter${id!=="all"?" active":""}" data-schedule-filter="${type}" aria-haspopup="dialog" aria-label="${esc(label+"："+value)}"><span><small>${label}</small><b>${esc(value||"")}</b></span>${filterChevron}</button>`).join("")}</div>${fields.some(x=>x[3]!=="all")?`<div class="filter-reset-row"><button class="filter-reset" data-reset-schedule>重置筛选 ↺</button></div>`:""}`;
 }
 function selectorOptions(type,query=""){
  const q=query.trim().toLocaleLowerCase(),matches=x=>!q||x.toLocaleLowerCase().includes(q);
@@ -160,7 +160,7 @@ document.addEventListener("click",e=>{
  const planTrigger=e.target.closest('[data-plan-filter]');if(planTrigger){openScheduleSelector('programme','plan');return;}
  const trigger=e.target.closest('[data-schedule-filter]');if(trigger){openScheduleSelector(trigger.dataset.scheduleFilter);return;}
  const reset=e.target.closest('[data-reset-schedule]');if(reset){pfilt=vfilt=cityFilt="all";sday=null;try{localStorage.removeItem(CITY_PREF);}catch(e){}cityInit=false;schedule();return;}
- const call=e.target.closest('[data-city-all]');if(call){cityFilt="all";cityManual(true);sday=null;schedule();return;}
+ 
  const option=e.target.closest('[data-filter-value]');if(!option)return;const d=option.closest('dialog'),type=d.dataset.type,value=option.dataset.filterValue;
  if(d.dataset.scope==='tyear'){tasteYear=value;if(value)tasteProg='';d.close();route();return;}
  if(d.dataset.scope==='tprog'){tasteProg=value;if(value)tasteYear='';d.close();route();return;}

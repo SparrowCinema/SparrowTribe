@@ -84,22 +84,14 @@ Page({
   onShow() { Stats.stat('pv', 'schedule'); wx.setNavigationBarTitle({ title: t('麻雀观影护照') }); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } this.build(); },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
 
-  // 首页默认城市：没手动选过城市时，默认只看所在城市（定位城市有场次用它，否则杭州）的排片；手动选择记在本机 sk-city-pref（与网站 cityDefault 一致）
-  cityManual(save) { this.cityInit = true; this.cityAuto = false; if (save !== undefined) try { wx.setStorageSync('sk-city-pref', save); } catch (e) { } },
-  cityDefault(data, idx) {
-    const d = this.data;
-    if (!this.cityInit) {
-      this.cityInit = true; let p = ''; try { p = wx.getStorageSync('sk-city-pref') || ''; } catch (e) { }
-      if (p) { d.city = sl(p).filter(c => data.venues.some(v => v.city === c)).join(',') || 'all'; return; }
-      this.cityAuto = d.pf === 'all' && d.vf === 'all' && d.city === 'all';
-    }
-    if (!this.cityAuto) return;
-    if (d.pf !== 'all' || d.vf !== 'all') { this.cityAuto = false; return; }
-    if (d.onlyMine) { d.city = 'all'; return; } // 只看我的排片时不按城市收窄
-    const up = data.shows.filter(s => idx.F[s.id] && !U.ended(s, idx)), cOf = s => (idx.VN[s.v] || {}).city, H = U.homeCity(data);
-    d.city = new Set(up.map(cOf)).size > 1 && up.some(s => cOf(s) === H) ? H : 'all';
+  // 排片页城市（2026-12-01 起，与网站一致）：默认显示全部城市，不再自动只看所在城市；定位后所在城市的影院排最前（utils/util.js 的 index）。
+  // 手动选择的城市记在本机 sk-city-pref，下次打开沿用；「重置筛选」清除。
+  cityManual(save) { this.cityInit = true; if (save !== undefined) try { wx.setStorageSync('sk-city-pref', save); } catch (e) { } },
+  cityDefault(data) {
+    if (this.cityInit) return; this.cityInit = true;
+    let p = ''; try { p = wx.getStorageSync('sk-city-pref') || ''; } catch (e) { }
+    if (p) this.data.city = sl(p).filter(c => data.venues.some(v => v.city === c)).join(',') || 'all';
   },
-  showAllCities() { this.cityManual('all'); this.setData({ city: 'all', vf: 'all', day: '' }); this.build(); },
 
   build() {
     const data = app.globalData.data, idx = U.index(data), picked = plan.get();
@@ -181,7 +173,7 @@ Page({
     const venueGroups=data.venues.filter(v=>dl.some(s=>s.v===v.id)).map(v=>({id:v.id,name:vShort(v),halls:v.halls.filter(h=>dl.some(s=>s.v===v.id&&s.h===h.id)).map(h=>({id:h.id,name:h.short||h.name,rows:dl.filter(s=>s.v===v.id&&s.h===h.id).map(s=>{const r=U.showView(s,idx,data,picked);r.mpa=idx.F[s.id].mpa?.rating||'';return r;})}))}));
     const ttLeft0 = day !== this._ttDay ? 0 : (this.data.ttLeft || 0); this._ttDay = day;
     this.setData({
-      city, cityAuto: !!this.cityAuto && city !== 'all', cityAutoName: t(city),
+      city,
       venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, ttLeft: ttLeft0, /* 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 */ progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
       myTodayDay: nkey.replace('/', '/') + ' ' + U.wk(nkey), myTodayRange: myToday.length ? myToday[0].t + ' – ' + myToday[myToday.length - 1].end : '',
       todayHead: t(off <= 0 ? '今日我的排片' : off === 1 ? '明日我的排片' : '近期我的排片'),
@@ -216,7 +208,7 @@ Page({
     else { o.vf = all ? 'all' : Lib.toggle(d.vf, id); this.cityManual(); }
     this.setData(o); this.build(); this.setData({ selectorRows: this.selectorOptions(type, this.data.selectorQuery) });
   },
-  resetFilters() {try{wx.removeStorageSync('sk-city-pref');}catch(e){}this.cityInit=false;this.cityAuto=false;this.setData({pf:'all',city:'all',vf:'all',day:'',venueQuery:''});this.build();},
+  resetFilters() {try{wx.removeStorageSync('sk-city-pref');}catch(e){}this.cityInit=false;this.setData({pf:'all',city:'all',vf:'all',day:'',venueQuery:''});this.build();},
   setProg(e) { this.cityManual(); this.setData({ pf: e.currentTarget.dataset.id, vf: 'all', city: 'all', venueQuery: '', day: '' }); this.build(); },
   setVenue(e) { this.cityManual(); this.setData({ vf: e.currentTarget.dataset.id, vOpen: false }); this.build(); },
   setCity(e) { this.cityManual(this.data.cities[+e.detail.value].id); this.setData({city:this.data.cities[+e.detail.value].id,vf:'all',venueQuery:'',day:''}); this.build(); },

@@ -17,6 +17,16 @@ try{
   vm.runInNewContext(fs.readFileSync(path.join(dir,'schedule.js'),'utf8'),{Page:p=>def=p,getApp:()=>app,console,require:req,wx:global.wx,setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},Date,Math,JSON,Object,Array,Set,Map,String,Number,RegExp,Infinity,parseInt});
   const page={...def,data:JSON.parse(JSON.stringify(def.data)),setData(o,cb){Object.assign(this.data,o);if(cb)cb();}};
   page.onLoad({});
+  // 排片页城市（2026-12-01）：没手动选过城市时默认显示全部城市，不再自动只看所在城市；没有那行「默认只看所在城市」提示
+  assert.equal(page.data.city,'all','schedule shows every city by default');
+  assert(!('cityAuto' in page.data),'no default-city hint');
+  // 定位后所在城市的影院排在最左（海南影展期间三亚、海口都有场次）
+  for(const c of ['三亚','海口']){
+    store['sk-geo-city']={c,t:Date.now()};page.setData({pf:'hainan-2026',day:'12/12'});page.build();
+    assert.equal(page.data.city,'all','locating does not narrow to one city');
+    const first=page.data.cols[0].vn;assert(first.startsWith(c),'located city '+c+' comes first, got '+first);
+  }
+  delete store['sk-geo-city'];
   page.setData({pf:'hainan-2026',city:'all',vf:'all',day:'12/12'});page.cityManual&&page.cityManual('all');page.build();
   const std=JSON.parse(JSON.stringify(page.data));
   // build() 一次 setData 要把筛选、今日我的排片等全部字段都交给页面（2026-12-01：一行中间的 // 注释曾吃掉后半行，首页筛选空白、我的排片消失）

@@ -18,20 +18,14 @@ let MOVES={};
 const resolveKey = k => { if(validKeys.has(k)) return k; const m=MOVES[k]; return m&&m.to&&validKeys.has(m.to)?m.to:k; };
 const keyOf = s => window.SparrowScreenings.keyOf(s);
 let vfilt = "all", cityFilt = "all", venueQuery = "";
-/* 首页默认城市：没手动选过城市时，默认只看所在城市（定位城市有场次用它，否则杭州）的排片，甘特图首屏就是本地影厅。
-   手动选择（含「全部城市」）记在本机 sparrow-city-pref；从专题、影片跳到排片表时不套用默认城市。 */
+/* 排片页城市（2026-12-01 起）：默认显示全部城市，不再自动只看所在城市；点了定位后所在城市的影院与场次排在最前（router.js 的 venueRank / applyHome），
+   片目、专题页同样把定位城市的专题排前。手动选择的城市（含「全部城市」）记在本机 sparrow-city-pref，下次打开沿用；「重置筛选」清除。 */
 const CITY_PREF="sparrow-city-pref";
-let cityAuto=false, cityInit=false;
-function cityManual(save){cityInit=true;cityAuto=false;if(save)try{localStorage.setItem(CITY_PREF,cityFilt);}catch(e){}}
+let cityInit=false;
+function cityManual(save){cityInit=true;if(save)try{localStorage.setItem(CITY_PREF,cityFilt);}catch(e){}}
 function cityDefault(){
- if(!cityInit){cityInit=true;let p=null;try{p=localStorage.getItem(CITY_PREF);}catch(e){}
-  if(p!==null){cityFilt=selList(p).filter(c=>VENUES.some(v=>v.city===c)).join(",")||"all";return;}
-  cityAuto=pfilt==="all"&&vfilt==="all"&&cityFilt==="all";}
- if(!cityAuto)return;
- if(pfilt!=="all"||vfilt!=="all"){cityAuto=false;return;}
- if(onlyMine){cityFilt="all";return;} /* 只看我的排片时不按城市收窄，外地场次也要看得到 */
- const up=SH.filter(x=>!isPast(x)),H=homeCity();
- cityFilt=new Set(up.map(x=>VN[x.v]?.city)).size>1&&up.some(x=>VN[x.v]?.city===H)?H:"all";
+ if(cityInit)return;cityInit=true;let p=null;try{p=localStorage.getItem(CITY_PREF);}catch(e){}
+ if(p!==null)cityFilt=selList(p).filter(c=>VENUES.some(v=>v.city===c)).join(",")||"all";
 }
 // 多选筛选：值为 "all" 或逗号连接的多个 id（同一筛选内为「或」）
 const selList=v=>SparrowLibrary.list(v),selHas=(v,i)=>SparrowLibrary.has(v,i),selToggle=(v,i)=>SparrowLibrary.toggle(v,i);
