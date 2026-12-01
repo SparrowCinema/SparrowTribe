@@ -110,7 +110,7 @@
       <view class="fold {{pastDrawerOpen ? '' : 'shut'}}"><text class="chev">⌄</text></view>
     </view>
     <view wx:if="{{pastDrawerOpen}}" class="past-drawer-b">
-      <scroll-view wx:if="{{pastShowTools}}" scroll-x enable-flex class="past-ybar">
+      <scroll-view wx:if="{{pastShowTools}}" scroll-x class="past-ybar">
         <block wx:if="{{pastYearPills.length}}">
           <view class="past-ypill {{!pastYearFilt ? 'on' : ''}}" data-year="" bindtap="setPastYear"><text>{{L.t(i,'全部年份')}}</text></view>
           <view wx:for="{{pastYearPills}}" wx:key="year" class="past-ypill {{pastYearFilt === item.year ? 'on' : ''}}" data-year="{{item.year}}" bindtap="setPastYear"><text>{{item.label}}</text><text class="yp-n mono">{{item.cnt}}</text></view>
