@@ -85,7 +85,14 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "dry-leaf",
@@ -170,7 +177,14 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.33:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "i-understand-your-displeasure",
@@ -255,7 +269,11 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "karla",
@@ -340,7 +358,11 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "miroirs-no-3",
@@ -420,7 +442,14 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "the-miserable-mother",
@@ -500,7 +529,11 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "oh-this-unspeakable-void",
@@ -589,7 +622,14 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "sometimes-i-imagine-them-all-at-a-party",
@@ -663,7 +703,11 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "when-pigs-fly",
@@ -737,7 +781,11 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "shame-and-money",
@@ -819,7 +867,14 @@
       "电影海报一张"
      ]
     }
-   ]
+   ],
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
+   }
   }
  ],
  "shows": [

@@ -86,7 +86,14 @@
    "ticket": "tickets/elevator-to-the-gallows.png",
    "ticketLabel": "报名",
    "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.66:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "la-haine",
@@ -174,7 +181,14 @@
    "ticket": "tickets/la-haine.png",
    "ticketLabel": "报名",
    "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "rosetta",
@@ -259,7 +273,14 @@
    "ticket": "tickets/rosetta.png",
    "ticketLabel": "报名",
    "ticketPlatform": "微信小程序",
-   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）"
+   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.66:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "ponette",
@@ -353,7 +374,14 @@
    "ticket": "tickets/ponette.png",
    "ticketLabel": "报名",
    "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.66:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "amour-2012",
@@ -448,7 +476,14 @@
    "ticket": "tickets/amour-2012.png",
    "ticketLabel": "报名",
    "ticketPlatform": "微信小程序",
-   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）"
+   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "les-miserables-2019",
@@ -555,7 +590,11 @@
    "ticket": "tickets/les-miserables-2019.png",
    "ticketLabel": "报名",
    "ticketPlatform": "微信小程序",
-   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）"
+   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "anatomy-of-a-fall",
@@ -650,7 +689,14 @@
    "ticket": "tickets/anatomy-of-a-fall.png",
    "ticketLabel": "报名",
    "ticketPlatform": "微信小程序",
-   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）"
+   "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）、杭州站（星光嘉映影城）",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "parallel-tales",
@@ -737,7 +783,14 @@
    "ticket": "tickets/parallel-tales.png",
    "ticketLabel": "报名",
    "ticketHint": "嘉兴站（嘉影银河影城、SFC上影影城）",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "and-the-spring-comes",
@@ -820,7 +873,14 @@
    "ticket": "tickets/and-the-spring-comes.png",
    "ticketHint": "吴天明青年电影展｜嘉影银河影城（嘉兴合乐城CINITY LED店）",
    "ticketLabel": "预约",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "crows-and-sparrows",
@@ -911,7 +971,14 @@
    "ticket": "tickets/crows-and-sparrows.png",
    "ticketHint": "吴天明青年电影展｜SFC上影影城（嘉兴八佰伴LUXE店）",
    "ticketLabel": "预约",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.37:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "reg": "cn",
@@ -999,6 +1066,13 @@
    "ticketHint": "免费放映｜吴天明青年电影展·星火放映｜华影星空影城",
    "screeningNotes": {
     "11/21-14:30-jx-hyxk-hall-3": "映后活动 · 导演：郑大圣；演员：邵峰 · 交流约30分钟（以实际到场为准） · 免费放映"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.33:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1084,6 +1158,10 @@
    "ticketHint": "免费放映｜吴天明青年电影展·星火放映｜SFC嘉兴八佰伴LUXE店",
    "screeningNotes": {
     "11/22-19:00-jx-sfc-bbb-hall-1": "映后活动 · 制片人：郑泉 · 交流约30分钟（以实际到场为准） · 免费放映"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -1172,6 +1250,13 @@
    "ticketHint": "免费放映｜吴天明青年电影展·星火放映｜嘉兴大学TCL报告厅",
    "screeningNotes": {
     "11/24-18:30-jx-university-tcl-tcl": "映后活动 · 导演：章家瑞；嘉宾：李香墨 · 交流约30分钟（以实际到场为准） · 免费放映"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1230,7 +1315,11 @@
    "links": {
     "douban": "37407358"
    },
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1297,7 +1386,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1353,7 +1446,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1418,7 +1515,11 @@
     "douban": "37529062",
     "lb": "a-woman-in-their-eyes"
    },
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1477,7 +1578,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1542,7 +1647,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1615,7 +1724,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1680,7 +1793,11 @@
     null
    ],
    "links": {},
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "reg": "cn",
@@ -1762,7 +1879,11 @@
     "lb": "western-border",
     "imdb": "tt10198892"
    },
-   "ratingChecked": "2026-11-19"
+   "ratingChecked": "2026-11-19",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   }
  ],
  "shows": [

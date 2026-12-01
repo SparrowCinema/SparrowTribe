@@ -56,6 +56,10 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -121,6 +125,10 @@
     "festivalEn": "FIRST International Film Festival",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -184,6 +192,10 @@
     "festivalEn": null,
     "kind": "theatrical",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -254,6 +266,10 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -317,6 +333,10 @@
     "festivalEn": null,
     "kind": "theatrical",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -373,6 +393,10 @@
     "festival": null,
     "festivalEn": null,
     "kind": "unknown"
+   },
+   "aspectRatio": {
+    "status": "withheld",
+    "ratios": []
    }
   },
   {
@@ -434,6 +458,10 @@
     "festival": null,
     "festivalEn": null,
     "kind": "unknown"
+   },
+   "aspectRatio": {
+    "status": "withheld",
+    "ratios": []
    }
   }
  ],

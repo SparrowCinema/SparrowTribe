@@ -17,6 +17,7 @@ assert.equal(fs.readFileSync(path.join(root,'shared/tz.js'),'utf8'),fs.readFileS
 assert.equal(fs.readFileSync(path.join(root,'shared/tz.js'),'utf8'),fs.readFileSync(path.join(root,'cloudfunctions/remind/tz.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/planner.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/planner.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/venue-board.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/venue-board.js'),'utf8'));
+assert.equal(fs.readFileSync(path.join(root,'shared/aspect-ratio.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/aspect-ratio.js'),'utf8'));
 console.log('PASS: backup round trip, no credentials, merge semantics, deletions, malformed imports, city-scoped selection and JavaScript parsing.');
 
 require('./check-recap.js');

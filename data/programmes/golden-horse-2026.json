@@ -78,6 +78,10 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -153,6 +157,10 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -229,6 +237,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -315,6 +330,13 @@
       },
       "screeningNotes": {
         "11/19-21:00-tp-vieshow-xinyi-hall-11": "映前开场 · 影人出席（监制叶如芬、演员白小樱）"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -386,6 +408,10 @@
         "festivalEn": "Tokyo International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -460,6 +486,13 @@
         "festivalEn": "Hong Kong International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -536,6 +569,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -616,6 +653,10 @@
         "festivalEn": "Hong Kong Asian Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -692,6 +733,10 @@
         "festivalEn": null,
         "kind": "unknown",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -768,6 +813,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -849,6 +898,10 @@
         "festivalEn": "Tokyo International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -920,6 +973,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -994,6 +1051,13 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -1068,6 +1132,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1133,6 +1201,10 @@
         "festivalEn": "Kaohsiung Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1206,6 +1278,10 @@
         "festivalEn": "San Sebastián International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1291,6 +1367,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1357,6 +1437,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1424,6 +1508,10 @@
         "festivalEn": "BFI London Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1491,6 +1579,10 @@
         "festivalEn": "Taiwan International Documentary Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1559,6 +1651,10 @@
         "festivalEn": "Hong Kong International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1623,6 +1719,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1702,6 +1802,10 @@
         "festivalEn": "Locarno Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1773,6 +1877,10 @@
         "festivalEn": "Annecy International Animation Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1925,6 +2033,11 @@
         "festival": null,
         "festivalEn": null,
         "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -2041,6 +2154,11 @@
         "date": null,
         "festival": null,
         "festivalEn": null,
+        "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
         "kind": "collection"
       }
     },
@@ -2191,6 +2309,11 @@
         "festival": null,
         "festivalEn": null,
         "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -2309,6 +2432,11 @@
         "date": null,
         "festival": null,
         "festivalEn": null,
+        "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
         "kind": "collection"
       }
     },
@@ -2508,6 +2636,11 @@
         "festival": null,
         "festivalEn": null,
         "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -2585,6 +2718,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2662,6 +2799,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2734,6 +2875,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2803,6 +2948,10 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2873,6 +3022,10 @@
         "festivalEn": null,
         "kind": "unknown",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2950,6 +3103,10 @@
         "festivalEn": "Tallinn Black Nights Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3019,6 +3176,10 @@
         "festivalEn": "Ji.hlava International Documentary Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3084,6 +3245,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3151,6 +3316,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3217,6 +3386,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3348,6 +3521,11 @@
         "date": null,
         "festival": null,
         "festivalEn": null,
+        "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
         "kind": "collection"
       }
     },
@@ -3523,6 +3701,11 @@
         "date": null,
         "festival": null,
         "festivalEn": null,
+        "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
         "kind": "collection"
       }
     },
@@ -3700,6 +3883,11 @@
         "festival": null,
         "festivalEn": null,
         "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -3786,7 +3974,14 @@
       "highlights": [
         "观察审视一家人的视角怎样逐渐从邻居、学校转向制度。",
         "罗马尼亚导演穆基把移民家庭置于挪威社会语境。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-051",
@@ -3867,6 +4062,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -3948,6 +4150,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4026,6 +4232,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4109,7 +4322,14 @@
       "highlights": [
         "留意公众形象和亲密关系中可以谈论、承认的事情有什么差别。",
         "戛纳主竞赛的履历与其他地区的后续放映分别看待。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.20:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-057",
@@ -4186,6 +4406,10 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4260,6 +4484,10 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4344,7 +4572,14 @@
       "highlights": [
         "留意拍片现场怎样改变父女之间原有的权力关系。",
         "把片中创作和事后对创作的解释分开观察。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-062",
@@ -4421,6 +4656,13 @@
         "festivalEn": "Cannes Directors’ Fortnight",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.20:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4503,6 +4745,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4588,6 +4837,10 @@
         "festivalEn": "Cannes Directors’ Fortnight",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4663,6 +4916,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4740,6 +5000,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4824,6 +5088,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4898,6 +5169,10 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4977,6 +5252,10 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5051,6 +5330,13 @@
         "festivalEn": "SXSW Film & TV Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5125,6 +5411,10 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5201,6 +5491,10 @@
         "festivalEn": "Cannes Critics’ Week",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5277,6 +5571,13 @@
         "festivalEn": "Karlovy Vary International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5353,6 +5654,10 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5427,6 +5732,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5508,6 +5817,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5585,6 +5901,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5666,6 +5989,10 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5744,7 +6071,14 @@
         "法国荒诞喜剧怪才昆汀·杜皮尔出人意料的首部动画长片，2026年5月空降戛纳电影节导演双周单元——这也是他同年携《Full Phil》午夜展映外，在戛纳同届亮相的第二部新作。",
         "由《泳池里的男人们》制片厂Chi-Fou-Mi Productions出品，集结阿兰·夏巴、乔纳森·科恩、阿娜伊斯·德穆斯蒂埃与让-马里·万兰等杜皮尔御用喜剧班底献声。",
         "反其道而行之拥抱“撞邪版早期游戏”般的低帧率粗粝CG风格，在67分钟极简篇幅内灵巧拆解虚实边界与AI时代的手工执念。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-083",
@@ -5824,6 +6158,10 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5894,6 +6232,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5972,6 +6317,10 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6050,6 +6399,13 @@
         "festivalEn": "Karlovy Vary International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6136,7 +6492,14 @@
       "highlights": [
         "高尔夫球场分配了谁必须等待、谁可以闲逛以及谁能发号施令。",
         "长片源自导演同名短片，评分链接指向2026年长片。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-088",
@@ -6211,6 +6574,10 @@
         "festivalEn": "Locarno Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6287,6 +6654,10 @@
         "festivalEn": "Venice International Film Critics’ Week",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6364,6 +6735,10 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6443,6 +6818,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6519,6 +6901,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6596,6 +6985,13 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6669,6 +7065,10 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6746,6 +7146,13 @@
         "festivalEn": "Far East Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6817,6 +7224,13 @@
         "festivalEn": "San Sebastián International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6893,6 +7307,10 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -6970,6 +7388,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7044,6 +7469,13 @@
         "festivalEn": "International Film Festival Rotterdam",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7127,6 +7559,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7204,6 +7643,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7289,7 +7735,14 @@
         "法国名导塞德里克·康历经多年田野调查打造的写实群像力作，以法国公立医院专收15至18岁青少年的精神科病房为蓝本，令人联想到《墙壁之间》的震撼临场感。",
         "兼具近乎纪录片式的冷静观察与深沉人道关怀，拒绝廉价的道德裁断，直面现代社会医疗机制对边缘青少年的支持与无形压抑。",
         "一众新生代演员奉上浑然天成的群戏演出，潜力新星玛路·克比锡更凭借极具穿透力的表演一举夺得威尼斯国际电影节马斯楚安尼最佳新演员奖。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.43:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-103",
@@ -7362,6 +7815,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7441,7 +7901,14 @@
         "墨西哥导演费尔南达·托瓦尔历时七年打磨的长片首作，在第76届柏林电影节新生代14Plus竞赛单元一举斩获水晶熊最佳影片与国际评审团大奖双料荣誉。",
         "拥有水下摄影专长的摄影师罗莎·阿迪特·埃尔南德斯与导演长期磨合，既以克制距离守护女孩尊严，又用澄澈流动的水下画面映照青春期的自由与创痛。",
         "抛开沉重阴霾的说教姿态，细腻刻画两位十六岁游泳健将之间无需言明的默契、愤怒与彼此承接，被影评界拿来与尹佳恩的《世界的主人》并提。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-105",
@@ -7519,6 +7986,10 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -7747,6 +8218,11 @@
         "festival": null,
         "festivalEn": null,
         "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -7825,6 +8301,10 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -7898,6 +8378,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -7976,6 +8463,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8051,6 +8545,13 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8124,6 +8625,10 @@
         "festivalEn": "Annecy International Animation Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -8197,6 +8702,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8275,6 +8787,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8344,6 +8863,15 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.43:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "全片以 IMAX 1.43:1 原生画幅呈现；普通影院及 1.90:1 IMAX 影厅以左右加黑边方式保持 1.43:1 构图。",
+        "noteEn": "Presented natively in 1.43:1 throughout for IMAX GT, and pillarboxed to preserve the 1.43:1 frame in 1.90:1 IMAX and standard theatrical DCP containers."
       }
     },
     {
@@ -8410,6 +8938,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -8493,7 +9025,14 @@
         "长期游走于纪录与剧情边界的奥地利黄金双人组蒂扎·科维与雷纳·弗里梅尔最新力作，继《亲亲小不点》《薇拉》后再度以非职业真实主角构筑动人银幕肖像。",
         "邀请奥地利传奇布鲁斯音乐人艾尔·库克（Al Cook）亲自“重演”自己面临老宅拆迁的日常，举手投足满是类比时代与纸本年代的独特气味。",
         "全片以珍贵的16毫米胶片拍摄，将考里斯马基式的冷面诙谐与深沉时光感熔于一炉，把一次漫长搬家拍成献给旧时代与音乐灵魂的温柔安魂曲。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-117",
@@ -8570,6 +9109,13 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8648,6 +9194,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8728,6 +9281,13 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8808,6 +9368,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8885,6 +9452,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -8955,6 +9529,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9033,6 +9614,13 @@
         "festivalEn": "Fantastic Fest",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9116,7 +9704,11 @@
         "法籍华裔动画导演陈静仁继奥斯卡提名续作《熊熊遇见小小鼠：拯救音乐大冒险》后，携手巴黎知名手绘工作室Studio La Cachette倾力打造的东方史诗长片。",
         "创作灵感源自导演回乡探亲时听闻的重男轻女民间习俗，巧妙嫁接中国古代“面具遮容的俊美将军”传说，让当代农村少女与古代神话跨时空互文。",
         "深受传统水墨书法与高畑勋《辉耀姬物语》启发，全片采用兼具法式灵动与东方写意的手绘卷轴画风，在动静流转间呈现出罕见的银幕诗意。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gh63-127",
@@ -9197,6 +9789,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9279,6 +9878,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9354,6 +9960,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9426,6 +10039,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9496,6 +10116,10 @@
         "festivalEn": "New York Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -9569,6 +10193,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9639,6 +10270,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9712,6 +10350,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9792,6 +10437,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9865,6 +10517,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -9947,6 +10606,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10023,6 +10689,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10098,6 +10771,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10176,6 +10856,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10250,6 +10937,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10328,6 +11022,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10407,6 +11108,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -10485,6 +11190,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10567,6 +11279,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10652,6 +11371,13 @@
         "festivalEn": "Cannes Directors’ Fortnight",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10735,6 +11461,10 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -10812,6 +11542,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10896,6 +11633,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -10967,6 +11711,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -11041,6 +11792,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -11105,6 +11863,10 @@
         "festivalEn": "Taipei Golden Horse Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -11182,6 +11944,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -11266,6 +12032,13 @@
         "festivalEn": "Sundance Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -11343,6 +12116,13 @@
         "festivalEn": "Toronto International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -11412,6 +12192,13 @@
         "festivalEn": "Telluride Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {

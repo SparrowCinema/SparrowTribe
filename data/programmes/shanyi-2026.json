@@ -92,6 +92,16 @@
         "festivalEn": "76th Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-28"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1",
+          "1.33:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "结合 35mm 与 16mm / 超 16mm 多画幅切换（主画幅 1.78:1，部分段落切至 4:3）",
+        "noteEn": "Switches between 35mm, Super 16mm and 16mm aspect ratios (primarily 1.78:1 with 4:3 sequences)"
       }
     },
     {
@@ -182,6 +192,13 @@
         "festivalEn": "71st Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-28"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -265,6 +282,13 @@
         "festivalEn": "67th Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-28"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -398,7 +422,7 @@
           },
           "r": [
             null,
-            7.0,
+            7,
             null,
             null,
             3.7
@@ -450,6 +474,11 @@
         "date": null,
         "festival": null,
         "festivalEn": null,
+        "kind": "collection"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
         "kind": "collection"
       }
     },

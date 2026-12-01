@@ -89,6 +89,13 @@
     "checked": "2026-11-26",
     "dateNote": "美国洛杉矶首映礼",
     "dateNoteEn": "Los Angeles premiere"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -177,6 +184,13 @@
     "checked": "2026-11-26",
     "dateNote": "美国洛杉矶首映礼",
     "dateNoteEn": "Los Angeles premiere"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -265,6 +279,13 @@
     "checked": "2026-11-26",
     "dateNote": "美国洛杉矶首映礼",
     "dateNoteEn": "Los Angeles premiere"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -354,6 +375,13 @@
     "checked": "2026-11-26",
     "dateNote": "美国洛杉矶首映礼",
     "dateNoteEn": "Los Angeles premiere"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -430,6 +458,13 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-26"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -504,6 +539,13 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-26"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   }
  ],

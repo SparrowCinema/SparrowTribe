@@ -87,6 +87,13 @@
     "festivalEn": "Fantastic Fest",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -177,6 +184,10 @@
     "festivalEn": "Tribeca Festival",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -265,6 +276,10 @@
     "festivalEn": "Tokyo International Film Festival",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -338,6 +353,13 @@
     "festivalEn": "Cannes Film Festival",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -415,6 +437,17 @@
     "festivalEn": null,
     "kind": "theatrical",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；数字 IMAX 1.90:1；IMAX 70mm 1.43:1",
+    "noteEn": "Standard 2.39:1; Digital IMAX 1.90:1; IMAX 70mm 1.43:1"
    }
   },
   {
@@ -472,11 +505,26 @@
    "version": "",
    "poster": "posters/dune-part-three-main.jpg",
    "stills": [
-    {"url": "posters/dune-part-three-sand.jpg", "label": "沙海海报"},
-    {"url": "posters/dune-part-three-imax-canyon.jpg", "label": "IMAX海报（岩缝）"},
-    {"url": "posters/dune-part-three.jpg", "label": "IMAX海报（沙暴）"},
-    {"url": "posters/dune-part-three-dolby.jpg", "label": "杜比海报"},
-    {"url": "posters/dune-part-three-eclipse.jpg", "label": "插画海报"}
+    {
+     "url": "posters/dune-part-three-sand.jpg",
+     "label": "沙海海报"
+    },
+    {
+     "url": "posters/dune-part-three-imax-canyon.jpg",
+     "label": "IMAX海报（岩缝）"
+    },
+    {
+     "url": "posters/dune-part-three.jpg",
+     "label": "IMAX海报（沙暴）"
+    },
+    {
+     "url": "posters/dune-part-three-dolby.jpg",
+     "label": "杜比海报"
+    },
+    {
+     "url": "posters/dune-part-three-eclipse.jpg",
+     "label": "插画海报"
+    }
    ],
    "warnings": [
     "战争与宗教权力题材",
@@ -496,6 +544,17 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.20:1",
+     "1.90:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.20:1；IMAX 1.90:1 / 部分场景 1.43:1",
+    "noteEn": "Standard 2.20:1; IMAX 1.90:1 / selected sequences 1.43:1"
    }
   },
   {
@@ -568,6 +627,16 @@
     "festivalEn": null,
     "kind": "unknown",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 1.90:1",
+    "noteEn": "Standard 2.39:1; IMAX 1.90:1"
    }
   },
   {
@@ -585,7 +654,7 @@
    "dirLife": "1969– · 爱尔兰",
    "r": [
     6.4,
-    7.0,
+    7,
     79,
     59,
     3.7
@@ -659,7 +728,14 @@
     "imdb": "tt27131358",
     "lb": "we-live-in-time"
    },
-   "ratingChecked": "2026-11-25"
+   "ratingChecked": "2026-11-25",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "for-better-or-worse",
@@ -741,7 +817,11 @@
     "imdb": "tt37511438",
     "lb": "for-better-or-worse-2025"
    },
-   "ratingChecked": "2026-11-25"
+   "ratingChecked": "2026-11-25",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "resident-evil",
@@ -832,7 +912,17 @@
     "kind": "theatrical",
     "checked": "2026-11-07"
    },
-   "st": "版权方康斯坦丁影业此前一度打算让系列暂停，克雷格在《野蛮人》成功后提出新的构想，项目随之重启。他没有把影片拍成游戏剧情的复刻，而是原创了一个与浣熊市事件同时发生的故事：主人公布莱恩是个普通的医疗快递员，没有战斗训练，也不认识任何游戏里的英雄，只是为了一笔额外报酬，送一件货物进入浣熊市总医院。\n\n影片由哥伦比亚影业与PlayStation Productions联合出品，据报道2025年下半年在捷克拍摄，摄影是达里乌什·沃尔斯基，美术设计汤姆·哈蒙德。克雷格在拍摄中穿插了游戏式的镜头视角，比如突然切到第一人称，让影片带有游戏的玩心，同时节奏紧凑，主体不到一百分钟。\n\n影片2026年9月在全球陆续上映，多家媒体评论称它是系列里最好的一部，也有评论认为这是克雷格最轻的一部作品。"
+   "st": "版权方康斯坦丁影业此前一度打算让系列暂停，克雷格在《野蛮人》成功后提出新的构想，项目随之重启。他没有把影片拍成游戏剧情的复刻，而是原创了一个与浣熊市事件同时发生的故事：主人公布莱恩是个普通的医疗快递员，没有战斗训练，也不认识任何游戏里的英雄，只是为了一笔额外报酬，送一件货物进入浣熊市总医院。\n\n影片由哥伦比亚影业与PlayStation Productions联合出品，据报道2025年下半年在捷克拍摄，摄影是达里乌什·沃尔斯基，美术设计汤姆·哈蒙德。克雷格在拍摄中穿插了游戏式的镜头视角，比如突然切到第一人称，让影片带有游戏的玩心，同时节奏紧凑，主体不到一百分钟。\n\n影片2026年9月在全球陆续上映，多家媒体评论称它是系列里最好的一部，也有评论认为这是克雷格最轻的一部作品。",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 扩展 1.90:1",
+    "noteEn": "Standard 2.39:1; IMAX expanded 1.90:1"
+   }
   },
   {
    "id": "hunger-games-sunrise-on-the-reaping",
@@ -852,7 +942,7 @@
     7.5,
     67,
     55,
-    4.0
+    4
    ],
    "syn": "故事回到凯特尼斯参加饥饿游戏的24年前。第50届饥饿游戏迎来第二次「世纪极限赛」，参赛贡品人数翻倍，来自第十二区的少年黑密斯·阿伯纳西被迫踏入竞技场。\n\n面对48人争夺唯一生还名额的残酷规则，他必须在生存、信任和反抗之间作出选择。后来那位看似玩世不恭的导师，在这里还是一个想回家的年轻人。",
    "bio": "弗朗西斯·劳伦斯1970年生于维也纳，早年拍摄音乐录影带，之后执导《康斯坦丁》《我是传奇》和《间谍》等影片。自《饥饿游戏：星火燎原》起，他执导了系列此后的每一部，包括2023年的《鸣鸟与蛇的歌》。《收获日出》是他又一次回到潘姆。",
@@ -919,7 +1009,17 @@
     "kind": "theatrical",
     "checked": "2026-11-07"
    },
-   "ticket": "tickets/hunger-games-sunrise-on-the-reaping.png"
+   "ticket": "tickets/hunger-games-sunrise-on-the-reaping.png",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 部分场景 1.90:1",
+    "noteEn": "Standard 2.39:1; selected IMAX sequences 1.90:1"
+   }
   },
   {
    "id": "legend-of-1900",
@@ -937,7 +1037,7 @@
    "dirLife": "1956– · 意大利",
    "r": [
     9.3,
-    8.0,
+    8,
     57,
     58,
     4.02
@@ -1003,6 +1103,13 @@
     "festivalEn": null,
     "kind": "theatrical",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1086,6 +1193,16 @@
     "festivalEn": "Venice International Film Festival",
     "kind": "festival",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 1.85:1；IMAX Laser GT 1.43:1",
+    "noteEn": "Standard 1.85:1; IMAX Laser GT 1.43:1"
    }
   },
   {
@@ -1177,6 +1294,13 @@
     "festivalEn": null,
     "kind": "theatrical",
     "checked": "2026-11-07"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1270,6 +1394,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1347,6 +1478,10 @@
     "rt": "unverified",
     "mc": "unverified",
     "lb": "not-published"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -1435,6 +1570,16 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 扩展 1.90:1",
+    "noteEn": "Standard 2.39:1; IMAX expanded 1.90:1"
    }
   },
   {
@@ -1519,6 +1664,10 @@
     "rt": "unverified",
     "mc": "unverified",
     "lb": "not-published"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -1535,7 +1684,7 @@
    "dirLife": "中国导演、编剧",
    "r": [
     8.2,
-    8.0,
+    8,
     100,
     null,
     3.95
@@ -1601,6 +1750,13 @@
     "rt": "verified",
     "mc": "not-published",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1679,6 +1835,13 @@
     "rt": "verified",
     "mc": "not-published",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1774,6 +1937,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1861,6 +2031,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.50:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -1946,6 +2123,10 @@
     "rt": "unverified",
     "mc": "unverified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -2031,6 +2212,13 @@
     "rt": "verified",
     "mc": "unverified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2112,6 +2300,13 @@
     "rt": "verified",
     "mc": "not-published",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2127,7 +2322,7 @@
    "dirO": "Xie Junwei",
    "dirLife": "中国导演",
    "r": [
-    8.0,
+    8,
     7.4,
     null,
     null,
@@ -2194,6 +2389,13 @@
     "rt": "unverified",
     "mc": "unverified",
     "lb": "not-published"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2210,7 +2412,7 @@
    "dirO": "Andrew Stanton / McKenna Harris",
    "dirLife": "1965– · 美国",
    "r": [
-    8.0,
+    8,
     7.3,
     92,
     73,
@@ -2280,6 +2482,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2371,6 +2580,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2459,6 +2675,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2551,6 +2774,13 @@
     "rt": "not-published",
     "mc": "unverified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.33:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2637,6 +2867,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2721,6 +2958,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2804,6 +3048,13 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -2846,7 +3097,7 @@
    "language": "普通话",
    "r": [
     6.6,
-    6.0,
+    6,
     null,
     null,
     3.27
@@ -2898,6 +3149,10 @@
     "rt": "unverified",
     "mc": "unverified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -2984,6 +3239,18 @@
     "rt": "verified",
     "mc": "verified",
     "lb": "verified"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "2.00:1",
+     "1.90:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；70mm 2.00:1；IMAX 1.90:1 / 1.43:1",
+    "noteEn": "Standard 2.39:1; 70mm 2.00:1; IMAX 1.90:1 / 1.43:1"
    }
   },
   {
@@ -3005,7 +3272,7 @@
    "dirO": "James Watkins",
    "dirLife": "英国 · 编剧 / 导演",
    "r": [
-    8.0,
+    8,
     7.5,
     78,
     58,
@@ -3127,7 +3394,14 @@
    ],
    "ticket": "tickets/clayface.png",
    "ticketLabel": "报名",
-   "ticketPlatform": "微信小程序"
+   "ticketPlatform": "微信小程序",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.76:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "dune-2021",
@@ -3144,7 +3418,7 @@
    "dirLife": "1967– · 加拿大",
    "r": [
     7.7,
-    8.0,
+    8,
     83,
     74,
     3.9
@@ -3158,7 +3432,10 @@
    "poster": "posters/dune-2021-imax.jpg",
    "ticket": "tickets/dune-2021.png",
    "stills": [
-    {"url": "posters/dune-2021.jpg", "label": "插画海报"}
+    {
+     "url": "posters/dune-2021.jpg",
+     "label": "插画海报"
+    }
    ],
    "links": {
     "douban": "3001114",
@@ -3229,7 +3506,18 @@
     "虚构致幻物质与少量粗口",
     "闪烁影像"
    ],
-   "contentNote": "参考英国BBFC院线版说明及国际发行感官提示：有战斗、刀刃伤害、死亡与部分血腥画面，毒气、沙虫及沙暴形成持续威胁，并有虚构致幻物质和少量粗口。国际发行版有闪烁影像提示，光敏性观众请留意。相关说明不等于中国内地分级；2026年重映版的具体剪辑与感官差异尚未核实。"
+   "contentNote": "参考英国BBFC院线版说明及国际发行感官提示：有战斗、刀刃伤害、死亡与部分血腥画面，毒气、沙虫及沙暴形成持续威胁，并有虚构致幻物质和少量粗口。国际发行版有闪烁影像提示，光敏性观众请留意。相关说明不等于中国内地分级；2026年重映版的具体剪辑与感官差异尚未核实。",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 1.90:1 / 部分场景 1.43:1",
+    "noteEn": "Standard 2.39:1; IMAX 1.90:1 / selected sequences 1.43:1"
+   }
   },
   {
    "id": "dune-part-two",
@@ -3261,9 +3549,18 @@
    },
    "poster": "posters/dune-part-two-main.jpg",
    "stills": [
-    {"url": "posters/dune-part-two-eye.jpg", "label": "插画海报"},
-    {"url": "posters/dune-part-two-imax.jpg", "label": "IMAX海报"},
-    {"url": "posters/dune-part-two.jpg", "label": "重映海报"}
+    {
+     "url": "posters/dune-part-two-eye.jpg",
+     "label": "插画海报"
+    },
+    {
+     "url": "posters/dune-part-two-imax.jpg",
+     "label": "IMAX海报"
+    },
+    {
+     "url": "posters/dune-part-two.jpg",
+     "label": "重映海报"
+    }
    ],
    "links": {
     "douban": "35575567",
@@ -3336,7 +3633,18 @@
     "性相关暗示与少量粗口",
     "闪烁影像"
    ],
-   "contentNote": "参考英国BBFC院线版说明：有战争与刀刃战斗、死亡、处决、部分血腥画面和持续威胁，涉及虚构致幻物质、性相关暗示与少量粗口。BBFC另提示闪烁影像可能影响光敏性观众。相关提示不等于中国内地分级；2026年重映版剪辑、附加片段与具体感官差异待确认。"
+   "contentNote": "参考英国BBFC院线版说明：有战争与刀刃战斗、死亡、处决、部分血腥画面和持续威胁，涉及虚构致幻物质、性相关暗示与少量粗口。BBFC另提示闪烁影像可能影响光敏性观众。相关提示不等于中国内地分级；2026年重映版剪辑、附加片段与具体感官差异待确认。",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1",
+     "1.90:1",
+     "1.43:1"
+    ],
+    "checked": "2026-12-01",
+    "note": "常规 2.39:1；IMAX 1.90:1 / 部分场景 1.43:1",
+    "noteEn": "Standard 2.39:1; IMAX 1.90:1 / selected sequences 1.43:1"
+   }
   },
   {
    "id": "24-flavors",
@@ -3361,7 +3669,10 @@
    "version": "完整版",
    "posterUrl": "https://sparrowcinema.org/posters/24-flavors-1127.jpg",
    "stills": [
-    {"url": "posters/24-flavors.jpg", "label": "人物海报"}
+    {
+     "url": "posters/24-flavors.jpg",
+     "label": "人物海报"
+    }
    ],
    "poster": "posters/24-flavors-1127.jpg",
    "links": {
@@ -3442,6 +3753,10 @@
    "screeningNotes": {
     "11/23-19:00-sparrow-tribe-screening-room": "映后活动 · 导演：黄绮玲；制片人：丁宇 · 映后交流约30分钟（以实际到场为准） · 免费放映",
     "12/9-20:00-premiere-hall-7-laser": "映后活动 · 导演：黄绮玲；制片人：丁宇（以实际到场为准） · 杭州路演 · 映后主创互动22:07–22:37"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -3538,7 +3853,11 @@
     "亲人失踪与寻找相关情节",
     "家庭隐秘与代际冲突带来的情绪压力"
    ],
-   "contentNote": "根据官方剧情简介与影展资料核对：故事涉及教授女儿失踪、母子隔阂与两代人的家庭隐秘，情绪基调偏感伤。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。"
+   "contentNote": "根据官方剧情简介与影展资料核对：故事涉及教授女儿失踪、母子隔阂与两代人的家庭隐秘，情绪基调偏感伤。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "a-song-river",
@@ -3639,96 +3958,104 @@
     "2022年疫情期间出行受限的生活片段",
     "母子争执等家庭冲突"
    ],
-   "contentNote": "根据官方剧情简介与影展资料核对：影片记录了2022年出行受限期间的生活、导演与母亲的争执及创作中的焦虑情绪。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。"
+   "contentNote": "根据官方剧情简介与影展资料核对：影片记录了2022年出行受限期间的生活、导演与母亲的争执及创作中的焦虑情绪。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
- {
-  "id": "love-test",
+  {
+   "id": "love-test",
    "ticket": "tickets/love-test.jpg",
    "ticketLabel": "免费报名",
    "ticketPlatform": "微信",
-  "cn": "试探",
-  "o": "试探",
-  "en": "Love Test",
-  "y": 2026,
-  "c": "中国大陆",
-  "min": 106,
-  "reg": "cn",
-  "release": "2026年11月21日 内地上映",
-  "dir": "侯逍遥",
-  "dirO": "Hou Xiaoyao",
-  "dirLife": "1987– · 中国北京",
-  "r": [
-   4.8,
-   null,
-   null,
-   null,
-   null
-  ],
-  "version": "",
-  "poster": "posters/love-test.jpg",
-  "links": {
-   "douban": "35068655"
+   "cn": "试探",
+   "o": "试探",
+   "en": "Love Test",
+   "y": 2026,
+   "c": "中国大陆",
+   "min": 106,
+   "reg": "cn",
+   "release": "2026年11月21日 内地上映",
+   "dir": "侯逍遥",
+   "dirO": "Hou Xiaoyao",
+   "dirLife": "1987– · 中国北京",
+   "r": [
+    4.8,
+    null,
+    null,
+    null,
+    null
+   ],
+   "version": "",
+   "poster": "posters/love-test.jpg",
+   "links": {
+    "douban": "35068655"
+   },
+   "ratingChecked": "2026-11-25",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2026-11-21",
+    "festival": null,
+    "festivalEn": null,
+    "kind": "theatrical",
+    "checked": "2026-11-25",
+    "dateNote": "内地公映日；上映前的北京首映礼与成都观影活动具体日期待核实",
+    "dateNoteEn": "Mainland theatrical release date; exact dates of the earlier Beijing premiere and Chengdu preview events remain unverified"
+   },
+   "contentReview": {
+    "status": "synopsis-reviewed",
+    "checked": "2026-11-25",
+    "sensory": "unverified"
+   },
+   "syn": "空无一人的房间，忽明忽暗的灯光，黑暗中身影交叠纠缠，一张陌生又熟悉的面孔若隐若现。钢琴家丁伯阳的女友万影突然失踪，他失眠、借酒消愁，很快与年轻的女服务生马娅走近，并把她带回了自己的山间别墅。\n\n马娅搬进来以后，屋里频频发生诡异的事情；一把来路不明的钥匙，把她一步步引向万影失踪的真相。原来这场失踪本是一场以爱为名的试探，而从马娅踏进这栋房子的那一刻起，她也成了这场危险游戏里的玩家。亲密还是陌生，深情还是残忍，三个人都被困在这场人性博弈之中。",
+   "bio": "侯逍遥1987年生于北京，毕业于中央戏剧学院，从剪辑和副导演起步：2012年担任侯克明执导的电影《一路向北》的副导演与剪辑。2020年11月，恒业影业宣布翻拍西班牙悬疑片《黑暗面》，由他担任导演，这就是2021年10月在上海开机的《试探》。\n\n《试探》是他的首部院线长片，由《绣春刀》系列、《刺杀小说家》导演路阳与资深监制王红卫联合监制，剧本由他与徐小虎合写。他执导的另一部长片《长夜行》（又名《不夜之海》，耿乐、邱天主演）尚未上映。谈到片名，他在访谈里说，亲密关系里的试探是双向的怀疑：表面上是两个女人试探一个男人，实际上这个男人也在反过来试探对方在感情中的状态。",
+   "st": "影片改编自2011年由安德烈斯·拜斯执导的西语悬疑片《黑暗面》（La cara oculta，片方宣传称“西班牙悬疑电影”），这个故事此前也有过韩国翻拍版。中国版把故事放进一栋僻静的山间别墅，由之江影业传媒（浙江）、天津猫眼微影出品，北京自由酷鲸影业、云南金彩视界影业等联合出品。幕后班底包括摄影指导余力为、灯光指导黄志明、美术指导刘维新、剪辑指导李楠一、造型指导汪韬、声音指导林思宇，音乐由丁可创作。\n\n冯绍峰饰演外表儒雅、内里偏执的钢琴家丁伯阳，陈雨锶饰演马娅，李梦饰演万影，郭月、车晓、周野芒、杨轶参演。导演在宣传中讲过一个幕后细节：冯绍峰和陈雨锶拍对手戏时，李梦会早早坐到监视器后面，把两人每句台词怎么接、手放在哪里都记下来，之后再独自把这些反应原样演一遍。在成都观影活动上，他还提到，马娅独自在屋里听到的狗叫，与后来警犬上楼、对着镜子吠叫的情节，是把同一场戏的时空拆开剪辑埋下的伏笔。\n\n影片2021年10月25日开机，开机当天发布了三根火柴的“玩火”版海报；拍完后搁置多年，2025年9月在第八届浙江国际青年电影周“未来在映”新片发布会上亮相，2026年10月26日定档，11月21日在内地上映，首日排片占比约10.6%、票房约460万元。片长106分钟。",
+   "writers": [
+    "徐小虎",
+    "侯逍遥"
+   ],
+   "cast": [
+    "冯绍峰",
+    "陈雨锶",
+    "李梦",
+    "郭月",
+    "车晓",
+    "周野芒",
+    "杨轶"
+   ],
+   "genre": [
+    "悬疑",
+    "惊悚"
+   ],
+   "language": "汉语普通话",
+   "highlights": [
+    "片名是全片的钥匙：留意每个人在“试探”谁，导演说这是一场双向的怀疑，男主角也在反过来试探两个女人。",
+    "山间别墅是第四个主角，门、镜子和钥匙反复出现，可以边看边记下哪些细节后来被重新解释。",
+    "李梦的戏份大量是“只能看着”的反应戏，据导演说她先在监视器后记下对手戏的每个细节再独自重演，看她如何用无声的表演撑住紧张感。",
+    "看过原版《黑暗面》的观众，可以对照中国版的本土化改动，以及新增的惊吓段落是否改变了原作的心理惊悚气质。",
+    "11月26日杭州浙影时代西广店有路演场，映后导演侯逍遥到场交流，适合带着问题去现场问。"
+   ],
+   "honors": [],
+   "editorial": "推荐给喜欢“一栋房子、三个人”的密闭空间心理悬疑，并对亲密关系中的控制与猜忌感兴趣的观众。它改编自口碑不错的《黑暗面》，故事骨架完整、反转清楚；但上映后评价偏低（豆瓣4.8），不少观众认为翻拍加了过多惊吓音效，人物动机挖得不够深。看过原版的人可能会觉得失去了原作的克制，没看过原版、只想看一场有反转的惊悚片的观众会轻松一些。11月26日杭州有导演映后路演场。",
+   "warnings": [
+    "伴侣失踪与情感操控",
+    "恐怖与惊悚元素",
+    "突发惊吓画面与音效",
+    "性暗示与亲密场面"
+   ],
+   "contentNote": "根据官方剧情简介、宣传物料与上映后的公开评论核对：故事围绕伴侣失踪、以爱为名的操控与欺骗展开，有恐怖惊悚气氛、突然的惊吓画面与音效，以及性暗示和亲密场面。尚未取得官方分级说明或逐场内容核对，具体尺度与闪烁等感官项目尚未核实；以上题材提示不是官方分级。",
+   "qaStart": "20:50",
+   "qaEnd": "21:10",
+   "qaGuest": "导演侯逍遥（映后见面会）",
+   "screeningNotes": {
+    "11/26-19:00-hz-zy-xiguang-hall-1": "映后活动 · 导演：侯逍遥 · 映后见面会20:50–21:10（以实际到场为准） · 免费放映"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
-  "ratingChecked": "2026-11-25",
-  "worldPremiere": {
-   "status": "partial",
-   "date": "2026-11-21",
-   "festival": null,
-   "festivalEn": null,
-   "kind": "theatrical",
-   "checked": "2026-11-25",
-   "dateNote": "内地公映日；上映前的北京首映礼与成都观影活动具体日期待核实",
-   "dateNoteEn": "Mainland theatrical release date; exact dates of the earlier Beijing premiere and Chengdu preview events remain unverified"
-  },
-  "contentReview": {
-   "status": "synopsis-reviewed",
-   "checked": "2026-11-25",
-   "sensory": "unverified"
-  },
-  "syn": "空无一人的房间，忽明忽暗的灯光，黑暗中身影交叠纠缠，一张陌生又熟悉的面孔若隐若现。钢琴家丁伯阳的女友万影突然失踪，他失眠、借酒消愁，很快与年轻的女服务生马娅走近，并把她带回了自己的山间别墅。\n\n马娅搬进来以后，屋里频频发生诡异的事情；一把来路不明的钥匙，把她一步步引向万影失踪的真相。原来这场失踪本是一场以爱为名的试探，而从马娅踏进这栋房子的那一刻起，她也成了这场危险游戏里的玩家。亲密还是陌生，深情还是残忍，三个人都被困在这场人性博弈之中。",
-  "bio": "侯逍遥1987年生于北京，毕业于中央戏剧学院，从剪辑和副导演起步：2012年担任侯克明执导的电影《一路向北》的副导演与剪辑。2020年11月，恒业影业宣布翻拍西班牙悬疑片《黑暗面》，由他担任导演，这就是2021年10月在上海开机的《试探》。\n\n《试探》是他的首部院线长片，由《绣春刀》系列、《刺杀小说家》导演路阳与资深监制王红卫联合监制，剧本由他与徐小虎合写。他执导的另一部长片《长夜行》（又名《不夜之海》，耿乐、邱天主演）尚未上映。谈到片名，他在访谈里说，亲密关系里的试探是双向的怀疑：表面上是两个女人试探一个男人，实际上这个男人也在反过来试探对方在感情中的状态。",
-  "st": "影片改编自2011年由安德烈斯·拜斯执导的西语悬疑片《黑暗面》（La cara oculta，片方宣传称“西班牙悬疑电影”），这个故事此前也有过韩国翻拍版。中国版把故事放进一栋僻静的山间别墅，由之江影业传媒（浙江）、天津猫眼微影出品，北京自由酷鲸影业、云南金彩视界影业等联合出品。幕后班底包括摄影指导余力为、灯光指导黄志明、美术指导刘维新、剪辑指导李楠一、造型指导汪韬、声音指导林思宇，音乐由丁可创作。\n\n冯绍峰饰演外表儒雅、内里偏执的钢琴家丁伯阳，陈雨锶饰演马娅，李梦饰演万影，郭月、车晓、周野芒、杨轶参演。导演在宣传中讲过一个幕后细节：冯绍峰和陈雨锶拍对手戏时，李梦会早早坐到监视器后面，把两人每句台词怎么接、手放在哪里都记下来，之后再独自把这些反应原样演一遍。在成都观影活动上，他还提到，马娅独自在屋里听到的狗叫，与后来警犬上楼、对着镜子吠叫的情节，是把同一场戏的时空拆开剪辑埋下的伏笔。\n\n影片2021年10月25日开机，开机当天发布了三根火柴的“玩火”版海报；拍完后搁置多年，2025年9月在第八届浙江国际青年电影周“未来在映”新片发布会上亮相，2026年10月26日定档，11月21日在内地上映，首日排片占比约10.6%、票房约460万元。片长106分钟。",
-  "writers": [
-   "徐小虎",
-   "侯逍遥"
-  ],
-  "cast": [
-   "冯绍峰",
-   "陈雨锶",
-   "李梦",
-   "郭月",
-   "车晓",
-   "周野芒",
-   "杨轶"
-  ],
-  "genre": [
-   "悬疑",
-   "惊悚"
-  ],
-  "language": "汉语普通话",
-  "highlights": [
-   "片名是全片的钥匙：留意每个人在“试探”谁，导演说这是一场双向的怀疑，男主角也在反过来试探两个女人。",
-   "山间别墅是第四个主角，门、镜子和钥匙反复出现，可以边看边记下哪些细节后来被重新解释。",
-   "李梦的戏份大量是“只能看着”的反应戏，据导演说她先在监视器后记下对手戏的每个细节再独自重演，看她如何用无声的表演撑住紧张感。",
-   "看过原版《黑暗面》的观众，可以对照中国版的本土化改动，以及新增的惊吓段落是否改变了原作的心理惊悚气质。",
-   "11月26日杭州浙影时代西广店有路演场，映后导演侯逍遥到场交流，适合带着问题去现场问。"
-  ],
-  "honors": [],
-  "editorial": "推荐给喜欢“一栋房子、三个人”的密闭空间心理悬疑，并对亲密关系中的控制与猜忌感兴趣的观众。它改编自口碑不错的《黑暗面》，故事骨架完整、反转清楚；但上映后评价偏低（豆瓣4.8），不少观众认为翻拍加了过多惊吓音效，人物动机挖得不够深。看过原版的人可能会觉得失去了原作的克制，没看过原版、只想看一场有反转的惊悚片的观众会轻松一些。11月26日杭州有导演映后路演场。",
-  "warnings": [
-   "伴侣失踪与情感操控",
-   "恐怖与惊悚元素",
-   "突发惊吓画面与音效",
-   "性暗示与亲密场面"
-  ],
-  "contentNote": "根据官方剧情简介、宣传物料与上映后的公开评论核对：故事围绕伴侣失踪、以爱为名的操控与欺骗展开，有恐怖惊悚气氛、突然的惊吓画面与音效，以及性暗示和亲密场面。尚未取得官方分级说明或逐场内容核对，具体尺度与闪烁等感官项目尚未核实；以上题材提示不是官方分级。",
-  "qaStart": "20:50",
-  "qaEnd": "21:10",
-  "qaGuest": "导演侯逍遥（映后见面会）",
-  "screeningNotes": {
-   "11/26-19:00-hz-zy-xiguang-hall-1": "映后活动 · 导演：侯逍遥 · 映后见面会20:50–21:10（以实际到场为准） · 免费放映"
-  }
- },
   {
    "id": "twilight-2008",
    "cn": "暮光之城",
@@ -3817,6 +4144,13 @@
     "checked": "2026-11-26",
     "dateNote": "美国洛杉矶首映礼",
     "dateNoteEn": "Los Angeles premiere"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "2.39:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -3877,7 +4211,10 @@
    "poster": "posters/josephine-2026-en.jpg",
    "posterLabel": "英文海报",
    "stills": [
-    {"url": "posters/josephine-2026.jpg", "label": "中文海报"}
+    {
+     "url": "posters/josephine-2026.jpg",
+     "label": "中文海报"
+    }
    ],
    "dir": "贝丝·德阿拉霍",
    "dirO": "Beth de Araújo",
@@ -3903,10 +4240,10 @@
    "language": "英语",
    "r": [
     8.3,
-    8.0,
+    8,
     97,
     87,
-    4.0
+    4
    ],
    "links": {
     "douban": "36963105",
@@ -3967,6 +4304,13 @@
     "festivalEn": "Sundance Film Festival",
     "kind": "festival",
     "checked": "2026-11-27"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   }
  ],

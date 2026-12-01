@@ -200,6 +200,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const paragraphsHTML = value => String(value||"").split(/\n{2,}/).map(p=>`<p>${esc(p)}</p>`).join("");
 const creditsHTML = f => [
   ...SparrowPremiere.rows(f,LANG==="en"),
+  ...(typeof SparrowAspect!=="undefined"?SparrowAspect.rows(f,LANG==="en"):[]),
   ["导演", f.dir],
   ["联合导演", f.coDirector],
   [f.writerLabel||"编剧", (f.writers||[]).join(" / ")],

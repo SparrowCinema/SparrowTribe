@@ -61,7 +61,7 @@
    },
    "r": [
     7.5,
-    7.0,
+    7,
     92,
     69,
     3.63
@@ -81,6 +81,10 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/28-19:00-hz-mixc-yaao-dolby": "字幕机 · 票价65元"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -139,7 +143,7 @@
    },
    "r": [
     7.8,
-    7.0,
+    7,
     92,
     null,
     3.73
@@ -159,6 +163,10 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/29-15:50-hz-mixc-yaao-dolby": "票价65元"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -231,7 +239,11 @@
     "16毫米胶片拍下圣保罗的餐厅与街道，自然酒的“不完美”与人物的独立愿望互相呼应。"
    ],
    "ratingsChecked": "2026-11-11",
-   "ratingChecked": "2026-11-11"
+   "ratingChecked": "2026-11-11",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
+   }
   },
   {
    "id": "two-people-one-life-and-a-dog",
@@ -285,7 +297,7 @@
     "checked": "2026-11-11"
    },
    "r": [
-    8.0,
+    8,
     6.7,
     null,
     null,
@@ -308,6 +320,10 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/28-13:10-hz-mixc-yaao-dolby": "字幕机 · 票价65元"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -390,6 +406,10 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/29-18:40-hz-mixc-yaao-dolby": "字幕机 · 票价60元"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": []
    }
   },
   {
@@ -477,6 +497,13 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/29-13:20-hz-mixc-yaao-dolby": "字幕机 · 票价60元"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {
@@ -536,7 +563,7 @@
    },
    "r": [
     7.2,
-    7.0,
+    7,
     null,
     null,
     3.38
@@ -555,7 +582,14 @@
     "德国epd Film评论给出3分，认为影像具有近乎纪录式的观察感；Filmdienst则把它看作一次对自身家庭经历的形式化处理。推荐重点是照护的伦理与边界，而不是以疾病制造奇观。"
    ],
    "ratingsChecked": "2026-11-11",
-   "ratingChecked": "2026-11-11"
+   "ratingChecked": "2026-11-11",
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.33:1"
+    ],
+    "checked": "2026-12-01"
+   }
   },
   {
    "id": "the-summer-book",
@@ -636,6 +670,13 @@
    "ratingChecked": "2026-11-11",
    "screeningNotes": {
     "11/28-15:40-hz-mixc-yaao-dolby": "映后活动 · 映后交流约30分钟（以实际到场为准） · 字幕机 · 免费放映（原60元票价转为押金，到场签到后7个工作日内原路退回）"
+   },
+   "aspectRatio": {
+    "status": "verified",
+    "ratios": [
+     "1.66:1"
+    ],
+    "checked": "2026-12-01"
    }
   }
  ],

@@ -3,6 +3,7 @@
 // 发布小程序新版本前运行一次：node tools/build-fallback.js
 const fs = require('fs'), path = require('path');
 require('./prepare-premieres.js');
+require('./prepare-aspect-ratios.js');
 const { build, OUT, root } = require('./fallback-data.js');
 const readJSON = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 
@@ -89,6 +90,7 @@ fs.writeFileSync(path.join(root,'miniprogram/utils/overlap.js'),'/* 由 tools/bu
 fs.copyFileSync(path.join(root,'shared/venue-board.js'),path.join(root,'miniprogram/utils/venue-board.js'));
 
 fs.copyFileSync(path.join(root,'shared/premiere.js'),path.join(root,'miniprogram/utils/premiere.js'));
+fs.copyFileSync(path.join(root,'shared/aspect-ratio.js'),path.join(root,'miniprogram/utils/aspect-ratio.js'));
 
 for(const n of ['taste.js','taste-client.js'])fs.copyFileSync(path.join(root,'shared',n),path.join(root,'miniprogram/utils',n));
 for(const dir of ['plan','psync'])fs.copyFileSync(path.join(root,'shared/taste.js'),path.join(root,'cloudfunctions',dir,'taste.js'));

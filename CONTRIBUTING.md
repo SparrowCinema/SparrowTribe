@@ -230,6 +230,16 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片资料表（网站及小程序）自动显示“全球首映时间 / 首映影展”；新导入影片即使未填也显示“待核实”。运行 `node tools/build-fallback.js` 自动补入缺失字段，`check-content.js` / 发布检查会阻止漏字段、非法日期、跨专题资料不一致或无证据的“已核实”资料。
 - 小程序同步了资料表及已放映场次的一行“年份日期 / 时间 / 城市·影院·厅”。网站合并后发布；小程序页面代码仍需在微信开发者工具上传审核才能生效。
 
+## 影片画幅（每部新片必备）
+
+- 每部非活动影片必须包含 `aspectRatio: {status, ratios, note?, noteEn?, kind?, checked}`，是影片资料表的必备项。
+- `ratios` 使用规范比例字符串数组（如 `["1.85:1"]`、`["2.39:1"]`、`["1.37:1"]`），IMAX 或多画幅影片按主画幅到扩展画幅列出（如 `["2.39:1", "1.90:1", "1.43:1"]`），可附 `note` / `noteEn` 双语补充说明（有 `note` 必须同时写 `noteEn` 且不含中文）。支持全部常见与特殊画幅（`1.33:1`、`1.37:1`、`1.43:1`、`1.50:1`、`1.66:1`、`1.78:1`、`1.85:1`、`1.90:1`、`2.00:1`、`2.20:1`、`2.35:1`、`2.39:1`、`2.55:1`、`2.76:1` 等，见 `shared/aspect-ratio.js`）。
+- 仅使用可核实的公开片方/影展/技术资料库信息，不得猜测或编造画幅；`verified` / `partial` 须填写 `checked` 日期，并在 `docs/aspect-ratio-evidence.json` 的 `verifiedRecords` 中按影片 ID 记录核对来源（来源不展示在公开页面）。
+- 盲盒影片用 `status: "withheld"`；短片合辑用 `status: "not-applicable", kind: "collection"`；片方尚未公布用 `status: "unannounced"`；暂未查证用 `status: "pending"`（页面显示「待核实」）。
+- **新增影片自动检索**：`node tools/import-festival.js ... --write` 导入新片时会自动补齐 `aspectRatio` 字段并运行 `node tools/fetch-aspect-ratios.js --programme <专题id> --apply` 从公开影视技术资料库自动检索；也可随时手动运行 `node tools/fetch-aspect-ratios.js [--programme <id>] [--film <id>] [--apply]`（未自动命中的条目会生成 IMDb Technical / Blu-ray.com 等检索队列供人工核对，`tools/enrich-metadata.js` 亦包含待核实画幅队列）。
+- 运行 `node tools/build-fallback.js` 会自动补入缺失字段并同步 `shared/aspect-ratio.js` 到 `miniprogram/utils/aspect-ratio.js`；`check-content.js`（内置 `check-aspect-ratios.js`）与 `check-companion.js` 会拦截漏字段、非法比例、缺少英文备注、无证据的已核实记录以及跨专题画幅不一致。
+- 网站与小程序影片页同步展示「画幅 / Aspect ratio」；电影数据经 `getData` 云函数自动生效，小程序影片页代码需在微信开发者工具上传审核后生效。
+
 ## 结算项目与个人海报墙
 
 - 影院观影结算可独立选择封面、统计、本期最爱、专题统计、印章墙、观影清单。品牌与二维码始终保留，不参与多选。省略 `sections` 的旧调用仍显示全部；取消项目时渲染与画布高度一起缩短，不留空白。选择仅保存在本机，不修改或同步观影记录。
