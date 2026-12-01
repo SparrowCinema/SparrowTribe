@@ -304,7 +304,46 @@
       "title": "Josephine",
       "dir": "Beth de Araújo",
       "dirLife": "United States / Brazil",
-      "release": "Confirmed for Mainland Chinese cinemas (date TBA) · US & UK theatrical release on 20 November 2026",
+      "release": "Mainland China theatrical release on 4 December 2026 · US & UK theatrical release on 20 November 2026",
+      "screeningNotes": {
+        "12/2-19:40-premiere-hall-7-laser": "Advance screening · One set of exclusive gifts per attendee",
+        "12/3-19:20-premiere-hall-1-laser": "Advance screening · One set of exclusive gifts per attendee",
+        "12/3-19:30-hz-xgjy-raffles-hall-8": "Advance screening · One set of exclusive gifts per attendee",
+        "12/4-19:30-hz-xgjy-raffles-hall-6": "Opening week · One set of exclusive gifts per attendee",
+        "12/4-19:40-premiere-hall-1-laser": "Opening week · One set of exclusive gifts per attendee",
+        "12/5-19:40-premiere-hall-4-laser": "Opening week · One set of exclusive gifts per attendee",
+        "12/5-19:40-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee",
+        "12/6-19:40-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee"
+      },
+      "gifts": [
+        {
+          "label": "Advance-screening exclusives · One set per attendee",
+          "items": [
+            "A3 poster (1 design)",
+            "Commemorative ticket stub",
+            "Hug card",
+            "I'm Still Here gift pack"
+          ]
+        },
+        {
+          "label": "Opening-week exclusives · One set per attendee",
+          "items": [
+            "A3 posters (2 designs)",
+            "Commemorative ticket stub",
+            "Light-through card",
+            "Transparent photo card",
+            "I'm Still Here gift pack",
+            "Hug card"
+          ]
+        },
+        {
+          "label": "First come, first served",
+          "items": [
+            "Screening programme",
+            "Fridge magnet"
+          ]
+        }
+      ],
       "writers": [
         "Beth de Araújo"
       ],
@@ -16224,6 +16263,14 @@
         "hall-7-laser": {
           "name": "Hall 7 (Laser)",
           "short": "Hall 7 Laser"
+        },
+        "hall-1-laser": {
+          "name": "Hall 1 (Laser)",
+          "short": "Hall 1 Laser"
+        },
+        "hall-4-laser": {
+          "name": "Hall 4 (Laser)",
+          "short": "Hall 4 Laser"
         }
       }
     },
@@ -16243,7 +16290,21 @@
       "name": "Starlight Jiaying Cinema (Hangzhou Raffles City Dolby Giant Screen)",
       "short": "Starlight · Raffles",
       "brand": "Starlight Jiaying Cinema",
-      "store": "Hangzhou Raffles City Dolby Giant Screen"
+      "store": "Hangzhou Raffles City Dolby Giant Screen",
+      "halls": {
+        "hall-5": {
+          "name": "Hall 5 (Laser)",
+          "short": "Hall 5 Laser"
+        },
+        "hall-6": {
+          "name": "Hall 6 (Laser)",
+          "short": "Hall 6 Laser"
+        },
+        "hall-8": {
+          "name": "Hall 8 (Laser)",
+          "short": "Hall 8 Laser"
+        }
+      }
     },
     "hz-mixc-imax": {
       "name": "MIXC Cinema (Hangzhou MIXC Laser IMAX)",
