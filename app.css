@@ -1909,3 +1909,21 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .plk-row:last-child{border-bottom:0}
 .plk-n{min-width:0}.plk-n b{display:block;font-size:var(--t-s)}.plk-n small{color:var(--muted);font-size:var(--t-xs)}
 .plk-a{display:flex;gap:6px;flex-shrink:0}
+
+/* ---- 时刻表：吸顶影厅表头与「总览」密度（2026-12-01，js/schedule.js 的 ttSync / ttDense） ---- */
+.tt-wrap{position:relative}
+.tt-hbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tt-top,0px));z-index:6;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:var(--r-m) var(--r-m) 0 0;touch-action:pan-y}
+.tt-hbar .tt-h{background:var(--surface)}
+.tt-hbar .tt-corner{position:sticky;left:0;z-index:3;border-right:1px solid var(--line)}
+.tt-wrap .tt{border-top:0;border-radius:0 0 var(--r-m) var(--r-m)}
+.view-switch.tt-zoom{margin-right:-1px}
+.tt-wrap.dense .tt-grid{--col:104px}
+@media (min-width:900px){.tt-wrap.dense .tt-grid{--col:132px}}
+.tt-wrap.dense .tt-h{padding:0 7px}
+.tt-wrap.dense .tt-b{padding:4px 6px;gap:0;border-radius:6px;left:3px;right:3px}
+.tt-wrap.dense .tt-s{font-size:var(--t-xs)}
+.tt-wrap.dense .tt-n{font-size:var(--t-xs);line-height:1.25;-webkit-line-clamp:3}
+.tt-wrap.dense .tt-v,.tt-wrap.dense .tt-l,.tt-wrap.dense .tt-e,.tt-wrap.dense .tt-add,.tt-wrap.dense .tt-ev,.tt-wrap.dense .tt-evk,.tt-wrap.dense .tt-aud{display:none}
+.tt-wrap.dense .tt-post,.tt-wrap.dense .tt-qa{left:3px;right:3px;padding:1px 6px;border-radius:6px}
+.tt-wrap.dense .tt-post b,.tt-wrap.dense .tt-qa b{font-size:var(--t-xs)}
+.tt-wrap.dense .tt-post small,.tt-wrap.dense .tt-qa small{display:none}

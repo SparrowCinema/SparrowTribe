@@ -1,0 +1,10 @@
+// 吸顶影厅表头随时刻表横向滚动（视图层直接改 transform，不经过 setData）
+var scroll = function (e, ins) {
+  var r = ins.selectComponent('.hb-row');
+  if (r) r.setStyle({ transform: 'translateX(' + (-e.detail.scrollLeft) + 'px)' });
+};
+// 换日期 / 切换密度时时刻表重建、回到最左，表头一起归位
+var reset = function (nv, ov, ins, inst) {
+  if (nv !== ov) inst.setStyle({ transform: 'translateX(0px)' });
+};
+module.exports = { scroll: scroll, reset: reset };

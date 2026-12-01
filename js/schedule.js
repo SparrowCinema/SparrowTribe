@@ -69,7 +69,10 @@ function dayStripHTML(ds, list){
 }
 // 单日时刻表：纵轴为时间，横向每列一个影厅
 const POST_MIN=30;
-const TT_PAD=10; // 时刻表顶部留白：第一个整点刻度也能居中压在格线上 // 映后活动：甘特图在影片结束后预留 30 分钟
+const TT_PAD=10;
+// 时刻表密度（2026-12-01）：标准＝每分钟 1.8px；总览＝每分钟 1.0px、列更窄，色块只留开场时间与片名，一屏看更多影厅。记在本机 sparrow-tt-density
+let ttDense=false;try{ttDense=localStorage.getItem('sparrow-tt-density')==='overview';}catch{}
+const TT_DENSE={K:1,minH:40},TT_STD={K:1.8,minH:78}; // 时刻表顶部留白：第一个整点刻度也能居中压在格线上 // 映后活动：甘特图在影片结束后预留 30 分钟
 function timetableHTML(day, list, tz){
   const ds = list.filter(x=>x.d===day);
   if(!ds.length) return "";
@@ -81,19 +84,22 @@ function timetableHTML(day, list, tz){
   // Add a bounded lead-in, independent of the current time.
   S=Math.max(0,Math.floor((S-15)/60)*60); // 从整点开始，刻度与粗线都落在整点（至少留 15 分钟）
   E=Math.ceil(E/60)*60; if(E-S<180) E=S+180;
-  const K=1.8, H=Math.round((E-S)*K), P=TT_PAD;
+  const D=ttDense?TT_DENSE:TT_STD, K=D.K, H=Math.round((E-S)*K), P=TT_PAD;
   let axis=""; for(let m=S;m<=E;m+=60) axis+=`<span style="top:${P+Math.round((m-S)*K)}px">${fmt(m)}</span>`;
   const colHTML = cols.map(({v,h})=>{
     const items = ds.filter(x=>x.v===v.id&&x.h===h.id).map(x=>{
-      const f=F[x.id], st=toMin(x.t), top=P+Math.round((st-S)*K), ht=Math.max(78,Math.round(durationOf(x)*K)-3), mine=picked.has(keyOf(x)), gone=isPast(x);
-      return `<button class="tt-b fc${f.ev?" tt-evs":""}${mine?" mine":""}${gone?" past":""}" data-film="${x.id}" data-key="${keyOf(x)}" style="--h:${fhue(x.id)};top:${top}px;height:${ht}px" aria-label="${d2(x)} ${esc(f.cn)} ${esc(placeOf(x))}"><b class="tt-s">${x.t}${evOf(x,f)?'<i class="tt-ev">映后</i>':""}</b>${f.ev?`<span class="tt-evk">${esc(tr("活动"))}</span>`:""}<span class="tt-n">${esc(f.cn)}</span>${f.version?`<span class="tt-v">${esc(f.version)}</span>`:""}${langSub(f)?`<span class="tt-l">${esc(langSub(f))}</span>`:""}<span class="tt-e">${gone?"已放映":`至 ${fmt(st+durationOf(x))}${f.minTbd?"":` · ${f.min}′`}`}</span></button>${(()=>{if(!evOf(x,f)||qaForShow(x,f))return "";const pe=st+durationOf(x),nx=Math.min(Infinity,...ds.filter(y=>y.v===v.id&&y.h===h.id&&toMin(y.t)>st).map(y=>toMin(y.t))),pm=Math.min(POST_MIN,nx-pe);if(pm<10)return "";/* 同厅下一场开场前截止，避免压住下一场 */return `<div class="tt-post" style="top:${top+Math.round(durationOf(x)*K)}px;height:${Math.round(pm*K)-3}px" aria-label="映后活动 ${fmt(pe)}至${fmt(pe+pm)}"><b>映后</b><small>${fmt(pe)}–${fmt(pe+pm)}</small></div>`;})()}${qaForShow(x,f)?`<button class="tt-qa" data-film="${x.id}" style="top:${P+Math.round((qaForShow(x,f).start-S)*K)}px;height:${Math.max(24,Math.round((qaForShow(x,f).end-qaForShow(x,f).start)*K)-3)}px" aria-label="映后交流 ${esc(f.qaStart)}至${esc(f.qaEnd)}"><b>映后交流</b><small>${esc(f.qaStart)}–${esc(f.qaEnd)}</small></button>`:""}${gone&&!mine?"":`<button class="tt-add fa${mine?" on":""}" data-plan="${keyOf(x)}" aria-pressed="${mine}" style="--h:${fhue(x.id)};top:${top+5}px" aria-label="${mine?"移出排片":"加入排片"} ${esc(f.cn)} ${d2(x)}">${mine?"✓":"+"}</button>`}`;
+      const f=F[x.id], st=toMin(x.t), top=P+Math.round((st-S)*K), ht=Math.max(D.minH,Math.round(durationOf(x)*K)-3), mine=picked.has(keyOf(x)), gone=isPast(x);
+      return `<button class="tt-b fc${f.ev?" tt-evs":""}${mine?" mine":""}${gone?" past":""}" data-film="${x.id}" data-key="${keyOf(x)}" style="--h:${fhue(x.id)};top:${top}px;height:${ht}px" aria-label="${d2(x)} ${esc(f.cn)} ${esc(placeOf(x))}"><b class="tt-s">${x.t}${evOf(x,f)?'<i class="tt-ev">映后</i>':""}</b>${f.ev?`<span class="tt-evk">${esc(tr("活动"))}</span>`:""}<span class="tt-n">${esc(f.cn)}</span>${f.version?`<span class="tt-v">${esc(f.version)}</span>`:""}${langSub(f)?`<span class="tt-l">${esc(langSub(f))}</span>`:""}<span class="tt-e">${gone?"已放映":`至 ${fmt(st+durationOf(x))}${f.minTbd?"":` · ${f.min}′`}`}</span></button>${(()=>{if(!evOf(x,f)||qaForShow(x,f))return "";const pe=st+durationOf(x),nx=Math.min(Infinity,...ds.filter(y=>y.v===v.id&&y.h===h.id&&toMin(y.t)>st).map(y=>toMin(y.t))),pm=Math.min(POST_MIN,nx-pe);if(pm<10)return "";/* 同厅下一场开场前截止，避免压住下一场 */return `<div class="tt-post" style="top:${top+Math.round(durationOf(x)*K)}px;height:${Math.round(pm*K)-3}px" aria-label="映后活动 ${fmt(pe)}至${fmt(pe+pm)}"><b>映后</b><small>${fmt(pe)}–${fmt(pe+pm)}</small></div>`;})()}${qaForShow(x,f)?`<button class="tt-qa" data-film="${x.id}" style="top:${P+Math.round((qaForShow(x,f).start-S)*K)}px;height:${Math.max(ttDense?18:24,Math.round((qaForShow(x,f).end-qaForShow(x,f).start)*K)-3)}px" aria-label="映后交流 ${esc(f.qaStart)}至${esc(f.qaEnd)}"><b>映后交流</b><small>${esc(f.qaStart)}–${esc(f.qaEnd)}</small></button>`:""}${gone&&!mine?"":`<button class="tt-add fa${mine?" on":""}" data-plan="${keyOf(x)}" aria-pressed="${mine}" style="--h:${fhue(x.id)};top:${top+5}px" aria-label="${mine?"移出排片":"加入排片"} ${esc(f.cn)} ${d2(x)}">${mine?"✓":"+"}</button>`}`;
     }).join("");
-    return `<div class="tt-col"><div class="tt-h" title="${esc(v.name)} · ${esc(h.name)}"><b>${esc(vShort(v))}</b><small>${esc(hShort(h))}</small></div><div class="tt-body" style="height:${H+P+14}px">${items}</div></div>`;
+    return `<div class="tt-col"><div class="tt-body" style="height:${H+P+14}px">${items}</div></div>`;
   }).join("");
+  // 影厅表头单独一条，吸在顶栏下沿，横向滚动与时刻表同步（ttSync）
+  const heads = cols.map(({v,h})=>`<div class="tt-h" title="${esc(v.name)} · ${esc(h.name)}"><b>${esc(vShort(v))}</b><small>${esc(hShort(h))}</small></div>`).join("");
+  const gridVars = `--n:${cols.length};--hh:${60*K}px;--hlf:${30*K}px;--tp:${P}px`;
   const nowLine=isToday?`<div class="tt-now" aria-hidden="true" hidden><i></i></div>`:"";
   const nowLab=isToday?`<b class="tt-nowlab" aria-hidden="true" hidden></b>`:"";
-  return `<div class="tt" id="gantt" data-ttday="${day}" data-tz="${esc(tz)}" data-s="${S}" data-e="${E}" data-k="${K}"><div class="tt-grid" style="--n:${cols.length};--hh:${60*K}px;--hlf:${30*K}px;--tp:${P}px">${nowLine}
-    <div class="tt-axis"><div class="tt-h tt-corner">时间</div><div class="tt-ticks" style="height:${H+P+14}px">${axis}${nowLab}</div></div>${colHTML}</div></div>`;
+  return `<div class="tt-wrap${ttDense?" dense":""}"><div class="tt-hbar"><div class="tt-grid" style="${gridVars}"><div class="tt-h tt-corner">时间</div>${heads}</div></div><div class="tt" id="gantt" data-ttday="${day}" data-tz="${esc(tz)}" data-s="${S}" data-e="${E}" data-k="${K}"><div class="tt-grid" style="${gridVars}">${nowLine}
+    <div class="tt-axis"><div class="tt-ticks" style="height:${H+P+14}px">${axis}${nowLab}</div></div>${colHTML}</div></div></div>`;
 }
 const d2 = x => `${x.d} ${wk(x.d)} ${x.t}`;
 // 当前时间线：像 iPhone 日历一样，在今天的时刻表上画一条红线，并每 30 秒移动一次（按排片当地时区计算）
@@ -103,7 +109,7 @@ function updateNowLine(){
   const tz=g.dataset.tz||SparrowTZ.DEFAULT_TZ, t=SparrowTZ.nowParts(now(), tz), m=t.min, S=+g.dataset.s, E=+g.dataset.e, K=+g.dataset.k;
   const same=t.dayKey===g.dataset.ttday, show=same&&m>=S&&m<=E;
   line.hidden=lab.hidden=!show; if(!show) return;
-  const y=TT_PAD+Math.round((m-S)*K); line.style.top="calc(46px + "+y+"px)"; lab.style.top=y+"px"; lab.textContent=fmt(m);
+  const y=TT_PAD+Math.round((m-S)*K); line.style.top=y+"px"; lab.style.top=y+"px"; lab.textContent=fmt(m);
 }
 setInterval(()=>{ if(document.visibilityState==="visible") updateNowLine(); },30000);
 const filterChevron='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>';
@@ -186,9 +192,17 @@ function myTodayHTML(){
 let todayOpen=false;
 let scheduleView='gantt';try{scheduleView=localStorage.getItem('sparrow-schedule-view')||'gantt';}catch{}
 const VIEW_GRID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>',VIEW_LIST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v3H3zM9 4h12v3H9zM3 10.5h3v3H3zM9 10.5h12v3H9zM3 17h3v3H3zM9 17h12v3H9z"/></svg>';
-function scheduleViewsHTML(){return `<div class="schedule-tools">${mineOnlyHTML()}<div class="view-switch" role="group" aria-label="排片视图">${[['gantt','时间轴',VIEW_GRID],['list','清单',VIEW_LIST]].map(([id,name,icon])=>`<button data-schedule-view="${id}" aria-label="${name}" title="${name}" aria-pressed="${scheduleView===id}">${icon}</button>`).join('')}</div></div>`;}
+const VIEW_DENSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.93 12.1l5.24 5.23-1.42 1.42-5.23-5.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM7 9.5h7v2H7z"/></svg>';
+function denseBtnHTML(){return scheduleView==="gantt"?`<div class="view-switch tt-zoom"><button data-tt-dense aria-pressed="${ttDense}" aria-label="${tr("总览")}" title="${tr(ttDense?"总览 · 点按回到标准":"总览 · 缩小时间轴，一屏看更多影厅")}">${VIEW_DENSE}</button></div>`:"";}
+function scheduleViewsHTML(){return `<div class="schedule-tools">${mineOnlyHTML()}${denseBtnHTML()}<div class="view-switch" role="group" aria-label="排片视图">${[['gantt','时间轴',VIEW_GRID],['list','清单',VIEW_LIST]].map(([id,name,icon])=>`<button data-schedule-view="${id}" aria-label="${name}" title="${name}" aria-pressed="${scheduleView===id}">${icon}</button>`).join('')}</div></div>`;}
 function mpaBadgeHTML(f){const code=f.mpa?.rating,known=['G','PG','PG-13','R','NC-17'].includes(code);if(!known)return '';return `<abbr class="mpa-badge" title="${tr(known?'美国MPA分级，参考美国发行版本':'未查到美国MPA分级，不代表全年龄适宜')}">${known?code:'—'}</abbr>`;}
 function compactScheduleHTML(list){return VENUES.filter(v=>list.some(x=>x.v===v.id)).map(v=>`<section class="cinema-list"><h3>${esc(venueLabel(v))}</h3>${v.halls.filter(h=>list.some(x=>x.v===v.id&&x.h===h.id)).map(h=>`<section class="hall-list"><h4>${esc(h.name)}${(h.access?.length||v.access?.length)?` <span class="acc-pill">${esc(tr("无障碍"))}</span>`:""}</h4>${list.filter(x=>x.v===v.id&&x.h===h.id).map(x=>{const f=F[x.id],aud=SparrowScreenings.audienceType(x,f),audLbl=aud==='industry'||aud==='press'?SparrowScreenings.audienceLabel(aud,LANG==="en"):'';return `<div class="agenda-choice"><button class="ag-row" data-film="${x.id}"><span class="tm">${x.t}</span><span class="bar fc" style="--h:${fhue(x.id)}"></span><span class="nm"><b>${esc(f.cn)}${editionHTML(f)}${audLbl?` <em class="aud-tag">${esc(audLbl)}</em>`:""}</b><small>${f.mpa?.rating?'':esc(f.dir||'')+(f.dir?' · ':'')}${minText(f)}${evOf(x,f)?' · '+tr('主创映后'):''}</small>${preWarnHTML(x,'small')}</span>${mpaBadgeHTML(f)}</button>${planToggleHTML(x)}</div>`;}).join('')}</section>`).join('')}</section>`).join('')+(list.some(x=>F[x.id].mpa?.rating)?`<p class="rating-key">${tr('分级参考美国MPA发行版本，实际放映版本可能不同。')}</p>`:'');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tt-dense]');if(!b)return;
+  /* 切换后保持横向滚到的影厅比例与当前看着的时间点不跳走 */
+  const g=document.getElementById('gantt'),fx=g&&g.scrollWidth>g.clientWidth?g.scrollLeft/(g.scrollWidth-g.clientWidth):0,ty=g?Math.max(0,-g.getBoundingClientRect().top+80):0,ok=g?+g.dataset.k:1;
+  ttDense=!ttDense;try{localStorage.setItem('sparrow-tt-density',ttDense?'overview':'standard');}catch{}
+  const y=window.scrollY;schedule();const n=document.getElementById('gantt');if(!n){window.scrollTo(0,y);return;}
+  n.scrollLeft=fx*(n.scrollWidth-n.clientWidth);window.scrollTo(0,y+(g?(ty*(+n.dataset.k/ok)-ty):0));document.querySelector('[data-tt-dense]')?.focus({preventScroll:true});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-schedule-view]');if(!b)return;scheduleView=b.dataset.scheduleView;try{localStorage.setItem('sparrow-schedule-view',scheduleView);}catch{}const y=window.scrollY;schedule();window.scrollTo(0,y);});
 let onlyMine=false;try{onlyMine=localStorage.getItem('sparrow-only-mine')==='1';}catch{}
 let hideRestricted=false;try{hideRestricted=localStorage.getItem('sparrow-hide-restricted')==='1';}catch{}
@@ -230,16 +244,24 @@ function schedule(){
     ${schedContextBarHTML(restN, accN)}
     ${ds.length?dayStripHTML(ds,list):""}
     ${sday?`<div class="tt-cap"><b>${sday.replace("/","月")}日 ${wk(sday,dayList[0]&&dayList[0].year)}</b><span>${dayList.length} 场 · ${new Set(dayList.map(x=>x.v+x.h)).size} 个影厅${tzNote}</span></div>
-    ${scheduleView==="gantt"?'<div class="legend"><span>每部影片一种颜色 · 色块标注版本、对白语言与字幕</span></div>':''}
+    ${scheduleView==="gantt"?`<div class="legend"><span>${ttDense?"总览 · 色块只显示开场时间与片名，点色块看详情或加入排片":"每部影片一种颜色 · 色块标注版本、对白语言与字幕"}</span></div>`:''}
     ${scheduleView==="gantt"?timetableHTML(sday,list,dayTz):compactScheduleHTML(dayList)}`:onlyMine?`<div class="g-empty"><b>当前筛选下还没有你加入的场次</b><span>关掉「只看我的排片」，在排片表点色块右上角的 + 加入</span></div>`:`<div class="g-empty"><b>${vfilt!=="all"&&VN[vfilt]?esc(VN[vfilt].name):"当前筛选"}暂无排片</b><span>排片公布后会更新到这里</span></div>`}
     ${presentersHTML()}</section>`;
   const strip=document.querySelector(".dstrip [aria-selected=true]"); if(strip){ const p=strip.parentElement; p.scrollLeft=Math.max(0,strip.offsetLeft-p.clientWidth/2+strip.clientWidth/2); }
+  ttSync();
   flashIn(document.getElementById("gantt"));
   updateNowLine();
   fitTools();requestAnimationFrame(fitTools);
 }
+// 吸顶影厅表头：吸在顶栏下沿（按顶栏实际高度），横向滚动跟随时刻表
+function ttSync(){const g=document.getElementById("gantt"),hb=document.querySelector(".tt-hbar");if(!g||!hb)return;
+  const tb=document.querySelector(".topbar");document.documentElement.style.setProperty("--tt-top",(tb?Math.round(tb.getBoundingClientRect().height):0)+"px");
+  const f=()=>{hb.scrollLeft=g.scrollLeft;};g.addEventListener("scroll",f,{passive:true});f();
+  /* 在表头上横向滑动 / 滚轮也能带动时刻表 */
+  hb.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;e.preventDefault();g.scrollLeft+=d;},{passive:false});
+  let sx=null,sl=0;hb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sl=g.scrollLeft;},{passive:true});hb.addEventListener("touchmove",e=>{if(sx==null)return;g.scrollLeft=sl-(e.touches[0].clientX-sx);},{passive:true});hb.addEventListener("touchend",()=>{sx=null;},{passive:true});}
 function fitTools(){const el=document.querySelector(".schedule-tools .mine-only");if(!el)return;let k=1;el.style.setProperty("--k",k);while(el.scrollWidth>el.clientWidth+1&&k>0.62){k=Math.round((k-0.04)*100)/100;el.style.setProperty("--k",k);}}
-{let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(fitTools,120);});}
+{let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(()=>{fitTools();const tb=document.querySelector(".topbar");if(tb&&document.querySelector(".tt-hbar"))document.documentElement.style.setProperty("--tt-top",Math.round(tb.getBoundingClientRect().height)+"px");},120);});}
 
 function flashIn(g){
   if(!pendingFlash||!g) return false;
