@@ -1,5 +1,6 @@
 {
   "exact": {
+    "片目可以搜影展": "Search the film list by festival",
     "总览": "Overview",
     "时间表总览": "Timetable overview",
     "时间表新增「总览」": "New timetable Overview",
@@ -16902,6 +16903,9 @@
     }
   },
   "ui": {
+    "搜片名、导演、演员或影展（如「戛纳」「金马奖 最佳导演」），按专题、城市、版本或想看、看过筛选。": "Search by title, director, cast or festival (e.g. “Cannes”, “Golden Horse Best Director”), and filter by programme, city, edition, or want-to-see / watched.",
+    "片目搜索框可以直接搜影展名字，如「戛纳」「圣丹斯」「金马奖 最佳导演」，列出在影展与荣誉里出现过的影片，并在片名下标出命中的那一条。同一影展的不同叫法（戛纳影展 / 戛纳电影节 / Cannes）都能搜到。": "The film-list search now finds festivals: try “Cannes”, “Sundance” or “金马奖 最佳导演” to list films that appear in that festival’s selections or awards, with the matching entry shown under the title. Different names for the same festival (戛纳影展 / 戛纳电影节 / Cannes) all work.",
+    "搜索片名、导演、演员、影展": "Search title, director, cast, festival",
     "总览 · 色块只显示开场时间与片名，点色块看详情或加入排片": "Overview · blocks show only start time and title; tap a block for details or to add it",
     "总览 · 点按回到标准": "Overview · tap to return to standard",
     "总览 · 缩小时间轴，一屏看更多影厅": "Overview · shrink the timeline to see more auditoriums at once",

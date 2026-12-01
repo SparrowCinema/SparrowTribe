@@ -39,6 +39,9 @@ const scenarios = [['today', p => p], ['all-ended', p => (p.end && !p.ongoing ? 
     assert.ok(!zh.en && zh.enOmitted, name + ': 中文首屏不应带英文层');
     assert.ok(enr.en && enr.en.ui, name + ': 英文首屏应带英文层');
     zh.films.concat(...packs.map(p => p.films)).forEach(f => HEAVY.forEach(k => assert.ok(f[k] === undefined, name + ': 首屏 / 往期包不应带长文 ' + k + ' (' + f.id + ')')));
+    // 片目搜索影展名：首屏 / 往期包里每部影片的 fx 与网站 shared/library.js 的 festList 一致
+    { global.window = global.window || {}; const L = require('../shared/library.js'), byId = new Map(films.map(f => [f.id, f]));
+      zh.films.concat(...packs.map(p => p.films)).forEach(f => { const want = L.festList(byId.get(f.id).honors); assert.deepStrictEqual(f.fx || [], want, name + ': fx 与 festList 不一致 (' + f.id + ')'); }); }
     const ids = new Set(zh.films.map(f => f.id)); packs.forEach(p => p.films.forEach(f => ids.add(f.id)));
     assert.strictEqual(ids.size, films.length, name + ': 首屏 + 往期专题应覆盖全部影片');
     assert.strictEqual(zh.shows.length + packs.reduce((n, p) => n + p.shows.length, 0), shows.length, name + ': 场次应不重不漏');
