@@ -62,4 +62,152 @@ assert.strictEqual(w.kind, 'want'); checkMsg(w.data);
 // 影院 id 含「-」的场次（如厦门金鸡）地点也正确
 const dash = shows.find(x => /-/.test(x.v) && idx.F[x.id]);
 if (dash) assert.ok(!/^[\w-]+$/.test(R.placeOf(dash, idx)), 'place for ' + dash.v);
-console.log('check-remind ok · ' + n + ' screenings');
+
+// 客户端 + 云函数取消提醒可靠性测试（无本地缓存取消、竞态 add-then-cancel、replace/clear 同步取消、plan.add、服务端兜底核对）
+const vm = require('vm');
+const plain = x => JSON.parse(JSON.stringify(x));
+(async () => {
+  // 1. miniprogram/utils/remind.js：无本地缓存也发 cancel；add 在路上时被 cancel 会补发 cancel；cancelShows 批量发一条
+  const store = {}, cloudCalls = [];
+  let pendingAdd = null;
+  const wxMock = {
+    getStorageSync: k => store[k],
+    setStorageSync: (k, v) => { store[k] = v; },
+    getAccountInfoSync: () => ({ miniProgram: { envVersion: 'release' } }),
+    showToast() {},
+    requestSubscribeMessage: ({ tmplIds, success }) => success({ [tmplIds[0]]: 'accept' }),
+    cloud: {
+      callFunction: ({ name, data: d }) => {
+        cloudCalls.push({ name, data: d });
+        if (name === 'remind' && d.action === 'add') return new Promise(res => { pendingAdd = () => res({ result: { ok: true } }); });
+        return Promise.resolve({ result: { ok: true } });
+      }
+    }
+  };
+  const remMod = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'miniprogram/utils/remind.js'), 'utf8'), {
+    wx: wxMock, require: () => ({ tr: x => x }), module: remMod, exports: remMod.exports, console
+  });
+  const Remind = remMod.exports;
+
+  // 1a. 本地没有 sk-remind-v1 记录（换机/清缓存），cancel 仍必须发云端取消
+  Remind.cancel({ kind: 'show', key: 'k-other-device' });
+  assert.strictEqual(cloudCalls.length, 1);
+  assert.deepStrictEqual(plain(cloudCalls[0]), { name: 'remind', data: { action: 'cancel', kind: 'show', key: 'k-other-device' } });
+
+  // 1b. 竞态：刚允许订阅 add 还在路上，用户立刻取消 -> add 返回后不标本地、并补发一次云端 cancel
+  cloudCalls.length = 0;
+  Remind.ask({ kind: 'show', key: 'k-race', film: s.id }, false);
+  assert.strictEqual(cloudCalls.length, 1);
+  assert.strictEqual(cloudCalls[0].data.action, 'add');
+  Remind.cancel({ kind: 'show', key: 'k-race' });
+  assert.strictEqual(cloudCalls.length, 2);
+  assert.strictEqual(cloudCalls[1].data.action, 'cancel');
+  pendingAdd();
+  await new Promise(r => setImmediate(r));
+  assert.strictEqual(Remind.has('k-race'), false, 'late add must not re-mark cancelled show');
+  assert.strictEqual(cloudCalls.length, 3, 'late add must issue follow-up cancel');
+  assert.strictEqual(cloudCalls[2].data.action, 'cancel');
+
+  // 1c. cancelShows 批量取消只发一次云函数调用
+  cloudCalls.length = 0;
+  Remind.cancelShows(['k1', 'k2', 'k1']);
+  assert.strictEqual(cloudCalls.length, 1);
+  assert.deepStrictEqual(plain(cloudCalls[0].data), { action: 'cancel', kind: 'show', keys: ['k1', 'k2'] });
+
+  // 2. miniprogram/utils/plan.js：add() 存在；replace()/clear() 取消被移除的场次提醒
+  const planStore = {}, remEvents = [];
+  const planMod = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'miniprogram/utils/plan.js'), 'utf8'), {
+    wx: { getStorageSync: k => planStore[k], setStorageSync: (k, v) => { planStore[k] = v; }, cloud: { callFunction: () => Promise.resolve({}) } },
+    getApp: () => ({ globalData: { data: { shows: [] } } }),
+    require: n => n === './remind.js'
+      ? { cancel: p => remEvents.push(['one', p.key]), cancelShows: ks => remEvents.push(['many', ks]) }
+      : { touch() {}, stat() {} },
+    module: planMod, exports: planMod.exports, console
+  });
+  const Plan = planMod.exports;
+  assert.strictEqual(typeof Plan.add, 'function', 'plan.add must be exported for conflictSwap');
+  assert.strictEqual(Plan.add('a'), true);
+  assert.strictEqual(Plan.add('b'), true);
+  assert.strictEqual(Plan.add('b'), false);
+  Plan.replace(['b', 'c']); // 'a' removed
+  assert.deepStrictEqual(plain(remEvents[0]), ['many', ['a']]);
+  Plan.clear(); // 'b', 'c' removed
+  assert.deepStrictEqual(plain(remEvents[1]), ['many', ['b', 'c']]);
+
+  // 3. cloudfunctions/plan/index.js：action:'set' 自动撤销不在 keys 里的待发场次提醒
+  const remindUpdates = [];
+  const planCfMod = { exports: {} };
+  const planDb = {
+    command: { set: x => x, nin: arr => ({ $nin: arr }) },
+    serverDate: () => 0,
+    createCollection: async () => {},
+    collection: colName => ({
+      doc: () => ({ update: async () => ({ stats: { updated: 1 } }), set: async () => {} }),
+      where: q => ({ update: async u => { remindUpdates.push({ colName, q, u }); } })
+    })
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'cloudfunctions/plan/index.js'), 'utf8'), {
+    require: n => n === 'wx-server-sdk' ? { init() {}, database: () => planDb, getWXContext: () => ({ OPENID: 'u1' }) } : {},
+    module: planCfMod, exports: planCfMod.exports, console
+  });
+  await planCfMod.exports.main({ action: 'set', keys: ['k-keep'] });
+  assert.strictEqual(remindUpdates.length, 1);
+  assert.strictEqual(remindUpdates[0].colName, 'remind');
+  assert.deepStrictEqual(plain(remindUpdates[0].q), { openid: 'u1', kind: 'show', state: 'wait', key: { $nin: ['k-keep'] } });
+  assert.deepStrictEqual(plain(remindUpdates[0].u), { data: { state: 'cancel' } });
+
+  // 4. cloudfunctions/remind/index.js：tick() 发送前核对 plans 集合，已移出排片不发送并标 cancel；支持批量 keys 取消
+  const sentMsgs = [], docUpdates = [], cancelQueries = [];
+  const nearShow = shows.find(x => idx.F[x.id] && !idx.F[x.id].ev);
+  const nearKey = R.keyOf(nearShow), nearStart = R.startOf(nearShow);
+  const fakeNow = nearStart - 30 * 60e3;
+  const waitDocs = [
+    { _id: 'd-removed', openid: 'u-removed', kind: 'show', key: nearKey, film: nearShow.id, start: nearStart, env: 'release', state: 'wait' },
+    { _id: 'd-kept', openid: 'u-kept', kind: 'show', key: nearKey, film: nearShow.id, start: nearStart, env: 'release', state: 'wait' },
+    { _id: 'd-noplan', openid: 'u-noplan', kind: 'show', key: nearKey, film: nearShow.id, start: nearStart, env: 'release', state: 'wait' }
+  ];
+  const plansByUser = { 'u-removed': { keys: [] }, 'u-kept': { keys: [nearKey] } };
+  const remDb = {
+    command: { set: x => x, in: arr => ({ $in: arr }) },
+    collection: colName => ({
+      doc: id => ({
+        get: async () => {
+          if (colName === 'cache' && id === 'site') return { data: { at: fakeNow, json: JSON.stringify(data) } };
+          if (colName === 'plans') { if (plansByUser[id]) return { data: plansByUser[id] }; throw new Error('not exist'); }
+          return { data: null };
+        },
+        update: async u => { docUpdates.push({ colName, id, data: u.data }); }
+      }),
+      where: q => ({
+        skip: () => ({ limit: () => ({ get: async () => ({ data: waitDocs }) }) }),
+        update: async u => { cancelQueries.push({ colName, q, data: u.data }); }
+      })
+    })
+  };
+  const remCfMod = { exports: {} };
+  const FakeDate = class extends Date { constructor(...a) { super(...(a.length ? a : [fakeNow])); } static now() { return fakeNow; } };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'cloudfunctions/remind/index.js'), 'utf8'), {
+    Date: FakeDate,
+    process,
+    console: { log() {}, warn() {} },
+    require: n => n === 'wx-server-sdk' ? {
+      init() {},
+      database: () => remDb,
+      getWXContext: () => ({ OPENID: 'u-kept' }),
+      openapi: { subscribeMessage: { getTemplateList: async () => ({ data: [] }), send: async p => { sentMsgs.push(p); } } }
+    } : n === './rules.js' ? R : require(n),
+    module: remCfMod, exports: remCfMod.exports
+  });
+  const tickRes = await remCfMod.exports.main({ Type: 'Timer' });
+  assert.strictEqual(tickRes.ok, true);
+  assert.strictEqual(tickRes.sent, 2, 'only kept and no-plan users receive reminders, removed user is skipped');
+  assert.deepStrictEqual(plain(sentMsgs.map(m => m.touser)), ['u-kept', 'u-noplan']);
+  assert.deepStrictEqual(plain(docUpdates.find(u => u.id === 'd-removed').data), { state: 'cancel' });
+
+  await remCfMod.exports.main({ action: 'cancel', kind: 'show', keys: ['k1', 'k2'] });
+  assert.deepStrictEqual(plain(cancelQueries[0].q), { openid: 'u-kept', kind: 'show', state: 'wait', key: { $in: ['k1', 'k2'] } });
+
+  console.log('check-remind ok · ' + n + ' screenings (incl. cancel reliability & server guards)');
+})().catch(e => { console.error(e); process.exitCode = 1; });
