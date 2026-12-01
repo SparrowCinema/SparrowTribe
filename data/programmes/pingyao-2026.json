@@ -45,7 +45,11 @@
       ],
       "cast": [
         "周野芒（配音）"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-002",
@@ -121,7 +125,14 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-003",
@@ -180,7 +191,11 @@
       "writers": [
         "周青",
         "王晓振"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-004",
@@ -243,6 +258,10 @@
       "links": {
         "imdb": "tt39383558",
         "lb": "gemstones-2026"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -314,7 +333,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-006",
@@ -375,6 +398,10 @@
       "links": {
         "imdb": "tt38593241",
         "lb": "bo-bo-2026"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -435,6 +462,13 @@
       ],
       "links": {
         "lb": "phony-phoenixes"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -503,7 +537,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-009",
@@ -577,7 +615,14 @@
         92,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-010",
@@ -635,6 +680,10 @@
       "links": {
         "imdb": "tt43329730",
         "lb": "against-nature-2026"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -706,7 +755,14 @@
         null,
         3.9
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-012",
@@ -777,7 +833,14 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-013",
@@ -854,7 +917,14 @@
           "url": "posters/pingyao-py26-013.jpg",
           "label": "平遥展映海报"
         }
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.65:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-014",
@@ -934,7 +1004,12 @@
       "screeningParts": [
         "py26-break",
         "gr26-013"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-015",
@@ -1003,7 +1078,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-016",
@@ -1080,7 +1159,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-017",
@@ -1161,7 +1244,12 @@
       "screeningParts": [
         "py26-ray-of-sunshine",
         "py26-a-song-sung-blue"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-018",
@@ -1226,6 +1314,10 @@
       ],
       "links": {
         "lb": "suzhou-quartet"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1296,7 +1388,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-020",
@@ -1379,7 +1475,12 @@
       "screeningParts": [
         "py26-goodbye-mr-kong",
         "py26-journey-to-the-west"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-021",
@@ -1449,7 +1550,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-022",
@@ -1527,7 +1632,14 @@
         68,
         3.1
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-023",
@@ -1600,7 +1712,11 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-024",
@@ -1682,7 +1798,12 @@
       "screeningParts": [
         "py26-mother-eden",
         "py26-farewell-my-hometown"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-025",
@@ -1753,7 +1874,14 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-026",
@@ -1809,6 +1937,10 @@
       ],
       "links": {
         "lb": "final-payment"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1893,7 +2025,12 @@
       "screeningParts": [
         "py26-on-the-border",
         "py26-only-the-river-flows"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-028",
@@ -1964,7 +2101,14 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-029",
@@ -2038,7 +2182,14 @@
         79,
         3.4
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-030",
@@ -2110,7 +2261,14 @@
         null,
         null
       ],
-      "ratingChecked": "2026-11-25"
+      "ratingChecked": "2026-11-25",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-031",
@@ -2191,7 +2349,12 @@
       "screeningParts": [
         "py26-lili-alone",
         "gr26-021"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "py26-break",
@@ -2250,7 +2413,11 @@
       ],
       "writers": [
         "董劼"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-ray-of-sunshine",
@@ -2297,7 +2464,11 @@
       "posterNote": "FIRST 青年电影展 · 单片海报",
       "highlights": [
         "联看《小白船》时可留意两部戏里都存在的情感错位。能否走近对方，往往取决于一个人愿不愿意等。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-a-song-sung-blue",
@@ -2371,7 +2542,14 @@
       "highlights": [
         "照相馆很适合用来观察这部电影。一个本该让人拍下好看纪念照的地方，却容纳了一家人最难摆整齐的关系。"
       ],
-      "language": "普通话 / 朝鲜语"
+      "language": "普通话 / 朝鲜语",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-goodbye-mr-kong",
@@ -2428,7 +2606,11 @@
       "posterNote": "平遥联映展映海报",
       "highlights": [
         "和《宇宙探索编辑部》对照看，两个故事都把去外地的行程放在人物长久习惯的生活之后。此处最重要的路反而是那条已经走过无数次的校内路线。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-journey-to-the-west",
@@ -2503,7 +2685,14 @@
       "highlights": [
         "可以把孙一通的诗与唐志军对科学线索的热情并着看。这两套语言都很认真，都在给无法证明的事寻找说法。"
       ],
-      "language": "普通话"
+      "language": "普通话",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-mother-eden",
@@ -2559,7 +2748,11 @@
       "posterNote": "FIRST 青年电影展 · 单片海报",
       "highlights": [
         "留意旁白什么时候把画面带回过去，什么时候留下空隙。短片里的一位母亲，到了《再见，乐园》获得了和另外两代女性并置的空间。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-farewell-my-hometown",
@@ -2619,7 +2812,11 @@
       "posterNote": "单片展映海报",
       "highlights": [
         "先看《母亲的乐园》，再看长片的中年教师段落，可以比较同一种人生经验怎样从短片的内心回望，进入三代女性都可以发言的结构。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-on-the-border",
@@ -2683,7 +2880,11 @@
       "posterNote": "戛纳短片竞赛版海报",
       "highlights": [
         "与《河边的错误》联看，可对照两部片中的寻找。少年找一个可能借钱的人，警察找能解释案件的证据；两人都不断经过一些不会给他答案的人。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "py26-only-the-river-flows",
@@ -2757,7 +2958,14 @@
         "留意胶片颗粒、夜景和河面怎样让人看不清。影片的悬念有一部分来自它怎样逐步拿走观众以为自己看见了的东西。"
       ],
       "book": "余华《河边的错误》",
-      "language": "普通话"
+      "language": "普通话",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "py26-lili-alone",
@@ -2827,7 +3035,11 @@
       "highlights": [
         "开场和夜船两处都可留意她的目光。画面给她留出仰望的时间，也给观众留出不急着替她解释的时间。"
       ],
-      "language": "四川方言 / 普通话"
+      "language": "四川方言 / 普通话",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     }
   ],
   "shows": [

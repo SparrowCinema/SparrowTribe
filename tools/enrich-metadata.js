@@ -35,6 +35,7 @@ function buildQueue(rootDir, progFilter) {
       if (!links.imdb) missing.push('links.imdb');
       if (!links.lb) missing.push('links.lb');
       if (!links.douban) missing.push('links.douban');
+      if (!f.aspectRatio || f.aspectRatio.status === 'pending') missing.push('aspectRatio');
       if (!f.min) missing.push('min');
       if (!f.poster) missing.push('poster');
       if (!missing.length) return;
@@ -49,7 +50,8 @@ function buildQueue(rootDir, progFilter) {
         dir: f.dir || '',
         missing,
         searchUrls: {
-          imdb: `https://www.imdb.com/find/?q=${q}`,
+          imdb: links.imdb ? `https://www.imdb.com/title/${links.imdb}/technical/` : `https://www.imdb.com/find/?q=${q}`,
+          bluray: `https://www.blu-ray.com/search/?quicksearch=1&quicksearch_country=all&quicksearch_keyword=${q}&section=bluraymovies`,
           letterboxd: `https://letterboxd.com/search/films/${q}/`,
           douban: `https://search.douban.com/movie/subject_search?search_text=${qCn}`
         }

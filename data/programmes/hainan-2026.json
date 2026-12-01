@@ -84,7 +84,14 @@
         "kind": "festival",
         "checked": "2026-11-20"
       },
-      "poster": "https://coproductionoffice.eu/assets/films/triangle-of-sadness/posters/_AUTOx720_crop_center-center_none/1_Art_TriangleOfSadness_LR.jpeg"
+      "poster": "https://coproductionoffice.eu/assets/films/triangle-of-sadness/posters/_AUTOx720_crop_center-center_none/1_Art_TriangleOfSadness_LR.jpeg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-square-2017",
@@ -163,6 +170,13 @@
         "imdb": "tt4995790",
         "lb": "the-square-2017",
         "douban": "26610229"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -245,6 +259,13 @@
       },
       "screeningNotes": {
         "12/7-19:30-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -324,6 +345,13 @@
         "imdb": "tt1376717",
         "lb": "play",
         "douban": "3556728"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -396,6 +424,10 @@
         "imdb": "tt1521791",
         "lb": "incident-by-a-bank",
         "douban": "4303769"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -476,7 +508,14 @@
         "kind": "festival",
         "checked": "2026-11-20"
       },
-      "poster": "https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjNcLzAzXC8xOTc5Mi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjU1NiwiZml0IjoiY292ZXIifX19"
+      "poster": "https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjNcLzAzXC8xOTc5Mi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjU1NiwiZml0IjoiY292ZXIifX19",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "hn26-ostlund-bank-involuntary",
@@ -540,7 +579,12 @@
           "dir": "鲁本·奥斯特伦德",
           "dirO": "Ruben Östlund"
         }
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "autobiographical-scene-6882",
@@ -616,6 +660,10 @@
         "imdb": "tt0765169",
         "lb": "autobiographical-scene-number-6882",
         "douban": "6114938"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -691,6 +739,13 @@
         "imdb": "tt0447641",
         "lb": "the-guitar-mongoloid",
         "douban": "3893421"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -754,7 +809,12 @@
           "dir": "鲁本·奥斯特伦德",
           "dirO": "Ruben Östlund"
         }
-      ]
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     },
     {
       "id": "faith-lacking-deed-lies-dead",
@@ -827,6 +887,10 @@
       "poster": "https://admin.fidmarseille.org/media/pages/festivals/festival-37/films/fe-sense-obres-morta-es/c7c8a55f8e-1780326490/fe-sense-obres-2560x-q85.jpg",
       "screeningNotes": {
         "12/8-20:00-hn-bona-sanya-joycity-hall-1": "主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -900,6 +964,10 @@
       "poster": "posters/from-dawn-to-dawn-2026.jpg",
       "screeningNotes": {
         "12/9-19:30-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -978,7 +1046,14 @@
         "kind": "festival",
         "checked": "2026-11-21"
       },
-      "poster": "posters/let-us-through-dear-ancestors.jpg"
+      "poster": "posters/let-us-through-dear-ancestors.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "lover-not-a-fighter-2026",
@@ -1055,6 +1130,15 @@
       "poster": "https://cdn.aerofilms.cz/media/sqalgjoc/milovnik_cz.jpg",
       "screeningNotes": {
         "12/12-12:00-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "DCP宽银幕2.39:1；片中穿插竖屏手机视频片段",
+        "noteEn": "2.39:1 Scope DCP; incorporates vertical phone-video segments"
       }
     },
     {
@@ -1146,7 +1230,14 @@
         "橘子味婚礼",
         "橘子味婚禮"
       ],
-      "dirLife": "1970– · 法国"
+      "dirLife": "1970– · 法国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-058",
@@ -1255,7 +1346,14 @@
         "假如爱有如果",
         "假如愛有如果"
       ],
-      "dirLife": "1954– · 韩国"
+      "dirLife": "1954– · 韩国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-daughters-of-abraham",
@@ -1332,7 +1430,14 @@
         "kind": "festival",
         "checked": "2026-11-21"
       },
-      "poster": "https://images.monnaie-services.com/movie_poster/600/FREH3SU/B6HOBPIA.webp"
+      "poster": "https://images.monnaie-services.com/movie_poster/600/FREH3SU/B6HOBPIA.webp",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-spiral-2026",
@@ -1408,7 +1513,14 @@
         "kind": "festival",
         "checked": "2026-11-21"
       },
-      "poster": "https://mr.comingsoon.it/imgdb/PrimoPiano/impaginate/l%27estraneaposter.jpg"
+      "poster": "https://mr.comingsoon.it/imgdb/PrimoPiano/impaginate/l%27estraneaposter.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "time-and-water-2026",
@@ -1485,7 +1597,11 @@
         "kind": "festival",
         "checked": "2026-11-21"
       },
-      "poster": "https://www.cinemaclock.com/images/posters/1000x1500/87/time-and-water-2026-orig-poster.jpg"
+      "poster": "https://www.cinemaclock.com/images/posters/1000x1500/87/time-and-water-2026-orig-poster.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "woman-unknown-2026",
@@ -1565,7 +1681,14 @@
         "kind": "festival",
         "checked": "2026-11-21"
       },
-      "poster": "https://a.storyblok.com/f/309335/2500x3572/9e9bf431a8/womanunknown_keyartuk2_awweb.jpg"
+      "poster": "https://a.storyblok.com/f/309335/2500x3572/9e9bf431a8/womanunknown_keyartuk2_awweb.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "bleda-y-rosa-a-place-an-image",
@@ -1633,6 +1756,10 @@
       "poster": "posters/hainan26-bleda-y-rosa-map-poster.jpg",
       "screeningNotes": {
         "12/7-13:30-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -1707,7 +1834,11 @@
         "kind": "festival",
         "checked": "2026-11-23"
       },
-      "poster": "posters/hainan26-foreign-travel-2026-forum.png"
+      "poster": "posters/hainan26-foreign-travel-2026-forum.png",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "otium-2026",
@@ -1779,7 +1910,11 @@
         "kind": "festival",
         "checked": "2026-11-23"
       },
-      "poster": "posters/hainan26-otium-2026-hd.jpg"
+      "poster": "posters/hainan26-otium-2026-hd.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "september-afternoon-2026",
@@ -1851,7 +1986,14 @@
         "kind": "festival",
         "checked": "2026-11-23"
       },
-      "poster": "posters/hainan26-september-afternoon-2026-hd.jpg"
+      "poster": "posters/hainan26-september-afternoon-2026-hd.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-birds-tell-me-all-there-is-to-know",
@@ -1928,6 +2070,10 @@
       "poster": "posters/hainan26-the-birds-illustrated.jpg",
       "screeningNotes": {
         "12/8-15:40-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2006,6 +2152,10 @@
       "poster": "posters/hainan26-the-mirage-bingham-bryant-2026-hd.jpg",
       "screeningNotes": {
         "12/8-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2100,7 +2250,14 @@
           "ticketPlatform": "淘票票",
           "ticketHint": "购票城市选择厦门"
         }
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "another-green-world-2026",
@@ -2183,6 +2340,10 @@
       ],
       "screeningNotes": {
         "12/11-16:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2262,6 +2423,10 @@
       ],
       "screeningNotes": {
         "12/9-13:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2336,7 +2501,11 @@
         "kind": "festival",
         "checked": "2026-11-24"
       },
-      "poster": "posters/hainan26-asian-four-seasons-in-java-2026-poster.jpg"
+      "poster": "posters/hainan26-asian-four-seasons-in-java-2026-poster.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "head-to-head-2026",
@@ -2408,7 +2577,11 @@
         "kind": "festival",
         "checked": "2026-11-24"
       },
-      "poster": "posters/hainan26-asian-head-to-head-2026-poster.jpg"
+      "poster": "posters/hainan26-asian-head-to-head-2026-poster.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "master-rezwan-shahriar-sumit-2026",
@@ -2483,6 +2656,10 @@
       "poster": "posters/hainan26-asian-master-rezwan-shahriar-sumit-2026-poster.jpg",
       "screeningNotes": {
         "12/9-10:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2549,7 +2726,14 @@
         "kind": "festival",
         "checked": "2026-11-24"
       },
-      "poster": "posters/hainan26-asian-the-remotes-2026-poster.jpg"
+      "poster": "posters/hainan26-asian-the-remotes-2026-poster.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "water-of-the-sea-2026",
@@ -2616,6 +2800,10 @@
       },
       "screeningNotes": {
         "12/6-10:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2686,6 +2874,10 @@
       "poster": "posters/hainan26-asian-whispers-in-may-2026-poster.jpg",
       "screeningNotes": {
         "12/10-15:00-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -2762,7 +2954,14 @@
         "checked": "2026-11-25"
       },
       "dirLife": "中国",
-      "posterNote": "导演作品档案 · 单片海报"
+      "posterNote": "导演作品档案 · 单片海报",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "9-temples-to-heaven-2026",
@@ -2847,7 +3046,11 @@
           "url": "posters/hainan26-asian-9-temples-to-heaven-2026-english-poster.jpg",
           "label": "英文海报"
         }
-      ]
+      ],
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-038",
@@ -2933,6 +3136,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -3011,7 +3221,14 @@
         "法国名导塞德里克·康历经多年田野调查打造的写实群像力作，以法国公立医院专收15至18岁青少年的精神科病房为蓝本，令人联想到《墙壁之间》的震撼临场感。",
         "兼具近乎纪录片式的冷静观察与深沉人道关怀，拒绝廉价的道德裁断，直面现代社会医疗机制对边缘青少年的支持与无形压抑。",
         "一众新生代演员奉上浑然天成的群戏演出，潜力新星玛路·克比锡更凭借极具穿透力的表演一举夺得威尼斯国际电影节马斯楚安尼最佳新演员奖。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.43:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-015",
@@ -3087,7 +3304,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1957– · 波兰"
+      "dirLife": "1957– · 波兰",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-045",
@@ -3161,7 +3382,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1960– · 韩国"
+      "dirLife": "1960– · 韩国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-006",
@@ -3246,7 +3474,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1958– · 法国"
+      "dirLife": "1958– · 法国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gh63-116",
@@ -3325,7 +3560,14 @@
         "长期游走于纪录与剧情边界的奥地利黄金双人组蒂扎·科维与雷纳·弗里梅尔最新力作，继《亲亲小不点》《薇拉》后再度以非职业真实主角构筑动人银幕肖像。",
         "邀请奥地利传奇布鲁斯音乐人艾尔·库克（Al Cook）亲自“重演”自己面临老宅拆迁的日常，举手投足满是类比时代与纸本年代的独特气味。",
         "全片以珍贵的16毫米胶片拍摄，将考里斯马基式的冷面诙谐与深沉时光感熔于一炉，把一次漫长搬家拍成献给旧时代与音乐灵魂的温柔安魂曲。"
-      ]
+      ],
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-064",
@@ -3411,7 +3653,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1984– · 新加坡"
+      "dirLife": "1984– · 新加坡",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "a-good-little-soldier-2026",
@@ -3487,7 +3736,14 @@
         "kind": "festival",
         "checked": "2026-11-25"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BODViYzVkNDItMWY2Ni00ODdlLTlkZmQtNzRjODU2NzU4YTljXkEyXkFqcGc@._V1_.jpg"
+      "poster": "https://m.media-amazon.com/images/M/MV5BODViYzVkNDItMWY2Ni00ODdlLTlkZmQtNzRjODU2NzU4YTljXkEyXkFqcGc@._V1_.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "back-to-buenos-aires-2026",
@@ -3566,7 +3822,14 @@
         "kind": "festival",
         "checked": "2026-11-25"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BNTJlZWRkNGQtYjExNi00ZDI3LWJiNmEtNWViMzQ4ZGRlZGRkXkEyXkFqcGc@._V1_.jpg"
+      "poster": "https://m.media-amazon.com/images/M/MV5BNTJlZWRkNGQtYjExNi00ZDI3LWJiNmEtNWViMzQ4ZGRlZGRkXkEyXkFqcGc@._V1_.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "one-minute-to-midnight-2026",
@@ -3642,7 +3905,14 @@
         "kind": "festival",
         "checked": "2026-11-25"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BM2Q3N2I0YmEtYjM5ZC00ZDgyLTg1NGYtY2JjMTRjYmVkOWVmXkEyXkFqcGc@._V1_.jpg"
+      "poster": "https://m.media-amazon.com/images/M/MV5BM2Q3N2I0YmEtYjM5ZC00ZDgyLTg1NGYtY2JjMTRjYmVkOWVmXkEyXkFqcGc@._V1_.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "variations-on-a-theme-2026",
@@ -3721,6 +3991,10 @@
       "poster": "https://m.media-amazon.com/images/M/MV5BNDViYmQ0ZTUtNjJiMS00Y2YyLWFkOGQtOGMyYTBlMWJlM2VlXkEyXkFqcGc@._V1_.jpg",
       "screeningNotes": {
         "12/8-12:00-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -3804,6 +4078,13 @@
       "version": "4K修复",
       "screeningNotes": {
         "12/10-19:30-hn-1x-mangrove-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -3880,6 +4161,13 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-11-26"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -3960,7 +4248,14 @@
         "kind": "theatrical",
         "checked": "2026-11-26"
       },
-      "version": "4K修复"
+      "version": "4K修复",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "full-alert-1997",
@@ -4041,7 +4336,14 @@
         "kind": "theatrical",
         "checked": "2026-11-26"
       },
-      "version": "2K修复"
+      "version": "2K修复",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "shanghai-blues-1984",
@@ -4122,7 +4424,14 @@
         "kind": "theatrical",
         "checked": "2026-11-26"
       },
-      "version": "4K重制"
+      "version": "4K重制",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "days-of-being-wild-1990",
@@ -4202,7 +4511,14 @@
         "kind": "theatrical",
         "checked": "2026-11-26"
       },
-      "version": "4K修复"
+      "version": "4K修复",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "love-at-sea-1963",
@@ -4283,6 +4599,10 @@
         "festivalEn": "Locarno Film Festival",
         "kind": "festival",
         "checked": "2026-11-27"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4361,6 +4681,13 @@
         "festivalEn": "Bergamo Film Festival",
         "kind": "festival",
         "checked": "2026-11-27"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4438,6 +4765,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-27"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4525,6 +4859,13 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-27"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -4601,7 +4942,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/alexandria-new-york-2004.jpg"
+      "poster": "posters/alexandria-new-york-2004.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "cairo-station-1958",
@@ -4683,7 +5031,14 @@
         "kind": "theatrical",
         "checked": "2026-11-28"
       },
-      "poster": "posters/cairo-station-1958.jpg"
+      "poster": "posters/cairo-station-1958.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "destiny-1997",
@@ -4766,7 +5121,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/destiny-1997.jpg"
+      "poster": "posters/destiny-1997.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "hand-of-justice-2026",
@@ -4849,6 +5211,10 @@
       "poster": "posters/hand-of-justice-2026.jpg",
       "screeningNotes": {
         "12/8-13:30-hn-1x-mangrove-hall-1": "映后活动 · 塞尔维亚特别展映活动（映前、映后均有活动，以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -4926,7 +5292,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/how-come-its-all-green-out-here-2025.jpg"
+      "poster": "posters/how-come-its-all-green-out-here-2025.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-home-resort-2026",
@@ -5000,7 +5373,14 @@
         "kind": "theatrical",
         "checked": "2026-11-28"
       },
-      "poster": "posters/the-home-resort-2026.jpg"
+      "poster": "posters/the-home-resort-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "wind-talk-to-me-2025",
@@ -5079,7 +5459,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/wind-talk-to-me-2025.jpg"
+      "poster": "posters/wind-talk-to-me-2025.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "exile-s-tales-from-an-island-2026",
@@ -5147,7 +5534,11 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/exile-s-tales-from-an-island-2026.jpg"
+      "poster": "posters/exile-s-tales-from-an-island-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "kyuka-before-summers-end-2024",
@@ -5223,7 +5614,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/kyuka-before-summers-end-2024.jpg"
+      "poster": "posters/kyuka-before-summers-end-2024.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "the-way-elsewhere-2026",
@@ -5294,6 +5692,13 @@
       "poster": "posters/the-way-elsewhere-2026.jpg",
       "screeningNotes": {
         "12/11-19:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5372,6 +5777,10 @@
       "poster": "posters/north-an-epic-journey-of-friendship-2025.jpg",
       "screeningNotes": {
         "12/11-18:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -5453,7 +5862,14 @@
         "kind": "theatrical",
         "checked": "2026-11-28"
       },
-      "poster": "posters/titina-2022.jpg"
+      "poster": "posters/titina-2022.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "hn26-norway-animated-shorts",
@@ -5608,6 +6024,11 @@
       },
       "screeningNotes": {
         "12/11-16:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
       }
     },
     {
@@ -5684,7 +6105,11 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/the-fox-king-2025.jpg"
+      "poster": "posters/the-fox-king-2025.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "white-building-2021",
@@ -5763,7 +6188,14 @@
         "kind": "festival",
         "checked": "2026-11-28"
       },
-      "poster": "posters/white-building-2021.jpg"
+      "poster": "posters/white-building-2021.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "extra-geography-2026",
@@ -5844,7 +6276,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/extra-geography-2026.jpg"
+      "poster": "posters/extra-geography-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "forever-your-maternal-animal-2026",
@@ -5920,7 +6359,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/forever-your-maternal-animal-2026.jpg"
+      "poster": "posters/forever-your-maternal-animal-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "i-built-a-rocket-imagining-your-arrival-2026",
@@ -6001,7 +6444,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/i-built-a-rocket-imagining-your-arrival-2026.jpg"
+      "poster": "posters/i-built-a-rocket-imagining-your-arrival-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "shana-2026",
@@ -6077,7 +6527,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/shana-2026.jpg"
+      "poster": "posters/shana-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "small-talk-2026",
@@ -6151,7 +6608,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/small-talk-2026.jpg"
+      "poster": "posters/small-talk-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "everybody-digs-bill-evans-2026",
@@ -6233,7 +6694,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/everybody-digs-bill-evans-2026.jpg"
+      "poster": "posters/everybody-digs-bill-evans-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "providence-and-the-guitar-2026",
@@ -6310,7 +6775,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/providence-and-the-guitar-2026.jpg"
+      "poster": "posters/providence-and-the-guitar-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "rider-2026",
@@ -6387,7 +6856,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/rider-2026.jpg"
+      "poster": "posters/rider-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "rock-weed-and-wheels-2025",
@@ -6468,7 +6941,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/rock-weed-and-wheels-2025.jpg"
+      "poster": "posters/rock-weed-and-wheels-2025.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "the-moment-2026",
@@ -6549,7 +7026,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/the-moment-2026.jpg"
+      "poster": "posters/the-moment-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "still-standing-still-stuffed-2026",
@@ -6626,7 +7110,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/still-standing-still-stuffed-2026.jpg"
+      "poster": "posters/still-standing-still-stuffed-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "american-dollhouse-2026",
@@ -6701,7 +7189,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/american-dollhouse-2026.jpg"
+      "poster": "posters/american-dollhouse-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "imposters-2026",
@@ -6779,7 +7271,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/imposters-2026.jpg"
+      "poster": "posters/imposters-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "silenced-nights-2026",
@@ -6855,7 +7351,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/silenced-nights-2026.jpg"
+      "poster": "posters/silenced-nights-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "snapshot-2026",
@@ -6932,7 +7432,16 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/snapshot-2026.jpg"
+      "poster": "posters/snapshot-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.00:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "全片采用1:1圆形针孔相机构图",
+        "noteEn": "Shot entirely in a 1:1 circular pinhole-camera framing"
+      }
     },
     {
       "id": "crocodile-2026",
@@ -7009,7 +7518,11 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/crocodile-2026.jpg"
+      "poster": "posters/crocodile-2026.jpg",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "the-peril-at-pincer-point-2026",
@@ -7088,7 +7601,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/the-peril-at-pincer-point-2026.jpg"
+      "poster": "posters/the-peril-at-pincer-point-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "this-is-not-a-french-film-2026",
@@ -7158,7 +7678,14 @@
         "kind": "festival",
         "checked": "2026-11-29"
       },
-      "poster": "posters/this-is-not-a-french-film-2026.jpg"
+      "poster": "posters/this-is-not-a-french-film-2026.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "hn26-god-skin",
@@ -7211,6 +7738,10 @@
         "festival": null,
         "festivalEn": null,
         "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -7261,6 +7792,10 @@
       },
       "screeningNotes": {
         "12/12-13:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -7327,6 +7862,10 @@
         "festivalEn": null,
         "kind": "theatrical",
         "checked": "2026-11-30"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     }
   ],

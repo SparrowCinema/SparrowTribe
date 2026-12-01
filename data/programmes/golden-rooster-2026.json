@@ -99,7 +99,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1987– · 卢旺达"
+      "dirLife": "1987– · 卢旺达",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-002",
@@ -179,7 +186,11 @@
         "checked": "2026-11-07"
       },
       "dirLife": "1962– · 中国香港",
-      "release": "档期待定"
+      "release": "档期待定",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-003",
@@ -259,7 +270,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1988– · 中国"
+      "dirLife": "1988– · 中国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "linka-linka",
@@ -346,6 +364,10 @@
         "festivalEn": "Tokyo International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
       }
     },
     {
@@ -424,7 +446,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "智利"
+      "dirLife": "智利",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-006",
@@ -520,7 +546,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1958– · 法国"
+      "dirLife": "1958– · 法国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-007",
@@ -615,7 +648,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1977– · 罗马尼亚"
+      "dirLife": "1977– · 罗马尼亚",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-008",
@@ -693,7 +733,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "美国（韩裔）"
+      "dirLife": "美国（韩裔）",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-009",
@@ -775,7 +822,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1979– · 法国"
+      "dirLife": "1979– · 法国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-010",
@@ -872,7 +926,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "新加坡"
+      "dirLife": "新加坡",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-011",
@@ -974,7 +1032,14 @@
         "checked": "2026-11-07"
       },
       "dirLife": "新加坡",
-      "posterUrl": "https://sparrowcinema.org/posters/hainan26-asian-gr26-011-poster.jpg"
+      "posterUrl": "https://sparrowcinema.org/posters/hainan26-asian-gr26-011-poster.jpg",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-012",
@@ -1051,7 +1116,11 @@
         "kind": "unknown",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国台湾"
+      "dirLife": "中国台湾",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-013",
@@ -1139,7 +1208,14 @@
         "checked": "2026-11-25"
       },
       "dirLife": "中国",
-      "posterNote": "导演作品档案 · 单片海报"
+      "posterNote": "导演作品档案 · 单片海报",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-014",
@@ -1224,7 +1300,11 @@
         "kind": "unknown",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-015",
@@ -1308,7 +1388,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1957– · 波兰"
+      "dirLife": "1957– · 波兰",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-016",
@@ -1392,7 +1476,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-017",
@@ -1477,7 +1565,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-018",
@@ -1558,6 +1650,13 @@
       "dirLife": "中国",
       "screeningNotes": {
         "11/22-10:00-jx-jygh-helecheng-hall-5": "映后活动 · 映后交流约30分钟 · 产业放映 · 不对外展映 · 不对外售票"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -1634,7 +1733,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-020",
@@ -1720,7 +1823,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-021",
@@ -1807,7 +1914,14 @@
         "checked": "2026-11-25"
       },
       "dirLife": "1984– · 中国",
-      "posterNote": "戛纳影评人周入围海报"
+      "posterNote": "戛纳影评人周入围海报",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-022",
@@ -1885,7 +1999,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "法国"
+      "dirLife": "法国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-023",
@@ -2011,6 +2129,13 @@
       "screeningNotes": {
         "11/28-14:50-hz-mixc-yaao-hall-4": "内地点映",
         "11/29-14:50-hz-mixc-yaao-hall-4": "内地点映"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -2093,7 +2218,17 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1",
+          "1.85:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "M+ 2026年4K修复版按1981年香港公映导演原意以1.66:1画幅呈现；部分资料库另标注1.85:1。",
+        "noteEn": "The 2026 M+ 4K restoration presents the director's intended 1.66:1 ratio from the 1981 Hong Kong theatrical release; some database listings cite 1.85:1."
+      }
     },
     {
       "id": "gr26-025",
@@ -2174,7 +2309,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1983– · 奥地利"
+      "dirLife": "1983– · 奥地利",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-026",
@@ -2259,7 +2401,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "90后 · 中国"
+      "dirLife": "90后 · 中国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-027",
@@ -2343,7 +2492,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-028",
@@ -2425,7 +2578,11 @@
         "kind": "unknown",
         "checked": "2026-11-07"
       },
-      "dirLife": "1962– · 中国 / 英国"
+      "dirLife": "1962– · 中国 / 英国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-029",
@@ -2505,7 +2662,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-030",
@@ -2585,7 +2746,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-031",
@@ -2670,7 +2838,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "95后 · 中国"
+      "dirLife": "95后 · 中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-032",
@@ -2757,7 +2929,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国台湾"
+      "dirLife": "中国台湾",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-033",
@@ -2837,7 +3013,15 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "马来西亚 · 在台湾创作"
+      "dirLife": "马来西亚 · 在台湾创作",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1",
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-034",
@@ -2918,7 +3102,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "阿根廷"
+      "dirLife": "阿根廷",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-035",
@@ -2997,7 +3185,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-036",
@@ -3092,7 +3287,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "新加坡"
+      "dirLife": "新加坡",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-037",
@@ -3172,7 +3371,11 @@
         "kind": "unknown",
         "checked": "2026-11-07"
       },
-      "dirLife": "Gen Z · 中国香港"
+      "dirLife": "Gen Z · 中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-038",
@@ -3269,6 +3472,13 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -3350,7 +3560,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1945– · 中国香港"
+      "dirLife": "1945– · 中国香港",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-040",
@@ -3426,7 +3643,11 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-041",
@@ -3519,7 +3740,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-042",
@@ -3613,7 +3838,11 @@
         "kind": "festival",
         "checked": "2026-11-25"
       },
-      "dirLife": "马来西亚"
+      "dirLife": "马来西亚",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-043",
@@ -3700,7 +3929,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-044",
@@ -3780,7 +4013,11 @@
         "kind": "unknown",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-045",
@@ -3862,7 +4099,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1960– · 韩国"
+      "dirLife": "1960– · 韩国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-046",
@@ -3960,7 +4204,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-047",
@@ -4042,7 +4290,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国香港"
+      "dirLife": "中国香港",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-048",
@@ -4120,7 +4372,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "德国"
+      "dirLife": "德国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-049",
@@ -4200,7 +4459,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1950– · 中国香港"
+      "dirLife": "1950– · 中国香港",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-050",
@@ -4277,7 +4543,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1960– · 挪威"
+      "dirLife": "1960– · 挪威",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-051",
@@ -4355,7 +4625,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1982– · 墨西哥"
+      "dirLife": "1982– · 墨西哥",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-052",
@@ -4451,7 +4725,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1974– · 法国"
+      "dirLife": "1974– · 法国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-053",
@@ -4529,7 +4807,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "匈牙利"
+      "dirLife": "匈牙利",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-054",
@@ -4618,7 +4903,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1958– · 美国"
+      "dirLife": "1958– · 美国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-055",
@@ -4708,7 +5000,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1954– · 1957– · 美国"
+      "dirLife": "1954– · 1957– · 美国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-056",
@@ -4793,7 +5092,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1964– · 俄罗斯"
+      "dirLife": "1964– · 俄罗斯",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-057",
@@ -4874,7 +5180,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1983– · 智利"
+      "dirLife": "1983– · 智利",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-058",
@@ -4973,7 +5286,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1947– · 中国台湾"
+      "dirLife": "1947– · 中国台湾",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-059",
@@ -5051,6 +5371,13 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -5132,7 +5459,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "保加利亚"
+      "dirLife": "保加利亚",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-061",
@@ -5208,7 +5539,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1950– · 中国台湾"
+      "dirLife": "1950– · 中国台湾",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-062",
@@ -5287,7 +5625,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1945– · 中国香港"
+      "dirLife": "1945– · 中国香港",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-063",
@@ -5379,7 +5724,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1937– · 英国"
+      "dirLife": "1937– · 英国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-064",
@@ -5478,7 +5830,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1984– · 新加坡"
+      "dirLife": "1984– · 新加坡",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-065",
@@ -5564,7 +5923,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "美国"
+      "dirLife": "美国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-066",
@@ -5648,7 +6014,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1895—1966 · 美国"
+      "dirLife": "1895—1966 · 美国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-067",
@@ -5729,7 +6102,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "印度尼西亚"
+      "dirLife": "印度尼西亚",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-068",
@@ -5808,7 +6188,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1990– · 吉尔吉斯斯坦"
+      "dirLife": "1990– · 吉尔吉斯斯坦",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-069",
@@ -5888,7 +6272,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1997– · 刚果（金）"
+      "dirLife": "1997– · 刚果（金）",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-070",
@@ -5970,7 +6361,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1906—1976 · 意大利"
+      "dirLife": "1906—1976 · 意大利",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-071",
@@ -6060,7 +6458,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1975– · 罗马尼亚"
+      "dirLife": "1975– · 罗马尼亚",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-072",
@@ -6159,6 +6561,13 @@
       "dirLife": "1889—1949 · 美国",
       "screeningNotes": {
         "11/29-14:50-xm-gr26-1-hall-5": "加场 · 11月20日12:00开票"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6239,7 +6648,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "万籁鸣 1900—1997 · 万古蟾 1900—1995 · 中国"
+      "dirLife": "万籁鸣 1900—1997 · 万古蟾 1900—1995 · 中国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.37:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-074",
@@ -6321,7 +6737,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1943– · 英国"
+      "dirLife": "1943– · 英国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-075",
@@ -6399,7 +6822,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1989– · 巴勒斯坦"
+      "dirLife": "1989– · 巴勒斯坦",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-076",
@@ -6475,7 +6905,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1976– · 法国"
+      "dirLife": "1976– · 法国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-077",
@@ -6568,7 +7005,14 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "1970– · 英国"
+      "dirLife": "1970– · 英国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-078",
@@ -6646,7 +7090,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1980– · 匈牙利"
+      "dirLife": "1980– · 匈牙利",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-079",
@@ -6724,7 +7172,14 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "1939– · 德国"
+      "dirLife": "1939– · 德国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.50:1"
+        ],
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "gr26-080",
@@ -6801,6 +7256,13 @@
         "festivalEn": "Cannes Directors’ Fortnight",
         "kind": "festival",
         "checked": "2026-11-07"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-01"
       }
     },
     {
@@ -6878,7 +7340,11 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "中国"
+      "dirLife": "中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     },
     {
       "id": "gr26-082",
@@ -6958,7 +7424,17 @@
         "kind": "theatrical",
         "checked": "2026-11-07"
       },
-      "dirLife": "王树忱 · 严定宪 · 徐景达（阿达）· 中国"
+      "dirLife": "王树忱 · 严定宪 · 徐景达（阿达）· 中国",
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.35:1",
+          "2.39:1"
+        ],
+        "checked": "2026-12-01",
+        "note": "1979年原版为中国首部宽银幕动画长片（2.35:1），2K修复版及蓝光以2.39:1画幅呈现。",
+        "noteEn": "Originally released in 1979 as China's first anamorphic widescreen animated feature in 2.35:1; the 2K restoration DCP and Blu-ray are presented in 2.39:1."
+      }
     },
     {
       "id": "gr26-083",
@@ -7026,7 +7502,11 @@
         "kind": "festival",
         "checked": "2026-11-07"
       },
-      "dirLife": "孙立军 · 冯亚兵 · 中国"
+      "dirLife": "孙立军 · 冯亚兵 · 中国",
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
     }
   ],
   "shows": [

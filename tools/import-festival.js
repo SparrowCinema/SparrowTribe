@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const Eco = require('../shared/ecosystem.js');
+const Aspect = require('../shared/aspect-ratio.js');
 const Adapters = require('./adapters/index.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -144,6 +145,7 @@ function normalizeRowsFromTable(rows) {
   const iImdb = pick(['imdb', 'imdb id', 'imdb_id']);
   const iDb = pick(['豆瓣', 'douban', 'douban id']);
   const iLb = pick(['letterboxd', 'lb', 'letterboxd uri']);
+  const iAr = pick(['画幅', '画幅比', 'aspect ratio', 'aspectratio', 'ratio']);
   const iSyn = pick(['简介', '剧情简介', 'synopsis', 'syn', 'description']);
 
   const out = [];
@@ -171,6 +173,7 @@ function normalizeRowsFromTable(rows) {
       imdb: g(iImdb),
       douban: g(iDb),
       lb: g(iLb),
+      aspectRatio: g(iAr),
       synopsis: g(iSyn)
     });
   }
@@ -325,7 +328,16 @@ function ingest(options) {
         highlights: [],
         honors: [],
         warnings: [],
-        gifts: []
+        gifts: [],
+        aspectRatio: (matched && matched.aspectRatio)
+          ? JSON.parse(JSON.stringify(matched.aspectRatio))
+          : (() => {
+              const parsed = String(rec.aspectRatio || '').split(/[\/,，;；|\s]+/).map(Aspect.normalizeRatio).filter(Boolean);
+              const uniq = [...new Set(parsed)];
+              return uniq.length
+                ? { status: 'verified', ratios: uniq, checked: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) }
+                : Aspect.pending();
+            })()
       };
       if (imdb || douban || lb) {
         filmObj.links = {};
@@ -346,6 +358,7 @@ function ingest(options) {
       if (!filmObj.min) miss.push('min');
       if (!filmObj.y) miss.push('y');
       if (!filmObj.syn) miss.push('syn');
+      if (!filmObj.aspectRatio || filmObj.aspectRatio.status === 'pending') miss.push('aspectRatio');
       if (miss.length) diagnostics.missingFields.push({ filmId, title: rec.title, missing: miss });
     }
 
@@ -512,6 +525,13 @@ Options:
         execFileSync(process.execPath, [path.join(__dirname, 'assign-sids.js')], { stdio: 'inherit' });
       } catch (e) {
         console.warn('Note: add programme entry to data/catalog.json before running assign-sids.js');
+      }
+      if (!args['no-fetch-aspect']) {
+        try {
+          execFileSync(process.execPath, [path.join(__dirname, 'fetch-aspect-ratios.js'), '--programme', args.id, '--apply'], { stdio: 'inherit' });
+        } catch (e) {
+          console.warn('Note: automatic aspect-ratio lookup skipped:', e && e.message);
+        }
       }
     }
 

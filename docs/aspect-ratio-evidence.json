@@ -1,0 +1,2632 @@
+{
+  "checked": "2026-12-01",
+  "note": "Internal verification evidence for film aspectRatio fields. Public UI does not display source URLs.",
+  "verifiedRecords": {
+    "wild-strawberries": {
+      "cn": "野草莓",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Wild-Strawberries-Blu-ray/68383/"
+      ]
+    },
+    "dogville": {
+      "cn": "狗镇",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dogville-Blu-ray/399414/"
+      ]
+    },
+    "sirat": {
+      "cn": "接近终点",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.rottentomatoes.com/m/sirat",
+        "https://andersonvision.com/sirat-2025-altitude-uk-4k-uhd-review/"
+      ]
+    },
+    "swordsman": {
+      "cn": "笑傲江湖",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Swordsman-Blu-ray/351566/"
+      ]
+    },
+    "leningrad-cowboys": {
+      "cn": "列宁格勒牛仔征美记",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Leningrad-Cowboys-Go-America-Blu-ray/133470/"
+      ]
+    },
+    "turin-horse": {
+      "cn": "都灵之马",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Turin-Horse-Blu-ray/47181/",
+        "http://cinemaguild.com/homevideo/pr_turin.htm"
+      ]
+    },
+    "a-better-tomorrow": {
+      "cn": "英雄本色",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/A-Better-Tomorrow-Blu-ray/109758/"
+      ]
+    },
+    "bullets-over-broadway": {
+      "cn": "子弹横飞百老汇",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Bullets-Over-Broadway-Blu-ray/283659/"
+      ]
+    },
+    "green-green-grass": {
+      "cn": "在那河畔青草青",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Green-Green-Grass-of-Home-Blu-ray/190157/"
+      ]
+    },
+    "blood-simple": {
+      "cn": "血迷宫",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Blood-Simple-Blu-ray/156433/"
+      ]
+    },
+    "spring-in-a-small-town": {
+      "cn": "小城之春",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Spring-in-a-Small-Town-DVD/151531/"
+      ]
+    },
+    "mon-oncle": {
+      "cn": "我的舅舅",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Mon-Oncle-Blu-ray/108755/"
+      ]
+    },
+    "where-is-the-friends-house": {
+      "cn": "何处是我朋友的家",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Where-Is-the-Friends-House-Blu-ray/207597/"
+      ]
+    },
+    "the-sacrifice": {
+      "cn": "牺牲",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Offret-and-Sacrificatio-DVD/336346/"
+      ]
+    },
+    "faces-places": {
+      "cn": "脸庞，村庄",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Visages-villages-Blu-ray/242265/"
+      ]
+    },
+    "john-wick": {
+      "cn": "疾速追杀",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/John-Wick-Blu-ray/113029/"
+      ]
+    },
+    "kill-bill-whole-bloody-affair": {
+      "cn": "杀死比尔：血色全传",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Kill-Bill-The-Whole-Bloody-Affair-4K-Blu-ray/413500/",
+        "https://viavision.com.au/products/kill-bill-the-whole-bloody-affair-4k"
+      ]
+    },
+    "the-odyssey": {
+      "cn": "奥德赛",
+      "ratios": [
+        "2.39:1",
+        "1.90:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.odysseymovie.ca/explore-formats/",
+        "https://mashable.com/entertainment/the-odyssey-returns-to-imax-phone"
+      ],
+      "note": "常规 2.39:1；数字 IMAX 1.90:1；IMAX 70mm 1.43:1",
+      "noteEn": "Standard 2.39:1; Digital IMAX 1.90:1; IMAX 70mm 1.43:1"
+    },
+    "dune-part-three": {
+      "cn": "沙丘3",
+      "ratios": [
+        "2.20:1",
+        "1.90:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dune-Part-Three-4K-Blu-ray/412632/",
+        "https://feverup.com/m/805060/en"
+      ],
+      "note": "常规 2.20:1；IMAX 1.90:1 / 部分场景 1.43:1",
+      "noteEn": "Standard 2.20:1; IMAX 1.90:1 / selected sequences 1.43:1"
+    },
+    "avengers-doomsday": {
+      "cn": "复仇者联盟5",
+      "ratios": [
+        "2.39:1",
+        "1.90:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.rottentomatoes.com/m/avengers_doomsday",
+        "https://post.smzdm.com/p/ak8o53me/"
+      ],
+      "note": "常规 2.39:1；IMAX 1.90:1",
+      "noteEn": "Standard 2.39:1; IMAX 1.90:1"
+    },
+    "we-live-in-time": {
+      "cn": "时间里的爱人",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/We-Live-in-Time-Blu-ray/378219/"
+      ]
+    },
+    "resident-evil": {
+      "cn": "生化危机：爆发夜",
+      "ratios": [
+        "2.39:1",
+        "1.90:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Resident-Evil-4K-Blu-ray/410982/"
+      ],
+      "note": "常规 2.39:1；IMAX 扩展 1.90:1",
+      "noteEn": "Standard 2.39:1; IMAX expanded 1.90:1"
+    },
+    "hunger-games-sunrise-on-the-reaping": {
+      "cn": "饥饿游戏：收获日出",
+      "ratios": [
+        "2.39:1",
+        "1.90:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Hunger-Games-Sunrise-on-the-Reaping-4K-Blu-ray/411906/"
+      ],
+      "note": "常规 2.39:1；IMAX 部分场景 1.90:1",
+      "noteEn": "Standard 2.39:1; selected IMAX sequences 1.90:1"
+    },
+    "legend-of-1900": {
+      "cn": "海上钢琴师",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Legend-of-1900-Blu-ray/19239/"
+      ]
+    },
+    "everest-the-other-side": {
+      "cn": "珠穆朗玛：云中彼岸",
+      "ratios": [
+        "1.85:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Everest-The-Other-Side/2140770/",
+        "https://feverup.com/m/805060/en"
+      ],
+      "note": "常规 1.85:1；IMAX Laser GT 1.43:1",
+      "noteEn": "Standard 1.85:1; IMAX Laser GT 1.43:1"
+    },
+    "swordsman-2": {
+      "cn": "笑傲江湖2：东方不败",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Swordsman-II-Blu-ray/404155/"
+      ]
+    },
+    "shawshank-redemption": {
+      "cn": "肖申克的救赎",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Shawshank-Redemption-Blu-ray/14689/"
+      ]
+    },
+    "spider-man-brand-new-day": {
+      "cn": "蜘蛛侠：崭新之日",
+      "ratios": [
+        "2.39:1",
+        "1.90:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Spider-Man-Brand-New-Day-4K-Blu-ray/409644/",
+        "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day"
+      ],
+      "note": "常规 2.39:1；IMAX 扩展 1.90:1",
+      "noteEn": "Standard 2.39:1; IMAX expanded 1.90:1"
+    },
+    "all-wishes-come-true": {
+      "cn": "八仙！",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/All-Wishes-Come-True/2145247/"
+      ]
+    },
+    "once-upon-a-time-in-the-middle-east": {
+      "cn": "欢迎来龙餐馆",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q140967593"
+      ]
+    },
+    "wall-e": {
+      "cn": "机器人总动员",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q104905",
+        "https://www.blu-ray.com/movies/WALL-E-4K-Blu-ray/260725/"
+      ]
+    },
+    "obsession": {
+      "cn": "痴迷",
+      "ratios": [
+        "1.50:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Obsession-Blu-ray/416240/"
+      ]
+    },
+    "triangle": {
+      "cn": "恐怖游轮",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Triangle-Blu-ray/7964/"
+      ]
+    },
+    "kung-fu-soccer": {
+      "cn": "功夫女足",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Kung-Fu-Soccer/2068742/"
+      ]
+    },
+    "three-kingdoms-luoyang": {
+      "cn": "三国第一部：争洛阳",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Three-Kingdoms-The-Beginning/2137279/"
+      ]
+    },
+    "toy-story-5": {
+      "cn": "玩具总动员5",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.framerated.co.uk/toy-story-5-2026/",
+        "https://www.cinemascomics.com/toy-story-5-steelbook-blu-ray/"
+      ]
+    },
+    "the-furious": {
+      "cn": "火遮眼",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Furious-Blu-ray/415380/"
+      ]
+    },
+    "memento": {
+      "cn": "记忆碎片",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Memento-Blu-ray/18419/"
+      ]
+    },
+    "papa": {
+      "cn": "爸爸",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Papa_(2024_film)"
+      ]
+    },
+    "pressure": {
+      "cn": "诺曼底72小时",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Pressure-Blu-ray/420849/"
+      ]
+    },
+    "disclosure-day": {
+      "cn": "揭秘日",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.universalpicturesathome.com/press-release/disclosure-day-fact-sheet",
+        "https://www.forbes.com/sites/bennyhareven/2026/05/28/whats-the-best-way-to-see-spielbergs-disclosure-day-in-the-cinema/"
+      ]
+    },
+    "the-backrooms": {
+      "cn": "后室",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Backrooms-Blu-ray/416791/"
+      ]
+    },
+    "project-hail-mary": {
+      "cn": "挽救计划",
+      "ratios": [
+        "2.39:1",
+        "2.00:1",
+        "1.90:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Project-Hail-Mary-4K-Blu-ray/398921/",
+        "https://en.wikipedia.org/wiki/Project_Hail_Mary_(film)"
+      ],
+      "note": "常规 2.39:1；70mm 2.00:1；IMAX 1.90:1 / 1.43:1",
+      "noteEn": "Standard 2.39:1; 70mm 2.00:1; IMAX 1.90:1 / 1.43:1"
+    },
+    "clayface": {
+      "cn": "泥面人",
+      "ratios": [
+        "2.76:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Clayface-4K-Blu-ray/410785/"
+      ]
+    },
+    "dune-2021": {
+      "cn": "沙丘",
+      "ratios": [
+        "2.39:1",
+        "1.90:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dune-4K-Blu-ray/294483/",
+        "https://en.wikipedia.org/wiki/Dune_(2021_film)"
+      ],
+      "note": "常规 2.39:1；IMAX 1.90:1 / 部分场景 1.43:1",
+      "noteEn": "Standard 2.39:1; IMAX 1.90:1 / selected sequences 1.43:1"
+    },
+    "dune-part-two": {
+      "cn": "沙丘2",
+      "ratios": [
+        "2.39:1",
+        "1.90:1",
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dune-Part-Two-4K-Blu-ray/352599/",
+        "https://en.wikipedia.org/wiki/Dune:_Part_Two"
+      ],
+      "note": "常规 2.39:1；IMAX 1.90:1 / 部分场景 1.43:1",
+      "noteEn": "Standard 2.39:1; IMAX 1.90:1 / selected sequences 1.43:1"
+    },
+    "twilight-2008": {
+      "cn": "暮光之城",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Twilight-Blu-ray/3771/"
+      ]
+    },
+    "josephine-2026": {
+      "cn": "目击者约瑟芬",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Josephine/2062429/"
+      ]
+    },
+    "twilight-new-moon-2009": {
+      "cn": "暮光之城2：新月",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Twilight-Saga-New-Moon-Blu-ray/9687/"
+      ]
+    },
+    "twilight-eclipse-2010": {
+      "cn": "暮光之城3：月食",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Twilight-Saga-Eclipse-Blu-ray/15822/"
+      ]
+    },
+    "twilight-breaking-dawn-part-1-2011": {
+      "cn": "暮光之城4：破晓（上）",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Twilight-Saga-Breaking-Dawn-Part-1-Blu-ray/33661/"
+      ]
+    },
+    "twilight-breaking-dawn-part-2-2012": {
+      "cn": "暮光之城4：破晓（下）",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Twilight-Saga-Breaking-Dawn-Part-2-Blu-ray/38284/"
+      ]
+    },
+    "narnia-the-magicians-nephew-2027": {
+      "cn": "纳尼亚传奇：魔法师的外甥",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Narnia-The-Magicians-Nephew/1940287/"
+      ]
+    },
+    "ice-age-boiling-point-2027": {
+      "cn": "冰川时代6：火山大冒险",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://iceage.fandom.com/wiki/Ice_Age:_Boiling_Point"
+      ]
+    },
+    "gr26-001": {
+      "cn": "神之子",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.advitamdistribution.com/films/benimana/"
+      ]
+    },
+    "gr26-003": {
+      "cn": "当瓶子转动时",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://m.douban.com/movie/review/17735658/"
+      ]
+    },
+    "gr26-006": {
+      "cn": "夏日红炎",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmsdulosange.com/film/les-roches-rouges/"
+      ]
+    },
+    "gr26-007": {
+      "cn": "女仆日记",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmfestivalcottbus.de/en/program/movies/the-diary-of-a-chambermaid"
+      ]
+    },
+    "gr26-008": {
+      "cn": "子",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://keithandthemovies.com/2026/02/02/sundance-review-zi-2026/",
+        "https://www.movierecsbylex.com/reviews/zi",
+        "https://loudandclearreviews.com/zi-kogonada-film-review/"
+      ]
+    },
+    "gr26-009": {
+      "cn": "钢铁男孩",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://ciclic.fr/sites/ciclic/files/2026-09/LE%20CORSET_DOSSIER%20DE%20PRESSE_def.pdf"
+      ]
+    },
+    "gr26-011": {
+      "cn": "泡泡糖女孩",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://theasiancut.com/interview/ang-geck-geck-priscilla-interview-ah-girl/",
+        "https://iffr.com/en/blog-interview-ang-geck-geck-priscilla",
+        "https://sgiff.com/film/ah-girl/"
+      ]
+    },
+    "gr26-013": {
+      "cn": "发现之旅",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bydongjie.com/media/tuoluo-zoom-in-zoom-out-interview/"
+      ]
+    },
+    "gr26-018": {
+      "cn": "寒夜灯柱",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://feng.ifeng.com/c/8wquslCJZKZ",
+        "https://www.caimanediciones.es/light-pillar-xu-zao-seminci-2026-punto-de-encuentro/"
+      ]
+    },
+    "gr26-021": {
+      "cn": "无名女孩",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://inter.pyramidefilms.com/pyramidefilms-international-catalogue/a-girl-unknown.html"
+      ]
+    },
+    "gr26-023": {
+      "cn": "悲惨世界",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://4k-ultra-hd.fr/film/les-miserables-4k"
+      ]
+    },
+    "gr26-024": {
+      "cn": "爱杀",
+      "ratios": [
+        "1.66:1",
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.mplus.org.hk/en/cinema/mplus-restored-festival-2026/love-massacre/",
+        "https://www.blu-ray.com/Love-Massacre/1493840/"
+      ],
+      "note": "M+ 2026年4K修复版按1981年香港公映导演原意以1.66:1画幅呈现；部分资料库另标注1.85:1。",
+      "noteEn": "The 2026 M+ 4K restoration presents the director's intended 1.66:1 ratio from the 1981 Hong Kong theatrical release; some database listings cite 1.85:1."
+    },
+    "gr26-025": {
+      "cn": "每时每刻",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bluray-disc.de/blu-ray-filme/211578-everytime_2026"
+      ]
+    },
+    "gr26-026": {
+      "cn": "语文的滋味",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmfreeway.com/YuWenDeZiWeiDianYingQuanPianHERFIRSTTASTEScreenerFORFESTIVAL"
+      ]
+    },
+    "gr26-030": {
+      "cn": "像我这样的爱情",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Someone-Like-Me/2065135/"
+      ]
+    },
+    "gr26-033": {
+      "cn": "人生海海",
+      "ratios": [
+        "1.85:1",
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/The-Waves-Will-Carry-Us/2065153/"
+      ]
+    },
+    "gr26-035": {
+      "cn": "入学许可",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://m.douban.com/movie/subject/36764640/"
+      ]
+    },
+    "gr26-038": {
+      "cn": "我们的救赎",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.niood.com/the-edit/a-man-of-his-time-2026-review",
+        "https://cinedweller.com/movie/notre-salut-la-critique-du-film/"
+      ]
+    },
+    "gr26-039": {
+      "cn": "太极张三丰",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Tai-Chi-Master-Blu-ray/10512/"
+      ]
+    },
+    "gr26-045": {
+      "cn": "无处安放我的双眼",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q140473557"
+      ]
+    },
+    "gr26-048": {
+      "cn": "林中绿洲",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.totem-films.com/wp-content/uploads/2026/07/OASIS_PRESSKIT_HD.pdf"
+      ]
+    },
+    "gr26-049": {
+      "cn": "金玉满堂",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Chinese-Feast-Blu-ray/282138/"
+      ]
+    },
+    "gr26-053": {
+      "cn": "匈牙利狂想曲",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Queen-Budapest-Blu-ray/417495/"
+      ]
+    },
+    "gr26-054": {
+      "cn": "剪刀手爱德华",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Edward-Scissorhands-Blu-ray/138575/"
+      ]
+    },
+    "gr26-055": {
+      "cn": "老无所依",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/No-Country-for-Old-Men-Blu-ray/370765/"
+      ]
+    },
+    "gr26-056": {
+      "cn": "回归",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/The-Return-DVD/15030/"
+      ]
+    },
+    "gr26-057": {
+      "cn": "冰释雪融",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmsdulosange.com/wp-content/uploads/sites/2/2026/04/Dpresse-The-Meltdown.pdf"
+      ]
+    },
+    "gr26-058": {
+      "cn": "南国再见，南国",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Goodbye-South-Goodbye-DVD/127936/",
+        "http://www.dvdbeaver.com/film/DVDCompare11/goodbye_south_goodbye.htm",
+        "https://shop.trigon-film.org/en/DVD/Goodbye_South%2C_Goodbye_-_Nanguo_zaijian%2C_nanguo"
+      ]
+    },
+    "gr26-059": {
+      "cn": "别人的东西",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmfestivalcottbus.de/en/program/movies/what-belongs-to-others"
+      ]
+    },
+    "gr26-061": {
+      "cn": "油麻菜籽",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Ah-Fei-Blu-ray/349712/"
+      ]
+    },
+    "gr26-062": {
+      "cn": "醉拳",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Drunken-Master-Blu-ray/170983/"
+      ]
+    },
+    "gr26-063": {
+      "cn": "银翼杀手（最终剪辑版）",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Blade-Runner-Blu-ray/65668/"
+      ]
+    },
+    "gr26-064": {
+      "cn": "我们不是陌生人",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.arpselection.com/film/une-famille-de-singapour/",
+        "https://fr.wikipedia.org/wiki/Une_famille_de_Singapour"
+      ]
+    },
+    "gr26-065": {
+      "cn": "月球时代白日梦",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Moonage-Daydream-Blu-ray/322523/"
+      ]
+    },
+    "gr26-066": {
+      "cn": "将军号",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-General-Blu-ray/6859/"
+      ]
+    },
+    "gr26-067": {
+      "cn": "囚魂之地",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Ghost-in-the-Cell-4K-Blu-ray/421496/"
+      ]
+    },
+    "gr26-069": {
+      "cn": "刚果男孩",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://jour2fete.com/film/congo-boy/"
+      ]
+    },
+    "gr26-070": {
+      "cn": "无辜",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Innocent-Blu-ray/424132/"
+      ]
+    },
+    "gr26-072": {
+      "cn": "乱世佳人",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Gone-with-the-Wind-Blu-ray/8473/"
+      ]
+    },
+    "gr26-073": {
+      "cn": "铁扇公主",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Princess-Iron-Fan-DVD/292326/"
+      ]
+    },
+    "gr26-074": {
+      "cn": "温柔以待",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.arpselection.com/film/tender-loving-care-avec-tendresse-et-amour/"
+      ]
+    },
+    "gr26-075": {
+      "cn": "围城纪事",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.nrmagazine.com/cinema/titles/335610/chroniques-des-annees-de-siege"
+      ]
+    },
+    "gr26-076": {
+      "cn": "杰出的无名氏",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Ni_vue,_ni_connue_(film)"
+      ]
+    },
+    "gr26-077": {
+      "cn": "盗梦空间",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://shotonwhat.com/inception-2010"
+      ]
+    },
+    "gr26-079": {
+      "cn": "客乡",
+      "ratios": [
+        "1.50:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.vantagefilm.com/en/news/a-century-of-german-history-on-the-big-screen-12454",
+        "https://bluray-disc.de/blu-ray-filme/210636-heimsuchung_eine_jahrhundertgeschichte"
+      ]
+    },
+    "gr26-080": {
+      "cn": "浓情卡门",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://kinoteka.si/projekcija/viva-carmen/"
+      ]
+    },
+    "gr26-082": {
+      "cn": "哪吒闹海",
+      "ratios": [
+        "2.35:1",
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Nezha-Conquers-the-Dragon-King-Blu-ray/362850/",
+        "http://diskinomedia.com/news1/shownews.php?id=170",
+        "https://www.sina.cn/news/detail/5139436674748286.html"
+      ],
+      "note": "1979年原版为中国首部宽银幕动画长片（2.35:1），2K修复版及蓝光以2.39:1画幅呈现。",
+      "noteEn": "Originally released in 1979 as China's first anamorphic widescreen animated feature in 2.35:1; the 2K restoration DCP and Blu-ray are presented in 2.39:1."
+    },
+    "amrum": {
+      "cn": "阿姆鲁姆",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Amrum-Blu-ray/398658/"
+      ]
+    },
+    "dry-leaf": {
+      "cn": "落叶球",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dry-Leaf-Blu-ray/415366/"
+      ]
+    },
+    "miroirs-no-3": {
+      "cn": "镜的第三乐章",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Miroirs-No-3-Blu-ray/400672/"
+      ]
+    },
+    "oh-this-unspeakable-void": {
+      "cn": "心隙",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.rottentomatoes.com/m/oh_this_unspeakable_void"
+      ]
+    },
+    "shame-and-money": {
+      "cn": "羞耻与金钱",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bsf.si/en/movie/shame-and-money/"
+      ]
+    },
+    "gh63-003": {
+      "cn": "死亡赌局",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.homemovie.com.tw/Movie/Content/e0282228-bfef-40c1-b332-034b552bf06c?sub=b142db13-ff39-4ab4-bac9-700cb5a7c6cd"
+      ]
+    },
+    "gh63-004": {
+      "cn": "女孩",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Girl-Blu-ray/406311/"
+      ]
+    },
+    "gh63-006": {
+      "cn": "我们不是什么",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Were-Nothing-at-All/2065134/"
+      ]
+    },
+    "gh63-015": {
+      "cn": "阳光女子合唱团",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Sunshine-Womens-Choir-Blu-ray/425693/"
+      ]
+    },
+    "gh63-050": {
+      "cn": "完美家庭风暴",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Fjord-Blu-ray/422373/"
+      ]
+    },
+    "gh63-051": {
+      "cn": "野马九号",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q133341572"
+      ]
+    },
+    "gh63-053": {
+      "cn": "克里姆林宫的巫师",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Wizard-of-the-Kremlin-Blu-ray/413604/"
+      ]
+    },
+    "gh63-055": {
+      "cn": "亲密怪物",
+      "ratios": [
+        "2.20:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bluray-disc.de/blu-ray-filme/211100-gentle_monster_2026"
+      ]
+    },
+    "gh63-061": {
+      "cn": "爱的对峙",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q132240260"
+      ]
+    },
+    "gh63-062": {
+      "cn": "蝴蝶果酱的滋味",
+      "ratios": [
+        "2.20:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmfestivalcottbus.de/en/program/movies/butterfly-jam",
+        "https://www.gawby.com/en/movies/7926150"
+      ]
+    },
+    "gh63-063": {
+      "cn": "爱到舞春",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://moviezyng.com/products/ha-chan-shake-your-booty"
+      ]
+    },
+    "gh63-066": {
+      "cn": "崩塌之家",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.thejokersfilms.com/films/falling-house/"
+      ]
+    },
+    "gh63-068": {
+      "cn": "革命练习曲",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.thepartysales.com/wp-content/uploads/2026/04/REHEARSALS_PRESSKIT_V3.pdf"
+      ]
+    },
+    "gh63-071": {
+      "cn": "当恋爱显化时",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bluray-disc.de/blu-ray-us-importe/212947-wishful_thinking_2026_bluray_digital_copy_region_a_us_import_ohne_dt_ton"
+      ]
+    },
+    "gh63-075": {
+      "cn": "亲爱的不速之客",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.levelk.dk/films/the-guest-12361"
+      ]
+    },
+    "gh63-078": {
+      "cn": "腥红女爵",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Die-Blutgrafin-Blu-ray/424104/"
+      ]
+    },
+    "gh63-079": {
+      "cn": "梦回险路",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.videobuster.de/dvd-bluray-verleih/1228652/das-getraeumte-abenteuer"
+      ]
+    },
+    "gh63-082": {
+      "cn": "人间坏格",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Le_Vertige_(film,_2026)"
+      ]
+    },
+    "gh63-084": {
+      "cn": "燃烧幻梦",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://13littlepictures.com/The-Burning-Giants-1"
+      ]
+    },
+    "gh63-086": {
+      "cn": "果树下的恋爱梦",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://d1film.com/en/films/fruit-gathering/",
+        "https://shows.acast.com/stream-close-up/episodes/director-aung-phyoe-producer-thaiddhi-fruit-gathering"
+      ]
+    },
+    "gh63-087": {
+      "cn": "菲律宾女孩",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://film5000.com/2026/filipinana/19944"
+      ]
+    },
+    "gh63-091": {
+      "cn": "当风吹来奈义町",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://starsands.com/works/%E3%83%8A%E3%82%AE%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC/",
+        "https://natalie.mu/eiga/news/662545"
+      ]
+    },
+    "gh63-092": {
+      "cn": "尼尔森先生，你杀过人吗？",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://kinofilms.jp/movies/nelsonsan/"
+      ]
+    },
+    "gh63-093": {
+      "cn": "无人知晓的孩子们",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=102970"
+      ]
+    },
+    "gh63-095": {
+      "cn": "富士子不能输",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=102759"
+      ]
+    },
+    "gh63-096": {
+      "cn": "无用之人",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=101285"
+      ]
+    },
+    "gh63-098": {
+      "cn": "暗影天使",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "http://sp.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=102710"
+      ]
+    },
+    "gh63-099": {
+      "cn": "首尔守护者",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.chineseshadows.com/the-seoul-guardians"
+      ]
+    },
+    "gh63-100": {
+      "cn": "检察追缉令",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://shop.plaionpictures.com/staatsschutz-blu-ray"
+      ]
+    },
+    "gh63-101": {
+      "cn": "破碎十七",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.berlinale.de/en/press/press-material/presskit-download-action.html?file=Perspectives/Alle_Filme/202615475_en_1_17_PRESSKIT.pdf"
+      ]
+    },
+    "gh63-102": {
+      "cn": "无处安放的青春",
+      "ratios": [
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "http://www.kinoscript.com/15-18-cedric-kahn-1-2/"
+      ]
+    },
+    "gh63-103": {
+      "cn": "生命中最美好的夏令营",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Sunny-Dancer-Blu-ray/418542/"
+      ]
+    },
+    "gh63-104": {
+      "cn": "池畔的夏日忧伤",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.alphaviolet.com/film/chicas-tristes/"
+      ]
+    },
+    "gh63-108": {
+      "cn": "以你的记忆审判我",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.filmportal.de/film/der-heimatlose_507deec62dd44a7eac23674013710a23"
+      ]
+    },
+    "gh63-109": {
+      "cn": "纽约同志情与欲",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/The_Man_I_Love_(film)"
+      ]
+    },
+    "gh63-110": {
+      "cn": "男优阿虎",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://asianmoviepulse.com/2025/08/anshul-chauhans-new-film-tiger/"
+      ]
+    },
+    "gh63-112": {
+      "cn": "装扮游戏",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Tomboy-Blu-ray/44615/"
+      ]
+    },
+    "gh63-113": {
+      "cn": "高档货",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/High-Art-Blu-ray/383985/"
+      ]
+    },
+    "gh63-114": {
+      "cn": "绿洲合唱团：莫带愤怒回首",
+      "ratios": [
+        "1.43:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://web.imaxmelbourne.com.au/films/OASIS-DONT-LOOK-BACK-IN-ANGER/HO00000628",
+        "https://www.reddit.com/r/imax/comments/1w8xu6s/the_newest_imax_143_release_is_out_next_week/"
+      ],
+      "note": "全片以 IMAX 1.43:1 原生画幅呈现；普通影院及 1.90:1 IMAX 影厅以左右加黑边方式保持 1.43:1 构图。",
+      "noteEn": "Presented natively in 1.43:1 throughout for IMAX GT, and pillarboxed to preserve the 1.43:1 frame in 1.90:1 IMAX and standard theatrical DCP containers."
+    },
+    "gh63-116": {
+      "cn": "世界上最寂寞的蓝调",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.berlinale.de/en/press/press-material/presskit-download-action.html?file=Wettbewerb/raus/202613793_en_1_THE_LONELIEST_MAN_IN_TOWN.pdf"
+      ]
+    },
+    "gh63-117": {
+      "cn": "我就爱摇滚",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Mile-End-Kicks-Blu-ray/422579/",
+        "https://moviezyng.com/products/mile-end-kicks-1"
+      ]
+    },
+    "gh63-118": {
+      "cn": "就是柳柳的他",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Wicker-Blu-ray/424333/"
+      ]
+    },
+    "gh63-120": {
+      "cn": "终极杀镇",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Normal-Blu-ray/410714/"
+      ]
+    },
+    "gh63-121": {
+      "cn": "暗夜魔婴",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Nightborn-Blu-ray/420996/"
+      ]
+    },
+    "gh63-122": {
+      "cn": "瘦怨",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://film5000.com/2026/saccharine/19404"
+      ]
+    },
+    "gh63-123": {
+      "cn": "坂本日常",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Sakamoto-Days/2065396/"
+      ]
+    },
+    "gh63-124": {
+      "cn": "鼠门秀",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.decoradothefilm.com/en/technical-sheet/"
+      ]
+    },
+    "gh63-127": {
+      "cn": "蝶变",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/The-Butterfly-Murders-DVD/128349/"
+      ]
+    },
+    "gh63-128": {
+      "cn": "盗梦侦探",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Paprika-Blu-ray/588/"
+      ]
+    },
+    "gh63-129": {
+      "cn": "理性与感性",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Sense-and-Sensibility-Blu-ray/69/"
+      ]
+    },
+    "gh63-130": {
+      "cn": "凡尔赛拜金女",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Marie-Antoinette-Blu-ray/418911/"
+      ]
+    },
+    "gh63-132": {
+      "cn": "克里斯马克：未来式乡愁",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.flandersimage.com/titles/nostalgia-for-the-future"
+      ]
+    },
+    "gh63-133": {
+      "cn": "南特杰克",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Jacquot-de-Nantes-Blu-ray/260393/"
+      ]
+    },
+    "gh63-134": {
+      "cn": "樱桃的滋味",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Taste-of-Cherry-Blu-ray/208644/"
+      ]
+    },
+    "gh63-135": {
+      "cn": "尤里西斯生命之旅",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Ulysses-Gaze-DVD/257616/"
+      ]
+    },
+    "gh63-136": {
+      "cn": "追逐蝴蝶",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmsdulosange.com/film/la-chasse-aux-papillons/",
+        "https://fr.wikipedia.org/wiki/La_Chasse_aux_papillons"
+      ]
+    },
+    "gh63-137": {
+      "cn": "大象",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Elephant-DVD/14765/"
+      ]
+    },
+    "gh63-138": {
+      "cn": "猪与军舰",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Pigs-and-Battleships-Blu-ray/134791/"
+      ]
+    },
+    "gh63-139": {
+      "cn": "日本昆虫记",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Insect-Woman-Blu-ray/208349/"
+      ]
+    },
+    "gh63-140": {
+      "cn": "赤色杀意",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Intentions-of-Murder-Blu-ray/133332/"
+      ]
+    },
+    "gh63-141": {
+      "cn": "人类学入门",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Pornographers-Blu-ray/208951/"
+      ]
+    },
+    "gh63-142": {
+      "cn": "我要复仇",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Vengeance-Is-Mine-Blu-ray/103988/"
+      ]
+    },
+    "gh63-144": {
+      "cn": "鳗鱼",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Eel-Blu-ray/400594/"
+      ]
+    },
+    "gh63-145": {
+      "cn": "红桥下的暖流",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Warm-Water-Under-a-Red-Bridge-Blu-ray/393392/"
+      ]
+    },
+    "gh63-146": {
+      "cn": "骇人怪物",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Host-Blu-ray/445/"
+      ]
+    },
+    "gh63-148": {
+      "cn": "死亡密码",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q937762"
+      ]
+    },
+    "gh63-149": {
+      "cn": "黑天鹅",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Black-Swan-Blu-ray/117758/"
+      ]
+    },
+    "gh63-150": {
+      "cn": "笑之大学",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://tower.jp/item/1674115",
+        "https://www.cdjapan.co.jp/product/TDV-15184D"
+      ]
+    },
+    "gh63-151": {
+      "cn": "绵羊侦探团",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q126405648"
+      ]
+    },
+    "gh63-154": {
+      "cn": "纽约最后一个扒手",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q134114136"
+      ]
+    },
+    "gh63-155": {
+      "cn": "Your Mother Your Mother Your Mother",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q133286528"
+      ]
+    },
+    "gh63-156": {
+      "cn": "袒裎相见",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q141336617"
+      ]
+    },
+    "triangle-of-sadness": {
+      "cn": "悲情三角",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Triangle-of-Sadness-Blu-ray/331040/"
+      ]
+    },
+    "the-square-2017": {
+      "cn": "方形",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Square-Blu-ray/197768/"
+      ]
+    },
+    "force-majeure-2014": {
+      "cn": "游客",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q10706553"
+      ]
+    },
+    "play-2011": {
+      "cn": "儿戏",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.dvdcompare.net/comparisons/film.php?fid=24561"
+      ]
+    },
+    "involuntary-2008": {
+      "cn": "身不由己",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Involuntary-Blu-ray/338456/"
+      ]
+    },
+    "the-guitar-mongoloid": {
+      "cn": "吉他蒙古人",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Guitar-Mongoloid-Blu-ray/338455/"
+      ]
+    },
+    "let-us-through-dear-ancestors": {
+      "cn": "先祖，借过一下",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://quinlan.it/2026/09/16/let-us-through-dear-ancestors/",
+        "https://www.cinematografo.it/recensioni/let-us-through-dear-ancestors-ow5dkilf"
+      ]
+    },
+    "lover-not-a-fighter-2026": {
+      "cn": "情人，不是战士",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmfestivalcottbus.de/en/program/movies/lover-not-a-fighter",
+        "https://katieatthemovies.com/2026/07/16/kviff-2026-the-guest-lover-not-a-fighter-incinerator/"
+      ],
+      "note": "DCP宽银幕2.39:1；片中穿插竖屏手机视频片段",
+      "noteEn": "2.39:1 Scope DCP; incorporates vertical phone-video segments"
+    },
+    "gh63-054": {
+      "cn": "橘子味的婚礼",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://cdn.festival-cannes.com/media/uploads/2026/05/205100.pdf"
+      ]
+    },
+    "gh63-058": {
+      "cn": "可能的爱",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q137843740"
+      ]
+    },
+    "the-daughters-of-abraham": {
+      "cn": "亚伯拉罕的女儿们",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmsdulosange.com/film/les-filles-dabraham/"
+      ]
+    },
+    "the-spiral-2026": {
+      "cn": "不速之母",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://collettivochiaroscuro.com/with-love-or-with-hate-but-always-with-violence-cristiano-di-nicola-on-lestranea/?lang=en",
+        "https://www.cinearcobaleno.com/produzione/lestranea/"
+      ]
+    },
+    "woman-unknown-2026": {
+      "cn": "女人，未知",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Woman-Unknown/2136811/",
+        "https://www.rottentomatoes.com/m/woman_unknown"
+      ]
+    },
+    "september-afternoon-2026": {
+      "cn": "九月午后",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "http://nicolaasschmidt.com/all/september-afternoon"
+      ]
+    },
+    "the-remotes-2026": {
+      "cn": "遥控人",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.diversion-th.com/the-remotes/"
+      ]
+    },
+    "a-good-little-soldier-2026": {
+      "cn": "优秀卒子",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.gaumont.com/en/movie/a-good-little-soldier"
+      ]
+    },
+    "back-to-buenos-aires-2026": {
+      "cn": "重返布宜诺斯艾利斯",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://collettivochiaroscuro.com/ritorno-a-buenos-aires-is-now-in-cinemas-with-cinematography-by-fabrizio-la-palombara-ccs/?lang=en"
+      ]
+    },
+    "one-minute-to-midnight-2026": {
+      "cn": "午夜前不久",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://distrib.pyramidefilms.com/pyramide-distribution-prochainement.html?collection=telechargements&file=fichiers&id=1074&task=download&xi=0"
+      ]
+    },
+    "july-rhapsody-2002": {
+      "cn": "男人四十",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/July-Rhapsody-DVD/301144/"
+      ]
+    },
+    "echoes-of-the-rainbow-2010": {
+      "cn": "岁月神偷",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Echoes-of-the-Rainbow-Blu-ray/16221/"
+      ]
+    },
+    "my-heart-is-that-eternal-rose-1989": {
+      "cn": "杀手蝴蝶梦",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/My-Heart-Is-That-Eternal-Rose-Blu-ray/369660/"
+      ]
+    },
+    "full-alert-1997": {
+      "cn": "高度戒备",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Full-Alert-Blu-ray/296277/"
+      ]
+    },
+    "shanghai-blues-1984": {
+      "cn": "上海之夜",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Shanghai-Blues-4K-Blu-ray/389455/"
+      ]
+    },
+    "days-of-being-wild-1990": {
+      "cn": "阿飞正传",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Days-of-Being-Wild-Blu-ray/352269/"
+      ]
+    },
+    "wall-engravings-1968": {
+      "cn": "墙上的雕刻",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Au-pan-coupe-Blu-ray/302178/"
+      ]
+    },
+    "earth-light-1970": {
+      "cn": "大地之光",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Le-clair-de-terre-Blu-ray/302177/"
+      ]
+    },
+    "land-and-freedom-1995": {
+      "cn": "土地与自由",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Land-and-Freedom-Blu-ray/186254/"
+      ]
+    },
+    "alexandria-new-york-2004": {
+      "cn": "纽约的亚历山大",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Alexandrie-New_York"
+      ]
+    },
+    "cairo-station-1958": {
+      "cn": "开罗车站",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Cairo-Station-Blu-ray/388364/"
+      ]
+    },
+    "destiny-1997": {
+      "cn": "命运",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.cinematografo.it/film/il-destino-dx1l1nrk",
+        "https://worldscinema.org/2014/08/youssef-chahine-al-massir-aka-destiny-1997/"
+      ]
+    },
+    "how-come-its-all-green-out-here-2025": {
+      "cn": "绿意何所生",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.fcs.rs/en/movies/kako-je-ovde-tako-zeleno/"
+      ]
+    },
+    "the-home-resort-2026": {
+      "cn": "家庭度假胜地",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.fcs.rs/en/movies/bice-novih-leta/"
+      ]
+    },
+    "wind-talk-to-me-2025": {
+      "cn": "且听风言",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://bsf.si/en/movie/vetre-pricaj-sa-mnom/"
+      ]
+    },
+    "kyuka-before-summers-end-2024": {
+      "cn": "穿越无尽的海洋前往月球",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://nouveaucinema.ca/fr/films/kyuka-before-summer-s-end"
+      ]
+    },
+    "the-way-elsewhere-2026": {
+      "cn": "驶向别处",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://frenel.gr/project/the-way-elsewhere/"
+      ]
+    },
+    "titina-2022": {
+      "cn": "探险小狗媞蒂娜",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q114795150"
+      ]
+    },
+    "white-building-2021": {
+      "cn": "白色大厦",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://antiarchive.com/whitebuilding"
+      ]
+    },
+    "extra-geography-2026": {
+      "cn": "地理补习课",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://cineccentric.com/2026/12/01/extra-geography/"
+      ]
+    },
+    "i-built-a-rocket-imagining-your-arrival-2026": {
+      "cn": "我造了一枚火箭，想象着你的到来",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.patraspanou.com/films/i-built-a-rocket"
+      ]
+    },
+    "shana-2026": {
+      "cn": "萨娜",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://filmsdulosange.com/film/shana/"
+      ]
+    },
+    "the-moment-2026": {
+      "cn": "绚烂一刻",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Moment-Blu-ray/410707/"
+      ]
+    },
+    "snapshot-2026": {
+      "cn": "开膛手案：影像钩沉",
+      "ratios": [
+        "1.00:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.screendaily.com/news/pinhole-camera-style-uk-feature-snapshot-starring-tom-stourton-wraps-production/5206961.article"
+      ],
+      "note": "全片采用1:1圆形针孔相机构图",
+      "noteEn": "Shot entirely in a 1:1 circular pinhole-camera framing"
+    },
+    "the-peril-at-pincer-point-2026": {
+      "cn": "钳尖岛惊魂",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.imaginefilmfestival.nl/en/film/the-peril-at-pincer-point-2/",
+        "https://filmfestivaltoday.com/interviews/sxsw-interview-the-peril-at-pincer-point-directors-jake-kuhn-and-noah-stratton-twine"
+      ]
+    },
+    "this-is-not-a-french-film-2026": {
+      "cn": "这不是一部法国电影",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://cvb.be/fr/films/ceci-nest-pas-un-film-francais"
+      ]
+    },
+    "our-girls": {
+      "cn": "女孩们",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Voor-de-Meisjes-DVD/327266/"
+      ]
+    },
+    "in-my-parents-house": {
+      "cn": "在我父母家",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.kino-zeit.de/film-kritiken-trailer-streaming/im-haus-meiner-eltern-2025",
+        "https://www.spielfilm.de/filme/3011450/im-haus-meiner-eltern"
+      ]
+    },
+    "the-summer-book": {
+      "cn": "夏日之书",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Summer-Book-Blu-ray/381526/"
+      ]
+    },
+    "elevator-to-the-gallows": {
+      "cn": "通往绞刑架的电梯",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Elevator-to-the-Gallows-Blu-ray/131283/"
+      ]
+    },
+    "la-haine": {
+      "cn": "怒火青春",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/La-Haine-Blu-ray/38677/"
+      ]
+    },
+    "rosetta": {
+      "cn": "罗赛塔",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Rosetta-Blu-ray/45327/"
+      ]
+    },
+    "ponette": {
+      "cn": "小孤星",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Ponette-Blu-ray/287654/"
+      ]
+    },
+    "amour-2012": {
+      "cn": "爱",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Amour-Blu-ray/73938/"
+      ]
+    },
+    "anatomy-of-a-fall": {
+      "cn": "坠落的审判",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Anatomy-of-a-Fall-Blu-ray/355500/"
+      ]
+    },
+    "parallel-tales": {
+      "cn": "平行故事",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Parallele-Leben-Blu-ray/425789/"
+      ]
+    },
+    "and-the-spring-comes": {
+      "cn": "立春",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/And-the-Spring-Comes/1761796/"
+      ]
+    },
+    "crows-and-sparrows": {
+      "cn": "乌鸦与麻雀",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Crows-and-Sparrows-Blu-ray/330602/"
+      ]
+    },
+    "hideaway-the-dossiers": {
+      "cn": "密档",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://ent.sina.cn/2026-10-21/detail-inivxrnv5528094.d.html?vt=4"
+      ]
+    },
+    "red-river-2009": {
+      "cn": "红河",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Red-River/1786305/"
+      ]
+    },
+    "py26-002": {
+      "cn": "罗维雷将军",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/El-general-de-la-Rovere-Blu-ray/167942/"
+      ]
+    },
+    "py26-007": {
+      "cn": "假凤虚凰",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Phoney-Phoenixes-Blu-ray/387447/"
+      ]
+    },
+    "py26-009": {
+      "cn": "记忆",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Memoria-Blu-ray/317017/"
+      ]
+    },
+    "py26-011": {
+      "cn": "苍蝇",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.alphaviolet.com/film/moscas/"
+      ]
+    },
+    "py26-012": {
+      "cn": "最佳拍档",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Aces-Go-Places-Blu-ray/42815/"
+      ]
+    },
+    "py26-013": {
+      "cn": "大器晚成",
+      "ratios": [
+        "1.65:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Late-Fame-Blu-ray/417258/"
+      ]
+    },
+    "py26-022": {
+      "cn": "希望",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Hope-Blu-ray/421836/"
+      ]
+    },
+    "py26-025": {
+      "cn": "美国心",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/Just-Like-Weather/1967325/"
+      ]
+    },
+    "py26-028": {
+      "cn": "昨天，那只眼彻夜未眠",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://kinoteka.si/projekcija/fokus-rakan-mayasi/"
+      ]
+    },
+    "py26-029": {
+      "cn": "纸老虎",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/digital/Paper-Tiger-Digital/79682/",
+        "https://www.reelviews.net/reelviews/paper-tiger"
+      ]
+    },
+    "py26-030": {
+      "cn": "胡越的故事",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Story-of-Woo-Viet-Blu-ray/266125/"
+      ]
+    },
+    "py26-a-song-sung-blue": {
+      "cn": "小白船",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.rottentomatoes.com/m/a_song_sung_blue"
+      ]
+    },
+    "py26-journey-to-the-west": {
+      "cn": "宇宙探索编辑部",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Journey-to-the-West-Blu-ray/348743/"
+      ]
+    },
+    "py26-only-the-river-flows": {
+      "cn": "河边的错误",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Only-the-River-Flows-Blu-ray/391636/"
+      ]
+    },
+    "la-chimera-2023": {
+      "cn": "奇美拉",
+      "ratios": [
+        "1.78:1",
+        "1.33:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/La-Chimera-Blu-ray/361082/",
+        "https://www.kodak.com/en/motion/blog-post/la-chimera/",
+        "https://www.glasgowfilm.org/programme-notes-la-chimera/"
+      ],
+      "note": "结合 35mm 与 16mm / 超 16mm 多画幅切换（主画幅 1.78:1，部分段落切至 4:3）",
+      "noteEn": "Switches between 35mm, Super 16mm and 16mm aspect ratios (primarily 1.78:1 with 4:3 sequences)"
+    },
+    "happy-as-lazzaro-2018": {
+      "cn": "幸福的拉扎罗",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/movies/Happy-as-Lazzaro-Blu-ray/230238/"
+      ]
+    },
+    "the-wonders-2014": {
+      "cn": "奇迹",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-01",
+      "sources": [
+        "https://www.blu-ray.com/dvd/The-Wonders-DVD/118095/"
+      ]
+    }
+  }
+}
