@@ -3841,8 +3841,8 @@
     "12/4-19:30-hz-xgjy-raffles-hall-6": "首周 · 限定周边每人一份",
     "12/4-19:40-premiere-hall-1-laser": "首周 · 限定周边每人一份",
     "12/5-19:40-premiere-hall-4-laser": "首周 · 限定周边每人一份",
-    "12/5-19:40-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份",
-    "12/6-19:40-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份"
+    "12/5-15:00-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份",
+    "12/6-15:00-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份"
    },
    "gifts": [
     {
@@ -4421,7 +4421,7 @@
   ],
   [
    "12/5",
-   "19:40",
+   "15:00",
    "josephine-2026",
    "hz-xgjy-raffles",
    "hall-5",
@@ -4429,7 +4429,7 @@
   ],
   [
    "12/6",
-   "19:40",
+   "15:00",
    "josephine-2026",
    "hz-xgjy-raffles",
    "hall-5",
