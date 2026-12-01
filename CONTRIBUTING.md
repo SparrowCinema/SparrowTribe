@@ -234,6 +234,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 - 每部非活动影片必须包含 `aspectRatio: {status, ratios, note?, noteEn?, kind?, checked}`，是影片资料表的必备项。
 - `ratios` 使用规范比例字符串数组（如 `["1.85:1"]`、`["2.39:1"]`、`["1.37:1"]`），IMAX 或多画幅影片按主画幅到扩展画幅列出（如 `["2.39:1", "1.90:1", "1.43:1"]`），可附 `note` / `noteEn` 双语补充说明（有 `note` 必须同时写 `noteEn` 且不含中文）。支持全部常见与特殊画幅（`1.33:1`、`1.37:1`、`1.43:1`、`1.50:1`、`1.66:1`、`1.78:1`、`1.85:1`、`1.90:1`、`2.00:1`、`2.20:1`、`2.35:1`、`2.39:1`、`2.55:1`、`2.76:1` 等，见 `shared/aspect-ratio.js`）。
+- 页面显示为每个画幅一行「1.85:1（遮幅）」「2.39:1（宽银幕）」，括号里默认用 `shared/aspect-ratio.js` 的名称表（1.85＝遮幅，2.35/2.39/2.40＝宽银幕，不写「变形宽银幕」「遮幅宽银幕」）。多版本影片可加 `uses` / `usesEn`（与 `ratios` 一一对应的版本或影厅，英文不含中文），括号里改写版本，如《奥德赛》「1.43:1（IMAX 70mm 与双激光 IMAX）」「2.39:1（35mm 胶片与等高银幕影厅）」；`note` 只作内部备注，不在资料行显示。
 - 仅使用可核实的公开片方/影展/技术资料库信息，不得猜测或编造画幅；`verified` / `partial` 须填写 `checked` 日期，并在 `docs/aspect-ratio-evidence.json` 的 `verifiedRecords` 中按影片 ID 记录核对来源（来源不展示在公开页面）。
 - 盲盒影片用 `status: "withheld"`；短片合辑用 `status: "not-applicable", kind: "collection"`；片方尚未公布用 `status: "unannounced"`；暂未查证用 `status: "pending"`（页面显示「待核实」）。
 - **新增影片自动检索**：`node tools/import-festival.js ... --write` 导入新片时会自动补齐 `aspectRatio` 字段并运行 `node tools/fetch-aspect-ratios.js --programme <专题id> --apply` 从公开影视技术资料库自动检索；也可随时手动运行 `node tools/fetch-aspect-ratios.js [--programme <id>] [--film <id>] [--apply]`（未自动命中的条目会生成 IMDb Technical / Blu-ray.com 等检索队列供人工核对，`tools/enrich-metadata.js` 亦包含待核实画幅队列）。

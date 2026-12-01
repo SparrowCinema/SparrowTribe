@@ -107,13 +107,15 @@
     }
     const ratios = Array.isArray(a.ratios) ? a.ratios.filter(Boolean) : [];
     if (!ratios.length || a.status === 'pending') return t('待核实', 'To be verified');
-    // 显示为「1.85:1（遮幅）」「2.39:1（宽银幕）」；多画幅逐个标注，不显示备注
-    return ratios.map((r) => {
+    // 每个画幅一行：「1.85:1（遮幅）」；填了 uses / usesEn（与 ratios 一一对应的版本或影厅）时括号里写版本，
+    // 如「1.43:1（IMAX 70mm 与双激光 IMAX）」。不显示 note 备注。
+    const uses = (en ? a.usesEn : a.uses) || [];
+    return ratios.map((r, i) => {
       const n = String(r);
-      const tag = labelOf(r, en);
+      const tag = (typeof uses[i] === 'string' && uses[i].trim()) || labelOf(r, en);
       if (!tag) return n;
       return en ? `${n} (${tag})` : `${n}（${tag}）`;
-    }).join(' / ');
+    }).join('\n');
   }
 
   function rows(f, en) {

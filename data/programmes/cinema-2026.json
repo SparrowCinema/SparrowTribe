@@ -441,13 +441,30 @@
    "aspectRatio": {
     "status": "verified",
     "ratios": [
-     "2.39:1",
+     "1.43:1",
+     "1.78:1",
+     "1.85:1",
      "1.90:1",
-     "1.43:1"
+     "2.20:1",
+     "2.39:1"
     ],
-    "checked": "2026-12-01",
-    "note": "常规 2.39:1；数字 IMAX 1.90:1；IMAX 70mm 1.43:1",
-    "noteEn": "Standard 2.39:1; Digital IMAX 1.90:1; IMAX 70mm 1.43:1"
+    "uses": [
+     "IMAX 70mm 与双激光 IMAX",
+     "4K UHD、蓝光、DVD 与数字平台",
+     "等宽银幕影厅",
+     "IMAX 氙灯与单激光",
+     "70mm 胶片",
+     "35mm 胶片与等高银幕影厅"
+    ],
+    "usesEn": [
+     "IMAX 70mm & Dual Laser",
+     "4K UHD, Blu-ray, DVD, and digital media platforms",
+     "constant width venues",
+     "IMAX Xenon & Single Laser",
+     "70 mm",
+     "35 mm and constant height venues"
+    ],
+    "checked": "2026-12-01"
    }
   },
   {

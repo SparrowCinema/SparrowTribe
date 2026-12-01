@@ -215,7 +215,7 @@ const creditsHTML = f => [
   ["海报说明", f.posterNote],
   ["年龄提示", f.ageRating],
   ["无障碍", (f.access||[]).join(" / ")]
-].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value)}</dd>`).join("");
+].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
 
 const chevron = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
 const topEl = document.getElementById("topbar"), main = document.getElementById("main");

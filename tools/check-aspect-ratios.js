@@ -28,6 +28,15 @@ for (const prog of cat.programmes) {
     if (['verified', 'partial'].includes(a.status)) {
       assert(a.ratios.length >= 1, label + ' verified aspectRatio needs at least one ratio');
       assert(validDate(a.checked), label + ' verified aspectRatio needs YYYY-MM-DD checked date');
+      if (a.uses || a.usesEn) {
+        assert(Array.isArray(a.uses) && a.uses.length === a.ratios.length, label + ' aspectRatio.uses must match ratios length');
+        assert(Array.isArray(a.usesEn) && a.usesEn.length === a.ratios.length, label + ' aspectRatio.usesEn must match ratios length');
+        a.uses.forEach((u, i) => {
+          assert(typeof u === 'string' && typeof a.usesEn[i] === 'string', label + ' aspectRatio.uses entries must be strings');
+          assert(!u.trim() === !a.usesEn[i].trim(), label + ' aspectRatio.uses / usesEn must be filled together');
+          assert(!/[\u3400-\u9fff]/.test(a.usesEn[i]), label + ' aspectRatio.usesEn must not contain CJK');
+        });
+      }
       if (a.note) {
         assert(typeof a.note === 'string' && a.note.trim(), label + ' invalid aspectRatio.note');
         assert(typeof a.noteEn === 'string' && a.noteEn.trim() && !/[\u3400-\u9fff]/.test(a.noteEn), label + ' aspectRatio.note needs non-CJK noteEn');
@@ -63,5 +72,7 @@ assert.strictEqual(A.rows({}, false)[0][1], '待核实');
 assert.strictEqual(A.rows({ aspectRatio: { status: 'withheld', ratios: [] } }, true)[0][1], 'Not disclosed');
 assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['1.85:1'] } }, false), '1.85:1（遮幅）');
 assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['2.39:1'] } }, false), '2.39:1（宽银幕）');
-assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['2.39:1', '1.90:1', '1.43:1'], note: 'IMAX 1.90:1 / 部分 1.43:1', noteEn: 'IMAX 1.90:1 / select scenes 1.43:1' } }, true), '2.39:1 (Scope) / 1.90:1 (IMAX) / 1.43:1 (IMAX)');
+assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['2.39:1', '1.90:1', '1.43:1'], note: 'IMAX 1.90:1 / 部分 1.43:1', noteEn: 'IMAX 1.90:1 / select scenes 1.43:1' } }, true), '2.39:1 (Scope)\n1.90:1 (IMAX)\n1.43:1 (IMAX)');
+assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['1.43:1', '1.85:1'], uses: ['IMAX 70mm 与双激光 IMAX', ''], usesEn: ['IMAX 70mm & Dual Laser', ''] } }, false), '1.43:1（IMAX 70mm 与双激光 IMAX）\n1.85:1（遮幅）');
+assert.strictEqual(A.format({ aspectRatio: { status: 'verified', ratios: ['1.43:1'], uses: ['IMAX 70mm 与双激光 IMAX'], usesEn: ['IMAX 70mm & Dual Laser'] } }, true), '1.43:1 (IMAX 70mm & Dual Laser)');
 console.log('PASS: aspect ratio fields and evidence for ' + seen.size + ' films ' + JSON.stringify(counts));
