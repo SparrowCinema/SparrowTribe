@@ -106,6 +106,24 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
   assert(page.data.pastYears.some(y => y.panel && y.panel.id === firstId && y.panel.rows.length > 0));
   page.closePastPanel();
   assert.equal(page.data.pastPick, '');
+  // 「我看过的」：只留看过的影片——书脊部数、展开的片单都只算看过的，一部没看过的专题不显示（2026-12-01 修复：以前只筛专题，片单原样）
+  {
+   page.togglePast({ currentTarget: { dataset: { id: firstId } } });
+   const firstRows = page.data.pastYears.find(y => y.panel).panel.rows, seenId = firstRows[firstRows.length - 1].id;
+   page.closePastPanel();
+   Object.keys(watched).forEach(k => delete watched[k]); watched[seenId] = { d: '2026-11-20', r: 8 };
+   page.togglePastWatched();
+   const items = page.data.pastYears.flatMap(y => y.items);
+   assert(items.length >= 1 && items.every(x => x.n >= 1), 'only programmes with a watched film');
+   assert(items.some(x => x.id === firstId), 'the programme with the watched film stays');
+   assert(/const pool=flPastWatchedOnly\?endedGroups\.map\(\(\[p,r\]\)=>\[p,r\.filter\(seen\)\]\)/.test(fs.readFileSync(path.join(root, 'js/films.js'), 'utf8')), 'website filters films the same way');
+   const hit = items.find(x => x.id === firstId); assert(hit && hit.n < firstRows.length && hit.n >= 1, 'spine counts only watched films (' + (hit && hit.n) + ' of ' + firstRows.length + ')');
+   page.togglePast({ currentTarget: { dataset: { id: firstId } } });
+   const panel = page.data.pastYears.find(y => y.panel).panel;
+   assert(panel.rows.length >= 1 && panel.rows.every(r => watched[r.id] && !watched[r.id].del), 'panel lists only watched films');
+   page.closePastPanel(); page.togglePastWatched(); delete watched[seenId];
+   assert.equal(page.data.pastYears.flatMap(y => y.items).find(x => x.id === firstId).n, firstRows.length, 'turning it off restores every film');
+  }
   page.togglePastDrawer();
   assert.equal(page.data.pastDrawerOpen, false);
   // 搜索时不用书架：每个往期专题里命中的影片全部列出
