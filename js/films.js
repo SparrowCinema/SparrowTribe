@@ -97,9 +97,10 @@ function filmsPastHTML(endedGroups,autoOpen){
   const header=`<button type="button" class="past-drawer-h" data-fl-past-toggle aria-expanded="${drawerOpen}"><span class="pd-copy"><b>${esc(tr("往期专题"))}</b><small>${esc(tr(endedGroups.length+" 个专题"))} · ${esc(tr(totalFilms+" 部影片"))}</small></span>${miniHTML}<span class="fold-btn" aria-hidden="true">${CHEV}</span></button>`;
   if(!drawerOpen)return `<section class="past-drawer" id="fl-past-drawer">${header}</section>`;
 
-  const hasWatchedIn=rows=>rows.some(f=>{const r=watched[f.id];return !!(r&&!r.del&&r.d);});
+  const seen=f=>{const r=watched[f.id];return !!(r&&!r.del&&r.d);},hasWatchedIn=rows=>rows.some(seen);
   const anyWatched=endedGroups.some(([,r])=>hasWatchedIn(r));
-  const pool=flPastWatchedOnly?endedGroups.filter(([,r])=>hasWatchedIn(r)):endedGroups;
+  /* 「我看过的」：只留看过的影片（书脊部数、展开的片单都只算看过的），一部没看过的专题不显示 */
+  const pool=flPastWatchedOnly?endedGroups.map(([p,r])=>[p,r.filter(seen)]).filter(([,r])=>r.length):endedGroups;
   const grouped=L?.groupPastByYear?L.groupPastByYear(pool,([p])=>L.progEndYear(p,progRange(p)[1])):{byYear:false,years:[{year:"全部",items:pool}],batchSize:12};
   const showYears=grouped.byYear;
   const showTools=showYears||(endedGroups.length>=6&&anyWatched);

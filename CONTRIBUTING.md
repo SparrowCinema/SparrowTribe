@@ -145,7 +145,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 ## 往期专题书架（2026-11-24，网站与小程序同步）
 
 - 片目底部与「专题」页的「往期专题」是一个可收起的抽屉（默认收起，标题旁是前 5 个专题的迷你书脊）。展开后每个专题是一本竖排书脊（日期、影片数、专题名、头图，颜色按专题 id 固定，`shared/library.js` 的 `spineStyle` / `spineTitle`），横向滑动浏览。片目里点书脊在下方展开该专题片单（再点或 × 收起，「专题页 ›」进入专题页）；「专题」页点书脊直接进入专题页。
-- 分年（`groupPastByYear`）：往期专题不超过一批（`PAST_YEAR_BATCH` = 12 个）时不分年份，书脊一排放完，也不显示年份胶囊；超过 12 个且跨年时按结束年份分组，带年份胶囊筛选，默认展开最近一年，最近一年不足 `PAST_OPEN_MIN`（6）个时连下一年一起展开（`defOpen`）。每组先显示 12 本，「展开其余」每次再加 24 本。往期 ≥6 个且有看过的影片时，多一个「我看过的」只看有看过影片的专题。
+- 分年（`groupPastByYear`）：往期专题不超过一批（`PAST_YEAR_BATCH` = 12 个）时不分年份，书脊一排放完，也不显示年份胶囊；超过 12 个且跨年时按结束年份分组，带年份胶囊筛选，默认展开最近一年，最近一年不足 `PAST_OPEN_MIN`（6）个时连下一年一起展开（`defOpen`）。每组先显示 12 本，「展开其余」每次再加 24 本。往期 ≥6 个且有看过的影片时，多一个「我看过的」：只留看过的影片，书脊部数和展开的片单都只算看过的，一部没看过的专题不显示（2026-12-01 起；之前只筛专题、片单原样，看过的专题多了就和没点一样）。
 - **搜索或「我的」筛选（看过、想看、已排片等）时不用书架**：命中的往期影片按专题全部列出，每个专题一张展开的卡片（网站 `filmsPastListHTML`，小程序 `pastList`），避免结果藏在没点开的书脊后面。
 - 选了某个往期专题（专题筛选）时自动展开抽屉并选中它；用户手动开合过就以手动为准，换搜索词或筛选后恢复自动（网站 `flPastOpen` 为 `null` 表示自动，小程序 `this.pastDrawerOpen`）。专题筛选不会强制展开进行中专题的折叠状态（网站 `autoOpen` 只看搜索和「我的」，与小程序 `autoSec` 一致）。
 - 代码：网站 `js/films.js` 的 `filmsPastHTML` / `filmsPastListHTML` / `rerenderFilmsList`，`js/core.js` 的 `progSpineHTML` / `pastProgsArchiveHTML`（专题页）；小程序 `pages/films`（`togglePastDrawer` / `togglePast` 选书脊 / `closePastPanel` / `togglePastYear` / `setPastYear` / `morePastYear` / `togglePastWatched`）与 `pages/programmes`。测试在 `tools/check-library.js`。书脊竖排用 `text-orientation:mixed`，片名里的数字和英文按行文方向排。

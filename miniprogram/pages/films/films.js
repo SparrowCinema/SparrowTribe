@@ -103,7 +103,9 @@ Page({
     const pastN = past.reduce((n, x) => n + x.n, 0);
     const pastMinis = past.slice(0, 5).map(x => ({ id: x.id, bg: x.bg }));
     const pastAnyWatched = past.some(x => x.hasWatched);
-    const pastPool = this.pastWatchedOnly ? past.filter(x => x.hasWatched) : past;
+    // 「我看过的」：只留看过的影片（书脊部数、展开的片单都只算看过的），与网站一致
+    const seenRow = r => { const w = watchedMap[r.id]; return !!(w && !w.del && w.d); }, seenRows = {};
+    const pastPool = this.pastWatchedOnly ? past.filter(x => x.hasWatched).map(x => { const rs = (full.past[x.id] || []).filter(seenRow); seenRows[x.id] = rs; return Object.assign({}, x, { n: rs.length, sub: t(rs.length + ' 部'), stack: stack(rs) }); }) : past;
     const grouped = Library.groupPastByYear ? Library.groupPastByYear(pastPool, x => x.year) : { byYear: false, years: [{ year: 'all', items: pastPool }], batchSize: 12 };
     const pastYearPills = grouped.byYear ? grouped.years.map(g => ({ year: g.year, label: g.year === '其他' ? t('其他') : g.year, cnt: g.items.length })) : [];
     const curYearFilt = grouped.byYear && this.pastYearFilt && grouped.years.some(g => g.year === this.pastYearFilt) ? this.pastYearFilt : '';
@@ -116,7 +118,7 @@ Page({
     if (pastDrawerOpen && pickId) {
       const hit = visItems.find(x => x.id === pickId);
       if (hit) {
-        const hitRows = full.past[hit.id] || [];
+        const hitRows = seenRows[hit.id] || full.past[hit.id] || [];
         hit.open = true; hit.rows = hitRows;
         pastPanel = { id: hit.id, kind: hit.kind, name: hit.name, meta: t(hit.n + ' 部') + (hit.period ? ' · ' + hit.period : ''), rows: hitRows };
       }
