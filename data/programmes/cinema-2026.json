@@ -3835,6 +3835,7 @@
    "reg": "us",
    "release": "2026年12月4日中国内地上映 · 2026年11月20日北美及英国上映",
    "screeningNotes": {
+    "12/2-19:30-hz-xgjy-raffles-hall-8": "点映 · 限定周边每人一份",
     "12/2-19:40-premiere-hall-7-laser": "点映 · 限定周边每人一份",
     "12/3-19:20-premiere-hall-1-laser": "点映 · 限定周边每人一份",
     "12/3-19:30-hz-xgjy-raffles-hall-8": "点映 · 限定周边每人一份",
@@ -4370,6 +4371,14 @@
    "premiere",
    "hall-7-laser",
    "s1b1i9gy7"
+  ],
+  [
+   "12/2",
+   "19:30",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-8",
+   "s237n42q9"
   ],
   [
    "12/2",
