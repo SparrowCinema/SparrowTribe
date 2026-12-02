@@ -9,6 +9,7 @@ let EN={ui:{},exact:{},films:{},programmes:{},venues:{}},UIK=[];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const pl=(n,one,many)=>n+" "+(+n===1?one:many);
 const PATS=[
+ [/还有\s*(\d+)\s*场，完整日程见排片档案馆/g,(m,n)=>n+" more — see the full schedule in Plan archive"],
  [/档案\s*(\d+)\s*份/g,(m,n)=>n+" archived plan"+(n==1?"":"s")],
  [/(\d+)\s*场排片已按最新排片更新/g,(m,n)=>n+" screening"+(n==1?" in your plan was":"s in your plan were")+" updated to the new schedule"],
  [/你们有\s*(\d+)\s*场同场/g,(m,n)=>"You share "+n+" screening"+(n==1?"":"s")],

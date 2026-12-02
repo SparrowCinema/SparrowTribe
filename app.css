@@ -2004,3 +2004,14 @@ a.my-entry{color:inherit;text-decoration:none}.my-dashboard .my-menu>a.my-entry:
 .arc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
 .arc-rl{margin:0 0 14px;padding-left:18px;font-size:var(--t-m);line-height:1.8}
 @media(max-width:420px){.arc-row{grid-template-columns:42px 1fr}.arc-s{grid-column:2;justify-items:start;grid-auto-flow:column;justify-content:start}}
+/* 排片档案馆第二版（2026-12-03）：理想排片 vs 最终排片对照 */
+.arc-cmp{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.arc-cmp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--t-s);color:var(--muted)}
+.arc-cmp-chips>span{margin-right:2px}
+.arc-cmp-sum{margin:10px 0 6px;font-size:var(--t-m);font-weight:700;color:var(--accent)}
+.arc-cmp-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--t-s)}
+.arc-cmp-l li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.arc-cmp-l b{font-weight:700;margin-right:2px}
+.arc-cmp-l span{color:var(--muted)}
+.arc-cmp-l span:not(:last-child)::after{content:"；"}
+.arc-ctag{display:inline-block;margin:4px 0 0 6px;font-size:var(--t-xs);color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-s);padding:0 6px}
