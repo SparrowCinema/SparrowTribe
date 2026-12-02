@@ -980,6 +980,9 @@
    "y": 2026,
    "c": "美国",
    "min": 158,
+   "screeningNotes": {
+    "12/5-14:00-hz-mixc-yaao-dolby": "签到换票及周边请找影院前台工作人员"
+   },
    "reg": "us",
    "release": "2026年 内地上映日期待公布",
    "dir": "弗朗西斯·劳伦斯",
@@ -3344,8 +3347,12 @@
    "min": 109,
    "screeningNotes": {
     "11/28-16:35-hz-cgv-olympic-4dx": "4DX海报场",
+    "12/2-19:20-hz-mixc-yaao-dolby": "签到换票及周边请找影院前台工作人员",
+    "12/4-19:35-hz-mixc-yaao-dolby": "签到换票及周边请找影院前台工作人员",
+    "12/5-16:55-hz-mixc-yaao-dolby": "签到换票及周边请找影院前台工作人员",
     "12/6-14:10-hz-cgv-olympic-dolby": "英语原声",
-    "12/6-15:10-hz-cgv-olympic-4dx": "4DX海报场"
+    "12/6-15:10-hz-cgv-olympic-4dx": "4DX海报场",
+    "12/6-16:55-hz-mixc-yaao-dolby": "签到换票及周边请找影院前台工作人员"
    },
    "reg": "us",
    "release": "2026年11月27日 内地上映",
@@ -4897,6 +4904,54 @@
    "hz-xgjy-raffles",
    "hall-5",
    "s2ck08268"
+  ],
+  [
+   "12/4",
+   "18:30",
+   "gr26-023",
+   "hz-mixc-yaao",
+   "hall-5-laser",
+   "slnt7rl0q"
+  ],
+  [
+   "12/4",
+   "19:35",
+   "clayface",
+   "hz-mixc-yaao",
+   "dolby",
+   "s1plxyw73"
+  ],
+  [
+   "12/5",
+   "14:00",
+   "hunger-games-sunrise-on-the-reaping",
+   "hz-mixc-yaao",
+   "dolby",
+   "s1fozvxki"
+  ],
+  [
+   "12/5",
+   "16:55",
+   "clayface",
+   "hz-mixc-yaao",
+   "dolby",
+   "s1jo6noyt"
+  ],
+  [
+   "12/5",
+   "18:30",
+   "gr26-023",
+   "hz-mixc-yaao",
+   "hall-2-laser",
+   "s1hucxqmx"
+  ],
+  [
+   "12/6",
+   "16:55",
+   "clayface",
+   "hz-mixc-yaao",
+   "dolby",
+   "srpg3nfu9"
   ]
  ]
 }
