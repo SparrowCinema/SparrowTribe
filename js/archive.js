@@ -40,7 +40,8 @@ function archPlanRowsHTML(list){const past=list.filter(isPast),up=list.filter(s=
   const groups=Object.keys(byP).map(pid=>'<li><span>'+esc(PG[pid]?PG[pid].name:pid)+' · '+AV(byP[pid].length+' 场',byP[pid].length+'')+'</span><button type="button" class="text-button" data-arch-fold="'+esc(pid)+'">'+AV('收进档案','Archive')+'</button></li>').join('');
   return '<div class="arc-fold'+(archPastOpen?' open':'')+'"><button type="button" class="arc-fold-h" data-arch-pastopen aria-expanded="'+archPastOpen+'"><b>'+AV('已散场 · '+past.length+' 场','Finished · '+past.length)+'</b><span aria-hidden="true">'+(archPastOpen?'▴':'▾')+'</span></button><ul class="arc-fold-g">'+groups+'</ul>'+(archPastOpen?'<div class="arc-fold-body">'+planRowsHTML(past,true)+'</div>':'')+'</div>'+
     (up.length?planRowsHTML(up,true):'<p class="arc-none">'+AV('接下来没有已选的场次。','Nothing coming up in this plan.')+'</p>');}
-function archEntryHTML(){const n=archCount();return '<button type="button" class="arc-entry" data-tab="archive"><span>'+AV('排片档案馆','Plan archive')+'</span><small>'+(n?AV(n+' 份',n+' saved'):AV('还没有档案','Empty'))+' ›</small></button>';}
+// 档案馆入口：个人排片工具条里与「多人凑场」同款的方块（2026-12-03 从页面底部移上来）；排片清空后也在空状态里显示
+function archToolHTML(cls){const n=archCount();return '<button type="button" class="'+(cls||'secondary-button')+'" data-tab="archive">'+AV('排片档案馆','Plan archive')+(n?' ('+n+')':'')+'</button>';}
 
 /* ---- 整理面板 ---- */
 let TIDY=null;

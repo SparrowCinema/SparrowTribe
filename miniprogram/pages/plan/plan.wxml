@@ -84,6 +84,7 @@
     <text class="es">{{L.t(i,'在排片表或影片页点「加入排片」')}}</text>
     <view class="btn" bindtap="toSchedule">{{L.t(i,'去选电影')}}</view>
     <view wx:if="{{wantN}}" class="btn ghost sp-empty-btn" bindtap="openSmartPlan">✦ {{smartBtnTxt}}</view>
+    <view wx:if="{{archN}}" class="btn ghost sp-empty-btn" bindtap="toArchive">{{L.t(i,'排片档案馆')}} ({{archN}})</view>
   </view>
 
   <block wx:else>
@@ -99,6 +100,7 @@
       <button class="btn ghost" open-type="share">{{L.t(i,'分享给朋友')}}</button>
       <view class="btn ghost" bindtap="toSchedule">{{L.t(i,'继续选片')}}</view>
       <view class="btn ghost grp-tool" hover-class="hv" bindtap="openGroupPlan">{{L.t(i,'多人凑场接龙')}}</view>
+      <view class="btn ghost" hover-class="hv" bindtap="toArchive">{{L.t(i,'排片档案馆')}}{{archN ? ' (' + archN + ')' : ''}}</view>
       <view class="clear" bindtap="clear">{{L.t(i,'整理排片')}}</view>
     </view>
     <view wx:if="{{remind}}" class="arc-remind"><text class="arc-rt">{{remind.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{remind.id}}" bindtap="remindGo">{{L.t(i,'收进档案')}}</view><view class="arc-rlater" data-id="{{remind.id}}" bindtap="remindLater">{{L.t(i,'稍后')}}</view></view>
@@ -141,7 +143,6 @@
       </block>
     </view>
     <canvas type="2d" id="poster" class="poster-cv" />
-    <view class="arc-entry" hover-class="hv" bindtap="toArchive"><text>{{L.t(i,'排片档案馆')}}</text><text class="arc-en">{{archTxt}} ›</text></view>
     <view class="note">{{L.t(i,'散场时间按片长计算；含映后活动的场次已按约 30 分钟纳入转场提醒，跨影院用时按距离估算。')}}</view>
   </block>
 
