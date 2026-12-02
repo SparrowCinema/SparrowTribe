@@ -2901,7 +2901,9 @@
       "release": "Mainland China theatrical release: 4 December 2026",
       "screeningNotes": {
         "11/28-14:50-hz-mixc-yaao-hall-4": "Mainland preview",
-        "11/29-14:50-hz-mixc-yaao-hall-4": "Mainland preview"
+        "11/29-14:50-hz-mixc-yaao-hall-4": "Mainland preview",
+        "12/4-18:30-hz-mixc-yaao-hall-5-laser": "Check-in, ticket exchange and gifts at the cinema front desk",
+        "12/5-18:30-hz-mixc-yaao-hall-2-laser": "Check-in, ticket exchange and gifts at the cinema front desk"
       }
     },
     "gr26-024": {
@@ -8411,7 +8413,10 @@
         "Smoking and teen drinking"
       ],
       "contentNote": "Based on US MPA and UK BBFC theatrical advisories: violence, bloody injuries, death and disturbing scenes, smoking and teen drinking. This is not an official Mainland classification. Mainland edition differences and sensory information such as flashing or sound levels remain unverified.",
-      "editorial": "Series fans will find more in it, though newcomers can follow. It involves a deadly contest among minors and violence, and is emotionally heavy. Early reception is still developing; consider sample sizes and your own preferences when reading the scores."
+      "editorial": "Series fans will find more in it, though newcomers can follow. It involves a deadly contest among minors and violence, and is emotionally heavy. Early reception is still developing; consider sample sizes and your own preferences when reading the scores.",
+      "screeningNotes": {
+        "12/5-14:00-hz-mixc-yaao-dolby": "Check-in, ticket exchange and gifts at the cinema front desk"
+      }
     },
     "legend-of-1900": {
       "title": "The Legend of 1900",
@@ -10379,8 +10384,12 @@
       "title": "Clayface",
       "screeningNotes": {
         "11/28-16:35-hz-cgv-olympic-4dx": "4DX poster screening",
+        "12/2-19:20-hz-mixc-yaao-dolby": "Check-in, ticket exchange and gifts at the cinema front desk",
+        "12/4-19:35-hz-mixc-yaao-dolby": "Check-in, ticket exchange and gifts at the cinema front desk",
+        "12/5-16:55-hz-mixc-yaao-dolby": "Check-in, ticket exchange and gifts at the cinema front desk",
         "12/6-14:10-hz-cgv-olympic-dolby": "English original version",
-        "12/6-15:10-hz-cgv-olympic-4dx": "4DX poster screening"
+        "12/6-15:10-hz-cgv-olympic-4dx": "4DX poster screening",
+        "12/6-16:55-hz-mixc-yaao-dolby": "Check-in, ticket exchange and gifts at the cinema front desk"
       },
       "c": "United States",
       "dir": "James Watkins",
@@ -16329,10 +16338,25 @@
       "short": "Yaao MIXC",
       "brand": "MIXC Cinema",
       "store": "Hangzhou Yaao MIXC Dolby Giant Screen",
+      "transit": {
+        "note": "Check-in, ticket exchange and gifts are handled by the cinema front desk staff"
+      },
       "halls": {
         "dolby": {
           "name": "Hall 6 (Dolby Giant Screen, 4K Laser)",
           "short": "Hall 6 (Dolby Giant Screen)"
+        },
+        "hall-4": {
+          "name": "Hall 4",
+          "short": "Hall 4"
+        },
+        "hall-2-laser": {
+          "name": "Hall 2 (Laser)",
+          "short": "Hall 2 Laser"
+        },
+        "hall-5-laser": {
+          "name": "Hall 5 (Laser)",
+          "short": "Hall 5 Laser"
         }
       }
     },
