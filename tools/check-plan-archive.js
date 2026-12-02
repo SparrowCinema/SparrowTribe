@@ -226,4 +226,51 @@ assert.equal(A.defaultTitle({month:'2026-11',name:'院线'}),'2026年11月 · �
  assert.equal((idx.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],(sw.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],'profile-backup.js version matches sw.js');
  const at=f=>idx.indexOf('<script src="js/'+f+'"');assert(at('archive.js')>at('share-export.js')&&at('archive.js')<at('router.js'),'js/archive.js loads after share-export.js, before router.js');
  const mp=fs.readFileSync(path.join(root,'miniprogram/utils/plan-archive.js'),'utf8');assert(mp.includes(fs.readFileSync(path.join(root,'shared/plan-archive.js'),'utf8')),'mini copy is up to date (run node tools/build-fallback.js)');}
-console.log('PASS: plan archive — snapshots + stats, stale devices cannot bring archived screenings back (both merge directions, old cloud function), restore/release, reminders (festival / monthly cinema, later ×2), 3000-screening size budget, backup + clear + decode guard, mini-program shelf/detail/plan/my/sync parity, event/joint films, web wiring');
+// 12. 第二版：理想排片 vs 最终排片对照、可对照的档案、「去年今日」、战报长图、分享
+{const R=(k,f,iso,t)=>row(k,f,iso,t,90,'va');
+ const sn=A.make({kind:'snapshot',now:100,title:'理想',progs:['golden-horse-2025'],rows:[R('11/1-10:00-va-h1','a','2025-11-01','10:00'),R('11/2-10:00-va-h1','b','2025-11-02','10:00'),R('11/3-10:00-va-h1','c','2025-11-03','10:00')]});
+ const fin=A.make({kind:'archive',now:200,title:'最终',progs:['golden-horse-2025'],rows:[R('11/1-10:00-va-h1','a','2025-11-01','10:00'),R('11/4-12:00-va-h1','b','2025-11-04','12:00'),R('11/5-10:00-va-h1','d','2025-11-05','10:00')]});
+ const cmp=A.compare(sn,fin);
+ assert.deepEqual(cmp.kept,['11/1-10:00-va-h1']);assert.deepEqual(cmp.swapped,[['11/2-10:00-va-h1','11/4-12:00-va-h1']],'same film, new time = swapped');
+ assert.deepEqual(cmp.added,['11/5-10:00-va-h1']);assert.deepEqual(cmp.dropped,['11/3-10:00-va-h1']);assert.deepEqual([cmp.a,cmp.b],[3,3]);
+ const ar={aaaaaaa1:sn,aaaaaaa2:fin,aaaaaaa3:A.make({kind:'archive',now:300,progs:['other'],rows:[]})};
+ assert.deepEqual(A.partners(ar,'aaaaaaa2').map(x=>x.id),['aaaaaaa1'],'archive pairs with snapshots of the same programme');
+ assert.deepEqual(A.partners(ar,'aaaaaaa1').map(x=>x.id),['aaaaaaa2'],'snapshot pairs with the archive');
+ assert.deepEqual(A.seriesOf('golden-horse-2026'),{s:'golden-horse',y:2026});assert.equal(A.seriesOf('sparrow-tribe-space'),null);
+ const ya=A.yearAgo(ar,{progs:{'golden-horse-2026':{name:'2026金马'}},active:['golden-horse-2026','sparrow-tribe-space'],dismissed:{}});
+ assert.equal(ya.length,1);assert.equal(ya[0].year,2025);assert.equal(ya[0].last.title,'最终','only real archives, not snapshots');
+ assert.equal(A.yearAgo(ar,{progs:{},active:['golden-horse-2026'],dismissed:A.dismiss({},'y:golden-horse-2026',1)}).length,0,'“知道了” hides it for good');
+ assert.equal(A.yearAgo(ar,{progs:{},active:['golden-horse-2025'],dismissed:{}}).length,0,'same year is not “last year”');
+ // 战报长图：假画布跑一遍，检查高度、文字、超长时的截断
+ const P=require('../shared/archive-poster.js'),Rc=require('../shared/recap.js');
+ const texts=[];const fake=()=>new Proxy({canvas:{height:4000},measureText:t=>({width:String(t).length*20}),fillText:t=>texts.push(String(t))},{get:(o,k)=>k in o?o[k]:(()=>{}),set:(o,k,v)=>{o[k]=v;return true;}});
+ const o={title:'我的2025金马影展',range:'2025 · 11/1 – 11/5',note:'暴雨里跑完',stats:[[3,'选了'],[1,'看过'],[1,'家影院'],[4.5,'小时']],heat:[1,1,0,1,1],recs:'最晚散场 12:00',cmp:'理想 3 场 → 最终 3 场',days:[{d:'11/1',wk:'周六',items:[{t:'10:00',title:'片a',ed:'4K修复',place:'台北 · 甲',st:'seen',score:'4★'},{t:'12:00',title:'片b',place:'台北 · 甲',st:'skip'}]}],T:x=>x};
+ const h=P.size(fake(),o);assert(h>1200&&h<2200,'report height '+h);texts.length=0;P.draw(fake(),o,Rc);
+ ['我的2025金马影展','10:00','片a  4K修复','看过 4★','放弃','理想 3 场 → 最终 3 场','“暴雨里跑完”'].forEach(t=>assert(texts.some(x=>x.includes(t)),'report draws '+t));
+ const many={days:[{d:'1/1',wk:'',items:Array.from({length:120},(_,i)=>({t:'10:00',title:'片'+i,place:'',st:'plan'}))}],stats:[],T:x=>x};texts.length=0;P.draw(fake(),many,Rc);
+ assert(texts.some(x=>x.includes('还有 40 场')),'long archives stop at '+P.MAX_ROWS+' rows');assert(P.size(fake(),many)<P.MAX_ROWS*96+2000);
+ const mpP=fs.readFileSync(path.join(root,'miniprogram/packages/collect/utils/archive-poster.js'),'utf8');assert(mpP.includes(fs.readFileSync(path.join(root,'shared/archive-poster.js'),'utf8')),'mini copy of archive-poster.js is up to date');
+ // 网站接线
+ const web=fs.readFileSync(path.join(root,'js/archive.js'),'utf8'),core=fs.readFileSync(path.join(root,'js/core.js'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+ ['archCmpOf','archCmpHTML','archReport','archReportData','archShare','archYearAgo','archYearAgoHTML'].forEach(f=>assert(web.includes('function '+f+'('),f));
+ assert(/archivePoster:"shared\/archive-poster\.js\?v=(\d+)"/.test(core)&&sw.includes('./shared/archive-poster.js?v='+core.match(/archive-poster\.js\?v=(\d+)/)[1]),'archive-poster lazy-loaded and cached at the same version');
+ assert(web.includes("if(!r)return archYearAgoHTML();"),'year-ago shows when there is no tidy reminder');
+ // 小程序详情页：对照、标签、分享路径
+ const store={'sk-plan-archive-v1':{aaaaaaa1:sn,aaaaaaa2:fin},'sk-watched-v1':{}};
+ const wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},setNavigationBarTitle(){},showToast(){},navigateTo(){},showModal(){}};global.wx=wx;
+ const data={films:['a','b','c','d'].map(f=>({id:f,cn:'影片'+f})),shows:[],programmes:[{id:'golden-horse-2025',name:'2025金马',kind:'影展专题'}],venues:[{id:'va',name:'甲影院',city:'台北',halls:[{id:'h1',name:'1厅'}]}],changes:{'11/4-12:00-va-h1':{to:'11/9-12:00-va-h1'}}};
+ const app={globalData:{data},onData:()=>()=>{}};global.getApp=()=>app;
+ for(const k of Object.keys(require.cache))if(k.includes('miniprogram'))delete require.cache[k];
+ let def;vm.runInNewContext(fs.readFileSync(path.join(root,'miniprogram/packages/collect/archive-detail/archive-detail.js'),'utf8'),{Page:p=>def=p,getApp:()=>app,wx,console,setTimeout,require:n=>require(path.join(root,'miniprogram/packages/collect/archive-detail',n))});
+ const page=Object.assign({data:JSON.parse(JSON.stringify(def.data)),setData(o){Object.assign(this.data,o);}},def);for(const k in def)if(typeof def[k]==='function')page[k]=def[k].bind(page);
+ page.onLoad({id:'aaaaaaa2'});page.build();
+ assert(page.data.cmp&&/保留 1 · 换场 1 · 新增 1 · 没保留 1/.test(page.data.cmp.sum),page.data.cmp&&page.data.cmp.sum);
+ assert.deepEqual(page.data.cmpChips.map(c=>[c.id,c.on]),[['aaaaaaa1',true]]);
+ const tags=[].concat(...page.data.days.map(d=>d.items)).map(i=>i.ctag).filter(Boolean).sort();assert.deepEqual(tags,['换场','新增']);
+ page.setCmp({currentTarget:{dataset:{id:''}}});assert(!page.data.cmp&&page.data.cmpOff,'comparison can be switched off');
+ const sh=page.onShareAppMessage();assert(sh.path.startsWith('/pages/share/share?k='));assert(decodeURIComponent(sh.path.split('k=')[1]).split('~').includes('11/9-12:00-va-h1'),'shared keys follow reschedules');
+ const wxml=fs.readFileSync(path.join(root,'miniprogram/packages/collect/archive-detail/archive-detail.wxml'),'utf8');assert(wxml.includes('bindtap="report"')&&wxml.includes('open-type="share"')&&wxml.includes('id="arc-canvas"'));
+ const pw=fs.readFileSync(path.join(root,'miniprogram/pages/plan/plan.wxml'),'utf8');assert(pw.includes('bindtap="yagoGo"')&&pw.includes('bindtap="yagoOk"'),'mini plan page shows the year-ago reminder');
+ delete global.wx;delete global.getApp;}
+
+console.log('PASS: plan archive — snapshots + stats, stale devices cannot bring archived screenings back (both merge directions, old cloud function), restore/release, reminders (festival / monthly cinema, later ×2), 3000-screening size budget, backup + clear + decode guard, mini-program shelf/detail/plan/my/sync parity, event/joint films, web wiring; v2: snapshot vs final comparison, year-ago reminder, report image, archive sharing');

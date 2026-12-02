@@ -77,6 +77,9 @@ console.log('psync.js copied');
 // 排片档案馆：shared/plan-archive.js 复制给小程序（依赖同目录的 psync.js）
 fs.writeFileSync(path.join(root,'miniprogram/utils/plan-archive.js'),'/* 由 tools/build-fallback.js 从 shared/plan-archive.js 复制，请改 shared/plan-archive.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/plan-archive.js'),'utf8'));
 
+// 排片档案战报长图：shared/archive-poster.js 复制到分包（只有档案详情页用）
+fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/archive-poster.js'),'/* 由 tools/build-fallback.js 从 shared/archive-poster.js 复制，请改 shared/archive-poster.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/archive-poster.js'),'utf8'));
+
 // Film-library membership and search rules shared with the website.
 fs.writeFileSync(path.join(root, 'miniprogram/utils/library.js'), fs.readFileSync(path.join(root, 'shared/library.js'), 'utf8'));
 fs.copyFileSync(path.join(root,'shared/recommend.js'),path.join(root,'miniprogram/utils/recommend.js'));

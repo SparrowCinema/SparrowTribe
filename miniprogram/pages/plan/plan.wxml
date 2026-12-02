@@ -127,6 +127,7 @@
       <view class="btn ghost tool-sub" hover-class="hv" bindtap="toArchive">{{L.t(i,'排片档案馆')}}{{archN ? ' (' + archN + ')' : ''}}</view>
     </view>
     <view wx:if="{{remind}}" class="arc-remind"><text class="arc-rt">{{remind.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{remind.id}}" bindtap="remindGo">{{L.t(i,'收进档案')}}</view><view class="arc-rlater" data-id="{{remind.id}}" bindtap="remindLater">{{L.t(i,'稍后')}}</view></view>
+    <view wx:if="{{yago}}" class="arc-remind"><text class="arc-rt">{{yago.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{yago.aid}}" bindtap="yagoGo">{{L.t(i,'翻看去年')}}</view><view class="arc-rlater" data-id="{{yago.id}}" bindtap="yagoOk">{{L.t(i,'知道了')}}</view></view>
     <view wx:if="{{pfEmpty}}" class="pf-empty card"><text class="b">{{L.t(i,'这个专题还没有加入场次')}}</text><text class="muted small">{{L.t(i,'切换到「全部专题」，或去排片表挑选。')}}</text></view>
     <view wx:if="{{clash}}" class="conflict">
       <text class="b">{{clashTxt}}</text>{{L.t(i,'，已在日程中标红，可一键换场或移出其中一场。')}}

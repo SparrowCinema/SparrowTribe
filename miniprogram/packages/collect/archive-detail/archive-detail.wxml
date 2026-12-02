@@ -17,6 +17,10 @@
       <view wx:if="{{heat.length}}" class="ad-heat"><view wx:for="{{heat}}" wx:key="index" class="ad-hc" style="opacity:{{item}}" /></view>
       <text wx:if="{{recs}}" class="ad-recs">{{recs}}</text>
     </view>
+    <view wx:if="{{cmpChips.length}}" class="ad-cmp">
+      <view class="ad-cmp-chips"><text class="muted">{{L.t(i,'对照')}}</text><text wx:for="{{cmpChips}}" wx:key="id" class="ad-chip {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setCmp">{{item.txt}}</text><text class="ad-chip {{cmpOff ? 'on' : ''}}" data-id="" bindtap="setCmp">{{L.t(i,'不对照')}}</text></view>
+      <block wx:if="{{cmp}}"><text class="ad-cmp-sum">{{cmp.sum}}</text><view wx:for="{{cmp.lists}}" wx:key="t" class="ad-cmp-l"><text class="b">{{item.t}}</text> <text class="muted">{{item.v}}</text></view></block>
+    </view>
     <text wx:if="{{checkTxt}}" class="ad-tip">{{checkTxt}}</text>
     <view wx:for="{{days}}" wx:for-item="day" wx:key="d" class="ad-day">
       <view class="ad-dh"><text class="dd mono">{{day.d}}</text><text class="dw">{{day.wk}}</text><text class="dc">{{day.cnt}}</text></view>
@@ -25,7 +29,7 @@
         <view class="ad-i" data-f="{{item.f}}" bindtap="open">
           <view class="ad-cn">{{item.cn}}<text wx:if="{{item.ed}}" class="ed">{{item.ed}}</text></view>
           <text class="ad-pl">{{item.place}}</text>
-          <text wx:if="{{item.mv}}" class="ad-mv">{{item.mv}}</text>
+          <text wx:if="{{item.mv}}" class="ad-mv">{{item.mv}}</text><text wx:if="{{item.ctag}}" class="ad-ctag">{{item.ctag}}</text>
         </view>
         <view class="ad-s">
           <text wx:if="{{item.s === 'ev'}}" class="ad-st skip">{{L.t(i,'活动场次')}}</text>
@@ -41,6 +45,8 @@
     <view class="ad-actions">
       <view wx:if="{{wantTxt}}" class="btn" hover-class="hv" bindtap="wantAll">{{wantTxt}}</view>
       <view class="btn ghost {{canRestore ? '' : 'off'}}" hover-class="hv" bindtap="restore">{{L.t(i,'恢复到当前排片')}}</view>
+      <view class="btn ghost" hover-class="hv" bindtap="report">{{L.t(i,'生成战报长图')}}</view>
+      <button class="btn ghost" open-type="share">{{L.t(i,'分享这份档案')}}</button>
       <view class="btn ghost" hover-class="hv" bindtap="edit">{{L.t(i,'改名与备注')}}</view>
       <text class="ad-del" bindtap="del">{{L.t(i,'删除档案')}}</text>
     </view>
@@ -59,4 +65,5 @@
       </view>
     </view>
   </view>
+  <canvas type="2d" id="arc-canvas" class="ad-canvas" />
 </view>

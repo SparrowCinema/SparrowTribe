@@ -22,7 +22,7 @@ const app = getApp();
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archN: 0, tidyOpen: false, tidyKind: 'archive', tidyHead: '', tidyTitle: '', tidyNote: '', tidyPre: '', tidyWarn: '', tidyStampTxt: '', tidyStampOn: false },
+  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, yago: null, fold: null, upEmpty: false, archN: 0, tidyOpen: false, tidyKind: 'archive', tidyHead: '', tidyTitle: '', tidyNote: '', tidyPre: '', tidyWarn: '', tidyStampTxt: '', tidyStampOn: false },
   onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); this.off4 = Arch.onChange(() => this.build()); },
   onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   goneSwap(e) { const d = e.currentTarget.dataset; PC.swap(d.k, d.to); wx.showToast({ title: t('已换成新场次'), icon: 'none' }); this.build(); },
@@ -334,10 +334,22 @@ Page({
     this._reminds = rs;
     const r = rs[0];
     const remind = r ? { id: r.id, txt: r.kind === 'month' ? (en ? r.name + ' · ' + r.keys.length + ' finished in ' + AR.defaultTitle({ month: r.month }, true) : AR.defaultTitle({ month: r.month, name: '' }).replace(/ · $/, '') + '的' + r.name + '已散场 · ' + r.keys.length + ' 场') : (en ? r.name + ' is over · ' + r.keys.length + ' screening' + (r.keys.length === 1 ? '' : 's') : r.name + '已全部散场 · ' + r.keys.length + ' 场') } : null;
+    // 第二版：「去年今日」——同一个影展的下一届进行中或即将开始时，提醒去年那一届的档案（与网站 archYearAgo 一致）
+    let yago = null;
+    if (!remind) {
+      const active = data.programmes.filter(p => p.kind !== '院线' && !p.ongoing && ['live', 'soon'].includes(U.progInfo(p, data, idx).status)).map(p => p.id);
+      const y = AR.yearAgo(Arch.all(), { progs: idx.PG, active, dismissed: Arch.dismissed() })[0];
+      if (y) {
+        const G = require('../../utils/growth.js'), wa = W.all(), keys = Object.keys(y.last.snap), seen = keys.filter(k => { const s = y.last.snap[k], rec = wa[s[0]]; if (!rec || rec.del) return false; const iso = AR.isoOf(k, s[1]); return G.views(rec).some(v => v.k === k || v.d === iso); }).length;
+        yago = { id: y.id, aid: y.last.id, txt: en ? 'In ' + y.year + ' you picked ' + keys.length + ' and saw ' + seen + ' · ' + y.name + ' is back' : y.year + ' 年这一届你选了 ' + keys.length + ' 场、看了 ' + seen + ' 场 · ' + y.name + '又来了' };
+      }
+    }
     const n = Arch.count();
-    this.setData({ remind, fold: pastL.length ? { n: pastL.length, open: !!this.pastOpen, txt: en ? 'Finished · ' + pastL.length : '已散场 · ' + pastL.length + ' 场', groups: Object.values(byP).map(g => ({ pid: g.pid, txt: g.name + ' · ' + (en ? g.n : g.n + ' 场') })) } : null,
+    this.setData({ remind, yago, fold: pastL.length ? { n: pastL.length, open: !!this.pastOpen, txt: en ? 'Finished · ' + pastL.length : '已散场 · ' + pastL.length + ' 场', groups: Object.values(byP).map(g => ({ pid: g.pid, txt: g.name + ' · ' + (en ? g.n : g.n + ' 场') })) } : null,
       upEmpty: pastL.length > 0 && pastL.length === list.length, archN: n });
   },
+  yagoGo(e) { wx.navigateTo({ url: '/packages/collect/archive-detail/archive-detail?id=' + e.currentTarget.dataset.id }); },
+  yagoOk(e) { Arch.dismiss(e.currentTarget.dataset.id); this.build(); },
   togglePast() { this.pastOpen = !this.pastOpen; this.build(); },
   remindLater(e) { Arch.dismiss(e.currentTarget.dataset.id); this.build(); },
   remindGo(e) { const r = (this._reminds || []).find(x => x.id === e.currentTarget.dataset.id); if (r) this.openTidyModal('archive', r.keys, r.name, r.month); },

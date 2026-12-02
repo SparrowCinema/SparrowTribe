@@ -409,6 +409,14 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **小程序**：`utils/archstore.js`（存储、合并、release），`pages/plan`（折叠、提醒、整理菜单 + 归档/快照弹窗支持改档名、备注、顺便盖章与快照满 5 份确认；折叠状态下统计天数与生成长图仍含当前专题全部场次），`pages/my`「个人排片」副标题显示「档案 N 份」，分包 `packages/collect/archive`（支持删除后 6 秒撤销）与 `archive-detail`（单弹窗改名与备注，辅助 `packages/collect/utils/archview.js`）。两端均跳过 `ev:1` 活动场次的盖章/想看，联映按组成影片盖章，编号 `No.YYYY-NN` 只计正式归档。`app.json` 的 `preloadRule` 在打开个人排片时预下载分包。页面代码改动需在微信开发者工具上传新版本并提交审核。
 - 测试 `tools/check-plan-archive.js`（随 check-companion 运行）：两个方向的合并、旧版云函数丢掉 `arch`、恢复后不再过滤、统计与热力条、提醒规则、恢复分类、3000 场体积预算（<400KB）、完整备份与清空云端、小程序书架 / 详情 / 同步应用、网站接线与 `?v=` 版本一致。
 
+## 排片档案馆第二版（2026-12-03，网站与小程序）
+
+- **理想排片 vs 最终排片对照**：`shared/plan-archive.js` 的 `compare(a, b)`（a 较早、b 较晚；`kept` / `added` / `dropped` / `swapped`，同一部影片换了场次算 `swapped`，不再算进新增和没保留）与 `partners(arch, id)`（档案找同专题快照，快照找同专题的档案与其他快照，最近的在前）。档案详情页顶部「对照」胶囊默认选最近一份，可切换或「不对照」（网站 `archCmpOf` / `archCmpHTML`，选择只记在内存 `archCmp`；小程序 `archive-detail` 的 `setCmp`）；日程里对应的场次标「新增」「换场」（或在快照里标「后来没留」「后来换场」）。
+- **战报长图**：`shared/archive-poster.js`（`size(c, o)` / `draw(c, o, recap)`，宽 1080，页脚沿用 `shared/recap.js` 的 `footer`）：档名、档期、备注、四个数字、热力条、单日纪录、对照结果、按天日程（最多 `MAX_ROWS` 80 场，其余写「还有 N 场」）。网站按需加载（`LAZY_LIBS.archivePoster`，`archReport` / `archReportData`，`showImageSheet` 保存）；小程序副本在分包 `packages/collect/utils/archive-poster.js`（`node tools/build-fallback.js` 复制），详情页 `report()` 画在隐藏画布 `#arc-canvas`，页脚用小程序码。
+- **分享这份档案**：沿用排片分享链接（网站 `#share=场次键`，小程序 `pages/share?k=场次键`，最多 150 场），改期的场次按变更记录换成新场次；对方看到只读日程，可以和自己的排片对照（`archShare` / `onShareAppMessage`）。
+- **去年今日**：`yearAgo(arch, ctx)`：专题 id 去掉末尾年份相同即同一系列（`seriesOf`，如 `golden-horse-2025` → `golden-horse-2026`），下一届进行中或即将开始（不含院线和常设专题）、且有上一届的「收进档案」（快照不算）时，个人排片顶部出现一行「去年这一届你选了 N 场、看了 M 场」，「翻看去年」打开那份档案，「知道了」后不再出现（`y:<专题id>` 记在整理提醒的「稍后」存储里）。整理提醒优先，没有整理提醒时才显示（网站 `archYearAgoHTML`，小程序 `pages/plan` 的 `yago`）。**新建下一届影展专题时 id 沿用「系列名-年份」**，这个提醒才能对上。
+- 测试在 `tools/check-plan-archive.js` 第 12 节。
+
 ## 开场提醒（2026-11-16）
 
 - 小程序：影片页每场的「加入手机日历」和个人排片页的「批量导入日历」（`wx.addPhoneCalendar`，`alarmOffset: 3600`）本来就带开场前 1 小时提醒。
