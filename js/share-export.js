@@ -51,6 +51,7 @@ function exportPage(shared){let list;
   '<p class="local-note">二维码直达网站首页；分享链接保存此刻的场次选择，之后修改个人排片不会改变已发出的日程。</p></section>';}
 function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function wrapLines(ctx,text,maxWidth){text=tr(String(text));const out=[];let line='';const toks=CJK.test(text)||!/\s/.test(text)?Array.from(text):text.split(/(?<=\s)/);for(const ch of toks){if(ctx.measureText(line+ch).width>maxWidth&&line){out.push(line.trimEnd());line=ch;}else line+=ch;}if(line)out.push(line.trimEnd());return out;}
+function wrapSegLines(ctx,text,maxWidth){const raw=tr(String(text||'')).trim();if(!raw)return [''];if(ctx.measureText(raw).width<=maxWidth)return [raw];const rawSegs=raw.split(' · '),segs=[];for(let i=0;i<rawSegs.length;i++){let seg=rawSegs[i];if(/^(?:⚠\s*)?(?:转场\s*→\s*|To\s+)/.test(seg)&&i+1<rawSegs.length&&!/^(?:步行|地铁|打车|骑行|通常|间隔|(?:walk|metro|taxi|bike|usually|gap)\b)/i.test(rawSegs[i+1])){seg+=' · '+rawSegs[++i];}segs.push(seg);}const out=[];let line='';const pushSeg=seg=>{const parts=wrapLines(ctx,seg,maxWidth);if(!parts.length)return;for(let j=0;j<parts.length-1;j++)out.push(parts[j]);line=parts[parts.length-1];};for(const seg of segs){if(!line){if(ctx.measureText(seg).width<=maxWidth)line=seg;else pushSeg(seg);}else{const cand=line+' · '+seg;if(ctx.measureText(cand).width<=maxWidth)line=cand;else{out.push(line);line='';if(ctx.measureText(seg).width<=maxWidth)line=seg;else pushSeg(seg);}}}if(line)out.push(line);return out.length?out:[''];}
 function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){const ls=wrapLines(ctx,text,maxWidth);ls.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return y+(ls.length-1)*lineHeight;}
 /* 影片 / 专题分享海报：与小程序同一套版式（shared/share-poster.js）；网站页脚二维码指向该页的分享链接 */
 let sposterBusy=false;
@@ -80,7 +81,7 @@ let pngBusy=false;
 async function exportPNG(){const list=currentExport;if(!list.length||pngBusy)return;pngBusy=true;toast('正在生成排片长图…');
   try{try{await Promise.all(['900 64px "Noto Serif SC"','700 30px "Noto Sans SC"','500 24px "IBM Plex Mono"'].map(f=>document.fonts.load(f,'麻雀映画部落排片0123')));}catch(e){}
   const SERIF='"Noto Serif SC","Songti SC",serif',SANS='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif',MONO='"IBM Plex Mono",Menlo,monospace';
-  const W=1080,P=64,ROW=196,GAP=52,DAYH=104,STATS=150,FOOT=420;
+  const W=1080,P=64,ROW=196,GAP=52,GAPLH=30,VENUELH=32,DAYH=104,STATS=150,FOOT=420,GAPW=W-2*P-220,IW2=W-P-24-(P+232+104+24);
   const groups=byDay(list),imgs={};const marks=await Promise.all(['brand/mark-movies.png','brand/mark-tribe.png'].map(loadImg));await Promise.all([...new Set(list.map(s=>s.id))].map(async id=>{imgs[id]=await loadImg(pst(id));}));
   const pids=[...new Set(list.map(x=>x.p))].filter(id=>PG[id]),mc=document.createElement('canvas').getContext('2d');
   let TS=pids.length===1?92:68,titleLines=[];const fitT=()=>{mc.font='900 '+TS+'px '+SERIF;const mw=W-2*P;titleLines=[];
@@ -88,7 +89,13 @@ async function exportPNG(){const list=currentExport;if(!list.length||pngBusy)ret
     else{const show=pids.length>3?pids.slice(0,2):pids;show.forEach(id=>{const ls=wrapLines(mc,PG[id].name,mw);titleLines.push(ls.length>1?ls[0].replace(/\s+$/,'')+'…':ls[0]);});if(pids.length>3)titleLines.push(LANG==='en'?'+ '+(pids.length-2)+' more':'等 '+pids.length+' 个专题');}};
   const kickT=LANG==='en'?'Screening plan':'观影日程';fitT();while(titleLines.length>3&&TS>52){TS-=6;fitT();}if(pids.length>1){TS=60;fitT();while(titleLines.some(l=>l.endsWith('…'))&&TS>44){TS-=4;fitT();}}
   const TLH=Math.round(TS*1.2),TY0=152+14+TS,HEAD=TY0+(titleLines.length-1)*TLH+64;
-  const H=HEAD+STATS+groups.reduce((n,[,it])=>n+DAYH+it.length*ROW+(it.length-1)*GAP+24,0)+FOOT;
+  const dayLayouts=groups.map(([,items])=>items.map((s,i)=>{
+    let gap=null;
+    if(i){const g=gapOf(items[i-1],s);mc.font='400 22px '+SANS;const lines=wrapSegLines(mc,(g.cls==='clash'?'⚠ ':'')+g.txt,GAPW);gap={cls:g.cls,lines,h:GAP+Math.max(0,lines.length-1)*GAPLH};}
+    mc.font='500 24px '+SANS;const venueLines=wrapSegLines(mc,(LANG==='en'?vShort(VN[s.v]):VN[s.v].name)+' · '+hallOf(s).name,IW2);
+    return {gap,venueLines,rowH:ROW+Math.max(0,venueLines.length-1)*VENUELH};
+  }));
+  const H=HEAD+STATS+dayLayouts.reduce((n,rows)=>n+DAYH+rows.reduce((a,r)=>a+(r.gap?r.gap.h:0)+r.rowH,0)+24,0)+FOOT;
   const cv=document.createElement('canvas'),scale=1;cv.width=W*scale;cv.height=H*scale;const c=cv.getContext('2d');c.scale(scale,scale);c.textBaseline='alphabetic';
   c.fillStyle='#efe6d4';c.fillRect(0,0,W,H);
   // header band：专题名最大，品牌与 Logo 缩小放角落
@@ -103,23 +110,24 @@ async function exportPNG(){const list=currentExport;if(!list.length||pngBusy)ret
   const st=planStats(list);let sx=P;[[st.n,'场放映'],[st.days,'天行程'],[st.hm,'银幕时长']].forEach(([v,l])=>{c.fillStyle='#2b2117';c.font='600 56px '+MONO;c.fillText(String(v),sx,HEAD+92);const w=c.measureText(String(v)).width;c.fillStyle='#7a6a55';c.font='400 24px '+SANS;c.fillText(l,sx+w+10,HEAD+92);sx+=Math.max(250,w+150);});
   c.fillStyle='#d8cbb1';c.fillRect(P,HEAD+STATS-24,W-2*P,2);
   let y=HEAD+STATS;
-  groups.forEach(([d,items])=>{
+  groups.forEach(([d,items],gi)=>{
     c.fillStyle='#8e2a22';c.font='600 44px '+MONO;c.fillText(d,P,y+56);const dw=c.measureText(d).width;c.font='700 26px '+SANS;c.fillText(wk(d),P+dw+16,y+56);
     c.fillStyle='#7a6a55';c.font='400 22px '+SANS;const meta=items.length+' 场 · '+items[0].t+' – '+fmt(endMin(items[items.length-1]));c.textAlign='right';c.fillText(meta,W-P,y+56);c.textAlign='left';
     y+=DAYH;
-    items.forEach((s,i)=>{const f=F[s.id];
-      if(i){const g=gapOf(items[i-1],s);c.font='400 22px '+SANS;c.fillStyle=g.cls==='clash'?'#b3261e':g.cls==='tight'?'#b26a1f':'#7a6a55';const gl=wrapLines(c,(g.cls==='clash'?'⚠ ':'')+g.txt,W-2*P-220);c.fillText(gl[0]+(gl.length>1?'…':''),P+220,y+GAP/2+6);c.fillStyle='#d8cbb1';c.fillRect(P+180,y-10,2,GAP+20);y+=GAP;}
+    items.forEach((s,i)=>{const f=F[s.id],lay=dayLayouts[gi][i];
+      if(lay.gap){const gp=lay.gap;c.font='400 22px '+SANS;c.fillStyle=gp.cls==='clash'?'#b3261e':gp.cls==='tight'?'#b26a1f':'#7a6a55';gp.lines.forEach((l,li)=>c.fillText(l,P+220,y+24+li*GAPLH));c.fillStyle='#d8cbb1';c.fillRect(P+180,y-10,2,gp.h);y+=gp.h;}
       // card
-      c.fillStyle='#f8f2e6';rr(c,P+200,y,W-2*P-200,ROW-20,14);c.fill();c.fillStyle=regColor(f);rr(c,P+200,y,8,ROW-20,4);c.fill();
+      const cardH=lay.rowH-20;
+      c.fillStyle='#f8f2e6';rr(c,P+200,y,W-2*P-200,cardH,14);c.fill();c.fillStyle=regColor(f);rr(c,P+200,y,8,cardH,4);c.fill();
       c.fillStyle='#2b2117';c.font='600 40px '+MONO;c.fillText(s.t,P,y+52);c.fillStyle='#7a6a55';c.font='400 26px '+MONO;c.fillText('— '+fmt(endMin(s)),P,y+92);
-      const im=imgs[s.id],tx=P+232,ty=y+18,tw=104,th=ROW-56;
+      const im=imgs[s.id],tx=P+232,tw=104,th=ROW-56,ty=y+Math.round((cardH-th)/2);
       if(im){c.save();rr(c,tx,ty,tw,th,6);c.clip();const r=Math.max(tw/im.width,th/im.height),iw=im.width*r,ih=im.height*r;c.drawImage(im,tx+(tw-iw)/2,ty+(th-ih)/2,iw,ih);c.restore();}
       else{c.fillStyle=regColor(f);rr(c,tx,ty,tw,th,6);c.fill();c.fillStyle='#fffaf0';c.font='900 44px '+SERIF;c.fillText(f.cn[0],tx+30,ty+80);}
       const ix=tx+tw+24,iw2=W-P-24-ix;c.fillStyle='#2b2117';c.font='700 36px '+SANS;const tl=wrapLines(c,f.cn,iw2-(f.version?110:0));c.fillText(tl[0]+(tl.length>1?'…':''),ix,y+58);
       if(f.version){const tw2=c.measureText(tl[0]+(tl.length>1?'…':'')).width;c.font='600 20px '+MONO;const vw=c.measureText(f.version).width+18;c.strokeStyle='#8e2a22';c.lineWidth=2;rr(c,ix+tw2+12,y+32,vw,32,6);c.stroke();c.fillStyle='#8e2a22';c.fillText(f.version,ix+tw2+21,y+56);}
       c.fillStyle='#7a6a55';c.font='400 24px '+SANS;c.fillText(wrapLines(c,(f.dir?f.dir+' · ':'')+minText(f),iw2)[0],ix,y+100);
-      c.fillStyle='#2f6f6c';c.font='500 24px '+SANS;c.fillText(wrapLines(c,(LANG==='en'?vShort(VN[s.v]):VN[s.v].name)+' · '+hallOf(s).name,iw2)[0],ix,y+140);
-      y+=ROW;});
+      c.fillStyle='#2f6f6c';c.font='500 24px '+SANS;lay.venueLines.forEach((l,li)=>c.fillText(l,ix,y+140+li*VENUELH));
+      y+=lay.rowH;});
     y+=24;});
   // footer with QR
   const fy=y+20;c.fillStyle='#2b2117';rr(c,P,fy,W-2*P,FOOT-84,20);c.fill();

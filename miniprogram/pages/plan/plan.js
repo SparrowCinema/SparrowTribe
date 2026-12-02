@@ -260,7 +260,7 @@ Page({
         const canvas = res && res[0] && res[0].node; if (!canvas) return fail();
         const days = this.data.days, k = 0.7, c = canvas.getContext('2d');
         const head = poster.layout(c, { pgs: this.pgs, en: I.isEn() });
-        canvas.width = Math.round(poster.D.W * k); canvas.height = Math.round(poster.heightOf(days, head.HEAD) * k);
+        canvas.width = Math.round(poster.D.W * k); canvas.height = Math.round(poster.heightOf(days, head.HEAD, c) * k);
         c.scale(k, k);
         const load = src => new Promise(r => { if (!src) return r(null); const im = canvas.createImage(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
         const items = days.reduce((a, g) => a.concat(g.items), []), imgs = {};
