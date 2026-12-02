@@ -10,6 +10,8 @@ function get() {
 }
 function save(push = true) {
   try { wx.setStorageSync(KEY, [...cache]); } catch (e) {}
+  // 排片档案馆：本机重新加进排片的场次从档案的「已移出」里去掉，同步时才不会被过滤掉（utils/archstore.js）
+  try { require('./archstore.js').release([...cache]); } catch (e) { }
   listeners.forEach(fn => fn(cache));
   if (push && wx.cloud) wx.cloud.callFunction({ name: 'plan', data: { action: 'set', keys: [...cache] } }).catch(() => {});
 }

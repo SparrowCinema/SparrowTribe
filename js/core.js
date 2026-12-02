@@ -96,7 +96,7 @@ function progSpineHTML(p,opts={}){
   const sub=opts.sub||(opts.count!=null?tr(opts.count+" 部"):"");
   const art=p.cardCover||p.cover||opts.art||"";
   const attr=opts.attr||`data-prog="${esc(p.id)}"`;
-  return `<button type="button" class="pspine${opts.active?" on":""}" ${attr} style="--sp-bg:${st.bg};--sp-ink:${st.ink}" aria-label="${esc(p.name+(sub?" · "+sub:""))}"><span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">(${esc(sub)})</span>`:""}</span><span class="ps-mid"><b class="ps-title">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
+  return `<button type="button" class="pspine${opts.active?" on":""}${opts.cls?" "+opts.cls:""}" ${attr} style="--sp-bg:${st.bg};--sp-ink:${st.ink}" aria-label="${esc(p.name+(sub?" · "+sub:""))}"><span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">(${esc(sub)})</span>`:""}</span><span class="ps-mid"><b class="ps-title">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
 }
 function progMiniSpinesHTML(list){
   const L=window.SparrowLibrary;
