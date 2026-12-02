@@ -792,8 +792,11 @@
     }
    ],
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.85:1"
+    ],
+    "checked": "2026-12-02"
    }
   },
   {
