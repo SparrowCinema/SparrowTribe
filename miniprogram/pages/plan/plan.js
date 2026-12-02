@@ -12,6 +12,7 @@ const Stats = require('../../utils/stats.js');
 const Remind = require('../../utils/remind.js');
 const Arch = require('../../utils/archstore.js');
 const G = require('../../utils/growth.js');
+const SY = require('../../utils/sync.js');
 const AR = Arch.A;
 const t = I.tr;
 // 多选：pf 是 'all' 或逗号连接的多个专题 id（「或」关系）
@@ -22,8 +23,8 @@ Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
   data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archN: 0, tidyOpen: false, tidyKind: 'archive', tidyHead: '', tidyTitle: '', tidyNote: '', tidyPre: '', tidyWarn: '', tidyStampTxt: '', tidyStampOn: false },
-  onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); },
-  onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
+  onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); this.off4 = Arch.onChange(() => this.build()); },
+  onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   goneSwap(e) { const d = e.currentTarget.dataset; PC.swap(d.k, d.to); wx.showToast({ title: t('已换成新场次'), icon: 'none' }); this.build(); },
   goneOk(e) { PC.dismiss(e.currentTarget.dataset.k); this.build(); },
   movedOk(e) { PC.movedOk(e.currentTarget.dataset.k); this.build(); },
@@ -118,7 +119,7 @@ Page({
     }
   },
   toFilms() { this.setData({ smartOpen: false }); wx.switchTab({ url: '/pages/films/films' }); },
-  onShow() { Stats.stat('pv', 'plan'); wx.setNavigationBarTitle({ title: t('个人排片') }); this.build(); Remind.refresh(() => this.build()); },
+  onShow() { Stats.stat('pv', 'plan'); wx.setNavigationBarTitle({ title: t('个人排片') }); this.build(); Remind.refresh(() => this.build()); if (SY && SY.stale && SY.stale()) SY.quiet(); },
   // 开场提醒（微信订阅消息）：未开启时请求订阅；已开启时可关闭
   remindTap(e) {
     const { key, film } = e.currentTarget.dataset;
@@ -202,7 +203,7 @@ Page({
         v.canRm = U.showDate(s, idx).getTime() - Date.now() > 15 * 60e3; v.rm = v.canRm && Remind.has(v.key);
         return v;
       });
-      return { past: g.items.every(s => U.ended(s, idx)), d: g.d, wk: g.wk, cnt: t(items.length + ' 场'), items, range: g.items[0].t + ' – ' + items[items.length - 1].end };
+      return { y: g.y, past: g.items.every(s => U.ended(s, idx)), d: g.d, wk: g.wk, cnt: t(items.length + ' 场'), items, range: g.items[0].t + ' – ' + items[items.length - 1].end };
     });
   },
   // 排片长图：与网站同版式，只含当前所选专题；保存到相册，或预览后发给朋友

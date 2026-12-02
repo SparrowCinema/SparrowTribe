@@ -1,5 +1,5 @@
 // 排片档案馆书架（2026-12-02，与网站 #archive 一致）：按年份排列，每份档案是一本书脊（复用往期专题书脊，颜色按专题 id 固定），快照细一号、颜色浅一点。
-const U = require('../../../utils/util.js'), I = require('../../../utils/i18n.js'), Lib = require('../../../utils/library.js'), W = require('../../../utils/watched.js'), V = require('../utils/archview.js');
+const U = require('../../../utils/util.js'), I = require('../../../utils/i18n.js'), Lib = require('../../../utils/library.js'), W = require('../../../utils/watched.js'), SY = require('../../../utils/sync.js'), V = require('../utils/archview.js');
 const app = getApp(), t = I.tr;
 Page({
   data: { i: {}, groups: [], years: [], yf: '', empty: true, undoTxt: '' },
@@ -8,6 +8,7 @@ Page({
   onShow() {
     wx.setNavigationBarTitle({ title: t('排片档案馆') });
     this.build();
+    if (SY && SY.stale && SY.stale()) SY.quiet();
     const u = app.globalData && app.globalData.archUndo;
     if (u && Date.now() - u.at < V.AR.KEEP_UNDO * 2) {
       app.globalData.archUndo = null;
