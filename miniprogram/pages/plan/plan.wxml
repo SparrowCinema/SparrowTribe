@@ -48,6 +48,27 @@
      </block>
    </view>
  </view>
+ <view wx:if="{{tidyOpen}}" class="selector-mask" catchtouchmove="noop" catchtap="closeTidyModal">
+   <view class="selector-panel tidy-panel" catchtap="noop">
+     <view class="selector-head"><text>{{tidyHead}}</text><text bindtap="closeTidyModal">×</text></view>
+     <view class="tidy-body">
+       <text class="tidy-lbl">{{L.t(i,'档名')}}</text>
+       <input class="tidy-inp" maxlength="40" value="{{tidyTitle}}" bindinput="onTidyTitle" />
+       <text class="tidy-lbl">{{L.t(i,'备注')}}</text>
+       <input class="tidy-inp" maxlength="120" value="{{tidyNote}}" placeholder="{{L.t(i,'一句话留个念想（可不填）')}}" bindinput="onTidyNote" />
+       <text class="tidy-pre">{{tidyPre}}</text>
+       <text wx:if="{{tidyWarn}}" class="tidy-warn">{{tidyWarn}}</text>
+       <view wx:if="{{tidyStampTxt}}" class="tidy-chk" bindtap="toggleTidyStamp">
+         <text class="selector-check box {{tidyStampOn?'on':''}}">{{tidyStampOn?'✓':''}}</text>
+         <text class="tidy-chkt">{{tidyStampTxt}}</text>
+       </view>
+     </view>
+     <view class="tidy-foot">
+       <view class="btn ghost" hover-class="hv" bindtap="closeTidyModal">{{L.t(i,'取消')}}</view>
+       <view class="btn" hover-class="hv" bindtap="tidyConfirm">{{tidyKind === 'snapshot' ? L.t(i,'存一份快照') : L.t(i,'收进档案')}}</view>
+     </view>
+   </view>
+ </view>
 
   <view id="plan" class="blockh">{{L.t(i,'个人排片')}} <text class="en">MY PLAN</text></view>
   <view wx:if="{{moved.length}}" class="plan-gone plan-moved">

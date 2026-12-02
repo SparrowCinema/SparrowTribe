@@ -17,6 +17,7 @@ const Backup=require('../../utils/profile-backup.js');
 const G = require('../../utils/growth.js');
 const CFG = require('../../utils/cfg.js');
 const Stats = require('../../utils/stats.js');
+const Arch = require('../../utils/archstore.js');
 const t = I.tr;
 const app = getApp();
 
@@ -33,8 +34,8 @@ Page({
     this._hostTapT = now;
     if (++this._hostTapN >= 5) { this._hostTapN = 0; wx.navigateTo({ url: '/packages/collect/checkin-host/checkin-host' }); }
   },
-  onLoad() { try{const v=wx.getStorageSync('sk-recap-sections-v1');if(Array.isArray(v))this.setData({rcSections:R.SECTIONS.map(x=>x[0]).filter(k=>v.includes(k))});}catch(e){} this.setData({ i: I.dict(), en: I.isEn() }); this.measure(); this._rz = () => { this.cuReset(); this.measure(); this.buildSpreads(); }; wx.onWindowResize && wx.onWindowResize(this._rz); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => { this.build(); this.buildPassport(); }); this.off3 = W.onChange(() => this.buildPassport()); },
-  onUnload() { this.offC&&this.offC();this._rz && wx.offWindowResize && wx.offWindowResize(this._rz); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
+  onLoad() { try{const v=wx.getStorageSync('sk-recap-sections-v1');if(Array.isArray(v))this.setData({rcSections:R.SECTIONS.map(x=>x[0]).filter(k=>v.includes(k))});}catch(e){} this.setData({ i: I.dict(), en: I.isEn() }); this.measure(); this._rz = () => { this.cuReset(); this.measure(); this.buildSpreads(); }; wx.onWindowResize && wx.onWindowResize(this._rz); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => { this.build(); this.buildPassport(); }); this.off3 = W.onChange(() => this.buildPassport()); this.off4 = Arch.onChange(() => this.build()); },
+  onUnload() { this.offC&&this.offC();this._rz && wx.offWindowResize && wx.offWindowResize(this._rz); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   // 使用手册有没看过的更新（app.guideLatest 来自 getData 带回的 data/guide.json）时，「使用指南」一行显示「新」
   guideBadge() { let seen = ''; try { seen = wx.getStorageSync('sk-guide-seen') || ''; } catch (e) { } const l = getApp().guideLatest(); this.setData({ guideNew: !!l && l > seen }); },
   onShow() { this.guideBadge(); Stats.stat('pv', 'my'); wx.setNavigationBarTitle({ title: t('我的观影护照') }); this.openPassportFromFilm(); this.build(); this.buildPassport(); this.ppJump(); this.buildSync();C.flush(); if (!this.offS) this.offS = SY.onStatus(() => this.buildSync()); if (SY.stale()) SY.quiet(); },
@@ -209,7 +210,8 @@ Page({
       const live = ids.filter(id => up(id).length).length, fresh = ids.filter(id => Want.newCount(id, up(id))).length;
       this.setData({ wantSub: ids.length ? (en ? ids.length + (ids.length === 1 ? ' film' : ' films') + (fresh ? ' · ' + fresh + ' with new screenings' : live ? ' · ' + live + ' now screening' : '') : ids.length + ' 部' + (fresh ? ' · ' + fresh + ' 部有新场次' : live ? ' · ' + live + ' 部有场次' : '')) : t('在影片页点「想看」，有新场次时会标出') }); }
     const goneN = (() => { try { const d = app.globalData.data; PC.track(d); return PC.list(d).length; } catch (e) { return 0; } })(), goneTxt = goneN ? (en ? goneN + (goneN === 1 ? ' screening changed · ' : ' screenings changed · ') : goneN + ' 场排片有变动 · ') : '';
-    this.setData({ planSub: goneTxt + (list.length ? (en ? list.length + (list.length === 1 ? ' show' : ' shows') + ' · ' + (next ? 'next ' + md : 'all screened') : list.length + ' 场 · ' + (next ? '下一场 ' + md : '已全部放映')) : t('按天查看日程 · 导出长图 · 导入日历 · 分享')) });
+    const archN = Arch.count(), archTxt = archN ? ' · ' + (en ? archN + ' archived plan' + (archN === 1 ? '' : 's') : '档案 ' + archN + ' 份') : '';
+    this.setData({ planSub: goneTxt + (list.length ? (en ? list.length + (list.length === 1 ? ' show' : ' shows') + ' · ' + (next ? 'next ' + md : 'all screened') : list.length + ' 场 · ' + (next ? '下一场 ' + md : '已全部放映')) : t('按天查看日程 · 导出长图 · 导入日历 · 分享')) + archTxt });
   },
   toPlan(e) { const to = e && e.currentTarget.dataset.to; wx.navigateTo({ url: '/pages/plan/plan' + (to ? '?to=' + to : '') }); },
   showImage(path) {

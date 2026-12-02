@@ -28,6 +28,7 @@
           <text wx:if="{{item.mv}}" class="ad-mv">{{item.mv}}</text>
         </view>
         <view class="ad-s">
+          <text wx:if="{{item.s === 'ev'}}" class="ad-st skip">{{L.t(i,'活动场次')}}</text>
           <text wx:if="{{item.s === 'seen'}}" class="ad-st seen">✓ {{item.score}}</text>
           <text wx:if="{{item.s === 'check'}}" class="ad-st check">{{L.t(i,'待核对')}}</text>
           <text wx:if="{{item.s === 'skip'}}" class="ad-st skip">{{L.t(i,'放弃')}}</text>
@@ -45,4 +46,17 @@
     </view>
     <text wx:if="{{!canRestore}}" class="ad-tip">{{L.t(i,'这份档案的场次都已散场，不能恢复到当前排片。')}}</text>
   </block>
+  <view wx:if="{{editOpen}}" class="ad-mask" catchtouchmove="noop" catchtap="closeEdit">
+    <view class="ad-modal" catchtap="noop">
+      <view class="ad-mh"><text class="b">{{L.t(i,'改名与备注')}}</text><text class="ad-mx" bindtap="closeEdit">×</text></view>
+      <text class="ad-ml">{{L.t(i,'档名')}}</text>
+      <input class="ad-inp" maxlength="40" value="{{editTitle}}" bindinput="onEditTitle" />
+      <text class="ad-ml">{{L.t(i,'备注')}}</text>
+      <input class="ad-inp" maxlength="120" value="{{editNote}}" placeholder="{{L.t(i,'一句话留个念想（可不填）')}}" bindinput="onEditNote" />
+      <view class="ad-mfoot">
+        <view class="btn ghost" hover-class="hv" bindtap="closeEdit">{{L.t(i,'取消')}}</view>
+        <view class="btn" hover-class="hv" bindtap="saveEdit">{{L.t(i,'保存')}}</view>
+      </view>
+    </view>
+  </view>
 </view>

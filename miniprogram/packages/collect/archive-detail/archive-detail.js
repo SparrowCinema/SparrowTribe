@@ -4,23 +4,24 @@ const U = require('../../../utils/util.js'), I = require('../../../utils/i18n.js
 const app = getApp(), t = I.tr, AR = V.AR;
 const md = iso => iso ? (+iso.slice(5, 7)) + '/' + (+iso.slice(8, 10)) : '';
 Page({
-  data: { i: {}, ok: false },
+  data: { i: {}, ok: false, editOpen: false, editTitle: '', editNote: '' },
   onLoad(q) { this.id = q.id || ''; this.setData({ i: I.dict() }); this.off1 = V.Arch.onChange(() => this.build()); this.off2 = W.onChange(() => this.build()); this.off3 = app.onData(() => this.build()); },
   onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
   onShow() { this.build(); },
+  noop() { },
   build() {
     const data = app.globalData.data, e = V.Arch.all()[this.id];
     if (!data || !e || e.del) { this.setData({ ok: false }); return; }
     const idx = U.index(data), en = I.isEn(), tl = V.tally(e, data, idx), st = e.stats || {}, c = tl.ctx;
     wx.setNavigationBarTitle({ title: e.title || t('排片档案') });
-    const sameYear = AR.list(V.Arch.all()).filter(x => (x.range[1] || '').slice(0, 4) === (e.range[1] || '').slice(0, 4)).reverse();
+    const sameYear = AR.list(V.Arch.all()).filter(x => x.kind === 'archive' && (x.range[1] || '').slice(0, 4) === (e.range[1] || '').slice(0, 4)).reverse();
     const no = e.kind === 'snapshot' ? 'SNAPSHOT' : 'No.' + (e.range[1] || '').slice(0, 4) + '-' + String(Math.max(1, sameYear.findIndex(x => x.id === this.id) + 1)).padStart(2, '0');
     const maxH = Math.max(1, ...(st.heat || [0]));
     const recs = [st.maxDay > 1 ? (en ? 'Up to ' + st.maxDay + ' a day' : '单日最多 ' + st.maxDay + ' 场') : '', st.gap >= 0 && st.maxDay > 1 ? (en ? 'Tightest gap ' + st.gap + ' min' : '最短转场 ' + st.gap + ' 分钟') : '', st.late ? (en ? 'Latest finish ' + st.late : '最晚散场 ' + st.late) : ''].filter(Boolean).join(' · ');
     const byDay = {}; tl.rows.forEach(r => { (byDay[r.iso] = byDay[r.iso] || []).push(r); });
     const keys = Object.keys(byDay).sort(), many = keys.length > 30;
     const days = keys.filter((d, di) => !many || this.allDays || di < 3).map(d => ({ d: md(d), wk: d ? U.wk(md(d), +d.slice(0, 4)) : '', cnt: en ? byDay[d].length + '' : byDay[d].length + ' 场', items: byDay[d].map(r => {
-      const f = idx.F[r.f] || {}, past = c.isPastRow(r), s = r.watched ? 'seen' : r.skip ? 'skip' : past ? 'check' : 'plan';
+      const f = idx.F[r.f] || {}, past = c.isPastRow(r), s = r.ev ? 'ev' : r.watched ? 'seen' : r.skip ? 'skip' : past ? 'check' : 'plan';
       return { key: r.key, f: r.f, t: r.t, cn: f.cn || r.cn || r.f, ed: f.version || r.ed, place: V.place(idx, r.v, r.h), s, score: r.watched && r.watched.r ? (r.watched.r / 2).toFixed(1).replace('.0', '') + '★' : '', mv: r.moved === 'cancel' ? t('已取消') : r.moved === 'moved' ? t('已改期') : '' };
     }) }));
     const range = e.range[0] ? md(e.range[0]) + (e.range[1] && e.range[1] !== e.range[0] ? ' – ' + md(e.range[1]) : '') : '';
@@ -34,9 +35,9 @@ Page({
   },
   showAll() { this.allDays = true; this.build(); },
   open(e) { wx.navigateTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.f }); },
-  stamp(e) { const r = (this._tl.rows || []).find(x => x.key === e.currentTarget.dataset.key); if (r && V.stamp(r)) wx.showToast({ title: t('已盖章'), icon: 'none' }); this.build(); },
+  stamp(e) { const r = (this._tl.rows || []).find(x => x.key === e.currentTarget.dataset.key); if (r && V.stamp(r, this._idx).length) wx.showToast({ title: t('已盖章'), icon: 'none' }); this.build(); },
   skip(e) { const k = e.currentTarget.dataset.key, a = V.Arch.copy(), x = a[this.id]; if (!x) return; if (x.skip[k]) delete x.skip[k]; else x.skip[k] = 1; x.t = Date.now(); V.Arch.put(a); },
-  wantAll() { const ids = this._tl.miss.filter(f => this._idx.F[f] && !Want.isOn(f) && !W.get(f)); ids.forEach(f => Want.set(f, true)); wx.showToast({ title: ids.length ? (I.isEn() ? 'Added ' + ids.length : '已加入想看 · ' + ids.length + ' 部') : t('都已经在想看里了'), icon: 'none' }); this.build(); },
+  wantAll() { const ids = (this._tl && this._tl.miss) || []; ids.forEach(f => Want.set(f, true)); wx.showToast({ title: ids.length ? (I.isEn() ? 'Added ' + ids.length : '已加入想看 · ' + ids.length + ' 部') : t('都已经在想看里了'), icon: 'none' }); this.build(); },
   restore() {
     if (!this.data.canRestore) return;
     const e = V.Arch.all()[this.id]; if (!e) return; const en = I.isEn(), c = V.ctx(this._data, this._idx), pk = plan.get();
@@ -52,14 +53,28 @@ Page({
     } });
   },
   edit() {
-    const a = V.Arch.copy(), x = a[this.id]; if (!x) return;
-    wx.showModal({ title: t('档名'), editable: true, content: x.title, success: r => { if (!r.confirm) return; const nm = String(r.content || '').trim().slice(0, 40);
-      wx.showModal({ title: t('备注（可不填）'), editable: true, content: x.note || '', placeholderText: t('一句话留个念想（可不填）'), success: r2 => { if (!r2.confirm) return; const b = V.Arch.copy(), y = b[this.id]; if (!y) return; y.title = nm || y.title; y.note = String(r2.content || '').trim().slice(0, 120); y.t = Date.now(); V.Arch.put(b); } }); } });
+    const x = V.Arch.all()[this.id]; if (!x || x.del) return;
+    this.setData({ editOpen: true, editTitle: x.title || '', editNote: x.note || '' });
+  },
+  closeEdit() { this.setData({ editOpen: false }); },
+  onEditTitle(e) { this.setData({ editTitle: e.detail.value }); },
+  onEditNote(e) { this.setData({ editNote: e.detail.value }); },
+  saveEdit() {
+    const a = V.Arch.copy(), y = a[this.id]; if (!y || y.del) { this.setData({ editOpen: false }); return; }
+    const nm = String(this.data.editTitle || '').trim().slice(0, 40), nt = String(this.data.editNote || '').trim().slice(0, 120);
+    y.title = nm || y.title; y.note = nt; y.t = Date.now();
+    V.Arch.put(a);
+    this.setData({ editOpen: false });
+    wx.showToast({ title: I.isEn() ? 'Saved' : '已保存', icon: 'none' });
   },
   del() {
     const x = V.Arch.all()[this.id]; if (!x) return; const en = I.isEn();
     wx.showModal({ title: en ? 'Delete this archive?' : '删除这份档案？', content: en ? 'Its screenings will not return to your plan.' : '「' + x.title + '」里的场次不会回到当前排片。', confirmText: en ? 'Delete' : '删除', confirmColor: '#8e2a22', success: r => {
-      if (!r.confirm) return; const a = V.Arch.copy(); a[this.id] = { del: 1, t: Date.now() }; V.Arch.put(a); wx.showToast({ title: t('档案已删除'), icon: 'none' }); setTimeout(() => wx.navigateBack(), 400);
+      if (!r.confirm) return;
+      const a = V.Arch.copy(), prev = JSON.parse(JSON.stringify(a[this.id]));
+      a[this.id] = { del: 1, t: Date.now() }; V.Arch.put(a);
+      app.globalData.archUndo = { id: this.id, prev, at: Date.now() };
+      wx.navigateBack({ fail: () => wx.redirectTo({ url: '/packages/collect/archive/archive' }) });
     } });
   }
 });

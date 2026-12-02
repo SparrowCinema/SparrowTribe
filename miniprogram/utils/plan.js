@@ -46,7 +46,10 @@ function syncFromCloud() {
     const remote = (res.result && res.result.keys) || [];
     let code = ''; try { code = (wx.getStorageSync('sk-sync') || {}).code || ''; } catch (e) { }
     if (code || get().size || !remote.length) return;
-    cache = new Set(remote); save(false);
+    let keep = remote;
+    try { const Arch = require('./archstore.js'); keep = Arch.A.filterPicks(remote, Arch.all()); } catch (e) { }
+    if (!keep.length) return;
+    cache = new Set(keep); save(false);
   }).catch(() => {});
 }
 

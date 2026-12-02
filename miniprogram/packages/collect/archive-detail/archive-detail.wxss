@@ -38,3 +38,11 @@
 .ad-actions { display: flex; flex-wrap: wrap; gap: calc(14 * var(--r)); align-items: center; margin-top: calc(28 * var(--r)); }
 .ad-actions .off { opacity: .45; }
 .ad-del { color: var(--bad-fg); text-decoration: underline; font-size: calc(21 * var(--fr)); padding: calc(10 * var(--r)); }
+.ad-mask { position: fixed; inset: 0; background: rgba(25, 20, 15, .42); z-index: 100; display: flex; align-items: center; justify-content: center; padding: calc(32 * var(--r)); }
+.ad-modal { width: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: calc(26 * var(--r)); padding: calc(28 * var(--r)); }
+.ad-mh { display: flex; justify-content: space-between; align-items: center; font-size: calc(28 * var(--fr)); margin-bottom: calc(18 * var(--r)); }
+.ad-mx { padding: calc(6 * var(--r)) calc(12 * var(--r)); color: var(--muted); font-size: calc(34 * var(--r)); line-height: 1; }
+.ad-ml { display: block; font-size: calc(20 * var(--fr)); color: var(--muted); margin: calc(14 * var(--r)) 0 calc(8 * var(--r)); }
+.ad-inp { width: 100%; box-sizing: border-box; height: calc(76 * var(--r)); padding: 0 calc(20 * var(--r)); border: 1px solid var(--line); border-radius: calc(14 * var(--r)); background: var(--bg); color: var(--fg); font-size: calc(24 * var(--fr)); }
+.ad-mfoot { display: flex; gap: calc(16 * var(--r)); margin-top: calc(26 * var(--r)); }
+.ad-mfoot .btn { flex: 1; text-align: center; }
