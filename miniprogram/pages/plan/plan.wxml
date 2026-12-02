@@ -100,8 +100,8 @@
       <button class="btn ghost" open-type="share">{{L.t(i,'分享给朋友')}}</button>
       <view class="btn ghost" bindtap="toSchedule">{{L.t(i,'继续选片')}}</view>
       <view class="btn ghost grp-tool" hover-class="hv" bindtap="openGroupPlan">{{L.t(i,'多人凑场接龙')}}</view>
+      <view class="btn ghost" hover-class="hv" bindtap="clear">{{L.t(i,'整理排片')}}</view>
       <view class="btn ghost" hover-class="hv" bindtap="toArchive">{{L.t(i,'排片档案馆')}}{{archN ? ' (' + archN + ')' : ''}}</view>
-      <view class="clear" bindtap="clear">{{L.t(i,'整理排片')}}</view>
     </view>
     <view wx:if="{{remind}}" class="arc-remind"><text class="arc-rt">{{remind.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{remind.id}}" bindtap="remindGo">{{L.t(i,'收进档案')}}</view><view class="arc-rlater" data-id="{{remind.id}}" bindtap="remindLater">{{L.t(i,'稍后')}}</view></view>
     <view wx:if="{{pfEmpty}}" class="pf-empty card"><text class="b">{{L.t(i,'这个专题还没有加入场次')}}</text><text class="muted small">{{L.t(i,'切换到「全部专题」，或去排片表挑选。')}}</text></view>
