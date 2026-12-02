@@ -290,12 +290,12 @@ function venueTransfersHTML(rows){
   const pairs=[];
   for(let i=0;i<geoRows.length;i++)for(let j=i+1;j<geoRows.length;j++){
     if(geoRows[i].v.city!==geoRows[j].v.city)continue;
-    const t=SparrowPlanner.transfer(geoRows[i].v,geoRows[j].v);
-    if(!t||t.km==null)continue;
-    pairs.push({a:stripCity(geoRows[i].v.short||geoRows[i].v.name,geoRows[i].v),b:stripCity(geoRows[j].v.short||geoRows[j].v.name,geoRows[j].v),km:t.km,min:t.min,max:t.max});
+    const t=SparrowPlanner.venueLegs(geoRows[i].v,geoRows[j].v,{en:LANG==='en'});
+    if(!t)continue;
+    pairs.push({a:stripCity(geoRows[i].v.short||geoRows[i].v.name,geoRows[i].v),b:stripCity(geoRows[j].v.short||geoRows[j].v.name,geoRows[j].v),text:t.text});
   }
   if(!pairs.length)return "";
-  return `<section class="vm-xfer"><h3 class="blockh">${esc(tr("跨影院转场参考"))} <small>TRANSFERS</small></h3><div class="vm-xlist">${pairs.map(p=>`<div class="vm-xrow"><b>${esc(p.a)} ↔ ${esc(p.b)}</b><span class="mono">${p.km.toFixed(1)} km · ${esc(tr("约"))} ${p.min}–${p.max} ${esc(tr("分钟"))}</span></div>`).join("")}</div></section>`;
+  return `<section class="vm-xfer"><h3 class="blockh">${esc(tr("跨影院转场参考"))} <small>TRANSFERS</small></h3><div class="vm-xlist">${pairs.map(p=>`<div class="vm-xrow"><b>${esc(p.a)} ↔ ${esc(p.b)}</b><span class="mono">${esc(p.text)}</span></div>`).join("")}</div></section>`;
 }
 const vbTitle=(f,pid)=>(LANG!=="en"&&PG[pid]?.filmTitles?.[f.id])||f.cn;
 const vbDay=s=>s.d+" "+wk(s.d,s.year);

@@ -10,6 +10,64 @@
   const MAINLAND_TZS = new Set(['Asia/Shanghai', 'Asia/Urumqi', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Kashgar']);
   const NON_MAINLAND_CITIES = new Set(['台北', '台中', '高雄', '台南', '新竹', '桃园', '台湾', '香港', '澳门']);
 
+  // 有地铁（含轻轨、市域快线，不含只有有轨电车）的城市，2026-12 核对。
+  // 没列入的城市按「打车 / 骑行」估算；影院可在 catalog 里写 "metro": true/false 单独指定
+  // （如地铁城市的远郊影院附近没有站点），或在 transit.metro 写线路说明（视为有地铁）。
+  // 嘉兴、三亚只有有轨电车，海口、平遥、陵水没有地铁，所以不在表里。
+  const METRO_CITIES = new Set((
+    '北京 上海 天津 重庆 广州 深圳 杭州 南京 苏州 无锡 常州 徐州 南通 宁波 温州 绍兴 金华 台州 ' +
+    '武汉 长沙 郑州 洛阳 成都 西安 沈阳 大连 长春 哈尔滨 青岛 济南 合肥 芜湖 南昌 福州 厦门 ' +
+    '南宁 昆明 贵阳 兰州 乌鲁木齐 呼和浩特 太原 石家庄 东莞 佛山 ' +
+    '香港 澳门 台北 新北 桃园 台中 高雄 ' +
+    '东京 大阪 京都 名古屋 福冈 札幌 横滨 首尔 釜山 新加坡 曼谷 吉隆坡 雅加达 马尼拉 河内 胡志明市 德里 孟买 迪拜 ' +
+    '巴黎 里昂 马赛 柏林 慕尼黑 汉堡 法兰克福 伦敦 罗马 米兰 都灵 那不勒斯 马德里 巴塞罗那 里斯本 维也纳 布拉格 布达佩斯 华沙 ' +
+    '阿姆斯特丹 鹿特丹 布鲁塞尔 哥本哈根 斯德哥尔摩 奥斯陆 赫尔辛基 雅典 伊斯坦布尔 莫斯科 圣彼得堡 ' +
+    '纽约 洛杉矶 旧金山 芝加哥 华盛顿 波士顿 费城 多伦多 蒙特利尔 温哥华 墨西哥城 圣保罗 布宜诺斯艾利斯 悉尼 开罗'
+  ).split(' '));
+  const WALK_KM = 1.2;   // 路程（直线 ×1.35）在此以内建议步行
+  const BIKE_KM = 6;     // 无地铁城市在此以内同时给出骑行时间
+
+  function hasMetro(v) {
+    if (!v) return false;
+    if (v.metro === true || v.metro === false) return v.metro;
+    if (v.transit && v.transit.metro) return true;
+    return METRO_CITIES.has(v.city);
+  }
+
+  // 两家影院之间的出行方式与用时（分钟）。road 为估算路程（公里）。
+  function legsOf(va, vb, road) {
+    const km = Math.round(road * 10) / 10;
+    const taxi = Math.max(8, Math.round(6 + road / 25 * 60));
+    if (road <= WALK_KM) {
+      const walk = Math.max(3, Math.round(road / 4.5 * 60));
+      return { mode: 'walk', km, walk, taxi, metro: 0, bike: 0, need: walk + 5 };
+    }
+    if (hasMetro(va) && hasMetro(vb)) {
+      const metro = Math.max(15, Math.round(12 + road / 32 * 60));
+      return { mode: 'metro', km, walk: 0, taxi, metro, bike: 0, need: Math.min(taxi, metro) + 10 };
+    }
+    const bike = road <= BIKE_KM && !isOverseasGeo(va) ? Math.max(6, Math.round(4 + road / 13 * 60)) : 0;
+    return { mode: 'road', km, walk: 0, taxi, metro: 0, bike, need: Math.min(taxi, bike || taxi) + 10 };
+  }
+
+  function legsText(l, en) {
+    if (l.mode === 'walk') return en ? 'walk ~' + l.walk + ' min (~' + l.km + ' km)' : '步行约 ' + l.walk + ' 分钟（约 ' + l.km + 'km）';
+    const parts = [];
+    if (l.metro) parts.push(en ? 'metro ~' + l.metro + ' min' : '地铁约 ' + l.metro + ' 分钟');
+    parts.push(en ? 'taxi ~' + l.taxi + ' min' : '打车约 ' + l.taxi + ' 分钟');
+    if (l.bike) parts.push(en ? 'bike ~' + l.bike + ' min' : '骑行约 ' + l.bike + ' 分钟');
+    return parts.join(' · ') + (en ? ' (~' + l.km + ' km)' : '（约 ' + l.km + 'km）');
+  }
+
+  // 影院地图页「跨影院转场参考」：两家影院（影院对象）之间
+  function venueLegs(va, vb, opt) {
+    const ga = geoOf(va), gb = geoOf(vb);
+    if (!ga || !gb) return null;
+    const l = legsOf(va, vb, distKm(ga, gb) * 1.35);
+    l.text = legsText(l, !!(opt && opt.en));
+    return l;
+  }
+
   const toMin = t => {
     const p = String(t || '0:0').split(':').map(Number);
     return (p[0] || 0) * 60 + (p[1] || 0);
@@ -102,7 +160,7 @@
     const va = ctx && ctx.VN && ctx.VN[a.v];
     const vb = ctx && ctx.VN && ctx.VN[b.v];
 
-    let kind = 'cross', need = 45, km = 0, taxi = 0, metro = 0;
+    let kind = 'cross', need = 45, km = 0, taxi = 0, metro = 0, walk = 0, bike = 0, mode = '';
     if (a.v === b.v) {
       kind = 'same';
       need = 10;
@@ -112,11 +170,8 @@
     } else {
       const ga = geoOf(va), gb = geoOf(vb);
       if (ga && gb) {
-        const road = distKm(ga, gb) * 1.35;
-        taxi = Math.max(8, Math.round(6 + road / 25 * 60));
-        metro = Math.max(15, Math.round(12 + road / 32 * 60));
-        need = Math.min(taxi, metro) + 10;
-        km = Math.round(road * 10) / 10;
+        const l = legsOf(va, vb, distKm(ga, gb) * 1.35);
+        ({ mode, km, taxi, metro, walk, bike, need } = l);
       }
     }
 
@@ -124,7 +179,7 @@
     const tight = !clash && gap < need;
     const postOverlap = !clash && postMin > 0 && afterPost < -2;
     const postTight = !clash && !postOverlap && postMin > 0 && afterPost < need;
-    return { kind, gap, need, km, taxi, metro, postMin, afterPost, clash, tight, postOverlap, postTight };
+    return { kind, gap, need, km, taxi, metro, walk, bike, mode, postMin, afterPost, clash, tight, postOverlap, postTight };
   }
 
   function defaultDurText(m, en) {
@@ -188,9 +243,7 @@
 
     // 跨影院
     const how = tr.taxi
-      ? (en
-          ? 'metro ~' + tr.metro + ' min · taxi ~' + tr.taxi + ' min (~' + tr.km + ' km)'
-          : '地铁约 ' + tr.metro + ' 分钟 · 打车约 ' + tr.taxi + ' 分钟（约 ' + tr.km + 'km）')
+      ? legsText(tr.mode ? tr : Object.assign({ mode: tr.metro ? 'metro' : 'road' }, tr), en)
       : (en ? 'usually 30–45 min' : '通常需 30–45 分钟');
     const dest = toVenue ? (en ? 'To ' + toVenue + ' · ' : '转场 → ' + toVenue + ' · ') : '';
 
@@ -582,6 +635,7 @@
 
   return {
     POST_MIN, EV_RE, toMin, geoOf, distKm, isOverseasGeo, mapURL,
+    METRO_CITIES, hasMetro, legsOf, legsText, venueLegs,
     qaOf, evOf, postMinOf, transfer, formatGap,
     pairConflict, findConflicts, conflictSwaps, suggestPlan, preAddCheck, preAddText,
     TIERS, TIER_LABEL, normTier

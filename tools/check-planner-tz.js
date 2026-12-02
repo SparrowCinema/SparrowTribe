@@ -136,6 +136,28 @@ assert.strictEqual(trCrossQa.tight, false);
 assert.strictEqual(trCrossQa.postTight, true);
 assert.strictEqual(P.formatGap(trCrossQa, { en: false, toVenue: '万象城' }).cls, 'tight');
 
+// 4b2. 按城市选择交通方式：有地铁写地铁，没地铁写打车/骑行，很近写步行
+assert.strictEqual(trCrossQa.mode, 'metro');
+assert.ok(P.formatGap(trCrossQa, { en: false }).txt.includes('地铁约'));
+{
+  const hk = (id, city, geo, extra) => Object.assign({ id, city, geo }, extra || {});
+  const far = P.venueLegs(hk('h1', '海口', [20.044, 110.199]), hk('h2', '海口', [20.020, 110.330]));
+  assert.strictEqual(far.mode, 'road');
+  assert.ok(!far.text.includes('地铁') && far.text.includes('打车约'), far.text);
+  const nearBike = P.venueLegs(hk('j1', '嘉兴', [30.746, 120.756]), hk('j2', '嘉兴', [30.760, 120.780]));
+  assert.ok(nearBike.bike > 0 && nearBike.text.includes('骑行约') && !nearBike.text.includes('地铁'), nearBike.text);
+  const walk = P.venueLegs(hk('p1', '平遥', [37.200, 112.180]), hk('p2', '平遥', [37.203, 112.184]));
+  assert.strictEqual(walk.mode, 'walk');
+  assert.ok(walk.text.startsWith('步行约'), walk.text);
+  const metro = P.venueLegs(hk('x1', '厦门', [24.48, 118.09]), hk('x2', '厦门', [24.52, 118.15]), { en: true });
+  assert.ok(metro.text.includes('metro'), metro.text);
+  const off = P.venueLegs(hk('x1', '厦门', [24.48, 118.09]), hk('x3', '厦门', [24.52, 118.15], { metro: false }));
+  assert.ok(!off.text.includes('地铁'), off.text);
+  const viaTransit = P.venueLegs(hk('s1', '三亚', [18.25, 109.50], { transit: { metro: '1号线' } }), hk('s2', '三亚', [18.30, 109.56], { transit: { metro: '1号线' } }));
+  assert.strictEqual(viaTransit.mode, 'metro');
+  assert.ok(!P.hasMetro({ city: '三亚' }) && !P.hasMetro({ city: '陵水' }) && P.hasMetro({ city: '台北' }));
+}
+
 // 4c. 跨城市同一天
 const sCity = { d: '11/20', t: '17:00', id: 'b', v: 'v3', h: 'h1' };
 const trCity = P.transfer(sA, sCity, ctx);

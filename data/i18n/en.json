@@ -1,5 +1,6 @@
 {
   "exact": {
+    "转场按城市交通方式估算": "Travel by local transport",
     "画幅": "Aspect ratio",
     "影片信息新增画幅": "Aspect ratio added to film info",
     "排片显示全部城市": "Schedule shows every city",
@@ -18934,7 +18935,8 @@
     "右上角可以切换时间轴和清单。": "Switch between timeline and list at the top right.",
     "黄色「映后活动」，蓝色「字幕机」；免费放映、产业放映等写在备注里。": "Yellow means a post-screening event, blue means subtitle display; free or industry screenings are noted below.",
     "点色块或场次旁的「+」加入；「我的 › 个人排片」按天列出，撞场会提醒。": "Tap a block or the + next to a screening. Me › My plan lists them by day and flags clashes.",
-    "相邻两场会估算转场和映后时间，来不及标橙色；点「地图」可以导航。": "Travel and Q&A time between screenings is estimated; tight gaps turn orange. Tap Map to navigate.",
+    "相邻两场会估算转场和映后时间：有地铁的城市写地铁和打车，没有地铁的城市写打车和骑行，很近的写步行；来不及标橙色，点「地图」可以导航。": "Travel and Q&A time between screenings is estimated: metro and taxi in cities with a metro, taxi and bike where there is none, walking for very short hops. Tight gaps turn orange; tap Map to navigate.",
+    "个人排片里跨影院的转场提示改为按城市交通估算：有地铁的城市显示地铁和打车用时，没有地铁的城市（如嘉兴、海口、三亚、平遥）显示打车和骑行，1 公里左右的直接显示步行时间。影院地图页的转场参考同样更新。": "Cross-cinema transfers in your plan now use each city's transport: metro and taxi times where there is a metro, taxi and bike where there isn't (e.g. Jiaxing, Haikou, Sanya, Pingyao), and walking time for hops of about 1 km. The transfer guide on the cinema map page is updated too.",
     "点「想看一键排片」，按必看、可看、随缘排出不撞场的日程；撞场时可一键换场。": "Auto-plan builds a clash-free plan, must-sees first; clashes can be swapped in one tap.",
     "已选场次改期会自动更新，取消时会推荐同片的其他场次。": "If a screening you picked moves, your plan updates; if it's cancelled, other screenings of the film are suggested.",
     "可以加入手机日历，或允许微信提醒：开场前 1 小时、改期或取消时通知你。": "Add screenings to your calendar or allow WeChat alerts an hour before, or when a screening moves or is cancelled.",

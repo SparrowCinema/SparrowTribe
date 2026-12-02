@@ -172,18 +172,13 @@ Page({
         for (let j = i + 1; j < geoRows.length; j++) {
           const a = geoRows[i], b = geoRows[j];
           if (a.city !== b.city) continue;
-          const road = U.distKm(a.geo, b.geo) * 1.35;
-          if (!Number.isFinite(road)) continue;
-          const km = Math.round(road * 10) / 10;
-          const taxi = Math.max(8, Math.round(6 + road / 25 * 60));
-          const metro = Math.max(15, Math.round(12 + road / 32 * 60));
-          const min = road < 0.8 ? Math.max(3, Math.round(road / 4.5 * 60)) : Math.min(taxi, metro);
-          const max = road < 0.8 ? Math.max(min + 2, Math.round(road / 3.5 * 60)) : Math.max(taxi, metro);
+          const l = U.Planner.venueLegs(idx.VN[a.id], idx.VN[b.id], { en });
+          if (!l) continue;
           transfers.push({
             key: a.id + '-' + b.id,
             a: a.short,
             b: b.short,
-            text: en ? `${km.toFixed(1)} km · ~${min}–${max} min` : `${km.toFixed(1)} km · 约 ${min}–${max} 分钟`
+            text: l.text
           });
         }
       }
