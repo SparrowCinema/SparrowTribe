@@ -18,9 +18,9 @@ const app = getApp();
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [] },
+  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '' },
   onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); },
-  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
+  onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
   goneSwap(e) { const d = e.currentTarget.dataset; PC.swap(d.k, d.to); wx.showToast({ title: t('已换成新场次'), icon: 'none' }); this.build(); },
   goneOk(e) { PC.dismiss(e.currentTarget.dataset.k); this.build(); },
   movedOk(e) { PC.movedOk(e.currentTarget.dataset.k); this.build(); },
@@ -287,9 +287,40 @@ Page({
   },
   setProg(e) { this.setData({ pf: e.currentTarget.dataset.id }); this.build(); },
   remove(e) { plan.remove(e.currentTarget.dataset.key); wx.showToast({ title: t('已移出'), icon: 'none' }); },
+  // 整理排片（2026-12-02，与网站 js/plan.js 的 tidyOpen 一致）：原来的「清空」不管专题筛选、一次清掉全部（连云端）。
+  // 现在只作用于当前筛选的专题：可「只移出已散场的场次」或「移出这个范围的全部场次」，完成后 6 秒内可撤销。
   clear() {
-    wx.showModal({ title: t('清空个人排片？'), content: t('会同时清除云端保存的排片。'), confirmText: t('清空'), confirmColor: '#8e2a22',
-      success: r => { if (r.confirm) plan.clear(); } });
+    const data = app.globalData.data, idx = U.index(data), en = I.isEn(), scope = this._list || [];
+    const whole = !sl(this.data.pf).length, pl = n => n === 1 ? '' : 's';
+    const pastKeys = scope.filter(s => U.ended(s, idx)).map(U.keyOf);
+    const allKeys = whole ? [...plan.get()] : scope.map(U.keyOf);
+    if (!allKeys.length) return;
+    const names = (this.data.progs || []).filter(p => p.selected && p.id !== 'all').map(p => p.n);
+    const name = !names.length ? t('全部专题') : names.length > 2 ? names.slice(0, 2).join('、') + (en ? ' and ' + (names.length - 2) + ' more' : ' 等 ' + names.length + ' 个专题') : names.join('、');
+    const rest = whole ? 0 : plan.get().size - allKeys.length, past = pastKeys.length, all = allKeys.length;
+    const opts = [];
+    if (past) opts.push({ txt: en ? 'Remove ' + past + ' finished screening' + pl(past) : '移出已散场的 ' + past + ' 场', keys: pastKeys, mode: 'past' });
+    opts.push({ txt: whole ? (en ? 'Clear all ' + all + ' screening' + pl(all) : '清空全部 ' + all + ' 场') : (en ? 'Remove all ' + all + ' in this scope' : '移出这个范围的全部 ' + all + ' 场'), keys: allKeys, mode: 'all' });
+    const tip = en ? name + ' · ' + all + ' screening' + pl(all) + (past ? ', ' + past + ' over' : '') + (rest > 0 ? ' · other ' + rest + ' kept' : '')
+      : name + ' · 共 ' + all + ' 场' + (past ? '，已散场 ' + past + ' 场' : '') + (rest > 0 ? ' · 其他专题 ' + rest + ' 场不受影响' : '');
+    wx.showActionSheet({ alertText: tip, itemList: opts.map(o => o.txt), itemColor: '#8e2a22',
+      success: r => { const o = opts[r.tapIndex]; if (o) this.tidyRun(o.keys, o.mode); } });
+  },
+  tidyRun(keys, mode) {
+    const n = plan.removeMany(keys);
+    if (!n) return;
+    try { Stats.stat('plan_remove', 'tidy-' + mode); } catch (e) { }
+    clearTimeout(this._undoT);
+    this._undoKeys = keys;
+    this.setData({ undoTxt: I.isEn() ? 'Removed ' + n + ' screening' + (n === 1 ? '' : 's') : '已移出 ' + n + ' 场排片' });
+    this._undoT = setTimeout(() => this.setData({ undoTxt: '' }), 6000);
+  },
+  tidyUndo() {
+    clearTimeout(this._undoT);
+    if (this._undoKeys && this._undoKeys.length) plan.addMany(this._undoKeys);
+    this._undoKeys = null;
+    this.setData({ undoTxt: '' });
+    wx.showToast({ title: t('已恢复'), icon: 'none' });
   },
   open(e) { wx.navigateTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },

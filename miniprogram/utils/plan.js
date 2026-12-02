@@ -28,6 +28,8 @@ function toggle(k) { const s = get(); if (s.has(k)) { s.delete(k); unremind(k); 
 function add(k) { const s = get(); if (!k || s.has(k)) return false; s.add(k); touch(); save(); return true; }
 function addMany(keys) { const s = get(); keys.forEach(k => s.add(k)); touch(); save(); }
 function remove(k) { get().delete(k); unremind(k); touch(); save(); }
+// 整理排片（2026-12-02）：一次移出多场（只移出当前专题 / 已散场的场次），撤销时用 addMany 加回
+function removeMany(keys) { const s = get(), removed = (keys || []).filter(k => s.has(k)); if (!removed.length) return 0; removed.forEach(k => s.delete(k)); unremindMany(removed); touch(); save(); return removed.length; }
 function clear() { const s = get(), removed = [...s]; s.clear(); unremindMany(removed); touch(); save(); }
 // 场次改期后整体换成新场次（utils/planchange.js）：和用户自己改一样更新修改时间，其他设备随同步一起更新
 function migrate(keys) { const prev = get(), next = new Set(keys || []), removed = [...prev].filter(k => !next.has(k)); cache = next; unremindMany(removed); touch(); save(); }
@@ -46,4 +48,4 @@ function syncFromCloud() {
   }).catch(() => {});
 }
 
-module.exports = { get, toggle, add, addMany, remove, clear, replace, migrate, onChange, syncFromCloud };
+module.exports = { get, toggle, add, addMany, remove, removeMany, clear, replace, migrate, onChange, syncFromCloud };
