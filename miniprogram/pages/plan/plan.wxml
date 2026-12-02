@@ -70,7 +70,10 @@
    </view>
  </view>
 
-  <view id="plan" class="blockh">{{L.t(i,'个人排片')}} <text class="en">MY PLAN</text></view>
+  <view id="plan" class="plan-head">
+    <view class="blockh">{{L.t(i,'个人排片')}} <text class="en">MY PLAN</text></view>
+    <view wx:if="{{!empty}}" class="head-add" hover-class="hv" bindtap="toSchedule">＋ {{L.t(i,'继续选片')}}</view>
+  </view>
   <view wx:if="{{moved.length}}" class="plan-gone plan-moved">
     <text class="pg-h">{{movedHead}}</text>
     <text class="pg-p">{{L.t(i,'主办方调整了这些场次，你的排片已经自动换成新时间。')}}</text>
@@ -117,12 +120,11 @@
     <view id="plan-tools" class="tools">
       <view class="btn" hover-class="hv" bindtap="makeImage">{{L.t(i,'生成长图')}}</view>
       <view class="btn ghost" hover-class="hv" bindtap="addAllCalendar">{{L.t(i,'批量导入日历')}}</view>
-      <view class="btn ghost sp-tool" hover-class="hv" bindtap="openSmartPlan">✦ {{smartBtnTxt}}</view>
       <button class="btn ghost" open-type="share">{{L.t(i,'分享给朋友')}}</button>
-      <view class="btn ghost" bindtap="toSchedule">{{L.t(i,'继续选片')}}</view>
+      <view class="btn ghost sp-tool" hover-class="hv" bindtap="openSmartPlan">✦ {{smartBtnTxt}}</view>
       <view class="btn ghost grp-tool" hover-class="hv" bindtap="openGroupPlan">{{L.t(i,'多人凑场接龙')}}</view>
-      <view class="btn ghost" hover-class="hv" bindtap="clear">{{L.t(i,'整理排片')}}</view>
-      <view class="btn ghost" hover-class="hv" bindtap="toArchive">{{L.t(i,'排片档案馆')}}{{archN ? ' (' + archN + ')' : ''}}</view>
+      <view class="btn ghost tool-sub" hover-class="hv" bindtap="clear">{{L.t(i,'整理排片')}}</view>
+      <view class="btn ghost tool-sub" hover-class="hv" bindtap="toArchive">{{L.t(i,'排片档案馆')}}{{archN ? ' (' + archN + ')' : ''}}</view>
     </view>
     <view wx:if="{{remind}}" class="arc-remind"><text class="arc-rt">{{remind.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{remind.id}}" bindtap="remindGo">{{L.t(i,'收进档案')}}</view><view class="arc-rlater" data-id="{{remind.id}}" bindtap="remindLater">{{L.t(i,'稍后')}}</view></view>
     <view wx:if="{{pfEmpty}}" class="pf-empty card"><text class="b">{{L.t(i,'这个专题还没有加入场次')}}</text><text class="muted small">{{L.t(i,'切换到「全部专题」，或去排片表挑选。')}}</text></view>

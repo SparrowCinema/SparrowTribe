@@ -180,7 +180,11 @@ assert.equal(A.defaultTitle({month:'2026-11',name:'院线'}),'2026年11月 · �
  page.onLoad({});page.build();
  assert.equal(page.data.days.length,0,'past screenings are folded by default');
  assert.deepEqual([page.data.stats.n,page.data.stats.d],[2,2],'stats.d counts all scoped days even when past screenings are folded');
- page.makeImage();assert(posterDays&&posterDays.length===2,'makeImage renders all scoped days even when folded');
+ page.makeImage();assert(posterDays&&posterDays.length===2&&posterDays[0].y===2026,'makeImage renders all scoped days with year even when folded');
+ const planWxml=fs.readFileSync(path.join(root,'miniprogram/pages/plan/plan.wxml'),'utf8');
+ assert(planWxml.includes('class="head-add"')&&planWxml.includes('class="btn ghost tool-sub"'),'mini plan moves Keep picking to header and dims tidy/archive strip');
+ const archPageSrc=fs.readFileSync(path.join(root,'miniprogram/packages/collect/archive/archive.js'),'utf8');
+ assert(src.includes('Arch.onChange')&&src.includes('SY.stale()')&&archPageSrc.includes('SY.stale()'),'mini plan and archive shelf auto-sync onShow and react to Arch.onChange');
  // tidy modal with custom title, note, and batch stamp on 2 screenings of the same film + undo
  page.openTidyModal('archive',sameFilm2.map(r=>r.key),'2026金马影展');
  assert(page.data.tidyOpen&&/2 场散场了还没盖章/.test(page.data.tidyStampTxt));
