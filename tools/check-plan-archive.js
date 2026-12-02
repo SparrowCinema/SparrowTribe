@@ -81,15 +81,17 @@ assert.equal(A.defaultTitle({month:'2026-11',name:'院线'}),'2026年11月 · �
   big[A.newId(1e12+a,()=>a/20)]=A.make({kind:'archive',now:1e12+a,title:'我的第 '+a+' 届影展',progs:['p'+a],rows});}
  const size=JSON.stringify(S.cleanArch(big)).length;assert(n===3000&&size<400*1024,'3000 archived screenings take '+Math.round(size/1024)+'KB');}
 
-// 8. 完整备份恢复与清空云端都带上档案
+// 8. 完整备份恢复与清空云端都带上档案；坏档案键不能被静默丢弃
 {const local={watched:{},holder:{n:'',t:0},photo:{d:'',t:0},picks:{k:[CIN],t:1},arch:{}};
  const backup=Object.assign({},S.clean({holder:{n:'',t:0},photo:{d:'',t:0},picks:{k:GH.map(r=>r.key),t:1},arch:{[id]:e}}));
  const r=B.restore(local,B.encode(backup),9000);assert(r.arch[id]&&r.arch[id].t===9000,'backup restores archives');
  assert.deepEqual(r.picks.k,[CIN],'restored plan drops screenings that the restored archive holds');
- const emptied=B.empty({arch:{[id]:e}},9000);assert.equal(emptied.arch[id].del,1,'clearing the cloud tombstones archives');}
+ const emptied=B.empty({arch:{[id]:e}},9000);assert.equal(emptied.arch[id].del,1,'clearing the cloud tombstones archives');
+ const bad=B.encode(backup);bad.profile.arch['bad id']=e;
+ assert.throws(()=>B.decode(bad),/Invalid archive data/,'malformed archive keys must not be silently dropped');}
 
-// 9. 小程序：同步应用时先合并档案再过滤；本机重新加入排片会从档案的 out 里去掉
-{const store={};global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},removeStorageSync:k=>{delete store[k];},cloud:null};
+// 9. 小程序：同步应用时先合并档案再过滤；本机重新加入排片会从档案的 out 里去掉；旧 plan 云备份也会过滤已归档场次
+{const store={};let cloudGet=null;global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},removeStorageSync:k=>{delete store[k];},cloud:{callFunction:o=>o.name==='plan'&&o.data.action==='get'?Promise.resolve({result:{keys:cloudGet||[]}}):Promise.resolve({result:{}})}};
  global.getApp=()=>({globalData:{data:null}});
  for(const k of Object.keys(require.cache))if(k.includes(path.join('miniprogram','utils')))delete require.cache[k];
  const Arch=require('../miniprogram/utils/archstore.js'),plan=require('../miniprogram/utils/plan.js');
@@ -101,40 +103,123 @@ assert.equal(A.defaultTitle({month:'2026-11',name:'院线'}),'2026年11月 · �
  const sync=fs.readFileSync(path.join(root,'miniprogram/utils/sync.js'),'utf8');
  assert(/if \(d\.arch\) Arch\.mergeIn\(d\.arch\);\s*plan\.replace\(Arch\.A\.filterPicks\(d\.picks\.k, Arch\.all\(\)\)\);/.test(sync),'mini sync merges archives before filtering the plan');
  assert(sync.includes('arch: JSON.parse(JSON.stringify(Arch.all()))')&&sync.includes('Arch.onChange(changed)'),'mini snapshot + change trigger');
+ const planSrc=fs.readFileSync(path.join(root,'miniprogram/utils/plan.js'),'utf8');
+ assert(planSrc.includes('Arch.A.filterPicks(remote, Arch.all())'),'legacy plan.syncFromCloud filters archived screenings');
  delete global.wx;delete global.getApp;}
 
-// 10. 小程序档案书架与详情页
-{const store={'sk-plan-archive-v1':{[id]:e,aaaaaaa1:s1}};
- const wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},setNavigationBarTitle(){},showToast(){},navigateTo(o){wx.last=o.url;},showModal(o){wx.modal=o;}};
+// 10. 小程序档案书架与详情页（含：快照不占正式编号、活动场次不待核对/不盖章/不入想看、联映按组成影片盖章、已看/已想看不重复算、单弹层改名备注、删除后 6 秒撤销）
+{const EV_KEY='11/6-18:00-va-h1',JT_KEY='11/7-15:00-va-h1';
+ const GH_EXT=GH.concat([row(EV_KEY,'ev1','2026-11-06','18:00',60,'va'),row(JT_KEY,'jt1','2026-11-07','15:00',90,'va')]);
+ const eExt=A.make({kind:'archive',now:1000,title:'我的金马',progs:['gh'],rows:GH_EXT});
+ const sOld=Object.assign({},snap,{at:500,t:500});
+ const store={'sk-plan-archive-v1':{[id]:eExt,aaaaaaa1:sOld},'sk-watched-v1':{c:{d:'2026-11-20',r:8,k:'',t:100}}};
+ const wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},setNavigationBarTitle(){},showToast(){},navigateTo(o){wx.last=o.url;},navigateBack(){wx.backed=true;},redirectTo(o){wx.redir=o.url;},showModal(o){wx.modal=o;}};
  global.wx=wx;global.getApp=()=>app;
- const shows=GH.map(r=>{const [md,t]=r.key.split('-');return {d:md,t,id:r.f,v:r.v,h:'h1',year:2026};});
- const data={films:['a','b','c'].map(f=>({id:f,cn:'影片'+f,version:'4K'})),shows,programmes:[{id:'gh',name:'2026金马影展',kind:'影展专题'}],venues:[{id:'va',name:'甲影院',city:'台北',halls:[{id:'h1',name:'1厅'}]},{id:'vb',name:'乙影院',city:'台北',halls:[]}],changes:{}};
+ const shows=GH_EXT.map(r=>{const [md,t]=r.key.split('-');return {d:md,t,id:r.f,v:r.v,h:'h1',year:2026};});
+ const data={films:['a','b','c','p1','p2'].map(f=>({id:f,cn:'影片'+f,version:'4K'})).concat([{id:'ev1',cn:'大师讲堂',ev:1},{id:'jt1',cn:'双片联映',screeningParts:['p1','p2']}]),shows,programmes:[{id:'gh',name:'2026金马影展',kind:'影展专题'}],venues:[{id:'va',name:'甲影院',city:'台北',halls:[{id:'h1',name:'1厅'}]},{id:'vb',name:'乙影院',city:'台北',halls:[]}],changes:{}};
  const app={globalData:{data},onData:()=>()=>{}};
  const pg=dir=>{let def;const src=fs.readFileSync(path.join(root,'miniprogram/packages/collect',dir,dir+'.js'),'utf8');
-  vm.runInNewContext(src,{Page:p=>def=p,getApp:()=>app,wx,console,setTimeout,require:n=>require(path.join(root,'miniprogram/packages/collect',dir,n))});
+  vm.runInNewContext(src,{Page:p=>def=p,getApp:()=>app,wx,console,setTimeout:()=>1,clearTimeout(){},require:n=>require(path.join(root,'miniprogram/packages/collect',dir,n))});
   const page=Object.assign({data:JSON.parse(JSON.stringify(def.data)),setData(o){Object.assign(this.data,o);}},def);for(const k in def)if(typeof def[k]==='function')page[k]=def[k].bind(page);return page;};
  for(const k of Object.keys(require.cache))if(k.includes('miniprogram'))delete require.cache[k];
  const shelf=pg('archive');shelf.onLoad();shelf.build();
  assert.equal(shelf.data.groups.length,1);const sp=shelf.data.groups[0].items;assert.equal(sp.length,2);
- assert.equal(sp[0].name,'金马','spine drops 我的 and the year');assert(/看过 0\/3/.test(sp[0].sub));assert(sp[1].snap&&sp[1].sub==='快照');
+ assert.equal(sp[0].name,'金马','spine drops 我的 and the year');assert(/看过 0\/5/.test(sp[0].sub));assert(sp[1].snap&&sp[1].sub==='快照');
  shelf.open({currentTarget:{dataset:{id}}});assert(wx.last.endsWith('archive-detail?id='+id));
  const det=pg('archive-detail');det.onLoad({id});det.build();
- assert(det.data.ok&&det.data.title==='我的金马'&&/No\.2026-0\d/.test(det.data.no));
- assert.deepEqual([det.data.n,det.data.seen,det.data.venues],[3,0,2]);assert.equal(det.data.days.length,2);
- assert.equal(det.data.days[0].items[0].place,'台北 · 甲影院 · 1厅');assert.equal(det.data.days[0].items[0].s,'check','past + not stamped = to check');
+ assert(det.data.ok&&det.data.title==='我的金马'&&det.data.no==='No.2026-01','snapshots do not shift formal archive serial number');
+ assert.deepEqual([det.data.n,det.data.seen,det.data.venues],[5,0,2]);assert.equal(det.data.days.length,3);
+ const day1=det.data.days[0].items,day2=det.data.days[1].items;
+ assert.equal(day1[0].place,'台北 · 甲影院 · 1厅');assert.equal(day1[0].s,'check','past + not stamped = to check');
+ assert.equal(day1[2].s,'ev','event screening is marked ev, not to-check');
+ // c watched on another day (2026-11-20), ev1 is event → miss should be [a, b, p1, p2] (4 films)
+ assert(det.data.wantTxt.includes('4 部'),'miss excludes ev and films already watched on another date');
  det.stamp({currentTarget:{dataset:{key:'11/6-12:10-va-h1'}}});det.build();
  assert.equal(det.data.seen,1,'stamping from the archive writes the passport');assert(store['sk-watched-v1'].a.d==='2026-11-06');
- det.skip({currentTarget:{dataset:{key:'11/8-22:40-va-h1'}}});det.build();assert.equal(det.data.days[1].items[0].s,'skip');
- assert(det.data.wantTxt.includes('2 部'));assert(!det.data.canRestore,'every screening is over');
+ // stamping joint screening stamps p1 and p2 (not jt1), and marks row seen
+ det.stamp({currentTarget:{dataset:{key:JT_KEY}}});det.build();
+ assert(store['sk-watched-v1'].p1&&store['sk-watched-v1'].p2&&!store['sk-watched-v1'].jt1,'joint screening stamps constituent films');
+ assert.equal(det.data.seen,2);
+ // stamping event does nothing
+ det.stamp({currentTarget:{dataset:{key:EV_KEY}}});det.build();
+ assert(!store['sk-watched-v1'].ev1,'event cannot be stamped');
+ det.skip({currentTarget:{dataset:{key:'11/8-22:40-va-h1'}}});det.build();assert.equal(det.data.days[2].items[0].s,'skip');
+ // wantAll adds only remaining unseen & non-wanted film (b), then wantTxt disappears
+ assert(det.data.wantTxt.includes('1 部'));
+ det.wantAll();assert.equal(det.data.wantTxt,'','want button disappears once all unseen films are in watchlist');
+ assert(store['sk-want-v1'].b&&!store['sk-want-v1'].c&&!store['sk-want-v1'].ev1,'want excludes already-watched and event');
+ // unified edit modal saves title & note together
+ det.edit();assert(det.data.editOpen&&det.data.editTitle==='我的金马');
+ det.onEditTitle({detail:{value:'金马 2026 终版'}});det.onEditNote({detail:{value:'很棒的一届'}});det.saveEdit();
+ assert(!det.data.editOpen&&det.data.title==='金马 2026 终版'&&det.data.note==='很棒的一届');
+ assert(!det.data.canRestore,'every screening is over');
+ // delete + 6s undo on archive shelf
+ det.del();assert(wx.modal);wx.modal.success({confirm:true});
+ assert(wx.backed&&app.globalData.archUndo&&app.globalData.archUndo.id===id,'delete passes undo payload to shelf');
+ shelf.onShow();assert(shelf.data.undoTxt==='档案已删除'&&shelf.data.groups[0].items.length===1);
+ shelf.undoDel();assert(shelf.data.undoTxt===''&&shelf.data.groups[0].items.length===2,'undo restores deleted archive');
  delete global.wx;delete global.getApp;}
 
-// 11. 网站接线
-{const web=fs.readFileSync(path.join(root,'js/archive.js'),'utf8'),sync=fs.readFileSync(path.join(root,'js/sync.js'),'utf8'),idx=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
- ['archivePage','archDetailPage','tidyOpen','tidyArchive','archOnPlanSave','archPlanRowsHTML','archRemindHTML','archRestoreOpen'].forEach(f=>assert(web.includes('function '+f+'('),f));
+// 11. 小程序个人排片：已散场折叠时 stats.d 与长图保持完整天数；整理弹窗支持改名/备注/顺便盖章及同片多次盖章倒序撤销；快照上限弹窗确认；「我的」页显示档案数
+{const sameFilm2=[row('11/6-12:10-va-h1','a','2026-11-06','12:10',100,'va'),row('11/8-19:00-va-h1','a','2026-11-08','19:00',100,'va')];
+ const shows=sameFilm2.map(r=>{const [md,t]=r.key.split('-');return {d:md,t,id:r.f,v:r.v,h:'h1',year:2026,p:'gh'};});
+ const data={reg:{},films:[{id:'a',cn:'重映片A',version:'4K',min:100,prog:'gh'}],shows,programmes:[{id:'gh',name:'2026金马影展',kind:'影展专题',start:'2026-11-01',end:'2026-11-10'}],venues:[{id:'va',name:'甲影院',city:'台北',halls:[{id:'h1',name:'1厅'}]}],changes:{}};
+ const store={'sk-plan-v1':sameFilm2.map(r=>r.key),'sk-watched-v1':{},'sk-plan-archive-v1':{}};
+ let modal=null,posterDays=null;
+ const wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>{store[k]=JSON.parse(JSON.stringify(v));},removeStorageSync:k=>{delete store[k];},setNavigationBarTitle(){},showToast(){},showLoading(){},hideLoading(){},showModal(o){modal=o;},showActionSheet(){},createSelectorQuery:()=>({select:()=>({fields:()=>({exec:cb=>cb([{node:{width:0,height:0,getContext:()=>({scale(){},measureText:()=>({width:10}),fillRect(){},fillText(){},beginPath(){},arcTo(){},closePath(){},fill(){},stroke(){},save(){},restore(){},clip(){},arc(){},drawImage(){}}),createImage:()=>({set src(v){this.onload&&this.onload();}})}}])})})}),canvasToTempFilePath(o){o.success({tempFilePath:'/tmp/p.png'});}};
+ const app={globalData:{data},onData:()=>()=>{}};
+ global.wx=wx;global.getApp=()=>app;
+ for(const k of Object.keys(require.cache))if(k.includes('miniprogram'))delete require.cache[k];
+ let def;const src=fs.readFileSync(path.join(root,'miniprogram/pages/plan/plan.js'),'utf8');
+ vm.runInNewContext(src,{Page:p=>def=p,getApp:()=>app,wx,console,setTimeout:()=>1,clearTimeout(){},require:n=>{
+   if(n==='../../utils/poster.js')return {D:{W:1080},layout:()=>({HEAD:200}),heightOf:(days)=>{posterDays=days;return 800;},draw(){}};
+   return require(path.join(root,'miniprogram/pages/plan',n));
+ }});
+ const page=Object.assign({data:JSON.parse(JSON.stringify(def.data)),setData(o){Object.assign(this.data,o);}},def);
+ for(const k in def)if(typeof def[k]==='function')page[k]=def[k].bind(page);
+ page.onLoad({});page.build();
+ assert.equal(page.data.days.length,0,'past screenings are folded by default');
+ assert.deepEqual([page.data.stats.n,page.data.stats.d],[2,2],'stats.d counts all scoped days even when past screenings are folded');
+ page.makeImage();assert(posterDays&&posterDays.length===2,'makeImage renders all scoped days even when folded');
+ // tidy modal with custom title, note, and batch stamp on 2 screenings of the same film + undo
+ page.openTidyModal('archive',sameFilm2.map(r=>r.key),'2026金马影展');
+ assert(page.data.tidyOpen&&/2 场散场了还没盖章/.test(page.data.tidyStampTxt));
+ page.onTidyTitle({detail:{value:'金马二刷纪念'}});page.onTidyNote({detail:{value:'两刷神作'}});page.toggleTidyStamp();page.tidyConfirm();
+ assert(!page.data.tidyOpen&&store['sk-watched-v1'].a&&store['sk-watched-v1'].a.v.length===2,'batch stamp records both views of same film');
+ const savedArch=Object.values(store['sk-plan-archive-v1']).find(x=>!x.del);
+ assert(savedArch&&savedArch.title==='金马二刷纪念'&&savedArch.note==='两刷神作');
+ page.tidyUndo();
+ assert(!store['sk-watched-v1'].a||store['sk-watched-v1'].a.del===1,'reverse undo cleanly removes both views of the same film');
+ // snapshot limit confirmation
+ for(let i=0;i<5;i++)store['sk-plan-archive-v1']['asnap000'+i]=Object.assign({},snap,{at:i+1,t:i+1,progs:['gh']});
+ for(const k of Object.keys(require.cache))if(k.includes('archstore'))delete require.cache[k];
+ // reload with 5 snapshots
+ let def2;vm.runInNewContext(src,{Page:p=>def2=p,getApp:()=>app,wx,console,setTimeout:()=>1,clearTimeout(){},require:n=>require(path.join(root,'miniprogram/pages/plan',n))});
+ const page2=Object.assign({data:JSON.parse(JSON.stringify(def2.data)),setData(o){Object.assign(this.data,o);}},def2);
+ for(const k in def2)if(typeof def2[k]==='function')page2[k]=def2[k].bind(page2);
+ modal=null;page2.archiveDo('snapshot',sameFilm2.map(r=>r.key),'2026金马影展');
+ assert(modal&&/已有 5 份快照/.test(modal.content),'snapshot overwrite asks for confirmation at SNAP_MAX');
+ modal.success({confirm:true});
+ assert(store['sk-plan-archive-v1']['asnap0000'].del===1,'confirming replaces the oldest snapshot');
+ // mini my.js shows archive count
+ const mySrc=fs.readFileSync(path.join(root,'miniprogram/pages/my/my.js'),'utf8');
+ assert(mySrc.includes("require('../../utils/archstore.js')")&&mySrc.includes('Arch.onChange')&&mySrc.includes("'档案 ' + archN + ' 份'"),'mini my page shows archive count and subscribes to archive changes');
+ delete global.wx;delete global.getApp;}
+
+// 12. 网站接线
+{const web=fs.readFileSync(path.join(root,'js/archive.js'),'utf8'),planWeb=fs.readFileSync(path.join(root,'js/plan.js'),'utf8'),sync=fs.readFileSync(path.join(root,'js/sync.js'),'utf8'),idx=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+ ['archivePage','archDetailPage','archEditOpen','tidyOpen','tidyArchive','archOnPlanSave','archPlanRowsHTML','archRemindHTML','archRestoreOpen'].forEach(f=>assert(web.includes('function '+f+'('),f));
+ assert(!web.includes('prompt('),'web rename/note uses sheet instead of chained prompt()');
+ assert(web.includes("x.kind==='archive'"),'web archive serial number excludes snapshots');
+ assert(web.includes('for(let i=(list||[]).length-1;i>=0;i--)'),'web archUnstamp restores in reverse order');
+ assert(planWeb.includes("window.addEventListener('hashchange',()=>{if(document.getElementById('tidy-sheet'))tidyClose(true);});"),'tidy-sheet closes on hashchange');
  assert(sync.includes('if(d.arch)archMergeIn(d.arch);d.picks.k=SparrowArchive.filterPicks(d.picks.k,archAll());'),'web applies archives before the plan');
+ assert(sync.includes('[c.watched,c.want,c.holder,c.photo,c.picks,c.arch]')&&sync.includes("['my','','plan','archive']"),'web sync refreshes plan and archive routes on remote archive change');
+ assert(sync.includes('WATCH_KEY,HOLDER_KEY,PHOTO_KEY,PLAN_KEY,META_KEY,ARCH_KEY')&&sync.includes('archCache=null;'),'applyProfileSafely rolls back ARCH_KEY on storage failure');
  assert(/arch:JSON\.parse\(JSON\.stringify\(archAll\(\)\)\)/.test(sync)&&sync.includes('notesRev,archRev]'),'web snapshot + change detection');
  const v=(idx.match(/shared\/plan-archive\.js\?v=(\w+)/)||[])[1];assert(v&&sw.includes('./shared/plan-archive.js?v='+v),'service worker caches the same plan-archive.js version');
  assert.equal((idx.match(/shared\/psync\.js\?v=(\w+)/)||[])[1],(sw.match(/shared\/psync\.js\?v=(\w+)/)||[])[1],'psync.js version matches sw.js');
+ assert.equal((idx.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],(sw.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],'profile-backup.js version matches sw.js');
  const at=f=>idx.indexOf('<script src="js/'+f+'"');assert(at('archive.js')>at('share-export.js')&&at('archive.js')<at('router.js'),'js/archive.js loads after share-export.js, before router.js');
  const mp=fs.readFileSync(path.join(root,'miniprogram/utils/plan-archive.js'),'utf8');assert(mp.includes(fs.readFileSync(path.join(root,'shared/plan-archive.js'),'utf8')),'mini copy is up to date (run node tools/build-fallback.js)');}
-console.log('PASS: plan archive — snapshots + stats, stale devices cannot bring archived screenings back (both merge directions, old cloud function), restore/release, reminders (festival / monthly cinema, later ×2), 3000-screening size budget, backup + clear, mini-program shelf/detail/sync, web wiring');
+console.log('PASS: plan archive — snapshots + stats, stale devices cannot bring archived screenings back (both merge directions, old cloud function), restore/release, reminders (festival / monthly cinema, later ×2), 3000-screening size budget, backup + clear + decode guard, mini-program shelf/detail/plan/my/sync parity, event/joint films, web wiring');

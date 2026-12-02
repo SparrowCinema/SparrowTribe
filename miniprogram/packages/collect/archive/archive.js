@@ -2,10 +2,31 @@
 const U = require('../../../utils/util.js'), I = require('../../../utils/i18n.js'), Lib = require('../../../utils/library.js'), W = require('../../../utils/watched.js'), V = require('../utils/archview.js');
 const app = getApp(), t = I.tr;
 Page({
-  data: { i: {}, groups: [], years: [], yf: '', empty: true },
+  data: { i: {}, groups: [], years: [], yf: '', empty: true, undoTxt: '' },
   onLoad() { this.setData({ i: I.dict() }); this.off1 = V.Arch.onChange(() => this.build()); this.off2 = W.onChange(() => this.build()); this.off3 = app.onData(() => this.build()); },
-  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
-  onShow() { wx.setNavigationBarTitle({ title: t('排片档案馆') }); this.build(); },
+  onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
+  onShow() {
+    wx.setNavigationBarTitle({ title: t('排片档案馆') });
+    this.build();
+    const u = app.globalData && app.globalData.archUndo;
+    if (u && Date.now() - u.at < V.AR.KEEP_UNDO * 2) {
+      app.globalData.archUndo = null;
+      this._undo = u;
+      clearTimeout(this._undoT);
+      this.setData({ undoTxt: t('档案已删除') });
+      this._undoT = setTimeout(() => { this._undo = null; this.setData({ undoTxt: '' }); }, V.AR.KEEP_UNDO);
+    }
+  },
+  undoDel() {
+    clearTimeout(this._undoT);
+    const u = this._undo; this._undo = null;
+    this.setData({ undoTxt: '' });
+    if (!u || !u.id || !u.prev) return;
+    const a = V.Arch.copy();
+    a[u.id] = Object.assign(u.prev, { t: Date.now() });
+    V.Arch.put(a);
+    wx.showToast({ title: t('已恢复'), icon: 'none' });
+  },
   build() {
     const data = app.globalData.data; if (!data) return;
     const idx = U.index(data), en = I.isEn(), all = V.AR.byYear(V.Arch.all()), years = all.map(g => g.year);

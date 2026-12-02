@@ -16,15 +16,19 @@ function archCount(){return SparrowArchive.list(archAll()).length;}
 /* ---- 场次 → 档案行 ---- */
 function archRowOf(s){const f=F[s.id]||{},k=keyOf(s);return {key:k,f:s.id,cn:f.cn||'',ed:f.version||'',min:durationOf(s),y:+s.year||new Date(now()).getFullYear(),iso:SparrowArchive.isoOf(k,s.year),t:s.t,v:s.v,h:s.h,city:(VN[s.v]||{}).city||''};}
 function archPlace(v,h){const vn=VN[v],hl=vn&&(vn.halls||[]).find(x=>x.id===h);return {v:vn?(vn.short||vn.name):'',h:hl?(hl.short||hl.name):'',city:vn?vn.city||'':''};}
-function archWatchedOn(f,iso,key){const rec=watched[f];if(!rec||rec.del)return null;const vs=window.SparrowGrowth?window.SparrowGrowth.views(rec):(rec.d?[rec]:[]);return vs.find(v=>v.k===key)||vs.find(v=>v.d===iso)||null;}
+function archIsEvent(f){return !!(F[f]&&F[f].ev);}
+function archFilmIds(f){const o=F[f];if(o&&o.ev)return [];if(o&&Array.isArray(o.screeningParts)&&o.screeningParts.length)return o.screeningParts.filter(id=>F[id]&&!F[id].ev);return [f];}
+function archWatchedEver(f){const rec=watched[f];return !!(rec&&!rec.del&&rec.d);}
+function archWatchedOne(f,iso,key){const rec=watched[f];if(!rec||rec.del)return null;const vs=window.SparrowGrowth?window.SparrowGrowth.views(rec):(rec.d?[rec]:[]);return vs.find(v=>v.k===key)||vs.find(v=>v.d===iso)||null;}
+function archWatchedOn(f,iso,key){if(archIsEvent(f))return null;const o=F[f];if(o&&Array.isArray(o.screeningParts)&&o.screeningParts.length){const direct=archWatchedOne(f,iso,key);if(direct)return direct;const parts=archFilmIds(f);if(!parts.length)return null;const hit=parts.map(id=>archWatchedOne(id,iso,key));return hit.every(Boolean)?hit[0]:null;}return archWatchedOne(f,iso,key);}
 function archCtx(e){return {watchedOn:(f,iso)=>null,resolve:k=>typeof MOVES!=='undefined'&&MOVES&&MOVES[k]?MOVES[k].to:undefined,isPastRow:r=>{const sh=SH.find(x=>keyOf(x)===r.key);return sh?isPast(sh):r.iso<todayISO();}};}
-function archRows(e){const c=archCtx(e);return SparrowArchive.rowsOf(e,c).map(r=>Object.assign(r,{watched:archWatchedOn(r.f,r.iso,r.key)}));}
-function archTally(e){const rows=archRows(e),c=archCtx(e);let seen=0,check=0;rows.forEach(r=>{if(r.watched)seen++;else if(!r.skip&&c.isPastRow(r))check++;});const miss=[...new Set(rows.filter(r=>!rows.some(x=>x.f===r.f&&x.watched)).map(r=>r.f))];return {rows,n:rows.length,seen,check,miss};}
+function archRows(e){const c=archCtx(e);return SparrowArchive.rowsOf(e,c).map(r=>Object.assign(r,{ev:archIsEvent(r.f),watched:archWatchedOn(r.f,r.iso,r.key)}));}
+function archTally(e){const rows=archRows(e),c=archCtx(e);let seen=0,check=0;const missSet=new Set();rows.forEach(r=>{if(r.ev)return;if(r.watched)seen++;else{if(!r.skip&&c.isPastRow(r))check++;archFilmIds(r.f).forEach(id=>{if(F[id]&&!F[id].ev&&!archWatchedEver(id)&&!isWant(id))missSet.add(id);});}});return {rows,n:rows.length,seen,check,miss:[...missSet]};}
 function todayISO(){const d=new Date(now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-/* ---- 盖章（档案里「待核对」的场次、收进档案时顺便盖章） ---- */
-function archStamp(r){const G=window.SparrowGrowth;if(!G||!r.iso)return null;const prev=watched[r.f]?JSON.parse(JSON.stringify(watched[r.f])):null;const base=prev&&!prev.del?prev:{};const res=G.putView(base,-1,{d:r.iso,r:0,k:r.key});if(!res.rec)return null;watched[r.f]=Object.assign(res.rec,{t:Date.now()});delete watched[r.f].del;return {f:r.f,prev};}
-function archUnstamp(list){(list||[]).forEach(x=>{watched[x.f]=x.prev?x.prev:{del:1,t:Date.now()};if(x.prev)watched[x.f].t=Date.now();});saveWatched();}
+/* ---- 盖章（档案里「待核对」的场次、收进档案时顺便盖章；活动场次不盖章，联映给各部影片分别盖章） ---- */
+function archStamp(r){const G=window.SparrowGrowth;if(!G||!r.iso||archIsEvent(r.f))return [];const done=[];archFilmIds(r.f).forEach(id=>{if(archWatchedOne(id,r.iso,r.key))return;const prev=watched[id]?JSON.parse(JSON.stringify(watched[id])):null;const base=prev&&!prev.del?prev:{};const res=G.putView(base,-1,{d:r.iso,r:0,k:r.key});if(!res.rec)return;watched[id]=Object.assign(res.rec,{t:Date.now()});delete watched[id].del;done.push({f:id,prev});});return done;}
+function archUnstamp(list){for(let i=(list||[]).length-1;i>=0;i--){const x=list[i];watched[x.f]=x.prev?x.prev:{del:1,t:Date.now()};if(x.prev)watched[x.f].t=Date.now();}if(list&&list.length)saveWatched();}
 
 /* ---- 整理提醒 ---- */
 function archDismissed(){try{return JSON.parse(localStorage.getItem(ARCH_DIS_KEY)||'{}')||{};}catch{return {};}}
@@ -62,7 +66,7 @@ function tidyOpen(opts){tidyClose(true);opts=opts||{};
   document.documentElement.classList.add('ts-lock');tidyPreview();const x=document.querySelector('#tidy-sheet .ts-x');if(x)x.focus({preventScroll:true});}
 function tidyRowsNow(){if(!TIDY)return [];return TIDY.mode==='past'?TIDY.scope.filter(isPast):TIDY.scope;}
 function tidyKeysNow(){if(!TIDY)return [];if(TIDY.opts.keys&&TIDY.mode==='all')return TIDY.opts.keys.slice();return TIDY.mode==='past'?tidyRowsNow().map(keyOf):(planFilt==='all'&&!TIDY.opts.keys?[...picked]:tidyRowsNow().map(keyOf));}
-function tidyUnstamped(){return tidyRowsNow().filter(s=>isPast(s)&&!archWatchedOn(s.id,SparrowArchive.isoOf(keyOf(s),s.year),keyOf(s)));}
+function tidyUnstamped(){return tidyRowsNow().filter(s=>isPast(s)&&!archIsEvent(s.id)&&!archWatchedOn(s.id,SparrowArchive.isoOf(keyOf(s),s.year),keyOf(s)));}
 function tidyPreview(){if(!TIDY)return;const n=tidyRowsNow().length,keep=picked.size-tidyKeysNow().length,up=tidyRowsNow().filter(s=>!isPast(s)).length,un=tidyUnstamped().length;
   const pre=document.getElementById('tidy-pre');if(pre)pre.textContent=AV('收进档案 '+n+' 场 · 当前排片保留 '+Math.max(0,keep)+' 场','Archive '+n+' · '+Math.max(0,keep)+' stay in your plan');
   const w=document.getElementById('tidy-warn');if(w){w.hidden=!up;w.textContent=AV('其中 '+up+' 场还没开场，收进档案后会移出当前排片。','Includes '+up+' upcoming screening'+APL(up)+', which will leave your plan.');}
@@ -71,8 +75,8 @@ function tidyArchive(kind){if(!TIDY)return;const rows=tidyRowsNow();if(!rows.len
   const a=archCopy(),now0=Date.now();
   if(kind==='snapshot'){const old=SparrowArchive.snapshotsFor(a,TIDY.pids[0]||'');if(old.length>=SparrowArchive.SNAP_MAX){if(!confirm(AV('这个专题已有 '+old.length+' 份快照，替换最早的一份？','This programme already has '+old.length+' snapshots. Replace the oldest?')))return;a[old[0].id]={del:1,t:now0};}}
   const id=SparrowArchive.newId(now0),e=SparrowArchive.make({kind,now:now0,title:(nm.trim()&&!(kind==='snapshot'&&nm.trim()===TIDY.defTitle))?nm.trim():SparrowArchive.defaultTitle(TIDY.month?{month:TIDY.month,name:TIDY.name}:{name:TIDY.name,kind},LANG==='en'),note,progs:TIDY.pids,rows:rows.map(archRowOf)});
-  a[id]=e;const stamped=stampOn&&kind==='archive'?tidyUnstamped().map(s=>archStamp(archRowOf(s))).filter(Boolean):[];if(stamped.length)saveWatched();
-  if(!archSave(a))return;const keys=kind==='archive'?tidyKeysNow():[];tidyClose();
+  a[id]=e;const stamped=stampOn&&kind==='archive'?tidyUnstamped().reduce((arr,s)=>arr.concat(archStamp(archRowOf(s))),[]):[];if(stamped.length)saveWatched();
+  if(!archSave(a)){archUnstamp(stamped);return;}const keys=kind==='archive'?tidyKeysNow():[];tidyClose();
   if(keys.length){keys.forEach(k=>picked.delete(k));saveSelection();}
   stat(kind==='archive'?'plan_remove':'export',kind==='archive'?'archive':'snapshot');const y=window.scrollY;route();window.scrollTo(0,y);
   if(kind==='archive')toast(AV('已收进档案馆 · '+rows.length+' 场','Archived '+rows.length+' screening'+APL(rows.length)),SparrowArchive.KEEP_UNDO,{label:AV('撤销','Undo'),fn:()=>{const b=archCopy();b[id]={del:1,t:Date.now()};archSave(b);archUnstamp(stamped);keys.forEach(k=>picked.add(k));saveSelection();const y2=window.scrollY;route();window.scrollTo(0,y2);toast(AV('已恢复','Restored'));}});
@@ -93,15 +97,15 @@ function archivePage(){const groups=SparrowArchive.byYear(archAll()),years=group
 
 /* ---- 档案详情 #archive=<id> ---- */
 function archDetailPage(id){const e=archAll()[id];if(!e||e.del){main.innerHTML='<section class="view gut"><div class="empty-plan"><h3>'+AV('找不到这份档案','Archive not found')+'</h3><button class="primary-button" data-tab="archive">'+AV('回到档案馆','Back to archive')+'</button></div></section>';return;}
-  const t=archTally(e),st=e.stats||{},c=archCtx(e),n0=SparrowArchive.list(archAll()).filter(x=>(x.range[1]||'').slice(0,4)===(e.range[1]||'').slice(0,4)).reverse().findIndex(x=>x.id===id)+1;
+  const t=archTally(e),st=e.stats||{},c=archCtx(e),n0=SparrowArchive.list(archAll()).filter(x=>x.kind==='archive'&&(x.range[1]||'').slice(0,4)===(e.range[1]||'').slice(0,4)).reverse().findIndex(x=>x.id===id)+1;
   const fmtR=r=>r?(+r.slice(5,7))+'/'+(+r.slice(8,10)):'';const range=e.range[0]?(fmtR(e.range[0])+(e.range[1]&&e.range[1]!==e.range[0]?' – '+fmtR(e.range[1]):'')):'';
   const hours=st.min?(Math.round(st.min/6)/10):0,maxH=Math.max(1,...(st.heat||[0]));
   const heat=(st.heat||[]).length>1?'<div class="arc-heat" aria-hidden="true">'+st.heat.map(v=>'<i style="--h:'+(v/maxH).toFixed(2)+'"></i>').join('')+'</div>':'';
   const recs=[st.maxDay>1?AV('单日最多 '+st.maxDay+' 场','Up to '+st.maxDay+' a day'):'',st.gap>=0&&st.maxDay>1?AV('最短转场 '+st.gap+' 分钟','Tightest gap '+st.gap+' min'):'',st.late?AV('最晚散场 '+st.late,'Latest finish '+st.late):''].filter(Boolean);
   const byDay={};t.rows.forEach(r=>{(byDay[r.iso]=byDay[r.iso]||[]).push(r);});
   const days=Object.keys(byDay).sort().map((d,di)=>{const items=byDay[d],hid=Object.keys(byDay).length>30&&di>=3;return '<section class="arc-day'+(hid?' arc-day-more':'')+'"'+(hid?' hidden':'')+'><header><b>'+esc(fmtR(d))+'</b><span>'+esc(d?wk(fmtR(d),+d.slice(0,4)):'')+'</span><small>'+AV(items.length+' 场',items.length+'')+'</small></header><ol>'+items.map(r=>{
-      const pl=archPlace(r.v,r.h),past=c.isPastRow(r),stt=r.watched?'seen':r.skip?'skip':past?'check':'plan';
-      const badge=stt==='seen'?'<span class="arc-st seen" title="'+esc(AV('看过','Seen'))+'">✓'+(r.watched.r?' '+(r.watched.r/2).toFixed(1).replace('.0','')+'★':'')+'</span>':stt==='check'?'<span class="arc-st check">'+AV('待核对','To check')+'</span>':stt==='skip'?'<span class="arc-st skip">'+AV('放弃','Skipped')+'</span>':'';
+      const pl=archPlace(r.v,r.h),past=c.isPastRow(r),stt=r.ev?'ev':r.watched?'seen':r.skip?'skip':past?'check':'plan';
+      const badge=stt==='ev'?'<span class="arc-st skip">'+AV('活动场次','Event')+'</span>':stt==='seen'?'<span class="arc-st seen" title="'+esc(AV('看过','Seen'))+'">✓'+(r.watched.r?' '+(r.watched.r/2).toFixed(1).replace('.0','')+'★':'')+'</span>':stt==='check'?'<span class="arc-st check">'+AV('待核对','To check')+'</span>':stt==='skip'?'<span class="arc-st skip">'+AV('放弃','Skipped')+'</span>':'';
       const mv=r.moved==='cancel'?'<span class="arc-mv">'+AV('已取消','Cancelled')+'</span>':r.moved==='moved'?'<span class="arc-mv">'+AV('已改期','Rescheduled')+'</span>':'';
       const acts=stt==='check'?'<button type="button" class="text-button" data-arch-stamp="'+esc(r.key)+'">'+AV('盖章','Stamp')+'</button><button type="button" class="text-button" data-arch-skip="'+esc(r.key)+'">'+AV('放弃','Skip')+'</button>':stt==='skip'?'<button type="button" class="text-button" data-arch-skip="'+esc(r.key)+'">'+AV('撤回放弃','Undo skip')+'</button>':'';
       return '<li class="arc-row '+stt+'"><div class="arc-t"><b>'+esc(r.t)+'</b></div><div class="arc-i"><button type="button" class="ptitle" data-film="'+esc(r.f)+'"><b>'+esc((F[r.f]||{}).cn||r.cn||r.f)+'</b>'+(((F[r.f]||{}).version||r.ed)?'<span class="ped">'+esc((F[r.f]||{}).version||r.ed)+'</span>':'')+'</button><small>'+esc([pl.city,pl.v,pl.h].filter(Boolean).join(' · '))+'</small>'+(mv?'<div>'+mv+'</div>':'')+'</div><div class="arc-s">'+badge+(acts?'<span class="arc-acts">'+acts+'</span>':'')+'</div></li>';}).join('')+'</ol></section>';}).join('');
@@ -115,6 +119,11 @@ function archDetailPage(id){const e=archAll()[id];if(!e||e.del){main.innerHTML='
     '<div class="arc-actions">'+(t.miss.length?'<button type="button" class="primary-button" data-arch-want="'+esc(id)+'">'+AV('没看的 '+t.miss.length+' 部加入想看','Add '+t.miss.length+' unseen to watchlist')+'</button>':'')+'<button type="button" class="secondary-button" data-arch-restore="'+esc(id)+'"'+(canRestore?'':' disabled title="'+esc(AV('这份档案的场次都已散场','All screenings here are over'))+'"')+'>'+AV('恢复到当前排片','Restore to my plan')+'</button><button type="button" class="secondary-button" data-arch-edit="'+esc(id)+'">'+AV('改名与备注','Rename')+'</button><button type="button" class="text-button dy-del" data-arch-del="'+esc(id)+'">'+AV('删除档案','Delete archive')+'</button></div>'+
     (canRestore?'':'<p class="local-note">'+AV('这份档案的场次都已散场，不能恢复到当前排片。','Every screening here is over, so it cannot go back into your plan.')+'</p>')+'</section>';}
 
+/* ---- 改名与备注（单张底部抽屉，避免两次原生 prompt 取消第二步丢第一步） ---- */
+function archEditOpen(id){const x=archAll()[id];if(!x||x.del)return;tidyClose(true);
+  document.body.insertAdjacentHTML('beforeend','<div class="ts-wrap" id="tidy-sheet"><div class="ts-backdrop" data-tidy="close"></div><section class="ts-sheet" role="dialog" aria-modal="true" aria-labelledby="ae-title"><span class="ts-grab" aria-hidden="true"></span><header class="ts-head"><div><small>EDIT ARCHIVE</small><h3 id="ae-title">'+AV('改名与备注','Rename')+'</h3></div><button type="button" class="ts-x" data-tidy="close" aria-label="'+AV('关闭','Close')+'">×</button></header><form class="ts-body" id="arch-edit-form" data-arch-edit-id="'+esc(id)+'"><label class="tidy-f"><span>'+AV('档名','Title')+'</span><input id="ae-name" maxlength="40" value="'+esc(x.title||'')+'"></label><label class="tidy-f"><span>'+AV('备注','Note')+'</span><input id="ae-note" maxlength="120" value="'+esc(x.note||'')+'" placeholder="'+esc(AV('一句话留个念想（可不填）','A line to remember it by (optional)'))+'"></label><button type="submit" class="primary-button" style="width:100%">'+AV('保存','Save')+'</button></form></section></div>');
+  document.documentElement.classList.add('ts-lock');const el=document.getElementById('ae-name');if(el)el.focus({preventScroll:true});}
+
 /* ---- 恢复 ---- */
 function archRestoreOpen(id){const e=archAll()[id];if(!e)return;const exists=k=>SH.some(s=>keyOf(s)===k),res=SparrowArchive.planRestore(e,null,{exists,resolve:k=>typeof MOVES!=='undefined'&&MOVES&&MOVES[k]?MOVES[k].to:undefined,isPast:k=>{const s=SH.find(x=>keyOf(x)===k);return !s||isPast(s);},picked:k=>picked.has(k)});
   const add=res.ok.length+res.moved.length;const line=(n,zh,en)=>n?'<li>'+AV(zh,en)+'</li>':'';
@@ -126,6 +135,9 @@ function archRestoreGo(id){const res=archRestoreOpen.res;if(!res)return;const a=
   back.forEach(k=>{delete e.out[k];});e.t=Date.now();archSave(a);to.forEach(k=>picked.add(k));saveSelection();tidyClose();toast(AV('已加回 '+to.length+' 场','Added '+to.length+' back'));go('plan');}
 
 /* ---- 事件 ---- */
+document.addEventListener('submit',e=>{if(e.target.id!=='arch-edit-form')return;e.preventDefault();const id=e.target.dataset.archEditId,a=archCopy(),x=a[id];if(!x||x.del){tidyClose();return;}
+  const nm=(document.getElementById('ae-name')||{}).value||'',nt=(document.getElementById('ae-note')||{}).value||'';
+  x.title=nm.trim().slice(0,40)||x.title;x.note=nt.trim().slice(0,120);x.t=Date.now();archSave(a);tidyClose();const y=window.scrollY;route();window.scrollTo(0,y);toast(AV('已保存','Saved'));});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-arch-open],[data-arch-year],[data-arch-remind],[data-arch-later],[data-arch-fold],[data-arch-pastopen],[data-arch-stamp],[data-arch-skip],[data-arch-want],[data-arch-restore],[data-arch-restore-go],[data-arch-edit],[data-arch-del],[data-arch-days]');if(!t)return;const d=t.dataset;
   const rerender=()=>{const y=window.scrollY;route();window.scrollTo(0,y);};
   if(d.archOpen!==undefined){go('archive='+d.archOpen);return;}
@@ -136,11 +148,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-arch-open]
   if(d.archLater!==undefined){const dis=SparrowArchive.dismiss(archDismissed(),d.archLater,Date.now());try{localStorage.setItem(ARCH_DIS_KEY,JSON.stringify(dis));}catch{}rerender();return;}
   if(d.archDays!==undefined){document.querySelectorAll('.arc-day-more').forEach(x=>x.hidden=false);t.remove();return;}
   const id=(location.hash.match(/archive=([\w]+)/)||[])[1];
-  if(d.archStamp!==undefined&&id){const r=archRows(archAll()[id]).find(x=>x.key===d.archStamp);if(r&&archStamp(r)){saveWatched();toast(AV('已盖章','Stamped'));rerender();}return;}
+  if(d.archStamp!==undefined&&id){const e0=archAll()[id],r=e0&&archRows(e0).find(x=>x.key===d.archStamp);if(r&&archStamp(r).length){saveWatched();toast(AV('已盖章','Stamped'));rerender();}return;}
   if(d.archSkip!==undefined&&id){const a=archCopy(),x=a[id];if(!x)return;if(x.skip[d.archSkip])delete x.skip[d.archSkip];else x.skip[d.archSkip]=1;x.t=Date.now();archSave(a);rerender();return;}
-  if(d.archWant!==undefined){const ids=archTally(archAll()[d.archWant]).miss.filter(f=>F[f]&&!isWant(f));ids.forEach(f=>setWant(f,true));toast(ids.length?AV('已加入想看 · '+ids.length+' 部','Added '+ids.length+' to watchlist'):AV('都已经在想看里了','Already on your watchlist'));rerender();return;}
+  if(d.archWant!==undefined){const e0=archAll()[d.archWant];if(!e0)return;const ids=archTally(e0).miss;ids.forEach(f=>setWant(f,true));toast(ids.length?AV('已加入想看 · '+ids.length+' 部','Added '+ids.length+' to watchlist'):AV('都已经在想看里了','Already on your watchlist'));rerender();return;}
   if(d.archRestore!==undefined){archRestoreOpen(d.archRestore);return;}
   if(d.archRestoreGo!==undefined){archRestoreGo(d.archRestoreGo);return;}
-  if(d.archEdit!==undefined){const a=archCopy(),x=a[d.archEdit];if(!x)return;const nm=prompt(AV('档名','Title'),x.title);if(nm===null)return;const nt=prompt(AV('备注（可不填）','Note (optional)'),x.note||'');if(nt===null)return;x.title=nm.trim().slice(0,40)||x.title;x.note=nt.trim().slice(0,120);x.t=Date.now();archSave(a);rerender();return;}
+  if(d.archEdit!==undefined){archEditOpen(d.archEdit);return;}
   if(d.archDel!==undefined){const x=archAll()[d.archDel];if(!x)return;if(!confirm(AV('删除「'+x.title+'」？档案里的场次不会回到当前排片。','Delete “'+x.title+'”? Its screenings will not return to your plan.')))return;const a=archCopy(),prev=a[d.archDel];a[d.archDel]={del:1,t:Date.now()};archSave(a);go('archive');toast(AV('档案已删除','Archive deleted'),SparrowArchive.KEEP_UNDO,{label:AV('撤销','Undo'),fn:()=>{const b=archCopy();b[d.archDel]=Object.assign(prev,{t:Date.now()});archSave(b);go('archive='+d.archDel);}});return;}
 });

@@ -11,6 +11,7 @@ const Lib = require('../../utils/library.js');
 const Stats = require('../../utils/stats.js');
 const Remind = require('../../utils/remind.js');
 const Arch = require('../../utils/archstore.js');
+const G = require('../../utils/growth.js');
 const AR = Arch.A;
 const t = I.tr;
 // 多选：pf 是 'all' 或逗号连接的多个专题 id（「或」关系）
@@ -20,7 +21,7 @@ const app = getApp();
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archN: 0 },
+  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archN: 0, tidyOpen: false, tidyKind: 'archive', tidyHead: '', tidyTitle: '', tidyNote: '', tidyPre: '', tidyWarn: '', tidyStampTxt: '', tidyStampOn: false },
   onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); },
   onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
   goneSwap(e) { const d = e.currentTarget.dataset; PC.swap(d.k, d.to); wx.showToast({ title: t('已换成新场次'), icon: 'none' }); this.build(); },
@@ -181,9 +182,16 @@ Page({
     // 排片档案馆：已散场的场次收成一行（点开才显示），整理提醒、档案馆入口（规则 utils/plan-archive.js，与网站 js/archive.js 一致）
     const pastL = list.filter(s => U.ended(s, idx)), showL = this.pastOpen ? list : list.filter(s => !U.ended(s, idx));
     this.archTidy(all, list, pastL, idx, data);
+    const days = this.buildDays(showL, idx, data, picked, en);
+    const totalDays = new Set(list.map(s => s.d)).size;
+    this.keys = list.map(U.keyOf);
+    this.pgs = [...new Set(list.map(x => U.progForShow(x, idx).name))];
+    this.setData({planScopeName: !sl(pf).length ? t('全部专题') : sl(pf).length === 1 ? ((progs.find(p => p.id === pf) || {}).n || t('全部专题')) : t(sl(pf).length + ' 个专题'), clashTxt: t('有 ' + clash + ' 组场次时间重叠'), swaps, wantN: wantIds.length, wantReady, smartBtnTxt: wantReady ? t('想看一键排片') + ' (' + wantReady + ')' : t('想看一键排片'), progs, pf, days, clash, empty: !all.length, pfEmpty: !!all.length && !list.length, stats: { n: list.length, d: totalDays, hm: Math.floor(minutes / 60) + 'h' + String(minutes % 60).padStart(2, '0') } });
+  },
+  buildDays(rows, idx, data, picked, en) {
     const byDay = [];
-    showL.forEach(s => { let g = byDay.find(x => x.d === s.d); if (!g) { g = { y: U.year(s.d, s.year), d: s.d, wk: U.wk(s.d, s.year), items: [] }; byDay.push(g); } g.items.push(s); });
-    const days = byDay.map(g => {
+    (rows || []).forEach(s => { let g = byDay.find(x => x.d === s.d); if (!g) { g = { y: U.year(s.d, s.year), d: s.d, wk: U.wk(s.d, s.year), items: [] }; byDay.push(g); } g.items.push(s); });
+    return byDay.map(g => {
       const items = g.items.map((s, i) => {
         const v = U.showView(s, idx, data, picked);
         if (i) {
@@ -196,9 +204,6 @@ Page({
       });
       return { past: g.items.every(s => U.ended(s, idx)), d: g.d, wk: g.wk, cnt: t(items.length + ' 场'), items, range: g.items[0].t + ' – ' + items[items.length - 1].end };
     });
-    this.keys = list.map(U.keyOf);
-    this.pgs = [...new Set(list.map(x => U.progForShow(x, idx).name))];
-    this.setData({planScopeName: !sl(pf).length ? t('全部专题') : sl(pf).length === 1 ? ((progs.find(p => p.id === pf) || {}).n || t('全部专题')) : t(sl(pf).length + ' 个专题'), clashTxt: t('有 ' + clash + ' 组场次时间重叠'), swaps, wantN: wantIds.length, wantReady, smartBtnTxt: wantReady ? t('想看一键排片') + ' (' + wantReady + ')' : t('想看一键排片'), progs, pf, days, clash, empty: !all.length, pfEmpty: !!all.length && !list.length, stats: { n: list.length, d: byDay.length, hm: Math.floor(minutes / 60) + 'h' + String(minutes % 60).padStart(2, '0') } });
   },
   // 排片长图：与网站同版式，只含当前所选专题；保存到相册，或预览后发给朋友
   // 一键把当前所选排片里还没放映的场次加入手机日历（逐场写入；已加过的记住，重复点不会重复添加）
@@ -257,14 +262,16 @@ Page({
   },
   makeImage() {
     if (this.busy) return;
-    if (!this.data.days.length) { wx.showToast({ title: t('这个专题还没有加入场次'), icon: 'none' }); return; }
+    const list = this._list || [];
+    if (!list.length) { wx.showToast({ title: t('这个专题还没有加入场次'), icon: 'none' }); return; }
     this.busy = true; wx.showLoading({ title: t('正在生成长图…'), mask: true });
     const fail = msg => { this.busy = false; wx.hideLoading(); wx.showToast({ title: msg || t('生成失败，请稍后再试'), icon: 'none' }); };
     wx.createSelectorQuery().select('#poster').fields({ node: true, size: true }).exec(async res => {
       try {
         const canvas = res && res[0] && res[0].node; if (!canvas) return fail();
-        const days = this.data.days, k = 0.7, c = canvas.getContext('2d');
-        const head = poster.layout(c, { pgs: this.pgs, en: I.isEn() });
+        const data = app.globalData.data, idx = U.index(data), en = I.isEn();
+        const days = this.buildDays(list, idx, data, plan.get(), en), k = 0.7, c = canvas.getContext('2d');
+        const head = poster.layout(c, { pgs: this.pgs, en });
         canvas.width = Math.round(poster.D.W * k); canvas.height = Math.round(poster.heightOf(days, head.HEAD, c) * k);
         c.scale(k, k);
         const load = src => new Promise(r => { if (!src) return r(null); const im = canvas.createImage(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
@@ -272,7 +279,7 @@ Page({
         await Promise.all([...new Set(items.map(i => i.id))].map(async id => { imgs[id] = await load((items.find(i => i.id === id) || {}).poster); }));
         const marks = await Promise.all(['/images/brand/sparrow-movies-sq.png', '/images/brand/sparrow-tribe-sq.png'].map(load));
         const qr = await load('/images/brand/miniprogram-code.jpg');
-        poster.draw(c, { days, head, pgs: this.pgs, stats: this.data.stats, title: t('我的观影日程'), imgs, marks, qr, T: t, en: I.isEn() });
+        poster.draw(c, { days, head, pgs: this.pgs, stats: this.data.stats, title: t('我的观影日程'), imgs, marks, qr, T: t, en });
         wx.canvasToTempFilePath({ canvas, fileType: 'png', success: r => { this.busy = false; wx.hideLoading(); this.showImage(r.tempFilePath); }, fail: () => fail() });
       } catch (e) { fail(); }
     });
@@ -311,9 +318,9 @@ Page({
     // 整理面板：收进档案（已散场 / 全部）、存一份快照、直接删除…（不留档案，原来的两项移到二级菜单）
     const pids = [...new Set(scope.map(s => U.progForShow(s, idx).id))], pname = pids.length === 1 ? ((idx.PG[pids[0]] || {}).name || name) : name;
     const scopeKeys = scope.map(U.keyOf), items = [];
-    if (past) items.push({ txt: en ? 'Archive ' + past + ' finished' : '收进档案 · 已散场的 ' + past + ' 场', go: () => this.archiveDo('archive', pastKeys, pname) });
-    if (scope.length > past || !past) items.push({ txt: en ? 'Archive all ' + scope.length : '收进档案 · 全部 ' + scope.length + ' 场', go: () => this.archiveDo('archive', scopeKeys, pname) });
-    items.push({ txt: en ? 'Save a snapshot only' : '存一份快照（不移出）', go: () => this.archiveDo('snapshot', scopeKeys, pname) });
+    if (past) items.push({ txt: en ? 'Archive ' + past + ' finished' : '收进档案 · 已散场的 ' + past + ' 场', go: () => this.openTidyModal('archive', pastKeys, pname) });
+    if (scope.length > past || !past) items.push({ txt: en ? 'Archive all ' + scope.length : '收进档案 · 全部 ' + scope.length + ' 场', go: () => this.openTidyModal('archive', scopeKeys, pname) });
+    items.push({ txt: en ? 'Save a snapshot only' : '存一份快照（不移出）', go: () => this.openTidyModal('snapshot', scopeKeys, pname) });
     items.push({ txt: en ? 'Delete, no archive…' : '直接删除，不留档案…', go: () => wx.showActionSheet({ alertText: tip, itemList: opts.map(o => o.txt), itemColor: '#8e2a22', success: r => { const o = opts[r.tapIndex]; if (o) this.tidyRun(o.keys, o.mode); } }) });
     wx.showActionSheet({ alertText: tip, itemList: items.map(o => o.txt), success: r => { const o = items[r.tapIndex]; if (o) o.go(); } });
   },
@@ -332,27 +339,112 @@ Page({
   },
   togglePast() { this.pastOpen = !this.pastOpen; this.build(); },
   remindLater(e) { Arch.dismiss(e.currentTarget.dataset.id); this.build(); },
-  remindGo(e) { const r = (this._reminds || []).find(x => x.id === e.currentTarget.dataset.id); if (r) this.archiveAsk(r.keys, r.name, r.month); },
-  foldArchive(e) { const pid = e.currentTarget.dataset.pid, data = app.globalData.data, idx = U.index(data); const ks = (this._list || []).filter(s => U.progForShow(s, idx).id === pid && U.ended(s, idx)).map(U.keyOf); this.archiveAsk(ks, (idx.PG[pid] || {}).name || pid); },
+  remindGo(e) { const r = (this._reminds || []).find(x => x.id === e.currentTarget.dataset.id); if (r) this.openTidyModal('archive', r.keys, r.name, r.month); },
+  foldArchive(e) { const pid = e.currentTarget.dataset.pid, data = app.globalData.data, idx = U.index(data); const ks = (this._list || []).filter(s => U.progForShow(s, idx).id === pid && U.ended(s, idx)).map(U.keyOf); this.openTidyModal('archive', ks, (idx.PG[pid] || {}).name || pid); },
   toArchive() { wx.navigateTo({ url: '/packages/collect/archive/archive' }); },
-  // 收进档案 / 存快照：rows 是要存的场次，keys 是要移出当前排片的场次键（快照不移出）
-  archiveRows(keys) { const data = app.globalData.data, idx = U.index(data), set = new Set(keys); return data.shows.filter(s => idx.F[s.id] && set.has(U.keyOf(s))).map(s => { const f = idx.F[s.id], vn = idx.VN[s.v] || {}, k = U.keyOf(s), y = s.year || U.year(s.d, s.year); return { key: k, f: s.id, cn: f.cn, ed: f.version || '', min: U.durationOf(s, idx), y: +y, iso: AR.isoOf(k, y), t: s.t, v: s.v, h: s.h, city: vn.city || '', p: U.progForShow(s, idx).id }; }); },
-  archiveAsk(keys, name, month) {
-    const en = I.isEn(), n = keys.length; if (!n) return;
-    wx.showModal({ title: en ? 'Archive ' + n + ' screening' + (n === 1 ? '' : 's') + '?' : '收进档案 ' + n + ' 场？', content: en ? 'They move to Plan archive and leave your current plan. You can restore them any time.' : '这些场次会收进「排片档案馆」并移出当前排片，可以随时恢复。', confirmText: en ? 'Archive' : '收进档案', confirmColor: '#8e2a22',
-      success: r => { if (r.confirm) this.archiveDo('archive', keys, name, month); } });
+  // 活动场次不参与盖章，联映场次按组成影片判断 / 盖章（与网站 js/archive.js 一致）
+  archFilmIds(f, idx) {
+    const o = idx && idx.F && idx.F[f];
+    if (o && o.ev) return [];
+    if (o && Array.isArray(o.screeningParts) && o.screeningParts.length) return o.screeningParts.filter(id => idx.F[id] && !idx.F[id].ev);
+    return [f];
   },
-  archiveDo(kind, keys, name, month) {
+  archWatchedOne(f, iso, key) { const rec = W.all()[f]; if (!rec || rec.del) return null; const vs = G.views(rec); return vs.find(v => v.k === key) || vs.find(v => v.d === iso) || null; },
+  archWatchedOn(f, iso, key, idx) {
+    const o = idx && idx.F && idx.F[f];
+    if (o && o.ev) return null;
+    if (o && Array.isArray(o.screeningParts) && o.screeningParts.length) {
+      const direct = this.archWatchedOne(f, iso, key);
+      if (direct) return direct;
+      const parts = this.archFilmIds(f, idx);
+      return parts.length && parts.every(id => this.archWatchedOne(id, iso, key)) ? { d: iso } : null;
+    }
+    return this.archWatchedOne(f, iso, key);
+  },
+  archStampRows(rows, idx) {
+    const done = [];
+    (rows || []).forEach(r => {
+      if (!r.past || !r.iso) return;
+      this.archFilmIds(r.f, idx).forEach(id => {
+        if (this.archWatchedOne(id, r.iso, r.key)) return;
+        const prev = W.all()[id] ? JSON.parse(JSON.stringify(W.all()[id])) : null;
+        const base = prev && !prev.del ? prev : {};
+        const res = G.putView(base, -1, { d: r.iso, r: 0, k: r.key });
+        if (!res.rec) return;
+        const o = Object.assign({}, res.rec); delete o.del; W.set(id, o);
+        done.push({ f: id, prev });
+      });
+    });
+    return done;
+  },
+  archUnstamp(list) {
+    for (let i = (list || []).length - 1; i >= 0; i--) {
+      const x = list[i];
+      if (x.prev && !x.prev.del && x.prev.d) W.set(x.f, x.prev);
+      else W.remove(x.f);
+    }
+  },
+  // 收进档案 / 存快照：rows 是要存的场次，keys 是要移出当前排片的场次键（快照不移出）
+  archiveRows(keys) { const data = app.globalData.data, idx = U.index(data), set = new Set(keys); return data.shows.filter(s => idx.F[s.id] && set.has(U.keyOf(s))).map(s => { const f = idx.F[s.id], vn = idx.VN[s.v] || {}, k = U.keyOf(s), y = s.year || U.year(s.d, s.year); return { key: k, f: s.id, cn: f.cn, ed: f.version || '', min: U.durationOf(s, idx), y: +y, iso: AR.isoOf(k, y), t: s.t, v: s.v, h: s.h, city: vn.city || '', p: U.progForShow(s, idx).id, past: U.ended(s, idx) }; }); },
+  openTidyModal(kind, keys, name, month) {
     const en = I.isEn(), rows = this.archiveRows(keys); if (!rows.length) return;
+    const data = app.globalData.data, idx = U.index(data), pl = n => n === 1 ? '' : 's';
+    const defTitle = AR.defaultTitle(month ? { month, name } : { name, kind }, en);
+    const keep = Math.max(0, plan.get().size - keys.length);
+    const up = kind === 'archive' ? rows.filter(r => !r.past).length : 0;
+    const unstamped = kind === 'archive' ? rows.filter(r => r.past && this.archFilmIds(r.f, idx).length && !this.archWatchedOn(r.f, r.iso, r.key, idx)).length : 0;
+    this._tidyCtx = { kind, keys, name, month };
+    this.setData({
+      tidyOpen: true, tidyKind: kind,
+      tidyHead: kind === 'snapshot' ? t('存一份快照') : t('收进档案'),
+      tidyTitle: defTitle, tidyNote: '',
+      tidyPre: kind === 'snapshot'
+        ? (en ? 'Save ' + rows.length + ' screening' + pl(rows.length) + ' · current plan unchanged' : '存为快照 ' + rows.length + ' 场 · 当前排片不变')
+        : (en ? 'Archive ' + rows.length + ' · ' + keep + ' stay in your plan' : '收进档案 ' + rows.length + ' 场 · 当前排片保留 ' + keep + ' 场'),
+      tidyWarn: up ? (en ? 'Includes ' + up + ' upcoming screening' + pl(up) + ', which will leave your plan.' : '其中 ' + up + ' 场还没开场，收进档案后会移出当前排片。') : '',
+      tidyStampTxt: unstamped ? (en ? unstamped + ' finished screening' + pl(unstamped) + ' not stamped yet — I saw them, stamp now' : unstamped + ' 场散场了还没盖章，我都看了，顺便盖章') : '',
+      tidyStampOn: false
+    });
+  },
+  closeTidyModal() { this._tidyCtx = null; this.setData({ tidyOpen: false }); },
+  onTidyTitle(e) { this.setData({ tidyTitle: e.detail.value }); },
+  onTidyNote(e) { this.setData({ tidyNote: e.detail.value }); },
+  toggleTidyStamp() { this.setData({ tidyStampOn: !this.data.tidyStampOn }); },
+  tidyConfirm() {
+    const ctx = this._tidyCtx; if (!ctx) return;
+    const title = String(this.data.tidyTitle || '').trim(), note = String(this.data.tidyNote || '').trim(), stampOn = !!this.data.tidyStampOn;
+    this.closeTidyModal();
+    this.archiveDo(ctx.kind, ctx.keys, ctx.name, ctx.month, { title, note, stampOn });
+  },
+  archiveAsk(keys, name, month) { this.openTidyModal('archive', keys, name, month); },
+  archiveDo(kind, keys, name, month, opts) {
+    opts = opts || {};
+    const en = I.isEn(), rows = this.archiveRows(keys); if (!rows.length) return;
+    const data = app.globalData.data, idx = U.index(data);
     const a = Arch.copy(), now = Date.now(), pids = [...new Set(rows.map(r => r.p))];
-    if (kind === 'snapshot') { const old = AR.snapshotsFor(a, pids[0] || ''); if (old.length >= AR.SNAP_MAX) a[old[0].id] = { del: 1, t: now }; }
-    const id = AR.newId(now), title = AR.defaultTitle(month ? { month, name } : { name, kind }, en);
-    a[id] = AR.make({ kind, now, title, progs: pids, rows });
-    if (!Arch.put(a)) { wx.showToast({ title: t('保存失败'), icon: 'none' }); return; }
+    if (kind === 'snapshot') {
+      const old = AR.snapshotsFor(a, pids[0] || '');
+      if (old.length >= AR.SNAP_MAX) {
+        if (!opts.skipSnapConfirm) {
+          wx.showModal({
+            title: en ? 'Replace oldest snapshot?' : '替换最早的快照？',
+            content: en ? 'This programme already has ' + old.length + ' snapshots. Replace the oldest?' : '这个专题已有 ' + old.length + ' 份快照，替换最早的一份？',
+            confirmText: en ? 'Replace' : '替换', confirmColor: '#8e2a22',
+            success: r => { if (r.confirm) this.archiveDo(kind, keys, name, month, Object.assign({}, opts, { skipSnapConfirm: true })); }
+          });
+          return;
+        }
+        a[old[0].id] = { del: 1, t: now };
+      }
+    }
+    const id = AR.newId(now), title = (opts.title && opts.title.trim()) || AR.defaultTitle(month ? { month, name } : { name, kind }, en), note = opts.note || '';
+    a[id] = AR.make({ kind, now, title, note, progs: pids, rows });
+    const stamped = kind === 'archive' && opts.stampOn ? this.archStampRows(rows, idx) : [];
+    if (!Arch.put(a)) { this.archUnstamp(stamped); wx.showToast({ title: t('保存失败'), icon: 'none' }); return; }
     try { Stats.stat(kind === 'archive' ? 'plan_remove' : 'export', kind); } catch (e) { }
     if (kind === 'archive') {
       plan.removeMany(keys);
-      this.undoShow(en ? 'Archived ' + rows.length : '已收进档案馆 · ' + rows.length + ' 场', () => { const b = Arch.copy(); b[id] = { del: 1, t: Date.now() }; Arch.put(b); plan.addMany(keys); }, id);
+      this.undoShow(en ? 'Archived ' + rows.length : '已收进档案馆 · ' + rows.length + ' 场', () => { const b = Arch.copy(); b[id] = { del: 1, t: Date.now() }; Arch.put(b); this.archUnstamp(stamped); plan.addMany(keys); }, id);
     } else this.undoShow(en ? 'Snapshot saved' : '已存一份快照', null, id);
     this.build();
   },

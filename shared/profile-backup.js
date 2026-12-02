@@ -12,6 +12,7 @@
   const out=S.clean(d);
   // Never silently discard part of a purportedly complete backup.
   if(d.tix!==undefined&&(typeof d.tix!=='object'||Array.isArray(d.tix)||Object.keys(out.tix).length!==Object.keys(d.tix).length))throw new Error('Invalid ticket data');
+  if(d.arch!==undefined&&(typeof d.arch!=='object'||Array.isArray(d.arch)||Object.keys(out.arch).length!==Object.keys(d.arch).length))throw new Error('Invalid archive data');
   if(Object.keys(out.watched).length!==Object.keys(d.watched).length||out.photo.d!==d.photo.d||out.holder.n!==d.holder.n||out.picks.k.length!==d.picks.k.length)throw new Error('Invalid passport data');
   return out;
  }

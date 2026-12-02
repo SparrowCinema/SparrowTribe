@@ -31,3 +31,4 @@
   </block>
   <view class="arc-note">{{L.t(i,'档案保存在本机，并随个人档案云端同步。看过的场次以观影护照为准。')}}</view>
 </view>
+<view wx:if="{{undoTxt}}" class="undo-bar" role="status"><text>{{undoTxt}}</text><view class="undo-act" hover-class="hv" bindtap="undoDel">{{L.t(i,'撤销')}}</view></view>
