@@ -3876,8 +3876,17 @@
       },
       "dirLife": "马来西亚",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "宽银幕 · 拷贝待核实"
+        ],
+        "usesEn": [
+          "Scope · copy unverified"
+        ]
       }
     },
     {
@@ -4763,8 +4772,17 @@
       },
       "dirLife": "1974– · 法国",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "宽银幕 · 拷贝待核实"
+        ],
+        "usesEn": [
+          "Scope · copy unverified"
+        ]
       }
     },
     {

@@ -2619,8 +2619,17 @@
       },
       "poster": "posters/hainan26-asian-head-to-head-2026-poster.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "宽银幕 · 拷贝待核实"
+        ],
+        "usesEn": [
+          "Scope · copy unverified"
+        ]
       }
     },
     {
@@ -7825,8 +7834,17 @@
         "kind": "unknown"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "宽银幕 · 拷贝待核实"
+        ],
+        "usesEn": [
+          "Scope · copy unverified"
+        ]
       }
     },
     {

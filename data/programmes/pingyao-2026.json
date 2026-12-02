@@ -418,8 +418,17 @@
         "lb": "bo-bo-2026"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "宽银幕 · 拷贝待核实"
+        ],
+        "usesEn": [
+          "Scope · copy unverified"
+        ]
       }
     },
     {
@@ -3092,8 +3101,11 @@
       ],
       "language": "四川方言 / 普通话",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     }
   ],
