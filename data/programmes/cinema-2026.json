@@ -4302,7 +4302,10 @@
     "12/4-19:40-premiere-hall-1-laser": "首周 · 限定周边每人一份",
     "12/5-19:40-premiere-hall-4-laser": "首周 · 限定周边每人一份",
     "12/5-15:00-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份",
-    "12/6-15:00-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份"
+    "12/5-15:15-hz-mixc-yaao-hall-4": "首周 · 限定周边每人一份 · 签到换票及周边请找影院前台工作人员",
+    "12/6-15:00-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份",
+    "12/6-15:20-hz-mixc-yaao-hall-4": "首周 · 限定周边每人一份 · 签到换票及周边请找影院前台工作人员",
+    "12/7-19:30-hz-xgjy-raffles-hall-5": "首周 · 限定周边每人一份"
    },
    "gifts": [
     {
@@ -4952,6 +4955,30 @@
    "hz-mixc-yaao",
    "dolby",
    "srpg3nfu9"
+  ],
+  [
+   "12/5",
+   "15:15",
+   "josephine-2026",
+   "hz-mixc-yaao",
+   "hall-4",
+   "s1ebcx3dd"
+  ],
+  [
+   "12/6",
+   "15:20",
+   "josephine-2026",
+   "hz-mixc-yaao",
+   "hall-4",
+   "s17v5dvqi"
+  ],
+  [
+   "12/7",
+   "19:30",
+   "josephine-2026",
+   "hz-xgjy-raffles",
+   "hall-5",
+   "s1tcsqqb7"
   ]
  ]
 }
