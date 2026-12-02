@@ -74,6 +74,9 @@ fs.writeFileSync(path.join(root, 'miniprogram/utils/psync.js'), head + psync);
 fs.writeFileSync(path.join(root, 'cloudfunctions/psync/psync.js'), head + psync);
 console.log('psync.js copied');
 
+// 排片档案馆：shared/plan-archive.js 复制给小程序（依赖同目录的 psync.js）
+fs.writeFileSync(path.join(root,'miniprogram/utils/plan-archive.js'),'/* 由 tools/build-fallback.js 从 shared/plan-archive.js 复制，请改 shared/plan-archive.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/plan-archive.js'),'utf8'));
+
 // Film-library membership and search rules shared with the website.
 fs.writeFileSync(path.join(root, 'miniprogram/utils/library.js'), fs.readFileSync(path.join(root, 'shared/library.js'), 'utf8'));
 fs.copyFileSync(path.join(root,'shared/recommend.js'),path.join(root,'miniprogram/utils/recommend.js'));

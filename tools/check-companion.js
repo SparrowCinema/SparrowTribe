@@ -49,6 +49,7 @@ require('./check-tt-density.js');
 require('./check-fest-search.js');
 require('./check-plan-tidy.js');
 require('./check-plan-poster.js');
+require('./check-plan-archive.js');
 require('./check-recommend.js');
 require('./check-handbook.js');
 require('./check-notes-eco.js');

@@ -9,6 +9,7 @@ const plan = require('./plan.js');
 const Tix = require('./ticketstore.js');
 const Art = require('./ticket-sketch.js');
 const Notes = require('./notes.js');
+const Arch = require('./archstore.js');
 const artRead = k => wx.getStorageSync(k), artWrite = (k, v) => wx.setStorageSync(k, v);
 const KEY = 'sk-sync';
 let busy = null, applying = false, clearing = false, timer = 0, dirty = false;
@@ -32,7 +33,7 @@ function photoB64() {
 }
 function snapshot(forCloud) {
   const m = W.meta();
-  return { v: 1, watched: W.all(), holder: { n: W.holder(), t: m.holder || 0 }, photo: { d: photoB64(), t: m.photo || 0 }, picks: { k: [...plan.get()], t: m.picks || 0 }, want: JSON.parse(JSON.stringify(Want.all())), tix: Tix.snapshot(), art: Art.artSnapshot(artRead), pp: JSON.parse(JSON.stringify(MyP.all())), notes: forCloud ? Notes.forCloud() : JSON.parse(JSON.stringify(Notes.all())) };
+  return { v: 1, watched: W.all(), holder: { n: W.holder(), t: m.holder || 0 }, photo: { d: photoB64(), t: m.photo || 0 }, picks: { k: [...plan.get()], t: m.picks || 0 }, want: JSON.parse(JSON.stringify(Want.all())), tix: Tix.snapshot(), art: Art.artSnapshot(artRead), pp: JSON.parse(JSON.stringify(MyP.all())), notes: forCloud ? Notes.forCloud() : JSON.parse(JSON.stringify(Notes.all())), arch: JSON.parse(JSON.stringify(Arch.all())) };
 }
 function apply(d) {
   applying = true;
@@ -48,7 +49,9 @@ function apply(d) {
         W.setPhoto(path, true); if (old) { try { fs.unlinkSync(old); } catch (e) { } }
       }
     } else if (old) { W.setPhoto('', true); try { fs.unlinkSync(old); } catch (e) { } }
-    plan.replace(d.picks.k);
+    // 排片档案馆：档案合并而不是覆盖（旧版 psync 云函数不认识 arch），再按合并后的档案去掉已收进档案的场次，旧设备带回来的也会被去掉
+    if (d.arch) Arch.mergeIn(d.arch);
+    plan.replace(Arch.A.filterPicks(d.picks.k, Arch.all()));
     if (d.want) Want.replaceAll(d.want);
     // 合并而不是覆盖：旧版 psync 云函数不认识 tix，返回的档案里没有票根，覆盖会清空本机票根（删除靠删除标记合并）
     if (d.tix) Tix.replaceAll(S.mergeTix(Tix.all(), d.tix));
@@ -113,7 +116,7 @@ function fromScan(text) { const m = /SP-[A-Za-z0-9-]+/i.exec(String(text || ''))
 function stop() { setOff(true); setState(null); status.state = 'idle'; status.msg = ''; status.at = 0; emit(); }
 // 本机有改动时 3 秒后自动同步；应用从后台回来或进入「我的」页时拉取一次
 function changed() { if (applying||clearing) return; echo = 0; const st = state(); if (!st || !st.code) return; if (busy) dirty = true; clearTimeout(timer); timer = setTimeout(quiet, 3000); }
-function init() { W.onChange(changed); plan.onChange(changed); Want.onChange(changed); Tix.onChange(changed); MyP.onChange(changed); Notes.onChange(changed); const st = state(); if (st && st.code) quiet(); else if (!isOff() && !clearing) wxLogin().catch(() => { }); }
+function init() { W.onChange(changed); plan.onChange(changed); Want.onChange(changed); Tix.onChange(changed); MyP.onChange(changed); Notes.onChange(changed); Arch.onChange(changed); const st = state(); if (st && st.code) quiet(); else if (!isOff() && !clearing) wxLogin().catch(() => { }); }
 function stale() { const st = state(); return !!(st && st.code && Date.now() - (st.at || 0) > 30000); }
 
 async function restore(value){if(busy)await busy;const next=Backup.restore(snapshot(false),value);apply(next);changed();}

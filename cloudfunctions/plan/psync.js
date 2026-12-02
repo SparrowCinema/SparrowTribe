@@ -140,10 +140,53 @@
     });
     return out;
   }
+  // 排片档案馆（2026-12-02）：arch = {档案id: 档案 | {del:1,t}}，逐个档案取较新者。档案里 out 记录「收进档案、移出当前排片」的场次键，
+  // 合并后的当前排片要去掉这些键：个人排片整体取较新的一份，旧设备后来改过排片时，它那份会胜出，不过滤就会把归档的场次带回来。
+  // 档案：{kind:'archive'|'snapshot', title, note, progs:[专题id], range:[开始,结束], films:{影片id:[片名,版本,片长]},
+  //        snap:{场次键:[影片id,年份,影院id,影厅id]}, out:{场次键:归档时间}, skip:{场次键:1}, stats:{…}, at, t}
+  var ARCH_ID = /^a[0-9a-z]{6,24}$/, KEY_OK = function (k) { return typeof k === 'string' && k.length > 0 && k.length <= 80; };
+  var str = function (x, n) { return typeof x === 'string' ? x.trim().slice(0, n) : ''; };
+  function cleanArchEntry(r) {
+    if (!r || typeof r !== 'object') return null;
+    var t = num(r.t);
+    if (r.del) return { del: 1, t: t };
+    var o = { kind: r.kind === 'snapshot' ? 'snapshot' : 'archive', title: str(r.title, 40), note: str(r.note, 120), progs: [], range: ['', ''], films: {}, snap: {}, out: {}, skip: {}, stats: {}, at: num(r.at), t: t };
+    if (Array.isArray(r.progs)) o.progs = r.progs.filter(function (x) { return typeof x === 'string' && /^[\w-]{1,60}$/.test(x); }).slice(0, 12);
+    if (Array.isArray(r.range)) o.range = [0, 1].map(function (i) { var x = String(r.range[i] || ''); return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : ''; });
+    var f = r.films && typeof r.films === 'object' ? r.films : {};
+    Object.keys(f).slice(0, 800).forEach(function (id) { var x = f[id]; if (!/^[\w-]{1,80}$/.test(id) || !Array.isArray(x)) return; o.films[id] = [str(x[0], 60), str(x[1], 20), Math.max(0, Math.min(999, Math.round(num(x[2]))))]; });
+    var sn = r.snap && typeof r.snap === 'object' ? r.snap : {};
+    Object.keys(sn).slice(0, 1500).forEach(function (k) { var x = sn[k]; if (!KEY_OK(k) || !Array.isArray(x) || typeof x[0] !== 'string') return; o.snap[k] = [str(x[0], 80), Math.round(num(x[1])) || 0, str(x[2], 60), str(x[3], 60)]; });
+    var ou = r.out && typeof r.out === 'object' ? r.out : {};
+    Object.keys(ou).slice(0, 1500).forEach(function (k) { if (KEY_OK(k) && o.snap[k]) o.out[k] = num(ou[k]); });
+    var sk = r.skip && typeof r.skip === 'object' ? r.skip : {};
+    Object.keys(sk).slice(0, 1500).forEach(function (k) { if (KEY_OK(k) && o.snap[k] && sk[k]) o.skip[k] = 1; });
+    var st = r.stats && typeof r.stats === 'object' ? r.stats : {};
+    ['n', 'days', 'venues', 'cities', 'min', 'maxDay', 'gap'].forEach(function (k) { if (Number.isFinite(+st[k]) && st[k] !== null && st[k] !== '') o.stats[k] = Math.max(-1, Math.min(1e6, Math.round(+st[k]))); });
+    if (typeof st.late === 'string' && /^\d{1,2}:\d{2}$/.test(st.late)) o.stats.late = st.late;
+    if (Array.isArray(st.heat)) o.stats.heat = st.heat.slice(0, 62).map(function (x) { return Math.max(0, Math.min(99, Math.round(num(x)))); });
+    return o;
+  }
+  function cleanArch(raw) {
+    var out = {}; if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).slice(0, 600).forEach(function (id) { if (!ARCH_ID.test(id)) return; var e = cleanArchEntry(raw[id]); if (e) out[id] = e; });
+    return out;
+  }
+  function mergeArch(a, b) {
+    a = cleanArch(a); b = cleanArch(b); var out = {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (id) { var x = a[id], y = b[id]; out[id] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    return out;
+  }
+  function archOut(arch) {   // 还在档案里、没有恢复的场次键
+    var set = {}; Object.keys(arch || {}).forEach(function (id) { var e = arch[id]; if (e && !e.del && e.out) Object.keys(e.out).forEach(function (k) { set[k] = 1; }); });
+    return set;
+  }
+  function filterPicks(keys, arch) { var o = archOut(arch); return (keys || []).filter(function (k) { return !o[k]; }); }
   function clean(d) {
-    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {} };
+    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {}, arch: {} };
     if (!d || typeof d !== 'object') return out;
     out.pp = cleanPP(d.pp);
+    out.arch = cleanArch(d.arch);
     out.notes = cleanNotes(d.notes);
     out.tix = cleanTix(d.tix);
     out.art = cleanArt(d.art);
@@ -189,9 +232,11 @@
       var x = a.want[id], y = b.want[id]; out.want[id] = !x ? y : !y ? x : (y.t > x.t ? y : x);
     });
     ['holder', 'photo', 'picks'].forEach(function (k) { out[k] = b[k].t > a[k].t ? b[k] : a[k]; });
+    out.arch = mergeArch(a.arch, b.arch);
+    out.picks = { k: filterPicks(out.picks.k, out.arch), t: out.picks.t };
     return out;
   }
   var same = function (a, b) { return JSON.stringify(clean(a)) === JSON.stringify(clean(b)); };
-  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanNotes: cleanNotes, mergeNotes: mergeNotes };
+  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowSync = api;
 })(typeof window !== 'undefined' ? window : this);

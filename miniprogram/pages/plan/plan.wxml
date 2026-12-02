@@ -101,6 +101,7 @@
       <view class="btn ghost grp-tool" hover-class="hv" bindtap="openGroupPlan">{{L.t(i,'多人凑场接龙')}}</view>
       <view class="clear" bindtap="clear">{{L.t(i,'整理排片')}}</view>
     </view>
+    <view wx:if="{{remind}}" class="arc-remind"><text class="arc-rt">{{remind.txt}}</text><view class="arc-rgo" hover-class="hv" data-id="{{remind.id}}" bindtap="remindGo">{{L.t(i,'收进档案')}}</view><view class="arc-rlater" data-id="{{remind.id}}" bindtap="remindLater">{{L.t(i,'稍后')}}</view></view>
     <view wx:if="{{pfEmpty}}" class="pf-empty card"><text class="b">{{L.t(i,'这个专题还没有加入场次')}}</text><text class="muted small">{{L.t(i,'切换到「全部专题」，或去排片表挑选。')}}</text></view>
     <view wx:if="{{clash}}" class="conflict">
       <text class="b">{{clashTxt}}</text>{{L.t(i,'，已在日程中标红，可一键换场或移出其中一场。')}}
@@ -115,7 +116,12 @@
         </view>
       </view>
     </view>
-    <view wx:for="{{days}}" wx:for-item="day" wx:key="d" class="day">
+    <view wx:if="{{fold}}" class="arc-fold">
+      <view class="arc-fh" hover-class="hv" bindtap="togglePast"><text class="b">{{fold.txt}}</text><text>{{fold.open ? '▴' : '▾'}}</text></view>
+      <view wx:for="{{fold.groups}}" wx:key="pid" class="arc-fg"><text>{{item.txt}}</text><text class="arc-fa" data-pid="{{item.pid}}" bindtap="foldArchive">{{L.t(i,'收进档案')}}</text></view>
+    </view>
+    <view wx:if="{{upEmpty && !fold.open}}" class="arc-none">{{L.t(i,'接下来没有已选的场次。')}}</view>
+    <view wx:for="{{days}}" wx:for-item="day" wx:key="d" class="day {{day.past ? 'arc-past' : ''}}">
       <view class="dh"><text class="dd mono">{{day.y}}/{{day.d}}</text><text class="dw">{{day.wk}}</text><text class="dr">{{day.cnt}} · {{day.range}}</text></view>
       <block wx:for="{{day.items}}" wx:key="key">
         <view wx:if="{{item.gap}}" class="gap {{item.gap.cls}}"><text>{{item.gap.txt}}</text><text wx:if="{{item.gap.mapName}}" class="gap-map" data-v="{{item.gap.mapName}}" bindtap="openMap">{{L.t(i,'地图')}} ›</text></view>
@@ -135,6 +141,7 @@
       </block>
     </view>
     <canvas type="2d" id="poster" class="poster-cv" />
+    <view class="arc-entry" hover-class="hv" bindtap="toArchive"><text>{{L.t(i,'排片档案馆')}}</text><text class="arc-en">{{archTxt}} ›</text></view>
     <view class="note">{{L.t(i,'散场时间按片长计算；含映后活动的场次已按约 30 分钟纳入转场提醒，跨影院用时按距离估算。')}}</view>
   </block>
 
@@ -150,4 +157,4 @@
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 <!-- 整理排片后 6 秒内可撤销 -->
-<view wx:if="{{undoTxt}}" class="undo-bar" role="status"><text>{{undoTxt}}</text><view class="undo-act" hover-class="hv" bindtap="tidyUndo">{{L.t(i,'撤销')}}</view></view>
+<view wx:if="{{undoTxt}}" class="undo-bar" role="status"><text>{{undoTxt}}</text><view wx:if="{{undoView}}" class="undo-act" hover-class="hv" bindtap="undoViewTap">{{L.t(i,'查看')}}</view><view wx:if="{{undoCan}}" class="undo-act" hover-class="hv" bindtap="tidyUndo">{{L.t(i,'撤销')}}</view></view>

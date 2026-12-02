@@ -22,12 +22,15 @@
         "poster-wall/poster-wall",
         "taste-map/taste-map",
         "guide/guide",
-        "checkin-host/checkin-host"
+        "checkin-host/checkin-host",
+        "archive/archive",
+        "archive-detail/archive-detail"
       ]
     }
   ],
   "preloadRule": {
-    "pages/my/my": { "network": "all", "packages": ["collect"] }
+    "pages/my/my": { "network": "all", "packages": ["collect"] },
+    "pages/plan/plan": { "network": "all", "packages": ["collect"] }
   },
   "window": {
     "navigationBarBackgroundColor": "@navBg",

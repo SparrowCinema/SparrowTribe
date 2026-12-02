@@ -1,0 +1,33 @@
+<page-meta page-style="{{ps}}" />
+<wxs src="../../../utils/l.wxs" module="L" />
+<view class="wrap arc-page">
+  <text class="arc-k mono">PLAN ARCHIVE</text>
+  <view class="arc-h">{{L.t(i,'排片档案馆')}}</view>
+  <view wx:if="{{empty}}" class="arc-empty">
+    <text class="arc-ei">▤</text>
+    <text class="b">{{L.t(i,'还没有排片档案')}}</text>
+    <text class="muted">{{L.t(i,'影展结束后，在个人排片点「整理排片 › 收进档案」，那一届的日程就会收在这里，可以随时翻看和恢复。')}}</text>
+    <view class="btn" hover-class="hv" bindtap="toPlan">{{L.t(i,'去个人排片')}}</view>
+  </view>
+  <block wx:else>
+    <scroll-view wx:if="{{years.length > 1}}" scroll-x enable-flex class="arc-ybar">
+      <view class="arc-yp {{!yf ? 'on' : ''}}" data-y="" bindtap="setYear">{{L.t(i,'全部')}}</view>
+      <view wx:for="{{years}}" wx:key="*this" class="arc-yp {{yf === item ? 'on' : ''}}" data-y="{{item}}" bindtap="setYear">{{item}}</view>
+    </scroll-view>
+    <view wx:for="{{groups}}" wx:for-item="g" wx:key="year" class="arc-year">
+      <view class="arc-yh"><text class="b">{{g.year}}</text><text class="muted">{{g.cnt}}</text></view>
+      <scroll-view scroll-x enable-flex class="pshelf">
+        <view wx:for="{{g.items}}" wx:for-item="sp" wx:key="id" class="pspine {{sp.snap ? 'snap' : ''}}" style="background:{{sp.bg}};color:{{sp.ink}}" data-id="{{sp.id}}" bindtap="open">
+          <view class="ps-top"><text class="ps-date mono">{{sp.meta}}</text><text class="ps-cnt mono">({{sp.sub}})</text></view>
+          <view class="ps-mid"><text class="ps-title {{sp.en ? 'en' : ''}}">{{sp.name}}</text></view>
+          <view class="ps-art">
+            <view class="ps-fade" style="background:linear-gradient(to bottom,{{sp.bg}},transparent)" />
+            <image wx:if="{{sp.art}}" class="ps-img" src="{{sp.art}}" mode="aspectFill" lazy-load />
+            <view wx:else class="ps-ph"><text>{{sp.ch}}</text></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+  <view class="arc-note">{{L.t(i,'档案保存在本机，并随个人档案云端同步。看过的场次以观影护照为准。')}}</view>
+</view>
