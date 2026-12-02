@@ -1,6 +1,6 @@
 // 个人排片长图：与网站「排片长图」同一套版式（1080 宽），可在浏览器画布与小程序 2d 画布里运行。
 // 入参 days 与「我的」页的 days 结构一致：[{ d, wk, range, items:[{ id, t, end, cn, version, dir, min, venue, hall, color, gap }] }]
-const D = { W: 1080, P: 64, ROW: 196, GAP: 52, DAYH: 104, HEAD: 360, STATS: 150, FOOT: 392 };
+const D = { W: 1080, P: 64, ROW: 196, GAP: 52, GAPLH: 30, VENUELH: 32, DAYH: 104, HEAD: 360, STATS: 150, FOOT: 392 };
 // 画布无法加载网站的网页字体，按系统字体就近匹配：苹果用 Songti / PingFang / Menlo，安卓用思源系
 const SERIF = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif', SANS = '"Noto Sans SC","PingFang SC","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif', MONO = '"IBM Plex Mono",Menlo,"SF Mono",Consolas,monospace';
 
@@ -23,8 +23,28 @@ function layout(c, o) {
   return { TS, TLH, TY0, HEAD: TY0 + (lines.length - 1) * TLH + 64, lines };
 }
 
-function heightOf(days, head) {
-  return (head || D.HEAD) + D.STATS + days.reduce((n, g) => n + D.DAYH + g.items.length * D.ROW + (g.items.length - 1) * D.GAP + 24, 0) + D.FOOT;
+function measureDays(c, days) {
+  const { W, P, ROW, GAP, GAPLH, VENUELH } = D;
+  const gapW = W - 2 * P - 220, iw2 = W - P - 24 - (P + 232 + 104 + 24);
+  return days.map(g => g.items.map((s, i) => {
+    let gapLines = [], gapH = 0;
+    if (i) {
+      const txt = (s.gap && s.gap.txt) || '';
+      if (c && txt) { c.font = '400 22px ' + SANS; gapLines = wrapSegLines(c, txt, gapW); }
+      else gapLines = [txt];
+      gapH = GAP + Math.max(0, gapLines.length - 1) * GAPLH;
+    }
+    const vtxt = s.venue + ' · ' + s.hall;
+    let venueLines = [vtxt];
+    if (c) { c.font = '500 24px ' + SANS; venueLines = wrapSegLines(c, vtxt, iw2); }
+    const rowH = ROW + Math.max(0, venueLines.length - 1) * VENUELH;
+    return { gapLines, gapH, venueLines, rowH };
+  }));
+}
+
+function heightOf(days, head, c) {
+  const m = measureDays(c, days);
+  return (head || D.HEAD) + D.STATS + days.reduce((n, g, gi) => n + D.DAYH + m[gi].reduce((a, x) => a + x.gapH + x.rowH, 0) + 24, 0) + D.FOOT;
 }
 
 function rr(c, x, y, w, h, r) {
@@ -47,6 +67,43 @@ function wrapLines(c, text, maxWidth) {
   return out;
 }
 
+function wrapSegLines(c, text, maxWidth) {
+  const raw = String(text || '').trim();
+  if (!raw) return [''];
+  if (c.measureText(raw).width <= maxWidth) return [raw];
+  const rawSegs = raw.split(' · '), segs = [];
+  for (let i = 0; i < rawSegs.length; i++) {
+    let seg = rawSegs[i];
+    if (/^(?:⚠\s*)?(?:转场\s*→\s*|To\s+)/.test(seg) && i + 1 < rawSegs.length && !/^(?:步行|地铁|打车|骑行|通常|间隔|(?:walk|metro|taxi|bike|usually|gap)\b)/i.test(rawSegs[i + 1])) {
+      seg += ' · ' + rawSegs[++i];
+    }
+    segs.push(seg);
+  }
+  const out = []; let line = '';
+  const pushSeg = seg => {
+    const parts = wrapLines(c, seg, maxWidth);
+    if (!parts.length) return;
+    for (let j = 0; j < parts.length - 1; j++) out.push(parts[j]);
+    line = parts[parts.length - 1];
+  };
+  for (const seg of segs) {
+    if (!line) {
+      if (c.measureText(seg).width <= maxWidth) line = seg;
+      else pushSeg(seg);
+    } else {
+      const cand = line + ' · ' + seg;
+      if (c.measureText(cand).width <= maxWidth) line = cand;
+      else {
+        out.push(line); line = '';
+        if (c.measureText(seg).width <= maxWidth) line = seg;
+        else pushSeg(seg);
+      }
+    }
+  }
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
+
 function wrapCanvas(c, text, x, y, maxWidth, lineHeight) {
   const ls = wrapLines(c, text, maxWidth);
   ls.forEach((l, i) => c.fillText(l, x, y + i * lineHeight));
@@ -55,8 +112,8 @@ function wrapCanvas(c, text, x, y, maxWidth, lineHeight) {
 
 // o: { days, stats:{n,d,hm}, title, sub, imgs:{[filmId]:Image|null}, marks:[Image|null, Image|null] }
 function draw(c, o) {
-  const { W, P, ROW, GAP, DAYH, STATS, FOOT } = D;
-  const days = o.days, hd = o.head || layout(c, o), HEAD = hd.HEAD, H = heightOf(days, HEAD), T = o.T || (x => x), EN = !!o.en;
+  const { W, P, ROW, GAPLH, VENUELH, DAYH, STATS, FOOT } = D;
+  const days = o.days, hd = o.head || layout(c, o), HEAD = hd.HEAD, measured = measureDays(c, days), H = HEAD + STATS + days.reduce((n, g, gi) => n + DAYH + measured[gi].reduce((a, x) => a + x.gapH + x.rowH, 0) + 24, 0) + FOOT, T = o.T || (x => x), EN = !!o.en;
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   c.fillStyle = '#efe6d4'; c.fillRect(0, 0, W, H);
 
@@ -87,21 +144,23 @@ function draw(c, o) {
 
   // 逐日
   let y = HEAD + STATS;
-  days.forEach(g => {
+  days.forEach((g, gi) => {
     c.fillStyle = '#8e2a22'; c.font = '600 44px ' + MONO; c.fillText(g.d, P, y + 56);
     const dw = c.measureText(g.d).width; c.font = '700 26px ' + SANS; c.fillText(g.wk, P + dw + 16, y + 56);
     c.fillStyle = '#7a6a55'; c.font = '400 22px ' + SANS; c.textAlign = 'right'; c.fillText((g.cnt || T(g.items.length + ' 场')) + ' · ' + g.range, W - P, y + 56); c.textAlign = 'left';
     y += DAYH;
     g.items.forEach((s, i) => {
+      const lay = measured[gi][i];
       if (i) {
         const gp = s.gap || { cls: 'ok', txt: '' };
-        c.font = '400 22px ' + SANS; c.fillStyle = gp.cls === 'clash' ? '#b3261e' : gp.cls === 'tight' ? '#b26a1f' : '#7a6a55'; c.fillText(gp.txt, P + 220, y + GAP / 2 + 6);
-        c.fillStyle = '#d8cbb1'; c.fillRect(P + 180, y - 10, 2, GAP + 20); y += GAP;
+        c.font = '400 22px ' + SANS; c.fillStyle = gp.cls === 'clash' ? '#b3261e' : gp.cls === 'tight' ? '#b26a1f' : '#7a6a55';
+        lay.gapLines.forEach((l, li) => c.fillText(l, P + 220, y + 24 + li * GAPLH));
+        c.fillStyle = '#d8cbb1'; c.fillRect(P + 180, y - 10, 2, lay.gapH); y += lay.gapH;
       }
-      const col = s.color || '#8e2a22';
-      c.fillStyle = '#f8f2e6'; rr(c, P + 200, y, W - 2 * P - 200, ROW - 20, 14); c.fill(); c.fillStyle = col; rr(c, P + 200, y, 8, ROW - 20, 4); c.fill();
+      const col = s.color || '#8e2a22', cardH = lay.rowH - 20;
+      c.fillStyle = '#f8f2e6'; rr(c, P + 200, y, W - 2 * P - 200, cardH, 14); c.fill(); c.fillStyle = col; rr(c, P + 200, y, 8, cardH, 4); c.fill();
       c.fillStyle = '#2b2117'; c.font = '600 40px ' + MONO; c.fillText(s.t, P, y + 52); c.fillStyle = '#7a6a55'; c.font = '400 26px ' + MONO; c.fillText('— ' + s.end, P, y + 92);
-      const im = (o.imgs || {})[s.id], tx = P + 232, ty = y + 18, tw = 104, th = ROW - 56;
+      const im = (o.imgs || {})[s.id], tx = P + 232, tw = 104, th = ROW - 56, ty = y + Math.round((cardH - th) / 2);
       if (im) { c.save(); rr(c, tx, ty, tw, th, 6); c.clip(); const r = Math.max(tw / im.width, th / im.height), iw = im.width * r, ih = im.height * r; c.drawImage(im, tx + (tw - iw) / 2, ty + (th - ih) / 2, iw, ih); c.restore(); }
       else { c.fillStyle = col; rr(c, tx, ty, tw, th, 6); c.fill(); c.fillStyle = '#fffaf0'; c.font = '900 44px ' + SERIF; c.fillText(String(s.cn).charAt(0), tx + 30, ty + 80); }
       const ix = tx + tw + 24, iw2 = W - P - 24 - ix;
@@ -113,8 +172,8 @@ function draw(c, o) {
         c.strokeStyle = '#8e2a22'; c.lineWidth = 2; rr(c, ix + tw2 + 12, y + 32, vw, 32, 6); c.stroke(); c.fillStyle = '#8e2a22'; c.fillText(s.version, ix + tw2 + 21, y + 56);
       }
       c.fillStyle = '#7a6a55'; c.font = '400 24px ' + SANS; c.fillText(wrapLines(c, (s.dir ? s.dir + ' · ' : '') + (s.minTxt || (s.min ? s.min + ' 分钟' : '片长待定')), iw2)[0] || '', ix, y + 100);
-      c.fillStyle = '#2f6f6c'; c.font = '500 24px ' + SANS; c.fillText(wrapLines(c, s.venue + ' · ' + s.hall, iw2)[0] || '', ix, y + 140);
-      y += ROW;
+      c.fillStyle = '#2f6f6c'; c.font = '500 24px ' + SANS; lay.venueLines.forEach((l, li) => c.fillText(l, ix, y + 140 + li * VENUELH));
+      y += lay.rowH;
     });
     y += 24;
   });
@@ -140,4 +199,4 @@ function draw(c, o) {
   c.globalAlpha = .5; c.font = '400 18px ' + SANS; c.textAlign = 'center'; c.fillText(T('找到下一场电影，收藏看过的每一场。'), W / 2, H - 20); c.textAlign = 'left'; c.globalAlpha = 1;
 }
 
-module.exports = { D, heightOf, layout, draw };
+module.exports = { D, heightOf, layout, draw, wrapSegLines, measureDays };
