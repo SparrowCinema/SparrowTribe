@@ -90,7 +90,10 @@ function detail(id){
   const groupLinks = screeningGroups.map(group=>{
     const rows = SH.filter(x=>x.id===group.id).sort((a,b)=>showDate(a)-showDate(b));
     const partners = group.screeningParts.filter(id=>id!==f.id&&F[id]);
-    return `<div class="fd-noshow"><b>${esc(tr("联映场次"))}</b>${rows.map(x=>pastRowHTML(x,group)).join("")}${partners.map(id=>`<span><a class="text-button" href="#film-${esc(id)}">${esc(F[id].cn)}</a></span>`).join("")}</div>`;
+    // 联映：本片和其他影片同场连映，场次挂在联映条目上。未散场的场次照常可加入排片（加入的是这场联映），已放映的收进窄条
+    const up = rows.filter(x=>!isPast(x)), past = rows.filter(x=>isPast(x));
+    const head = `<div class="fd-noshow"><b>${esc(tr("联映场次"))}</b>${partners.length?`<span>${esc(tr("与"))} ${partners.map(id=>`<a class="text-button" href="#film-${esc(id)}">${esc(F[id].cn)}</a>`).join(" / ")} ${esc(tr("同场连映"))}</span>`:""}${up.length?"":past.map(x=>pastRowHTML(x,group)).join("")}</div>`;
+    return head+up.map(x=>screeningHTML(x,group)).join("")+(up.length&&past.length?`<details class="fd-past"><summary>已放映 ${past.length} 场 <i>▾</i></summary>${past.map(x=>pastRowHTML(x,group)).join("")}</details>`:"");
   }).join("");
   const sib = FILMS.filter(x=>!x.screeningParts?.length&&(x.prog===f.prog||PG[f.prog]?.sections?.[x.id]||PG[f.prog]?.members?.includes(x.id))), idx = sib.indexOf(f), prev = sib[idx-1], next = sib[idx+1];
   topEl.innerHTML = `<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">${f.ev?esc(tr("活动场次")):String(idx+1).padStart(2,"0")+" / "+sib.length}</span></div>`;

@@ -39,6 +39,6 @@ current=Date.parse('2026-12-01T00:00:00+08:00');
 main.innerHTML='';sandbox.detail('py26-a-song-sung-blue');
 assert(!main.innerHTML.includes('href="#film-py26-017"'));
 assert(main.innerHTML.includes('href="#film-py26-ray-of-sunshine"'));
-for(const show of SH.filter(s=>s.id==='py26-017'))assert(main.innerHTML.includes(sandbox.pastRowHTML(show,F[show.id])));
+for(const show of SH.filter(s=>s.id==='py26-017'))assert(isPast(show)?main.innerHTML.includes(sandbox.pastRowHTML(show,F[show.id])):main.innerHTML.includes(`class="fd-ticket" data-k="${keyOf(show)}"`),'联映场次：未散场的用可加入排片的场次卡，已放映的显示窄条');
 assert(!main.innerHTML.includes('上映信息待公布'));
 assert(!main.innerHTML.includes('data-sf-mine'),'无待映场次时不应显示只看我的开关');
