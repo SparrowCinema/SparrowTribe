@@ -2676,8 +2676,20 @@
       },
       "dirLife": "中国香港",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1",
+          "2.35:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "主画幅",
+          "片头段落"
+        ],
+        "usesEn": [
+          "Main aspect ratio",
+          "Opening sequence"
+        ]
       }
     },
     {
@@ -2852,8 +2864,11 @@
       },
       "dirLife": "95后 · 中国",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -3301,8 +3316,11 @@
       },
       "dirLife": "新加坡",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -3385,8 +3403,11 @@
       },
       "dirLife": "Gen Z · 中国香港",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -7107,8 +7128,11 @@
       },
       "dirLife": "1980– · 匈牙利",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

@@ -3189,6 +3189,172 @@
         "https://www.imdb.com/title/tt8296620/",
         "https://www.zhihu.com/topic/23301856/intro"
       ]
+    },
+    "a-song-river": {
+      "cn": "凤凰山下·词",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt33334846/technical/"
+      ],
+      "note": "IMDb 技术页将 1.78:1 与 2160p 数字中间片列在同一条目下，片长列为 95 分钟。",
+      "noteEn": "The IMDb technical page lists 1.78:1, a 2160p digital intermediate, and a 95-minute runtime."
+    },
+    "gr26-029": {
+      "cn": "我阿爹想旅行",
+      "ratios": [
+        "1.66:1",
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt38489397/technical/"
+      ]
+    },
+    "gr26-031": {
+      "cn": "大西洋",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt32272953/technical/"
+      ]
+    },
+    "gr26-036": {
+      "cn": "沧海琴声",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt30388264/technical/"
+      ]
+    },
+    "gr26-037": {
+      "cn": "妈样年华",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt36505446/technical/"
+      ]
+    },
+    "gr26-078": {
+      "cn": "霉变人生",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt42685861/technical/"
+      ]
+    },
+    "gh63-001": {
+      "cn": "告别的年代",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt35486511/technical/"
+      ]
+    },
+    "gh63-011": {
+      "cn": "沙央",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt43440269/technical/"
+      ]
+    },
+    "gh63-038": {
+      "cn": "两个油漆匠",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt0097740/technical/"
+      ]
+    },
+    "gh63-046": {
+      "cn": "急诊室的奇迹：第 1-2 集",
+      "ratios": [
+        "2.00:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt39494650/technical/",
+        "https://www.goldenhorse.org.tw/film/programme/films/detail/4484?search_category=FF&search_year=2026"
+      ],
+      "note": "IMDb 的 2.00:1 为全剧技术资料。金马展映第 1–2 集的拷贝规格未单独公布。",
+      "noteEn": "IMDb lists 2.00:1 for the series. The Golden Horse screening copy of episodes 1–2 has no separate published specification."
+    },
+    "gh63-060": {
+      "cn": "醉爱每一天",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt38584405/technical/"
+      ]
+    },
+    "gh63-065": {
+      "cn": "热带庄园魅影",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt33303400/technical/"
+      ]
+    },
+    "gh63-080": {
+      "cn": "灵魂未知数",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt32359586/technical/"
+      ]
+    },
+    "the-birds-tell-me-all-there-is-to-know": {
+      "cn": "鸟儿知道我所想的一切",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt32524290/technical/"
+      ]
+    },
+    "exile-s-tales-from-an-island-2026": {
+      "cn": "流亡（者）：一座岛屿的故事",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt39947462/technical/"
+      ]
+    },
+    "py26-015": {
+      "cn": "空闲的日子",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-02",
+      "sources": [
+        "https://www.imdb.com/title/tt40523275/technical/"
+      ]
     }
   },
   "verifiedPartRecords": {
