@@ -26,6 +26,7 @@ jobs:
           enablement: true
       - name: Validate film guidance and personal archive compatibility
         run: |
+          node tools/normalize-hainan-copy.js
           node tools/check-content.js
           node tools/check-library.js
           node tools/check-companion.js

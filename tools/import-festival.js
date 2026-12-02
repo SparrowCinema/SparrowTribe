@@ -19,6 +19,7 @@ const { execFileSync } = require('child_process');
 const Eco = require('../shared/ecosystem.js');
 const Aspect = require('../shared/aspect-ratio.js');
 const Adapters = require('./adapters/index.js');
+const { normalizeDebutWording } = require('./normalize-hainan-copy.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -319,7 +320,7 @@ function ingest(options) {
         dir: rec.dir || '',
         section: rec.section || '',
         version: rec.version || '',
-        syn: rec.synopsis || '',
+        syn: normalizeDebutWording(String(rec.synopsis || '')),
         r: [null, null, null, null, null],
         writers: [],
         cast: [],
