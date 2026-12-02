@@ -67,7 +67,8 @@ document.addEventListener('click',async e=>{
   const cu=e.target.closest('[data-copyurl]');
   if(cu){await copyText(cu.dataset.copyurl);toast('订阅链接已复制');}
 });
-function toast(message,ms){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=message;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),ms||2800);}
+/* toast(文字, 毫秒, {label, fn})：第三个参数可选，给轻提示加一个按钮（如「撤销」），点后执行 fn 并收起 */
+function toast(message,ms,act){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=message;el.classList.toggle('has-act',!!act);if(act){const b=document.createElement('button');b.type='button';b.className='toast-act';b.textContent=act.label;b.onclick=()=>{el.classList.remove('visible','has-act');clearTimeout(toast.timer);act.fn();};el.appendChild(b);}el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible','has-act'),ms||2800);}
 function saveSelection(){try{localStorage.setItem(PLAN_KEY,JSON.stringify([...picked]));touchMeta('picks');wjson(PLAN_MEMO_KEY,planMemoFor([...picked]));return true;}catch{toast('当前浏览器无法保存，离开页面后可能丢失');return false;}}
 let planFilt="all";
 function planSelectorOptions(query=''){
@@ -77,6 +78,23 @@ function planSelectorOptions(query=''){
 function planProgChips(all){if(!all.length)return '';const n=scopedRows().length,sl=selList(planFilt),cur=sl.length===1?PG[sl[0]]:null,curName=sl.length>1?tr(sl.length+' 个专题'):cur?cur.name:tr('全部专题');
  return `<div class="plan-scope"><button class="schedule-filter" data-plan-filter="programme" aria-haspopup="dialog"><span><small>选择专题</small><b>${esc(curName)}</b></span><span class="scope-count">${tr(n+' 场')}</span>${filterChevron}</button><p>排片、长图与分享只含所选内容</p></div>`;
 }
+/* 整理排片（2026-12-02）：原来的「清空排片」不管专题筛选、一次清掉全部。现在只作用于当前筛选的专题，
+   可选「只移出已散场的场次」或「移出这个范围的全部场次」，完成后 6 秒内可撤销。 */
+const tidyV=(zh,en)=>LANG==='en'?en:zh;
+function planScopeName(){const sl=selList(planFilt);if(!sl.length)return tidyV('全部专题','All programmes');const names=sl.map(id=>PG[id]?PG[id].name:id);return names.length>2?names.slice(0,2).join('、')+tidyV(' 等 '+names.length+' 个专题',' and '+(names.length-2)+' more'):names.join('、');}
+function tidyKeys(mode){const scope=scopedRows();if(mode==='past')return scope.filter(isPast).map(keyOf);return planFilt==='all'?[...picked]:scope.map(keyOf);}
+function tidyClose(now){const w=document.getElementById('tidy-sheet');if(!document.getElementById('ts-sheet')&&!document.getElementById('lg-sheet')&&!document.getElementById('st-sheet'))document.documentElement.classList.remove('ts-lock');if(!w)return;if(now||matchMedia('(prefers-reduced-motion: reduce)').matches){w.remove();return;}w.classList.add('out');setTimeout(()=>w.remove(),180);}
+function tidyOpen(){tidyClose(true);const scope=scopedRows(),past=scope.filter(isPast).length,all=tidyKeys('all').length,whole=planFilt==='all',rest=whole?0:picked.size-all,name=planScopeName();if(!all)return;
+  const pl=n=>n===1?'':'s';
+  const tip=tidyV('范围：'+name+' · 共 '+all+' 场'+(past?'，其中已散场 '+past+' 场':'')+'。'+(rest>0?'其他专题的 '+rest+' 场不受影响。':''),'Scope: '+name+' · '+all+' screening'+pl(all)+(past?', '+past+' already over':'')+'.'+(rest>0?' The other '+rest+' screening'+pl(rest)+' stay in your plan.':''));
+  const pastBtn=past?'<button type="button" class="primary-button" style="width:100%" data-tidy="past">'+tidyV('移出已散场的 '+past+' 场','Remove '+past+' finished screening'+pl(past))+'</button>':'';
+  const allBtn='<button type="button" class="'+(past?'text-button dy-del':'secondary-button')+'" style="width:100%;margin-top:10px;min-height:44px" data-tidy="all">'+(whole?tidyV('清空全部 '+all+' 场','Clear all '+all+' screening'+pl(all)):tidyV('移出这个范围的全部 '+all+' 场','Remove all '+all+' screening'+pl(all)+' in this scope'))+'</button>';
+  document.body.insertAdjacentHTML('beforeend','<div class="ts-wrap" id="tidy-sheet"><div class="ts-backdrop" data-tidy="close"></div><section class="ts-sheet" role="dialog" aria-modal="true" aria-labelledby="tidy-title"><span class="ts-grab" aria-hidden="true"></span><header class="ts-head"><div><small>TIDY UP · '+esc(name)+'</small><h3 id="tidy-title">'+tidyV('整理排片','Tidy up my plan')+'</h3></div><button type="button" class="ts-x" data-tidy="close" aria-label="'+tidyV('关闭','Close')+'">×</button></header><div class="ts-body"><p class="mr-tip" style="margin:0 0 14px">'+esc(tip)+'</p>'+pastBtn+allBtn+'<p class="mr-tip" style="margin:12px 0 0">'+tidyV('移出后 6 秒内可以撤销。观影护照、想看与评分不受影响。','You can undo within 6 seconds. Your passport, watchlist and ratings are not affected.')+'</p></div></section></div>');
+  document.documentElement.classList.add('ts-lock');const x=document.querySelector('#tidy-sheet .ts-x');if(x)x.focus({preventScroll:true});}
+function tidyRun(mode){const keys=tidyKeys(mode);tidyClose();if(!keys.length)return;keys.forEach(k=>picked.delete(k));saveSelection();stat('plan_remove','tidy-'+mode);const y=window.scrollY;route();window.scrollTo(0,y);
+  toast(tidyV('已移出 '+keys.length+' 场排片','Removed '+keys.length+' screening'+(keys.length===1?'':'s')),6000,{label:tidyV('撤销','Undo'),fn:()=>{keys.forEach(k=>picked.add(k));saveSelection();const y2=window.scrollY;route();window.scrollTo(0,y2);toast(tidyV('已恢复','Restored'));}});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tidy]');if(!b)return;const a=b.dataset.tidy;if(a==='close')tidyClose();else tidyRun(a);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('tidy-sheet'))tidyClose();});
 function scopedRows(){const all=selectedRows();if(planFilt==="all")return all;return all.filter(s=>selHas(planFilt,s.p));}
 function selectedRows(keys=picked){const set=new Set(keys);return SH.filter(s=>set.has(keyOf(s))).sort((a,b)=>showDate(a)-showDate(b));}
 function showDate(s){return new Date(SparrowTZ.showMs(s,VN,PG));}

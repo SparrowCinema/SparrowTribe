@@ -1,5 +1,7 @@
 {
   "exact": {
+    "整理排片": "Tidy up my plan",
+    "整理排片只清当前专题": "Tidy up by programme",
     "与": "Screens with",
     "同场连映": "in one programme",
     "转场按城市交通方式估算": "Travel by local transport",
@@ -16998,6 +17000,9 @@
     }
   },
   "ui": {
+    "个人排片页的「整理排片」只作用于当前筛选的专题：可以只移出已散场的场次，或移出这个专题的全部场次，其他专题不受影响；移出后 6 秒内可以撤销。": "In My plan, Tidy up only affects the programmes you have filtered: remove just the finished screenings, or every screening in those programmes, while other programmes stay put. You can undo within 6 seconds.",
+    "个人排片的「清空」改为「整理排片」：只作用于当前筛选的专题，可以只移出已散场的场次，其他影展和院线排片都保留；移出后 6 秒内可以撤销。": "Clear in My plan is now Tidy up: it only affects the programmes you have filtered and can remove just the finished screenings, so other festivals and cinema plans stay. You can undo within 6 seconds.",
+    "已恢复": "Restored",
     "按日期、城市、影院、专题筛选。默认显示全部城市；点「定位」后，所在城市的影院和场次排在最前，片目和专题页也把所在城市的专题排前面。": "Filter by date, city, cinema or programme. All cities are shown by default; tap “Locate” and your city’s cinemas and screenings come first, and the film list and programmes put your city’s programmes on top.",
     "排片页不再默认只看一座城市，打开就显示全部城市的排片。点排片页的「定位」后，所在城市的影院和场次排在最前，片目、专题页也会把所在城市的专题排到前面。": "The schedule no longer shows just one city by default – it opens with every city. Tap “Locate” on the schedule and your city’s cinemas and screenings come first; the film list and programme pages also put your city’s programmes on top.",
     "搜片名、导演、演员或影展（如「戛纳」「金马奖 最佳导演」），按专题、城市、版本或想看、看过筛选。": "Search by title, director, cast or festival (e.g. “Cannes”, “Golden Horse Best Director”), and filter by programme, city, edition, or want-to-see / watched.",

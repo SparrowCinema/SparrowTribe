@@ -151,3 +151,6 @@
 .sp-urow.must-miss .sp-ut { color: var(--accent); }
 .selector-done.off { opacity: .45; }
 
+/* 整理排片后 6 秒内可撤销（2026-12-02） */
+.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(40 * var(--r) + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: calc(24 * var(--r)); max-width: 88vw; padding: calc(14 * var(--r)) calc(14 * var(--r)) calc(14 * var(--r)) calc(30 * var(--r)); border-radius: calc(18 * var(--r)); background: var(--fg); color: var(--bg); font-size: calc(24 * var(--fr)); box-shadow: 0 6rpx 24rpx rgba(0,0,0,.18); }
+.undo-act { font-weight: 700; text-decoration: underline; padding: calc(10 * var(--r)) calc(18 * var(--r)); }

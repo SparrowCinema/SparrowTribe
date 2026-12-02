@@ -99,7 +99,7 @@
       <button class="btn ghost" open-type="share">{{L.t(i,'分享给朋友')}}</button>
       <view class="btn ghost" bindtap="toSchedule">{{L.t(i,'继续选片')}}</view>
       <view class="btn ghost grp-tool" hover-class="hv" bindtap="openGroupPlan">{{L.t(i,'多人凑场接龙')}}</view>
-      <view class="clear" bindtap="clear">{{L.t(i,'清空')}}</view>
+      <view class="clear" bindtap="clear">{{L.t(i,'整理排片')}}</view>
     </view>
     <view wx:if="{{pfEmpty}}" class="pf-empty card"><text class="b">{{L.t(i,'这个专题还没有加入场次')}}</text><text class="muted small">{{L.t(i,'切换到「全部专题」，或去排片表挑选。')}}</text></view>
     <view wx:if="{{clash}}" class="conflict">
@@ -149,3 +149,5 @@
   </view>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
+<!-- 整理排片后 6 秒内可撤销 -->
+<view wx:if="{{undoTxt}}" class="undo-bar" role="status"><text>{{undoTxt}}</text><view class="undo-act" hover-class="hv" bindtap="tidyUndo">{{L.t(i,'撤销')}}</view></view>

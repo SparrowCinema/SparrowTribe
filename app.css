@@ -1936,3 +1936,6 @@ button,summary,a,label,select,[role=button],[data-pp],.my-entry{touch-action:man
 .fcard .info .fhit{display:block;margin-top:3px;font-size:var(--t-xs);line-height:1.45;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 甘特图开场线（2026-12-01，网站与小程序）：色块顶边加粗一条，用本片色块的深色（与片名同色，暗色模式自动变浅），一眼看出几点开场 */
 .tt-b.fc{border-top:3px solid var(--i)}
+/* 轻提示里的操作按钮（如「撤销」，2026-12-02 整理排片） */
+#toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px}
+#toast .toast-act{background:none;border:0;color:var(--bg);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 10px;cursor:pointer;touch-action:manipulation}
