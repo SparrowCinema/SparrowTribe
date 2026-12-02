@@ -2095,8 +2095,11 @@
         "12/8-15:40-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -5593,8 +5596,11 @@
       },
       "poster": "posters/exile-s-tales-from-an-island-2026.jpg",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

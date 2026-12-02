@@ -1101,8 +1101,11 @@
       ],
       "ratingChecked": "2026-11-25",
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {

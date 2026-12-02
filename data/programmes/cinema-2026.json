@@ -4061,8 +4061,13 @@
    ],
    "contentNote": "根据官方剧情简介与影展资料核对：影片记录了2022年出行受限期间的生活、导演与母亲的争执及创作中的焦虑情绪。尚未取得官方分级说明或内地公映版逐场内容核对，闪烁、突发强声等感官项目尚未核实；以上题材提示不是官方分级。",
    "aspectRatio": {
-    "status": "pending",
-    "ratios": []
+    "status": "verified",
+    "ratios": [
+     "1.78:1"
+    ],
+    "checked": "2026-12-02",
+    "note": "IMDb 技术页将 1.78:1 与 2160p 数字中间片列在同一条目下，片长列为 95 分钟。",
+    "noteEn": "The IMDb technical page lists 1.78:1, a 2160p digital intermediate, and a 95-minute runtime."
    }
   },
   {

@@ -80,8 +80,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.33:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -738,8 +741,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -2901,8 +2907,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -3417,8 +3426,19 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "2.00:1"
+        ],
+        "checked": "2026-12-02",
+        "uses": [
+          "IMDb 剧集规格"
+        ],
+        "usesEn": [
+          "IMDb series specification"
+        ],
+        "note": "IMDb 的 2.00:1 为全剧技术资料。金马展映第 1–2 集的拷贝规格未单独公布。",
+        "noteEn": "IMDb lists 2.00:1 for the series. The Golden Horse screening copy of episodes 1–2 has no separate published specification."
       }
     },
     {
@@ -4515,8 +4535,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -4868,8 +4891,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
@@ -6026,8 +6052,11 @@
         "checked": "2026-11-07"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-02"
       }
     },
     {
