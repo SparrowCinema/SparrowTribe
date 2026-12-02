@@ -104,7 +104,9 @@ Page({
     const nav = (f.ev ? [null, null] : [all[i - 1], all[i + 1]]).map(x => x ? { id: x.id, cn: x.cn, poster: U.thumb(x) } : null);
     const screeningGroups = Library.screeningGroups(f.id, data.films).map(group => ({
       id: group.id,
-      rows: data.shows.filter(s => s.id === group.id).sort(chronological).map(pastRow),
+      // 未散场的联映场次照常可加入排片（与网站一致），已放映的保留窄条
+      up: data.shows.filter(s => s.id === group.id && !U.ended(s, idx)).sort(chronological).map(s => { const v = U.showView(s, idx, data, picked); const [m, d] = s.d.split('/'); return Object.assign(v, { m, dd: d, mon: U.year(s.d, s.year) + '.' + m, vid: s.v, sd: s.d, geo: !!U.geoOf(idx.VN[s.v]) }); }),
+      rows: data.shows.filter(s => s.id === group.id && U.ended(s, idx)).sort(chronological).map(pastRow),
       partners: group.screeningParts.filter(id => id !== f.id && idx.F[id]).map(id => ({ id, cn: idx.F[id].cn }))
     }));
     const para = s => String(s || '').split(/\n{2,}/).filter(Boolean);
@@ -314,7 +316,7 @@ Page({
   toStamp() { app.globalData.openPassport = this.id; wx.switchTab({ url: '/pages/my/my' }); },
   toMy() { app.globalData.openPassport = 1; wx.switchTab({ url: '/pages/my/my' }); },
   openMap(e) { const v = app.globalData.data.venues.find(x => x.id === e.currentTarget.dataset.v); if (v) U.openMap(v); },
-  toggle(e) { const key = e.currentTarget.dataset.key, on = plan.toggle(key); wx.showToast({ title: t(on ? '已加入排片' : '已移出排片'), icon: 'none' }); if (on) Remind.ask({ kind: 'show', key, film: this.id }, true); },
+  toggle(e) { const key = e.currentTarget.dataset.key, film = e.currentTarget.dataset.film || this.id, on = plan.toggle(key); wx.showToast({ title: t(on ? '已加入排片' : '已移出排片'), icon: 'none' }); if (on) Remind.ask({ kind: 'show', key, film }, true); },
   calendar(e) {
     Stats.stat('remind', this.id);
     const data = app.globalData.data, s = data.shows.find(x => U.keyOf(x) === e.currentTarget.dataset.key), idx = U.index(data), f = idx.F[s.id];
