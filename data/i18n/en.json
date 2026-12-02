@@ -315,7 +315,10 @@
         "12/4-19:40-premiere-hall-1-laser": "Opening week · One set of exclusive gifts per attendee",
         "12/5-19:40-premiere-hall-4-laser": "Opening week · One set of exclusive gifts per attendee",
         "12/5-15:00-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee",
-        "12/6-15:00-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee"
+        "12/5-15:15-hz-mixc-yaao-hall-4": "Opening week · One set of exclusive gifts per attendee · Check-in, ticket exchange and gifts at the cinema front desk",
+        "12/6-15:00-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee",
+        "12/6-15:20-hz-mixc-yaao-hall-4": "Opening week · One set of exclusive gifts per attendee · Check-in, ticket exchange and gifts at the cinema front desk",
+        "12/7-19:30-hz-xgjy-raffles-hall-5": "Opening week · One set of exclusive gifts per attendee"
       },
       "gifts": [
         {
@@ -16347,8 +16350,8 @@
           "short": "Hall 6 (Dolby Giant Screen)"
         },
         "hall-4": {
-          "name": "Hall 4",
-          "short": "Hall 4"
+          "name": "Hall 4 (Laser)",
+          "short": "Hall 4 Laser"
         },
         "hall-2-laser": {
           "name": "Hall 2 (Laser)",
