@@ -20,7 +20,7 @@ const app = getApp();
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archTxt: '' },
+  data: { i: {}, planSelectorOpen: false, planQuery: '', planOptions: [], stats: {}, days: [], clash: 0, swaps: [], wantN: 0, wantReady: 0, smartOpen: false, smartEmpty: false, smartSummary: '', smartPicks: [], smartUnsched: [], smartSelCount: 0, empty: true, pf: 'all', progs: [], moved: [], gone: [], undoTxt: '', undoCan: false, undoView: false, remind: null, fold: null, upEmpty: false, archN: 0 },
   onLoad(q) { this.to = q && q.to; this.setData({ i: I.dict() }); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => this.build()); this.off3 = Want.onChange(() => this.build()); },
   onUnload() { clearTimeout(this._undoT); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); },
   goneSwap(e) { const d = e.currentTarget.dataset; PC.swap(d.k, d.to); wx.showToast({ title: t('已换成新场次'), icon: 'none' }); this.build(); },
@@ -328,7 +328,7 @@ Page({
     const remind = r ? { id: r.id, txt: r.kind === 'month' ? (en ? r.name + ' · ' + r.keys.length + ' finished in ' + AR.defaultTitle({ month: r.month }, true) : AR.defaultTitle({ month: r.month, name: '' }).replace(/ · $/, '') + '的' + r.name + '已散场 · ' + r.keys.length + ' 场') : (en ? r.name + ' is over · ' + r.keys.length + ' screening' + (r.keys.length === 1 ? '' : 's') : r.name + '已全部散场 · ' + r.keys.length + ' 场') } : null;
     const n = Arch.count();
     this.setData({ remind, fold: pastL.length ? { n: pastL.length, open: !!this.pastOpen, txt: en ? 'Finished · ' + pastL.length : '已散场 · ' + pastL.length + ' 场', groups: Object.values(byP).map(g => ({ pid: g.pid, txt: g.name + ' · ' + (en ? g.n : g.n + ' 场') })) } : null,
-      upEmpty: pastL.length > 0 && pastL.length === list.length, archTxt: n ? (en ? n + ' saved' : n + ' 份') : t('还没有档案') });
+      upEmpty: pastL.length > 0 && pastL.length === list.length, archN: n });
   },
   togglePast() { this.pastOpen = !this.pastOpen; this.build(); },
   remindLater(e) { Arch.dismiss(e.currentTarget.dataset.id); this.build(); },
