@@ -57,7 +57,7 @@
       en: ['Stone-faced Archaeologist', 'You excavate films rather than consume them.', ['Scholarly', 'Patient digger', 'Strict scorer'], 'You read structure, history and detail: the most reliable critic to consult.', 'So rational you forget films can simply be fun.', 'Follow your gut to a pure popcorn film.'] },
     CPBF: { zh: ['观潮者', '你不急，电影也不必急。', ['安静', '慢电影友好', '情绪稳定'], '能和慢电影相处得很好，享受留白与沉默。', '情绪起伏小，有时连自己都说不清喜不喜欢。', '看完后写下三个词，记录当下的感受。'],
       en: ['Tide Watcher', 'You are in no hurry, and neither is the film.', ['Quiet', 'Slow-cinema friendly', 'Calm'], 'You get along with slow films and enjoy silence and space.', 'Your feelings move so little you are not always sure you liked it.', 'Write down three words after each film.'] },
-    CPBJ: { zh: ['老派品鉴师', '标准清楚，口味稳定。', ['经典派', '讲究', '不跟风'], '你的评价经得起时间考验。', '和新风格保持距离，可能错过下一部经典的起点。', '看一部今年新导演的处女作。'],
+    CPBJ: { zh: ['老派品鉴师', '标准清楚，口味稳定。', ['经典派', '讲究', '不跟风'], '你的评价经得起时间考验。', '和新风格保持距离，可能错过下一部经典的起点。', '看一部今年新导演的首作。'],
       en: ['Old-school Connoisseur', 'Clear standards, steady taste.', ['Classic lover', 'Particular', 'No trends'], 'Your judgements stand the test of time.', 'Keeping new styles at arm\'s length may miss the next classic.', 'Watch a debut by a new director this year.'] },
     CRXF: { zh: ['毒舌评审', '好就是好，烂就是烂。', ['锋利', '零容忍', '观点鲜明'], '一句话就能说清一部电影的问题，是最诚实的朋友。', '第一印象太强，有时不给电影第二次机会。', '重看一部你曾经打过低分的电影。'],
       en: ['Sharp-tongued Juror', 'Good is good, bad is bad.', ['Sharp', 'Zero tolerance', 'Strong opinions'], "One sentence and you have named a film's problem: the most honest friend.", 'Strong first impressions can deny films a second chance.', 'Rewatch a film you once scored low.'] },

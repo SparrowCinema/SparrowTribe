@@ -4,7 +4,7 @@ These instructions apply to GPT/Codex, Claude, and other coding agents across th
 
 ## Branches and pull requests
 - Read CONTRIBUTING.md before editing. Start from the latest remote main and inspect open PRs.
-- Use a short-lived task branch: gpt/<task> or claude/<task>.
+- Use a short-lived task branch: gpt/<task>, claude/<task> or gemini/<task>.
 - Never push commits directly to main; never force-push main or a shared branch.
 - If active work overlaps the same files or data contract, coordinate scope with the user before editing. Branches alone do not prevent logical conflicts.
 - Submit a PR targeting main. Describe the resulting behavior, validation, and known limitations.
@@ -15,6 +15,7 @@ These instructions apply to GPT/Codex, Claude, and other coding agents across th
 ## Site-specific checks
 - Preserve film IDs, screening keys, user-provided synopses, runtimes, credits, and screening editions unless a change is explicitly requested.
 - Keep localStorage key style-kaleidoscope-plan-v1 and existing saved selections and share-link compatibility.
+- Wording rule for every agent (GPT, Claude, Gemini, …): never write 处女作 in any film text (synopsis, bio, honors, editorial, guide, UI). Always use 首作 (长片首作, 导演首作, 最佳首作奖), including when copying official festival copy. `tools/check-content.js` blocks it.
 - Distinguish awards, nominations, competition selections, and retrospective rankings accurately. Do not invent honors.
 - Keep sources out of the public UI as requested; record research evidence in PR notes when factual changes require it.
 - For UI changes, check desktop and narrow mobile layouts and the affected film, schedule, Gantt, and personal-plan routes.

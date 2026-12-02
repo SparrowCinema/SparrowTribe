@@ -19,4 +19,9 @@ for(const p of cat.programmes){if(!p.file)continue;for(const f of read(p.file).f
  if(films.has(f.id)){const prev=films.get(f.id);for(const k of ['warnings','contentReview','contentNote','editorial','mpa','worldPremiere','aspectRatio'])assert.deepStrictEqual(f[k],prev[k],label+' guidance differs between programmes');}
  films.set(f.id,f);
 }}
+// 用词规范（2026-12-02 用户要求）：介绍文字一律写「首作」，不写「处女作」。检查全部数据与界面文案
+for(const p of ['data/catalog.json','data/guide.json','data/i18n/en.json',...cat.programmes.filter(p=>p.file).map(p=>p.file)]){
+ const txt=fs.readFileSync(path.join(root,p),'utf8');
+ assert(!txt.includes('处女作'),p+' contains 处女作; write 首作 instead (e.g. 长片首作 / 最佳首作奖)');
+}
 console.log('PASS: content notes, verification states and bilingual individual notes for '+films.size+' unique films.');
