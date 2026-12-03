@@ -639,6 +639,42 @@
         "https://www.heyuguys.com/heart-of-the-beast-world-premiere-interviews-brad-pitt-david-ayer-j-k-simmons-more/"
       ],
       "note": "2026年9月16日在美国田纳西州富兰克林FirstBank Amphitheater举行全球首映礼，9月25日北美公映。"
+    },
+    "pegasus-3": {
+      "cn": "飞驰人生3",
+      "date": "2026-02-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E9%A3%9E%E9%A9%B0%E4%BA%BA%E7%94%9F3",
+        "https://www.imdb.com/title/tt38035835/"
+      ],
+      "note": "2026年2月17日（农历大年初一）中国大陆院线全球公映。"
+    },
+    "per-aspera-ad-astra-2026": {
+      "cn": "星河入梦",
+      "date": "2026-02-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E6%98%9F%E6%B2%B3%E5%85%A5%E6%A2%A6",
+        "https://www.imdb.com/title/tt33440748/"
+      ],
+      "note": "2026年2月17日（农历大年初一）中国大陆院线全球公映。"
+    },
+    "scare-out-2026": {
+      "cn": "惊蛰无声",
+      "date": "2026-02-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E6%83%8A%E8%9B%B0%E6%97%A0%E5%A3%B0",
+        "https://www.imdb.com/title/tt36535318/"
+      ],
+      "note": "2026年2月17日（农历大年初一）中国大陆、北美及东南亚同步院线公映。"
     }
   }
 }
