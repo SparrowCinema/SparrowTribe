@@ -3736,6 +3736,9 @@
   },
   {
    "id": "24-flavors",
+   "ticket": "tickets/24-flavors.png",
+   "ticketPlatform": "微信",
+   "ticketHint": "杭州路演 · 麻雀映画小程序",
    "cn": "二十四味",
    "o": "二十四味",
    "en": "24 Flavors",
