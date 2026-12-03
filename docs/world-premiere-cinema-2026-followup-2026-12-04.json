@@ -1,0 +1,82 @@
+{
+  "checked": "2026-12-04",
+  "scope": "Targeted follow-up on five partial/pending original world premiere dates. Earliest documented screenings, not later mainland release dates or premieres in other territories.",
+  "verifiedRecords": {
+    "return-to-silent-hill": {
+      "cn": "重返寂静岭",
+      "status": "verified",
+      "date": "2026-01-21",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.imdb.com/title/tt22868010/releaseinfo/",
+        "https://elcinema.com/en/work/2087653/released",
+        "https://www.kinopoisk.ru/film/5268266/dates/",
+        "https://www.youtube.com/watch?v=Cf9aRrIbQZc"
+      ],
+      "note": "Earliest corroborated public release 21 Jan in Egypt, Belarus and Philippines; the 29 Jan Grand Rex premiere occurred later."
+    },
+    "tonight-is-just-right": {
+      "cn": "今晚正好",
+      "status": "verified",
+      "date": "2026-04-19",
+      "festival": "北京国际电影节",
+      "festivalEn": "Beijing International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.bjiff.com/bannergdtp/202604/t20260420_194105.html",
+        "https://www.bjiff.com/",
+        "https://www.midnightblurfilms.com/crossing-a-dawn"
+      ],
+      "note": "BJIFF official 20 Apr report confirms the 19 Apr premiere event and filmmaker Q&A."
+    },
+    "johnny-keep-walking-2": {
+      "cn": "年会不能停！2",
+      "status": "verified",
+      "date": "2026-07-24",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://finance.sina.com.cn/wm/2026-07-24/doc-iniixwvz1433316.shtml",
+        "https://www.sina.cn/news/detail/5323880174715965.html",
+        "https://app.xinhuanet.com/news/article.html?articleId=2026073026099d12951d4b1bbe0a9fad422561de"
+      ],
+      "note": "China Film producer/distributor and film account announce special screenings in 10 cities on 24 Jul, before 25–26 Jul previews and 29 Jul Beijing gala."
+    },
+    "why-the-song-is-half-a-beat-slow": {
+      "cn": "歌声缘何慢半拍",
+      "status": "verified",
+      "date": "2020-07-30",
+      "festival": "FIRST青年电影展",
+      "festivalEn": "FIRST International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.firstfilm.org.cn/en/movies-en/film-library-en/slow-singing/",
+        "https://bkso.baidu.com/item/%E6%AD%8C%E5%A3%B0%E7%BC%98%E4%BD%95%E6%85%A2%E5%8D%8A%E6%8B%8D/23331198?fromModule=lemma_inlink"
+      ],
+      "note": "FIRST's official archive labels it World Premiere; secondary programme history identifies 30 July. Precise date relies on secondary source because the official archived entry omits day."
+    },
+    "go-for-broke-2": {
+      "cn": "重生2",
+      "status": "verified",
+      "date": "2026-10-01",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://i.ifeng.com/c/8x3JxwWMFkx",
+        "https://weibo.com/2/detail/5349564765965969",
+        "https://www.boxofficemojo.com/title/tt41558341/"
+      ],
+      "note": "Shenzhen 1 Oct roadshow documented by local news and audience reports before 2 Oct previews and 3 Oct wide mainland release."
+    }
+  },
+  "unresolvedRecords": {}
+}

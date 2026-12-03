@@ -1,0 +1,1082 @@
+{
+  "checked": "2026-12-04",
+  "scope": "Follow-up audit of all 60 requested ended films, prioritising gaps in the five-platform score array, direct links, multilingual metadata, aspect ratio and original world premiere; no changes to film IDs, screening slots, runtimes or screening editions.",
+  "ratingOrder": [
+    "douban",
+    "imdb",
+    "rt",
+    "mc",
+    "lb"
+  ],
+  "method": "Existing non-null ratings were preserved unless a platform snapshot specifically reviewed in this follow-up showed a different score. Null is not zero. A missing aggregate is only labelled not-published when a matched platform page showed no aggregate; failure to locate or access is not proof of absence. Evidence is not shown in public UI.",
+  "films": {
+    "aviator-2025": {
+      "cn": "飞行家",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/take_off_2025"
+          ],
+          "note": "Platform page has 1 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/take_off_2025",
+          "source": "https://www.rottentomatoes.com/m/take_off_2025",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        }
+      ]
+    },
+    "royal-tramp-1992": {
+      "cn": "鹿鼎记",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/royal_tramp"
+          ],
+          "note": "Platform page has 1 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/royal_tramp",
+          "source": "https://www.rottentomatoes.com/m/royal_tramp",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        }
+      ]
+    },
+    "royal-tramp-2-1992": {
+      "cn": "鹿鼎记2：神龙教",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/royal_tramp_ii"
+          ],
+          "note": "Platform page has 0 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/royal_tramp_ii",
+          "source": "https://www.rottentomatoes.com/m/royal_tramp_ii",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.85:1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "night-king-2026": {
+      "cn": "夜王",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/night_king_2026"
+          ],
+          "note": "Platform page has 4 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/night_king_2026",
+          "source": "https://www.rottentomatoes.com/m/night_king_2026",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        }
+      ]
+    },
+    "the-botanist-2025": {
+      "cn": "植物学家",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/the_botanist"
+          ],
+          "note": "Platform page has 5 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/the_botanist",
+          "source": "https://www.rottentomatoes.com/m/the_botanist",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.33:1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "inter-alia-2025": {
+      "cn": "非穷尽列举",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/national_theatre_live_inter_alia"
+          ],
+          "note": "Platform page has 3 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/national_theatre_live_inter_alia",
+          "source": "https://www.rottentomatoes.com/m/national_theatre_live_inter_alia",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "dirLife",
+          "value": "贾斯汀·马丁：澳大利亚；两位导演出生年份待核实",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Justin_Martin_%28director%29",
+            "https://www.matthewamos.tv/credit-list"
+          ]
+        }
+      ]
+    },
+    "cold-war-1994": {
+      "cn": "寒战1994",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/cold_war_1994"
+          ],
+          "note": "Platform page has 9 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/cold_war_1994",
+          "source": "https://www.rottentomatoes.com/m/cold_war_1994",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "2.39:1"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "dirLife",
+          "value": "1972– · 中国香港",
+          "sources": [
+            "https://zh.wikipedia.org/wiki/%E6%A2%81%E6%A8%82%E6%B0%91",
+            "https://www.cinematopedia.com/en/n/leung-lok-man.html"
+          ]
+        }
+      ]
+    },
+    "tonight-is-just-right": {
+      "cn": "今晚正好",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/crossing_a_dawn"
+          ],
+          "note": "Platform page has 3 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/crossing_a_dawn",
+          "source": "https://www.rottentomatoes.com/m/crossing_a_dawn",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.85:1"
+          ],
+          "status": "partial"
+        },
+        {
+          "field": "worldPremiere",
+          "date": "2026-04-19",
+          "kind": "festival"
+        }
+      ]
+    },
+    "love-letter-to-grandma": {
+      "cn": "给阿嬷的情书",
+      "ratings": {
+        "rt": {
+          "status": "verified",
+          "score": 91,
+          "sources": [
+            "https://www.rottentomatoes.com/m/dear_you"
+          ],
+          "note": "91% Tomatometer from 23 critics (97% Popcornmeter is excluded)."
+        },
+        "mc": {
+          "status": "reported",
+          "score": 70,
+          "sources": [
+            "https://www.metacritic.com/movie/dear-you/",
+            "https://www.atomtickets.com/movies/dear-you/416182"
+          ],
+          "note": "Official page available via retrieval is older (pre-release, TBD). Atom Tickets displays the syndicated Metacritic score 70 from 5 critics; record as reported, not directly verified against a fresh Metacritic page."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/dear_you",
+          "source": "https://www.rottentomatoes.com/m/dear_you",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "r[2]",
+          "before": null,
+          "after": 91
+        },
+        {
+          "field": "links.mc",
+          "value": "https://www.metacritic.com/movie/dear-you/",
+          "source": "https://www.metacritic.com/movie/dear-you/",
+          "note": "Matched film on Metacritic."
+        },
+        {
+          "field": "r[3]",
+          "before": null,
+          "after": 70
+        }
+      ],
+      "ratingValueChangedChecked": "2026-12-04"
+    },
+    "papa": {
+      "cn": "爸爸",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/papa_2024"
+          ],
+          "note": "Platform page has 6 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/papa_2024",
+          "source": "https://www.rottentomatoes.com/m/papa_2024",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        }
+      ]
+    },
+    "go-for-broke-2": {
+      "cn": "重生2",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/go_for_broke_2_2026"
+          ],
+          "note": "Platform page has 0 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "lb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/go-for-broke-2-2026/details/",
+            "https://letterboxd.com/film/go-for-broke-2-2026/ratings/"
+          ],
+          "note": "Matched film record; retrieved page did not expose a weighted aggregate. This does not establish that the platform has not published a score. Individual stars are not averaged."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/go_for_broke_2_2026",
+          "source": "https://www.rottentomatoes.com/m/go_for_broke_2_2026",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "worldPremiere",
+          "date": "2026-10-01",
+          "kind": "theatrical"
+        }
+      ]
+    },
+    "gh63-015": {
+      "cn": "阳光女子合唱团",
+      "ratings": {
+        "rt": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.rottentomatoes.com/m/yang_guang_nu_zi_he_chang_tuan"
+          ],
+          "note": "Platform page has 2 critic review(s) but no published Tomatometer percentage; Popcornmeter must not substitute."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/yang_guang_nu_zi_he_chang_tuan",
+          "source": "https://www.rottentomatoes.com/m/yang_guang_nu_zi_he_chang_tuan",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "dirLife",
+          "value": "1980– · 中国台湾高雄",
+          "sources": [
+            "https://app2.atmovies.com.tw/star/slm0093068/",
+            "https://www.iq.com/actor-info/gavin-lin-204481205?lang=en_us"
+          ]
+        },
+        {
+          "field": "cast",
+          "added": [
+            "孙淑媚",
+            "苗可丽",
+            "安心亚",
+            "陈庭妮",
+            "何曼希"
+          ],
+          "sources": [
+            "https://app2.atmovies.com.tw/film/cast/fscn72307726/",
+            "https://pavilion.taicca.tw/portfolio-item/sunshine-womens-choir-2/"
+          ]
+        }
+      ]
+    },
+    "memento": {
+      "cn": "记忆碎片",
+      "ratings": {
+        "rt": {
+          "status": "verified",
+          "score": 93,
+          "sources": [
+            "https://www.rottentomatoes.com/m/memento"
+          ],
+          "note": "93% Tomatometer, 184 reviews."
+        },
+        "mc": {
+          "status": "verified",
+          "score": 83,
+          "sources": [
+            "https://www.metacritic.com/movie/memento/"
+          ],
+          "note": "Official page reports 83."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/memento",
+          "source": "https://www.rottentomatoes.com/m/memento",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "links.mc",
+          "value": "https://www.metacritic.com/movie/memento/",
+          "source": "https://www.metacritic.com/movie/memento/",
+          "note": "Matched film on Metacritic."
+        }
+      ]
+    },
+    "pressure": {
+      "cn": "诺曼底72小时",
+      "ratings": {
+        "rt": {
+          "status": "verified",
+          "score": 89,
+          "sources": [
+            "https://www.rottentomatoes.com/m/pressure_2026"
+          ],
+          "note": "89% Tomatometer, 155 reviews; replaces earlier 90% snapshot."
+        },
+        "mc": {
+          "status": "verified",
+          "score": 69,
+          "sources": [
+            "https://www.metacritic.com/movie/pressure/"
+          ],
+          "note": "Retrieved official page reports 69 based on 29 critics."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/pressure_2026",
+          "source": "https://www.rottentomatoes.com/m/pressure_2026",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "r[2]",
+          "before": 90,
+          "after": 89
+        },
+        {
+          "field": "links.mc",
+          "value": "https://www.metacritic.com/movie/pressure/",
+          "source": "https://www.metacritic.com/movie/pressure/",
+          "note": "Matched film on Metacritic."
+        },
+        {
+          "field": "links.douban",
+          "value": "36916000",
+          "source": "https://xjtufilm.club/movies/36916000",
+          "note": "XJTU film club catalogue and secondary listing agree on subject 36916000; direct Douban blocked."
+        }
+      ],
+      "ratingValueChangedChecked": "2026-12-04"
+    },
+    "all-wishes-come-true": {
+      "cn": "八仙！",
+      "ratings": {
+        "rt": {
+          "status": "verified",
+          "score": 100,
+          "sources": [
+            "https://www.rottentomatoes.com/m/all_wishes_come_true"
+          ],
+          "note": "100% Tomatometer, 11 reviews."
+        },
+        "mc": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.metacritic.com/movie/all-wishes-come-true/"
+          ],
+          "note": "Matched official page; Metascore TBD."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.rt",
+          "value": "https://www.rottentomatoes.com/m/all_wishes_come_true",
+          "source": "https://www.rottentomatoes.com/m/all_wishes_come_true",
+          "note": "Matched title, year and principal cast/filmmaker on platform."
+        },
+        {
+          "field": "links.mc",
+          "value": "https://www.metacritic.com/movie/all-wishes-come-true/",
+          "source": "https://www.metacritic.com/movie/all-wishes-come-true/",
+          "note": "Matched film on Metacritic."
+        },
+        {
+          "field": "o",
+          "value": "八仙！",
+          "note": "Original Chinese title, already present in cn."
+        }
+      ]
+    },
+    "blades-of-the-guardians": {
+      "cn": "镖人：风起大漠",
+      "ratings": {
+        "mc": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://www.metacritic.com/movie/blades-of-the-guardians/"
+          ],
+          "note": "Retrieved official page: only 2 critic reviews, aggregate TBD (7.3 is user score, not Metascore)."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.mc",
+          "value": "https://www.metacritic.com/movie/blades-of-the-guardians/",
+          "source": "https://www.metacritic.com/movie/blades-of-the-guardians/",
+          "note": "Matched film on Metacritic."
+        }
+      ]
+    },
+    "no-other-love": {
+      "cn": "蜂蜜的针",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "links.douban",
+          "value": "26022233",
+          "source": "https://ddys.io/movie/honey-needle",
+          "note": "Two secondary listings pair Douban 26022233 with the existing IMDb tt5024764; direct Douban page blocked. Link identity corroborated, not a fresh rating confirmation."
+        }
+      ]
+    },
+    "nian-nian-sui-sui": {
+      "cn": "年年岁岁",
+      "ratings": {
+        "imdb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://www.imdb.com/title/tt29295238/ratings/",
+            "https://letterboxd.com/film/undoing-time/cast/"
+          ],
+          "note": "Correct title link found, rating page inaccessible."
+        },
+        "lb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/undoing-time/details/",
+            "https://letterboxd.com/film/undoing-time/ratings/"
+          ],
+          "note": "Matched film record; retrieved page did not expose a weighted aggregate. This does not establish that the platform has not published a score. Individual stars are not averaged."
+        },
+        "douban": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://movie.douban.com/subject/34913612/"
+          ],
+          "note": "Direct subject inaccessible, no reliable current aggregate found. Do not use unverified streaming-site numbers."
+        },
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "en and English title/bio/st",
+          "before": "All These Years",
+          "after": "Undoing Time",
+          "sources": [
+            "https://m.thepaper.cn/newsDetail_forward_24990641",
+            "https://www.1905.com/mdb/film/2257122/",
+            "https://letterboxd.com/film/undoing-time/"
+          ]
+        },
+        {
+          "field": "links.lb",
+          "value": "undoing-time",
+          "source": "https://letterboxd.com/film/undoing-time/cast/",
+          "note": "Exact Chinese title, Li Pu and cast match."
+        },
+        {
+          "field": "links.imdb",
+          "value": "tt29295238",
+          "source": "https://letterboxd.com/film/undoing-time/cast/",
+          "note": "Letterboxd's IMDb direct outbound link points to tt29295238; IMDb direct page inaccessible; rating not guessed."
+        }
+      ]
+    },
+    "when-the-stars-shine": {
+      "cn": "群星闪耀时",
+      "ratings": {
+        "lb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/the-decisive-moment-2026/details/",
+            "https://letterboxd.com/film/the-decisive-moment-2026/ratings/"
+          ],
+          "note": "Matched film record; retrieved page did not expose a weighted aggregate. This does not establish that the platform has not published a score. Individual stars are not averaged."
+        },
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "the-great-skull": {
+      "cn": "燃烧吧！爸爸",
+      "ratings": {
+        "lb": {
+          "status": "not-published",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/the-great-skull/details/",
+            "https://letterboxd.com/film/the-great-skull/ratings/"
+          ],
+          "note": "Matched film record (Slow Singing details/embed reviewed); retrieved page did not display a published weighted aggregate. Individual stars are not averaged."
+        },
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "o",
+          "value": "燃烧吧！爸爸",
+          "note": "Original Chinese title, already present in cn."
+        }
+      ]
+    },
+    "why-the-song-is-half-a-beat-slow": {
+      "cn": "歌声缘何慢半拍",
+      "ratings": {
+        "lb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/slow-singing/details/",
+            "https://letterboxd.com/film/slow-singing/ratings/"
+          ],
+          "note": "Matched film record; retrieved page did not expose a weighted aggregate. This does not establish that the platform has not published a score. Individual stars are not averaged."
+        },
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "worldPremiere",
+          "date": "2020-07-30",
+          "kind": "festival"
+        }
+      ]
+    },
+    "daughter-of-shanghai-2025": {
+      "cn": "上海女儿",
+      "ratings": {
+        "lb": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://letterboxd.com/film/shanghai-daughter/details/",
+            "https://letterboxd.com/film/shanghai-daughter/ratings/"
+          ],
+          "note": "Matched film record; retrieved page did not expose a weighted aggregate. This does not establish that the platform has not published a score. Individual stars are not averaged."
+        },
+        "douban": {
+          "status": "unverified",
+          "score": null,
+          "sources": [
+            "https://movie.douban.com/subject/36753343/"
+          ],
+          "note": "Direct subject inaccessible, no reliable current aggregate found. Do not use unverified streaming-site numbers."
+        },
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "green-lake": {
+      "cn": "翠湖",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.50:1",
+            "1.78:1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "my-friend-an-delie": {
+      "cn": "我的朋友安德烈",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "long-night-ends": {
+      "cn": "长夜将尽",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "dirLife",
+          "value": "1988– · 中国山东",
+          "sources": [
+            "https://i.maoyan.com/asgard/celebrity/1023983",
+            "https://www.firstfilm.org.cn/movies/film-library/2025/%E9%95%BF%E5%A4%9C%E5%B0%86%E5%B0%BD/"
+          ]
+        }
+      ]
+    },
+    "i-xu-ke": {
+      "cn": "我，许可",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "once-a-thief-1991": {
+      "cn": "纵横四海",
+      "ratings": {
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "goodbye-julia": {
+      "cn": "再见，朱莉亚",
+      "ratings": {
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.33:1"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "dirLife",
+          "value": "1983– · 苏丹喀土穆",
+          "sources": [
+            "https://moncompte.festival-cannes.com/Pdf_Festival/mon-cannes/publications/2023/Programme%20officiel%202023.pdf#page=71",
+            "https://www.filmindependent.org/talent/mohamed-kordofani/"
+          ]
+        }
+      ]
+    },
+    "miss-rubik": {
+      "cn": "魔方小姐",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": []
+    },
+    "johnny-keep-walking-2": {
+      "cn": "年会不能停！2",
+      "ratings": {
+        "rt": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        },
+        "mc": {
+          "status": "unverified",
+          "score": null,
+          "sources": [],
+          "note": "Searched platform by matched title, alternate title and/or director; no reliable accessible aggregate found in this pass. This does not prove the platform has no record."
+        }
+      },
+      "changes": [
+        {
+          "field": "worldPremiere",
+          "date": "2026-07-24",
+          "kind": "theatrical"
+        }
+      ]
+    },
+    "little-amelie": {
+      "cn": "你好，爱美丽",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "aspectRatio",
+          "ratios": [
+            "1.85:1"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "dirLife",
+          "value": "法国 · 出生年份待核实",
+          "sources": [
+            "https://www.sansebastianfestival.com/2025/sections_adn_films/7/732333/in",
+            "https://www.mailysvallade.com/biographie",
+            "https://www.festival-cannes.com/en/p/liane-cho-han-2/"
+          ]
+        }
+      ]
+    },
+    "return-to-silent-hill": {
+      "cn": "重返寂静岭",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "worldPremiere",
+          "date": "2026-01-21",
+          "kind": "theatrical"
+        }
+      ]
+    },
+    "goat-2026": {
+      "cn": "奇迹梦之队",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "dirLife",
+          "value": "1980– / 1984– · 美国",
+          "sources": [
+            "https://letterboxd.com/director/tyree-dillihay/",
+            "https://watch.plex.tv/en-GB/person/adam-rosette?context.unit=HE",
+            "https://stg.sonypicturesanimation.com/our-team/filmmakers/adam-rosette"
+          ]
+        }
+      ]
+    },
+    "super-mario-galaxy-movie": {
+      "cn": "超级马力欧银河大电影",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "dirLife",
+          "value": "1980– / 1977– · 美国",
+          "sources": [
+            "https://www.imdb.com/name/nm1739338/",
+            "https://www.imdb.com/name/nm2398585/"
+          ]
+        }
+      ]
+    },
+    "mortal-kombat-2": {
+      "cn": "真人快打2",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "dirLife",
+          "value": "澳大利亚珀斯 · 出生年份待核实",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Simon_McQuoid",
+            "https://www.aactafestival.com/speaker/simon-mcquoid"
+          ]
+        }
+      ]
+    },
+    "gh63-151": {
+      "cn": "绵羊侦探团",
+      "ratings": {},
+      "changes": [
+        {
+          "field": "dirLife",
+          "value": "1971– · 美国亚利桑那州",
+          "sources": [
+            "https://www.imdb.com/name/nm0049633/bio/",
+            "https://www.mobygames.com/person/5609/kyle-balda/"
+          ]
+        },
+        {
+          "field": "cast",
+          "added": [
+            "莫莉·戈登",
+            "茱莉亚·路易斯-德瑞弗斯",
+            "布莱恩·克兰斯顿",
+            "克里斯·奥多德",
+            "雷吉娜·赫尔"
+          ],
+          "sources": [
+            "https://www.primevideo.com/-/zh/detail/0QYW7PZS87HQG6LRN4XMD1AJIH",
+            "https://www.sonypictures.co.uk/movies/sheep-detectives"
+          ]
+        }
+      ]
+    }
+  }
+}

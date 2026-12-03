@@ -1,0 +1,174 @@
+{
+  "checked": "2026-12-04",
+  "scope": "Targeted follow-up on 19 pending aspect ratios among the 60 cinema-2026 ended films.",
+  "verifiedRecords": {
+    "green-lake": {
+      "cn": "翠湖",
+      "ratios": [
+        "1.50:1",
+        "1.78:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://m.thepaper.cn/newsDetail_forward_32419929",
+        "https://m.kunming.cn/news/c/2025-07-04/13958348.shtml"
+      ],
+      "note": "导演卞灼在映后明确说明主体为3:2，片尾逐渐展开至16:9。"
+    },
+    "royal-tramp-2-1992": {
+      "cn": "鹿鼎记2：神龙教",
+      "ratios": [
+        "1.85:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Royal-Tramp-II-Blu-ray/365238/",
+        "https://www.yesasia.com/global/royal-tramp-ii-1992-blu-ray-4k-ultra-hd-remastered-collection-hong/1129782131-0-0-0-en/info.html"
+      ],
+      "note": "香港4K修复发行的蓝光目录明确原始画幅1.85:1；不据此声称内地DCP的编码格式。"
+    },
+    "the-botanist-2025": {
+      "cn": "植物学家",
+      "ratios": [
+        "1.33:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://filmaker.cn/thread-118330-1-1.html",
+        "https://flypost.ie/event/the-botanist"
+      ],
+      "note": "摄影指导李樊农在器材方专访中明确为4:3。"
+    },
+    "little-amelie": {
+      "cn": "你好，爱美丽",
+      "ratios": [
+        "1.85:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://goodfellas.film/movie/little-amelie/",
+        "https://www.fnac.com/a21769951/Amelie-et-la-metaphysique-des-tubes-DVD-Loise-Charpentier-DVD-Zone-2",
+        "https://store.gkids.com/collections/blu-rays-and-dvds/products/little-amelie-or-the-character-of-rain"
+      ],
+      "note": "国际销售方Goodfellas标注原片Image Ratio 1.85；北美蓝光店另写1.78:1，按原片销售技术规格登记，不混用家用载体规格。"
+    },
+    "cold-war-1994": {
+      "cn": "寒战1994",
+      "ratios": [
+        "2.39:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.imdb.com/title/tt36576750/technical/",
+        "https://www.moviemusichk.com/collections/mandarin-cantonese/products/cold-war-%E5%AF%92%E6%88%B0-3-2026-hong-kong-movie-blu-ray-with-english-sub-region-a",
+        "https://dvd-fever.co.uk/cold-war-1994-the-dvdfever-cinema-review-hugh-bonneville/"
+      ],
+      "note": "IMDb同题技术页与香港蓝光发行规格、影院影评一致；某商店1.78:1可能是载体描述，不作为原片比。"
+    },
+    "tonight-is-just-right": {
+      "cn": "今晚正好",
+      "ratios": [
+        "1.85:1"
+      ],
+      "status": "partial",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.broadwayworld.com/bwwtv/article/Photos-CROSSING-A-DAWN-to-Premiere-on-VOD-and-Digital-Platforms-20261013",
+        "https://insidepulse.com/2026/10/14/crossing-a-dawn-arrives-digitally-vod-on-october-23/"
+      ],
+      "note": "北美数字发行资料明确1.85:1；院线DCP未获独立确认，另有二手技术库列2.39:1，暂不混录。"
+    },
+    "goodbye-julia": {
+      "cn": "再见，朱莉亚",
+      "ratios": [
+        "1.33:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://j-mag.ch/rencontre-avec-mohamed-kordofani-realisateur-de-goodbye-julia-un-film-qui-explore-par-lintime-les-tensions-du-soudan/",
+        "https://roughcutfilm.com/2024/04/01/communion-and-control-an-interview-with-goodbye-julia-director-mohamed-kordofani/"
+      ],
+      "note": "导演访谈明确确认4:3构图。"
+    }
+  },
+  "unresolvedRecords": {
+    "no-other-love": {
+      "cn": "蜂蜜的针",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt5024764/technical/",
+      "note": "Previous IMDb review found no aspect ratio; follow-up direct retrieval blocked."
+    },
+    "my-friend-an-delie": {
+      "cn": "我的朋友安德烈",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt31888812/technical/",
+      "note": "Only auto-generated secondary technical listing found; no matching primary spec."
+    },
+    "nian-nian-sui-sui": {
+      "cn": "年年岁岁",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt29295238/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "long-night-ends": {
+      "cn": "长夜将尽",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt37151954/technical/",
+      "note": "One audience review reports 1.66:1, not a reliable technical listing."
+    },
+    "i-xu-ke": {
+      "cn": "我，许可",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt40915506/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "inter-alia-2025": {
+      "cn": "非穷尽列举",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt36364878/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "miss-rubik": {
+      "cn": "魔方小姐",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt36130077/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "when-the-stars-shine": {
+      "cn": "群星闪耀时",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt32634286/technical/",
+      "note": "Non-authoritative claims conflict about IMAX ratios; exact variant unverified."
+    },
+    "johnny-keep-walking-2": {
+      "cn": "年会不能停！2",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt38035813/technical/",
+      "note": "Only independent theatre guide reports 2.39:1; authoritative spec not confirmed."
+    },
+    "why-the-song-is-half-a-beat-slow": {
+      "cn": "歌声缘何慢半拍",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt12619110/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "daughter-of-shanghai-2025": {
+      "cn": "上海女儿",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt39368543/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    },
+    "go-for-broke-2": {
+      "cn": "重生2",
+      "checked": "2026-12-04",
+      "imdbTechnical": "https://www.imdb.com/title/tt41558341/technical/",
+      "note": "IMDb direct retrieval blocked/field unavailable and alternate source search did not verify a film-specific ratio. Preserve pending."
+    }
+  }
+}
