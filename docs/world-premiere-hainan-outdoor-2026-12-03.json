@@ -22,16 +22,26 @@
         "https://www.yorku.ca/yfile/2024/11/12/york-university-professor-debuts-documentary-at-reel-asian-film-festival/",
         "https://www.reelasian.com/archive-events/exclusion-beyond-the-silence/",
         "https://www.ballinran.com/2024/12/10/exclusion-beyond-the-silence/",
-        "https://www.granthaven.com/post/stratford-made-documentary-exclusion-beyond-the-silence-earns-canada-screen-award-nomination"
+        "https://www.academy.ca/2026/iris-ng-4/",
+        "https://www.villagereport.ca/village-picks/canadian-screen-awards-honour-documentary-that-revisits-the-chinese-exclusion-act-12373748",
+        "https://www.torontomu.ca/alumni/news-and-stories/2025/05/reunification-and-resilience/",
+        "https://www.rottentomatoes.com/m/exclusion_beyond_the_silence",
+        "https://letterboxd.com/film/exclusion-beyond-the-silence/",
+        "https://datasets.imdbws.com/title.ratings.tsv.gz"
       ],
       "scores": [
         null,
-        null,
+        9.7,
         null,
         null,
         null
       ],
-      "notes": "York University YFile (2024-11-12): Keira Loughran makes her cinematic directorial debut on Nov 16, 2024 with the premiere of Exclusion: Beyond the Silence at the 28th Toronto Reel Asian International Film Festival. Ballinran Entertainment confirms 88 min runtime, English & Cantonese languages. Granthaven (2026-04-02) confirms 2026 Canadian Screen Award nomination for Best Photography, Documentary or Factual (Iris Ng)."
+      "notes": "York University YFile (2024-11-12): Keira Loughran makes her feature documentary debut on Nov 16, 2024 at the 28th Toronto Reel Asian International Film Festival. Ballinran Entertainment confirms 88 min runtime, English & Cantonese, Cineplex May 2/3/7 2025 theatrical run. Academy.ca & Village Report (2026-06-03) confirm Iris Ng WON the 2026 Canadian Screen Award for Best Photography, Documentary or Factual. Rotten Tomatoes confirms writers Barri Cohen & Wei Hu and No score yet. IMDb official ratings dataset (2026-12-03): tt34622683 = 9.7 (23 votes). Letterboxd page exists with no aggregate rating yet; no Douban or Metacritic listing.",
+      "links": {
+        "imdb": "tt34622683",
+        "lb": "exclusion-beyond-the-silence",
+        "rt": "exclusion_beyond_the_silence"
+      }
     },
     "hn26-gohan": {
       "cn": "心犬相随",
@@ -43,18 +53,30 @@
       "checked": "2026-12-03",
       "sources": [
         "https://en.wikipedia.org/wiki/Gohan_(film)",
-        "https://www.zaobao.com.sg/entertainment/story20260422-8935896",
+        "https://www.baskfilms.com/",
+        "https://www.fareastfilm.com/eng/archive/2026/gohan/?IDLYT=15535",
+        "https://www.bifan.kr/eng/program/screening_list.asp",
+        "https://tartuff.ee/en/news/thai-tearjerker-gohan-to-open-tartuff/",
         "https://www.filmlinc.org/films/gohan/",
-        "https://poff.ee/en/film/gohan/"
+        "https://m.douban.com/movie/subject/37354866/",
+        "https://letterboxd.com/film/gohan-2026/",
+        "https://www.rottentomatoes.com/m/gohan",
+        "https://datasets.imdbws.com/title.ratings.tsv.gz"
       ],
       "scores": [
         null,
+        7.4,
         null,
         null,
-        null,
-        null
+        3.75
       ],
-      "notes": "Gala premiere on April 1, 2026 at Paragon Cineplex, Siam Paragon, Bangkok; general theatrical release in Thailand on April 2, 2026 (GDH 559 / BASK). Runtime 141 min (Wikipedia). Screened at the 25th New York Asian Film Festival (Thai Visions, July 21, 2026, North American premiere) and PÖFF."
+      "notes": "Gala premiere April 1, 2026 at Paragon Cineplex, Siam Paragon, Bangkok; Thailand theatrical release April 2, 2026 (GDH 559 / BASK), 141 min. Screened at 28th Udine FEFF, 30th BIFAN, 25th NYAFF (Thai Visions, North American premiere), and opened the 21st Tartuff (Estonia). Multi-platform ratings checked 2026-12-03: Douban 37354866 = 暂无评分 (null); IMDb tt36958999 = 7.4 (1,184 votes, official IMDb dataset); RT /m/gohan = 0 reviews (null); Metacritic = not listed (null); Letterboxd /film/gohan-2026/ = 3.75 (12,757 ratings, 6,179 reviews).",
+      "links": {
+        "imdb": "tt36958999",
+        "lb": "gohan-2026",
+        "douban": "37354866",
+        "rt": "gohan"
+      }
     },
     "hn26-red-communication-station": {
       "cn": "红色交通站",
@@ -76,7 +98,27 @@
         null,
         null
       ],
-      "notes": "法治时报 (2026-12-03) / 海南日报 (2026-09-30) / 澎湃新闻 (2026-07-01)：六集系列短片《红色交通站》（《星火》《姨母》《传警》《智取》《险渡》《传承》）于2026年6月29日全网上线，入围2026第五届香港紫荆花国际电影节“入围短片”单元。"
+      "notes": "法治时报 (2026-12-03) / 海南日报 (2026-09-30) / 澎湃新闻 (2026-07-01)：六集系列短片《红色交通站》（《星火》《姨母》《传警》《智取》《险渡》《传承》）于2026年6月29日全网上线，全网阅读量近700万；入围2026第五届香港紫荆花国际电影节“入围短片”单元，获第六届“读懂中国·新青年看中国”中外短视频征集展播活动微短剧单元三等推优作品。2026-12-03 核查豆瓣、IMDb、Letterboxd、RT、MTC 均暂无词条与评分。"
+    },
+    "hn26-the-cloud-remembers": {
+      "cn": "云记得",
+      "status": "pending",
+      "date": null,
+      "festival": null,
+      "festivalEn": null,
+      "kind": "unknown",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://mp.weixin.qq.com/s/8vCSO01zHk-VzDT-qRZO4g"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "第八届海南岛国际电影节官方「嗨放·露天放映」片单公布：2026中国，张宗尧执导，“父子重返二十五年未见的故居”，12月6日天涯小镇露天放映。2026-12-03 核查豆瓣、IMDb、Letterboxd、RT、MTC 均暂无词条与评分。"
     }
   }
 }

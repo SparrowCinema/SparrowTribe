@@ -15658,21 +15658,48 @@
       "syn": "A father and son return to their old home after twenty-five years away. Screened on December 6 at Tianya Town (Maling Community) as part of the 8th HIIFF Have Fun · Open-Air Screenings.",
       "warnings": [],
       "contentNote": "Public plot details remain limited; specific content and audiovisual intensity are not yet verified.",
-      "editorial": "A father-and-son return to an old home after 25 years, screening outdoors by the sea at Tianya Town alongside My Ma'an Ridge and Red Communication Station."
+      "editorial": "A long-unvisited family house and a father-and-son reunion after twenty-five years: within Tianya Town’s December 6 seaside triple bill, The Cloud Remembers offers the most intimate register before the two Hainan historical works that share the night. Screenings begin from 18:30; arriving early is recommended.",
+      "genre": [
+        "Drama"
+      ],
+      "honors": [
+        "入选｜2026 8th Hainan Island International Film Festival · Have Fun · Open-Air Screenings"
+      ],
+      "highlights": [
+        "A 2026 Chinese drama directed by Zhang Zongyao centred on a father and son returning to their old home after twenty-five years away.",
+        "Selected for the 8th Hainan Island International Film Festival’s Have Fun · Open-Air Screenings, bowing on the December 6 seaside opening night at Tianya Town (Maling Community).",
+        "Screens in a triple bill with My Ma’an Ridge and Red Communication Station, pairing intimate family memory with local Hainan history."
+      ],
+      "st": "Directed by Zhang Zongyao, The Cloud Remembers is a 2026 Chinese drama selected for the Have Fun · Open-Air Screenings programme of the 8th Hainan Island International Film Festival. According to the festival’s official programme note, the film follows a father and son returning to their old home after twenty-five years apart, using a long-unvisited family space to reflect on time, distance and intergenerational memory.\n\nScheduled for the free seaside opening night on December 6 at Tianya Town (Maling Community), it screens alongside My Ma’an Ridge and Red Communication Station. As of December 3, 2026, additional credits, runtime and platform listings have not yet been publicly released; exact screening order and duration are subject to the on-site schedule.",
+      "bio": "Zhang Zongyao is a Chinese filmmaker whose 2026 drama The Cloud Remembers was selected for the 8th Hainan Island International Film Festival’s Have Fun · Open-Air Screenings. Further biographical details await official release."
     },
     "hn26-red-communication-station": {
       "title": "Red Communication Station",
       "c": "China",
       "language": "Mandarin",
       "honors": [
-        "入围｜2026 5th Hong Kong Bauhinia International Film Festival — Short Film Selection"
+        "获奖｜6th \"Understanding China · New Youth See China\" International Short Video Showcase · Third-Tier Recommended Work (Micro-Drama)",
+        "入围｜2026 5th Hong Kong Bauhinia International Film Festival · Short Film Selection",
+        "入选｜2026 8th Hainan Island International Film Festival · Have Fun · Open-Air Screenings"
       ],
       "syn": "Based on true stories from the underground revolutionary front in Hainan (Qiongya), this six-part short-film series interweaves past and present across six chapters to portray young revolutionaries carrying out covert courier missions under perilous conditions. Released online on June 29, 2026 and selected for the 8th HIIFF Have Fun · Open-Air Screenings.",
       "warnings": [
         "Life-threatening underground revolutionary missions"
       ],
       "contentNote": "Public reports describe perilous covert revolutionary missions and historical conflict; specific visual detail and audiovisual intensity remain unverified.",
-      "editorial": "A six-part Hainan historical short-film series screening outdoors at Tianya Town on December 6 with The Cloud Remembers and My Ma'an Ridge."
+      "editorial": "Moving across six compact episodes from Spark to Legacy, Red Communication Station distils key turning points of Hainan’s underground courier network into an accessible visual chronicle. Paired on December 6 at Tianya Town’s opening seaside night with My Ma’an Ridge, the two Hainan-rooted works form a diptych of frontline struggle and covert resistance; exact screening order is set on site.",
+      "genre": [
+        "History",
+        "Short"
+      ],
+      "release": "29 June 2026 (Online release)",
+      "highlights": [
+        "Commissioned to mark the 105th anniversary of the CPC and the centenary of the 1st Qiongya Party Congress, guided by provincial and municipal party-history archives and co-produced by Haikou municipal departments and Legal Daily Hainan.",
+        "Composed of six themed episodes—Spark, Aunt, Warning, Outwit, Perilous Crossing, and Legacy—drawn from true stories of Hainan’s underground revolutionary network.",
+        "Uses a past-and-present dialogue structure to connect covert courier missions a century ago with contemporary Hainan.",
+        "Reached nearly 7 million online views after its June 29, 2026 launch, was shortlisted at the 5th Hong Kong Bauhinia International Film Festival, and received a Third-Tier Recommended honour at the 6th \"Understanding China\" showcase."
+      ],
+      "st": "Red Communication Station is a six-part historical short-film series produced to commemorate the 105th anniversary of the Communist Party of China and the centenary of the First Qiongya Party Congress. Guided by the Hainan Provincial and Haikou Municipal Party History Research Offices and the Memorial Site Management Office of the First Qiongya Party Congress, it was co-produced by the Organization Department of the CPC Haikou Municipal Committee, Legal Daily Hainan (Hainan Daily Press Group), and the organization departments of Haikou’s four districts (Xiuying, Longhua, Qiongshan and Meilan).\n\nDrawing on true accounts from Hainan’s underground revolutionary front, the series unfolds across six chapters—Spark, Aunt, Warning, Outwit, Perilous Crossing, and Legacy—retracing how young couriers maintained vital covert links under perilous conditions. Rather than a straight chronological chronicle, the series employs a past-and-present framing that lets historical episodes speak directly to contemporary audiences.\n\nFollowing its June 29, 2026 online release, the series was featured by Xinhua, People’s Daily and China Organization and Personnel News and accumulated nearly 7 million views. It was subsequently shortlisted in the Short Film section of the 5th Hong Kong Bauhinia International Film Festival, honoured on December 1, 2026 in Guangzhou as a Third-Tier Recommended Work in the Micro-Drama category of the 6th \"Understanding China · New Youth See China\" international short-video showcase, and selected for the 8th HIIFF Have Fun · Open-Air Screenings."
     },
     "hn26-exclusion-beyond-the-silence": {
       "title": "Exclusion: Beyond the Silence",
@@ -15680,11 +15707,12 @@
       "dir": "Keira Loughran",
       "language": "English / Cantonese",
       "honors": [
-        "提名｜2026 Canadian Screen Awards — Best Photography, Documentary or Factual (Iris Ng)",
-        "入选｜28th Toronto Reel Asian International Film Festival"
+        "获奖｜2026 Canadian Screen Awards · Best Photography, Documentary or Factual (Iris Ng)",
+        "入选｜28th Toronto Reel Asian International Film Festival (World Premiere)",
+        "入选｜2026 8th Hainan Island International Film Festival · Have Fun · Open-Air Screenings"
       ],
       "syn": "In 1923, Canada enacted the Chinese Exclusion Act, barring virtually all Chinese immigration for twenty-four years and fracturing families across generations. Director Keira Loughran and Helen Lee travel across Canada and to Guangdong, China, tracing the activism of their grandmothers—Jean Lumb (the first Chinese Canadian woman awarded the Order of Canada) and Foon Hay Lum—who fought for family reunification and the repeal of the Act, while connecting that history to contemporary anti-Asian racism and community resilience.",
-      "bio": "Keira Loughran is a third-generation Chinese Canadian theatre actor, director, playwright and assistant professor in the Theatre Department at York University. Exclusion: Beyond the Silence is her feature documentary debut, premiering at the 28th Toronto Reel Asian International Film Festival.",
+      "bio": "Keira Loughran is a third-generation Chinese Canadian director, actor, playwright and dramaturg, and an Assistant Professor in the Department of Theatre at York University’s School of the Arts, Media, Performance & Design. Across more than twenty-five years in Canadian theatre, she served as the Stratford Festival’s inaugural Associate Producer (2012–2018) and earned a Dora Award nomination for her play Pu-Erh. Exclusion: Beyond the Silence is her feature documentary debut, world premiering at the 28th Toronto Reel Asian International Film Festival.",
       "screeningNotes": {
         "12/7-19:00-hn-outdoor-summer-outdoor": "Have Fun · Open-Air Screening (subject to on-site schedule)"
       },
@@ -15694,7 +15722,29 @@
         "Discussion of anti-Asian hate incidents"
       ],
       "contentNote": "Based on synopsis and distributor notes, the documentary addresses Canada's 1923 Chinese Exclusion Act, intergenerational trauma from family separation, and pandemic-era anti-Asian racism; visual and sensory intensity remain unverified.",
-      "editorial": "Tracing two grandmothers' fight against Canada's 1923 Chinese Exclusion Act across Canada and Guangdong; open-air screening at Sanya Summer Mall on December 7."
+      "editorial": "What often survives in textbooks as a handful of legislative dates becomes deeply tactile in Loughran and Iris Ng’s hands—anchored by faded Head Tax photo certificates, a 1957 Ottawa delegation photograph, small-town restaurant kitchens, and a phone call linking a Guangdong village to relatives in Canada. At a taut 88 minutes, the film balances historical reckoning with warmth and links a century-old exclusion law to contemporary anti-Asian racism. Screening outdoors at Sanya Summer Mall on December 7.",
+      "genre": [
+        "Documentary",
+        "History"
+      ],
+      "release": "2 May 2025 (Canada, Cineplex)",
+      "writers": [
+        "Barri Cohen",
+        "Wei Hu"
+      ],
+      "cast": [
+        "Keira Loughran",
+        "Helen Lee",
+        "Jean Lumb",
+        "Foon Hay Lum"
+      ],
+      "highlights": [
+        "Cinematographer Iris Ng won Best Photography, Documentary or Factual at the 2026 Canadian Screen Awards for her work on the film.",
+        "Five years in the making with a predominantly Asian and Chinese Canadian creative team, filming across Canada and into rural ancestral villages in Guangdong.",
+        "Follows granddaughters Keira Loughran and Helen Lee as they trace the activism of Jean Lumb (first Chinese Canadian woman named to the Order of Canada) and Foon Hay Lum under the 1923–1947 Chinese Exclusion Act.",
+        "World premiered at the 28th Toronto Reel Asian International Film Festival in November 2024, followed by a May 2025 Cineplex theatrical run and a TIFF Community Impact screening."
+      ],
+      "st": "Produced over five years by Stratford-based Ballinran Entertainment (Craig Thompson), written by Barri Cohen and Wei Hu, and photographed by acclaimed documentary cinematographer Iris Ng, Exclusion: Beyond the Silence brings together a predominantly Asian and Chinese Canadian creative team. The film confronts Canada’s 1923 Chinese Immigration Act—better known as the Chinese Exclusion Act—which barred nearly all Chinese immigration for twenty-four years until 1947, following decades of the punitive Head Tax whose registration certificates marked the first documented use of government-issued photo ID in Canada to track Chinese residents.\n\nThrough the intimate lens of two granddaughters, director Keira Loughran and Helen Lee, legislative history becomes lived family memory. Loughran traces her grandmother Jean Lumb, who lost her Canadian citizenship upon marrying Loughran’s Chinese-born grandfather, later sat beside Prime Minister John Diefenbaker in a 1957 Ottawa delegation to challenge discriminatory laws, and in 1976 became the first Chinese Canadian woman awarded the Order of Canada. Lee honours her grandmother Foon Hay Lum, who preserved her late husband’s Head Tax certificate and passed away at age 111 early in the COVID-19 pandemic. Filming moved from Canadian community landmarks such as Stratford’s Gene’s Restaurant to rural Guangdong villages, capturing emotional first-time reunions with relatives across the Pacific.\n\nExclusion: Beyond the Silence world premiered on November 16, 2024 at the 28th Toronto Reel Asian International Film Festival, entered Cineplex cinemas across Canada in May 2025 for Asian Heritage Month alongside a TIFF Community Impact presentation, and aired on Knowledge Network, Telus, Rogers OMNI and YES TV. At the 2026 Canadian Screen Awards, Iris Ng won Best Photography, Documentary or Factual."
     },
     "hn26-gohan": {
       "title": "Gohan",
@@ -15706,7 +15756,8 @@
         "Poe Mamhe Thar",
         "Jinjett Wattanasin",
         "Tontawan Tantivejakul",
-        "Chartchai Chinsri"
+        "Chartchai Chinsri",
+        "Nopphand Boonyai"
       ],
       "writers": [
         "Thodsapon Thiptinnakorn",
@@ -15716,10 +15767,14 @@
         "Atta Hemwadee"
       ],
       "honors": [
-        "入选｜25th New York Asian Film Festival — Thai Visions (North American Premiere)"
+        "开幕片｜2026 21st Tartuff (PÖFF Love Film Festival, Estonia)",
+        "入选｜2026 28th Udine Far East Film Festival (FEFF)",
+        "入选｜2026 30th Bucheon International Fantastic Film Festival (BIFAN)",
+        "入选｜2026 25th New York Asian Film Festival · Thai Visions (North American Premiere)",
+        "入选｜2026 8th Hainan Island International Film Festival · Have Fun · Open-Air Screenings"
       ],
       "syn": "From GDH 559, the studio behind How to Make Millions Before Grandma Dies, three acclaimed Thai directors each helm one chapter in the ten-year journey of a white stray dog searching for home: first with Hiro, a soon-to-retire Japanese automotive engineer who names him Gohan; then with Namcha, a young Burmese shelter worker who rescues him from an exploitative kennel as Brownie; and finally in old age as Hima with two Thai university students who learn what love and letting go mean.",
-      "bio": "Co-directed by three leading Thai filmmakers: Chayanop Boonprakob (Friend Zone, The Red Envelope) directs the puppy chapter, Nattawut \"Baz\" Poonpiriya (Bad Genius, One for the Road) produces and directs the middle chapter, and Atta Hemwadee (Not Friends) directs the final chapter.",
+      "bio": "Co-directed by three prominent voices in contemporary Thai cinema. Chayanop Boonprakob debuted in 2011 with the youth band comedy SuckSeed and went on to direct hits including Friend Zone and The Red Envelope; he helms the puppy chapter. Nattawut \"Baz\" Poonpiriya directed Countdown, the international breakout Bad Genius, and Sundance Jury Award winner One for the Road before founding BASK in 2024; he produces and directs the middle chapter. Atta Hemwadee, whose debut feature Not Friends was Thailand’s Oscar submission, directs the senior chapter.",
       "screeningNotes": {
         "12/6-19:00-hn-outdoor-cmg-outdoor": "Have Fun · Open-Air Screening · Invite-only internal screening (subject to on-site schedule)"
       },
@@ -15730,7 +15785,20 @@
         "Dog injured in traffic accident and terminal illness"
       ],
       "contentNote": "Public plot accounts include an exploitative shelter drugging stray dogs, an elderly owner dying of illness, exploitation and deportation of an undocumented worker, and an aging dog injured in a crash and falling terminally ill; audiovisual intensity remains unverified.",
-      "editorial": "Three GDH 559 directors weave a deeply moving ten-year journey of a stray dog across three human lives; invite-only open-air screening at CMG Sanya Base on December 6."
+      "editorial": "Over 141 minutes, Gohan uses one stray dog’s ten-year journey to mirror three human lives searching for home: a retiring Japanese engineer unwilling to step aside, an undocumented Burmese worker risking deportation to save an animal, and two young lovers learning how to stay. Watch how the tone shifts seamlessly across the three directors—from Si Racha’s gentle humour to the bleakness of an exploitative kennel and the quiet patience of a train platform. Invite-only open-air screening at CMG Sanya Base on December 6—bring tissues.",
+      "genre": [
+        "Drama",
+        "Comedy",
+        "Family"
+      ],
+      "release": "2 April 2026 (Thailand)",
+      "highlights": [
+        "First collaboration between GDH 559 (How to Make Millions Before Grandma Dies) and Baz Poonpiriya’s studio BASK, co-produced by Vanridee Pongsittisak; opened at #1 at the Thai box office in April 2026.",
+        "Directed in three distinct chapters by Chayanop Boonprakob, Baz Poonpiriya and Atta Hemwadee, tracing a white stray dog’s puppyhood, young adulthood and old age.",
+        "Played by three real dogs of matching ages—including senior star Hima, a real stray abandoned at a Chiang Mai market whom Poonpiriya rescued and brought to Bangkok for care.",
+        "Bridges Thai, Japanese and Burmese lives across three lonely households; screened at Udine FEFF, BIFAN and NYAFF, and opened Estonia’s 21st Tartuff open-air festival."
+      ],
+      "st": "Gohan is the first collaboration between powerhouse Thai studio GDH 559 and BASK, the production banner founded by Bad Genius director Nattawut \"Baz\" Poonpiriya, co-produced with How to Make Millions Before Grandma Dies producer Vanridee Pongsittisak. Born from the pair’s shared affection for dogs, the project grew into a three-chapter anthology co-written and co-directed with Chayanop Boonprakob and Atta Hemwadee. Spanning a decade and shot on location in Si Racha, Chonburi and at Hua Takhe railway station, the film follows one stray dog through the three names given to him along the way: Gohan (\"rice\"), Brownie, and Hima (\"snow\").\n\nTo capture the passage of time honestly, three real dogs portray Gohan at each life stage. Puppy actor Kori had not even been born when pre-production began and came from a relocating expat family seeking a home; adult dog Meechok was already a local TikTok favourite whose owner Poonpiriya had to reassure was not being scammed; and senior dog Hima was genuinely rescued by Poonpiriya after being abandoned at a Chiang Mai market. Atta Hemwadee also drew inspiration from a real campus dog named Hima during his student years at KMITL. Veterinarians and animal welfare specialists remained on set throughout production.\n\nFollowing its April 1, 2026 gala premiere at Siam Paragon and April 2 Thai release, Gohan topped the local opening weekend ahead of The Super Mario Galaxy Movie, crossed US$3 million in Thailand, led the Vietnamese box office, and sold to more than 40 territories. Its international festival tour included the 28th Udine Far East Film Festival, the 30th Bucheon International Fantastic Film Festival, the 25th New York Asian Film Festival (North American premiere), and the opening-night slot of the 21st Tartuff open-air festival in Estonia."
     },
     "hn26-outdoor-tianya-1206": {
       "title": "The Cloud Remembers × My Ma'an Ridge × Red Communication Station",
