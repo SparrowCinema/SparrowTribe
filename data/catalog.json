@@ -1254,7 +1254,11 @@
         "hn26-norway-animated-shorts": "挪威电影特别展映",
         "hn26-god-skin": "东盟电影特别展映",
         "hn26-slow-road-to-hainan": "特别展映",
-        "hn26-my-maan-ridge": "特别展映"
+        "hn26-my-maan-ridge": "特别展映",
+        "hn26-the-cloud-remembers": "嗨放·露天放映",
+        "hn26-red-communication-station": "嗨放·露天放映",
+        "hn26-exclusion-beyond-the-silence": "嗨放·露天放映",
+        "hn26-gohan": "嗨放·露天放映"
       },
       "sectionNotes": {
         "天涯海角": {
@@ -1308,6 +1312,10 @@
         "全岛嘉年华：我与电影的一切": {
           "intro": "在这个媒介爆炸的时代，摄影机早已不再是人们接近电影的唯一途径，元电影——即关于电影的电影——由此拥有了更加丰富的表达形式。今年的海南岛国际电影节希望通过以下三部作品，让那些属于迷影情结的、对于电影媒介本身的悸动，以更拥抱观众的姿态在银幕上得以延续。",
           "en": "In an era of media abundance, meta-cinema—films about filmmaking—has taken on ever richer shapes. Cinephile gathers three crowd-embracing works that renew our fascination with cinema itself, from Nigerian teenagers crafting DIY sci-fi to a monochrome ode to sound recordists and a razor-sharp Belgian meta-satire."
+        },
+        "嗨放·露天放映": {
+          "intro": "第八届海南岛国际电影节「嗨放·露天放映」（Have Fun · HIIFF Open-Air Screenings）如约归来。作为HIIFF独具辨识度的户外观影品牌，把银幕安放在海岛夜色与自然风景之间。精选国内外优质影片，于日落时分启幕，在三亚马岭社区天涯小镇、鹿回头风景区、三亚夏日站与中央广播电视总台三亚基地四处场地呈现，让观众在光影流转中感受电影艺术的温度，发现海南岛的文化气质与生活之美。",
+          "en": "The 8th HIIFF Have Fun · Open-Air Screenings bring cinema out of theatres and into Sanya’s seaside evenings and natural landscapes. Launching at dusk across four venues—Tianya Town (Maling Community), Luhuitou Scenic Area, Sanya Summer Mall, and CMG Sanya Base (invite-only)—the strand pairs Chinese and international titles with ocean breezes and starlit nights."
         }
       },
       "filmTitles": {
@@ -1329,12 +1337,31 @@
         ],
         "全岛嘉年华：造梦现场": [
           "gr26-036"
+        ],
+        "嗨放·露天放映": [
+          "hn26-my-maan-ridge",
+          "the-home-resort-2026",
+          "wind-talk-to-me-2025",
+          "how-come-its-all-green-out-here-2025",
+          "hand-of-justice-2026",
+          "north-an-epic-journey-of-friendship-2025",
+          "hn26-norway-animated-shorts",
+          "titina-2022",
+          "hn26-god-skin",
+          "kyuka-before-summers-end-2024",
+          "gr26-036",
+          "four-seasons-in-java-2026",
+          "the-fox-king-2025"
         ]
       },
       "eventKinds": [
         {
           "id": "masterclass",
           "name": "大师班"
+        },
+        {
+          "id": "outdoor",
+          "name": "嗨放·露天放映"
         }
       ],
       "events": [
@@ -1481,6 +1508,124 @@
           ],
           "hall": "3f-d",
           "start": "11:00"
+        },
+        {
+          "id": "outdoor-tianya",
+          "kind": "outdoor",
+          "title": "嗨放·露天放映｜三亚市马岭社区天涯小镇",
+          "desc": "马岭社区位于天涯海角旅游景区西北边，依海而居、交通便捷。12月6日至10日每晚在海边幕布下放映，涵盖中国本土短片/特别展映与四部塞尔维亚特别展映长片。",
+          "lines": [
+            [
+              "时间",
+              "12 月 06 日〈日〉18:30 起；12 月 07 日〈一〉— 12 月 10 日〈四〉每日 19:00"
+            ],
+            [
+              "地点",
+              "三亚市天涯区马岭社区天涯小镇"
+            ],
+            [
+              "放映片单",
+              "12/6 18:30：《云记得》《我的马鞍岭》《红色交通站》；12/7 19:00：《家庭度假胜地》（微博电影特别专场）；12/8 19:00：《且听风言》；12/9 19:00：《绿意何所生》；12/10 19:00：《正义之手》"
+            ],
+            [
+              "备注",
+              "露天放映，具体放映片单和时间以实际情况为准；各场次已加入排片表，可单场加入个人行程。"
+            ]
+          ],
+          "dates": [
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "id": "outdoor-luhuitou",
+          "kind": "outdoor",
+          "title": "嗨放·露天放映｜三亚市鹿回头风景区",
+          "desc": "鹿回头风景区为国家4A级旅游景区、免门票开放，三面环海、最高海拔181米，是俯瞰三亚城海夜景与欣赏日落的绝佳观景处。12月6日至8日连映挪威电影特别展映动画长短片。",
+          "lines": [
+            [
+              "时间",
+              "12 月 06 日〈日〉— 12 月 08 日〈二〉每日 19:00"
+            ],
+            [
+              "地点",
+              "三亚市吉阳区鹿岭路鹿回头风景区"
+            ],
+            [
+              "放映片单",
+              "12/6 19:00：《冰雪坏皇后》；12/7 19:00：挪威动画短片合辑（《峻达岭的小怪物》《也许是大象》《诺拉方舟》《丹麦诗人》）；12/8 19:00：《探险小狗媞蒂娜》（海报译《冒险小狗媞蒂娜》）"
+            ],
+            [
+              "备注",
+              "景区免门票开放；具体放映片单和时间以实际情况为准，各场次已加入排片表。"
+            ]
+          ],
+          "dates": [
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08"
+          ]
+        },
+        {
+          "id": "outdoor-summer",
+          "kind": "outdoor",
+          "title": "嗨放·露天放映｜三亚市夏日站",
+          "desc": "紧邻三亚动车站的大型TOD商旅综合体，将露天银幕融入城市流动空间。12月7日至9日每日19:00连续呈现加拿大、泰国与希腊三部作品。",
+          "lines": [
+            [
+              "时间",
+              "12 月 07 日〈一〉— 12 月 09 日〈三〉每日 19:00"
+            ],
+            [
+              "地点",
+              "三亚市育秀路2号夏日站"
+            ],
+            [
+              "放映片单",
+              "12/7 19:00：《百年沉默》（加拿大）；12/8 19:00：《神拳赌约》（泰国）；12/9 19:00：《穿越无尽的海洋前往月球》（希腊 / 北马其顿）"
+            ],
+            [
+              "备注",
+              "露天放映，具体放映片单和时间以实际情况为准；各场次已加入排片表。"
+            ]
+          ],
+          "dates": [
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "id": "outdoor-cmg",
+          "kind": "outdoor",
+          "title": "嗨放·露天放映｜中央广播电视总台三亚基地（内部放映·定向邀约）",
+          "desc": "位于海南三亚三美湾，三面环山、面向南海，是总台在南海之滨搭建的沟通中国与东盟国家的桥梁。12月6日至8日呈现泰国、新加坡、印尼与马来西亚四部东南亚佳作。",
+          "lines": [
+            [
+              "时间",
+              "12 月 06 日〈日〉— 12 月 08 日〈二〉每日 19:00"
+            ],
+            [
+              "地点",
+              "三亚市三美湾中央广播电视总台三亚基地"
+            ],
+            [
+              "放映片单",
+              "12/6 19:00：《心犬相随》（泰国）；12/7 19:00：《沧海琴声》（新加坡 / 西班牙 / 意大利）；12/8 19:00：《爪哇四季》《他叫我狐狸》"
+            ],
+            [
+              "参加方式",
+              "内部放映，定向邀约入场（不对公众自由开放）；具体放映片单和时间以实际情况为准。"
+            ]
+          ],
+          "dates": [
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08"
+          ]
         }
       ]
     },
@@ -3300,6 +3445,82 @@
         109.493466
       ],
       "addr": "海南省三亚市凤凰路155号三亚湾红树林度假世界"
+    },
+    {
+      "id": "hn-outdoor-tianya",
+      "short": "天涯小镇露天",
+      "name": "马岭社区天涯小镇（露天放映）",
+      "brand": "马岭社区天涯小镇",
+      "store": "露天放映",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "outdoor",
+          "short": "露天",
+          "name": "露天放映点"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市天涯区马岭社区天涯小镇"
+    },
+    {
+      "id": "hn-outdoor-luhuitou",
+      "short": "鹿回头露天",
+      "name": "鹿回头风景区（露天放映）",
+      "brand": "鹿回头风景区",
+      "store": "露天放映",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "outdoor",
+          "short": "露天",
+          "name": "露天放映点"
+        }
+      ],
+      "city": "三亚",
+      "geo": [
+        18.223767,
+        109.504408
+      ],
+      "addr": "海南省三亚市吉阳区鹿岭路鹿回头风景区"
+    },
+    {
+      "id": "hn-outdoor-summer",
+      "short": "夏日站露天",
+      "name": "三亚夏日站（露天放映）",
+      "brand": "三亚夏日站",
+      "store": "露天放映",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "outdoor",
+          "short": "露天",
+          "name": "露天放映点"
+        }
+      ],
+      "city": "三亚",
+      "geo": [
+        18.295275,
+        109.489325
+      ],
+      "addr": "海南省三亚市育秀路2号夏日站"
+    },
+    {
+      "id": "hn-outdoor-cmg",
+      "short": "总台三亚基地",
+      "name": "中央广播电视总台三亚基地（露天放映）",
+      "brand": "中央广播电视总台三亚基地",
+      "store": "内部放映·定向邀约",
+      "fmt": [],
+      "halls": [
+        {
+          "id": "outdoor",
+          "short": "露天",
+          "name": "露天放映点（定向邀约）"
+        }
+      ],
+      "city": "三亚",
+      "addr": "海南省三亚市三美湾中央广播电视总台三亚基地"
     }
   ],
   "reg": {

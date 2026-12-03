@@ -1,0 +1,82 @@
+{
+  "checked": "2026-12-03",
+  "scope": "Hainan 2026 Have Fun Open-Air Screenings additions: 百年沉默, 心犬相随, 红色交通站, 云记得",
+  "ratingOrder": [
+    "douban",
+    "imdb",
+    "rt",
+    "mtc",
+    "letterboxd"
+  ],
+  "linkedExistingFilms": [],
+  "verifiedRecords": {
+    "hn26-exclusion-beyond-the-silence": {
+      "cn": "百年沉默",
+      "status": "verified",
+      "date": "2024-11-16",
+      "festival": "多伦多亚洲国际电影节",
+      "festivalEn": "Toronto Reel Asian International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://www.yorku.ca/yfile/2024/11/12/york-university-professor-debuts-documentary-at-reel-asian-film-festival/",
+        "https://www.reelasian.com/archive-events/exclusion-beyond-the-silence/",
+        "https://www.ballinran.com/2024/12/10/exclusion-beyond-the-silence/",
+        "https://www.granthaven.com/post/stratford-made-documentary-exclusion-beyond-the-silence-earns-canada-screen-award-nomination"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "York University YFile (2024-11-12): Keira Loughran makes her cinematic directorial debut on Nov 16, 2024 with the premiere of Exclusion: Beyond the Silence at the 28th Toronto Reel Asian International Film Festival. Ballinran Entertainment confirms 88 min runtime, English & Cantonese languages. Granthaven (2026-04-02) confirms 2026 Canadian Screen Award nomination for Best Photography, Documentary or Factual (Iris Ng)."
+    },
+    "hn26-gohan": {
+      "cn": "心犬相随",
+      "status": "verified",
+      "date": "2026-04-01",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gohan_(film)",
+        "https://www.zaobao.com.sg/entertainment/story20260422-8935896",
+        "https://www.filmlinc.org/films/gohan/",
+        "https://poff.ee/en/film/gohan/"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "Gala premiere on April 1, 2026 at Paragon Cineplex, Siam Paragon, Bangkok; general theatrical release in Thailand on April 2, 2026 (GDH 559 / BASK). Runtime 141 min (Wikipedia). Screened at the 25th New York Asian Film Festival (Thai Visions, July 21, 2026, North American premiere) and PÖFF."
+    },
+    "hn26-red-communication-station": {
+      "cn": "红色交通站",
+      "status": "verified",
+      "date": "2026-06-29",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "http://szb.hnfazhi.com/html/2026-12/03/content_87149_20075043.htm",
+        "https://www.hndaily.com.cn/xinwen/show-919794.html",
+        "https://www.thepaper.cn/newsDetail_forward_33492853"
+      ],
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": "法治时报 (2026-12-03) / 海南日报 (2026-09-30) / 澎湃新闻 (2026-07-01)：六集系列短片《红色交通站》（《星火》《姨母》《传警》《智取》《险渡》《传承》）于2026年6月29日全网上线，入围2026第五届香港紫荆花国际电影节“入围短片”单元。"
+    }
+  }
+}
