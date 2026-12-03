@@ -5279,7 +5279,8 @@
       },
       "poster": "posters/hand-of-justice-2026.jpg",
       "screeningNotes": {
-        "12/8-13:30-hn-1x-mangrove-hall-1": "映后活动 · 塞尔维亚特别展映活动（映前、映后均有活动，以实际到场为准）"
+        "12/8-13:30-hn-1x-mangrove-hall-1": "映后活动 · 塞尔维亚特别展映活动（映前、映后均有活动，以实际到场为准）",
+        "12/10-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5368,6 +5369,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
+      },
+      "screeningNotes": {
+        "12/9-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       }
     },
     {
@@ -5449,6 +5453,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
+      },
+      "screeningNotes": {
+        "12/7-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映 · 微博电影特别专场（具体时间以现场为准）"
       }
     },
     {
@@ -5535,6 +5542,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
+      },
+      "screeningNotes": {
+        "12/8-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       }
     },
     {
@@ -5693,6 +5703,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
+      },
+      "screeningNotes": {
+        "12/9-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       }
     },
     {
@@ -5848,7 +5861,8 @@
       },
       "poster": "posters/north-an-epic-journey-of-friendship-2025.jpg",
       "screeningNotes": {
-        "12/11-18:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+        "12/11-18:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）",
+        "12/6-19:00-hn-outdoor-luhuitou-outdoor": "嗨放·露天放映 · 景区免门票（具体时间以现场为准）"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5941,6 +5955,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
+      },
+      "screeningNotes": {
+        "12/8-19:00-hn-outdoor-luhuitou-outdoor": "嗨放·露天放映 · 景区免门票（具体时间以现场为准）"
       }
     },
     {
@@ -6102,7 +6119,8 @@
         "kind": "collection"
       },
       "screeningNotes": {
-        "12/11-16:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
+        "12/11-16:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）",
+        "12/7-19:00-hn-outdoor-luhuitou-outdoor": "嗨放·露天放映 · 景区免门票（具体时间以现场为准）"
       },
       "aspectRatio": {
         "status": "not-applicable",
@@ -7845,6 +7863,9 @@
         "usesEn": [
           "Scope · copy unverified"
         ]
+      },
+      "screeningNotes": {
+        "12/8-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       }
     },
     {
@@ -8086,6 +8107,350 @@
       },
       "contentNote": "这是第八届海南岛国际电影节大师班活动场次，不是影片放映。",
       "editorial": "金椰奖评委会主席鲁本·奥斯特伦德与导演魏书钧对谈黑色幽默、情境设计与荒诞日常的表达。"
+    },
+    {
+      "id": "hn26-the-cloud-remembers",
+      "cn": "云记得",
+      "o": "云记得",
+      "en": "The Cloud Remembers",
+      "y": 2026,
+      "c": "中国",
+      "reg": "cn",
+      "dir": "张宗尧",
+      "dirO": "Zhang Zongyao",
+      "language": "汉语普通话",
+      "genre": [
+        "剧情"
+      ],
+      "honors": [],
+      "cast": [],
+      "writers": [],
+      "syn": "父子重返二十五年未见的故居。入选第八届海南岛国际电影节「嗨放·露天放映」，于12月6日在三亚马岭社区天涯小镇放映。",
+      "warnings": [],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "公开剧情细节有限，具体内容与声光表现强度尚未核实。",
+      "editorial": "父子时隔二十五年重返故居的故事，随「嗨放·露天放映」在天涯小镇海边幕布下与《我的马鞍岭》《红色交通站》同晚联映。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
+    },
+    {
+      "id": "hn26-red-communication-station",
+      "cn": "红色交通站",
+      "o": "红色交通站",
+      "en": "Red Communication Station",
+      "y": 2026,
+      "c": "中国",
+      "reg": "cn",
+      "language": "汉语普通话",
+      "genre": [
+        "历史",
+        "短片"
+      ],
+      "honors": [
+        "入围｜2026年第五届香港紫荆花国际电影节 入围短片单元"
+      ],
+      "cast": [],
+      "writers": [],
+      "syn": "以琼崖革命隐蔽战线真实历史故事为蓝本，由《星火》《姨母》《传警》《智取》《险渡》《传承》六集短片组成，采用今昔呼应的叙事方式，再现百年前琼崖青年革命者在白色恐怖下开展地下交通工作的动人往事。为纪念中共琼崖第一次代表大会召开100周年策划出品，于2026年6月29日全网上线，并入选第八届海南岛国际电影节「嗨放·露天放映」。",
+      "warnings": [
+        "革命隐蔽战线生死险情"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "公开报道提及白色恐怖下的隐蔽战线与地下交通生死较量；具体画面尺度与声光表现强度尚未核实。",
+      "editorial": "立足海南本土琼崖革命史实的六集红色系列短片，12月6日晚在马岭社区天涯小镇与《云记得》《我的马鞍岭》同晚联映。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-06-29",
+        "festival": null,
+        "festivalEn": null,
+        "kind": "theatrical",
+        "checked": "2026-12-03"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
+    },
+    {
+      "id": "hn26-exclusion-beyond-the-silence",
+      "cn": "百年沉默",
+      "o": "Exclusion: Beyond the Silence",
+      "en": "Exclusion: Beyond the Silence",
+      "y": 2024,
+      "min": 88,
+      "c": "加拿大",
+      "reg": "us",
+      "dir": "林宝珠",
+      "dirO": "Keira Loughran",
+      "language": "英语 / 粤语",
+      "poster": "posters/hn26-exclusion-beyond-the-silence.jpg",
+      "genre": [
+        "纪录片",
+        "历史"
+      ],
+      "honors": [
+        "提名｜2026年加拿大影视奖 最佳纪录/纪实类摄影（Iris Ng）",
+        "入选｜第28届多伦多亚洲国际电影节"
+      ],
+      "cast": [],
+      "writers": [],
+      "syn": "1923年，加拿大通过被称为《排华法案》的歧视性移民法案，在此后二十四年间几乎全面禁止华人入境，导致无数华裔家庭数代分离。第三代华裔戏剧演员及导演林宝珠与李海伦踏上寻根之旅，跨越加拿大并远赴广东，追溯各自祖母林黄彩珍（首位获颁加拿大勋章的华裔女性）与林焕喜为华裔家庭团聚和废除《排华法案》奋力抗争的往事，也对照当代反亚裔歧视，见证华裔社群的坚韧。",
+      "bio": "林宝珠（Keira Loughran），第三代加拿大华裔导演、演员与剧作家，约克大学戏剧系助理教授，拥有逾二十五年舞台剧表演、编剧与导演经验。《百年沉默》是她的长片纪录片首作，于2024年第28届多伦多亚洲国际电影节首映。",
+      "screeningNotes": {
+        "12/7-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
+      },
+      "warnings": [
+        "种族歧视与排华历史",
+        "家庭长期分离与代际创伤",
+        "反亚裔仇恨事件讨论"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "依据公开简介与片方资料，片中涉及加拿大《排华法案》历史、家庭分离造成的代际创伤及疫情期间反亚裔歧视讨论；具体画面与声光强度尚未核实。",
+      "editorial": "从一张餐桌与两位祖母的抗争史出发，将尘封百年的加拿大《排华法案》带回当下视野；12月7日晚在三亚夏日站露天放映。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2024-11-16",
+        "festival": "多伦多亚洲国际电影节",
+        "festivalEn": "Toronto Reel Asian International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-03"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
+    },
+    {
+      "id": "hn26-gohan",
+      "cn": "心犬相随",
+      "o": "โกฮัง..หัวใจโกโฮม",
+      "en": "Gohan",
+      "y": 2026,
+      "min": 141,
+      "c": "泰国",
+      "reg": "as",
+      "dir": "纳塔吾·彭皮里亚 / 查亚诺普·布恩帕拉科布 / 阿塔·汉瓦迪",
+      "dirO": "Baz Poonpiriya / Chayanop Boonprakob / Atta Hemwadee",
+      "language": "泰语 / 日语 / 缅甸语",
+      "poster": "posters/hn26-gohan.jpg",
+      "genre": [
+        "剧情"
+      ],
+      "honors": [
+        "入选｜第25届纽约亚洲电影节 泰国视野单元（北美首映）"
+      ],
+      "cast": [
+        "北岛康史",
+        "波·玛梅·塔",
+        "金杰特·瓦塔纳辛",
+        "彤达婉·奔提维此弓",
+        "查猜·钦西"
+      ],
+      "writers": [
+        "托萨蓬·提普廷纳功",
+        "索帕娜·超威瓦特库",
+        "纳塔吾·彭皮里亚",
+        "查亚诺普·布恩帕拉科布",
+        "阿塔·汉瓦迪"
+      ],
+      "syn": "由《姥姥的外孙》出品公司 GDH 559 打造，三位泰国导演分章节执导。一只白毛粉鼻的流浪小狗在十年生命旅程里先后遇见三段人生：临近退休的日本汽车工程师为它取名“小饭”（Gohan），在非法收容所工作的缅甸年轻女孩冒险放它逃生并唤它“布朗尼”，步入晚年的它又在火车站遇见一对泰国大学生，以“雪儿”（Hima）之名陪伴他们懂得爱与告别。",
+      "bio": "由三位泰国人气导演联合执导：查亚诺普·布恩帕拉科布（代表作《友情以上》《冥婚红包》）执导幼犬篇，纳塔吾·彭皮里亚（代表作《天才枪手》《一杯上路》）兼任制片并执导成年篇，阿塔·汉瓦迪（代表作《非亲密朋友》）执导老年篇。",
+      "screeningNotes": {
+        "12/6-19:00-hn-outdoor-cmg-outdoor": "嗨放·露天放映 · 内部放映（定向邀约，具体时间以现场为准）"
+      },
+      "warnings": [
+        "流浪动物受虐与药物镇静",
+        "老人病逝",
+        "移工遭剥削与遣返",
+        "犬只车祸受伤与重病"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "依据公开剧情资料，片中涉及流浪狗在不良收容所遭下药利用、老人因病离世、无证移工遭剥削与遣返及老狗遇车祸重病等催泪情节；具体画面与声光强度尚未核实。",
+      "editorial": "GDH 559 集结《天才枪手》《友情以上》《非亲密朋友》三位导演打造的三段式人狗情缘，12月6日晚于总台三亚基地定向邀约放映。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-04-01",
+        "festival": null,
+        "festivalEn": null,
+        "kind": "theatrical",
+        "checked": "2026-12-03"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": []
+      }
+    },
+    {
+      "id": "hn26-outdoor-tianya-1206",
+      "cn": "云记得×我的马鞍岭×红色交通站",
+      "o": "云记得 × 我的马鞍岭 × 红色交通站",
+      "en": "The Cloud Remembers × My Ma'an Ridge × Red Communication Station",
+      "y": 2026,
+      "c": "中国",
+      "reg": "cn",
+      "dir": "张宗尧 / 王冀攀",
+      "dirO": "Zhang Zongyao / Wang Jipan",
+      "language": "汉语普通话",
+      "poster": "posters/hn26-my-maan-ridge.jpg",
+      "genre": [
+        "合辑"
+      ],
+      "honors": [],
+      "cast": [],
+      "writers": [],
+      "syn": "第八届海南岛国际电影节「嗨放·露天放映」12月6日马岭社区天涯小镇专场，18:30起连映《云记得》《我的马鞍岭》《红色交通站》三部作品（具体放映顺序与单部时长以现场为准）。三部影片资料见各自影片页。",
+      "screeningNotes": {
+        "12/6-18:30-hn-outdoor-tianya-outdoor": "嗨放·露天放映 · 三部连映（18:30起，具体时间以现场为准）"
+      },
+      "warnings": [
+        "战争炮火与青年战士牺牲",
+        "革命隐蔽战线生死险情",
+        "长辈重病住院"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "同晚联映包含《云记得》《我的马鞍岭》《红色交通站》，后两部涉及战争与隐蔽战线险情；《云记得》细节及全部画面声光强度尚未核实。",
+      "editorial": "12月6日天涯小镇露天开场夜，三部海南题材与本土影像作品从18:30起同晚连映。",
+      "worldPremiere": {
+        "status": "not-applicable",
+        "kind": "collection",
+        "date": null,
+        "festival": null,
+        "festivalEn": null
+      },
+      "screeningParts": [
+        "hn26-the-cloud-remembers",
+        "hn26-my-maan-ridge",
+        "hn26-red-communication-station"
+      ],
+      "parts": [
+        {
+          "cn": "云记得",
+          "en": "The Cloud Remembers",
+          "y": 2026,
+          "c": "中国",
+          "dir": "张宗尧",
+          "dirO": "Zhang Zongyao"
+        },
+        {
+          "cn": "我的马鞍岭",
+          "en": "My Ma'an Ridge",
+          "y": 2026,
+          "c": "中国",
+          "dir": "王冀攀",
+          "dirO": "Wang Jipan"
+        },
+        {
+          "cn": "红色交通站",
+          "en": "Red Communication Station",
+          "y": 2026,
+          "c": "中国"
+        }
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
+    },
+    {
+      "id": "hn26-outdoor-cmg-1208",
+      "cn": "爪哇四季×他叫我狐狸",
+      "o": "Four Seasons in Java × The Fox King",
+      "en": "Four Seasons in Java × The Fox King",
+      "y": 2026,
+      "min": 231,
+      "c": "印度尼西亚 / 马来西亚",
+      "reg": "as",
+      "dir": "卡米拉·安迪尼 / 胡明进",
+      "dirO": "Kamila Andini / Woo Ming Jin",
+      "language": "印尼语 / 马来语 / 粤语",
+      "genre": [
+        "剧情",
+        "合辑"
+      ],
+      "honors": [],
+      "cast": [],
+      "writers": [],
+      "syn": "第八届海南岛国际电影节「嗨放·露天放映」12月8日中央广播电视总台三亚基地专场（内部放映·定向邀约），19:00起呈现《爪哇四季》与《他叫我狐狸》两部东南亚作品（具体放映顺序与单场时间以现场为准）。两部影片资料见各自影片页。",
+      "screeningNotes": {
+        "12/8-19:00-hn-outdoor-cmg-outdoor": "嗨放·露天放映 · 内部放映（定向邀约，两部连映，具体时间以现场为准）"
+      },
+      "warnings": [
+        "亲人离世与家庭创伤",
+        "校园霸凌与青春期暴力冲突"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-03",
+        "sensory": "unverified"
+      },
+      "contentNote": "同晚联映包含《爪哇四季》与《他叫我狐狸》，两片各自的观影提示见单片详情页；具体画面与声光表现强度尚未核实。",
+      "editorial": "12月8日总台三亚基地东盟电影露天之夜（定向邀约），同晚呈现印尼与马来西亚两部新作。",
+      "worldPremiere": {
+        "status": "not-applicable",
+        "kind": "collection",
+        "date": null,
+        "festival": null,
+        "festivalEn": null
+      },
+      "screeningParts": [
+        "four-seasons-in-java-2026",
+        "the-fox-king-2025"
+      ],
+      "parts": [
+        {
+          "cn": "爪哇四季",
+          "en": "Four Seasons in Java",
+          "y": 2026,
+          "c": "印度尼西亚 / 荷兰 / 挪威 / 沙特阿拉伯 / 新加坡 / 波兰",
+          "min": 137,
+          "dir": "卡米拉·安迪尼",
+          "dirO": "Kamila Andini"
+        },
+        {
+          "cn": "他叫我狐狸",
+          "en": "The Fox King",
+          "y": 2025,
+          "c": "马来西亚 / 印度尼西亚",
+          "min": 94,
+          "dir": "胡明进",
+          "dirO": "Woo Ming Jin"
+        }
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      }
     }
   ],
   "shows": [
@@ -9480,6 +9845,118 @@
       "hn-mangrove-conf",
       "3f-d",
       "s2mt64alx"
+    ],
+    [
+      "12/6",
+      "18:30",
+      "hn26-outdoor-tianya-1206",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s2c9957sz"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "the-home-resort-2026",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s2eztdxlp"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "wind-talk-to-me-2025",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s20ykhukz"
+    ],
+    [
+      "12/9",
+      "19:00",
+      "how-come-its-all-green-out-here-2025",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s1d0t6f13"
+    ],
+    [
+      "12/10",
+      "19:00",
+      "hand-of-justice-2026",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s18ygwf60"
+    ],
+    [
+      "12/6",
+      "19:00",
+      "north-an-epic-journey-of-friendship-2025",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s20ju2qq3"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "hn26-norway-animated-shorts",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s19n8abv2"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "titina-2022",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s7iebqaob"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "hn26-exclusion-beyond-the-silence",
+      "hn-outdoor-summer",
+      "outdoor",
+      "sumhqhcqi"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "hn26-god-skin",
+      "hn-outdoor-summer",
+      "outdoor",
+      "s1gmqzd9g"
+    ],
+    [
+      "12/9",
+      "19:00",
+      "kyuka-before-summers-end-2024",
+      "hn-outdoor-summer",
+      "outdoor",
+      "s1i11i6em"
+    ],
+    [
+      "12/6",
+      "19:00",
+      "hn26-gohan",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "s126xerac"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "gr26-036",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "s28w8wx10"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "hn26-outdoor-cmg-1208",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "syrpc4dnl"
     ]
   ]
 }
