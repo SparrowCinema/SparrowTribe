@@ -1,5 +1,21 @@
 {
   "exact": {
+    "对照": "Compare",
+    "不对照": "Off",
+    "换了场次": "Swapped",
+    "没有保留": "Dropped",
+    "后来新增": "Added later",
+    "新增": "Added",
+    "换场": "Swapped",
+    "后来没留": "Dropped later",
+    "后来换场": "Swapped later",
+    "生成战报长图": "Report image",
+    "分享这份档案": "Share",
+    "翻看去年": "See last year",
+    "正在生成…": "Creating…",
+    "排片档案战报": "Plan report",
+    "去年今日": "This time last year",
+    "排片战报与分享": "Report and sharing",
     "收进档案": "Archive",
     "排片档案馆": "Plan archive",
     "去个人排片": "Go to my plan",
@@ -10758,7 +10774,7 @@
         "Emotional pressure surrounding demolition and family relationships"
       ],
       "contentNote": "Based on official festival synopses and program notes: parental separation, infidelity, family conflict, April’s past self-harm and psychological distress. A full classification report and scene-by-scene review of the Mainland theatrical edition were not available. The intensity of individual images, flashing effects and sudden loud sounds remain unverified. These topic notes are not an official age classification.",
-      "ticketHint": "Free screening | Wutianming Film Festival | MQ Cinema, 3F, Shuangxihu Cultural Centre",
+      "ticketHint": "Hangzhou roadshow · Sparrow Movies Mini Program",
       "screeningNotes": {
         "11/23-19:00-sparrow-tribe-screening-room": "Post-screening event · Director: Elaine Huang; producer: Ding Yu · Discussion of approximately 30 minutes (subject to actual attendance) · Free admission",
         "12/9-20:00-premiere-hall-7-laser": "Post-screening event · Director: Elaine Huang; producer: Ding Yu (subject to actual attendance) · Hangzhou roadshow · Post-screening Q&A 22:07–22:37"
@@ -17022,6 +17038,15 @@
     }
   },
   "ui": {
+    "长按识别小程序码，整理你的影展排片": "Long-press the code to plan your festivals",
+    "扫码整理你的影展排片": "Scan to plan your festivals",
+    "麻雀观影护照：影展排片、观影护照与排片档案馆": "Sparrow Film Passport: festival plans, passport and plan archive",
+    "理想排片与最终排片对照": "Ideal vs final plan",
+    "排片档案馆第二版：对照、战报、去年今日": "Plan archive: compare, report, last year",
+    "档案详情页可以和同一专题的快照对照，看出哪些场次保留、换了场次、新增或没保留；「生成战报长图」把这届的统计和日程做成一张图；「分享这份档案」发出只读日程链接。同一个影展的下一届开始时，个人排片顶部会提醒去年那一届的档案。": "An archive can now be compared with a snapshot of the same programme to see what was kept, swapped, added or dropped. Report image turns the run into one shareable picture, and Share sends a read-only schedule link. When the next edition of a festival starts, My plan reminds you of last year's archive.",
+    "档案详情页顶部「对照」可以选同一专题的快照，看出哪些场次保留、换了场次、后来新增或没有保留，日程里对应的场次会标「新增」「换场」；点「不对照」关闭。": "At the top of an archive, Compare picks a snapshot of the same programme and shows what was kept, swapped, added later or dropped; those screenings are tagged in the schedule. Tap Off to hide it.",
+    "「生成战报长图」把档名、备注、四个数字、热力条、单日纪录、对照结果和按天日程做成一张长图，可以保存或分享；「分享这份档案」发出只读的日程链接，对方能和自己的排片对照。": "Report image turns the title, note, numbers, heat strip, records, comparison and daily schedule into one long picture to save or share. Share sends a read-only schedule link the other person can compare with their own plan.",
+    "同一个影展的下一届进行中或即将开始时，个人排片顶部会出现一行「去年这一届你选了 N 场、看了 M 场」，点「翻看去年」打开那份档案，点「知道了」后不再出现。": "When the next edition of a festival is on or coming up, My plan shows how many screenings you picked and saw last time. See last year opens that archive; Got it hides the reminder for good.",
     "接下来没有已选的场次。": "Nothing coming up in this plan.",
     "还没有排片档案": "No archived plans yet",
     "影展结束后，在个人排片点「整理排片 › 收进档案」，那一届的日程就会收在这里，可以随时翻看和恢复。": "When a festival ends, use Tidy up › Archive in My plan. That run of screenings is kept here to revisit or restore.",

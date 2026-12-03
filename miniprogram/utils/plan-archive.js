@@ -127,6 +127,41 @@
   }
   function dismiss(dis, id, now) { var d = dis[id] || { t: 0, c: 0 }; dis[id] = { t: now, c: (d.c || 0) + 1 }; return dis; }
 
+  /* 第二版（2026-12-03）：理想排片 vs 最终排片对照。a＝较早的一份（通常是快照），b＝较晚的一份（通常是收进档案的那份）。
+     kept 两份都有；added 只在 b；dropped 只在 a；swapped 同一部影片换了场次 [[a 的场次, b 的场次]]（不再算进 added / dropped） */
+  function compare(a, b) {
+    var A = Object.keys((a && a.snap) || {}), B = Object.keys((b && b.snap) || {}), inA = {}, inB = {};
+    A.forEach(function (k) { inA[k] = 1; }); B.forEach(function (k) { inB[k] = 1; });
+    var kept = B.filter(function (k) { return inA[k]; }), added = B.filter(function (k) { return !inA[k]; }), dropped = A.filter(function (k) { return !inB[k]; }), swapped = [];
+    var filmA = function (k) { return a.snap[k][0]; }, filmB = function (k) { return b.snap[k][0]; };
+    dropped.slice().forEach(function (k) {
+      var f = filmA(k), j = -1;
+      for (var i = 0; i < added.length; i++) if (filmB(added[i]) === f) { j = i; break; }
+      if (j >= 0) { swapped.push([k, added[j]]); added.splice(j, 1); dropped.splice(dropped.indexOf(k), 1); }
+    });
+    return { kept: kept, added: added, dropped: dropped, swapped: swapped, a: A.length, b: B.length };
+  }
+  // 同一份档案可以对照的另一份：档案找同专题的快照（最近的在前），快照找同专题的档案与其他快照
+  function partners(arch, id) {
+    var e = arch && arch[id]; if (!e || e.del) return [];
+    var pid = e.progs[0] || '';
+    return live(arch).filter(function (x) { return x.id !== id && (x.progs[0] || '') === pid && (e.kind === 'archive' ? x.kind === 'snapshot' : true); })
+      .sort(function (x, y) { return y.at - x.at; });
+  }
+  /* 「去年今日」：同一个影展的下一届开幕前后，提醒去年那一届的档案。专题 id 去掉末尾年份后相同即同一系列（golden-horse-2025 → golden-horse-2026）。
+     ctx：{progs:{id:{name,start,end}}, active:[进行中 / 即将开始的专题 id], dismissed, now}；只提醒一次（点「知道了」后不再出现） */
+  function seriesOf(pid) { var m = /^(.*?)[-_]?((?:19|20)\d{2})$/.exec(pid || ''); return m ? { s: m[1], y: +m[2] } : null; }
+  function yearAgo(arch, ctx) {
+    var out = [], dis = ctx.dismissed || {}, list = live(arch).filter(function (e) { return e.kind === 'archive'; });
+    (ctx.active || []).forEach(function (pid) {
+      var cur = seriesOf(pid); if (!cur || (dis['y:' + pid] && dis['y:' + pid].c >= 1)) return;
+      var best = null;
+      list.forEach(function (e) { e.progs.forEach(function (p) { var o = seriesOf(p); if (o && o.s === cur.s && o.y < cur.y && (!best || o.y > best.y || (o.y === best.y && e.at > best.e.at))) best = { e: e, y: o.y, pid: p }; }); });
+      if (best) out.push({ id: 'y:' + pid, pid: pid, name: (ctx.progs[pid] || {}).name || pid, last: best.e, year: best.y });
+    });
+    return out;
+  }
+
   // 默认档名
   function defaultTitle(o, en) {
     if (o.month) { var y = o.month.slice(0, 4), m = +o.month.slice(5, 7); return en ? (o.name ? o.name + ' · ' : '') + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y : y + '年' + m + '月' + (o.name ? ' · ' + o.name : ''); }
@@ -135,6 +170,6 @@
     return en ? 'My ' + n : '我的' + n;
   }
 
-  var api = { SNAP_MAX: SNAP_MAX, KEEP_UNDO: KEEP_UNDO, MONTH_MIN: MONTH_MIN, newId: newId, isoOf: isoOf, timeOf: timeOf, statsOf: statsOf, make: make, list: list, byYear: byYear, snapshotsFor: snapshotsFor, rowsOf: rowsOf, tally: tally, planRestore: planRestore, release: release, reminders: reminders, dismiss: dismiss, defaultTitle: defaultTitle, clean: S.cleanArch, merge: S.mergeArch, out: S.archOut, filterPicks: S.filterPicks };
+  var api = { SNAP_MAX: SNAP_MAX, KEEP_UNDO: KEEP_UNDO, MONTH_MIN: MONTH_MIN, newId: newId, isoOf: isoOf, timeOf: timeOf, statsOf: statsOf, make: make, list: list, byYear: byYear, snapshotsFor: snapshotsFor, rowsOf: rowsOf, tally: tally, planRestore: planRestore, release: release, reminders: reminders, dismiss: dismiss, defaultTitle: defaultTitle, compare: compare, partners: partners, seriesOf: seriesOf, yearAgo: yearAgo, clean: S.cleanArch, merge: S.mergeArch, out: S.archOut, filterPicks: S.filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowArchive = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -596,6 +596,8 @@
   },
   {
    "id": "avengers-doomsday",
+   "ticket": "tickets/avengers-doomsday.png",
+   "ticketPlatform": "微信",
    "cn": "复仇者联盟5",
    "o": "Avengers: Doomsday",
    "en": "Avengers: Doomsday",
@@ -3736,6 +3738,9 @@
   },
   {
    "id": "24-flavors",
+   "ticket": "tickets/24-flavors.png",
+   "ticketPlatform": "微信",
+   "ticketHint": "杭州路演 · 麻雀映画小程序",
    "cn": "二十四味",
    "o": "二十四味",
    "en": "24 Flavors",
@@ -4810,6 +4815,30 @@
    "hz-xflh-qibao",
    "imax",
    "s1gtl042s"
+  ],
+  [
+   "12/16",
+   "09:30",
+   "avengers-doomsday",
+   "hz-xflh-qibao",
+   "imax",
+   "sqlrz817d"
+  ],
+  [
+   "12/16",
+   "15:50",
+   "avengers-doomsday",
+   "hz-xflh-qibao",
+   "imax",
+   "sds0lssx8"
+  ],
+  [
+   "12/16",
+   "19:00",
+   "avengers-doomsday",
+   "hz-xflh-qibao",
+   "imax",
+   "s1d1qtvk7"
   ],
   [
    "12/5",
