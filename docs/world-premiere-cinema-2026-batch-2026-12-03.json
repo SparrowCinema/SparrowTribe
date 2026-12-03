@@ -1,0 +1,644 @@
+{
+  "checked": "2026-12-03",
+  "scope": "2026院线新片已结束批次（52部新增影片）原作全球首映核对记录",
+  "verifiedRecords": {
+    "mercy-2026": {
+      "cn": "极限审判",
+      "status": "verified",
+      "date": "2026-01-20",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://www.gettyimages.com/editorial-images/entertainment/event/new-york-premiere-of-amazon-mgm-studios-mercy/776448248",
+        "https://theknockturnal.com/mercy-film-premiere/",
+        "https://en.wikipedia.org/wiki/Mercy_(2026_film)"
+      ],
+      "note": "亚马逊米高梅影业于2026年1月20日在纽约AMC Lincoln Square 13举行首映礼，1月23日美国与中国大陆同步公映。"
+    },
+    "return-to-silent-hill": {
+      "cn": "重返寂静岭",
+      "status": "partial",
+      "date": "2026-01",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Return_to_Silent_Hill",
+        "https://www.eventcinemas.com.au/Movie/Return-To-Silent-Hill"
+      ],
+      "note": "澳大利亚影院标注2026年1月22日公映，美国与中国大陆为1月23日公映，法国另传有提前点映，精确最早公开放映日未完全统一，故先登记至月份2026-01。"
+    },
+    "arco-2025": {
+      "cn": "时空奇旅",
+      "status": "verified",
+      "date": "2025-05-16",
+      "festival": "戛纳国际电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Arco_(film)",
+        "https://fr.wikipedia.org/wiki/Arco_(film)",
+        "https://en.unifrance.org/movie/60599/arco"
+      ],
+      "note": "2025年5月16日在第78届戛纳国际电影节「特别展映」单元举行世界首映，2025年10月22日法国公映。"
+    },
+    "green-lake": {
+      "cn": "翠湖",
+      "status": "verified",
+      "date": "2025-06-15",
+      "festival": "上海国际电影节",
+      "festivalEn": "Shanghai International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/dygzdt_0623/3025546.html",
+        "https://zh.wikipedia.org/zh-cn/%E7%BF%A0%E6%B9%96_(%E7%94%B5%E5%BD%B1)",
+        "https://www.siff.com/content?aid=101250623093652706766274402717701136"
+      ],
+      "note": "2025年6月15日在第27届上海国际电影节世界首映，并获金爵奖亚洲新人单元最佳影片。"
+    },
+    "aviator-2025": {
+      "cn": "飞行家",
+      "status": "verified",
+      "date": "2025-10-30",
+      "festival": "东京国际电影节",
+      "festivalEn": "Tokyo International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E9%A3%9E%E8%A1%8C%E5%AE%B6_(2026%E5%B9%B4%E7%94%B5%E5%BD%B1)",
+        "https://2025.tiff-jp.net/ja/lineup/film/38002CMP14",
+        "https://ent.tom.com/202510/1660666419.html"
+      ],
+      "note": "2025年10月30日在第38届东京国际电影节主竞赛单元举行世界首映，2026年1月17日中国大陆公映。"
+    },
+    "my-friend-an-delie": {
+      "cn": "我的朋友安德烈",
+      "status": "verified",
+      "date": "2024-10-29",
+      "festival": "东京国际电影节",
+      "festivalEn": "Tokyo International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://2024.tiff-jp.net/news/en/?p=19375",
+        "https://2024.tiff-jp.net/news/ja/?p=65141",
+        "https://www.screendaily.com/reviews/my-friend-an-delie-tokyo-review/5198629.article",
+        "https://news.qq.com/rain/a/20241029A06XYW00"
+      ],
+      "note": "2024年10月29日在第37届东京国际电影节主竞赛单元举行世界首映，获最佳艺术贡献奖。"
+    },
+    "nian-nian-sui-sui": {
+      "cn": "年年岁岁",
+      "status": "verified",
+      "date": "2023-10-13",
+      "festival": "平遥国际电影展",
+      "festivalEn": "Pingyao International Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://news.qq.com/rain/a/20231014A08BTD00",
+        "https://yule.360.com/detail/3450794",
+        "http://ccpd.china.com.cn/2024-12/13/content_42988196.html"
+      ],
+      "note": "2023年10月13日在第7届平遥国际电影展「藏龙」单元全球首映，并获费穆荣誉·特别表扬。"
+    },
+    "witness-for-the-prosecution": {
+      "cn": "控方证人",
+      "status": "verified",
+      "date": "1957-12-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Witness_for_the_Prosecution_(1957_film)",
+        "https://www.wikidata.org/wiki/Q196977"
+      ],
+      "note": "原作于1957年12月17日在美国洛杉矶首映（奥斯卡资格展映），1958年2月全美公映；2025年12月5日为4K修复版中国内地首次公映。"
+    },
+    "royal-tramp-1992": {
+      "cn": "鹿鼎记",
+      "status": "verified",
+      "date": "1992-07-30",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Royal_Tramp",
+        "https://fr.wikipedia.org/wiki/Royal_Tramp",
+        "https://m.gmw.cn/2025-12/01/content_1304245671.htm"
+      ],
+      "note": "原作于1992年7月30日在中国香港公映（英文与法文维基及主流媒体均记此日；中文维基另无脚注标注中国台湾1992年6月27日上映）；2025年12月5日为4K修复版内地首次公映。"
+    },
+    "royal-tramp-2-1992": {
+      "cn": "鹿鼎记2：神龙教",
+      "status": "verified",
+      "date": "1992-09-24",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Royal_Tramp_II",
+        "https://fr.wikipedia.org/wiki/Royal_Tramp_2",
+        "https://zh.wikipedia.org/zh-cn/%E9%B9%BF%E9%BC%8E%E8%AE%B0II%E7%A5%9E%E9%BE%99%E6%95%99"
+      ],
+      "note": "原作于1992年9月24日在中国香港公映（中文维基及HKCinema另载中国台湾1992年8月20日上映）；2026年2月7日为4K修复版内地首次公映。"
+    },
+    "robot-dreams": {
+      "cn": "机器人之梦",
+      "status": "verified",
+      "date": "2023-05-21",
+      "festival": "戛纳国际电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Robot_Dreams_(film)",
+        "https://www.animationmagazine.net/2024/04/robot-dreams-boots-up-nyc-theatrical-run-starting-may-31/"
+      ],
+      "note": "2023年5月21日在第76届戛纳国际电影节「特别展映」单元举行世界首映，2023年12月6日西班牙公映。"
+    },
+    "blades-of-the-guardians": {
+      "cn": "镖人：风起大漠",
+      "status": "verified",
+      "date": "2026-02-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E9%95%96%E4%BA%BA%EF%BC%9A%E9%A3%8E%E8%B5%B7%E5%A4%A7%E6%BC%A0",
+        "https://en.wikipedia.org/wiki/Blades_of_the_Guardians"
+      ],
+      "note": "2026年2月17日（农历大年初一）中国大陆、香港、澳门、新加坡、马来西亚及美国等地同步院线公映。"
+    },
+    "night-king-2026": {
+      "cn": "夜王",
+      "status": "verified",
+      "date": "2026-02-05",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E5%A4%9C%E7%8E%8B_(%E9%9B%BB%E5%BD%B1)"
+      ],
+      "note": "2026年2月5日在澳门银河举行世界首映礼，2月16日于马来西亚、新加坡、英国公映，2月17日于香港、澳门贺岁档公映，2月20日于内地两广上映。"
+    },
+    "crime-101": {
+      "cn": "洛杉矶劫案",
+      "date": "2026-01-28",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crime_101_(2026_film)"
+      ],
+      "note": "2026年1月28日在英国伦敦举行全球首映，2026年2月13日美国公映，2026年3月7日中国内地上映。"
+    },
+    "the-bride-2026": {
+      "cn": "暗黑新娘！",
+      "date": "2026-02-26",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Bride!"
+      ],
+      "note": "2026年2月26日在伦敦莱斯特广场Empire影院举行全球首映，2026年3月6日美国及中国内地同步公映。"
+    },
+    "marty-supreme": {
+      "cn": "至尊马蒂",
+      "date": "2025-10-06",
+      "festival": "第63届纽约电影节",
+      "festivalEn": "63rd New York Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Marty_Supreme",
+        "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Marty_Supreme"
+      ],
+      "note": "2025年10月6日作为第63届纽约电影节主展映单元神秘放映（Secret Screening）举行世界首映，2025年12月25日美国公映，2026年3月20日中国内地上映。"
+    },
+    "goat-2026": {
+      "cn": "奇迹梦之队",
+      "date": "2026-02-06",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Goat_(2026_film)"
+      ],
+      "note": "2026年2月6日在美国洛杉矶举行全球首映，2026年2月13日北美公映，2026年3月14日中国内地上映。"
+    },
+    "wuthering-heights-2026": {
+      "cn": "呼啸山庄",
+      "date": "2026-01-28",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wuthering_Heights_(2026_film)"
+      ],
+      "note": "2026年1月28日在美国洛杉矶格劳曼中国剧院举行全球首映，2026年2月13日英美公映，2026年3月13日中国内地上映。"
+    },
+    "long-night-ends": {
+      "cn": "长夜将尽",
+      "date": "2025-06-18",
+      "festival": "第27届上海国际电影节",
+      "festivalEn": "27th Shanghai International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E9%95%BF%E5%A4%9C%E5%B0%86%E5%B0%BD",
+        "https://www.sohu.com/a/906751743_121117477"
+      ],
+      "note": "2025年6月18日在第27届上海国际电影节金爵奖主竞赛单元举行全球首映，并获评委会大奖及最佳女演员奖（万茜）；2026年3月21日通过全国艺联专线公映。"
+    },
+    "super-mario-galaxy-movie": {
+      "cn": "超级马力欧银河大电影",
+      "date": "2026-03-28",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Super_Mario_Galaxy_Movie"
+      ],
+      "note": "2026年3月28日在日本京都南座举行全球首映，2026年4月1日北美公映，2026年4月3日中国内地上映。"
+    },
+    "i-xu-ke": {
+      "cn": "我，许可",
+      "date": "2026-04-03",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E6%88%91%EF%BC%8C%E8%AE%B8%E5%8F%AF",
+        "https://www.ifensi.com/xingwenredian/5900.html"
+      ],
+      "note": "2026年4月3日中国内地院线正式公映（3月下旬开展多城提前点映并于3月31日在北京举行首映礼）。"
+    },
+    "hoppers-2026": {
+      "cn": "河狸变身计划",
+      "date": "2026-02-23",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hoppers_(film)"
+      ],
+      "note": "2026年2月23日在美国洛杉矶埃尔卡皮坦剧院举行全球首映，2026年3月6日北美公映，2026年3月20日中国内地上映。"
+    },
+    "the-shining-1980": {
+      "cn": "闪灵",
+      "date": "1980-05-23",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Shining_(film)"
+      ],
+      "note": "原作于1980年5月23日在美国纽约与洛杉矶限定院线首映（最初146分钟，随后调整为144分钟北美公映版）；2026年1月30日4K修复版首次在中国内地公映。"
+    },
+    "la-la-land-2016": {
+      "cn": "爱乐之城",
+      "date": "2016-08-31",
+      "festival": "第73届威尼斯国际电影节",
+      "festivalEn": "73rd Venice International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/La_La_Land"
+      ],
+      "note": "原作于2016年8月31日作为第73届威尼斯国际电影节开幕片举行世界首映，艾玛·斯通获沃尔皮杯最佳女演员；2026年2月14日10周年纪念版在中国内地重映。"
+    },
+    "the-botanist-2025": {
+      "cn": "植物学家",
+      "date": "2025-02-15",
+      "festival": "第75届柏林国际电影节",
+      "festivalEn": "75th Berlin International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E6%A4%8D%E7%89%A9%E5%AD%A6%E5%AE%B6_(%E7%94%B5%E5%BD%B1)",
+        "https://www.siff.net/festival/archives/festival-2025/the-botanist"
+      ],
+      "note": "2025年2月15日在第75届柏林国际电影节新生代儿童单元（Generation Kplus）举行世界首映并获国际评审团最佳长片大奖；2026年4月14日通过全国艺联专线公映。"
+    },
+    "the-devil-wears-prada-2": {
+      "cn": "穿普拉达的女王2",
+      "date": "2026-04-20",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_2",
+        "https://runwayonline.com/lookbook"
+      ],
+      "note": "2026年4月20日在纽约林肯中心大卫·格芬音乐厅举行全球首映礼（此前4月上旬东京、首尔、上海为宣传巡演红毯活动），2026年4月30日中国内地上映，5月1日美国公映。"
+    },
+    "little-amelie": {
+      "cn": "你好，爱美丽",
+      "date": "2025-05-20",
+      "festival": "戛纳电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Little_Am%C3%A9lie_or_the_Character_of_Rain",
+        "https://en.unifrance.org/movie/57865/little-amelie-or-the-character-of-rain"
+      ],
+      "note": "2025年5月20日于第78届戛纳电影节特别展映单元举行世界首映，随后于2025年6月25日在法国院线上映。"
+    },
+    "michael-2026": {
+      "cn": "迈克尔·杰克逊：巨星之路",
+      "date": "2026-04-10",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Michael_(2026_film)",
+        "https://www.broadwayworld.com/bwwtv/article/MICHAEL-Cast-and-Filmmakers-Honored-with-Musical-Tribute-at-36th-Annual-Gotham-Film-Awards-20261201"
+      ],
+      "note": "2026年4月10日于德国柏林Uber Eats Music Hall举行全球首映礼，早于4月20日洛杉矶首映及4月24日北美公映；首映礼非影展。"
+    },
+    "once-a-thief-1991": {
+      "cn": "纵横四海",
+      "date": "1991-02-02",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Once_a_Thief_(1991_film)"
+      ],
+      "note": "原版1991年2月2日于中国香港院线正式公映（贺岁档前夕），不将2026年5月3日4K修复版内地首映计为世界首映。"
+    },
+    "mortal-kombat-2": {
+      "cn": "真人快打2",
+      "date": "2026-04-27",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mortal_Kombat_II_(film)"
+      ],
+      "note": "2026年4月27日于洛杉矶TCL中国剧院举行全球首映礼，5月8日中美同步公映；首映礼非影展。"
+    },
+    "inter-alia-2025": {
+      "cn": "非穷尽列举",
+      "date": "2025-09-04",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Inter_Alia_(play)",
+        "https://seenandheard-international.com/2025/09/the-impressive-rosamund-pike-carries-the-emotional-heart-of-the-national-theatre-lives-inter-alia-by-suzie-miller/",
+        "https://www.londontheatre.co.uk/show/43751-inter-alia"
+      ],
+      "note": "舞台原版2025年7月于伦敦国家剧院利特尔顿剧场首演；本条目为NT Live影院影像版，2025年9月4日在英国影院举行现场直播首映，9月25日起全球影院公映。"
+    },
+    "cold-war-1994": {
+      "cn": "寒战1994",
+      "date": "2026-04-26",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://www.sohu.com/a/1015361086_121384255",
+        "https://zh.wikipedia.org/zh-cn/%E5%AF%92%E6%88%B01994"
+      ],
+      "note": "2026年4月26日于深圳大剧院举行全球首映礼，随后举行香港首映礼并于5月1日内地与香港同步公映；首映礼非影展。"
+    },
+    "silent-friend-2025": {
+      "cn": "寂静的朋友",
+      "date": "2025-09-05",
+      "festival": "威尼斯国际电影节",
+      "festivalEn": "Venice International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silent_Friend",
+        "https://fipresci.org/report/venice-2025-di-santo/"
+      ],
+      "note": "2025年9月5日于第82届威尼斯国际电影节主竞赛单元举行世界首映，2026年1月15日在德国公映。"
+    },
+    "tonight-is-just-right": {
+      "cn": "今晚正好",
+      "date": "2026-04",
+      "festival": "北京国际电影节",
+      "festivalEn": "Beijing International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://www.bjiff.com/",
+        "https://www.sohu.com/a/1015229103_121448078",
+        "https://www.yzwb.net/news/wy/202604/t20260427_346825.html"
+      ],
+      "note": "入围第16届北京国际电影节天坛奖主竞赛单元并于2026年4月展映首映；未直接核得官方原始排片表，保守保留月份精度。"
+    },
+    "jaws-1975": {
+      "cn": "大白鲨",
+      "date": "1975-06-20",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jaws_(film)",
+        "https://www.britannica.com/topic/Jaws-film-by-Spielberg"
+      ],
+      "note": "原版1975年6月20日于美国院线大规模公映，不将2026年5月15日50周年中国内地首次公映计为世界首映。"
+    },
+    "the-secret-agent-2025": {
+      "cn": "密探",
+      "date": "2025-05-18",
+      "festival": "戛纳电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Secret_Agent_(2025_film)",
+        "https://www.criterion.com/current/posts/9287-the-secret-agent-left-out-of-history"
+      ],
+      "note": "2025年5月18日于第78届戛纳电影节主竞赛单元举行世界首映，随后于2025年11月6日在巴西和德国公映。"
+    },
+    "goodbye-julia": {
+      "cn": "再见，朱莉亚",
+      "date": "2023-05-20",
+      "festival": "戛纳电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Goodbye_Julia",
+        "https://www.screendaily.com/features/goodbye-julia-producer-on-cannes-first-sudanese-title-civil-war-might-destroy-the-country-but-it-wont-stop-us-filmmakers/5182334.article"
+      ],
+      "note": "2023年5月20日于第76届戛纳电影节一种关注单元举行世界首映，为影史首部入选戛纳官方单元的苏丹电影。"
+    },
+    "sentimental-value-2025": {
+      "cn": "情感价值",
+      "date": "2025-05-21",
+      "festival": "戛纳电影节",
+      "festivalEn": "Cannes Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sentimental_Value",
+        "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Sentimental_Value"
+      ],
+      "note": "2025年5月21日于第78届戛纳电影节主竞赛单元举行世界首映，2025年9月12日在挪威公映。"
+    },
+    "the-mandalorian-and-grogu": {
+      "cn": "星球大战：曼达洛人与古古",
+      "date": "2026-05-14",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Mandalorian_and_Grogu"
+      ],
+      "note": "2026年5月14日于洛杉矶TCL中国剧院举行全球首映礼，5月22日中美同步公映；首映礼非影展。"
+    },
+    "love-letter-to-grandma": {
+      "cn": "给阿嬷的情书",
+      "date": "2026-04-17",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E7%BB%99%E9%98%BF%E5%AC%B7%E7%9A%84%E6%83%85%E4%B9%A6",
+        "https://www.sohu.com/a/1011396859_121123739"
+      ],
+      "note": "2026年4月17日在广东汕头举行首映礼，随后4月18日起于潮汕点映、4月30日内地上映；首映礼非影展。"
+    },
+    "the-housemaid-2025": {
+      "cn": "家弑服务",
+      "date": "2025-12-02",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Housemaid_(2025_film)",
+        "https://www.youtube.com/watch?v=CEajnMfJQM4"
+      ],
+      "note": "2025年12月2日在纽约Axa Equitable Center举行全球首映礼，12月19日美国公映；首映礼非影展。"
+    },
+    "miss-rubik": {
+      "cn": "魔方小姐",
+      "date": "2026-06-19",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://www.shobserver.cn/sgh/detail?id=4006949",
+        "https://zh.wikipedia.org/zh-cn/%E9%AD%94%E6%96%B9%E5%B0%8F%E5%A7%90"
+      ],
+      "note": "2026年6月19日在上海举行全国首映并同步开启38城首轮点映（早于6月25日北京首映礼及6月30日正式公映）。"
+    },
+    "supergirl-2026": {
+      "cn": "超级少女",
+      "date": "2026-06-22",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Supergirl_(2026_film)"
+      ],
+      "note": "2026年6月22日在纽约布鲁克林The Plaza at 300 Ashland举行世界首映礼，6月26日北美及中国内地公映。"
+    },
+    "minions-and-monsters": {
+      "cn": "小黄人与大怪兽",
+      "date": "2026-06-21",
+      "festival": "安锡国际动画电影节",
+      "festivalEn": "Annecy International Animation Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Minions_%26_Monsters",
+        "https://www.screendaily.com/news/annecy-unveils-2026-lineup-including-ricky-gervais-minions-and-monsters/5216085.article",
+        "https://www.animationmagazine.net/2026/04/annecy-festival-summons-minions-monsters-as-opening-film/"
+      ],
+      "note": "2026年6月21日作为2026年安锡国际动画电影节开幕影片举行世界首映，7月1日北美公映。"
+    },
+    "when-the-stars-shine": {
+      "cn": "群星闪耀时",
+      "date": "2026-06-20",
+      "festival": "上海国际电影节",
+      "festivalEn": "Shanghai International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://www.siff.com/content?aid=101260612114024835082664057769989028",
+        "https://zh.wikipedia.org/zh-cn/%E7%BE%A4%E6%98%9F%E9%97%AA%E8%80%80%E6%97%B6"
+      ],
+      "note": "2026年6月20日晚作为第28届上海国际电影节闭幕影片在上海影城举行世界首映。"
+    },
+    "johnny-keep-walking-2": {
+      "cn": "年会不能停！2",
+      "date": "2026-07",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://zh.wikipedia.org/zh-cn/%E5%B9%B4%E4%BC%9A%E4%B8%8D%E8%83%BD%E5%81%9C2%EF%BC%81",
+        "https://m.douban.com/movie/review/17729140/"
+      ],
+      "note": "2026年7月下旬即已开展公开点映，7月29日在北京举行首映礼、8月1日公映；因首场点映精确日期待核对，按2026-07登记为partial。"
+    },
+    "escape-from-the-deadly-street": {
+      "cn": "逃出绝命街",
+      "date": "2026-08-09",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_End_of_Oak_Street",
+        "https://www.youtube.com/watch?v=0wWRAeT62Ms"
+      ],
+      "note": "2026年8月9日在华纳片场Steven J. Ross Theater举行世界首映礼，8月14日北美及中国内地公映。"
+    },
+    "why-the-song-is-half-a-beat-slow": {
+      "cn": "歌声缘何慢半拍",
+      "date": "2020-07",
+      "festival": "FIRST青年电影展",
+      "festivalEn": "FIRST International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://www.firstfilm.org.cn/movies/film-library/%E6%AD%8C%E5%A3%B0%E7%BC%98%E4%BD%95%E6%85%A2%E5%8D%8A%E6%8B%8D/",
+        "https://www.firstfilm.org.cn/en/download-media-en/14th-first%C2%B7closing-ceremony/",
+        "https://i.ifeng.com/c/8vu3XzYCgwC"
+      ],
+      "note": "2020年7月底在第14届西宁FIRST青年电影展完成世界首映（早于2020年9月圣塞巴斯蒂安国际电影节国际首映）；未取得影展具体排片日，按2020-07登记为partial。"
+    },
+    "avengers-endgame": {
+      "cn": "复仇者联盟4：终局之战",
+      "date": "2019-04-22",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+        "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Avengers:_Endgame"
+      ],
+      "note": "原版于2019年4月22日在洛杉矶会展中心举行世界首映（非2026年加码臻享版重映日期）；首映礼非影展。"
+    },
+    "daughter-of-shanghai-2025": {
+      "cn": "上海女儿",
+      "date": "2026-02-18",
+      "festival": "柏林国际电影节",
+      "festivalEn": "Berlin International Film Festival",
+      "kind": "festival",
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202603531.html",
+        "https://www.screendaily.com/news/berlin-reveals-2026-special-panorama-generation-titles/5212673.article"
+      ],
+      "note": "柏林国际电影节官网片目确认本片于2026年2月18日在第76届柏林国际电影节全景单元举行世界首映。"
+    },
+    "heart-of-the-beast": {
+      "cn": "野兽之心",
+      "date": "2026-09-16",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Heart_of_the_Beast",
+        "https://www.heyuguys.com/heart-of-the-beast-world-premiere-interviews-brad-pitt-david-ayer-j-k-simmons-more/"
+      ],
+      "note": "2026年9月16日在美国田纳西州富兰克林FirstBank Amphitheater举行全球首映礼，9月25日北美公映。"
+    }
+  }
+}
