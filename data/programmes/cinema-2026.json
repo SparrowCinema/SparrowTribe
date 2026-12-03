@@ -596,6 +596,8 @@
   },
   {
    "id": "avengers-doomsday",
+   "ticket": "tickets/avengers-doomsday.png",
+   "ticketPlatform": "微信",
    "cn": "复仇者联盟5",
    "o": "Avengers: Doomsday",
    "en": "Avengers: Doomsday",
