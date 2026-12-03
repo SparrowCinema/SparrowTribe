@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "note": "Internal verification evidence for film aspectRatio fields. Public UI does not display source URLs.",
   "verifiedRecords": {
     "wild-strawberries": {
@@ -3537,6 +3537,380 @@
       "note": "影片新闻资料的放映规格列为 4:3。",
       "noteEn": "The film’s press kit lists 4:3 in the screening specifications.",
       "imdb": "https://www.imdb.com/title/tt14812814/technical/"
+    },
+    "mercy-2026": {
+      "cn": "极限审判",
+      "ratios": [
+        "2.20:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Mercy-Blu-ray/405114/",
+        "https://www.wikidata.org/wiki/Q124566659"
+      ]
+    },
+    "return-to-silent-hill": {
+      "cn": "重返寂静岭",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Return-to-Silent-Hill-Blu-ray/405349/",
+        "https://www.wikidata.org/wiki/Q114771310"
+      ]
+    },
+    "arco-2025": {
+      "cn": "时空奇旅",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Arco-Blu-ray/404962/",
+        "https://www.wikidata.org/wiki/Q134571218"
+      ]
+    },
+    "aviator-2025": {
+      "cn": "飞行家",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/Take-Off/2082856/"
+      ]
+    },
+    "witness-for-the-prosecution": {
+      "cn": "控方证人",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Witness-for-the-Prosecution-Blu-ray/77769/"
+      ]
+    },
+    "royal-tramp-1992": {
+      "cn": "鹿鼎记",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Royal-Tramp-Blu-ray/344344/"
+      ]
+    },
+    "robot-dreams": {
+      "cn": "机器人之梦",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://shotonwhat.com/robot-dreams-2023",
+        "https://www.blu-ray.com/movies/Robot-Dreams-Blu-ray/369782/"
+      ]
+    },
+    "blades-of-the-guardians": {
+      "cn": "镖人：风起大漠",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Blades-of-the-Guardians-Blu-ray/419272/"
+      ]
+    },
+    "night-king-2026": {
+      "cn": "夜王",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Night-King-Blu-ray/418329/"
+      ]
+    },
+    "crime-101": {
+      "cn": "洛杉矶劫案",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Crime-101-Blu-ray/410488/",
+        "https://www.wikidata.org/wiki/Q126394034"
+      ]
+    },
+    "marty-supreme": {
+      "cn": "至尊马蒂",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Marty-Supreme-Blu-ray/406289/",
+        "https://www.wikidata.org/wiki/Q130118681"
+      ]
+    },
+    "the-bride-2026": {
+      "cn": "暗黑新娘！",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Bride-Blu-ray/407895/",
+        "https://www.wikidata.org/wiki/Q124735657"
+      ]
+    },
+    "goat-2026": {
+      "cn": "奇迹梦之队",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/GOAT-Blu-ray/406300/",
+        "https://www.wikidata.org/wiki/Q132456673"
+      ]
+    },
+    "wuthering-heights-2026": {
+      "cn": "呼啸山庄",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Wuthering-Heights-DVD/330623/",
+        "https://www.wikidata.org/wiki/Q130393881"
+      ]
+    },
+    "super-mario-galaxy-movie": {
+      "cn": "超级马力欧银河大电影",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Super-Mario-Galaxy-Movie-Blu-ray/409906/",
+        "https://www.wikidata.org/wiki/Q124806421"
+      ]
+    },
+    "hoppers-2026": {
+      "cn": "河狸变身计划",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Hoppers-Blu-ray/406299/",
+        "https://www.wikidata.org/wiki/Q128798957"
+      ]
+    },
+    "the-shining-1980": {
+      "cn": "闪灵",
+      "ratios": [
+        "1.37:1",
+        "1.66:1",
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://shotonwhat.com/the-shining-1980",
+        "https://www.blu-ray.com/movies/The-Shining-Blu-ray/508/"
+      ]
+    },
+    "la-la-land-2016": {
+      "cn": "爱乐之城",
+      "ratios": [
+        "2.55:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://shotonwhat.com/la-la-land-2016",
+        "https://www.blu-ray.com/movies/La-La-Land-Blu-ray/175743/",
+        "https://www.wikidata.org/wiki/Q20856802"
+      ]
+    },
+    "the-devil-wears-prada-2": {
+      "cn": "穿普拉达的女王2",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Devil-Wears-Prada-2-Blu-ray/415361/",
+        "https://www.wikidata.org/wiki/Q134611972"
+      ]
+    },
+    "once-a-thief-1991": {
+      "cn": "纵横四海",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Once-a-Thief-Blu-ray/413729/",
+        "https://www.wikidata.org/wiki/Q2390111"
+      ]
+    },
+    "mortal-kombat-2": {
+      "cn": "真人快打2",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Mortal-Kombat-II-Blu-ray/412429/",
+        "https://www.wikidata.org/wiki/Q117830073"
+      ]
+    },
+    "michael-2026": {
+      "cn": "迈克尔·杰克逊：巨星之路",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Michael-Blu-ray/412147/",
+        "https://www.wikidata.org/wiki/Q116677364"
+      ]
+    },
+    "silent-friend-2025": {
+      "cn": "寂静的朋友",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Silent-Friend-Blu-ray/421736/",
+        "https://www.wikidata.org/wiki/Q122827342"
+      ]
+    },
+    "sentimental-value-2025": {
+      "cn": "情感价值",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Sentimental-Value-Blu-ray/404692/",
+        "https://www.wikidata.org/wiki/Q130284179"
+      ]
+    },
+    "the-secret-agent-2025": {
+      "cn": "密探",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Secret-Agent-Blu-ray/414145/",
+        "https://www.wikidata.org/wiki/Q132531438"
+      ]
+    },
+    "jaws-1975": {
+      "cn": "大白鲨",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://shotonwhat.com/jaws-1975",
+        "https://www.blu-ray.com/movies/Jaws-Blu-ray/109840/",
+        "https://www.wikidata.org/wiki/Q189505"
+      ]
+    },
+    "love-letter-to-grandma": {
+      "cn": "给阿嬷的情书",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dear-You-Blu-ray/425068/"
+      ]
+    },
+    "the-housemaid-2025": {
+      "cn": "家弑服务",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Housemaid-Blu-ray/403765/",
+        "https://www.wikidata.org/wiki/Q131630491"
+      ]
+    },
+    "the-mandalorian-and-grogu": {
+      "cn": "星球大战：曼达洛人与古古",
+      "ratios": [
+        "2.39:1",
+        "1.85:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Mandalorian-and-Grogu-Blu-ray/407957/",
+        "https://www.wikidata.org/wiki/Q124246549"
+      ]
+    },
+    "supergirl-2026": {
+      "cn": "超级少女",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Supergirl-Blu-ray/407465/",
+        "https://www.wikidata.org/wiki/Q116921951"
+      ]
+    },
+    "minions-and-monsters": {
+      "cn": "小黄人与大怪兽",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q127605787"
+      ]
+    },
+    "escape-from-the-deadly-street": {
+      "cn": "逃出绝命街",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-End-of-Oak-Street-Blu-ray/418863/",
+        "https://www.wikidata.org/wiki/Q124804916"
+      ]
+    },
+    "heart-of-the-beast": {
+      "cn": "野兽之心",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.blu-ray.com/movies/Heart-of-the-Beast-Blu-ray/423068/",
+        "https://www.wikidata.org/wiki/Q131900904"
+      ]
+    },
+    "avengers-endgame": {
+      "cn": "复仇者联盟4：终局之战",
+      "ratios": [
+        "1.90:1",
+        "2.39:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://shotonwhat.com/avengers-endgame-2019",
+        "https://www.blu-ray.com/movies/Avengers-Endgame-Blu-ray/117429/",
+        "https://www.wikidata.org/wiki/Q23781155"
+      ]
     }
   },
   "verifiedPartRecords": {
