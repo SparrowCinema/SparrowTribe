@@ -436,6 +436,19 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .mine-chip.fd-mine-chip:disabled{opacity:.45;cursor:default;pointer-events:none}
 .fd-ticket{display:grid;grid-template-columns:76px 1fr;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line);overflow:hidden;position:relative}
 .fd-ticket+.fd-ticket{margin-top:8px}
+/* 场次折叠（2026-12-04）：像一叠票根的最后一张——虚线票边、左侧日期范围、右侧箭头；展开后箭头朝上 */
+.fd-showmore>.fd-ticket:first-child{margin-top:8px}
+.fd-shfold{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:8px;padding:10px 14px;border:1.5px dashed color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:var(--r-m);background:color-mix(in srgb,var(--accent) 4%,var(--surface));color:var(--accent);text-align:left;cursor:pointer;touch-action:manipulation;transition:background .15s}
+.fd-shfold b{font-size:var(--t-m);font-weight:700}
+.fd-shfold small{font:500 var(--t-s) var(--f-mono);color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-shfold i{margin-left:auto;display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,transparent);transition:transform .2s}
+.fd-shfold i svg{width:14px;height:14px}
+.fd-shfold.on small{font-family:var(--f-body)}
+.fd-shfold.on{border-style:solid;border-color:var(--line);background:var(--surface);color:var(--fg)}
+.fd-shfold.on i{transform:rotate(180deg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.fd-shfold:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.fd-shfold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fd-shfold,.fd-shfold i{transition:none}}
 .fd-tdate{background:var(--fc);color:var(--on-block);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;position:relative}
 .fd-tdate::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dashed var(--surface)}
 .fd-tdate small{font-size:var(--t-s);opacity:.85}
