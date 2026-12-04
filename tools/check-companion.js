@@ -45,6 +45,7 @@ require('./check-venues-mp.js');
 require('./check-mp-update.js');
 require('./check-planner-tz.js');
 require('./check-prewarn-mp.js');
+require('./check-show-fold.js');
 require('./check-tt-density.js');
 require('./check-fest-search.js');
 require('./check-plan-tidy.js');

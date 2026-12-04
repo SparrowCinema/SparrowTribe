@@ -81,6 +81,10 @@ Page({
     const showsAllN = shows.length, mineN = shows.filter(x => x.picked).length;
     this._sf = { shows: shows.slice(), dates: sfDates, vs: sfVs, dLabel, vLabel, cities: sfCities };
     if (sfShow || sfSt.mine) shows.splice(0, shows.length, ...shows.filter(x => (!sfSt.mine || x.picked) && (!sfShow || ((!sfSt.d.length || sfSt.d.includes(x.sd)) && (!sfSt.v.length || sfSt.v.includes(x.vid))))));
+    // 场次折叠（与网站 showFoldHTML 一致）：筛选后仍多于 4 场时只显示前 3 场，其余收进「展开其余 N 场」；展开状态记在 this.shOpen
+    const SH_FOLD = 4, SH_SHOW = 3, shRest = shows.length > SH_FOLD ? shows.slice(SH_SHOW) : [], shLast = shRest[shRest.length - 1];
+    const shMore = { fold: shRest.length > 0, open: !!this.shOpen, show: SH_SHOW, txt: I.isEn() ? 'Show ' + shRest.length + ' more screening' + (shRest.length === 1 ? '' : 's') : '展开其余 ' + shRest.length + ' 场',
+      lessTxt: I.isEn() ? 'Show only the next ' + SH_SHOW : '只看最近 ' + SH_SHOW + ' 场', span: shLast ? (shRest[0].sd !== shLast.sd ? shRest[0].sd + '–' + shLast.sd : shLast.sd) : '' };
     const sfFiltered = sfShow && (sfSt.d.length + sfSt.v.length > 0), sfActive = sfFiltered || !!sfSt.mine;
     const sfEmpty = showsAllN > 0 && !shows.length ? (sfSt.mine && !mineN ? t('你还没有加入本片的排片') : sfSt.mine ? t('当前筛选下没有你加入的场次') : t('所选日期和影院暂无场次')) : '';
     const sf = { show: sfShow, filtered: sfFiltered, active: sfActive, mine: !!sfSt.mine, mineN, empty: sfEmpty, emptyBtn: sfEmpty ? t(sfSt.mine && !mineN ? '查看全部场次' : '清除筛选') : '', hasD: sfDates.length > 1, hasV: sfVs.length > 1,
@@ -139,7 +143,7 @@ Page({
       },
       qa: (q => q ? { label: f.qaStart + ' – ' + f.qaEnd, guest: t(f.qaGuest) } : null)(U.qaOf(f)),
       sfAll: showsAllN, cnt: !allShows.length && screeningGroups.length ? t('联映场次') : !showsAllN && f.ended ? t('已下映') : sf.active && shows.length !== showsAllN ? t(shows.length + ' / ' + showsAllN + ' 场') : t(showsAllN + ' 场'), sf,
-      shows, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
+      shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
     });
     this.buildMine();
     Want.markSeen(this.id, this.wantKeys());
@@ -342,6 +346,8 @@ Page({
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
   seeDay(e) { app.globalData.jumpDay = e.currentTarget.dataset.d; wx.switchTab({ url: '/pages/schedule/schedule' }); },
+  // 收起后若按钮已在屏幕上方，滚回按钮附近
+  shToggle() { this.shOpen = !this.shOpen; this.setData({ 'shMore.open': this.shOpen }, () => { if (this.shOpen) return; wx.createSelectorQuery().in(this).select('#sh-more').boundingClientRect().selectViewport().scrollOffset().exec(r => { const b = r && r[0], v = r && r[1]; if (b && v && b.top < 0) wx.pageScrollTo({ scrollTop: Math.max(0, v.scrollTop + b.top - 240), duration: 200 }); }); }); },
   toggleMine() { const st = this.sf || (this.sf = { d: [], v: [], mine: false }); if (!st.mine && !(this.data.sf && this.data.sf.mineN)) return; /* 本片一场都没加入时置灰，点了不动 */ st.mine = !st.mine; this.build(); },
   sfTap(e) { const st = this.sf || (this.sf = { d: [], v: [], mine: false }); st.d = []; st.v = []; st.mine = false; this.build(); },
   sfRows(type, q) { const x = this._sf; if (!x) return []; const st = this.sf || { d: [], v: [], mine: false }, all = x.shows;

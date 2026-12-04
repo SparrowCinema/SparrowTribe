@@ -1,5 +1,6 @@
 {
   "exact": {
+    "场次多的影片自动折叠": "Films with many screenings now fold",
     "对照": "Compare",
     "不对照": "Off",
     "换了场次": "Swapped",
@@ -22639,7 +22640,8 @@
     "网页链接": "Web link",
     "没有匹配的影片或专题": "No matching films or programmes",
     "每部影片详情页的资料表里现在都会列出画幅比例（如 1.85:1（遮幅）、2.39:1（宽银幕）、1.37:1（学院）；多画幅逐个标注，如 2.39:1（宽银幕）/ 1.90:1（IMAX）），方便选厅与观影参考；暂未公开或待核实的影片会标出状态。": "Every film page now lists its aspect ratio in the credits table (such as 1.85:1 (Flat), 2.39:1 (Scope) or 1.37:1 (Academy); multi-ratio films list each, e.g. 2.39:1 (Scope) / 1.90:1 (IMAX)) to help you pick a screen; titles whose aspect ratio is unannounced or pending verification are labeled accordingly.",
-    "场次、购票码、简介、主创、画幅比例（含 IMAX 多画幅规格）、荣誉、内容提示和各站评分都在这里；放映场次旁可切「只看我的」，快速查看已加入排片的场次。": "Screenings, ticket QR codes, synopsis, credits, aspect ratio (including IMAX multi-ratio specs), honours, content notes and ratings all live here. Use “Only mine” next to Screenings to focus on shows already in your plan.",
+    "场次、购票码、简介、主创、画幅比例（含 IMAX 多画幅规格）、荣誉、内容提示和各站评分都在这里；放映场次旁可切「只看我的」，快速查看已加入排片的场次；场次多于 4 场时先显示最近 3 场，点「展开其余 N 场」看全部。": "Screenings, ticket QR codes, synopsis, credits, aspect ratio (including IMAX multi-ratio specs), honours, content notes and ratings all live here. Use “Only mine” next to Screenings to focus on shows already in your plan; when a film has more than 4 screenings, the next 3 show first — tap “Show N more screenings” to see them all.",
+    "院线新片等场次多的影片，影片页先显示最近 3 场，其余收进「展开其余 N 场」，点开看全部、再点「收起」折回。筛选日期、影院或「只看我的」后不足 5 场时不折叠。": "For films with many screenings, such as new releases, the film page shows the next 3 first; the rest fold under “Show N more screenings”. Tap to see them all and “Collapse” to fold them back. With date, cinema or “Only mine” filters leaving fewer than 5, nothing folds.",
     "嗨放·露天放映": "Have Fun · Open-Air Screenings"
   }
 }
