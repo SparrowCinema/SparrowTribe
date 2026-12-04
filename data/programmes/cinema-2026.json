@@ -596,6 +596,9 @@
     },
     {
       "id": "avengers-doomsday",
+      "screeningNotes": {
+        "12/19-16:10-hz-cgv-olympic-dolby": "CGV工艺海报场"
+      },
       "ticket": "tickets/avengers-doomsday.png",
       "ticketPlatform": "微信",
       "cn": "复仇者联盟5",
@@ -9893,6 +9896,30 @@
       "hz-xflh-qibao",
       "imax",
       "s1sa7p97m"
+    ],
+    [
+      "12/16",
+      "10:20",
+      "avengers-doomsday",
+      "hz-cgv-olympic",
+      "dolby",
+      "s284ysiyv"
+    ],
+    [
+      "12/16",
+      "19:00",
+      "avengers-doomsday",
+      "hz-cgv-olympic",
+      "dolby",
+      "s28il0as3"
+    ],
+    [
+      "12/19",
+      "16:10",
+      "avengers-doomsday",
+      "hz-cgv-olympic",
+      "dolby",
+      "s2f3wv293"
     ]
   ]
 }
