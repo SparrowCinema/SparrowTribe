@@ -19708,8 +19708,8 @@
       "store": "Qibao Garden City IMAX",
       "halls": {
         "imax": {
-          "short": "IMAX Hall",
-          "name": "IMAX Hall"
+          "short": "Dual-projector IMAX",
+          "name": "Dual-projector IMAX Hall"
         }
       }
     },
@@ -19803,8 +19803,20 @@
           "name": "Hall 1 (1F)"
         },
         "imax": {
-          "short": "Laser IMAX Hall",
-          "name": "Laser IMAX Hall"
+          "short": "Laser IMAX CoLA",
+          "name": "Second-generation Laser IMAX CoLA Hall"
+        }
+      }
+    },
+    "hz-wanda-gongshu": {
+      "name": "Hangzhou Wanda Cinema (Gongshu Wanda Plaza IMAX)",
+      "short": "Wanda · Gongshu",
+      "brand": "Wanda Cinemas",
+      "store": "Gongshu Wanda Plaza IMAX",
+      "halls": {
+        "imax": {
+          "short": "Laser IMAX XT",
+          "name": "Third-generation Laser IMAX XT Hall"
         }
       }
     },
