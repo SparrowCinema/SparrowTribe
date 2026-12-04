@@ -1151,6 +1151,34 @@
       "ticketHint": "第八届海南岛国际电影节独家网络票务平台 · 12月3日12:00开票",
       "noPageTicket": true,
       "sections": {
+        "hn26-day-in-life-of-jo": "金椰奖竞赛：剧情长片",
+        "hn26-arrows": "金椰奖竞赛：剧情长片",
+        "hn26-goodbye-cruel-world": "金椰奖竞赛：剧情长片",
+        "hn26-heysel-85": "金椰奖竞赛：剧情长片",
+        "hn26-house-of-the-wind": "金椰奖竞赛：剧情长片",
+        "hn26-poems-of-the-rainy-season": "金椰奖竞赛：剧情长片",
+        "hn26-sometimes-sadness": "金椰奖竞赛：剧情长片",
+        "gh63-084": "金椰奖竞赛：剧情长片",
+        "gh63-079": "金椰奖竞赛：剧情长片",
+        "gh63-075": "金椰奖竞赛：剧情长片",
+        "hn26-the-phantom": "金椰奖竞赛：剧情长片",
+        "hn26-there-will-be-snow": "金椰奖竞赛：剧情长片",
+        "hn26-too-many-beasts": "金椰奖竞赛：剧情长片",
+        "hn26-agaar": "金椰奖竞赛：纪录长片",
+        "hn26-gabin": "金椰奖竞赛：纪录长片",
+        "hn26-hazara-town": "金椰奖竞赛：纪录长片",
+        "hn26-like-any-other-mortal": "金椰奖竞赛：纪录长片",
+        "hn26-the-clearing": "金椰奖竞赛：纪录长片",
+        "hn26-amma-do-giraffes-cry": "金椰奖竞赛：短片",
+        "hn26-barely-teddy": "金椰奖竞赛：短片",
+        "hn26-language-of-heart": "金椰奖竞赛：短片",
+        "hn26-moon-palace": "金椰奖竞赛：短片",
+        "hn26-multo": "金椰奖竞赛：短片",
+        "hn26-normal-planet": "金椰奖竞赛：短片",
+        "hn26-our-songs": "金椰奖竞赛：短片",
+        "hn26-see-you-someday": "金椰奖竞赛：短片",
+        "hn26-thunder-platoon": "金椰奖竞赛：短片",
+        "hn26-whispers-of-a-burning-scent": "金椰奖竞赛：短片",
         "triangle-of-sadness": "焦点影人",
         "the-square-2017": "焦点影人",
         "force-majeure-2014": "焦点影人",
@@ -1263,6 +1291,21 @@
         "hn26-gohan": "嗨放·露天放映"
       },
       "sectionNotes": {
+        "金椰奖竞赛：剧情长片": {
+          "intro": "第八届海南岛国际电影节“金椰奖”竞赛剧情长片单元，共13部中外新作入围（含2部世界首映），从全球133个国家和地区的4632部报名作品中遴选而出，角逐最佳影片、评委会大奖、最佳导演等荣誉。入围影片将于12月4日20:00在猫眼平台开票，具体排片待公布。",
+          "en": "Golden Coconut Awards — Feature Film Competition",
+          "introEn": "Feature Film Competition of the 8th Hainan Island International Film Festival: 13 narrative features (including two world premieres) selected from 4,632 submissions across 133 countries and regions. Tickets open on Maoyan on 4 Dec at 20:00; screening schedule TBA."
+        },
+        "金椰奖竞赛：纪录长片": {
+          "intro": "第八届海南岛国际电影节“金椰奖”竞赛纪录长片单元，共5部来自中国、法国、德国、瑞士、比利时、荷兰、西班牙、澳大利亚与印度尼西亚的纪录长片入围，角逐最佳纪录片荣誉。入围影片将于12月4日20:00在猫眼平台开票，具体排片待公布。",
+          "en": "Golden Coconut Awards — Feature Documentary Competition",
+          "introEn": "Feature Documentary Competition of the 8th Hainan Island International Film Festival: 5 non-fiction features competing for Best Documentary. Tickets open on Maoyan on 4 Dec at 20:00; screening schedule TBA."
+        },
+        "金椰奖竞赛：短片": {
+          "intro": "第八届海南岛国际电影节“金椰奖”竞赛短片单元，共10部风格多元的国际与华语短片入围（含《何日再相逢》世界首映），角逐最佳短片荣誉。入围影片将于12月4日20:00在猫眼平台开票，具体排片待公布。",
+          "en": "Golden Coconut Awards — Short Film Competition",
+          "introEn": "Short Film Competition of the 8th Hainan Island International Film Festival: 10 international and Chinese short films (including the world premiere of See You, Someday) competing for Best Short Film. Tickets open on Maoyan on 4 Dec at 20:00; screening schedule TBA."
+        },
         "天涯海角": {
           "intro": "当我们试图拼凑一张属于电影艺术的、流动的世界版图，会发现经纬度从来不止于坐标、更是人类命运交错的节点：从南美的旧日幻影，到当代两性关系的午夜回响。这里有边缘人的孤寂，有直面故土的凝视，也有陌生人之间命运的交汇。\n\n「天涯海角」试图在来自不同地理位置与文化的影像中，捕捉这个时代的某种怀旧式的惆怅：人们似乎总是在千帆过尽后，对所致终结的事物念念不忘，这种怀旧往往来自于对时下现状的无能为力、无可奈何，于是只好转过身背对时代、旧事重提。所幸，在这个被距离不断切割着的世界里，我们可以在银幕上拥抱彼此、一同逃离。",
           "en": "When we try to piece together a fluid world map of cinema, latitude and longitude turn out to be more than coordinates: they are points where human destinies cross, from old phantoms of South America to the midnight echoes of present-day relationships. Here are the loneliness of people on the margins, a steady gaze at the homeland, and strangers whose fates meet.\n\nWorld Cinema looks for a nostalgic melancholy of our time in films from different places and cultures: after everything has passed, people cannot let go of what has ended, often because they feel powerless about the present and turn their backs on it to revisit the past. Fortunately, in a world cut apart by distance, we can still embrace one another on screen and escape together."

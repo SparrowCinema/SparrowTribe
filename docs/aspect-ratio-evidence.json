@@ -1932,16 +1932,12 @@
     "the-guitar-mongoloid": {
       "cn": "吉他蒙古人",
       "ratios": [
-        "1.37:1"
+        "1.85:1"
       ],
-      "checked": "2026-12-02",
+      "checked": "2026-12-04",
       "sources": [
-        "https://www.imdb.com/title/tt0447641/",
-        "https://www.blu-ray.com/The-Guitar-Mongoloid/1700930/",
-        "https://www.cinemaparadiso.co.uk/rentals/the-guitar-mongoloid-288275.html"
-      ],
-      "note": "IMDb列1.37:1，家用影碟资料另见1.33:1及1.85:1。海南DCP规格待确认。",
-      "noteEn": "IMDb lists 1.37:1. Home-video listings also give 1.33:1 and 1.85:1. The Hainan DCP specification remains unconfirmed."
+        "https://www.blu-ray.com/movies/The-Guitar-Mongoloid-Blu-ray/338455/"
+      ]
     },
     "let-us-through-dear-ancestors": {
       "cn": "先祖，借过一下",
@@ -3910,6 +3906,17 @@
         "https://shotonwhat.com/avengers-endgame-2019",
         "https://www.blu-ray.com/movies/Avengers-Endgame-Blu-ray/117429/",
         "https://www.wikidata.org/wiki/Q23781155"
+      ]
+    },
+    "hn26-heysel-85": {
+      "cn": "海瑟尔，1985",
+      "ratios": [
+        "1.78:1",
+        "1.66:1"
+      ],
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q137785342"
       ]
     }
   },
