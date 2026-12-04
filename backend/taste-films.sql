@@ -308,6 +308,8 @@ insert into sparrow_taste.films(id) values
 ('hn26-god-skin'),
 ('hn26-gohan'),
 ('hn26-goodbye-cruel-world'),
+('hn26-gy-shorts-1'),
+('hn26-gy-shorts-2'),
 ('hn26-hazara-town'),
 ('hn26-heysel-85'),
 ('hn26-house-of-the-wind'),
