@@ -2140,8 +2140,8 @@
       "halls": [
         {
           "id": "imax",
-          "short": "IMAX厅",
-          "name": "IMAX厅"
+          "short": "IMAX双机厅",
+          "name": "IMAX双机厅"
         }
       ],
       "city": "杭州",
@@ -2300,8 +2300,8 @@
       "halls": [
         {
           "id": "imax",
-          "short": "激光IMAX厅",
-          "name": "激光IMAX厅"
+          "short": "激光IMAX CoLA厅",
+          "name": "二代激光IMAX CoLA厅"
         },
         {
           "id": "hall-1",
@@ -2315,6 +2315,29 @@
         120.164647
       ],
       "addr": "杭州市拱墅区环城北路47号西湖文化广场"
+    },
+    {
+      "id": "hz-wanda-gongshu",
+      "short": "万达·拱墅",
+      "name": "杭州万达影城（拱墅万达广场IMAX店）",
+      "brand": "万达影城",
+      "store": "拱墅万达广场IMAX店",
+      "fmt": [
+        "激光IMAX"
+      ],
+      "halls": [
+        {
+          "id": "imax",
+          "short": "激光IMAX XT厅",
+          "name": "三代激光IMAX XT厅"
+        }
+      ],
+      "city": "杭州",
+      "geo": [
+        30.330196,
+        120.119738
+      ],
+      "addr": "杭州市拱墅区杭行路666号万达广场5层"
     },
     {
       "id": "hz-woodywood",
