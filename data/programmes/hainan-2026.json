@@ -2695,12 +2695,12 @@
         "checked": "2026-11-24"
       },
       "poster": "posters/hainan26-asian-master-rezwan-shahriar-sumit-2026-poster.jpg",
-      "screeningNotes": {
-        "12/9-10:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
+      },
+      "screeningNotes": {
+        "12/10-19:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -8635,6 +8635,9 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/10-16:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -8694,6 +8697,11 @@
         "festivalEn": "Hainan Island International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "min": 100,
+      "screeningNotes": {
+        "12/8-13:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
+        "12/11-10:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -8859,6 +8867,9 @@
         "festivalEn": "Berlin International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/10-14:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -8935,6 +8946,9 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/11-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9006,6 +9020,11 @@
         "festivalEn": "Hainan Island International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "min": 87,
+      "screeningNotes": {
+        "12/9-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
+        "12/11-13:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9083,6 +9102,10 @@
         "festivalEn": "Venice International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/7-16:00-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
+        "12/10-14:00-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9162,6 +9185,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
+      },
+      "screeningNotes": {
+        "12/7-13:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9239,6 +9265,10 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/7-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
+        "12/9-10:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9325,6 +9355,9 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/11-13:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9399,6 +9432,9 @@
         "festivalEn": "Busan International Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/8-20:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9546,6 +9582,9 @@
         "festivalEn": "IDFA (International Documentary Film Festival Amsterdam)",
         "kind": "festival",
         "checked": "2026-12-03"
+      },
+      "screeningNotes": {
+        "12/10-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9619,6 +9658,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
+      },
+      "screeningNotes": {
+        "12/9-13:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9693,6 +9735,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
+      },
+      "screeningNotes": {
+        "12/9-10:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -9771,6 +9816,107 @@
         "festivalEn": "Visions du Réel",
         "kind": "festival",
         "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "hn26-gy-shorts-2",
+      "cn": "金椰奖竞赛短片合辑2",
+      "o": "Golden Coconut Short Film Competition 2",
+      "en": "Golden Coconut Short Film Competition 2",
+      "y": 2026,
+      "min": 114,
+      "c": "索马里 / 奥地利 / 德国 / 中国大陆 / 美国 / 哥伦比亚 / 法国 / 捷克 / 印度",
+      "reg": "me",
+      "dir": "莫·哈拉韦 / 余佳麒 / 杨圆圆 / 泰奥·蒙托亚 / 卡蒂凯亚·萨克塞纳",
+      "dirO": "Mo Harawe / Jiaqi Yu / Luka Yuanyuan Yang / Theo Montoya / Kartikeya Saxena",
+      "poster": "posters/hn26-whispers-of-a-burning-scent.jpg",
+      "genre": [
+        "短片",
+        "合辑"
+      ],
+      "honors": [],
+      "warnings": [
+        "军事暴力历史背景",
+        "酗酒与压抑氛围",
+        "圈养动物处境反思",
+        "异乡亲情思念"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-04",
+        "sensory": "unverified"
+      },
+      "contentNote": "合辑共 5 部短片，涉及军事暴力历史背景、酗酒与压抑氛围、圈养动物处境反思、异乡亲情思念。依据各片简介整理，具体画面与声光强度尚未核实，各片提示见各自的影片页。",
+      "editorial": "这一组五部短片多与家庭和告别有关：法庭听证日的婚礼乐手、悬在不同时空的一家三口、海南“印尼村”的归侨，以及写给动物学家母亲的影像家书。",
+      "syn": "第八届海南岛国际电影节“金椰奖”短片竞赛第 2 场合辑放映，共 5 部短片，约 114 分钟。依序为：《灰烬的呢喃》、《月宫》、《何日再相逢》、《雷霆排》、《妈妈，长颈鹿会哭吗？》。各片的剧情简介、演职员与观影提示见各自的影片页。",
+      "worldPremiere": {
+        "status": "not-applicable",
+        "kind": "collection",
+        "date": null,
+        "festival": null,
+        "festivalEn": null
+      },
+      "screeningParts": [
+        "hn26-whispers-of-a-burning-scent",
+        "hn26-moon-palace",
+        "hn26-see-you-someday",
+        "hn26-thunder-platoon",
+        "hn26-amma-do-giraffes-cry"
+      ],
+      "parts": [
+        {
+          "cn": "灰烬的呢喃",
+          "en": "Whispers of a Burning Scent",
+          "y": 2026,
+          "c": "索马里 / 奥地利 / 德国",
+          "min": 27,
+          "dir": "莫·哈拉韦",
+          "dirO": "Mo Harawe"
+        },
+        {
+          "cn": "月宫",
+          "en": "Moon Palace",
+          "y": 2026,
+          "c": "中国大陆 / 美国",
+          "min": 19,
+          "dir": "余佳麒",
+          "dirO": "Jiaqi Yu"
+        },
+        {
+          "cn": "何日再相逢",
+          "en": "See You, Someday",
+          "y": 2026,
+          "c": "中国大陆",
+          "min": 25,
+          "dir": "杨圆圆",
+          "dirO": "Luka Yuanyuan Yang"
+        },
+        {
+          "cn": "雷霆排",
+          "en": "Thunder Platoon",
+          "y": 2026,
+          "c": "哥伦比亚 / 法国",
+          "min": 15,
+          "dir": "泰奥·蒙托亚",
+          "dirO": "Theo Montoya"
+        },
+        {
+          "cn": "妈妈，长颈鹿会哭吗？",
+          "en": "Amma, Do Giraffes Cry?",
+          "y": 2026,
+          "c": "捷克 / 印度",
+          "min": 27,
+          "dir": "卡蒂凯亚·萨克塞纳",
+          "dirO": "Kartikeya Saxena"
+        }
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      },
+      "screeningNotes": {
+        "12/10-20:00-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       }
     },
     {
@@ -10142,6 +10288,104 @@
       }
     },
     {
+      "id": "hn26-gy-shorts-1",
+      "cn": "金椰奖竞赛短片合辑1",
+      "o": "Golden Coconut Short Film Competition 1",
+      "en": "Golden Coconut Short Film Competition 1",
+      "y": 2026,
+      "min": 114,
+      "c": "德国 / 美国 / 菲律宾 / 比利时 / 芬兰 / 伊朗 / 葡萄牙 / 法国",
+      "reg": "eu",
+      "dir": "丹尼尔·胡斯 / 科尔曼·韦默 / 蒋子重 / 卡斯拉·亚兹达尼 / 埃吉姆·巴比尔 / 古尔赫姆·考西 / 昆汀·海格亚克",
+      "dirO": "Daniel Huss / Coleman Weimer / Jiang Zizhong / Kasra Yazdani / Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h",
+      "poster": "posters/hn26-our-songs.jpg",
+      "genre": [
+        "短片",
+        "合辑"
+      ],
+      "honors": [],
+      "warnings": [
+        "灵异与心理惊悚氛围"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-04",
+        "sensory": "unverified"
+      },
+      "contentNote": "合辑共 5 部短片，涉及灵异与心理惊悚氛围。依据各片简介整理，具体画面与声光强度尚未核实，各片提示见各自的影片页。",
+      "editorial": "这一组五部短片多从声音、语言和影像本身出发：童年的歌声、两个人用语言争夺世界，再到一条鱼误入的数字博物馆，形式上的尝试比情节更值得留意。",
+      "syn": "第八届海南岛国际电影节“金椰奖”短片竞赛第 1 场合辑放映，共 5 部短片，约 114 分钟。依序为：《我们的歌》、《穆尔托》、《皑皑星辉》、《语言的尽头》、《普通星球》。各片的剧情简介、演职员与观影提示见各自的影片页。",
+      "worldPremiere": {
+        "status": "not-applicable",
+        "kind": "collection",
+        "date": null,
+        "festival": null,
+        "festivalEn": null
+      },
+      "screeningParts": [
+        "hn26-our-songs",
+        "hn26-multo",
+        "hn26-barely-teddy",
+        "hn26-language-of-heart",
+        "hn26-normal-planet"
+      ],
+      "parts": [
+        {
+          "cn": "我们的歌",
+          "en": "Our Songs",
+          "y": 2026,
+          "c": "德国",
+          "min": 29,
+          "dir": "丹尼尔·胡斯",
+          "dirO": "Daniel Huss"
+        },
+        {
+          "cn": "穆尔托",
+          "en": "Multo",
+          "y": 2026,
+          "c": "美国 / 菲律宾",
+          "min": 17,
+          "dir": "科尔曼·韦默",
+          "dirO": "Coleman Weimer"
+        },
+        {
+          "cn": "皑皑星辉",
+          "en": "Barely Teddy",
+          "y": 2025,
+          "c": "美国",
+          "min": 27,
+          "dir": "蒋子重",
+          "dirO": "Jiang Zizhong"
+        },
+        {
+          "cn": "语言的尽头",
+          "en": "Language of Heart",
+          "y": 2026,
+          "c": "比利时 / 芬兰 / 伊朗 / 葡萄牙",
+          "min": 10,
+          "dir": "卡斯拉·亚兹达尼",
+          "dirO": "Kasra Yazdani"
+        },
+        {
+          "cn": "普通星球",
+          "en": "Normal Planet",
+          "y": 2026,
+          "c": "法国",
+          "min": 30,
+          "dir": "埃吉姆·巴比尔 / 古尔赫姆·考西 / 昆汀·海格亚克",
+          "dirO": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h"
+        }
+      ],
+      "aspectRatio": {
+        "status": "not-applicable",
+        "ratios": [],
+        "kind": "collection"
+      },
+      "screeningNotes": {
+        "12/9-16:00-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
+      }
+    },
+    {
       "id": "hn26-our-songs",
       "cn": "我们的歌",
       "o": "Our Songs",
@@ -10273,7 +10517,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "min": 25
     },
     {
       "id": "hn26-thunder-platoon",
@@ -10584,6 +10829,14 @@
     ],
     [
       "12/6",
+      "17:00",
+      "hn26-the-clearing",
+      "hn-xingyue-summer",
+      "hall-1",
+      "syh1n0z75"
+    ],
+    [
+      "12/6",
       "17:10",
       "exile-s-tales-from-an-island-2026",
       "hn-xingyue-summer",
@@ -10617,10 +10870,34 @@
     [
       "12/6",
       "18:30",
+      "hn26-outdoor-tianya-1206",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s2c9957sz"
+    ],
+    [
+      "12/6",
+      "18:30",
       "whispers-in-may-2026",
       "hn-xingyue-summer",
       "hall-6",
       "sn6jn5s2g"
+    ],
+    [
+      "12/6",
+      "19:00",
+      "hn26-gohan",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "s126xerac"
+    ],
+    [
+      "12/6",
+      "19:00",
+      "north-an-epic-journey-of-friendship-2025",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s20ju2qq3"
     ],
     [
       "12/6",
@@ -10648,6 +10925,14 @@
     ],
     [
       "12/6",
+      "20:00",
+      "gh63-079",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s1jxqtid7"
+    ],
+    [
+      "12/6",
       "20:30",
       "the-peril-at-pincer-point-2026",
       "hn-bona-sanya-joycity",
@@ -10669,6 +10954,14 @@
       "hn-xingyue-summer",
       "hall-6",
       "s1psf8bzc"
+    ],
+    [
+      "12/7",
+      "10:30",
+      "hn26-goodbye-cruel-world",
+      "hn-xingyue-summer",
+      "hall-4",
+      "sxa08256w"
     ],
     [
       "12/7",
@@ -10701,6 +10994,14 @@
       "hn-xingyue-summer",
       "hall-5",
       "syh2znp53"
+    ],
+    [
+      "12/7",
+      "13:00",
+      "hn26-the-phantom",
+      "hn-xingyue-summer",
+      "hall-4",
+      "solyvwf41"
     ],
     [
       "12/7",
@@ -10741,6 +11042,14 @@
       "hn-bona-sanya-joycity",
       "hall-6",
       "s29jeabhx"
+    ],
+    [
+      "12/7",
+      "16:00",
+      "hn26-sometimes-sadness",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s1go7id0c"
     ],
     [
       "12/7",
@@ -10793,10 +11102,34 @@
     [
       "12/7",
       "19:00",
-      "the-remotes-2026",
-      "hn-xingyue-summer",
-      "hall-4",
-      "s8xoui12b"
+      "gr26-036",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "s28w8wx10"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "hn26-norway-animated-shorts",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s19n8abv2"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "hn26-exclusion-beyond-the-silence",
+      "hn-outdoor-summer",
+      "outdoor",
+      "sumhqhcqi"
+    ],
+    [
+      "12/7",
+      "19:00",
+      "the-home-resort-2026",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s2eztdxlp"
     ],
     [
       "12/7",
@@ -10832,6 +11165,22 @@
     ],
     [
       "12/7",
+      "19:30",
+      "hn26-there-will-be-snow",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s7tstzxyn"
+    ],
+    [
+      "12/7",
+      "20:00",
+      "the-remotes-2026",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s8xoui12b"
+    ],
+    [
+      "12/7",
       "20:10",
       "time-and-water-2026",
       "hn-xingyue-summer",
@@ -10864,11 +11213,27 @@
     ],
     [
       "12/8",
+      "10:30",
+      "hn26-too-many-beasts",
+      "hn-xingyue-summer",
+      "hall-4",
+      "sw4lejd23"
+    ],
+    [
+      "12/8",
       "11:00",
       "land-and-freedom-1995",
       "hn-bona-sanya-joycity",
       "hall-1",
       "sbdyv1caa"
+    ],
+    [
+      "12/8",
+      "11:00",
+      "hn26-ev-master-tautou",
+      "hn-xingyue-summer",
+      "hall-1",
+      "sz5t4tm5v"
     ],
     [
       "12/8",
@@ -10909,6 +11274,14 @@
       "hn-1x-mangrove",
       "hall-1",
       "s1cuv4srp"
+    ],
+    [
+      "12/8",
+      "13:30",
+      "hn26-arrows",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s3nqua6qc"
     ],
     [
       "12/8",
@@ -10960,6 +11333,14 @@
     ],
     [
       "12/8",
+      "16:30",
+      "hn26-heysel-85",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s1bktq795"
+    ],
+    [
+      "12/8",
       "17:00",
       "head-to-head-2026",
       "hn-xingyue-summer",
@@ -10981,6 +11362,38 @@
       "hn-bona-sanya-joycity",
       "hall-6",
       "scf08msrh"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "hn26-outdoor-cmg-1208",
+      "hn-outdoor-cmg",
+      "outdoor",
+      "syrpc4dnl"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "titina-2022",
+      "hn-outdoor-luhuitou",
+      "outdoor",
+      "s7iebqaob"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "hn26-god-skin",
+      "hn-outdoor-summer",
+      "outdoor",
+      "s1gmqzd9g"
+    ],
+    [
+      "12/8",
+      "19:00",
+      "wind-talk-to-me-2025",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s20ykhukz"
     ],
     [
       "12/8",
@@ -11040,6 +11453,14 @@
     ],
     [
       "12/8",
+      "20:00",
+      "hn26-agaar",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s1693sdxc"
+    ],
+    [
+      "12/8",
       "20:30",
       "the-moment-2026",
       "hn-xingyue-summer",
@@ -11056,11 +11477,27 @@
     ],
     [
       "12/9",
+      "10:30",
+      "hn26-there-will-be-snow",
+      "hn-bona-sanya-joycity",
+      "hall-6",
+      "s1j39ctoi"
+    ],
+    [
+      "12/9",
+      "10:30",
+      "hn26-poems-of-the-rainy-season",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s2prmj5rv"
+    ],
+    [
+      "12/9",
       "10:45",
-      "master-rezwan-shahriar-sumit-2026",
+      "hn26-the-clearing",
       "hn-xingyue-summer",
       "hall-4",
-      "s1741absh"
+      "s8rg6dob4"
     ],
     [
       "12/9",
@@ -11104,6 +11541,14 @@
     ],
     [
       "12/9",
+      "13:45",
+      "hn26-like-any-other-mortal",
+      "hn-xingyue-summer",
+      "hall-4",
+      "shug8yeh8"
+    ],
+    [
+      "12/9",
       "14:00",
       "full-alert-1997",
       "hn-1x-mangrove",
@@ -11120,6 +11565,14 @@
     ],
     [
       "12/9",
+      "15:00",
+      "hn26-goodbye-cruel-world",
+      "hn-xingyue-summer",
+      "hall-5",
+      "s1qewird1"
+    ],
+    [
+      "12/9",
       "15:30",
       "september-afternoon-2026",
       "hn-xingyue-summer",
@@ -11128,11 +11581,27 @@
     ],
     [
       "12/9",
+      "16:00",
+      "hn26-gy-shorts-1",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s142yqzsa"
+    ],
+    [
+      "12/9",
       "16:30",
       "gr26-013",
       "hn-bona-sanya-joycity",
       "hall-6",
       "s12p0fd9u"
+    ],
+    [
+      "12/9",
+      "17:00",
+      "hn26-the-phantom",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "s26es3f04"
     ],
     [
       "12/9",
@@ -11149,6 +11618,22 @@
       "hn-xingyue-summer",
       "hall-5",
       "s1n8r1z3u"
+    ],
+    [
+      "12/9",
+      "19:00",
+      "kyuka-before-summers-end-2024",
+      "hn-outdoor-summer",
+      "outdoor",
+      "s1i11i6em"
+    ],
+    [
+      "12/9",
+      "19:00",
+      "how-come-its-all-green-out-here-2025",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s1d0t6f13"
     ],
     [
       "12/9",
@@ -11216,6 +11701,14 @@
     ],
     [
       "12/9",
+      "20:00",
+      "gh63-075",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s2hlfsu35"
+    ],
+    [
+      "12/9",
       "20:30",
       "imposters-2026",
       "hn-xingyue-summer",
@@ -11224,11 +11717,35 @@
     ],
     [
       "12/10",
+      "10:30",
+      "hn26-hazara-town",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s2nzcmeyq"
+    ],
+    [
+      "12/10",
+      "11:00",
+      "hn26-ev-master-lee",
+      "hn-mangrove-conf",
+      "3f-d",
+      "s1dhzu6ew"
+    ],
+    [
+      "12/10",
       "11:00",
       "9-temples-to-heaven-2026",
       "hn-xingyue-summer",
       "hall-4",
       "smbwhlvzl"
+    ],
+    [
+      "12/10",
+      "11:00",
+      "hn26-agaar",
+      "hn-xingyue-summer",
+      "hall-6",
+      "s14jkpnwg"
     ],
     [
       "12/10",
@@ -11256,11 +11773,43 @@
     ],
     [
       "12/10",
+      "13:30",
+      "gh63-084",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s289t5wx2"
+    ],
+    [
+      "12/10",
+      "14:00",
+      "hn26-sometimes-sadness",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "spe3iy7e4"
+    ],
+    [
+      "12/10",
+      "14:00",
+      "hn26-heysel-85",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s2kyd7sgs"
+    ],
+    [
+      "12/10",
       "14:30",
       "my-heart-is-that-eternal-rose-1989",
       "hn-1x-mangrove",
       "hall-1",
       "s1c99jr2t"
+    ],
+    [
+      "12/10",
+      "14:30",
+      "gh63-075",
+      "hn-xingyue-summer",
+      "hall-6",
+      "sqwuhkh2c"
     ],
     [
       "12/10",
@@ -11277,6 +11826,14 @@
       "hn-bona-sanya-joycity",
       "hall-1",
       "s2cc9rp7l"
+    ],
+    [
+      "12/10",
+      "16:30",
+      "hn26-day-in-life-of-jo",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s1jfvbs67"
     ],
     [
       "12/10",
@@ -11312,6 +11869,14 @@
     ],
     [
       "12/10",
+      "19:00",
+      "hand-of-justice-2026",
+      "hn-outdoor-tianya",
+      "outdoor",
+      "s18ygwf60"
+    ],
+    [
+      "12/10",
       "19:30",
       "july-rhapsody-2002",
       "hn-1x-mangrove",
@@ -11325,6 +11890,14 @@
       "hn-wanda-riyue",
       "hall-8",
       "s2ermd56v"
+    ],
+    [
+      "12/10",
+      "19:30",
+      "master-rezwan-shahriar-sumit-2026",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s1741absh"
     ],
     [
       "12/10",
@@ -11360,11 +11933,35 @@
     ],
     [
       "12/10",
+      "20:00",
+      "hn26-gy-shorts-2",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s976i3tlm"
+    ],
+    [
+      "12/10",
       "20:30",
       "land-and-freedom-1995",
       "hn-xingyue-summer",
       "hall-6",
       "s18v71y3t"
+    ],
+    [
+      "12/11",
+      "10:15",
+      "hn26-arrows",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s2pvtacj2"
+    ],
+    [
+      "12/11",
+      "10:30",
+      "hn26-gabin",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s15rlmgxm"
     ],
     [
       "12/11",
@@ -11392,6 +11989,30 @@
     ],
     [
       "12/11",
+      "13:15",
+      "hn26-too-many-beasts",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s11fxi959"
+    ],
+    [
+      "12/11",
+      "13:30",
+      "hn26-poems-of-the-rainy-season",
+      "hn-bona-sanya-joycity",
+      "hall-6",
+      "sx4yghfy7"
+    ],
+    [
+      "12/11",
+      "14:00",
+      "hn26-day-in-life-of-jo",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "s36vfxaxw"
+    ],
+    [
+      "12/11",
       "14:00",
       "this-is-not-a-french-film-2026",
       "hn-xingyue-summer",
@@ -11408,6 +12029,14 @@
     ],
     [
       "12/11",
+      "15:00",
+      "hn26-ev-master-dozo",
+      "hn-xingyue-summer",
+      "hall-1",
+      "swsfjnk7p"
+    ],
+    [
+      "12/11",
       "16:00",
       "another-green-world-2026",
       "hn-xingyue-summer",
@@ -11421,6 +12050,14 @@
       "hn-bona-sanya-joycity",
       "hall-6",
       "s2830wen9"
+    ],
+    [
+      "12/11",
+      "16:45",
+      "hn26-like-any-other-mortal",
+      "hn-xingyue-summer",
+      "hall-5",
+      "sgt9a9kot"
     ],
     [
       "12/11",
@@ -11465,6 +12102,14 @@
     [
       "12/11",
       "19:30",
+      "gh63-079",
+      "hn-bona-sanya-joycity",
+      "hall-1",
+      "smdfifkah"
+    ],
+    [
+      "12/11",
+      "19:30",
       "north-an-epic-journey-of-friendship-2025",
       "hn-haifeng-lingshui",
       "hall-1",
@@ -11493,6 +12138,14 @@
       "hn-xingyue-summer",
       "hall-4",
       "sh8u2l6up"
+    ],
+    [
+      "12/11",
+      "19:30",
+      "hn26-house-of-the-wind",
+      "hn-xingyue-summer",
+      "hall-1",
+      "s256q1fqk"
     ],
     [
       "12/11",
@@ -11552,6 +12205,30 @@
     ],
     [
       "12/12",
+      "10:30",
+      "hn26-hazara-town",
+      "hn-xingyue-summer",
+      "hall-5",
+      "soz6ehi4v"
+    ],
+    [
+      "12/12",
+      "11:00",
+      "hn26-ev-master-ostlund",
+      "hn-mangrove-conf",
+      "3f-d",
+      "s2mt64alx"
+    ],
+    [
+      "12/12",
+      "11:00",
+      "hn26-gy-shorts-1",
+      "hn-xingyue-summer",
+      "hall-6",
+      "swn4ey828"
+    ],
+    [
+      "12/12",
       "11:30",
       "woman-unknown-2026",
       "hn-bona-sanya-joycity",
@@ -11605,6 +12282,14 @@
       "hn-wanda-riyue",
       "hall-8",
       "s6zhdi892"
+    ],
+    [
+      "12/12",
+      "14:00",
+      "hn26-gy-shorts-2",
+      "hn-xingyue-summer",
+      "hall-6",
+      "s14mjj21s"
     ],
     [
       "12/12",
@@ -11681,10 +12366,26 @@
     [
       "12/12",
       "16:00",
+      "hn26-house-of-the-wind",
+      "hn-xingyue-summer",
+      "hall-5",
+      "s1b159gg7"
+    ],
+    [
+      "12/12",
+      "16:00",
       "a-good-little-soldier-2026",
       "hn-zy-shangbang",
       "hall-3",
       "s2b65daf9"
+    ],
+    [
+      "12/12",
+      "16:30",
+      "hn26-gabin",
+      "hn-xingyue-summer",
+      "hall-6",
+      "s2cw8a3x2"
     ],
     [
       "12/12",
@@ -11693,6 +12394,14 @@
       "hn-bona-sanya-joycity",
       "hall-6",
       "s2avqdndh"
+    ],
+    [
+      "12/12",
+      "17:00",
+      "gh63-084",
+      "hn-xingyue-summer",
+      "hall-4",
+      "s1106tx04"
     ],
     [
       "12/12",
@@ -11781,150 +12490,6 @@
       "hn-zy-shangbang",
       "hall-3",
       "s155prv0m"
-    ],
-    [
-      "12/8",
-      "11:00",
-      "hn26-ev-master-tautou",
-      "hn-xingyue-summer",
-      "hall-1",
-      "sz5t4tm5v"
-    ],
-    [
-      "12/10",
-      "11:00",
-      "hn26-ev-master-lee",
-      "hn-mangrove-conf",
-      "3f-d",
-      "s1dhzu6ew"
-    ],
-    [
-      "12/11",
-      "15:00",
-      "hn26-ev-master-dozo",
-      "hn-xingyue-summer",
-      "hall-1",
-      "swsfjnk7p"
-    ],
-    [
-      "12/12",
-      "11:00",
-      "hn26-ev-master-ostlund",
-      "hn-mangrove-conf",
-      "3f-d",
-      "s2mt64alx"
-    ],
-    [
-      "12/6",
-      "18:30",
-      "hn26-outdoor-tianya-1206",
-      "hn-outdoor-tianya",
-      "outdoor",
-      "s2c9957sz"
-    ],
-    [
-      "12/7",
-      "19:00",
-      "the-home-resort-2026",
-      "hn-outdoor-tianya",
-      "outdoor",
-      "s2eztdxlp"
-    ],
-    [
-      "12/8",
-      "19:00",
-      "wind-talk-to-me-2025",
-      "hn-outdoor-tianya",
-      "outdoor",
-      "s20ykhukz"
-    ],
-    [
-      "12/9",
-      "19:00",
-      "how-come-its-all-green-out-here-2025",
-      "hn-outdoor-tianya",
-      "outdoor",
-      "s1d0t6f13"
-    ],
-    [
-      "12/10",
-      "19:00",
-      "hand-of-justice-2026",
-      "hn-outdoor-tianya",
-      "outdoor",
-      "s18ygwf60"
-    ],
-    [
-      "12/6",
-      "19:00",
-      "north-an-epic-journey-of-friendship-2025",
-      "hn-outdoor-luhuitou",
-      "outdoor",
-      "s20ju2qq3"
-    ],
-    [
-      "12/7",
-      "19:00",
-      "hn26-norway-animated-shorts",
-      "hn-outdoor-luhuitou",
-      "outdoor",
-      "s19n8abv2"
-    ],
-    [
-      "12/8",
-      "19:00",
-      "titina-2022",
-      "hn-outdoor-luhuitou",
-      "outdoor",
-      "s7iebqaob"
-    ],
-    [
-      "12/7",
-      "19:00",
-      "hn26-exclusion-beyond-the-silence",
-      "hn-outdoor-summer",
-      "outdoor",
-      "sumhqhcqi"
-    ],
-    [
-      "12/8",
-      "19:00",
-      "hn26-god-skin",
-      "hn-outdoor-summer",
-      "outdoor",
-      "s1gmqzd9g"
-    ],
-    [
-      "12/9",
-      "19:00",
-      "kyuka-before-summers-end-2024",
-      "hn-outdoor-summer",
-      "outdoor",
-      "s1i11i6em"
-    ],
-    [
-      "12/6",
-      "19:00",
-      "hn26-gohan",
-      "hn-outdoor-cmg",
-      "outdoor",
-      "s126xerac"
-    ],
-    [
-      "12/7",
-      "19:00",
-      "gr26-036",
-      "hn-outdoor-cmg",
-      "outdoor",
-      "s28w8wx10"
-    ],
-    [
-      "12/8",
-      "19:00",
-      "hn26-outdoor-cmg-1208",
-      "hn-outdoor-cmg",
-      "outdoor",
-      "syrpc4dnl"
     ]
   ]
 }
