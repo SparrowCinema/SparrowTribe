@@ -1,0 +1,95 @@
+{
+  "checked": "2026-12-05",
+  "film": "avengers-doomsday",
+  "scope": "Pre-release editorial, metadata, advisory, reference links and runtime verification. No claim to have watched the film.",
+  "records": [
+    {
+      "field": "release/runtime",
+      "status": "verified",
+      "oldMinutes": 166,
+      "newMinutes": 151,
+      "notes": "BBFC UK theatrical 2D and 3D versions classified 2026-12-03 at 151m 2s; official Damai Weibo 2026-12-04 confirms Mainland distribution notice's 151 minutes. Multiple Maoyan cinema listings show matching calculated ends. Preserve all 18 original start times and stable IDs; only recalculated film duration changes.",
+      "sources": [
+        "https://www.bbfc.co.uk/release/avengers-doomsday-q29sbgvjdglvbjpwwc0xmdm0nzi1",
+        "https://www.sina.cn/news/detail/5372362329687667.html",
+        "https://www.maoyan.com/cshop/384951/",
+        "https://www.cztv.com/newsDetail/908891",
+        "https://movies.disney.com/avengers-doomsday"
+      ]
+    },
+    {
+      "field": "official premise, credited writers, producers and cast",
+      "status": "verified for published material",
+      "notes": "Current UK Disney project profile issued in November 2026 credits both Stephen McFeely and Michael Waldron and lists 32 named performers, including Hayley Atwell and Alex Livinalli. It is newer and more comprehensive than Disney US landing page listing only McFeely; full cast may still expand. Character names are cross-checked with Rotten Tomatoes cast and The Numbers. Do not infer exact allegiance, ending, Doom's detailed motivations, or that he is a Stark variant.",
+      "sources": [
+        "https://lumiere-a.akamaihd.net/v1/documents/avengers_doomsday_uk_project_profile_updated_4b024a7e.pdf#page=1",
+        "https://movies.disney.com/avengers-doomsday",
+        "https://thewaltdisneycompany.com/news/marvel-studios-comic-con-2026/",
+        "https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/",
+        "https://www.rottentomatoes.com/m/avengers_doomsday/cast-and-crew",
+        "https://www.the-numbers.com/movie/Avengers-Doomsday-%282026%29"
+      ]
+    },
+    {
+      "field": "development, directing, photography, editing, design, music",
+      "status": "verified public credits and industry reporting",
+      "sources": [
+        "https://agbo.com/our-team/leadership/anthony-joe-russo/",
+        "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+        "https://thewaltdisneycompany.com/news/marvel-studios-avengers-doomsday-cast/",
+        "https://au.variety.com/2024/film/news/avengers-secret-wars-doomsday-russo-brothers-return-16462/",
+        "https://au.variety.com/2025/film/news/avengers-delayed-doomsday-secret-wars-december-2-22910/",
+        "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-celebrates-production-wrap-with-a-dancing-doctor-doom-but-theres-still-a-healthy-dose-of-additional-photography-to-come/",
+        "https://www.company3.com/videos/avengers-doomsday/",
+        "https://www.imdb.com/title/tt21357150/fullcredits/",
+        "https://www.the-numbers.com/movie/Avengers-Doomsday-%282026%29",
+        "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
+      ]
+    },
+    {
+      "field": "trailers and theatrical presentation",
+      "status": "verified public campaign",
+      "notes": "Infinity Vision describes a PLF auditorium certification, not an aspect ratio, and no specific Hangzhou hall is asserted certified. Retain previously documented aspectRatio unchanged.",
+      "sources": [
+        "https://au.variety.com/2026/film/trailers/avengers-doomsday-trailer-revealed-watch-38716/",
+        "https://press.disney.co.uk/news/final-trailer-and-poster-for-avengers-doomsday-are-here",
+        "https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/",
+        "https://thewaltdisneycompany.com/news/infinity-vision-movie-theaters/"
+      ]
+    },
+    {
+      "field": "advisory",
+      "status": "official-advisory",
+      "notes": "MPA certificate 56214, PG-13 for violent action, bloody imagery and language; BBFC classified UK theatrical versions 2026-12-03 for moderate violence, threat, injury detail and language. Mainland cut and sensory intensity not established, so sensory stays unverified.",
+      "sources": [
+        "https://www.filmratings.com/search-results/?search=Avengers%3A+Doomsday",
+        "https://www.bbfc.co.uk/release/avengers-doomsday-q29sbgvjdglvbjpwwc0xmdm0nzi1"
+      ]
+    },
+    {
+      "field": "world premiere",
+      "status": "unannounced",
+      "notes": "Letterboxd lists a planned Los Angeles event on 2026-12-14, but a first completed public feature screening is not verified as of the check date. Marvel's Shanghai fan celebration on 2026-12-10 is not a feature screening. Do not fill a guessed worldwide premiere date.",
+      "sources": [
+        "https://letterboxd.com/film/avengers-doomsday/releases/",
+        "https://sina.cn/news/detail/5365818986070539.html",
+        "https://sh.bendibao.com/news/20261116/310429.shtm",
+        "https://weibo.com/2/detail/5372402361174713"
+      ]
+    },
+    {
+      "field": "rating platform links",
+      "status": "links verified; rating values pending",
+      "notes": "Douban official upcoming list linked subject 36011202; direct detail page could not be opened by the search service. IMDb ratings page confirms no ratings, RT and Metacritic are pre-release listings, and Letterboxd has no reliable released-film aggregate. All five rating slots remain null. No forecast, hype or user wish-list counts treated as scores.",
+      "sources": [
+        "https://movie.douban.com/coming?sequence=",
+        "https://movie.douban.com/subject/36011202/",
+        "https://www.imdb.com/title/tt21357150/ratings/",
+        "https://letterboxd.com/film/avengers-doomsday/",
+        "https://www.rottentomatoes.com/m/avengers_doomsday",
+        "https://www.metacritic.com/movie/avengers-doomsday/"
+      ]
+    }
+  ],
+  "editorialNote": "The viewing preparation list and formal questions about ensembles, character relationships, cinematography, and editing are original editorial suggestions, not description of the unseen final cut."
+}
