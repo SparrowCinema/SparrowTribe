@@ -1,5 +1,5 @@
 /* 麻雀观影护照 service worker：页面和 data/ 排片数据走“网络优先”（保证排片总是最新），海报、图标等静态资源走“缓存优先”，离线时也能打开上次看过的内容。 */
-const CACHE = "sk-v355";
+const CACHE = "sk-v356";
 /* 部署时 tools/build-assets.js 把这里换成网站脚本与样式的内容哈希：代码一更新 sw.js 就跟着变，已装到桌面的 App 下次切回前台会装上新 service worker 并自动刷新（js/install.js 的 controllerchange），不会一直跑旧代码。缓存名 CACHE 不变，海报等缓存不会被清掉。 */
 const BUILD = "dev";
 /* 页面与排片数据等网络的最长时间（毫秒）：超过就先用上次缓存（见 fetch 里的 isPage 分支）。页面 2 秒，data/ 下的 JSON 1.5 秒。 */
