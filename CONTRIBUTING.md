@@ -159,6 +159,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 2. 在 `data/catalog.json` 新增 `cinema-2027`（名称「2027院线新片」、`start` 2027-01-01、`end` 2027-12-31、`period`、`cover`）；
 3. 运行 `node tools/make-cinema-cover.js 2027` 生成中/英头图（`programmes/cinema-2027.jpg` / `-en.jpg`）（小程序不用另放缩小图）；
 4. `data/i18n/en.json` 的 `programmes` 里补英文名（如「2027 Now Showing」）。
+5. catalog 里同样写上 `"filmTicketShortLink": "#小程序://麻雀映画/WUHek33elQaW6FE"`（麻雀映画首页），专题页才会出现「购票直达」，影片购票码点击也才会跳转（不会从上一年继承）。
 2026 专题结束（12.31 之后）会自动进入片目的「往期专题」。
 
 ## 杭州影院优先
@@ -674,4 +675,4 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 - **长按识别**：购票码改走网站在线图（不再打进安装包）后，影片页 `image` 的 `show-menu-by-longpress` 在真机上认不出图里的小程序码（长按识别要先把图下载到本机，而小程序后台没有配置 `sparrowcinema.org` 为 downloadFile 合法域名）。现在 `miniprogram/utils/tkimg.js` 经 `getData` 云函数的 `{tk:'tickets/xxx.png'}` 动作取回图片（只允许网站 `tickets/` 下的 png / jpg，≤600KB，base64 返回），写进本机用户目录 `tk-<文件名>`，`image` 改用本地文件；本地文件保留 3 天，过期后先显示旧文件并在后台重取，取不到时仍用在线图。**`getData` 云函数需要重新部署**，小程序页面需上传新版本。
 - **点击跳转**：影片可写 `ticketShortLink`（目标小程序「··· → 复制链接」得到的 `#小程序://…`）或 `ticketAppId` + `ticketPath`，可选 `ticketJumpLabel`（按钮文字，默认「去购票」）；`tickets[]` 的条目和专题同名字段同样有效。专题可写 `filmTicketShortLink`：本专题影片自带的购票码没配跳转时都用它（院线新片的码都是麻雀映画小程序，2026-12-05 用户确认），影片自己配的优先。配了跳转时点购票码或下面的按钮直接 `wx.navigateToMiniProgram`，提示为「点击跳转购票 · 也可长按识别小程序码」；没配时点击放大（`previewImage`，预览里同样可以长按识别），微信码提示「长按识别小程序码购票 · 点击放大」，其他平台照旧「XX扫码购票」。网站不在微信里，购票卡片不变。
-- **专题页「购票直达」（2026-12-05）**：专题填了 `filmTicketShortLink`（目前只有 2026院线新片）且未结束时，专题页多一个整行「购票直达」按钮（可用 `filmTicketJumpLabel` 改文字，`filmTicketApp` 改小程序名，默认「麻雀映画」）。小程序 `pages/programme` 的 `buyDirect` 直接 `wx.navigateToMiniProgram`，跳转失败（非用户取消）时复制短链并提示发到微信聊天里点开。网站打不开 `#小程序://` 短链：`js/programmes.js` 的 `buyDirectHTML` / `bdOpen` 弹层说明并提供「复制小程序链接」；专题另填 `filmTicketCode`（小程序码图片路径）时弹层里一并显示可扫码。不要给其他专题填 `filmTicketShortLink`，除非它们影片的购票码同样都是这一个小程序。网站英文版里要原样保留中文的文字用 `data-notr` 包住（`js/i18n.js` 跳过）。测试 `tools/check-buy-direct.js`（随 check-companion 运行）。
+- **专题页「购票直达」（2026-12-05）**：专题填了 `filmTicketShortLink`（目前是 2026、2027 院线新片）且未结束时，专题页多一个整行「购票直达」按钮（可用 `filmTicketJumpLabel` 改文字，`filmTicketApp` 改小程序名，默认「麻雀映画」）。小程序 `pages/programme` 的 `buyDirect` 直接 `wx.navigateToMiniProgram`，跳转失败（非用户取消）时复制短链并提示发到微信聊天里点开。网站打不开 `#小程序://` 短链：`js/programmes.js` 的 `buyDirectHTML` / `bdOpen` 弹层说明并提供「复制小程序链接」；专题另填 `filmTicketCode`（小程序码图片路径）时弹层里一并显示可扫码。不要给其他专题填 `filmTicketShortLink`，除非它们影片的购票码同样都是这一个小程序。网站英文版里要原样保留中文的文字用 `data-notr` 包住（`js/i18n.js` 跳过）。测试 `tools/check-buy-direct.js`（随 check-companion 运行）。
