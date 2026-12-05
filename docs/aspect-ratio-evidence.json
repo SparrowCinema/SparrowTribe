@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-04",
+  "checked": "2026-12-06",
   "note": "Internal verification evidence for film aspectRatio fields. Public UI does not display source URLs.",
   "verifiedRecords": {
     "wild-strawberries": {
@@ -3928,6 +3928,57 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Spider-Man:_Beyond_the_Spider-Verse",
         "https://bytewire.news/spider-man-beyond-the-spider-verse-trailer-debuts-at-ccxp-screens-with-re-release-this-weekend/"
+      ]
+    },
+    "sd27-dogtown-and-z-boys": {
+      "cn": "狗镇与Z男孩",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dogtown-and-Z-Boys-Blu-ray/7828/"
+      ]
+    },
+    "sd27-better-luck-tomorrow": {
+      "cn": "明日好运来",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Better-Luck-Tomorrow-DVD/65777/"
+      ]
+    },
+    "sd27-real-women-have-curves": {
+      "cn": "曲线窈窕非梦事",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Real-Women-Have-Curves-DVD/285573/"
+      ]
+    },
+    "sd27-y-tu-mama-tambien": {
+      "cn": "你妈妈也一样",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://shotonwhat.com/y-tu-mama-tambien-2001",
+        "https://www.wikidata.org/wiki/Q128848"
+      ]
+    },
+    "sd27-swoon": {
+      "cn": "夺命狂花",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.blu-ray.com/dvd/Swoon-DVD/132253/"
       ]
     }
   },
