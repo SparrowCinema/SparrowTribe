@@ -64,7 +64,7 @@ function tr(s){ if(LANG!=="en"||typeof s!=="string"||!CJK.test(s)) return s; con
 const TR_ATTRS=["aria-label","alt","title","placeholder"];
 function trAttr(el,a){ const v=el.getAttribute(a); if(v&&CJK.test(v)){ const o=tr(v); if(o!==v) el.setAttribute(a,o); } }
 function trNode(n){
-  if(n.nodeType===3){ const p=n.parentNode; if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE"||p.nodeName==="TEXTAREA") return; const v=n.nodeValue; if(CJK.test(v)){ const o=tr(v); if(o!==v) n.nodeValue=o; } return; }
+  if(n.nodeType===3){ const p=n.parentNode; if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE"||p.nodeName==="TEXTAREA"||(p.closest&&p.closest("[data-notr]"))) return; /* data-notr：原样保留中文（如要在微信里搜索的小程序名） */ const v=n.nodeValue; if(CJK.test(v)){ const o=tr(v); if(o!==v) n.nodeValue=o; } return; }
   if(n.nodeType!==1||n.nodeName==="SCRIPT"||n.nodeName==="STYLE") return;
   TR_ATTRS.forEach(a=>{ if(n.hasAttribute(a)) trAttr(n,a); });
   for(let c=n.firstChild;c;c=c.nextSibling) trNode(c);
