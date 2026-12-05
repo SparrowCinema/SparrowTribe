@@ -887,7 +887,14 @@
         "kind": "theatrical",
         "checked": "2026-11-21"
       },
-      "poster": "https://admin.fidmarseille.org/media/pages/festivals/festival-37/films/fe-sense-obres-morta-es/c7c8a55f8e-1780326490/fe-sense-obres-2560x-q85.jpg",
+      "poster": "posters/faith-lacking-deed-lies-dead-main.jpg",
+      "posterLabel": "主海报",
+      "stills": [
+        {
+          "url": "posters/faith-lacking-deed-lies-dead-fid.jpg",
+          "label": "马赛影展海报"
+        }
+      ],
       "screeningNotes": {
         "12/8-20:00-hn-bona-sanya-joycity-hall-1": "主创交流（以实际到场为准）"
       },
