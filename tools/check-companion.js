@@ -48,6 +48,7 @@ require('./check-prewarn-mp.js');
 require('./check-show-fold.js');
 require('./check-ticket-code.js');
 require('./check-buy-direct.js');
+require('./check-geo-auto.js');
 require('./check-tt-density.js');
 require('./check-fest-search.js');
 require('./check-plan-tidy.js');

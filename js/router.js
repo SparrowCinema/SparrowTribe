@@ -122,7 +122,7 @@ function ensureFull(f){
  return fullPacks[file];
 }
 /* ===== 首页城市优先（定位）=====
-   打开网页时用浏览器定位（只在本机换算成最近的已收录城市，不上传坐标，结果在本机保留 1 天）。
+   打开网页、以及页面从后台回到前台（距上次超过 10 分钟）时用浏览器定位（只在本机换算成最近的已收录城市，不上传坐标，结果在本机保留 1 天）。
    定位城市有尚未散场的场次 → 排最前；没有场次、不在已收录城市、拒绝授权 → 维持默认（杭州优先，其余按目录顺序）。 */
 const DEFAULT_HOME="杭州", GEO_KEY="sparrow-geo-city", GEO_ASKED="sparrow-geo-asked";
 let CITIES={}; /* data/cities.json：全球城市中心坐标，启动时加载；新增影展城市（戛纳、柏林、威尼斯、釜山…）只要影院 city 写对中文城市名即可自动定位 */
@@ -141,15 +141,21 @@ function locateCity(ask){
   GEO_CITY={c,t:Date.now()};try{localStorage.setItem(GEO_KEY,JSON.stringify(GEO_CITY));}catch(e){}
   applyHome();const after=homeCity();
   if(after!==before||c!==prevC||ask)geoRerender();
+  if(!ask&&prevC&&c&&c!==prevC&&after===c)toast(tr("已按定位城市优先显示")+" · "+tr(c));
   if(ask)toast(after===c&&c?tr("已按定位城市优先显示")+" · "+tr(c):tr("定位城市暂无排片，按默认顺序显示"));
- },()=>{if(ask)toast(tr("没有获得定位权限，按默认顺序显示"));},{enableHighAccuracy:false,timeout:10000,maximumAge:18e5});
+ },()=>{if(ask)toast(tr("没有获得定位权限，按默认顺序显示"));},{enableHighAccuracy:false,timeout:10000,maximumAge:3e5});
 }
+let GEO_TRY=0; /* 上次自动定位的时间（内存）：页面回到前台时距上次超过 10 分钟才再取一次 */
 async function geoBoot(){ /* 已授权：静默刷新；从没问过：首次打开时请求一次；拒绝过：不再打扰（可点「定位」重试） */
- if(!navigator.geolocation)return;let st="prompt";
- try{st=(await navigator.permissions.query({name:"geolocation"})).state;}catch(e){}
+ if(!navigator.geolocation)return;GEO_TRY=Date.now();let st="prompt",known=false;
+ try{st=(await navigator.permissions.query({name:"geolocation"})).state;known=true;}catch(e){}
  if(st==="granted")return locateCity(false);
- if(st==="prompt"){let asked=false;try{asked=!!localStorage.getItem(GEO_ASKED);}catch(e){}if(!asked)locateCity(false);}
+ if(st!=="prompt")return;
+ let asked=false,ok=false;try{asked=!!localStorage.getItem(GEO_ASKED);ok=!!localStorage.getItem(GEO_KEY);}catch(e){}
+ if(!asked||(!known&&ok))locateCity(false); /* 浏览器不支持查询权限（部分 iOS / 微信内置浏览器）时，以前定位成功过就照常刷新 */
 }
+/* 到了新城市自动更新（2026-12-05）：桌面 App / 浏览器标签页常从后台恢复而不重新打开，回到前台时距上次超过 10 分钟就静默重新定位 */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&READY&&Date.now()-GEO_TRY>6e5)geoBoot();});
 function geoChipHTML(){if(!navigator.geolocation)return"";const H=homeCity();const on=GEO_CITY&&GEO_CITY.c&&GEO_CITY.c===H;return `<button type="button" class="geo-chip${on?" on":""}" data-geo title="${esc(tr("按我所在的城市优先显示"))}"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${on?esc(tr(H))+" "+tr("优先"):tr("定位")}</button>`;}
 document.addEventListener("click",e=>{if(e.target.closest("[data-geo]"))locateCity(true);});
 async function loadData(){
