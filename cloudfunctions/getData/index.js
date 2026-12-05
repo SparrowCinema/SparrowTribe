@@ -213,7 +213,7 @@ async function writeCache(data) {
 
 // 云函数返回值有大小上限（约 1MB），完整数据（含剧情简介等长文）已超过，所以首屏只返回精简版，
 // 长文字段按 PART 部一段，由小程序用 {part:i} 再逐段取回并合并。
-const HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings'];
+const HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings', 'worldPremiere', 'aspectRatio', 'writers', 'printSource', 'printSourceEn', 'subtitles', 'dirLife', 'metadataChecked', 'ratingChecked', 'posterDb'];
 // 旧版小程序不会再取分段，只认首屏数据：把最常看的剧情简介(syn)、导演介绍(bio)中文部分留在首屏（约 160KB，仍远低于上限），
 // 其余长文只在新版里分段补齐。
 const KEEP_EARLY = ['syn', 'bio'];
