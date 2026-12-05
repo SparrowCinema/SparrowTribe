@@ -14,17 +14,22 @@ const geoVenues = cat.venues.filter(v => Array.isArray(v.geo));
 assert.ok(geoVenues.length >= 36, 'expected >= 36 venues with geo, got ' + geoVenues.length);
 geoVenues.forEach(v => {
   const g = P.geoOf(v);
-  assert.ok(g && g.lat > 18 && g.lat < 54 && g.lng > 73 && g.lng < 135, 'valid China/Taiwan coord for ' + v.id);
   const url = P.mapURL(v);
-  if (v.city === '台北') {
-    assert.strictEqual(v.tz, 'Asia/Taipei', 'Taipei venue tz: ' + v.id);
-    assert.ok(url.startsWith('https://www.google.com/maps/'), 'Taipei venue should use Google Maps: ' + url);
+  if (P.isOverseasGeo(v)) {
+    assert.ok(g && g.lat >= -90 && g.lat <= 90 && g.lng >= -180 && g.lng <= 180, 'valid WGS-84 coord for ' + v.id);
+    if (v.city === '台北') assert.strictEqual(v.tz, 'Asia/Taipei', 'Taipei venue tz: ' + v.id);
+    assert.ok(url.startsWith('https://www.google.com/maps/'), 'Overseas/Taiwan venue should use Google Maps: ' + url);
   } else {
+    assert.ok(g && g.lat > 18 && g.lat < 54 && g.lng > 73 && g.lng < 135, 'valid Mainland coord for ' + v.id);
     assert.ok(url.startsWith('https://uri.amap.com/marker?'), 'Mainland venue should use Amap: ' + url);
   }
 });
 const gh = cat.programmes.find(p => p.id === 'golden-horse-2026');
 assert.strictEqual(gh && gh.tz, 'Asia/Taipei', 'golden-horse-2026 should declare Asia/Taipei');
+const sd27 = cat.programmes.find(p => p.id === 'sundance-2027');
+assert.strictEqual(sd27 && sd27.tz, 'America/Denver', 'sundance-2027 should declare America/Denver');
+const iffr27 = cat.programmes.find(p => p.id === 'iffr-2027');
+assert.strictEqual(iffr27 && iffr27.tz, 'Europe/Amsterdam', 'iffr-2027 should declare Europe/Amsterdam');
 
 // 2. shared/tz.js — 多时区（含夏令时 DST）与优先级
 const vn = {
