@@ -1,5 +1,6 @@
 {
   "exact": {
+    "到了新城市自动更新定位": "Location updates automatically in a new city",
     "场次多的影片自动折叠": "Films with many screenings now fold",
     "对照": "Compare",
     "不对照": "Off",
@@ -20670,7 +20671,8 @@
     "个人排片页的「整理排片」只作用于当前筛选的专题，其他专题不受影响：默认收进档案；不想留档案时，在「更多」里直接删除，6 秒内可以撤销。": "In My plan, Tidy up only affects the programmes you have filtered: by default it archives them; to remove without an archive, use More › Delete. You can undo within 6 seconds.",
     "个人排片的「清空」改为「整理排片」：只作用于当前筛选的专题，可以只移出已散场的场次，其他影展和院线排片都保留；移出后 6 秒内可以撤销。": "Clear in My plan is now Tidy up: it only affects the programmes you have filtered and can remove just the finished screenings, so other festivals and cinema plans stay. You can undo within 6 seconds.",
     "已恢复": "Restored",
-    "按日期、城市、影院、专题筛选。默认显示全部城市；点「定位」后，所在城市的影院和场次排在最前，片目和专题页也把所在城市的专题排前面。": "Filter by date, city, cinema or programme. All cities are shown by default; tap “Locate” and your city’s cinemas and screenings come first, and the film list and programmes put your city’s programmes on top.",
+    "允许定位后，每次打开或回到排片、片目、专题页都会自动重新定位（间隔至少 10 分钟），到了影展所在的新城市会自动把当地影院和专题排到前面，不用再点「定位」。没有授权时不会反复弹窗，仍可手动点「定位」。": "Once you allow location, it refreshes automatically whenever you open or return to the schedule, film list or programmes (at most every 10 minutes). Arrive in a new festival city and its cinemas and programmes move to the top on their own, with no need to tap “Locate”. Without permission you won’t be asked again and again; you can still tap “Locate” yourself.",
+    "按日期、城市、影院、专题筛选。默认显示全部城市；允许定位后，所在城市的影院和场次排在最前，片目和专题页也把所在城市的专题排前面。之后每次打开或回到页面都会自动更新定位，到了新城市不用再点「定位」。": "Filter by date, city, cinema or programme. All cities are shown by default; once you allow location, your city’s cinemas and screenings come first, and the film list and programmes put your city’s programmes on top. Your location updates automatically each time you open or return to the page, so there’s no need to tap “Locate” again in a new city.",
     "排片页不再默认只看一座城市，打开就显示全部城市的排片。点排片页的「定位」后，所在城市的影院和场次排在最前，片目、专题页也会把所在城市的专题排到前面。": "The schedule no longer shows just one city by default – it opens with every city. Tap “Locate” on the schedule and your city’s cinemas and screenings come first; the film list and programme pages also put your city’s programmes on top.",
     "搜片名、导演、演员或影展（如「戛纳」「金马奖 最佳导演」），按专题、城市、版本或想看、看过筛选。": "Search by title, director, cast or festival (e.g. “Cannes”, “Golden Horse Best Director”), and filter by programme, city, edition, or want-to-see / watched.",
     "片目搜索框可以直接搜影展名字，如「戛纳」「圣丹斯」「金马奖 最佳导演」，列出在影展与荣誉里出现过的影片，并在片名下标出命中的那一条。同一影展的不同叫法（戛纳影展 / 戛纳电影节 / Cannes）都能搜到。": "The film-list search now finds festivals: try “Cannes”, “Sundance” or “金马奖 最佳导演” to list films that appear in that festival’s selections or awards, with the matching entry shown under the title. Different names for the same festival (戛纳影展 / 戛纳电影节 / Cannes) all work.",
