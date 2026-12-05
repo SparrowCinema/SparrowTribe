@@ -1,0 +1,47 @@
+name: Watch 2027 Sundance & IFFR lineups
+# 每日监测 2027 圣丹斯电影节与 2027 鹿特丹国际电影节官网片单与排片更新；
+# 检测到新公告或排片上线时自动创建/更新 GitHub Issue 提醒同步到护照网站。
+on:
+  schedule:
+    - cron: '0 2 * * *' # 每日北京时间 10:00 (UTC 02:00)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check official festival sites
+        id: check
+        run: |
+          node tools/watch-2027-fests.js --json > /tmp/watch-2027.json
+          cat /tmp/watch-2027.json
+          HAS=$(node -e "console.log(require('/tmp/watch-2027.json').hasUpdates ? 'true' : 'false')")
+          echo "has_updates=$HAS" >> "$GITHUB_OUTPUT"
+      - name: Notify via GitHub Issue when updates are detected
+        if: steps.check.outputs.has_updates == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY=$(node -e "
+            const r = require('/tmp/watch-2027.json');
+            const lines = ['检测到 2027 影展官网可能有新的片单或排片发布（检测时间：' + r.checkedAt + '）：', ''];
+            if (r.sundance.newAnnouncements.length) {
+              lines.push('### 2027年圣丹斯电影节（sundance-2027）');
+              r.sundance.newAnnouncements.forEach(u => lines.push('- ' + u));
+              lines.push('');
+            }
+            if (r.iffr.newAnnouncements.length || r.iffr.showsLive) {
+              lines.push('### 2027鹿特丹国际电影节（iffr-2027）');
+              if (r.iffr.showsLive) lines.push('- 官网排片表 https://iffr.com/en/shows 已上线');
+              r.iffr.newAnnouncements.forEach(u => lines.push('- ' + u));
+              lines.push('');
+            }
+            lines.push('请核实官网最新片单/排片并同步至 \`data/programmes/sundance-2027.json\` / \`data/programmes/iffr-2027.json\`。');
+            console.log(lines.join('\n'));
+          ")
+          gh issue create \
+            --title "2027 影展官网更新提醒（圣丹斯 / 鹿特丹）" \
+            --body "$BODY"

@@ -1,0 +1,573 @@
+{
+ "programme": "iffr-2027",
+ "year": "2027",
+ "films": [
+  {
+   "id": "iffr27-in-the-name-of-galeela",
+   "cn": "以加利拉之名",
+   "o": "In the Name of Galeela",
+   "en": "In the Name of Galeela",
+   "y": 2027,
+   "c": "埃及",
+   "min": 110,
+   "reg": "me",
+   "dir": "穆罕默德·埃尔·扎亚特",
+   "dirO": "Mohamed El Zayat",
+   "dirLife": "埃及",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "剧情",
+    "喜剧"
+   ],
+   "language": "阿拉伯语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "一部温暖而诙谐的埃及群像悲喜剧：整个社区齐心协力，为了让失明的老祖母圆梦，合力让她相信自己正踏上一场真正的朝圣之旅。\n\n本片为第 56 届鹿特丹国际电影节首批公布的十部世界首映影片之一，入选聚焦长片首作的「未来之光」（Bright Future）单元。",
+   "bio": "穆罕默德·埃尔·扎亚特（Mohamed El Zayat），埃及青年电影人。《以加利拉之名》是其长片首作，将于 2027 年第 56 届鹿特丹国际电影节举行世界首映。",
+   "editorial": "一场由全村人共同编织的善意骗局，用轻盈的群像喜剧触碰信仰、年迈与社区羁绊，颇具《再见列宁》式的温情构思，是 2027 年鹿特丹「未来之光」单元首批公布的亮眼新声。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+    "埃及导演穆罕默德·埃尔·扎亚特的长片首作。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方一句话梗概，完整内容提示、画面强度及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-kids-go-free",
+   "cn": "儿童免票",
+   "o": "Kids Go Free",
+   "en": "Kids Go Free",
+   "y": 2027,
+   "c": "美国",
+   "min": 95,
+   "reg": "us",
+   "dir": "本·希克斯",
+   "dirO": "Ben Hicks",
+   "dirLife": "美国",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "剧情"
+   ],
+   "language": "英语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "历时十五年、横跨三个国家拍摄完成。影片以克制而略带忧郁的温柔笔触，勾勒出一段亲密关系在漫长岁月与迁徙流转中的微妙轮廓。\n\n本片入选第 56 届鹿特丹国际电影节「未来之光」（Bright Future）单元并举行世界首映。",
+   "bio": "本·希克斯（Ben Hicks），美国出生的独立电影人。《儿童免票》是其耗时十五年跨国拍摄完成的长片首作，入选 2027 年鹿特丹国际电影节「未来之光」单元。",
+   "editorial": "跨越十五年与三个国家的时间跨度本身，就赋予了这部独立首作罕见的生命重量。导演用漫长的真实光阴去沉淀一段关系的起伏，值得期待它如何在大银幕上显影。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+    "历时 15 年、横跨三个国家拍摄完成的独立长片首作。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方简短介绍，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-the-muglur",
+   "cn": "怪灵契约",
+   "o": "The Muglur",
+   "en": "The Muglur",
+   "y": 2027,
+   "c": "墨西哥",
+   "min": 93,
+   "reg": "la",
+   "dir": "露西拉·拉斯·埃拉斯",
+   "dirO": "Lucila Las Heras",
+   "dirLife": "墨西哥",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "奇幻",
+    "剧情"
+   ],
+   "language": "西班牙语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "心怀抱负的年轻作家奥萝拉与一只来历不明的奇异生物签下了浮士德式的交易——这笔看似诱人的契约，究竟会走向怎样的失控？\n\n这部暗黑童话风格的作品入选第 56 届鹿特丹国际电影节「未来之光」（Bright Future）单元，将于鹿特丹举行世界首映。",
+   "bio": "露西拉·拉斯·埃拉斯（Lucila Las Heras），墨西哥新锐导演。《怪灵契约》是其长片首作，以暗黑童话的怪诞笔法入选 2027 年鹿特丹国际电影节「未来之光」单元。",
+   "editorial": "鹿特丹一向钟爱带着类型奇想与怪诞气质的作者首作。从浮士德交易到暗黑童话的设定，这部墨西哥新作有望成为 2027 年「未来之光」单元里最具想象力的一匹黑马。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+    "融合暗黑童话与浮士德寓言的墨西哥长片首作。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片为暗黑童话风格新作，将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方简短介绍，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-portrait-of-a-young-criminal",
+   "cn": "青年罪犯肖像",
+   "o": "Portrait of a Young Criminal",
+   "en": "Portrait of a Young Criminal",
+   "y": 2027,
+   "c": "尼泊尔",
+   "min": 134,
+   "reg": "as",
+   "dir": "帕尔巴特·查帕盖",
+   "dirO": "Parbat Chapagai",
+   "dirLife": "尼泊尔",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "剧情",
+    "犯罪"
+   ],
+   "language": "尼泊尔语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "一部冷峻而高度风格化的陀思妥耶夫斯基《罪与罚》当代改编：一名满怀疏离与愤懑的家庭教师，在道德与绝望的边缘与谋杀的诱惑苦苦搏斗。\n\n本片为尼泊尔新锐导演帕尔巴特·查帕盖的长片首作，入选第 56 届鹿特丹国际电影节「未来之光」（Bright Future）单元并举行世界首映。",
+   "bio": "帕尔巴特·查帕盖（Parbat Chapagai），尼泊尔导演。《青年罪犯肖像》是其长片首作，将陀思妥耶夫斯基经典《罪与罚》移植至尼泊尔当代语境，入选 2027 年鹿特丹国际电影节。",
+   "editorial": "把《罪与罚》的道德深渊放进 134 分钟的极简风格化影像与尼泊尔现实土壤中，这份野心本身就足够引人注目。作为 2027 年鹿特丹首批片单中片长最长的一部首作，值得留出整段安静的观影时间。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+    "尼泊尔长片首作，极简风格化改编陀思妥耶夫斯基《罪与罚》。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+   ],
+   "warnings": [
+    "谋杀与犯罪议题"
+   ],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "根据官方简短梗概，影片改编自《罪与罚》，涉及谋杀念头与道德挣扎。影片将于 2027 年鹿特丹国际电影节世界首映，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-ali-and-bens-spicy-meats",
+   "cn": "阿里与本的香辣肉铺",
+   "o": "Ali and Ben's Spicy Meats",
+   "en": "Ali and Ben's Spicy Meats",
+   "y": 2027,
+   "c": "马来西亚",
+   "min": 72,
+   "reg": "as",
+   "dir": "费萨尔·阿齐祖丁 / 伊斯坎德·阿齐祖丁",
+   "dirO": "Feisal Azizuddin / Iskander Azizuddin",
+   "dirLife": "马来西亚",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "喜剧",
+    "恐怖"
+   ],
+   "language": "马来语 / 英语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "两名在商海苦苦挣扎的创业者意外研发出一道爆火的秘制肉类料理——然而在这部荒诞癫狂的食人恐怖喜剧里，美味的背后藏着令人瞠目的暗黑秘密。\n\n本片由马来西亚兄弟档导演执导，入选第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "费萨尔·阿齐祖丁（Feisal Azizuddin）与伊斯坎德·阿齐祖丁（Iskander Azizuddin）是来自马来西亚的兄弟档电影创作者，擅长以黑色幽默与类型片语言切入东南亚当代社会。",
+   "editorial": "72 分钟短小精悍的马来荒诞恐怖喜剧，把创业焦虑与「暗黑料理」食人梗捏合在一起，是鹿特丹「港湾」单元里最适合深夜场的狂欢之选。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "马来西亚兄弟档导演打造的 72 分钟荒诞食人恐怖喜剧。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [
+    "食人与恐怖喜剧元素"
+   ],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "根据官方简短梗概，影片为食人题材恐怖喜剧，可能含血腥或惊悚桥段。影片将于 2027 年鹿特丹国际电影节世界首映，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-karl-marx-luanda",
+   "cn": "卡尔·马克思，罗安达",
+   "o": "Karl Marx, Luanda",
+   "en": "Karl Marx, Luanda",
+   "y": 2027,
+   "c": "安哥拉",
+   "min": 75,
+   "reg": "me",
+   "dir": "基卢安吉·基亚·亨达",
+   "dirO": "Kiluanji Kia Henda",
+   "dirLife": "安哥拉",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "科幻",
+    "爱情",
+    "西部"
+   ],
+   "language": "葡萄牙语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "安哥拉当代艺术家基卢安吉·基亚·亨达带来的一部穿越时空的爱情故事，也是一次大胆混搭非洲科幻与意大利面西部片美学的先锋影像实验。\n\n本片入选第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "基卢安吉·基亚·亨达（Kiluanji Kia Henda），生于安哥拉罗安达的著名视觉艺术家与电影人，作品横跨摄影、装置、行为与影像，常以幽默与诗意反思后殖民历史与现代性。他曾于 2020 年及 2021 年携作品亮相鹿特丹国际电影节。",
+   "editorial": "「非洲科幻 × 意大利面西部片 × 时空穿越爱情」——光看类型组合就充满鹿特丹独有的先锋气质。艺术家出身的导演曾在鹿特丹留下过令人难忘的委约演出，此次 75 分钟长片回归颇具看点。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "安哥拉知名视觉艺术家基卢安吉·基亚·亨达重返鹿特丹的跨类型新作。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方简短介绍，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-the-lapse",
+   "cn": "流逝之间",
+   "o": "The Lapse",
+   "en": "The Lapse",
+   "y": 2027,
+   "c": "中国台湾",
+   "min": 71,
+   "reg": "cn",
+   "dir": "许雅舒",
+   "dirO": "Rita Hui Nga Shu",
+   "dirLife": "中国香港 / 台湾",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "纪录片",
+    "论文电影"
+   ],
+   "language": "粤语 / 汉语普通话",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "当官僚体制对香港许下的诺言撞上冷峻的现实，一部毫不妥协、直击当下且极具冲击力的论文电影由此展开。\n\n本片由香港独立导演许雅舒执导，继 2021 年《十日谈》于鹿特丹首映后，再度携新作入选第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "许雅舒（Rita Hui Nga Shu），独立电影人、作家与影像艺术家，长期探索实验叙事与论文电影形式。其作品《十日谈》（Decameron）曾于 2021 年在鹿特丹国际电影节首映。",
+   "editorial": "2027 年鹿特丹首批公布片单中唯一的华语作品。继 2021 年《十日谈》之后，许雅舒以 71 分钟的论文电影再次回到鹿特丹，继续以敏锐的个人视听语言直面时代变迁。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "许雅舒继 2021 年《十日谈》后再度携论文电影新作回归鹿特丹。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片为论文电影新作，将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方简短介绍，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-tehran-obscure-atelier",
+   "cn": "德黑兰：欲望的幽暗画室",
+   "o": "Tehran the Obscure Atelier of Desire",
+   "en": "Tehran the Obscure Atelier of Desire",
+   "y": 2027,
+   "c": "伊朗",
+   "min": 85,
+   "reg": "me",
+   "dir": "阿里·巴赫蒂亚里",
+   "dirO": "Ali Bakhtiari",
+   "dirLife": "伊朗",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "纪录片",
+    "艺术"
+   ],
+   "language": "波斯语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "在德黑兰的各个角落，艺术家们沉浸于私密而专注的创作仪式之中。这部沉思般的当代纪录片潜入一间间隐秘画室，凝视艺术如何在压抑与渴望之间悄然生长。\n\n本片为阿里·巴赫蒂亚里的纪录长片首作，入选第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "阿里·巴赫蒂亚里（Ali Bakhtiari），伊朗策展人、研究者与电影人，长期关注伊朗现当代视觉艺术与出版文化。《德黑兰：欲望的幽暗画室》是其长片首作。",
+   "editorial": "透过策展人与档案研究者的目光走进德黑兰的私密画室，把创作过程拍成一场静谧的精神仪式，为外界提供了观察当代伊朗艺术生态的珍贵切面。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "伊朗策展人阿里·巴赫蒂亚里的纪录长片首作，近距离凝视德黑兰艺术创作现场。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "影片将于 2027 年鹿特丹国际电影节世界首映，目前仅公布官方简短介绍，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-waiting-room",
+   "cn": "候诊室",
+   "o": "Waiting Room",
+   "en": "Waiting Room",
+   "y": 2027,
+   "c": "法国",
+   "min": 76,
+   "reg": "eu",
+   "dir": "奥默·沙米尔",
+   "dirO": "Omer Shamir",
+   "dirLife": "法国",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "纪录片"
+   ],
+   "language": "阿拉伯语 / 法语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "一部贴近生活肌理的纪录肖像，凝视一名巴勒斯坦摄影记者与他的家人，在流亡与寻求庇护的漫长等待里，如何于悬置的日常中守住尊严与彼此的牵绊。\n\n本片入选第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "奥默·沙米尔（Omer Shamir），常驻法国的纪录片导演。《候诊室》入选 2027 年第 56 届鹿特丹国际电影节「港湾」单元。",
+   "editorial": "当镜头的主角本身就是一名摄影记者，影像便多了一重关于「凝视与被凝视」的张力。76 分钟的克制陪伴，将宏大的地缘迁徙落回一个家庭在等待中的细微呼吸。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "近距离记录巴勒斯坦摄影记者及其家庭在流亡与庇护等待中的日常肖像。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [
+    "流亡与战争创伤背景"
+   ],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "根据官方简短梗概，影片涉及流亡与庇护申请处境。影片将于 2027 年鹿特丹国际电影节世界首映，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  },
+  {
+   "id": "iffr27-yiannis",
+   "cn": "扬尼斯",
+   "o": "Yiannis",
+   "en": "Yiannis",
+   "y": 2027,
+   "c": "塞浦路斯",
+   "min": 100,
+   "reg": "eu",
+   "dir": "基罗斯·帕帕瓦西利乌",
+   "dirO": "Kyros Papavassiliou",
+   "dirLife": "塞浦路斯",
+   "writers": [],
+   "cast": [],
+   "genre": [
+    "剧情"
+   ],
+   "language": "希腊语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "父亲的遗体离奇失踪后，一名少年踏上了穿越分裂塞浦路斯的奇异旅程，只为寻找一位「鸟类心理学家」。\n\n塞浦路斯导演基罗斯·帕帕瓦西利乌继 2015 年凭《溺水者的印象》入围鹿特丹金虎奖竞赛后，携新作重返第 56 届鹿特丹国际电影节「港湾」（Harbour）单元并举行世界首映。",
+   "bio": "基罗斯·帕帕瓦西利乌（Kyros Papavassiliou），塞浦路斯导演与编剧，擅长以冷峻荒诞的超现实笔法书写岛屿分裂与身份记忆。其前作《溺水者的印象》（2015）曾入围鹿特丹国际电影节金虎奖主竞赛。",
+   "editorial": "「父亲遗体失踪」与「寻找鸟类心理学家」的荒诞公路设定，轻巧地勾勒出塞浦路斯这座分裂岛屿的地理与心理边界。曾入围金虎奖竞赛的导演重返鹿特丹，令人期待其标志性的超现实冷幽默。",
+   "highlights": [
+    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+    "前金虎奖竞赛导演基罗斯·帕帕瓦西利乌重返鹿特丹的荒诞超现实新作。"
+   ],
+   "honors": [
+    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+   ],
+   "warnings": [
+    "亲人离世议题"
+   ],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-05",
+    "sensory": "unverified"
+   },
+   "contentNote": "根据官方简短梗概，影片以父亲离世与遗体失踪为起点。影片将于 2027 年鹿特丹国际电影节世界首映，完整内容提示及感官信息待首映后核实。",
+   "worldPremiere": {
+    "status": "partial",
+    "date": "2027",
+    "festival": "第56届鹿特丹国际电影节",
+    "festivalEn": "56th International Film Festival Rotterdam",
+    "kind": "festival",
+    "checked": "2026-12-05"
+   },
+   "aspectRatio": {
+    "status": "unannounced",
+    "ratios": []
+   }
+  }
+ ],
+ "shows": []
+}

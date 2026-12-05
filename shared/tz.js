@@ -27,7 +27,7 @@
     '纽约': 'America/New_York', '波士顿': 'America/New_York', '华盛顿': 'America/New_York',
     '多伦多': 'America/Toronto', '蒙特利尔': 'America/Toronto',
     '洛杉矶': 'America/Los_Angeles', '旧金山': 'America/Los_Angeles', '西雅图': 'America/Los_Angeles', '棕榈泉': 'America/Los_Angeles', '温哥华': 'America/Vancouver',
-    '芝加哥': 'America/Chicago', '帕克城': 'America/Denver',
+    '芝加哥': 'America/Chicago', '帕克城': 'America/Denver', '博尔德': 'America/Denver',
     '悉尼': 'Australia/Sydney', '墨尔本': 'Australia/Melbourne', '奥克兰': 'Pacific/Auckland'
   };
 

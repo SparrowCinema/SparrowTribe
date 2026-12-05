@@ -2351,6 +2351,201 @@
           "start": "14:00"
         }
       ]
+    },
+    {
+      "id": "sundance-2027",
+      "name": "2027年圣丹斯电影节",
+      "sub": "科罗拉多州博尔德 · 首届落地",
+      "en": "2027 SUNDANCE FILM FESTIVAL",
+      "kind": "影展专题",
+      "period": "2027.01.21 – 01.31",
+      "start": "2027-01-21",
+      "end": "2027-01-31",
+      "city": "博尔德",
+      "tz": "America/Denver",
+      "cover": "programmes/sundance-2027.jpg",
+      "file": "data/programmes/sundance-2027.json",
+      "blurb": "2027年1月21日至31日，美国科罗拉多州博尔德（线上放映1月28日至31日）。本届为圣丹斯电影节迁址博尔德后的历史性首届。目前已率先收录官方公布的「经典修复」（Legacy）单元8部修复经典，主竞赛、世界剧情/纪录竞赛、午夜及展映等完整片单与排片将在官网公布后持续同步更新。单场公开发售于2027年1月8日开启。",
+      "ticketUrl": "https://festival.sundance.org/tickets/",
+      "ticketPlatform": "Sundance 官网",
+      "ticketHint": "圣丹斯电影节官方售票（单场票 2027 年 1 月 8 日公开发售）",
+      "ticketLabel": "官网购票",
+      "members": [
+        "memento"
+      ],
+      "sections": {
+        "sd27-better-luck-tomorrow": "经典修复",
+        "sd27-dogtown-and-z-boys": "经典修复",
+        "sd27-fools-fire": "经典修复",
+        "sd27-nitrate-kisses": "经典修复",
+        "sd27-real-women-have-curves": "经典修复",
+        "sd27-swoon": "经典修复",
+        "sd27-y-tu-mama-tambien": "经典修复",
+        "memento": "经典修复 · 特别活动"
+      },
+      "sectionNotes": {
+        "经典修复": "原「馆藏精选」（From the Collection）单元，与 Letterboxd 联合呈现。放映 2027 年 1 月 27 日至 31 日举行，聚焦圣丹斯历史上具有重要影响的独立电影全新修复版。",
+        "经典修复 · 特别活动": "圣丹斯联合科罗拉多大学博尔德分校推出两场式集体影评放映活动「Cinema Interruptus」，放映克里斯托弗·诺兰《记忆碎片》4K 修复版，观众可随时喊停展开现场讨论。"
+      }
+    },
+    {
+      "id": "iffr-2027",
+      "name": "2027鹿特丹国际电影节",
+      "sub": "第56届鹿特丹国际电影节",
+      "en": "56TH INTERNATIONAL FILM FESTIVAL ROTTERDAM",
+      "kind": "影展专题",
+      "period": "2027.01.28 – 02.07",
+      "start": "2027-01-28",
+      "end": "2027-02-07",
+      "city": "鹿特丹",
+      "tz": "Europe/Amsterdam",
+      "cover": "programmes/iffr-2027.jpg",
+      "file": "data/programmes/iffr-2027.json",
+      "blurb": "2027年1月28日至2月7日，荷兰鹿特丹。第56届鹿特丹国际电影节已公布首批10部世界首映影片（「未来之光」4部、「港湾」6部）以及金虎奖、金虎短片与大银幕竞赛评审团阵容。完整片单将于2026年12月16日发布，排片表将于2027年1月7日上线，本专题将随官网更新持续同步。",
+      "ticketUrl": "https://iffr.com/en/",
+      "ticketPlatform": "IFFR 官网",
+      "ticketHint": "鹿特丹国际电影节官方售票（公众购票 2027 年 1 月 14 日 20:00 CET 开启）",
+      "ticketLabel": "官网购票",
+      "sections": {
+        "iffr27-in-the-name-of-galeela": "未来之光",
+        "iffr27-kids-go-free": "未来之光",
+        "iffr27-the-muglur": "未来之光",
+        "iffr27-portrait-of-a-young-criminal": "未来之光",
+        "iffr27-ali-and-bens-spicy-meats": "港湾",
+        "iffr27-karl-marx-luanda": "港湾",
+        "iffr27-the-lapse": "港湾",
+        "iffr27-tehran-obscure-atelier": "港湾",
+        "iffr27-waiting-room": "港湾",
+        "iffr27-yiannis": "港湾"
+      },
+      "sectionNotes": {
+        "未来之光": "Bright Future 单元聚焦全球新锐导演的长片首作，以鲜明的个人风格与实验勇气展现当代电影的前沿视野。",
+        "港湾": "Harbour 单元呼应鹿特丹的港口城市身份，是电影节规模最广的当代电影全景展映单元，汇集来自全球的多元作者与类型佳作。"
+      },
+      "jury": [
+        {
+          "unit": "金虎奖主竞赛评审团",
+          "unitEn": "Tiger Competition Jury",
+          "members": [
+            {
+              "name": "尼古拉斯·塞利斯",
+              "nameEn": "Nicolás Celis",
+              "role": "墨西哥 · 制片人",
+              "roleEn": "Mexico · Producer",
+              "bio": "墨西哥制片人、Pimienta Films 创始人，代表作包括奥斯卡获奖影片《罗马》《艾米莉亚·佩雷斯》以及《候鸟》《赫利》《火之夜》等。",
+              "bioEn": "Mexican film producer and founder of Pimienta Films, known for producing Roma, Emilia Pérez, Birds of Passage, Heli and Noche de fuego."
+            },
+            {
+              "name": "谢丽尔·邓耶",
+              "nameEn": "Cheryl Dunye",
+              "role": "美国 · 导演 / 编剧",
+              "roleEn": "USA · Director / Screenwriter",
+              "bio": "1990 年代「酷儿新浪潮」代表导演，融合纪录与虚构形成标志性的「邓耶纪录体」风格，代表作《西瓜女》《陌生人内部》等。",
+              "bioEn": "Liberian-American director and screenwriter of the 1990s queer new wave, celebrated for her hybrid \"Dunyementary\" style including The Watermelon Woman."
+            },
+            {
+              "name": "朱莉·加耶",
+              "nameEn": "Julie Gayet",
+              "role": "法国 · 演员 / 制片人 / 导演",
+              "roleEn": "France · Actress / Producer / Director",
+              "bio": "法国演员、制片人及导演，创立 Rouge International 制片公司，出品《生吃》《羞辱》《脸庞，村庄》等佳作。",
+              "bioEn": "French actress, producer and director who founded Rouge International, backing titles such as Raw, The Insult and Faces Places."
+            },
+            {
+              "name": "莫莉·苏亚",
+              "nameEn": "Mouly Surya",
+              "role": "印度尼西亚 · 导演",
+              "roleEn": "Indonesia · Filmmaker",
+              "bio": "印度尼西亚导演，代表作《玛琳娜的杀戮四段式》（IFFR 2017）、《不谈爱情时谈论的》（IFFR 2013 亚洲电影促进联盟奖）及 2025 年鹿特丹闭幕片《这座城市是战场》。",
+              "bioEn": "Indonesian filmmaker known for Marlina the Murderer in Four Acts (IFFR 2017), What They Don't Talk About When They Talk About Love (NETPAC Award, IFFR 2013) and IFFR 2025 Closing Film This City Is a Battlefield."
+            },
+            {
+              "name": "赫迪·扎尔迪",
+              "nameEn": "Hédi Zardi",
+              "role": "法国 / 突尼斯 · 国际发行 / 制片人",
+              "roleEn": "France / Tunisia · Producer / Executive",
+              "bio": "马拉喀什国际电影节 Atlas Workshops 负责人，联合创立国际销售与合拍公司 Luxbox，代理《赫迪》《我们的时代》《春日绽放》等影片。",
+              "bioEn": "Head of Atlas Workshops at Marrakech IFF and co-founder of international sales and co-production company Luxbox."
+            }
+          ]
+        },
+        {
+          "unit": "金虎短片竞赛评审团",
+          "unitEn": "Tiger Short Competition Jury",
+          "members": [
+            {
+              "name": "路易莎·冈萨雷斯",
+              "nameEn": "Luisa González",
+              "role": "哥伦比亚 · 策展人 / 研究者",
+              "roleEn": "Colombia · Programmer / Researcher",
+              "bio": "常驻阿姆斯特丹的哥伦比亚电影策展人与研究者，阿姆斯特丹大学博士候选人，曾为 WORM 等机构策展。",
+              "bioEn": "Colombian film programmer, researcher and community organiser based in Amsterdam, PhD candidate at the University of Amsterdam."
+            },
+            {
+              "name": "诺伯特·普法芬比希勒",
+              "nameEn": "Norbert Pfaffenbichler",
+              "role": "奥地利 · 艺术家 / 导演 / 策展人",
+              "roleEn": "Austria · Artist / Filmmaker / Curator",
+              "bio": "奥地利实验电影人与艺术家，VIDOK Studio 联合创始人，自 2002 年起持续创作解构电影史的「Notes on Film」系列。",
+              "bioEn": "Austrian artist, filmmaker and curator known for his ongoing \"Notes on Film\" series deconstructing film history since 2002."
+            },
+            {
+              "name": "魏德安",
+              "nameEn": "Dean Wei",
+              "role": "德国 / 中国 · 导演 / 摄影师",
+              "roleEn": "Germany / China · Director / Cinematographer",
+              "bio": "生于德国、常驻北京的导演与摄影师，毕业于北京电影学院摄影系。2026 年凭短片《The Apple Doesn't Fall…》获鹿特丹金虎短片奖与荷兰影评人奖，其长片首作项目获鹿特丹休伯特·巴尔斯基金支持。",
+              "bioEn": "German-born, Beijing-based director, composer and cinematographer (Beijing Film Academy). Winner of the Tiger Short Award and KNF Award at IFFR 2026."
+            }
+          ]
+        },
+        {
+          "unit": "大银幕竞赛评审团",
+          "unitEn": "Big Screen Competition Jury",
+          "members": [
+            {
+              "name": "多琳·博内坎普",
+              "nameEn": "Doreen Boonekamp",
+              "role": "荷兰 · 文化策略顾问",
+              "roleEn": "Netherlands · Cultural Executive",
+              "bio": "荷兰文化策略顾问，曾任荷兰电影基金会首席执行官及荷兰电影节总监。",
+              "bioEn": "Dutch independent strategic advisor and cultural executive, former CEO of the Netherlands Film Fund and Director of the Netherlands Film Festival."
+            },
+            {
+              "name": "斯特芬·哈尔斯",
+              "nameEn": "Steffen Haars",
+              "role": "荷兰 · 导演 / 编剧",
+              "roleEn": "Netherlands · Writer-Director",
+              "bio": "荷兰导演与编剧，以《New Kids》系列建立邪典口碑，英语长片《Krazy House》与《Get Away》先后亮相圣丹斯与鹿特丹。",
+              "bioEn": "Dutch writer-director known for New Kids Turbo, Krazy House (Sundance & IFFR 2024) and Get Away (IFFR 2025)."
+            },
+            {
+              "name": "威尔弗里德·德容",
+              "nameEn": "Wilfried de Jong",
+              "role": "荷兰 · 作家 / 演员 / 主持人",
+              "roleEn": "Netherlands · Writer / Actor / Presenter",
+              "bio": "荷兰知名作家、演员、音乐人与电视节目主持人，长期担任鹿特丹国际电影节晚间脱口秀主持。",
+              "bioEn": "Dutch writer, actor, musician and broadcaster, longtime host of IFFR's live Late Night Show."
+            },
+            {
+              "name": "迈克尔·米德尔库普",
+              "nameEn": "Michael Middelkoop",
+              "role": "荷兰 · 导演 / 编剧",
+              "roleEn": "Netherlands · Writer / Director",
+              "bio": "常驻阿姆斯特丹的导演与编剧，长片《Dit is geen kerstfilm》在荷兰电影节斩获最佳导演、最佳编剧与最佳男配角三座金牛奖。",
+              "bioEn": "Amsterdam-based writer and director whose feature Dit is geen kerstfilm won three Golden Calves at the Netherlands Film Festival."
+            },
+            {
+              "name": "塞林·穆拉特",
+              "nameEn": "Selin Murat",
+              "role": "加拿大 / 土耳其 · 纪录片制片人 / 策展人",
+              "roleEn": "Canada / Turkey · Producer / Executive",
+              "bio": "纪录片制片人与策展人，2025 年起担任阿姆斯特丹国际纪录片节（IDFA）Bertha Fund 执行总监，Parabola Films 联合创始人。",
+              "bioEn": "Documentary producer, programmer and Executive Director of the IDFA Bertha Fund; co-founder of Parabola Films."
+            }
+          ]
+        }
+      ]
     }
   ],
   "venues": [
@@ -4087,6 +4282,525 @@
         "无障碍座位",
         "辅助听觉设备"
       ]
+    },
+    {
+      "id": "bd-boulder-theater",
+      "short": "博尔德剧院",
+      "name": "博尔德剧院",
+      "brand": "Boulder Theater",
+      "store": "博尔德",
+      "fmt": [],
+      "addr": "2032 14th St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "主放映厅"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.019,
+        -105.277
+      ],
+      "tz": "America/Denver",
+      "transit": "紧邻 Pearl Street 步行街中心，可乘博尔德 HOP 环线巴士直达"
+    },
+    {
+      "id": "bd-dairy-arts",
+      "short": "乳品艺术中心",
+      "name": "博尔德乳品艺术中心",
+      "brand": "Dairy Arts Center",
+      "store": "博尔德",
+      "fmt": [],
+      "addr": "2590 Walnut St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "boedecker",
+          "short": "Boedecker厅",
+          "name": "Boedecker Theater"
+        },
+        {
+          "id": "gordon-gamm",
+          "short": "Gordon Gamm厅",
+          "name": "Gordon Gamm Theater"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0209,
+        -105.2597
+      ],
+      "tz": "America/Denver",
+      "transit": "位于 Walnut St，可乘 RTD 公交或 HOP 环线巴士前往"
+    },
+    {
+      "id": "bd-macky",
+      "short": "麦基礼堂",
+      "name": "科罗拉多大学麦基礼堂",
+      "brand": "CU Boulder",
+      "store": "Macky Auditorium",
+      "fmt": [],
+      "addr": "1595 Pleasant St, Boulder, CO 80309",
+      "halls": [
+        {
+          "id": "main",
+          "short": "大礼堂",
+          "name": "Macky Auditorium"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0101,
+        -105.2727
+      ],
+      "tz": "America/Denver",
+      "transit": "位于科罗拉多大学博尔德分校校园内，可乘 HOP / Buff Bus 校车"
+    },
+    {
+      "id": "bd-muenzinger",
+      "short": "穆青格礼堂",
+      "name": "科罗拉多大学穆青格礼堂",
+      "brand": "CU Boulder",
+      "store": "Muenzinger Auditorium",
+      "fmt": [],
+      "addr": "1905 Colorado Ave, Boulder, CO 80309",
+      "halls": [
+        {
+          "id": "main",
+          "short": "礼堂",
+          "name": "Muenzinger Auditorium"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0086,
+        -105.2683
+      ],
+      "tz": "America/Denver",
+      "transit": "位于科罗拉多大学博尔德分校校园内，步行可达麦基礼堂"
+    },
+    {
+      "id": "bd-roe-green",
+      "short": "罗伊·格林剧院",
+      "name": "科罗拉多大学罗伊·格林剧院",
+      "brand": "CU Boulder",
+      "store": "Roe Green Theatre",
+      "fmt": [],
+      "addr": "University Theatre Building, Pleasant St, Boulder, CO 80309",
+      "halls": [
+        {
+          "id": "main",
+          "short": "剧院",
+          "name": "Roe Green Theatre"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0089,
+        -105.2735
+      ],
+      "tz": "America/Denver",
+      "transit": "位于科罗拉多大学博尔德分校剧院大楼内，毗邻麦基礼堂"
+    },
+    {
+      "id": "bd-chautauqua",
+      "short": "肖托夸礼堂",
+      "name": "肖托夸历史礼堂",
+      "brand": "Chautauqua Auditorium",
+      "store": "博尔德",
+      "fmt": [],
+      "addr": "900 Baseline Rd, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主礼堂",
+          "name": "Chautauqua Auditorium"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        39.9987,
+        -105.2815
+      ],
+      "tz": "America/Denver",
+      "transit": "位于 Flatirons 山麓肖托夸公园内，影展期间提供接驳巴士"
+    },
+    {
+      "id": "bd-etown",
+      "short": "eTown 音乐厅",
+      "name": "eTown 音乐厅",
+      "brand": "eTown Hall",
+      "store": "博尔德",
+      "fmt": [],
+      "addr": "1535 Spruce St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "eTown Hall"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0201,
+        -105.2747
+      ],
+      "tz": "America/Denver",
+      "transit": "距 Pearl Street 步行约 3 分钟"
+    },
+    {
+      "id": "bd-boulder-high",
+      "short": "博尔德高中礼堂",
+      "name": "博尔德高中礼堂",
+      "brand": "Boulder High School",
+      "store": "礼堂",
+      "fmt": [],
+      "addr": "1604 Arapahoe Ave, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "礼堂",
+          "name": "Auditorium"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0135,
+        -105.2732
+      ],
+      "tz": "America/Denver",
+      "transit": "位于博尔德溪畔，距市中心与 CU 校园步行均约 10 分钟"
+    },
+    {
+      "id": "bd-casey",
+      "short": "凯西中学礼堂",
+      "name": "凯西中学礼堂",
+      "brand": "Casey Middle School",
+      "store": "礼堂",
+      "fmt": [],
+      "addr": "1301 High St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "礼堂",
+          "name": "Auditorium"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0235,
+        -105.2788
+      ],
+      "tz": "America/Denver",
+      "transit": "位于 Pearl Street 北侧，步行可达博尔德剧院"
+    },
+    {
+      "id": "bd-cinemark",
+      "short": "Cinemark 博尔德",
+      "name": "Cinemark Century Boulder",
+      "brand": "Cinemark",
+      "store": "Boulder",
+      "fmt": [],
+      "addr": "1700 29th St, Boulder, CO 80301",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Main Hall"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.0169,
+        -105.2557
+      ],
+      "tz": "America/Denver",
+      "transit": "位于 Twenty Ninth Street 商圈东侧（媒体与业界主放映场地）"
+    },
+    {
+      "id": "rt-de-doelen",
+      "short": "de Doelen",
+      "name": "de Doelen 音乐与会议中心",
+      "brand": "de Doelen",
+      "store": "鹿特丹主会场",
+      "fmt": [],
+      "addr": "Schouwburgplein 50, 3012 CL Rotterdam",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Grote Zaal"
+        },
+        {
+          "id": "jurriaanse",
+          "short": "Jurriaanse厅",
+          "name": "Jurriaanse Zaal"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9212,
+        4.4728
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "电影节主会场；鹿特丹中央车站步行约 5 分钟，有轨电车 1/4/5/6/7/8/11 路至 Kruisplein"
+    },
+    {
+      "id": "rt-pathe-schouwburgplein",
+      "short": "Pathé 剧院广场",
+      "name": "Pathé Schouwburgplein 影城",
+      "brand": "Pathé",
+      "store": "Schouwburgplein",
+      "fmt": [
+        "IMAX"
+      ],
+      "addr": "Schouwburgplein 101, 3012 CL Rotterdam",
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1厅",
+          "name": "Zaal 1"
+        },
+        {
+          "id": "hall-2",
+          "short": "2厅",
+          "name": "Zaal 2"
+        },
+        {
+          "id": "hall-3",
+          "short": "3厅",
+          "name": "Zaal 3"
+        },
+        {
+          "id": "hall-4",
+          "short": "4厅",
+          "name": "Zaal 4"
+        },
+        {
+          "id": "hall-5",
+          "short": "5厅",
+          "name": "Zaal 5"
+        },
+        {
+          "id": "hall-6",
+          "short": "6厅",
+          "name": "Zaal 6"
+        },
+        {
+          "id": "hall-7",
+          "short": "7厅",
+          "name": "Zaal 7"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9204,
+        4.472
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "紧邻 de Doelen 主会场，有轨电车至 Kruisplein 或自中央车站步行 5 分钟"
+    },
+    {
+      "id": "rt-lantarenvenster",
+      "short": "LantarenVenster",
+      "name": "LantarenVenster 艺术影院",
+      "brand": "LantarenVenster",
+      "store": "Wilhelminapier",
+      "fmt": [],
+      "addr": "Otto Reuchlinweg 996, 3072 MD Rotterdam",
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1厅",
+          "name": "Zaal 1"
+        },
+        {
+          "id": "hall-2",
+          "short": "2厅",
+          "name": "Zaal 2"
+        },
+        {
+          "id": "hall-3",
+          "short": "3厅",
+          "name": "Zaal 3"
+        },
+        {
+          "id": "hall-4",
+          "short": "4厅",
+          "name": "Zaal 4"
+        },
+        {
+          "id": "hall-5",
+          "short": "5厅",
+          "name": "Zaal 5"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9045,
+        4.4856
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "地铁 D/E 线或有轨电车 3/5 路至 Wilhelminaplein 站"
+    },
+    {
+      "id": "rt-kino",
+      "short": "KINO 鹿特丹",
+      "name": "KINO Rotterdam 艺术影院",
+      "brand": "KINO",
+      "store": "鹿特丹",
+      "fmt": [],
+      "addr": "Gouvernestraat 129-133, 3014 PM Rotterdam",
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1厅",
+          "name": "KINO 1"
+        },
+        {
+          "id": "hall-2",
+          "short": "2厅",
+          "name": "KINO 2"
+        },
+        {
+          "id": "hall-3",
+          "short": "3厅",
+          "name": "KINO 3"
+        },
+        {
+          "id": "hall-4",
+          "short": "4厅",
+          "name": "KINO 4"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9173,
+        4.4673
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "有轨电车 4/6 路至 Bloemkwekersstraat 站，距剧院广场步行约 8 分钟"
+    },
+    {
+      "id": "rt-cinerama",
+      "short": "Cinerama 影院",
+      "name": "Cinerama Filmtheater",
+      "brand": "Cinerama",
+      "store": "Westblaak",
+      "fmt": [],
+      "addr": "Westblaak 18, 3012 KL Rotterdam",
+      "halls": [
+        {
+          "id": "hall-1",
+          "short": "1厅",
+          "name": "Zaal 1"
+        },
+        {
+          "id": "hall-2",
+          "short": "2厅",
+          "name": "Zaal 2"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9176,
+        4.4765
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "地铁 A/B/C/D/E 线或有轨电车 1/3/5/11 路至 Beurs 站"
+    },
+    {
+      "id": "rt-theater-rotterdam",
+      "short": "鹿特丹剧院",
+      "name": "Theater Rotterdam（Schouwburg）",
+      "brand": "Theater Rotterdam",
+      "store": "Schouwburgplein",
+      "fmt": [],
+      "addr": "Schouwburgplein 25, 3012 CL Rotterdam",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Grote Zaal"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.92,
+        4.473
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "位于剧院广场，与 de Doelen 和 Pathé 仅数步之遥"
+    },
+    {
+      "id": "rt-oude-luxor",
+      "short": "老卢克索剧院",
+      "name": "Oude Luxor Theater",
+      "brand": "Luxor Theater",
+      "store": "Oude Luxor",
+      "fmt": [],
+      "addr": "Kruiskade 10, 3012 EH Rotterdam",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Grote Zaal"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9225,
+        4.4773
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "地铁 D/E 线至 Stadhuis 站，或有轨电车至 Weena 站"
+    },
+    {
+      "id": "rt-nieuwe-luxor",
+      "short": "新卢克索剧院",
+      "name": "Nieuwe Luxor Theater",
+      "brand": "Luxor Theater",
+      "store": "Nieuwe Luxor",
+      "fmt": [],
+      "addr": "Posthumalaan 1, 3072 AG Rotterdam",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Grote Zaal"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9065,
+        4.4883
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "地铁 D/E 线或有轨电车 3/5 路至 Wilhelminaplein 站"
+    },
+    {
+      "id": "rt-worm",
+      "short": "WORM",
+      "name": "WORM 实验艺术空间",
+      "brand": "WORM",
+      "store": "鹿特丹",
+      "fmt": [],
+      "addr": "Boomgaardsstraat 71, 3012 XA Rotterdam",
+      "halls": [
+        {
+          "id": "main",
+          "short": "放映厅",
+          "name": "WORM Zaal"
+        }
+      ],
+      "city": "鹿特丹",
+      "geo": [
+        51.9158,
+        4.4741
+      ],
+      "tz": "Europe/Amsterdam",
+      "transit": "有轨电车 8 路至 Museumpark 站，或从 Beurs 站步行约 6 分钟"
     }
   ],
   "reg": {
