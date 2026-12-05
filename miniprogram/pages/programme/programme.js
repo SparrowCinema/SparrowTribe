@@ -95,6 +95,14 @@ Page({
     }
     copy();
   },
+  // 购票直达（2026-12-05）：院线新片专题 filmTicketShortLink（麻雀映画小程序）。跳不过去（基础库太旧、用户未授权等）时复制短链，发到聊天里点开
+  buyDirect() {
+    const p = this.data.p || {}, link = p.filmTicketShortLink, app = p.filmTicketApp || '麻雀映画';
+    if (!link) return;
+    const copy = () => wx.setClipboardData({ data: link, success: () => wx.showModal({ title: t('已复制购票链接'), content: t('发到任意微信聊天（如文件传输助手）后点开，即可进入「' + app + '」小程序购票；也可以在微信里搜索「' + app + '」。'), showCancel: false, confirmText: t('知道了') }) });
+    if (typeof wx.navigateToMiniProgram !== 'function') { copy(); return; }
+    wx.navigateToMiniProgram({ shortLink: link, fail: err => { if (!/cancel/i.test((err && err.errMsg) || '')) copy(); } });
+  },
   previewTicket() { wx.previewImage({urls:["https://sparrowcinema.org/"+this.data.p.ticket]}); },
   toggleGone() { this.setData({ goneOpen: !this.data.goneOpen }); },
   open(e) { wx.navigateTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },

@@ -277,7 +277,11 @@
     "下载备份": "Download backup",
     "小程序购票码": "Mini program ticket codes",
     "去购票": "Buy tickets",
-    "去报名": "Sign up"
+    "去报名": "Sign up",
+    "购票直达": "Book tickets",
+    "已复制购票链接": "Ticket link copied",
+    "院线新片：购票直达": "Now Showing: book tickets",
+    "院线新片购票直达": "Now Showing: book tickets"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -22777,6 +22781,10 @@
     "长按识别小程序码报名 · 点击放大": "Long-press the code and choose “Recognise mini program code” to sign up · tap to enlarge",
     "小程序购票码：长按识别、点击跳转": "Mini program ticket codes: long-press to recognise, tap to open",
     "影片页的购票码恢复长按「识别小程序码」；配置了跳转的购票码，点一下直接打开购票小程序，其余点一下放大，放大后同样可以长按识别。": "Long-pressing the ticket code on a film page offers “Recognise mini program code” again. Where a ticketing link is set, one tap opens the ticketing mini program directly; otherwise a tap enlarges the code, which can also be long-pressed to recognise.",
-    "长按购票码选择「识别小程序码」即可打开购票小程序；配置了跳转的购票码点一下直接跳过去，其余点一下放大。": "Long-press a ticket code and choose “Recognise mini program code” to open the ticketing mini program; codes with a ticketing link open it in one tap, others enlarge on tap."
+    "长按购票码选择「识别小程序码」即可打开购票小程序；配置了跳转的购票码点一下直接跳过去，其余点一下放大。": "Long-press a ticket code and choose “Recognise mini program code” to open the ticketing mini program; codes with a ticketing link open it in one tap, others enlarge on tap.",
+    "发到任意微信聊天（如文件传输助手）后点开，即可进入「麻雀映画」小程序购票；也可以在微信里搜索「麻雀映画」。": "Send it in any WeChat chat (e.g. File Transfer) and tap it to open the “麻雀映画” mini program, or search “麻雀映画” in WeChat.",
+    "麻雀映画小程序码": "麻雀映画 mini program code",
+    "「2026院线新片」专题页新增「购票直达」按钮，小程序里点一下直接进入麻雀映画小程序购票；网站上可复制小程序链接，发到微信聊天里点开。": "The “2026 Now Showing” page has a new “Book tickets” button: in the mini program one tap opens the 麻雀映画 ticketing mini program; on the website you can copy the mini program link and open it from any WeChat chat.",
+    "「2026院线新片」专题页的「购票直达」按钮：小程序里直接跳到麻雀映画小程序购票；网站无法直接打开小程序，点开后可复制链接，发到任意微信聊天里点开即可。": "“Book tickets” on the “2026 Now Showing” page: in the mini program it opens the 麻雀映画 ticketing mini program directly; a website can’t open mini programs, so it lets you copy the link and open it from any WeChat chat."
   }
 }

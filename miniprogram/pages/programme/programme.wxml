@@ -35,6 +35,7 @@
     <view wx:if="{{p.ticket && !p.noPageTicket && p.status !== 'ended'}}" class="jumps"><view class="btn" bindtap="previewTicket">{{L.t(i,(p.ticketPlatform||'微信')+'扫码购票')}}</view></view>
     <view wx:if="{{sections.length > 1}}" class="scope-btn" hover-class="hv" bindtap="openSec"><view class="scope-copy"><text class="small">{{L.t(i,'选择单元')}}</text><text class="b">{{sectionName}}</text></view><text class="scope-n mono">{{sectionN}} {{L.t(i,'部')}}</text><text class="scope-chev">⌄</text></view>
     <view wx:if="{{secNote}}" class="sec-note card"><text class="sec-nk mono">CURATORIAL NOTE · {{secNote.title}}</text><text class="sec-np">{{secNote.intro}}</text><text wx:if="{{secNote.curator}}" class="sec-nc">— {{secNote.curator}}</text></view>
+    <view wx:if="{{p.filmTicketShortLink && p.status !== 'ended'}}" class="jumps"><view class="btn" hover-class="hv" bindtap="buyDirect">{{L.t(i,p.filmTicketJumpLabel||'购票直达')}}</view></view>
     <view class="jumps"><view class="btn ghost" hover-class="hv" bindtap="subCal">{{L.t(i,'订阅日历')}}</view><view class="btn ghost" hover-class="hv" bindtap="sharePoster">{{L.t(i,'分享海报')}}</view></view>
     <view class="jumps"><view class="btn" bindtap="jump" data-to="up">{{L.t(i,'即将放映')}}</view><view class="btn ghost" bindtap="jump" data-to="gone">{{L.t(i,'已结束')}}</view></view>
     <view class="blockh" id="pg-up">{{L.t(i,'即将放映')}} <text class="en">UPCOMING · {{upN}}</text></view>

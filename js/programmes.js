@@ -448,6 +448,7 @@ function progPage(pid){
       <div class="pstats pg-stats"><div><b>${films.length}</b><small>部影片</small></div><div><b>${shows.filter(x=>!F[x.id]?.ev).length}</b><small>场放映</small></div><div><b>${new Set(shows.map(x=>x.d)).size}</b><small>个放映日</small></div><div><b>${new Set(shows.map(x=>x.v+x.h)).size}</b><small>个影厅</small></div></div>
       ${p.blurb?`<p class="pg-blurb">${esc(p.blurb)}</p>`:""}
       ${progActsHTML(p)}
+      ${buyDirectHTML(p)}
       ${p.ticketUrl&&progStatus(p)!=="ended"?`<p class="pg-ticketlink"><a class="primary-button" href="${esc(p.ticketUrl)}" target="_blank" rel="noopener">${esc(tr(p.ticketLabel||"购票"))}</a></p>`:""}
       ${eventsHTML(p)}
       ${venuesEntryHTML(p)}
@@ -459,6 +460,20 @@ function progPage(pid){
       <p class="src">场次与排片表自动同步 · 页面打开时每分钟检查更新</p>${films.length?progFilmsHTML(pid,films):`<div class="fd-noshow"><b>片单与场次即将公布</b><span>公布后会第一时间更新到这里。</span></div>`}
     </div></article>`;
 }
+/* 购票直达（2026-12-05）：院线新片专题（catalog 填了 filmTicketShortLink，即本专题影片购票码所属的麻雀映画小程序）显示「购票直达」。
+   网页打不开 #小程序:// 短链，点了弹层说明：复制链接到微信聊天里点开、或微信搜索小程序；专题填了 filmTicketCode（小程序码图片）时一并显示，可长按识别 / 扫码。 */
+function buyDirectHTML(p){if(!p||!p.filmTicketShortLink||progStatus(p)==="ended")return "";return `<p class="pg-ticketlink pg-buy"><button class="primary-button" type="button" data-buy-direct="${esc(p.id)}">${esc(tr(p.filmTicketJumpLabel||"购票直达"))}</button></p>`;}
+let BDO='';
+function bdClose(now){const w=document.getElementById('bd-sheet');BDO='';if(!document.getElementById('ts-sheet')&&!document.getElementById('lg-sheet')&&!document.getElementById('st-sheet'))document.documentElement.classList.remove('ts-lock');if(!w)return;if(now||matchMedia('(prefers-reduced-motion: reduce)').matches){w.remove();return;}w.classList.add('out');setTimeout(()=>w.remove(),180);}
+function bdOpen(pid){const p=PG[pid];if(!p||!p.filmTicketShortLink)return;bdClose(true);BDO=pid;const app=p.filmTicketApp||"麻雀映画",en=LANG==="en";
+  const code=p.filmTicketCode?`<figure class="bd-code"><img src="${esc(p.filmTicketCode)}" alt="${esc(tr(app+"小程序码"))}"><figcaption>${esc(en?"Scan or long-press in WeChat":"微信扫码，或在微信里长按识别")}</figcaption></figure>`:"";
+  document.body.insertAdjacentHTML('beforeend',`<div class="ts-wrap" id="bd-sheet"><div class="ts-backdrop" data-bd="close"></div><section class="ts-sheet" role="dialog" aria-modal="true" aria-labelledby="bd-title"><span class="ts-grab" aria-hidden="true"></span><header class="ts-head"><div><small>BOOK YOUR SEAT · ${esc(tr(p.name))}</small><h3 id="bd-title">${esc(tr(p.filmTicketJumpLabel||"购票直达"))}</h3></div><button type="button" class="ts-x" data-bd="close" aria-label="${en?"Close":"关闭"}">×</button></header><div class="ts-body">${code}<p class="mr-tip" style="margin:0 0 14px">${en?`Tickets are sold in the “<span data-notr>${esc(app)}</span>” WeChat mini program, which a web page can't open directly. Copy the link, send it in any WeChat chat (e.g. File Transfer) and tap it, or search “<span data-notr>${esc(app)}</span>” in WeChat.`:`购票在微信小程序「${esc(app)}」里完成，网页无法直接打开小程序。复制下面的链接，发到任意微信聊天（如文件传输助手）后点开即可；也可以在微信里搜索「${esc(app)}」。`}</p><button type="button" class="primary-button" style="width:100%" data-bd="copy">${en?"Copy mini program link":"复制小程序链接"}</button><p class="mr-tip">${en?"Each film page also has its own ticket code that opens that film directly.":"各影片页也有本片的购票码，识别后直达本片购票。"}</p></div></section></div>`);
+  document.documentElement.classList.add('ts-lock');const x=document.querySelector('#bd-sheet .ts-x');if(x)x.focus({preventScroll:true});}
+document.addEventListener('click',async e=>{const o=e.target.closest('[data-buy-direct]');if(o){e.preventDefault();bdOpen(o.dataset.buyDirect);return;}const b=e.target.closest('[data-bd]');if(!b||!BDO)return;const a=b.dataset.bd,p=PG[BDO];
+  if(a==='close'){bdClose();return;}
+  if(a==='copy'&&p){await copyText(p.filmTicketShortLink);toast(LANG==="en"?'Link copied · paste it in WeChat':'已复制，发到微信聊天里点开');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BDO)bdClose();});
+window.addEventListener('hashchange',()=>{if(BDO)bdClose(true);});
 function about(){
   main.innerHTML = `<section class="view gut about"><h1 class="sec">关于影展</h1>
     <p class="sub">风格万相 · 中外经典影片展</p>
