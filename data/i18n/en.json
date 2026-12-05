@@ -281,7 +281,8 @@
     "购票直达": "Book tickets",
     "已复制购票链接": "Ticket link copied",
     "院线新片：购票直达": "Now Showing: book tickets",
-    "院线新片购票直达": "Now Showing: book tickets"
+    "院线新片购票直达": "Now Showing: book tickets",
+    "动画": "Animation"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -18864,6 +18865,47 @@
       "screeningNotes": {
         "12/10-20:00-hn-xingyue-summer-hall-1": "Post-screening event · Q&A with the filmmakers (subject to change)"
       }
+    },
+    "spider-man-beyond-the-spider-verse": {
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "dir": "Bob Persichetti / Justin K. Thompson",
+      "dirLife": "United States",
+      "release": "North American theatrical release on 18 June 2027. Mainland China date to be announced.",
+      "medium": "IMAX (designed for the 1.43:1 IMAX frame) · other formats to be announced",
+      "writers": [
+        "Phil Lord",
+        "Christopher Miller",
+        "Dave Callaham"
+      ],
+      "cast": [
+        "Shameik Moore",
+        "Hailee Steinfeld",
+        "Brian Tyree Henry",
+        "Lauren Vélez",
+        "Jake Johnson",
+        "Oscar Isaac",
+        "Jason Schwartzman",
+        "Daniel Kaluuya",
+        "Karan Soni",
+        "Mahershala Ali",
+        "Jharrel Jerome",
+        "Nicolas Cage",
+        "John Mulaney",
+        "Kimiko Glenn",
+        "Greta Lee"
+      ],
+      "syn": "The story picks up right after the ending of Across the Spider-Verse. Miles Morales is stranded on Earth-42, a universe where the spider never bit him and another Miles became the masked Prowler alongside his uncle Aaron Davis. With his way home cut off, he is hunted by Miguel O'Hara's Spider Society as an anomaly that must be stopped.\n\nMeanwhile the Spot, now able to tear holes between universes at will, means to destroy Miles's home universe and kill his newly promoted father, Captain Jefferson Davis. The Spider Society calls it a canon event that cannot be changed. Miles refuses to accept that, but first he has to get home, and he no longer knows which of his friends he can trust.",
+      "bio": "Bob Persichetti spent years in animation story departments, on films including Puss in Boots and The Little Prince, before co-directing Spider-Man: Into the Spider-Verse with Peter Ramsey and Rodney Rothman. It won the Academy Award for Best Animated Feature. Justin K. Thompson was production designer on Cloudy with a Chance of Meatballs and Into the Spider-Verse, and shaped the series' moving-comic-book look of halftone dots, offset printing and hand-drawn line. He co-directed Across the Spider-Verse with Joaquim Dos Santos and Kemp Powers.\n\nIn December 2024 Sony confirmed Persichetti and Thompson as directors of the finale: one began Miles's story, the other has guarded the series' visual language throughout.",
+      "st": "The sequel to Into the Spider-Verse was split into two films in 2021 and the parts were retitled Across and Beyond in 2022, with Beyond first dated for 29 March 2024. Work paused so Across could be finished, and the 2023 SAG-AFTRA strike then halted voice recording. Phil Lord and Christopher Miller have said the main reason for the delay was rewriting the back half of the story. Announced at CinemaCon 2025 for 4 June 2027, the film moved to 25 June and then to 18 June, Father's Day weekend, a fitting date for a story about a father and son.\n\nIt is Sony's first animated film released in IMAX and premium large formats. Marketing materials say \"Filmed for IMAX\", the images are designed for the 1.43:1 expanded aspect ratio, and the studio calls it the first animated feature filmed for IMAX. Lord, Miller and Dave Callaham wrote the screenplay. Daniel Pemberton scores the series for a third time, Mike Andrews returns as editor, and Sony Pictures Imageworks handles animation. Miller has said generative AI is not used on the film. In August 2026 about four and a half minutes of unfinished rough-cut footage leaked online, which Miller condemned.\n\nSony unveiled the first posters and a teaser at CCXP in Brazil on 4 December 2026, with the full trailer online on 7 December. This IMAX poster is one of a mirrored pair: Miles in his Spider-Man suit below, and Earth-42's Prowler Miles hanging upside down above. The North American date is set. The Mainland China date and formats await announcement.",
+      "editorial": "Before the film, rewatch the last half hour of Across the Spider-Verse: the streets of Earth-42, the Spider Society's account of canon events and the team Gwen assembles all lead straight into this one. The two Mileses share a face, but one grew up with his father and the other with his uncle. Watch how colour, line and movement keep them apart. If you can see it in IMAX, use the taller 1.43:1 frame: New York's towers, upside-down hangs and long falls are Spider-Man's most vertical kind of action.",
+      "highlights": [
+        "The finale of the Spider-Verse animated trilogy, picking up from the cliffhanger of Across the Spider-Verse.",
+        "Miles meets the Prowler Miles of Earth-42: one face, two lives.",
+        "Sony's first IMAX animated feature, designed for the 1.43:1 expanded frame.",
+        "Co-directed by Into the Spider-Verse's Bob Persichetti and series production designer Justin K. Thompson, with the main voice cast returning."
+      ],
+      "warnings": [],
+      "contentNote": "Based on the published synopsis and teaser materials, the film contains animated superhero fighting, pursuit and threats to a family member's life. It has yet to open, and the official rating, intensity, flashing imagery and sound levels are unverified. The earlier films use fast cutting and dense colour and light effects, so viewers sensitive to light may want to check later information."
     }
   },
   "programmes": {

@@ -3918,6 +3918,17 @@
       "sources": [
         "https://www.wikidata.org/wiki/Q137785342"
       ]
+    },
+    "spider-man-beyond-the-spider-verse": {
+      "cn": "蜘蛛侠：超越宇宙",
+      "ratios": [
+        "1.43:1"
+      ],
+      "checked": "2026-12-05",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spider-Man:_Beyond_the_Spider-Verse",
+        "https://bytewire.news/spider-man-beyond-the-spider-verse-trailer-debuts-at-ccxp-screens-with-re-release-this-weekend/"
+      ]
     }
   },
   "verifiedPartRecords": {

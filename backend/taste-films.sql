@@ -477,6 +477,7 @@ insert into sparrow_taste.films(id) values
 ('small-talk-2026'),
 ('snapshot-2026'),
 ('sometimes-i-imagine-them-all-at-a-party'),
+('spider-man-beyond-the-spider-verse'),
 ('spider-man-brand-new-day'),
 ('spring-in-a-small-town'),
 ('still-standing-still-stuffed-2026'),
