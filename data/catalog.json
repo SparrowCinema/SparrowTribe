@@ -55,6 +55,268 @@
       "filmTicketShortLink": "#小程序://麻雀映画/WUHek33elQaW6FE"
     },
     {
+      "id": "psiff-2027",
+      "name": "2027棕榈泉国际电影节",
+      "sub": "第38届棕榈泉国际电影节",
+      "en": "38TH PALM SPRINGS INTERNATIONAL FILM FESTIVAL",
+      "kind": "影展专题",
+      "period": "2027.01.07 – 01.18",
+      "start": "2027-01-07",
+      "end": "2027-01-18",
+      "city": "棕榈泉",
+      "tz": "America/Los_Angeles",
+      "cover": "programmes/psiff-2027.jpg",
+      "file": "data/programmes/psiff-2027.json",
+      "blurb": "2027年1月7日至18日，美国加州棕榈泉。第38届棕榈泉国际电影节完整收录182部展映影片与全部官方排片，涵盖奥斯卡最佳国际影片选送「冲奥焦点」、当代大师、世界电影当下、新声新视野、美国独立电影与真实故事等官方单元。开幕片《Place to Be》，闭幕片《Frank and Percy》，放映分布于广场剧院、安嫩伯格剧院、ARCO剧院、卡美洛影院、理查兹艺术中心、玛丽·璧克馥影城及兰乔米拉奇帝皇影城七大场地。",
+      "ticketUrl": "https://www.psfilmfest.org/filmfest/attend/tickets",
+      "ticketLabel": "官网购票（psfilmfest.org）",
+      "sections": {
+        "ps27-001": "世界电影当下",
+        "ps27-002": "西语影院（Tu Cine）",
+        "9-temples-to-heaven-2026": "冲奥焦点：最佳国际影片",
+        "ps27-003": "美国独立电影",
+        "ps27-004": "酷儿影院当下",
+        "ps27-005": "冲奥焦点：最佳国际影片",
+        "ps27-006": "世界电影当下",
+        "gr26-076": "世界电影当下",
+        "ps27-007": "冲奥焦点：最佳国际影片",
+        "ps27-008": "音乐纪录片",
+        "ps27-009": "真实故事（纪录片）",
+        "ps27-010": "真实故事（纪录片）",
+        "ps27-011": "西语影院（Tu Cine）",
+        "ps27-012": "特写镜头（Close-Ups）",
+        "ps27-013": "冲奥焦点：最佳国际影片",
+        "ps27-014": "美国独立电影",
+        "ps27-015": "酷儿影院当下",
+        "ps27-016": "午夜暗涌（After Dark）",
+        "ps27-017": "世界电影当下",
+        "ps27-018": "西语影院（Tu Cine）",
+        "ps27-019": "世界电影当下",
+        "ps27-020": "国家焦点",
+        "ps27-021": "国家焦点",
+        "ps27-022": "世界电影当下",
+        "gh63-076": "新声新视野",
+        "gh63-061": "世界电影当下",
+        "gr26-001": "冲奥焦点：最佳国际影片",
+        "ps27-023": "家庭日",
+        "ps27-024": "美国独立电影",
+        "gh63-153": "特别展映",
+        "ps27-025": "真实故事（纪录片）",
+        "ps27-026": "真实故事（纪录片）",
+        "ps27-027": "真实故事（纪录片）",
+        "ps27-028": "世界电影当下",
+        "gr26-075": "新声新视野",
+        "ps27-029": "冲奥焦点：最佳国际影片",
+        "ps27-030": "世界电影当下",
+        "gr26-069": "新声新视野",
+        "ps27-031": "冲奥焦点：最佳国际影片",
+        "ps27-032": "音乐纪录片",
+        "ps27-033": "西语影院（Tu Cine）",
+        "ps27-034": "特写镜头（Close-Ups）",
+        "gh63-079": "冲奥焦点：最佳国际影片",
+        "ps27-035": "真实故事（纪录片）",
+        "ps27-036": "真实故事（纪录片）",
+        "gh63-083": "冲奥焦点：最佳国际影片",
+        "everybody-digs-bill-evans-2026": "世界电影当下",
+        "gr26-025": "冲奥焦点：最佳国际影片",
+        "ps27-037": "午夜暗涌（After Dark）",
+        "gr26-015": "冲奥焦点：最佳国际影片",
+        "gh63-087": "冲奥焦点：最佳国际影片",
+        "gh63-050": "冲奥焦点：最佳国际影片",
+        "ps27-038": "新声新视野",
+        "ps27-039": "冲奥焦点：最佳国际影片",
+        "py26-021": "国家焦点",
+        "four-seasons-in-java-2026": "冲奥焦点：最佳国际影片",
+        "ps27-040": "音乐纪录片",
+        "ps27-041": "世界电影当下",
+        "ps27-042": "闭幕片",
+        "ps27-043": "冲奥焦点：最佳国际影片",
+        "ps27-044": "西语影院（Tu Cine）",
+        "ps27-045": "世界电影当下",
+        "ps27-046": "冲奥焦点：最佳国际影片",
+        "ps27-047": "冲奥焦点：最佳国际影片",
+        "ps27-048": "冲奥焦点：最佳国际影片",
+        "ps27-049": "冲奥焦点：最佳国际影片",
+        "ps27-050": "国家焦点",
+        "hn26-heysel-85": "国家焦点",
+        "ps27-051": "世界电影当下",
+        "ps27-052": "冲奥焦点：最佳国际影片",
+        "ps27-053": "世界电影当下",
+        "ps27-054": "西语影院（Tu Cine）",
+        "ps27-055": "美国独立电影",
+        "ps27-056": "真实故事（纪录片）",
+        "ps27-057": "冲奥焦点：最佳国际影片",
+        "ps27-058": "西语影院（Tu Cine）",
+        "ps27-059": "世界电影当下",
+        "ps27-060": "新声新视野",
+        "gr26-009": "世界电影当下",
+        "ps27-061": "当代大师",
+        "gh63-107": "酷儿影院当下",
+        "ps27-062": "酷儿影院当下",
+        "ps27-063": "入门之窗（Gateway Cinema）",
+        "ps27-064": "冲奥焦点：最佳国际影片",
+        "ps27-065": "新声新视野",
+        "ps27-066": "世界电影当下",
+        "ps27-067": "世界电影当下",
+        "ps27-068": "国家焦点",
+        "ps27-069": "午夜暗涌（After Dark）",
+        "ps27-070": "影人对话（Talking Pictures）",
+        "ps27-071": "特别展映",
+        "ps27-072": "美国独立电影",
+        "ps27-073": "美国独立电影",
+        "ps27-074": "当代大师",
+        "ps27-075": "音乐纪录片",
+        "ps27-076": "本土聚焦",
+        "ps27-077": "世界电影当下",
+        "ps27-078": "真实故事（纪录片）",
+        "ps27-079": "世界电影当下",
+        "ps27-080": "酷儿影院当下",
+        "gr26-038": "国家焦点",
+        "ps27-081": "从书页到银幕",
+        "ps27-082": "新声新视野",
+        "ps27-083": "特写镜头（Close-Ups）",
+        "gr26-057": "冲奥焦点：最佳国际影片",
+        "ps27-084": "冲奥焦点：最佳国际影片",
+        "ps27-085": "冲奥焦点：最佳国际影片",
+        "ps27-086": "真实故事（纪录片）",
+        "ps27-087": "世界电影当下",
+        "ps27-088": "美国独立电影",
+        "ps27-089": "冲奥焦点：最佳国际影片",
+        "ps27-090": "世界电影当下",
+        "ps27-091": "冲奥焦点：最佳国际影片",
+        "ps27-092": "午夜暗涌（After Dark）",
+        "ps27-093": "真实故事（纪录片）",
+        "ps27-094": "真实故事（纪录片）",
+        "ps27-095": "世界电影当下",
+        "once-upon-a-time-in-the-middle-east": "冲奥焦点：最佳国际影片",
+        "gh63-154": "影人对话（Talking Pictures）",
+        "ps27-096": "世界电影当下",
+        "ps27-097": "世界电影当下",
+        "gh63-089": "新声新视野",
+        "ps27-098": "美国独立电影",
+        "ps27-099": "世界电影当下",
+        "parallel-tales": "当代大师",
+        "the-peril-at-pincer-point-2026": "新声新视野",
+        "ps27-100": "特写镜头（Close-Ups）",
+        "ps27-101": "开幕片",
+        "gh63-058": "冲奥焦点：最佳国际影片",
+        "ps27-102": "真实故事（纪录片）",
+        "ps27-103": "音乐纪录片",
+        "ps27-104": "真实故事（纪录片）",
+        "ps27-105": "世界电影当下",
+        "gh63-068": "冲奥焦点：最佳国际影片",
+        "ps27-106": "真实故事（纪录片）",
+        "ps27-107": "特写镜头（Close-Ups）",
+        "ps27-108": "冲奥焦点：最佳国际影片",
+        "ps27-109": "冲奥焦点：最佳国际影片",
+        "ps27-110": "世界电影当下",
+        "ps27-111": "真实故事（纪录片）",
+        "shame-and-money": "冲奥焦点：最佳国际影片",
+        "ps27-112": "家庭日",
+        "ps27-113": "世界电影当下",
+        "ps27-114": "新声新视野",
+        "the-spiral-2026": "冲奥焦点：最佳国际影片",
+        "ps27-115": "冲奥焦点：最佳国际影片",
+        "ps27-116": "冲奥焦点：最佳国际影片",
+        "ps27-117": "家庭日",
+        "ps27-118": "冲奥焦点：最佳国际影片",
+        "ps27-119": "冲奥焦点：最佳国际影片",
+        "ps27-120": "西语影院（Tu Cine）",
+        "ps27-121": "真实故事（纪录片）",
+        "ps27-122": "国家焦点",
+        "ps27-123": "酷儿盛典（Gayla!）",
+        "ps27-124": "冲奥焦点：最佳国际影片",
+        "gr26-074": "当代大师",
+        "ps27-125": "音乐纪录片",
+        "ps27-126": "酷儿影院当下",
+        "ps27-127": "酷儿盛典（Gayla!）",
+        "ps27-128": "冲奥焦点：最佳国际影片",
+        "ps27-129": "冲奥焦点：最佳国际影片",
+        "ps27-130": "美国独立电影",
+        "ps27-131": "世界电影当下",
+        "ps27-132": "世界电影当下",
+        "ps27-133": "当代大师",
+        "ps27-134": "世界电影当下",
+        "ps27-135": "世界电影当下",
+        "ps27-136": "真实故事（纪录片）",
+        "gr26-064": "冲奥焦点：最佳国际影片",
+        "ps27-137": "世界电影当下",
+        "ps27-138": "世界电影当下",
+        "ps27-139": "世界电影当下",
+        "ps27-140": "国家焦点",
+        "ps27-141": "世界电影当下",
+        "ps27-142": "世界电影当下",
+        "ps27-143": "世界电影当下",
+        "gh63-071": "美国独立电影",
+        "ps27-144": "世界电影当下",
+        "ps27-145": "世界电影当下",
+        "ps27-146": "冲奥焦点：最佳国际影片",
+        "ps27-147": "世界电影当下",
+        "ps27-148": "世界电影当下"
+      },
+      "sectionNotes": {
+        "冲奥焦点：最佳国际影片": {
+          "intro": "棕榈泉国际电影节最具代表性的核心单元，集中展映当年角逐奥斯卡最佳国际影片奖的各国官方选送佳作，并由费比西国际影评人评审团评选年度大奖。",
+          "en": "PSIFF's flagship showcase of official national submissions for the Academy Award for Best International Feature Film, juried by FIPRESCI critics."
+        },
+        "当代大师": {
+          "intro": "汇聚当代世界影坛最具影响力的名导新作，呈现成熟作者的全新银幕探索。",
+          "en": "New works from the most acclaimed and influential auteurs working in world cinema today."
+        },
+        "世界电影当下": {
+          "intro": "横跨全球五大洲的当代剧情长片全景展映，捕捉当下最鲜活的社会议题与影像风貌。",
+          "en": "A sweeping global panorama of contemporary narrative cinema from around the world."
+        },
+        "新声新视野": {
+          "intro": "聚焦世界影坛崭露头角的新锐导演及其长片首作与早期代表作，发掘明日之星。",
+          "en": "Highlighting bold debut features and early works from emerging international filmmakers."
+        },
+        "真实故事（纪录片）": {
+          "intro": "精选全球最具洞察力与感染力的非虚构长片，直面历史记忆、艺术人物与当代现实。",
+          "en": "Compelling nonfiction features illuminating history, art, culture, and urgent contemporary issues."
+        },
+        "美国独立电影": {
+          "intro": "聚焦美国本土独立制片的鲜明声音，涵盖圣丹斯等影展备受瞩目的独立佳作。",
+          "en": "Distinctive voices and breakout works from contemporary American independent cinema."
+        }
+      },
+      "eventKinds": [
+        {
+          "id": "panel",
+          "name": "影展论坛与对谈（Beyond the Films）"
+        }
+      ],
+      "events": [
+        {
+          "id": "ca-export",
+          "kind": "panel",
+          "title": "加州最伟大的出口——电影制作的未来",
+          "date": "1/8",
+          "time": "14:00",
+          "venue": "棕榈泉文化中心（卡美洛影院）· Camelot 1",
+          "note": "免费活动 · 活动当日影院票房领票"
+        },
+        {
+          "id": "biff-panel",
+          "kind": "panel",
+          "title": "奥斯卡之路：最佳国际影片入围导演对谈（13:45 / 15:30）",
+          "date": "1/11",
+          "time": "13:45",
+          "venue": "安嫩伯格剧院（棕榈泉艺术博物馆）",
+          "note": "两场连续免费对谈 · 活动当日影院票房领票"
+        },
+        {
+          "id": "dave-karger",
+          "kind": "panel",
+          "title": "50个电影之夜——与戴夫·卡格对话",
+          "date": "1/14",
+          "time": "16:30",
+          "venue": "安嫩伯格剧院（棕榈泉艺术博物馆）",
+          "note": "TCM 主持人戴夫·卡格新书与影史对谈"
+        }
+      ]
+    },
+    {
       "id": "sparrow-tribe-space",
       "name": "麻雀部落电影空间",
       "sub": "线下艺术电影空间",
@@ -3593,6 +3855,238 @@
       ],
       "city": "三亚",
       "addr": "海南省三亚市三美湾中央广播电视总台三亚基地"
+    },
+    {
+      "id": "ps-plaza",
+      "short": "广场剧院",
+      "name": "棕榈泉广场剧院",
+      "brand": "棕榈泉广场剧院",
+      "store": "市中心",
+      "fmt": [],
+      "addr": "128 S Palm Canyon Dr, Palm Springs, CA 92262",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Plaza Theatre 主厅"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.822685,
+        -116.546418
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-annenberg",
+      "short": "安嫩伯格剧院",
+      "name": "安嫩伯格剧院（棕榈泉艺术博物馆）",
+      "brand": "棕榈泉艺术博物馆",
+      "store": "市中心",
+      "fmt": [],
+      "addr": "101 N Museum Dr, Palm Springs, CA 92262",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "Annenberg Theater"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.824299,
+        -116.549709
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-arco",
+      "short": "ARCO剧院",
+      "name": "ARCO剧院（棕榈峡谷剧院）",
+      "brand": "ARCO剧院",
+      "store": "市中心北",
+      "fmt": [],
+      "addr": "538 N Palm Canyon Dr, Palm Springs, CA 92262",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "ARCO Theatre"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.831139,
+        -116.54642
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-camelot",
+      "short": "卡美洛影院",
+      "name": "棕榈泉文化中心（卡美洛影院）",
+      "brand": "棕榈泉文化中心",
+      "store": "Baristo",
+      "fmt": [],
+      "addr": "2300 E Baristo Rd, Palm Springs, CA 92262",
+      "halls": [
+        {
+          "id": "camelot-1",
+          "short": "1厅",
+          "name": "Camelot 1"
+        },
+        {
+          "id": "camelot-2",
+          "short": "2厅",
+          "name": "Camelot 2"
+        },
+        {
+          "id": "camelot-3",
+          "short": "3厅",
+          "name": "Camelot 3"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.820209,
+        -116.521244
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-high-school",
+      "short": "理查兹艺术中心",
+      "name": "理查兹艺术中心（棕榈泉高中）",
+      "brand": "棕榈泉高中",
+      "store": "Ramon Rd",
+      "fmt": [],
+      "addr": "2248 Ramon Rd, Palm Springs, CA 92264",
+      "halls": [
+        {
+          "id": "main",
+          "short": "礼堂",
+          "name": "Richards Center for the Arts"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.816605,
+        -116.52053
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-mary-pickford",
+      "short": "玛丽·璧克馥",
+      "name": "玛丽·璧克馥影城（大教堂城）",
+      "brand": "Mary Pickford is D'Place",
+      "store": "Cathedral City",
+      "fmt": [],
+      "addr": "36850 Pickfair St, Cathedral City, CA 92234",
+      "halls": [
+        {
+          "id": "mp-9",
+          "short": "9厅",
+          "name": "Mary Pickford 9"
+        },
+        {
+          "id": "mp-10",
+          "short": "10厅",
+          "name": "Mary Pickford 10"
+        },
+        {
+          "id": "mp-11-14",
+          "short": "11-14厅",
+          "name": "Mary Pickford 11-14"
+        },
+        {
+          "id": "mp-12-13",
+          "short": "12/13厅",
+          "name": "Mary Pickford 12/13"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.781361,
+        -116.463062
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
+    },
+    {
+      "id": "ps-regal-rancho-mirage",
+      "short": "兰乔米拉奇Regal",
+      "name": "兰乔米拉奇帝皇影城（Regal Rancho Mirage）",
+      "brand": "Regal",
+      "store": "Rancho Mirage",
+      "fmt": [],
+      "addr": "72-777 Dinah Shore Dr, Rancho Mirage, CA 92270",
+      "halls": [
+        {
+          "id": "rrm-9",
+          "short": "9厅",
+          "name": "Regal 9"
+        },
+        {
+          "id": "rrm-10",
+          "short": "10厅",
+          "name": "Regal 10"
+        },
+        {
+          "id": "rrm-11-12",
+          "short": "11/12厅",
+          "name": "Regal 11/12"
+        },
+        {
+          "id": "rrm-13",
+          "short": "13厅",
+          "name": "Regal 13"
+        },
+        {
+          "id": "rrm-14-15",
+          "short": "14/15厅",
+          "name": "Regal 14/15"
+        },
+        {
+          "id": "rrm-16",
+          "short": "16厅",
+          "name": "Regal 16"
+        }
+      ],
+      "city": "棕榈泉",
+      "geo": [
+        33.800117,
+        -116.392429
+      ],
+      "tz": "America/Los_Angeles",
+      "access": [
+        "无障碍座位",
+        "辅助听觉设备"
+      ]
     }
   ],
   "reg": {

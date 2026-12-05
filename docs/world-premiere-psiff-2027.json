@@ -1,0 +1,46 @@
+{
+  "programme": "psiff-2027",
+  "updated": "2026-12-05",
+  "verifiedRecords": {
+    "ps27-035": {
+      "cn": "饮鸩：毒害美国",
+      "en": "Drink: The Poisoning of America",
+      "date": "2027-01-08",
+      "festival": "Palm Springs International Film Festival",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://www.psfilmfest.org/filmfest/film-finder/drink-the-poisoning-of-america"
+      ]
+    },
+    "ps27-045": {
+      "cn": "好时光",
+      "en": "Good Times",
+      "date": "2027-01-09",
+      "festival": "Palm Springs International Film Festival",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://www.psfilmfest.org/filmfest/film-finder/good-times"
+      ]
+    },
+    "ps27-050": {
+      "cn": "初学者心碎指南",
+      "en": "Heartbreak for Beginners",
+      "date": "2027-01-10",
+      "festival": "Palm Springs International Film Festival",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://www.psfilmfest.org/filmfest/film-finder/heartbreak-for-beginners"
+      ]
+    },
+    "ps27-102": {
+      "cn": "亮相：蒂塔·万提斯",
+      "en": "Presenting Dita von Teese",
+      "date": "2027-01-09",
+      "festival": "Palm Springs International Film Festival",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://www.psfilmfest.org/filmfest/film-finder/presenting-dita-von-teese"
+      ]
+    }
+  }
+}
