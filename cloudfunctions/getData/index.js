@@ -214,6 +214,7 @@ async function writeCache(data) {
 // 云函数返回值有大小上限（约 1MB），完整数据（含剧情简介等长文）已超过，所以首屏只返回精简版，
 // 长文字段按 PART 部一段，由小程序用 {part:i} 再逐段取回并合并。
 const HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings', 'worldPremiere', 'aspectRatio', 'writers', 'printSource', 'printSourceEn', 'subtitles', 'dirLife', 'metadataChecked', 'ratingChecked', 'posterDb'];
+const EN_HEAVY = HEAVY.concat(['cast']);
 // 旧版小程序不会再取分段，只认首屏数据：把最常看的剧情简介(syn)、导演介绍(bio)中文部分留在首屏（约 160KB，仍远低于上限），
 // 其余长文只在新版里分段补齐。
 const KEEP_EARLY = ['syn', 'bio'];
@@ -223,12 +224,12 @@ const pick = (o, ks) => { const r = {}; ks.forEach(k => { if (o && o[k] !== unde
 const drop = (o, ks) => { const r = Object.assign({}, o); ks.forEach(k => { delete r[k]; }); return r; };
 function slim(data) {
   const out = Object.assign({}, data, { films: data.films.map(f => drop(f, LEAN_DROP)), lean: true, detailParts: Math.ceil(data.films.length / PART) });
-  if (data.en && data.en.films) { const ef = {}; Object.keys(data.en.films).forEach(id => { ef[id] = drop(data.en.films[id], HEAVY); }); out.en = Object.assign({}, data.en, { films: ef }); }
+  if (data.en && data.en.films) { const ef = {}; Object.keys(data.en.films).forEach(id => { ef[id] = drop(data.en.films[id], EN_HEAVY); }); out.en = Object.assign({}, data.en, { films: ef }); }
   return out;
 }
 function detailPart(data, i, en = true) {
   const d = {}, e = {};
-  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, HEAVY); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, HEAVY); });
+  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, HEAVY); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
   return { ok: true, part: i, d, e };
 }
 // ---- v2（2026-11-18，新版小程序传 {v:2}）：首屏只给进行中 / 即将开始 / 常设专题，且不带任何长文 ----
@@ -248,7 +249,7 @@ const lean = f => { const r = drop(f, HEAVY), fx = festList(f.honors); if (fx.le
 function packOf(data, keep) {
   const shows = data.shows.filter(s => keep(s.p)), used = new Set(shows.map(s => s.id));
   const films = data.films.filter(f => keep(f.prog) || used.has(f.id)).map(lean);
-  const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], HEAVY); });
+  const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], EN_HEAVY); });
   return { films, shows, e };
 }
 function leanV2(data, en) {
@@ -261,7 +262,7 @@ function leanV2(data, en) {
 function filmDetail(data, id, en) {
   const f = (data.films || []).find(x => x.id === id); if (!f) return { ok: false, film: id };
   const x = en && data.en && data.en.films && data.en.films[id];
-  return { ok: true, film: id, d: pick(f, HEAVY), e: x ? pick(x, HEAVY) : null };
+  return { ok: true, film: id, d: pick(f, HEAVY), e: x ? pick(x, EN_HEAVY) : null };
 }
 function progPack(data, id, en) { const pk = packOf(data, p => p === id); return { ok: true, prog: id, films: pk.films, shows: pk.shows, e: en ? pk.e : {} }; }
 const shape = (data, event) => {

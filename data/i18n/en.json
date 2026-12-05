@@ -18927,7 +18927,16 @@
       ],
       "contentNote": "Based on the official synopsis; touches on the aftermath of an aviation tragedy and bereavement. Full screening content and sensory intensity are unverified.",
       "editorial": "Shifting focus from spectacle to aftermath, this restrained ensemble drama traces how strangers offer solace in the wake of the Swissair Flight 111 tragedy.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Kris Holden-Ried",
+        "Natalie Brown",
+        "Ursina Lardi"
+      ],
+      "writers": [
+        "Jennie Allen",
+        "Mauro Mueller"
+      ]
     },
     "ps27-002": {
       "title": "5 More Minutes",
@@ -18949,7 +18958,15 @@
       ],
       "contentNote": "Based on the official synopsis; involves dark humor, marital friction, and moral dilemmas. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Supporting Actor at San Sebastián and the Audience Award at Fantastic Fest, this razor-sharp Spanish dark comedy turns a five-minute time loop into a hilarious crucible for a faltering marriage.",
-      "language": "Spanish"
+      "language": "Spanish",
+      "cast": [
+        "Berto Romero",
+        "Belén Cuesta",
+        "Javier Cámara"
+      ],
+      "writers": [
+        "Berto Romero"
+      ]
     },
     "ps27-003": {
       "title": "The Accompanist",
@@ -18969,7 +18986,15 @@
       ],
       "contentNote": "Based on the official synopsis; deals with accelerating dementia and personal grief. Full screening content and sensory intensity are unverified.",
       "editorial": "Actor Zach Woods makes a tender feature directing debut, pairing Susan Sarandon and Aubrey Plaza in an intimate portrait of unexpected guardianship and healing.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Susan Sarandon",
+        "Everly Carganilla",
+        "Aubrey Plaza"
+      ],
+      "writers": [
+        "Zach Woods"
+      ]
     },
     "ps27-004": {
       "title": "Adam’S Apple",
@@ -18989,7 +19014,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a twenty-year family chronicle with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "Spanning two decades of intimate home movies, this multi-award-winning documentary by mother and son transforms personal archive into a radiant celebration of growing up.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Amy Jenkins",
+        "Adam Sieswerda",
+        "John Sieswerda",
+        "Elias Sieswerda",
+        "Ringo"
+      ],
+      "writers": [
+        "Adam Sieswerda"
+      ]
     },
     "ps27-005": {
       "title": "Adult Supervision",
@@ -19010,7 +19045,15 @@
       ],
       "contentNote": "Based on the official synopsis; a darkly comic thriller involving escalating tension and loss of control. Full screening content and sensory intensity are unverified.",
       "editorial": "Best Picture (Next Wave) winner at Fantastic Fest, author Alex Schulman's feature debut harnesses sharp Nordic satire as three chaperoning fathers lose control on a remote island trip.",
-      "language": "Swedish"
+      "language": "Swedish",
+      "cast": [
+        "Gustaf Skarsgård",
+        "Fares Fares",
+        "Linus Wahlgren"
+      ],
+      "writers": [
+        "Alex Schulman"
+      ]
     },
     "ps27-006": {
       "title": "Agnes & Amir",
@@ -19029,7 +19072,18 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; references fleeing Iran within a warm, uplifting dramedy. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Munich Film Festival Audience Award, this heartwarming true-story dramedy sparks genuine charm between a spirited 101-year-old Berliner and her young Iranian roommate.",
-      "language": "German"
+      "language": "German",
+      "cast": [
+        "Katharina Thalbach",
+        "Bardo Böhlefeld",
+        "Ulrike Kriener",
+        "Noah Saavedra",
+        "Ronald Zehrfeld",
+        "Jannik Schümann"
+      ],
+      "writers": [
+        "Malte Welding"
+      ]
     },
     "ps27-007": {
       "title": "All of a Sudden",
@@ -19049,7 +19103,16 @@
       ],
       "contentNote": "Based on the official synopsis; explores institutional care and mortality. Full screening content and sensory intensity are unverified.",
       "editorial": "Ryusuke Hamaguchi's latest humanist drama earned a shared Cannes Best Actress prize for Virginie Efira and Tao Okamoto, weaving empathy, theater, and mortality into a luminous encounter.",
-      "language": "French / Japanese"
+      "language": "French / Japanese",
+      "cast": [
+        "Virginie Efira",
+        "Tao Okamoto",
+        "Kyōzō Nagatsuka"
+      ],
+      "writers": [
+        "Ryusuke Hamaguchi",
+        "Léa Le Dimna"
+      ]
     },
     "ps27-008": {
       "title": "All the Music in the World",
@@ -19067,7 +19130,21 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; an intimate classical music portrait with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "Featuring Emanuel Ax alongside Yo-Yo Ma, John Williams, and Itzhak Perlman, this joyful three-year portrait captures a beloved pianist reflecting on fifty years at the keyboard.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Emanuel Ax",
+        "Yo-Yo Ma",
+        "John Williams",
+        "Itzhak Perlman",
+        "Leonidas Kavakos",
+        "Esa-Pekka Salonen",
+        "Andris Nelsons",
+        "Alisa Weilerstein",
+        "Rafael Payare"
+      ],
+      "writers": [
+        "Joseph Levy"
+      ]
     },
     "ps27-009": {
       "title": "Amazing Live Sea Monkeys",
@@ -19086,7 +19163,11 @@
       ],
       "contentNote": "Based on the official synopsis; touches on business deception and a legal battle over a legacy brand. Full screening content and sensory intensity are unverified.",
       "editorial": "Blending pop-culture nostalgia with stranger-than-fiction legal drama, this SF DocFest jury winner unpacks the eccentric empire and ongoing battle behind mail-order Sea-Monkeys.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Yolanda Signorelli",
+        "Jeanette LaMothe"
+      ]
     },
     "ps27-010": {
       "title": "Amazomania",
@@ -19108,7 +19189,10 @@
       ],
       "contentNote": "Based on the official synopsis; features archival footage of a perilous 1996 Amazon expedition and interrogates the ethnographic gaze. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the CPH:DOX FIPRESCI Prize, Nathan Grossman's incisive archival documentary flips the script on a 1996 Amazon expedition to question who is really watching whom.",
-      "language": "Portuguese / Korubo / Swedish / English"
+      "language": "Portuguese / Korubo / Swedish / English",
+      "writers": [
+        "Nathan Grossman"
+      ]
     },
     "ps27-011": {
       "title": "American Pachuco: The Legend of Luis Valdez",
@@ -19126,7 +19210,14 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a biographical documentary on Chicano theater and film pioneer Luis Valdez. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Sundance U.S. Documentary Audience Award, this vibrant profile celebrates how Luis Valdez brought Chicano voices from farmworker picket lines to Broadway and Hollywood.",
-      "language": "English / Spanish"
+      "language": "English / Spanish",
+      "cast": [
+        "Luis Valdez",
+        "Edward James Olmos"
+      ],
+      "writers": [
+        "David Alvarado"
+      ]
     },
     "ps27-012": {
       "title": "Angela Allen: The Woman Who Saw Everything",
@@ -19144,7 +19235,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a film-history portrait with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "A treat for cinephiles, this lively portrait lets 97-year-old script supervisor Angela Allen share firsthand memories of working alongside Orson Welles, John Huston, and Marilyn Monroe.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Angela Allen",
+        "Stephen Frears",
+        "Dominic Cooke",
+        "Ann Skinner",
+        "Annie Penn"
+      ],
+      "writers": [
+        "David Thompson"
+      ]
     },
     "ps27-013": {
       "title": "Angh",
@@ -19165,7 +19266,19 @@
       ],
       "contentNote": "Based on the official synopsis; depicts cultural clash and traditional loss in 1960s Nagaland. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Toronto Platform Prize, Theja Rio's luminous feature debut crafts an unforgettable elegy for ancestral heritage in 1960s Nagaland.",
-      "language": "Konyak / English"
+      "language": "Konyak / English",
+      "cast": [
+        "Anglong Konyak",
+        "Sobino Rengma",
+        "Douglas James Henshall",
+        "Genpai Konyak",
+        "Wangton Konyak",
+        "Amah Konyak"
+      ],
+      "writers": [
+        "Theja Rio",
+        "James Davis"
+      ]
     },
     "ps27-014": {
       "title": "Anima",
@@ -19184,7 +19297,18 @@
       ],
       "contentNote": "Based on the official synopsis; explores a near-future digital afterlife and themes of mortality. Full screening content and sensory intensity are unverified.",
       "editorial": "Led by Sydney Chandler and Takehiro Hira, this lyrical indie sci-fi road movie uses the premise of a purchasable digital afterlife to meditate on human connection.",
-      "language": "English / Japanese"
+      "language": "English / Japanese",
+      "cast": [
+        "Sydney Chandler",
+        "Takehiro Hira",
+        "Tom McCarthy",
+        "Lili Taylor",
+        "Maria Dizzia",
+        "Emil Wakim"
+      ],
+      "writers": [
+        "Brian Tetsuro Ivie"
+      ]
     },
     "ps27-015": {
       "title": "Antidiva: The Carole Pope Confessions",
@@ -19202,7 +19326,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a rock music documentary portrait. Full screening language and audiovisual intensity are unverified.",
       "editorial": "Winner of Best Canadian Film at Inside Out, this rollicking music doc celebrates Toronto art-punk pioneer Carole Pope with infectious energy and candid reflections.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Carole Pope",
+        "kd lang",
+        "Rufus Wainwright",
+        "Sebastian Bach"
+      ],
+      "writers": [
+        "Michelle Mama"
+      ]
     },
     "ps27-016": {
       "title": "Anymart",
@@ -19225,7 +19358,17 @@
       ],
       "contentNote": "Based on the official synopsis; features simmering violence and darkly comic tension in a workplace setting. Full screening intensity and graphic content are unverified.",
       "editorial": "Winner of the Berlinale FIPRESCI Prize and Fantasia's Gold Audience Award, this pitch-black Japanese workplace thriller starring Shota Sometani finds creeping dread beneath convenience-store routine.",
-      "language": "Japanese"
+      "language": "Japanese",
+      "cast": [
+        "Shota Sometani",
+        "Erika Karata",
+        "Masahiko Nishimura",
+        "Kuruma",
+        "Tatsuya Nagashima"
+      ],
+      "writers": [
+        "Yusuke Iwasaki"
+      ]
     },
     "ps27-017": {
       "title": "Árru",
@@ -19243,7 +19386,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; centers on Sámi cultural heritage and moral choices. Full screening content and sensory intensity are unverified.",
       "editorial": "Set against sweeping Arctic vistas and haunted by traditional Sámi yoik singing, Elle Sofe Sara's drama examines heritage as both anchor and test.",
-      "language": "Sámi"
+      "language": "Sámi",
+      "cast": [
+        "Sara Marielle Gaup Beaska",
+        "Ayla Nutti",
+        "Simon Issát Marainen",
+        "Mikkel Gaup"
+      ],
+      "writers": [
+        "Johan Fasting",
+        "Elle Sofe Sara"
+      ]
     },
     "ps27-018": {
       "title": "Ashes",
@@ -19262,7 +19415,22 @@
       ],
       "contentNote": "Based on the official synopsis; portrays harsh realities and emotional strain during a family reunion abroad. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Screenplay at the Rome Film Fest, Diego Luna's tender yet unflinching drama follows a young Mexican woman confronting harsh realities after reuniting with her mother in Madrid.",
-      "language": "Spanish"
+      "language": "Spanish",
+      "cast": [
+        "Anna Diaz",
+        "Adriana Paz",
+        "Luisa Huertas",
+        "Guillermo Rios",
+        "Sergio Bautista",
+        "Benny Emmanuel",
+        "Teresa Lozano",
+        "Adriana Jacomé"
+      ],
+      "writers": [
+        "Abia Castillo",
+        "Diego Rabasa",
+        "Diego Luna"
+      ]
     },
     "ps27-019": {
       "title": "The Assassin(S)",
@@ -19283,7 +19451,16 @@
       ],
       "contentNote": "Based on the official synopsis; centers on a real 1974 political assassination, corruption, and censorship. Full screening content and sensory intensity are unverified.",
       "editorial": "Director Hur Jin-ho assembles a powerhouse Korean cast—Yoo Hai-jin, Park Hae-il, and Lee Min-ho—for a taut political thriller rooted in a real 1974 assassination.",
-      "language": "Korean / Japanese"
+      "language": "Korean / Japanese",
+      "cast": [
+        "Yoo Hai-jin",
+        "Park Hae-il",
+        "Lee Min-ho"
+      ],
+      "writers": [
+        "Kwon Ki-jun",
+        "Lee Jimin"
+      ]
     },
     "ps27-020": {
       "title": "The Assignment",
@@ -19305,7 +19482,16 @@
       ],
       "contentNote": "Based on the official synopsis; deals with postwar youth trauma and troubling group power dynamics. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Actor at Tallinn Black Nights, Patrice Toye's exquisitely shot postwar adaptation probes a 13-year-old's perilous longing for approval inside a camp for war-traumatized youth.",
-      "language": "Dutch"
+      "language": "Dutch",
+      "cast": [
+        "Mathisse De Sutter",
+        "Luka Michielsens",
+        "Thibaud Dooms"
+      ],
+      "writers": [
+        "Patrice Toye",
+        "Peter Seynaeve"
+      ]
     },
     "ps27-021": {
       "title": "Attack on Paradise",
@@ -19326,7 +19512,19 @@
       ],
       "contentNote": "Based on the official synopsis; features a police raid and floor-by-floor action combat. Full screening violence level and sensory intensity are unverified.",
       "editorial": "Packing sharp humor into a floor-by-floor siege thriller, this energetic Belgian crowd-pleaser sends an unlikely duo racing through a raided Antwerp housing estate.",
-      "language": "Dutch / Arabic"
+      "language": "Dutch / Arabic",
+      "cast": [
+        "Saïd Boumazoughe",
+        "Clara Cleymans",
+        "Achmed Akkabi",
+        "Jamal Ben Saddik",
+        "Imanuelle Grives"
+      ],
+      "writers": [
+        "Sven Huybrechts",
+        "Saïd Boumazoughe",
+        "Salahdine Ibnou Kacemi"
+      ]
     },
     "ps27-022": {
       "title": "Back in Black",
@@ -19347,7 +19545,16 @@
       ],
       "contentNote": "Based on the official synopsis; a wickedly dark comedy revolving around a funeral home and a grisly scheme. Full screening content and sensory intensity are unverified.",
       "editorial": "Christopher Walken is in peak deadpan form as a struggling small-town mortician in this wickedly funny Canadian dark comedy about reviving the family business.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Christopher Walken",
+        "Jane Curtin",
+        "Ella Ballentine"
+      ],
+      "writers": [
+        "Nick Torokvei",
+        "Ron Murphy"
+      ]
     },
     "ps27-023": {
       "title": "Brave Cat",
@@ -19370,7 +19577,11 @@
       "language": "English",
       "screeningNotes": {
         "1/16-11:00-ps-mary-pickford-mp-11-14": "Free admission · Family Day"
-      }
+      },
+      "writers": [
+        "Gabriel Osorio",
+        "Ángela Díaz"
+      ]
     },
     "ps27-024": {
       "title": "Brian",
@@ -19390,7 +19601,18 @@
       ],
       "contentNote": "Based on the official synopsis; features panic attacks and profane outbursts within a coming-of-age comedy. Full screening language and content intensity are unverified.",
       "editorial": "Winner of Denver's Rare Pearl Award, this sharp teen comedy pairs breakout star Ben Wang with Randall Park and William H. Macy for a hilariously awkward high school campaign.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Ben Wang",
+        "Edi Patterson",
+        "Joshua Colley",
+        "Randall Park",
+        "Natalie Morales",
+        "William H. Macy"
+      ],
+      "writers": [
+        "Mike Scollins"
+      ]
     },
     "ps27-025": {
       "title": "Burgundy",
@@ -19407,7 +19629,19 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; an observational documentary about French wine culture with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "From the makers of The Truffle Hunters, this Hamptons Audience Award winner serves up a sumptuous, droll portrait of Burgundy's eccentric winemakers and sommeliers.",
-      "language": "French"
+      "language": "French",
+      "cast": [
+        "Enzo Ferraroli",
+        "Céleste Kalis",
+        "Eric Goettelmann",
+        "Patrick Maniere",
+        "Guillaume Baroin",
+        "Bertrand Devillard"
+      ],
+      "writers": [
+        "Michael Dweck",
+        "Gregory Kershaw"
+      ]
     },
     "ps27-026": {
       "title": "Carl Sagan: We Are Made of Star Stuff",
@@ -19425,7 +19659,10 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a biographical documentary on Carl Sagan touching on climate change warnings. Full screening content and sensory intensity are unverified.",
       "editorial": "Blending rich archival treasures with candid interviews, Nanette Burstein illuminates both the cosmic wonder and the complex humanity of visionary astronomer Carl Sagan.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Carl Sagan"
+      ]
     },
     "ps27-027": {
       "title": "Cheyenne",
@@ -19464,7 +19701,16 @@
       ],
       "contentNote": "Based on the official synopsis; involves an ailing mother's final wishes within a warm dramedy. Full screening content and sensory intensity are unverified.",
       "editorial": "Warm and quietly liberating, Šimon Holý's Czech dramedy follows a widowed village mail carrier whose quest to honor her mother's last wishes rekindles her own appetite for life.",
-      "language": "Czech"
+      "language": "Czech",
+      "cast": [
+        "Pavla Tomicová",
+        "Jan Cina",
+        "Alexandra Borbély",
+        "Erwan Kepoa Falé"
+      ],
+      "writers": [
+        "Šimon Holý"
+      ]
     },
     "ps27-029": {
       "title": "Citizen Osama",
@@ -19484,7 +19730,10 @@
       ],
       "contentNote": "Based on the official synopsis; documents survival and devastating loss in northern Gaza during conflict. Full screening footage and sensory intensity are unverified.",
       "editorial": "Winner of Best Documentary at El Gouna, this urgent, deeply personal film bears witness to survival and fatherhood amid devastation in northern Gaza.",
-      "language": "Arabic"
+      "language": "Arabic",
+      "writers": [
+        "Ahmed Hassouna"
+      ]
     },
     "ps27-030": {
       "title": "Clarissa",
@@ -19504,7 +19753,22 @@
       ],
       "contentNote": "Based on the official synopsis; examines the lingering effects of war and class divides among friends. Full screening content and sensory intensity are unverified.",
       "editorial": "Transposing Virginia Woolf's Mrs. Dalloway to contemporary Lagos, the Esiri brothers direct Sophie Okonedo, David Oyelowo, and Ayo Edebiri in a magnetic study of class, memory, and aftermath.",
-      "language": "English / Nigerian Pidgin"
+      "language": "English / Nigerian Pidgin",
+      "cast": [
+        "Sophie Okonedo",
+        "David Oyelowo",
+        "India Amarteifio",
+        "Toheeb Jimoh",
+        "Jude Akuwudike",
+        "Danny Sapani",
+        "Fortune Nwafor",
+        "Nikki Amuka-Bird",
+        "Joke Silva",
+        "Ayo Edebiri"
+      ],
+      "writers": [
+        "Chuko Esiri"
+      ]
     },
     "ps27-031": {
       "title": "Coward",
@@ -19526,7 +19790,18 @@
       ],
       "contentNote": "Based on the official synopsis; set on WWI battlefields with themes of imperiled love and crisis. Full screening combat intensity and sensory impact are unverified.",
       "editorial": "Following Girl and Close, Lukas Dhont delivers a searing WWI drama whose two leads shared the Cannes Best Actor award for their portrayal of fragile love under fire.",
-      "language": "French / Dutch"
+      "language": "French / Dutch",
+      "cast": [
+        "Emmanuel Macchia",
+        "Valentin Campagne",
+        "Jef Jacobs",
+        "Willem De Schryver",
+        "Liam Jacqmin"
+      ],
+      "writers": [
+        "Lukas Dhont",
+        "Angelo Tijssens"
+      ]
     },
     "ps27-032": {
       "title": "Darlene Love: I Know Where I’Ve Been",
@@ -19545,7 +19820,25 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a celebratory music documentary with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Toronto People's Choice Documentary Award, this crowd-rousing portrait celebrates R&B powerhouse Darlene Love with electric performances and tributes from Bruce Springsteen and Cher.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Darlene Love",
+        "Bruce Springsteen",
+        "Cher",
+        "Dionne Warwick",
+        "David Letterman",
+        "Steven Van Zandt",
+        "Nancy Sinatra",
+        "Andra Day",
+        "Paul Shaffer",
+        "Lou Adler",
+        "Marc Shaiman",
+        "Robert Smigel",
+        "Jimmy Fallon"
+      ],
+      "writers": [
+        "Barry Avrich"
+      ]
     },
     "ps27-033": {
       "title": "Daughters of the Forest",
@@ -19567,7 +19860,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a nature and science documentary exploring fungi and Indigenous knowledge. Full screening content and sensory intensity are unverified.",
       "editorial": "A festival favorite from SXSW to Vancouver, this luminous Mexican documentary bridges mycology and ancestral ecological wisdom through the hidden networks of forest fungi.",
-      "language": "Spanish / Zapotec / Tlahuica / Mazatec"
+      "language": "Spanish / Zapotec / Tlahuica / Mazatec",
+      "cast": [
+        "Julieta Serafina Amaya",
+        "Elizeete Rairez Carbajal",
+        "Julia Dolores Raymundo"
+      ],
+      "writers": [
+        "Otilia Portillo Padua"
+      ]
     },
     "ps27-034": {
       "title": "Dernsie: The Amazing Life of Bruce Dern",
@@ -19585,7 +19886,18 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a career documentary featuring film clips and interviews. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Documentary at Sitges, this spirited profile gathers Quentin Tarantino, Alexander Payne, and Laura Dern to celebrate counterculture screen icon Bruce Dern.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Bruce Dern",
+        "Laura Dern",
+        "Quentin Tarantino",
+        "Walton Goggins",
+        "Alexander Payne",
+        "Billy Bob Thornton"
+      ],
+      "writers": [
+        "Ben Epstein"
+      ]
     },
     "ps27-035": {
       "title": "Drink: The Poisoning of America",
@@ -19604,7 +19916,15 @@
       ],
       "contentNote": "Based on the official synopsis; investigates alcohol's carcinogenic risks and corporate lobbying. Full screening content and sensory intensity are unverified.",
       "editorial": "Making its World Premiere, this hard-hitting investigative documentary turns to experts and whistleblowers to expose how Big Alcohol obscures cancer risks.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "James Swanwick"
+      ],
+      "writers": [
+        "Frank Ponce",
+        "James Swanwick",
+        "Jessica Rew"
+      ]
     },
     "ps27-036": {
       "title": "Edward Said: Between Worlds",
@@ -19624,7 +19944,10 @@
       ],
       "contentNote": "Based on the official synopsis; chronicles Edward Said's life amid displacement and Middle East politics. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Documentary at BendFilm, Maiken Baird's archival portrait centers Edward Said's own eloquent voice to trace his journey from exile to global public intellectual.",
-      "language": "English / Arabic"
+      "language": "English / Arabic",
+      "cast": [
+        "Edward Said"
+      ]
     },
     "ps27-037": {
       "title": "Family Movie",
@@ -19645,7 +19968,19 @@
       ],
       "contentNote": "Based on the official synopsis; an After Dark slasher send-up involving dead bodies on a farm. Full screening gore and sensory intensity are unverified.",
       "editorial": "Kevin Bacon directs and stars alongside wife Kyra Sedgwick and their kids in a gleefully meta After Dark slasher comedy where a DIY B-movie shoot turns deadly.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Kevin Bacon",
+        "Kyra Sedgwick",
+        "Sosie Bacon",
+        "Travis Bacon",
+        "Jackie Earle Haley",
+        "Scoot McNairy",
+        "John Carroll Lynch"
+      ],
+      "writers": [
+        "Dan Beers"
+      ]
     },
     "ps27-038": {
       "title": "Flesh and Fuel",
@@ -19668,7 +20003,18 @@
       ],
       "contentNote": "Based on the official synopsis; depicts grueling trucking labor alongside a tender romance. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Cannes Queer Palm Discovery Prize and Best Feature at Zurich, Pierre Le Gall's debut finds tender romance amid the grueling realities of European long-haul trucking.",
-      "language": "French / English / Polish"
+      "language": "French / English / Polish",
+      "cast": [
+        "Alexis Manenti",
+        "Julian Świeżewski",
+        "Mohamed Makhtoumi",
+        "Oudesh Rughooputh",
+        "Armindo Alves de Sa"
+      ],
+      "writers": [
+        "Pierre Le Gall",
+        "Camille Perton"
+      ]
     },
     "ps27-039": {
       "title": "A Foggy Tale",
@@ -19690,7 +20036,13 @@
       ],
       "contentNote": "Based on the official synopsis; set in 1953 Taiwan amid political persecution and bereavement. Full screening content and sensory intensity are unverified.",
       "editorial": "Sweeping Best Film and Best Screenplay at both the Golden Horse and Taipei Film Awards, Chen Yu-Hsun's 1953 period drama blends quiet resilience with poignant historical weight.",
-      "language": "Taiwanese / Mandarin"
+      "language": "Taiwanese / Mandarin",
+      "cast": [
+        "Caitlin Fang",
+        "Will Or",
+        "9m88",
+        "Tseng Jing-Hua"
+      ]
     },
     "ps27-040": {
       "title": "Frampton",
@@ -19707,7 +20059,22 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a rock biography documentary with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "Celebrating 50 years of Frampton Comes Alive, this star-studded music doc traces guitar legend Peter Frampton's dizzying highs, setbacks, and enduring love of the stage.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Peter Frampton",
+        "Cameron Crowe",
+        "Alice Cooper",
+        "Kate Hudson",
+        "Roger Daltrey",
+        "Julian Frampton",
+        "Mary Lindes",
+        "Tom Morello",
+        "Nancy Wilson"
+      ],
+      "writers": [
+        "Rob Arthur",
+        "Ralph Chapman"
+      ]
     },
     "ps27-041": {
       "title": "Frank & Louis",
@@ -19727,7 +20094,18 @@
       ],
       "contentNote": "Based on the official synopsis; set inside a prison unit caring for incarcerated men with Alzheimer's and dementia. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of the Locarno Audience Award, Petra Volpe's deeply moving prison drama pairs Kingsley Ben-Adir and Rob Morgan in an unexpected story of caregiving and grace.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Kingsley Ben-Adir",
+        "Rob Morgan",
+        "Indira Varma",
+        "Rosalind Eleazar",
+        "Rene Perez Joglar"
+      ],
+      "writers": [
+        "Petra Volpe",
+        "Esther Bernstorff"
+      ]
     },
     "ps27-042": {
       "title": "Frank and Percy",
@@ -19748,7 +20126,25 @@
       "language": "English",
       "screeningNotes": {
         "1/17-18:30-ps-plaza-main": "Closing Night screening (Reception included) · Post-screening event · Talking Pictures conversation"
-      }
+      },
+      "cast": [
+        "Roger Allam",
+        "Ian McKellen",
+        "Stephen Fry",
+        "Jessica Gunning",
+        "Sheila Hancock",
+        "Ncuti Gatwa",
+        "Hugh Skinner",
+        "Joanna Lumley",
+        "Siân Phillips",
+        "Rob Brydon",
+        "Peter Davison",
+        "Gary Wilmot",
+        "Derek Jacobi"
+      ],
+      "writers": [
+        "Martin Sherman"
+      ]
     },
     "ps27-043": {
       "title": "Furies",
@@ -19769,7 +20165,17 @@
       ],
       "contentNote": "Based on the official synopsis; a heist thriller set amid Lebanon's banking collapse and corruption. Full screening violence and sensory intensity are unverified.",
       "editorial": "Executive produced by George Clooney, this electrifying Lebanese heist thriller channels real-world financial fury into two fierce sisters' bid to reclaim their frozen savings.",
-      "language": "Arabic"
+      "language": "Arabic",
+      "cast": [
+        "Maria Nakouzi",
+        "Rym Mroue",
+        "Issam Bou Khaled",
+        "Hasan Akil"
+      ],
+      "writers": [
+        "Rami Kodeih",
+        "Nora Mariana"
+      ]
     },
     "ps27-044": {
       "title": "The Garden We Dreamed",
@@ -19791,7 +20197,17 @@
       ],
       "contentNote": "Based on the official synopsis; involves illegal logging, violence, and survival struggles. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of top prizes at Seattle and Málaga, Joaquín del Paso's visually arresting drama contrasts migrating monarch butterflies with a Haitian family's perilous bid for stability in Mexico.",
-      "language": "Spanish / Haitian Creole"
+      "language": "Spanish / Haitian Creole",
+      "cast": [
+        "Néhémie Bastien",
+        "Faustin Pierre",
+        "Kimaëlle Holly Preville",
+        "Rut Aicha Pierre Nelson",
+        "Carlos Esquivel"
+      ],
+      "writers": [
+        "Joaquín del Paso"
+      ]
     },
     "ps27-045": {
       "title": "Good Times",
@@ -19811,7 +20227,19 @@
       ],
       "contentNote": "Based on the official synopsis; a warm romantic comedy involving an unexpected spark among longtime couples. Full screening content and sensory intensity are unverified.",
       "editorial": "Making its World Premiere, Pamela Tola's breezy Finnish-Estonian dramedy finds unexpected summer romance and sharp laughs among three longtime couples in their sixties.",
-      "language": "Finnish"
+      "language": "Finnish",
+      "cast": [
+        "Jonna Järnefelt",
+        "Taneli Mäkelä",
+        "Irina Pulkka",
+        "Antti Virmavirta",
+        "Tommi Eronen",
+        "Milka Ahlroth"
+      ],
+      "writers": [
+        "Katja Kallio",
+        "Aleksi Bardy"
+      ]
     },
     "ps27-046": {
       "title": "The Ground Beneath Our Feet",
@@ -19850,7 +20278,17 @@
       ],
       "contentNote": "Based on the official synopsis; adapts Knut Hamsun's novel about early 20th-century farming hardships in Norway. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Actress and Best Cinematography at San Sebastián, Hans Petter Moland's richly textured adaptation brings Nobel laureate Knut Hamsun's frontier classic vividly to life.",
-      "language": "Norwegian"
+      "language": "Norwegian",
+      "cast": [
+        "Herbert Nordrum",
+        "Asta Kamma August",
+        "Gard B Eidsvold",
+        "Anders Baasmo"
+      ],
+      "writers": [
+        "Hans Petter Moland",
+        "Gard B. Eidsvold"
+      ]
     },
     "ps27-048": {
       "title": "Gugu’S World",
@@ -19873,7 +20311,17 @@
       ],
       "contentNote": "Based on the official synopsis; deals with a grandmother's declining health, grief, and social prejudice. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of both the Crystal Bear and Grand Prix in Berlin's Generation Kplus, this vibrant Brazilian coming-of-age drama celebrates self-expression and a boy's fierce bond with his grandmother.",
-      "language": "Portuguese"
+      "language": "Portuguese",
+      "cast": [
+        "Yuri Gomes",
+        "Teca Pereira",
+        "Lázaro Ramos",
+        "Carlos Francisco",
+        "Georgina Castro"
+      ],
+      "writers": [
+        "André Araújo"
+      ]
     },
     "ps27-049": {
       "title": "Guria",
@@ -19894,7 +20342,17 @@
       ],
       "contentNote": "Based on the official synopsis; set amid 1990s post-Soviet hardships with wry humor and traditional folk song. Full screening content and sensory intensity are unverified.",
       "editorial": "Winner of Best Film at the Asia Pacific Screen Awards, Levan Koguashvili's droll 1990s Georgian dramedy pairs a widower's search for love with the region's celebrated polyphonic singing.",
-      "language": "Georgian"
+      "language": "Georgian",
+      "cast": [
+        "Kakhaber Tcholadze",
+        "Natia Nikolaishvili",
+        "Vamekh Jangidze"
+      ],
+      "writers": [
+        "Boris Frumin",
+        "Giorgi Kekelidze",
+        "Levan Koguashvili"
+      ]
     },
     "ps27-050": {
       "title": "Heartbreak for Beginners",
@@ -19912,7 +20370,19 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis; a zesty, humorous coming-of-age romance with no severe content triggers indicated. Full screening content and sensory intensity are unverified.",
       "editorial": "Making its World Premiere, the creative team behind North Sea, Texas returns with a zesty, laugh-out-loud coming-of-age tale of high school yearning.",
-      "language": "Dutch"
+      "language": "Dutch",
+      "cast": [
+        "Jef Hellemans",
+        "Mil Sinaeve",
+        "Eva Van der Gucht",
+        "Ruth  Becquart",
+        "Luk Wyns",
+        "Robrecht Vanden Thoren"
+      ],
+      "writers": [
+        "Bavo Defurne",
+        "Yves Verbraeken"
+      ]
     },
     "ps27-051": {
       "title": "His Weakest Creatures",
@@ -19930,7 +20400,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this dark comedy involves financial strain and moral dilemmas; full screening and sensory intensity remain unverified.",
       "editorial": "Drawing on an absurd true story at Cairo's historic Giza Zoo, this North American premiere uses sharp dark humor to probe an ordinary man's moral tightrope amid institutional decay.",
-      "language": "Arabic / English"
+      "language": "Arabic / English",
+      "cast": [
+        "Ahmed Helmy",
+        "Hend Sabry"
+      ],
+      "writers": [
+        "Omar Hilal",
+        "Ahmed Hilal"
+      ]
     },
     "ps27-052": {
       "title": "Hold Onto Me",
@@ -19950,7 +20428,14 @@
       ],
       "contentNote": "Based on the official synopsis, this drama involves estranged family dynamics and parental conflict; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Sundance World Cinema Dramatic Audience Award, this sun-drenched coastal drama delicately captures the fragile emotional bond between a young girl and her reckless father.",
-      "language": "Greek"
+      "language": "Greek",
+      "cast": [
+        "Christos Passalis",
+        "Maria Petrova"
+      ],
+      "writers": [
+        "Myrsini Aristidou"
+      ]
     },
     "ps27-053": {
       "title": "Holy Cannoli",
@@ -19968,7 +20453,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this lighthearted Italian romantic comedy deals with feigned faith and romance; full screening and sensory intensity remain unverified.",
       "editorial": "Italian satirist Pif directs and stars in this charming Sicilian rom-com that blends pastry-shop romance with witty observations on love and belief.",
-      "language": "Italian"
+      "language": "Italian",
+      "cast": [
+        "Pif",
+        "Giusy Buscemi",
+        "Carlos Hipólito"
+      ],
+      "writers": [
+        "Pif"
+      ]
     },
     "ps27-054": {
       "title": "Hombre Al Agua",
@@ -19988,7 +20481,22 @@
       ],
       "contentNote": "Based on the official synopsis, the film features family intrigue and manipulative power games; full screening and sensory intensity remain unverified.",
       "editorial": "Gael García Bernal directs and leads a star-studded Latin American ensemble in an offbeat, unpredictable satire of wealth, power, and control.",
-      "language": "Spanish"
+      "language": "Spanish",
+      "cast": [
+        "Gael García Bernal",
+        "Esmeralda Pimentel",
+        "Débora Nascimento",
+        "Natalia Oreiro",
+        "Jorge Salinas",
+        "Anna Díaz",
+        "Ezequiel Díaz",
+        "Manuel García Rulfo",
+        "Ricky Martin"
+      ],
+      "writers": [
+        "Gael García Bernal",
+        "Mariano Pensotti"
+      ]
     },
     "ps27-055": {
       "title": "Hot Water",
@@ -20011,7 +20519,15 @@
       ],
       "contentNote": "Based on the official synopsis, this road-trip comedy centers on parent-teen conflict and family stress; full screening and sensory intensity remain unverified.",
       "editorial": "A crowd-pleasing festival favorite across the U.S. indie circuit, this sharp feature debut turns a fraught mother-son road trip into an irresistibly funny and heartfelt portrait of family.",
-      "language": "English / Arabic / French"
+      "language": "English / Arabic / French",
+      "cast": [
+        "Lubna Azabal",
+        "Daniel Zolghadri",
+        "Dale Dickey"
+      ],
+      "writers": [
+        "Ramzi Bashour"
+      ]
     },
     "ps27-056": {
       "title": "House of Criticism",
@@ -20028,7 +20544,11 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is an affectionate documentary portrait of two art critics; full screening and sensory intensity remain unverified.",
       "editorial": "An intimate, witty portrait of New York's most celebrated art-critic couple, celebrating both decades of fearless criticism and a deeply devoted partnership.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Jerry Saltz",
+        "Roberta Smith"
+      ]
     },
     "ps27-057": {
       "title": "How to Divorce During the War",
@@ -20051,7 +20571,17 @@
       ],
       "contentNote": "Based on the official synopsis, the drama is set against the 2022 invasion of Ukraine and a refugee crisis alongside marital separation; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Sundance World Cinema Dramatic Directing Award, this incisive Lithuanian drama collides an intimate divorce with the shockwaves of war and displacement.",
-      "language": "Lithuanian / Ukrainian / Russian / English"
+      "language": "Lithuanian / Ukrainian / Russian / English",
+      "cast": [
+        "Žygimantė Elena Jakštaitė",
+        "Marius Repšys",
+        "Amelija Adomaityt",
+        "Indrė Patkauskaitė",
+        "Gintarė Parulytė"
+      ],
+      "writers": [
+        "Andrius Blaževičius"
+      ]
     },
     "ps27-058": {
       "title": "The Hummingbird Paints Fragrant Songs",
@@ -20068,7 +20598,14 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this documentary profiles an Indigenous Amazonian artist's creative journey; full screening and sensory intensity remain unverified.",
       "editorial": "Following Shipibo artist Sara Flores from the Peruvian Amazon to international galleries in her 70s, this luminous documentary bridges ancestral vision and contemporary art.",
-      "language": "Spanish / English / Shipibo"
+      "language": "Spanish / English / Shipibo",
+      "cast": [
+        "Sara Flores"
+      ],
+      "writers": [
+        "Èlia Gasull Balada",
+        "Matteo Norzi"
+      ]
     },
     "ps27-059": {
       "title": "I Is Another",
@@ -20088,7 +20625,14 @@
       ],
       "contentNote": "Based on the official synopsis, this psychological thriller deals with Nazi concentration camp history and tense interrogation; full screening and sensory intensity remain unverified.",
       "editorial": "Claes Bang and Valerie Pachner spar in a sleek historical psychological thriller that probes vanity, complicity, and the contested myth of a self-proclaimed wartime savior.",
-      "language": "German"
+      "language": "German",
+      "cast": [
+        "Claes Bang",
+        "Valerie Pachner"
+      ],
+      "writers": [
+        "Felix Randau"
+      ]
     },
     "ps27-060": {
       "title": "I Matter",
@@ -20107,7 +20651,18 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this autobiographical coming-of-age drama is set in an orphanage; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Venice Spotlight Audience Award, Alina Șerban's heartfelt autobiographical feature debut radiates warmth, resilience, and hard-won joy.",
-      "language": "Romanian / Romani"
+      "language": "Romanian / Romani",
+      "cast": [
+        "Denisa Farcaș",
+        "Sorin Mihai",
+        "Angelina Pavel",
+        "Vanessa Dancea",
+        "Raisa Mihai",
+        "Alexandru Stancu"
+      ],
+      "writers": [
+        "Alina Șerban"
+      ]
     },
     "ps27-061": {
       "title": "It Will Happen Tonight",
@@ -20124,7 +20679,20 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is a decades-spanning romantic melodrama; full screening and sensory intensity remain unverified.",
       "editorial": "Palme d'Or winner Nanni Moretti pairs Louis Garrel and Jasmine Trinca in a sweeping, decades-spanning melodrama celebrating grand romantic passion.",
-      "language": "Italian"
+      "language": "Italian",
+      "cast": [
+        "Louis Garrel",
+        "Jasmine Trinca",
+        "Angela Finocchiaro",
+        "Elena Lietti",
+        "Antonio De Matteo"
+      ],
+      "writers": [
+        "Francesca Marciano",
+        "Nanni Moretti",
+        "Federica Pontremoli",
+        "Valia Santella"
+      ]
     },
     "ps27-062": {
       "title": "Jaripeo",
@@ -20144,7 +20712,11 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this hybrid documentary explores rodeo culture and queer desire in Michoacán; full screening and sensory intensity remain unverified.",
       "editorial": "A multi-award-winning hybrid documentary that uncovers a vibrant queer subculture pulsing beneath the spectacle and machismo of Michoacán's traditional rodeos.",
-      "language": "Spanish"
+      "language": "Spanish",
+      "writers": [
+        "Efraín Mojica",
+        "Rebecca Zweig"
+      ]
     },
     "ps27-063": {
       "title": "Jules and Jim",
@@ -20161,7 +20733,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is a classic 1962 French New Wave romantic drama presented by film scholar Kristin Thompson; full screening and sensory intensity remain unverified.",
       "editorial": "François Truffaut's effervescent French New Wave landmark returns to the big screen with an introduction by renowned film scholar Kristin Thompson.",
-      "language": "French / German"
+      "language": "French / German",
+      "cast": [
+        "Jeanne Moreau",
+        "Oskar Werner",
+        "Henri Serre",
+        "Marie Dubois"
+      ],
+      "writers": [
+        "François Truffaut",
+        "Jean Gruault"
+      ]
     },
     "ps27-064": {
       "title": "La Bola Negra",
@@ -20188,7 +20770,19 @@
       "screeningNotes": {
         "1/7-13:15-ps-plaza-main": "Post-screening event · Talking Pictures conversation",
         "1/11-09:00-ps-plaza-main": "Post-screening event · Talking Pictures conversation"
-      }
+      },
+      "cast": [
+        "Guitarricadelafuente",
+        "Miguel Bernardeau",
+        "Carlos González",
+        "Penélope Cruz",
+        "Glenn Close"
+      ],
+      "writers": [
+        "Javier Ambrossi",
+        "Javier Calvo",
+        "Alberto Conejero"
+      ]
     },
     "ps27-065": {
       "title": "La Gradiva",
@@ -20217,7 +20811,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is an atmospheric adolescent coming-of-age ensemble drama; full screening and sensory intensity remain unverified.",
       "editorial": "Cannes Critics' Week Grand Prize winner and a breakout festival sensation worldwide, Marine Atlan's assured feature debut turns a school trip to Pompeii into an unforgettable portrait of youth.",
-      "language": "French"
+      "language": "French",
+      "cast": [
+        "Colas Quignard",
+        "Mitia Capellier-Audat",
+        "Suzanne Gerin",
+        "Antonia Buresi"
+      ],
+      "writers": [
+        "Marine Atlan",
+        "Anne Brouillet"
+      ]
     },
     "ps27-066": {
       "title": "Lapland War",
@@ -20257,7 +20861,18 @@
       ],
       "contentNote": "Based on the official synopsis, this drama confronts a vacationing family with the harsh realities of a refugee crisis; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of Best Nordic Film at Göteborg, Maria Sødahl's razor-sharp drama holds an unforgiving mirror up to European privilege when a family holiday collides with a refugee crisis.",
-      "language": "Danish / English"
+      "language": "Danish / English",
+      "cast": [
+        "Danica Ćurčić",
+        "Esben Smed",
+        "Aziz Capkurt",
+        "Claes Ljungmark"
+      ],
+      "writers": [
+        "Eske Troelstrup",
+        "Therese Hasman",
+        "Maria Sødahl"
+      ]
     },
     "ps27-068": {
       "title": "Le Faux Soir",
@@ -20277,7 +20892,20 @@
       ],
       "contentNote": "Based on the official synopsis, this historical drama is set during the Nazi occupation and follows underground resistance; full screening and sensory intensity remain unverified.",
       "editorial": "Bullhead director Michaël R. Roskam recounts an audacious true act of Belgian wartime satire with the bold, crowd-pleasing verve of Inglourious Basterds.",
-      "language": "French"
+      "language": "French",
+      "cast": [
+        "Arieh Worthalter",
+        "Mélanie Thierry",
+        "Karim Leklou",
+        "Mara Taquin",
+        "Bouli Lanners",
+        "Julien Frison",
+        "François Damiens"
+      ],
+      "writers": [
+        "Michaël R. Roskam",
+        "Bernard Falaise"
+      ]
     },
     "ps27-069": {
       "title": "The Leader",
@@ -20298,7 +20926,17 @@
       ],
       "contentNote": "Based on the official synopsis, this chilling psychological thriller dramatizes the 1997 Heaven's Gate cult; full screening and sensory intensity remain unverified.",
       "editorial": "Anchored by eerie, awards-worthy turns from Vera Farmiga, Tim Blake Nelson, and a revelatory Jim Parsons, this unnerving thriller dissects the infamous Heaven's Gate cult.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Tim Blake Nelson",
+        "Vera Farmiga",
+        "Jim Pasons",
+        "Simon Rex",
+        "Grace Caroline Currey"
+      ],
+      "writers": [
+        "Michael J. Gallagher"
+      ]
     },
     "ps27-070": {
       "title": "The Liberation",
@@ -20322,7 +20960,18 @@
       "screeningNotes": {
         "1/11-17:30-ps-annenberg-main": "Post-screening event · Talking Pictures conversation",
         "1/16-12:00-ps-high-school-main": "Post-screening event · Talking Pictures conversation"
-      }
+      },
+      "cast": [
+        "Carrie Coon",
+        "Lily James",
+        "Bella Ramsey",
+        "Odessa Young",
+        "Tracy Letts"
+      ],
+      "writers": [
+        "Guy Nattiv",
+        "Noa Berman Herzberg"
+      ]
     },
     "ps27-071": {
       "title": "The Life and Deaths of Wilson Shedd",
@@ -20342,7 +20991,18 @@
       ],
       "contentNote": "Based on the official synopsis, the film involves an abusive marriage, maximum-security incarceration, and themes of retribution; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Rome Film Festival Jury Grand Prix, Tim Blake Nelson's gripping drama stars Amanda Seyfried and Scoot McNairy in a morally charged exploration of empathy and retribution.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Amanda Seyfried",
+        "Scoot McNairy",
+        "Missi Pyle",
+        "Wunmi Mosaku",
+        "William Jackson Harper",
+        "Tim Blake Nelson"
+      ],
+      "writers": [
+        "Tim Blake Nelson"
+      ]
     },
     "ps27-072": {
       "title": "Liz Here Now",
@@ -20362,7 +21022,17 @@
       ],
       "contentNote": "Based on the official synopsis, this true-story drama addresses domestic abuse and systemic brutality; full screening and sensory intensity remain unverified.",
       "editorial": "Aunjanue Ellis-Taylor commands the screen in a searing true story of moral courage set in 1960s Oakland, exposing the human cost of a broken system.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Aunjanue Ellis-Taylor",
+        "Rachelle LeFevre",
+        "Patrick Walker"
+      ],
+      "writers": [
+        "Grant Nieporte",
+        "Caleb Brown",
+        "Sterling Macer"
+      ]
     },
     "ps27-073": {
       "title": "The Long Haul",
@@ -20381,7 +21051,18 @@
       ],
       "contentNote": "Based on the official synopsis, this character drama centers on a parole board letter and reckoning with the past; full screening and sensory intensity remain unverified.",
       "editorial": "Beloved character actor Margo Martindale gets a well-deserved starring showcase in this grounded, deeply felt portrait of a veteran trucker confronting her past.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Margo Martindale",
+        "Cole Sprouse",
+        "Stephen Root",
+        "Yalitza Aparicio",
+        "Jefferson White",
+        "Wes Studi"
+      ],
+      "writers": [
+        "David Drake"
+      ]
     },
     "ps27-074": {
       "title": "A Long Winter",
@@ -20400,7 +21081,20 @@
       ],
       "contentNote": "Based on the official synopsis, this family mystery explores emotional repression and father-son tension; full screening and sensory intensity remain unverified.",
       "editorial": "Andrew Haigh follows All of Us Strangers with a brooding, beautifully cast Rocky Mountain family mystery exploring mid-century American repression.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Fred Hechinger",
+        "Ebon Moss-Bachrach",
+        "Caitríona Balfe",
+        "Kit Connor",
+        "D'Pharaoh Woon-A-Tai",
+        "David Furr",
+        "Manuel Garcia-Rulfo",
+        "Martin Freeman"
+      ],
+      "writers": [
+        "Andrew Haigh"
+      ]
     },
     "ps27-075": {
       "title": "Los Lobos: Native Sons",
@@ -20421,7 +21115,18 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is an archival music documentary celebrating Los Lobos; full screening and sensory intensity remain unverified.",
       "editorial": "A joyous, multi-award-winning music documentary tracing five decades of Chicano rock icons Los Lobos through rich archival footage and enduring brotherhood.",
-      "language": "English / Spanish"
+      "language": "English / Spanish",
+      "cast": [
+        "Steve Berlin",
+        "David Hidalgo",
+        "Conrad Lozano",
+        "Louie Perez",
+        "Cesar Rosas"
+      ],
+      "writers": [
+        "Doug Blush",
+        "Piero F. Giunti"
+      ]
     },
     "ps27-076": {
       "title": "Love - Love",
@@ -20440,7 +21145,19 @@
       ],
       "contentNote": "Based on the official synopsis, this bittersweet road-trip drama involves caregiving strain and an estranged father; full screening and sensory intensity remain unverified.",
       "editorial": "Set right in the Coachella Valley, this tender, bittersweet feature debut pairs Haley Joel Osment and Beck Bennett on a wry search for an absent ex-tennis-pro father.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Haley Joel Osment",
+        "Beck Bennett",
+        "Chris Elliott",
+        "Penelope Ann Miller",
+        "Loan Chabanol",
+        "Abby Elliott",
+        "Lucas Near-Verbrugghe"
+      ],
+      "writers": [
+        "Bill Kennedy"
+      ]
     },
     "ps27-077": {
       "title": "Love, After All",
@@ -20459,7 +21176,17 @@
       ],
       "contentNote": "Based on the official synopsis, this drama examines long-buried marital regrets and family tensions; full screening and sensory intensity remain unverified.",
       "editorial": "German master Andreas Dresen returns with a perceptive North American premiere probing forty years of marriage, unspoken regrets, and late-life reinvention.",
-      "language": "German"
+      "language": "German",
+      "cast": [
+        "Joachim Król",
+        "Dagmar Manzel",
+        "Anna von Seld",
+        "Liane Düsterhöft"
+      ],
+      "writers": [
+        "Laila Stieler",
+        "Andreas Dresen"
+      ]
     },
     "ps27-078": {
       "title": "Low Lies the Land",
@@ -20492,7 +21219,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this psychologically nuanced drama explores class, gender, and power dynamics; full screening and sensory intensity remain unverified.",
       "editorial": "A razor-sharp French psychological drama that turns the gilded confinement of a sheikh's mistress and her working-class assistant into a riveting study of class and power.",
-      "language": "French / Arabic"
+      "language": "French / Arabic",
+      "cast": [
+        "Malou Khebizi",
+        "Soundos Mosbah",
+        "Ziad Bakri",
+        "Kassem Al Khoja"
+      ],
+      "writers": [
+        "Hélène Rosselet-Ruiz",
+        "Pauline Guéna"
+      ]
     },
     "ps27-080": {
       "title": "Madfabulous",
@@ -20509,7 +21246,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is a flamboyant, irreverent Victorian-era period comedy; full screening and sensory intensity remain unverified.",
       "editorial": "Callum Scott Howells and Rupert Everett dazzle in a wickedly flamboyant period romp that turns stuffy Victorian-era costume drama gloriously upside down.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Callum Scott Howells",
+        "Ruby Stokes",
+        "Rupert Everett",
+        "Tom Rhys Harries"
+      ],
+      "writers": [
+        "Lisa Baker"
+      ]
     },
     "ps27-081": {
       "title": "Margo's Got Money Troubles",
@@ -20526,7 +21272,12 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this is a special TV episode screening about young motherhood and financial hardship; full screening and sensory intensity remain unverified.",
       "editorial": "Elle Fanning, Michelle Pfeiffer, and Nick Offerman headline this special Apple TV preview adapted from Rufi Thorpe's bestseller, complete with an in-person adaptation talk.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Elle Fanning",
+        "Nick Offerman",
+        "Michelle Pfeiffer"
+      ]
     },
     "ps27-082": {
       "title": "Marie Madeleine",
@@ -20546,7 +21297,16 @@
       ],
       "contentNote": "Based on the official synopsis, this drama involves sex work, moral repression, and social conflict; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the New Directors Competition in Chicago after premiering at Cannes, Gessica Généus's vibrant, deeply felt drama illuminates the fierce space between repression and liberation.",
-      "language": "Haitian / French"
+      "language": "Haitian / French",
+      "cast": [
+        "Gessica Généus",
+        "Béonard Monteau",
+        "Edouard Baptiste",
+        "Mélissa Mildort"
+      ],
+      "writers": [
+        "Gessica Généus"
+      ]
     },
     "ps27-083": {
       "title": "Maverick: The Epic Adventures of David Lean",
@@ -20563,7 +21323,24 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this biographical documentary profiles filmmaker David Lean with archival clips and interviews; full screening and sensory intensity remain unverified.",
       "editorial": "Narrated by Cate Blanchett and featuring reflections from Coppola, Spielberg, and modern auteurs, this definitive documentary captures the uncompromising grandeur of David Lean.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Kenneth Brannagh",
+        "Cate Blanchett",
+        "Wes Anderson",
+        "Autumn Durald Arkapaw",
+        "Brady Corbet",
+        "Francis Ford Coppola",
+        "Alfonso Cuarón",
+        "Nia DaCosta",
+        "Paul Greengrass",
+        "Celine Song",
+        "Steven Soderbergh",
+        "Joe Wright"
+      ],
+      "writers": [
+        "Barnaby Thompson"
+      ]
     },
     "ps27-084": {
       "title": "Midday Meal",
@@ -20581,7 +21358,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this moving humanist drama depicts rural poverty and efforts to keep a school open; full screening and sensory intensity remain unverified.",
       "editorial": "Busan's Best Film winner sees Children of Heaven director Majid Majidi return to his most moving humanist form in a tender story of a rural teacher fighting for his students.",
-      "language": "Persian"
+      "language": "Persian",
+      "cast": [
+        "Heybatmorad Damani",
+        "Rahim Bakhsh Pira",
+        "Mohammad Rahimi"
+      ],
+      "writers": [
+        "Hooman Behmanesh",
+        "Majid Majidi"
+      ]
     },
     "ps27-085": {
       "title": "Minotaur",
@@ -20602,7 +21388,18 @@
       ],
       "contentNote": "Based on the official synopsis, this drama deals with wartime conscription quotas in 2022 Russia and marital suspicion; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Cannes Grand Prix and Best Soundtrack, Andrey Zvyagintsev's towering return dissects moral complicity and private suspicion under the shadow of war.",
-      "language": "Russian"
+      "language": "Russian",
+      "cast": [
+        "Dmitriy Mazurov",
+        "Iris Lebedeva",
+        "Boris Kudrin",
+        "Yuriy Zavalnyouk",
+        "Varvara Shmykova"
+      ],
+      "writers": [
+        "Simon Lyashenko",
+        "Andrey Zvyagintsev"
+      ]
     },
     "ps27-086": {
       "title": "Mitani-The Mariage of Sushi",
@@ -20619,7 +21416,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this serene culinary documentary profiles Tokyo sushi master Yasuhiko Mitani; full screening and sensory intensity remain unverified.",
       "editorial": "Step inside Tokyo's elusive six-seat sushi sanctuary with a four-year waitlist in a meditative North American premiere celebrating craft, wine pairing, and reverence for nature.",
-      "language": "Japanese"
+      "language": "Japanese",
+      "cast": [
+        "Yasuhiko Mitani"
+      ],
+      "writers": [
+        "Tomohiro Ishii",
+        "Hiroki Nakasone",
+        "Keita Ideno"
+      ]
     },
     "ps27-087": {
       "title": "Moonglow",
@@ -20638,7 +21443,15 @@
       ],
       "contentNote": "Based on the official synopsis, this neo-noir romance involves a heist and institutional corruption; full screening and sensory intensity remain unverified.",
       "editorial": "Isabel Sandoval directs and stars in a sultry 1979 Manila neo-noir romance where a disillusioned detective investigates her own heist alongside a former flame.",
-      "language": "Filipino"
+      "language": "Filipino",
+      "cast": [
+        "Isabel Sandoval",
+        "Arjo Atayde",
+        "Janina Lorelei"
+      ],
+      "writers": [
+        "Isabel Sandoval"
+      ]
     },
     "ps27-088": {
       "title": "Mouse",
@@ -20659,7 +21472,19 @@
       ],
       "contentNote": "Based on the official synopsis, this drama follows two people coping with sudden tragedy and grief; full screening and sensory intensity remain unverified.",
       "editorial": "From the acclaimed duo behind Ghostlight, this luminous indie gem features a career-best Sophie Okonedo in a deeply moving portrait of unexpected solace after tragedy.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Sophie Okonedo",
+        "Katherine Mallen Kupferer",
+        "Chloe Coleman",
+        "Tara Mallen",
+        "Beck Nolan",
+        "Iman Vellani",
+        "David Hyde Pierce"
+      ],
+      "writers": [
+        "Kelly O'Sullivan"
+      ]
     },
     "ps27-089": {
       "title": "Nina Roza",
@@ -20678,7 +21503,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this drama explores art authentication, memory, and returning home; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of Best Screenplay at the Berlin International Film Festival, this hauntingly lyrical drama weaves an art-world mystery into a poignant meditation on exile and belonging.",
-      "language": "Bulgarian / French"
+      "language": "Bulgarian / French",
+      "cast": [
+        "Galin Stoev",
+        "Christian Bégin",
+        "Chiara Caselli"
+      ],
+      "writers": [
+        "Geneviève Dulude-De Celles"
+      ]
     },
     "ps27-090": {
       "title": "No Good Men",
@@ -20700,7 +21533,15 @@
       ],
       "contentNote": "Based on the official synopsis, the film is set in 2021 Afghanistan on the eve of the Taliban's return amid life-or-death conflict; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of the Asia Pacific Screen Awards Jury Grand Prize, Shahrbanoo Sadat daringly frames a sparkling workplace rom-com against the urgent, perilous final days before the Taliban's return.",
-      "language": "Dari"
+      "language": "Dari",
+      "cast": [
+        "Shahrbanoo Sadat",
+        "Anwar Hashimi",
+        "Liam Hussaini"
+      ],
+      "writers": [
+        "Shahrbanoo Sadat"
+      ]
     },
     "ps27-091": {
       "title": "No Paradise If You Are Killed by a Woman",
@@ -20721,7 +21562,16 @@
       ],
       "contentNote": "Based on the official synopsis, this drama features wartime combat and a sniper fighting ISIS; full screening and sensory intensity remain unverified.",
       "editorial": "Flipping the lone-action-hero trope with striking visual flair, this North American premiere pays tribute to the courage and traditions of a female Kurdish Peshmerga sniper.",
-      "language": "Kurdish / Norwegian / Arabic / English"
+      "language": "Kurdish / Norwegian / Arabic / English",
+      "cast": [
+        "Avan Jamal",
+        "Thorbjørn Harr",
+        "Kanar Sarchl",
+        "Kader Jalal"
+      ],
+      "writers": [
+        "Halkawt Mustafa"
+      ]
     },
     "ps27-092": {
       "title": "No Rest for the Wicked",
@@ -20742,7 +21592,17 @@
       ],
       "contentNote": "Based on the official synopsis, this atmospheric, haunting period drama plays in the After Dark section; full screening and sensory intensity remain unverified.",
       "editorial": "Winner of Best Director and Best Actor at Fantasia, this haunting 19th-century Faroe Islands drama pairs eerie maritime atmosphere with a magnetic turn by Pilou Asbæk.",
-      "language": "Danish / Faroese"
+      "language": "Danish / Faroese",
+      "cast": [
+        "Egor Venned",
+        "Pilou Asbæk",
+        "Sofia Nolsøe",
+        "Jóhannes Haukur Jóhannesson"
+      ],
+      "writers": [
+        "Rasmus Birch",
+        "Kasper Kalle"
+      ]
     },
     "ps27-093": {
       "title": "Noor: Eating History",
@@ -20758,7 +21618,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this culinary documentary explores the historical gastronomy of three-Michelin-starred restaurant Noor; full screening and sensory intensity remain unverified.",
       "editorial": "Follow three-Michelin-starred chef Paco Morales back to Córdoba as he revives centuries of Andalusian culinary history with scholarly rigor and dazzling modern artistry.",
-      "language": "Spanish / Italian"
+      "language": "Spanish / Italian",
+      "cast": [
+        "Paco Morales",
+        "Paola Gualandi",
+        "Allegra Gucci",
+        "Andoni Luis Aduriz",
+        "Dani García"
+      ],
+      "writers": [
+        "Carlos Velasco"
+      ]
     },
     "ps27-094": {
       "title": "Nuisance Bear",
@@ -20794,7 +21664,19 @@
       ],
       "contentNote": "Based on the official synopsis, this is an entertaining crime caper comedy centered on a bank heist; full screening and sensory intensity remain unverified.",
       "editorial": "Brazilian screen legend Fernanda Montenegro steals the show in a breezy, twist-filled bank-heist caper full of generational wit and irrepressible charm.",
-      "language": "Portuguese"
+      "language": "Portuguese",
+      "cast": [
+        "Fernanda Montenegro",
+        "Ary Fontoura",
+        "Bruna Marquezine",
+        "Vladimir Brichta",
+        "Lázaro Ramos"
+      ],
+      "writers": [
+        "Claudio Torres",
+        "Fabio Mendes",
+        "Renan Flumian"
+      ]
     },
     "ps27-096": {
       "title": "The Other Side",
@@ -20815,7 +21697,14 @@
       ],
       "contentNote": "Based on the official synopsis, this gritty survival thriller involves a deadly disease outbreak and the loss of family; full screening and sensory intensity remain unverified.",
       "editorial": "Nina Hoss delivers a searing, powerhouse performance in this international premiere, anchoring a stark Alpine survival thriller forged out of grief and catastrophe.",
-      "language": "German / English"
+      "language": "German / English",
+      "cast": [
+        "Nina Hoss",
+        "Mariam Sanusi"
+      ],
+      "writers": [
+        "Mariko Minoguchi"
+      ]
     },
     "ps27-097": {
       "title": "Our Loves",
@@ -20835,7 +21724,23 @@
       ],
       "contentNote": "Based on the official synopsis, the drama is set in the days leading up to the October 7, 2023 attack amid adversity and mayhem; full screening and sensory intensity remain unverified.",
       "editorial": "Veteran Israeli filmmaker Avi Nesher weaves an intimate five-character ensemble portrait set on the eve of October 7, 2023, finding grace and connection on the brink of upheaval.",
-      "language": "Hebrew"
+      "language": "Hebrew",
+      "cast": [
+        "Shalom Michaelshvili",
+        "Magi Azarzar",
+        "Yaniv Biton",
+        "Lena Fraifeld",
+        "Noa Cohen",
+        "Daniel Gimpel",
+        "Evelin Hagoel",
+        "Hadas Yaron",
+        "Chancela \"Sean\" Mongoza",
+        "Hisham Suleiman",
+        "Amir Banai"
+      ],
+      "writers": [
+        "Avi Nesher"
+      ]
     },
     "ps27-098": {
       "title": "Out of the Woods",
@@ -20857,7 +21762,18 @@
       ],
       "contentNote": "Based on the official synopsis, this drama depicts early-stage memory loss and personal crossroads; full screening and sensory intensity remain unverified.",
       "editorial": "Multi-award-winning lead Frances Fisher brings grace and emotional depth to this finely tuned portrait of a matriarch reconnecting with a lost love amid early memory loss.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Frances Fisher",
+        "Mimi Kennedy",
+        "Bruce Davison",
+        "Stefanie Estes",
+        "Braxton Molinaro",
+        "James Hayden Rodriguez"
+      ],
+      "writers": [
+        "Sal Bardo"
+      ]
     },
     "ps27-099": {
       "title": "Paradise",
@@ -20877,7 +21793,16 @@
       ],
       "contentNote": "Based on the official synopsis, this drama explores online deception, manipulation, and vulnerability across borders; full screening and sensory intensity remain unverified.",
       "editorial": "Spanning Ghana and Canada, Jérémy Comte's gripping U.S. premiere exposes the dark underbelly of online intimacy where loneliness, deception, and colonial legacies collide.",
-      "language": "English / French"
+      "language": "English / French",
+      "cast": [
+        "Daniel Atsu Hukporti",
+        "Evelyne de la Chenelière",
+        "Joey Boivin Desmeules"
+      ],
+      "writers": [
+        "Jérémy Comte",
+        "Will Niava"
+      ]
     },
     "ps27-100": {
       "title": "The Pervert's Guide to Utopias",
@@ -20894,7 +21819,10 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this documentary essay features Slavoj Žižek analyzing film and TV clips through philosophy and psychoanalysis; full screening and sensory intensity remain unverified.",
       "editorial": "Slavoj Žižek and Sophie Fiennes reunite for a wildly entertaining third philosophical excursion, dissecting everything from Apocalypse Now to The Handmaid's Tale to decode our utopian fantasies.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Slavoj Žižek"
+      ]
     },
     "ps27-101": {
       "title": "Place to Be",
@@ -20917,7 +21845,15 @@
         "1/8-18:30-ps-plaza-main": "Opening Night screening (Reception combo ticket available) · Post-screening event · Talking Pictures conversation",
         "1/8-18:30-ps-camelot-camelot-1": "Opening Night screening (Reception combo ticket available) · Post-screening event · Talking Pictures conversation",
         "1/17-12:00-ps-regal-rancho-mirage-rrm-10": "Post-screening event · Talking Pictures conversation"
-      }
+      },
+      "cast": [
+        "Ellen Burstyn",
+        "Taika Waititi",
+        "Pamela Anderson"
+      ],
+      "writers": [
+        "Kata Wéber"
+      ]
     },
     "ps27-102": {
       "title": "Presenting Dita von Teese",
@@ -20935,7 +21871,14 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this documentary covers burlesque and stage performance culture; full screening content and sensory intensity remain unverified.",
       "editorial": "Making its world premiere with appearances by fashion icons like Jean Paul Gaultier, this portrait goes beyond glittering Las Vegas spectacle to reveal the artistry and discipline behind Dita Von Teese's global reinvention of burlesque.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Dita Von Teese",
+        "Jean Paul Gaultier",
+        "Jeremy Scott",
+        "Dirty Martini",
+        "Sutan Amrullah"
+      ]
     },
     "ps27-103": {
       "title": "Pretenders",
@@ -20952,7 +21895,10 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, no major violent or distressing content is indicated; full screening content and concert-level audio intensity remain unverified.",
       "editorial": "An essential watch for rock fans, this archival-rich music doc celebrates Chrissie Hynde's fearless journey from Ohio to London's punk scene and the genre-defying sound that cemented The Pretenders' legacy.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Chrissie Hynde"
+      ]
     },
     "ps27-104": {
       "title": "Rapinoe",
@@ -20972,7 +21918,15 @@
       ],
       "contentNote": "Based on the official synopsis, the film addresses the mental toll of public scrutiny and social controversy; full screening content and sensory intensity remain unverified.",
       "editorial": "Moving beyond standard sports hagiography, Rebeca Huntt balances Megan Rapinoe's athletic brilliance and equal-pay activism with an honest look at the personal toll of living under relentless public scrutiny.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Megan Rapinoe",
+        "Colin Kaepernick",
+        "Alex Morgan"
+      ],
+      "writers": [
+        "Gabriel Rhodes"
+      ]
     },
     "ps27-105": {
       "title": "The Red Hangar",
@@ -20993,7 +21947,19 @@
       ],
       "contentNote": "Based on the official synopsis, the film deals with military dictatorship, political persecution, and a torture detention center; full screening intensity remains unverified.",
       "editorial": "Winner of major prizes at Guadalajara, Málaga, and Lima, this taut historical drama examines the chilling mechanics of dictatorship through the moral crisis of an officer ordered to build a torture center.",
-      "language": "Spanish"
+      "language": "Spanish",
+      "cast": [
+        "Nicolás Zárate",
+        "Boris Quercia",
+        "Marcial Tagle",
+        "Catalina Stuardo",
+        "Aron Hernández",
+        "Francisco Carrasco",
+        "Juan Cano"
+      ],
+      "writers": [
+        "Luis Emilio Guzmán"
+      ]
     },
     "ps27-106": {
       "title": "Rescue",
@@ -21013,7 +21979,10 @@
       ],
       "contentNote": "Based on the official synopsis, the documentary depicts Mediterranean refugee rescues, militia abduction, and family separation; full screening intensity remains unverified.",
       "editorial": "Sine Plambech grounds European border policy in urgent human stakes, interweaving a mother's harrowing fight to reunite with her family and the frontline work of Doctors Without Borders at sea.",
-      "language": "Arabic / English / German / Italian"
+      "language": "Arabic / English / German / Italian",
+      "writers": [
+        "Sine Plambech"
+      ]
     },
     "ps27-107": {
       "title": "Robert Richardson: The White Devil",
@@ -21031,7 +22000,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, no major distressing content is indicated, though excerpts from past films may appear; full screening content and sensory intensity remain unverified.",
       "editorial": "Featuring candid reflections from Martin Scorsese, Quentin Tarantino, and Oliver Stone, this revealing portrait of three-time Oscar-winning cinematographer Robert Richardson is a treat for craft-minded cinephiles.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Robert Richardson",
+        "Oliver Stone",
+        "Quentin Tarantino",
+        "Martin Scorsese"
+      ],
+      "writers": [
+        "Jana Hojdová"
+      ]
     },
     "ps27-108": {
       "title": "Rose",
@@ -21055,7 +22033,17 @@
       ],
       "contentNote": "Based on the official synopsis, this 17th-century folk tragedy involves a war veteran carrying dark secrets; full screening content and sensory intensity remain unverified.",
       "editorial": "Anchored by Sandra Hüller's Berlinale-winning lead performance, Markus Schleinzer's stark 17th-century folk tragedy delivers devastating emotional power and stands out as a premier International Feature contender.",
-      "language": "German"
+      "language": "German",
+      "cast": [
+        "Sandra Hüller",
+        "Caro Braun",
+        "Marisa Growaldt",
+        "Robert Gwisdek",
+        "Godehard Giese"
+      ],
+      "writers": [
+        "Markus Schleinzer"
+      ]
     },
     "ps27-109": {
       "title": "Sacred Obsession",
@@ -21079,7 +22067,16 @@
       ],
       "contentNote": "Based on the official synopsis, the thriller centers on betrayal and a murder conspiracy during a night-long ritual; full screening intensity remains unverified.",
       "editorial": "Winner of Best Director at IFFI and the FIPRESCI Prize in Bengaluru, this visually striking Marathi thriller fuses an all-night folk ritual with Shakespearean betrayal and simmering suspense.",
-      "language": "Marathi"
+      "language": "Marathi",
+      "cast": [
+        "Kishor Kadam",
+        "Ishita Deshmukh",
+        "Yogesh Sohoni",
+        "Nishad Bhoir"
+      ],
+      "writers": [
+        "Santosh Davakhar"
+      ]
     },
     "ps27-110": {
       "title": "Samurai Vengeance",
@@ -21100,7 +22097,16 @@
       ],
       "contentNote": "Based on the official synopsis, the period drama centers on a samurai vendetta and murder investigation; full screening intensity remains unverified.",
       "editorial": "Set against the snow-dusted theater district of 1810 Edo, this sumptuously staged period mystery pairs Ken Watanabe and Tasuku Emoto in an absorbing investigation that unpacks the truth behind a public samurai vendetta.",
-      "language": "Japanese"
+      "language": "Japanese",
+      "cast": [
+        "Tasuku Emoto",
+        "Kento Nagao",
+        "Ken Watanabe"
+      ],
+      "writers": [
+        "Sayako Nagai",
+        "Takashi Minamoto"
+      ]
     },
     "ps27-111": {
       "title": "The Secret Gospels, the Life & Work of Elaine Pagels",
@@ -21140,7 +22146,11 @@
       "language": "No dialogue",
       "screeningNotes": {
         "1/16-17:00-ps-mary-pickford-mp-11-14": "Free admission · Family Day"
-      }
+      },
+      "writers": [
+        "Mark Burton",
+        "Giles Pilbrow"
+      ]
     },
     "ps27-113": {
       "title": "The Smell of Apples",
@@ -21160,7 +22170,20 @@
       ],
       "contentNote": "Based on the official synopsis, set during 1974 apartheid South Africa, the drama confronts brutal prejudice and hidden horrors; full screening intensity remains unverified.",
       "editorial": "Adapted from Mark Behr's acclaimed novel by The Wound director John Trengrove, this haunting coming-of-age drama dismantles the sunlit facade of apartheid privilege through a child's awakening.",
-      "language": "Afrikaans / English"
+      "language": "Afrikaans / English",
+      "cast": [
+        "Dawian van der Westhuizen",
+        "Hilton Pelser",
+        "Maude Sandham",
+        "Celeste Matthews Wannenburgh",
+        "Wian Carstens",
+        "Karoline Watson",
+        "Alejandro Goic"
+      ],
+      "writers": [
+        "John Trengove",
+        "Chris Ciancimino"
+      ]
     },
     "ps27-114": {
       "title": "Sparks",
@@ -21177,7 +22200,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this punk-spirited indie coming-of-age tale blends urban legend with teen angst; full screening content and sensory intensity remain unverified.",
       "editorial": "Led by Eighth Grade breakout Elsie Fisher, Fergus Campbell's dreamy indie channels Gregg Araki's punk-era exuberance into a heartfelt, cinephile-infused escape fantasy for small-town outsiders.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Elsie Fisher",
+        "Charlie B. Foster",
+        "Denny McAuliffe"
+      ],
+      "writers": [
+        "Fergus Campbell"
+      ]
     },
     "ps27-115": {
       "title": "Spirit Guardians: The Last Secret of the First Emperor",
@@ -21196,7 +22227,29 @@
       ],
       "contentNote": "Based on the official synopsis, this historical epic features extensive action and combat sequences; full screening intensity remains unverified.",
       "editorial": "The largest production in Vietnamese cinema history, this lavish historical action epic brings the legends of the Đinh dynasty to life with sweeping set pieces and kinetic martial choreography.",
-      "language": "Vietnamese"
+      "language": "Vietnamese",
+      "cast": [
+        "Tuấn Trần",
+        "Trần Thiên Tú",
+        "Johnny Trí Nguyễn",
+        "Tự Long",
+        "Quách Ngọc Ngoan",
+        "Đỗ Thị Hải Yến",
+        "Lê Vũ Long",
+        "Hứa Vĩ Văn",
+        "Lê Minh Thuấn",
+        "Danis Nguyễn",
+        "Đăng Trần",
+        "Trần Quang Lộc",
+        "Hiền Ngô",
+        "Diệp Quang Bình",
+        "Thai Tran"
+      ],
+      "writers": [
+        "Nguyễn Phan Quang Bình",
+        "Ngo Vinh Hoang",
+        "Lam Manh Tung"
+      ]
     },
     "ps27-116": {
       "title": "The Squirrel",
@@ -21217,7 +22270,20 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this absurdist sci-fi dramedy carries no obvious violent or distressing elements; full screening content and sensory intensity remain unverified.",
       "editorial": "Winner of the Méliès d'Argent at Trieste and the Grand Jury Award at Les Utopiales, this dryly funny Finnish sci-fi fable uses an unexpected animal encounter to question hyper-optimized modern life.",
-      "language": "Finnish"
+      "language": "Finnish",
+      "cast": [
+        "Miro Lopperi",
+        "Mimosa Willamo",
+        "Hannu-Pekka Björkman",
+        "Roderick Kabanga",
+        "Pirjo Heikkilä",
+        "Eero Ritala",
+        "Ella Mettänen",
+        "Pirjo Lonka"
+      ],
+      "writers": [
+        "Markus Lehmusruusu"
+      ]
     },
     "ps27-117": {
       "title": "Steps",
@@ -21237,7 +22303,25 @@
       "language": "English",
       "screeningNotes": {
         "1/16-14:00-ps-mary-pickford-mp-11-14": "Free admission · Family Day"
-      }
+      },
+      "cast": [
+        "Ali Wong",
+        "Amanda Seyfried",
+        "Stephanie Hsu",
+        "Nikki Glaser",
+        "Daniel Radcliffe",
+        "Young Mazino",
+        "Peter Dinklage",
+        "Bette Midler",
+        "Damian Priest"
+      ],
+      "writers": [
+        "Ava Tramer",
+        "James Madejski",
+        "Jen Chuck",
+        "Dana Schwartz",
+        "Felicia Ho"
+      ]
     },
     "ps27-118": {
       "title": "The Stories",
@@ -21254,7 +22338,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this cross-cultural period drama indicates no major violent or distressing content; full screening content and sensory intensity remain unverified.",
       "editorial": "From Yomeddine director Abu Bakr Shawky, this sweeping 1970s romance bridges Cairo and Austria through a years-long correspondence, pairing Amir El-Masry and Valerie Pachner with warmth and charm.",
-      "language": "Arabic / English / German"
+      "language": "Arabic / English / German",
+      "cast": [
+        "Amir El-Masry",
+        "Valerie Pachner",
+        "Nelly Karim",
+        "Ahmed Kamal"
+      ],
+      "writers": [
+        "Abu Bakr Shawky"
+      ]
     },
     "ps27-119": {
       "title": "Strawberries",
@@ -21274,7 +22367,18 @@
       ],
       "contentNote": "Based on the official synopsis, the drama depicts harsh labor exploitation, abuse, and harassment of seasonal workers; full screening intensity remains unverified.",
       "editorial": "Winner of Best Screenplay at the Cairo International Film Festival, Laïla Marrakchi's urgent social drama shines a compassionate, unflinching spotlight on seasonal workers fighting back against systemic abuse.",
-      "language": "Arabic / Spanish"
+      "language": "Arabic / Spanish",
+      "cast": [
+        "Nisrin Erradi",
+        "Hind Braik",
+        "Itsaso Arana",
+        "Hajar Graigaa",
+        "Fatima Attif"
+      ],
+      "writers": [
+        "Laïla Marrakchi",
+        "Delphine Agut"
+      ]
     },
     "ps27-120": {
       "title": "Summer of Three",
@@ -21295,7 +22399,17 @@
       ],
       "contentNote": "Based on the official synopsis, the coming-of-age drama touches on family trauma and volatile romantic emotions; full screening content and sensory intensity remain unverified.",
       "editorial": "Winner of Best Screenplay and Best Performance at Tribeca, Carlitos Ruiz-Ruiz's sun-drenched Puerto Rican coming-of-age drama captures the tender, combustible pull of first love and self-discovery.",
-      "language": "Spanish / English"
+      "language": "Spanish / English",
+      "cast": [
+        "Marcel Ruiz",
+        "Paolo Jose Schoene",
+        "Kiki Montilla"
+      ],
+      "writers": [
+        "Carlitos Ruiz Ruiz",
+        "Marcel Ruiz",
+        "Mariana S. Belaval"
+      ]
     },
     "ps27-121": {
       "title": "Sumo: Spirit Weighs Nothing",
@@ -21311,7 +22425,13 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, the documentary portrays rigorous sumo training and traditional rituals; full screening sensory intensity remains unverified.",
       "editorial": "Given extraordinary behind-the-scenes access to sumo stables from novices to grand champions, Erik Shirai crafts a visually arresting, deeply respectful study of sacrifice, ritual, and discipline.",
-      "language": "Japanese"
+      "language": "Japanese",
+      "cast": [
+        "Terunofuji Haruo",
+        "Hiradoumi Yūki",
+        "Yonezawaryu Daiki",
+        "Kosei Motomura"
+      ]
     },
     "ps27-122": {
       "title": "Sunshine Radio",
@@ -21329,7 +22449,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this bittersweet ensemble dramedy contains no obvious violent or distressing elements; full screening content and sensory intensity remain unverified.",
       "editorial": "Part of the Belgium Country Focus, Valéry Rosier's retro-tinged ensemble dramedy uses local radio waves and Mike Brant's classic chansons to bind everyday struggles with gentle warmth and humor.",
-      "language": "French / Dutch"
+      "language": "French / Dutch",
+      "cast": [
+        "Corinne Masiero",
+        "Philippe Rebbot",
+        "Tom Audenaert"
+      ],
+      "writers": [
+        "Valéry Rosier",
+        "Jérémie Dubois"
+      ]
     },
     "ps27-123": {
       "title": "Tangles",
@@ -21350,7 +22479,24 @@
       ],
       "contentNote": "Based on the official synopsis, the animated drama explores a mother's Alzheimer's diagnosis and family tensions; full screening content and sensory intensity remain unverified.",
       "editorial": "Winner of both the Jury Prize and Critics' Prize at Deauville, this expressive black-and-white animated memoir turns a devastating Alzheimer's journey into a tender, vividly drawn portrait of mother-daughter love.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Julia Louis-Dreyfus",
+        "Abbi Jacobson",
+        "Bryan Cranston",
+        "Beanie Feldstein",
+        "Seth Rogen",
+        "Samira Wiley",
+        "Pamela Adlon",
+        "Sarah Silverman",
+        "Bowen Yang",
+        "Wanda Sykes"
+      ],
+      "writers": [
+        "Leah Nelson",
+        "Sarah Leavitt",
+        "Trev Renney"
+      ]
     },
     "ps27-124": {
       "title": "Tell Me Everything",
@@ -21369,7 +22515,18 @@
       ],
       "contentNote": "Based on the official synopsis, the drama addresses the late-1980s HIV epidemic and a fractured father-son bond; full screening content and sensory intensity remain unverified.",
       "editorial": "Set against late-1980s pop culture and the shadow of the HIV crisis, Moshe Rosenthal's poignant drama traces a boy's years-long struggle to reconcile the father he idolized with the truth he uncovers.",
-      "language": "Hebrew"
+      "language": "Hebrew",
+      "cast": [
+        "Yair Mazor",
+        "Ido Tako",
+        "Assi Cohen",
+        "Keren Tzur",
+        "Mor Dimri",
+        "Neta Orbach"
+      ],
+      "writers": [
+        "Moshe Rosenthal"
+      ]
     },
     "ps27-125": {
       "title": "Tenor: My Name Is Pati",
@@ -21387,7 +22544,10 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this uplifting music documentary contains no distressing elements; full screening sensory intensity remains unverified.",
       "editorial": "Winner of the Audience Award at Vancouver, this jubilant music portrait pairs soaring operatic performances with infectious humor and heartfelt pride in Samoan-New Zealand family roots.",
-      "language": "English"
+      "language": "English",
+      "writers": [
+        "Rebecca Tansley"
+      ]
     },
     "ps27-126": {
       "title": "Test",
@@ -21411,7 +22571,17 @@
       ],
       "contentNote": "Based on the official synopsis, this character study explores codependent family pressures and intense athletic training; full screening content and sensory intensity remain unverified.",
       "editorial": "A breakout festival favorite across Frameline, Deauville, and NewFest, this muscular yet tender character study showcases writer-star Brock Yurich's magnetic turn as a small-town bodybuilder carving out his own life.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Brock Yurich",
+        "Tammy Blanchard",
+        "Matthew Morrison",
+        "Paloma Garcia-Lee",
+        "Mike Edward"
+      ],
+      "writers": [
+        "Brock Yurich"
+      ]
     },
     "ps27-127": {
       "title": "Time Warp",
@@ -21451,7 +22621,11 @@
       ],
       "contentNote": "Based on the official synopsis, the documentary follows a prolonged struggle against the militarization of ancestral pastures; full screening content and sensory intensity remain unverified.",
       "editorial": "Winner of the Sundance World Cinema Documentary Grand Jury Prize and Camerimage's top doc honor, this breathtakingly shot portrait turns a mother and daughter's defense of their highlands into a timeless anthem of resilience.",
-      "language": "Montenegrin"
+      "language": "Montenegrin",
+      "writers": [
+        "Biljana Tutorov",
+        "Petar Glomazić"
+      ]
     },
     "ps27-129": {
       "title": "Traces",
@@ -21474,7 +22648,10 @@
       ],
       "contentNote": "Based on the official synopsis, the documentary features testimonies from survivors of wartime sexual violence; full screening emotional intensity remains unverified.",
       "editorial": "Winner of the Berlinale Panorama Audience Award for Documentary, Traces approaches wartime survivors' testimonies with remarkable care, bearing witness to female solidarity and the hard-won path toward collective healing.",
-      "language": "Ukrainian"
+      "language": "Ukrainian",
+      "writers": [
+        "Alisa Kovalenko"
+      ]
     },
     "ps27-130": {
       "title": "Trash Mountain",
@@ -21495,7 +22672,19 @@
       ],
       "contentNote": "Based on the official synopsis, this comedic family drama deals with an estranged father's passing; full screening content and sensory intensity remain unverified.",
       "editorial": "Rising comedy star Caleb Hearon shines as writer and lead alongside Zooey Deschanel and Jacki Weaver, turning a messy rural homecoming after a father's death into a sharply funny, surprisingly tender crowd-pleaser.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Caleb Hearon",
+        "Zooey Deschanel",
+        "Jacki Weaver",
+        "Jaboukie Young-White",
+        "Kyle Marvin",
+        "Holmes"
+      ],
+      "writers": [
+        "Caleb Hearon",
+        "Ruby Caster"
+      ]
     },
     "ps27-131": {
       "title": "A Turkish Case",
@@ -21516,7 +22705,17 @@
       ],
       "contentNote": "Based on the official synopsis, this legal thriller involves lies, betrayal, and escalating violence; full screening intensity remains unverified.",
       "editorial": "Making its U.S. premiere, this taut French thriller intertwines a high-stakes legal defense with questions of heritage and loyalty, pulling its protagonist down a gripping spiral of deceit.",
-      "language": "French / Turkish"
+      "language": "French / Turkish",
+      "cast": [
+        "Lionel Erdogan",
+        "Charles Berling",
+        "Metehan Aygün",
+        "Lubna Azabal"
+      ],
+      "writers": [
+        "Hüseyin Aydin Gürsoy",
+        "Ludovic Du Clary"
+      ]
     },
     "ps27-132": {
       "title": "Two Peas in a Pod",
@@ -21536,7 +22735,16 @@
       ],
       "contentNote": "Based on the official synopsis, this real-life-inspired drama centers on a father's sudden illness and urgent efforts to save him; full screening intensity remains unverified.",
       "editorial": "Returning after Sand Storm, Elite Zexer brings propulsive, real-life urgency to a daughter's race to save her estranged father amid Ukraine's strained infrastructure and her own emotional doubts.",
-      "language": "Russian / Ukrainian / Hebrew"
+      "language": "Russian / Ukrainian / Hebrew",
+      "cast": [
+        "Tamara Klingon",
+        "Vladimir Yemnenko",
+        "Rymma Ziubina"
+      ],
+      "writers": [
+        "Elite Zexer",
+        "Tamara Klingon"
+      ]
     },
     "ps27-133": {
       "title": "Union Town",
@@ -21575,7 +22783,18 @@
       ],
       "contentNote": "Based on the official synopsis, the film depicts an occupied town, executed civilians, and a makeshift morgue; full screening intensity remains unverified.",
       "editorial": "Making its North American premiere, this stark wartime drama echoes Antigone in occupied Ukraine, following a priest who risks his life to return executed civilians to their grieving families.",
-      "language": "Ukrainian / Russian"
+      "language": "Ukrainian / Russian",
+      "cast": [
+        "Kęstutis Cicėnas",
+        "Bartas Ždanovičius",
+        "Anastasiia Pustovit",
+        "Valentinas Novopolskis",
+        "Viečeslav Lukjanov",
+        "Daumantas Ciunis"
+      ],
+      "writers": [
+        "Rostislav Kirpičenko"
+      ]
     },
     "ps27-135": {
       "title": "Villeneuve: The Rise of a Legend",
@@ -21593,7 +22812,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this motorsport biopic includes high-speed racing sequences and personal risk; full screening sensory intensity remains unverified.",
       "editorial": "Chronicling F1 folk hero Gilles Villeneuve's defiant climb from modest Quebec roots to motorsport stardom, this exhilarating Canadian biopic captures both the thrill of speed and the personal sacrifices behind greatness.",
-      "language": "French / English"
+      "language": "French / English",
+      "cast": [
+        "Rémi Goulet",
+        "Rosalie Bonenfant",
+        "Patrice Robitaille"
+      ],
+      "writers": [
+        "Daniel Roby",
+        "Guillaume Lonergan"
+      ]
     },
     "ps27-136": {
       "title": "The Way We Move",
@@ -21611,7 +22839,17 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this heartwarming documentary showcases ASL concert interpretation; full screening sensory intensity remains unverified.",
       "editorial": "Celebrated for its editing and sound design, this joyful documentary opens up the electrifying artistry of live ASL concert interpretation as Amber Galloway mentors a new generation for Austin City Limits.",
-      "language": "American Sign Language / English"
+      "language": "American Sign Language / English",
+      "cast": [
+        "Amber Galloway",
+        "Julian Ortiz",
+        "Angela AV Vilavong",
+        "Josh Goertz"
+      ],
+      "writers": [
+        "Vanessa Joo Dumont",
+        "Nicolas Davenel"
+      ]
     },
     "ps27-137": {
       "title": "What a Way to Go",
@@ -21630,7 +22868,17 @@
       ],
       "contentNote": "Based on the official synopsis, this dramedy blends comic irony with themes of aging and farewell; full screening content and sensory intensity remain unverified.",
       "editorial": "Oscar winner Jan Svěrák (Kolya) assembles an elite Czech ensemble for a bittersweet Greek sailing reunion, balancing mortal reflection with his signature dry wit and infectious camaraderie.",
-      "language": "Czech / English"
+      "language": "Czech / English",
+      "cast": [
+        "Lenka Termerová",
+        "Oldřich Kaiser",
+        "Jan Vlasák",
+        "Dana Syslová",
+        "Petr Kostka"
+      ],
+      "writers": [
+        "Jan Svěrák"
+      ]
     },
     "ps27-138": {
       "title": "What Remains",
@@ -21648,7 +22896,16 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this meditative road drama focuses on emotional healing and self-discovery; full screening content and sensory intensity remain unverified.",
       "editorial": "Sweeping Best Director, Actress, Cinematography, and Art Direction at Antalya, Yeşim Ustaoğlu's luminous drama follows a poet's solo journey across Turkey to reclaim her creative voice.",
-      "language": "Turkish"
+      "language": "Turkish",
+      "cast": [
+        "Öykü Karayel",
+        "Metin Akdülger",
+        "Ali Kayra Kul",
+        "İlyas Salman"
+      ],
+      "writers": [
+        "Yeşim Ustaoğlu"
+      ]
     },
     "ps27-139": {
       "title": "When the Night Falls",
@@ -21668,7 +22925,16 @@
       ],
       "contentNote": "Based on the official synopsis, this WWII historical drama centers on Nazi occupation and rescuing Jewish children from an internment camp; full screening intensity remains unverified.",
       "editorial": "Directed by and starring French screen icon Daniel Auteuil, this gripping WWII drama honors the quiet heroism of a civil servant and a priest risking everything to save over 100 Jewish children near Lyon.",
-      "language": "French"
+      "language": "French",
+      "cast": [
+        "Daniel Auteuil",
+        "Antoine Reinatz",
+        "Grégory Gadebois"
+      ],
+      "writers": [
+        "Daniel Auteuil",
+        "Camille Lugan"
+      ]
     },
     "ps27-140": {
       "title": "Where Giants Sleep",
@@ -21686,7 +22952,15 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this whimsical village comedy indicates no major violent or distressing content; full screening content and sensory intensity remain unverified.",
       "editorial": "Making its North American premiere, this enchanting Belgian-Kosovar dramedy turns three aimless pals' metal-detector quest in a depopulated Albanian village into a sly, big-hearted fable.",
-      "language": "Albanian"
+      "language": "Albanian",
+      "cast": [
+        "Aris Pasho",
+        "Mariglen Koroci",
+        "Tomas Note"
+      ],
+      "writers": [
+        "Arthur Michel"
+      ]
     },
     "ps27-141": {
       "title": "Where To?",
@@ -21703,7 +22977,20 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this intimate drama centers on conversations and an unexpected bond in Berlin; full screening content and sensory intensity remain unverified.",
       "editorial": "Sweeping top prizes at the Jerusalem Film Festival and the Israeli Film Academy Awards, Assaf Machnes's resonant debut finds unexpected warmth, humor, and father-son tenderness inside a Berlin cab.",
-      "language": "English / Arabic / German / Hebrew"
+      "language": "English / Arabic / German / Hebrew",
+      "cast": [
+        "Ehab Salami",
+        "Ido Tako",
+        "Milan Peschel",
+        "Rama Nasrallah",
+        "Raheeq Haj Yahia Suleiman",
+        "Dov Navon",
+        "Sarit Vino Elad",
+        "Enzo Brumm"
+      ],
+      "writers": [
+        "Assaf Machnes"
+      ]
     },
     "ps27-142": {
       "title": "Whites Wash at Ninety",
@@ -21727,7 +23014,17 @@
       ],
       "contentNote": "Based on the official synopsis, this upbeat adaptation deals with bereavement and personal tragedy through humor and resilience; full screening content and sensory intensity remain unverified.",
       "editorial": "A box-office phenomenon in Slovenia and an Audience Award winner at Sarajevo, this charming novel adaptation weaves regional history and personal loss into an irrepressibly buoyant celebration of survival.",
-      "language": "Slovenian / Italian"
+      "language": "Slovenian / Italian",
+      "cast": [
+        "Lea Čok",
+        "Anica Dobra",
+        "Jurij Zrnec",
+        "Tjaša Železnik"
+      ],
+      "writers": [
+        "Bronja Žakelj",
+        "Marko Naberšnik"
+      ]
     },
     "ps27-143": {
       "title": "Wild Wild East",
@@ -21747,7 +23044,17 @@
       ],
       "contentNote": "Based on the official synopsis, this genre-infused Holocaust survival thriller is set in Nazi-occupied Poland; full screening intensity remains unverified.",
       "editorial": "Featuring Joanna Kulig and Robert Więckiewicz, Jan Holoubek brings a bold, twist-laden genre lens to a Nazi-occupied Polish village, turning a hunt for hidden gold into an unforgettable survival thriller.",
-      "language": "Polish / German / Ukrainian"
+      "language": "Polish / German / Ukrainian",
+      "cast": [
+        "Itay Tiran",
+        "Joanna Kulig",
+        "Robert Więckiewicz",
+        "Jan Bülow",
+        "Piotr Trojan"
+      ],
+      "writers": [
+        "Aleksandra Takuska"
+      ]
     },
     "ps27-144": {
       "title": "Women on Trial",
@@ -21767,7 +23074,16 @@
       ],
       "contentNote": "Based on the official synopsis, this courtroom drama depicts the landmark 1972 trial following a teenager's rape and illegal abortion; full screening intensity remains unverified.",
       "editorial": "Charlotte Gainsbourg commands the screen as trailblazing attorney Gisèle Halimi in this gripping recreation of the 1972 Bobigny trial, a watershed courtroom battle for women's bodily autonomy.",
-      "language": "French"
+      "language": "French",
+      "cast": [
+        "Charlotte Gainsbourg",
+        "Saul Benchetrit",
+        "Cécile de France"
+      ],
+      "writers": [
+        "Lauriane Escaffre",
+        "Yvo Muller"
+      ]
     },
     "ps27-145": {
       "title": "Worthy",
@@ -21785,7 +23101,26 @@
       "warnings": [],
       "contentNote": "Based on the official synopsis, this quirky village comedy carries no obvious violent or distressing elements; full screening content and sensory intensity remain unverified.",
       "editorial": "Making its international premiere, Christos Georgiou's quirky Cypriot comedy uses a supposedly miraculous village icon as a witty, compassionate mirror for human longing and folly.",
-      "language": "Greek"
+      "language": "Greek",
+      "cast": [
+        "Makis Papadimitriou",
+        "Andreas Vasiliou",
+        "Elena Kallinikou",
+        "Ioanna Siafkali",
+        "Konstantinos Kapsalis",
+        "Andreas Tselepos",
+        "Marina Makri",
+        "Marina Argyridou",
+        "Lenia Sorokkou",
+        "Maria Konstantinou",
+        "Stela Fyrogeni",
+        "Charis Kkolos",
+        "Penny Finiri"
+      ],
+      "writers": [
+        "Giorgos Koumouros",
+        "Christos Georgiou"
+      ]
     },
     "ps27-146": {
       "title": "Yellow Letters",
@@ -21804,7 +23139,18 @@
       ],
       "contentNote": "Based on the official synopsis, this political drama centers on state persecution for political dissent; full screening intensity remains unverified.",
       "editorial": "Fresh off winning the Berlinale Golden Bear, The Teachers' Lounge director İlker Çatak delivers another razor-sharp pressure cooker, tracing how state persecution unravels a privileged couple's life.",
-      "language": "Turkish"
+      "language": "Turkish",
+      "cast": [
+        "Özgü Namal",
+        "Tansu Biçer",
+        "Leyla Smyrna Cabas",
+        "İpek Bilgin"
+      ],
+      "writers": [
+        "İlker Çatak",
+        "Ayda Meryem Çatak",
+        "Enis Köstepen"
+      ]
     },
     "ps27-147": {
       "title": "You’Ll Never Believe Who’S Dead",
@@ -21826,7 +23172,19 @@
       ],
       "contentNote": "Based on the official synopsis, this pitch-black crime comedy involves a planned robbery and death; full screening intensity remains unverified.",
       "editorial": "Winner of Best Irish First Feature at Galway, this wickedly funny holiday caper pits a cash-strapped clan against Stephen Rea's enigmatic recluse in a gleefully chaotic pitch-black comedy.",
-      "language": "English"
+      "language": "English",
+      "cast": [
+        "Ardal O’Hanlon",
+        "Simone Kirby",
+        "Peter Claffey",
+        "Ruth Codd",
+        "Jacob McCarthy",
+        "Michelle Fairley",
+        "Stephen Rea"
+      ],
+      "writers": [
+        "Dallan Shovlin"
+      ]
     },
     "ps27-148": {
       "title": "Youri",
@@ -21846,7 +23204,17 @@
       ],
       "contentNote": "Based on the official synopsis, this real-life-inspired period drama touches on Soviet exile and personal turmoil; full screening content and sensory intensity remain unverified.",
       "editorial": "And Then We Danced breakout Levan Gelbakhiani brings magnetic intensity to real-life Soviet piano prodigy Youri Egorov in Sander Burger's deeply felt 1980s Amsterdam portrait of exile, music, and unlikely friendship.",
-      "language": "Dutch / English"
+      "language": "Dutch / English",
+      "cast": [
+        "Levan Gelbakhiani",
+        "Joes Brauers",
+        "Julia Akkermans",
+        "Rick Paul van Mulligen"
+      ],
+      "writers": [
+        "Sander Burger",
+        "Bastiaan Tichler"
+      ]
     },
     "ps27-ev-ca-export": {
       "title": "California's Greatest Export: The Future of Filmmaking",
