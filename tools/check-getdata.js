@@ -14,7 +14,7 @@ cat.programmes.forEach(p => {
   (pk.films || []).forEach(f => { if (!seen.has(f.id)) { seen.add(f.id); films.push(Object.assign({}, f, { prog: f.prog || p.id })); } });
   (pk.shows || []).forEach(r => { const [d, t, id, v = 'premiere', h = 'luxe'] = Array.isArray(r) ? r : [r.d, r.t, r.id, r.v, r.h]; shows.push({ d, t, id, v, h, p: p.id }); });
 });
-const LIMIT = 900 * 1024, HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings'];
+const LIMIT = 900 * 1024, HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings', 'worldPremiere', 'aspectRatio', 'writers', 'printSource', 'printSourceEn', 'subtitles', 'dirLife', 'metadataChecked', 'ratingChecked', 'posterDb'];
 const size = x => Buffer.byteLength(JSON.stringify(x));
 let json;
 const db = { collection: () => ({ doc: id => ({ get: async () => ({ data: id === 'site' ? { at: Date.now(), n: 1 } : { json } }) }) }) };

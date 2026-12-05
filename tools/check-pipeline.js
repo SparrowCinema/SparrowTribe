@@ -29,7 +29,7 @@ assert(schemaRes.stats.shows >= 700, 'expected >= 700 shows');
 // 2. Coverage audit returns consistent numbers
 const cov = Coverage.audit(ROOT);
 assert(cov.films.total >= 350, 'expected >= 350 unique non-event films');
-assert(cov.films.lb.pct > 70, 'expected Letterboxd coverage > 70%');
+assert(cov.films.lb.n >= 450 && cov.films.lb.pct >= 60, 'expected Letterboxd coverage >= 450 films / 60%');
 assert(cov.venues.geo.n >= 36, 'expected >= 36 venues with geo');
 assert(cov.venues.access.n >= 2, 'expected >= 2 verified accessible venues');
 

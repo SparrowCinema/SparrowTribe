@@ -11,7 +11,8 @@ assert(!data.shows.some(s=>s.v==='cn-release-archive'||s.archive),'unverified sc
 const films=load('films');films.onLoad();const cinema=films.data.secs.find(x=>x.id==='cinema-2026');assert(cinema);
 for(const id of ids){assert(programme.data.gone.some(f=>f.id===id),id+' must be archived on programme page');assert(!programme.data.films.some(f=>f.id===id),id+' must not be upcoming');assert((films._rows.gone['cinema-2026']||[]).some(f=>f.id===id)&&cinema.goneN===films._rows.gone['cinema-2026'].length,id+' must be archived in film catalogue');assert(!cinema.live.some(f=>f.id===id));}
 const detail=load('film');detail.buildMine=()=>{};detail.fitHero=()=>{};
-for(const id of ids){detail.id=id;detail.build();assert.equal(detail.data.f.ended,true,id+' archive flag must reach WXML');assert.equal(detail.data.cnt,'已下映');assert.equal(detail.data.shows.length,0);}
+const idx=U.index(data);
+for(const id of ids){detail.id=id;detail.build();assert.equal(detail.data.f.ended,true,id+' archive flag must reach WXML');const otherLive=data.shows.filter(s=>s.id===id&&s.p!=='cinema-2026'&&!U.ended(s,idx));if(otherLive.length){assert.equal(detail.data.cnt,otherLive.length+' 场');assert.equal(detail.data.shows.length,otherLive.length);}else{assert.equal(detail.data.cnt,'已下映');assert.equal(detail.data.shows.length,0);}}
 // An unscheduled film without the flag remains pending; a genuine future show wins over an old flag.
 for(const id of ids)data.films.find(f=>f.id===id).ended=true;
 const sample=data.films.find(f=>ids.includes(f.id));data.shows=data.shows.filter(s=>s.id!==sample.id);sample.ended=false;programme.build();assert(programme.data.films.some(f=>f.id===sample.id));detail.id=sample.id;detail.build();assert.equal(detail.data.f.ended,false);assert.equal(detail.data.cnt,'0 场');

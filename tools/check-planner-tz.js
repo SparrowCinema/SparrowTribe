@@ -18,6 +18,7 @@ geoVenues.forEach(v => {
   if (P.isOverseasGeo(v)) {
     assert.ok(g && g.lat >= -90 && g.lat <= 90 && g.lng >= -180 && g.lng <= 180, 'valid WGS-84 coord for ' + v.id);
     if (v.city === '台北') assert.strictEqual(v.tz, 'Asia/Taipei', 'Taipei venue tz: ' + v.id);
+    if (v.city === '棕榈泉') assert.strictEqual(v.tz, 'America/Los_Angeles', 'Palm Springs venue tz: ' + v.id);
     assert.ok(url.startsWith('https://www.google.com/maps/'), 'Overseas/Taiwan venue should use Google Maps: ' + url);
   } else {
     assert.ok(g && g.lat > 18 && g.lat < 54 && g.lng > 73 && g.lng < 135, 'valid Mainland coord for ' + v.id);
@@ -26,6 +27,8 @@ geoVenues.forEach(v => {
 });
 const gh = cat.programmes.find(p => p.id === 'golden-horse-2026');
 assert.strictEqual(gh && gh.tz, 'Asia/Taipei', 'golden-horse-2026 should declare Asia/Taipei');
+const psiff = cat.programmes.find(p => p.id === 'psiff-2027');
+assert.strictEqual(psiff && psiff.tz, 'America/Los_Angeles', 'psiff-2027 should declare America/Los_Angeles');
 const sd27 = cat.programmes.find(p => p.id === 'sundance-2027');
 assert.strictEqual(sd27 && sd27.tz, 'America/Denver', 'sundance-2027 should declare America/Denver');
 const iffr27 = cat.programmes.find(p => p.id === 'iffr-2027');
