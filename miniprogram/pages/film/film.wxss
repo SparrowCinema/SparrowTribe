@@ -31,6 +31,7 @@
 .bx.hv { opacity: .6; }
 
 .qr { flex: none; width: calc(236 * var(--r)); height: calc(236 * var(--r)); background: #fff; border-radius: calc(16 * var(--r)); padding: calc(12 * var(--r)); box-sizing: border-box; box-shadow: 0 0 0 calc(2 * var(--r)) rgba(43, 33, 23, .06); }
+.qr-img { display: block; width: 100%; height: 100%; }
 .ratings { display: flex; margin-top: calc(28 * var(--r)); overflow: hidden; }
 .rt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--r)); padding: calc(20 * var(--r)) calc(4 * var(--r)); }
 .rt + .rt { border-left: calc(2 * var(--r)) solid var(--line-soft); }

@@ -50,6 +50,36 @@ async function getJSON(url, ms = 6000, tries = 3, idleMs = 5000) {
   throw err;
 }
 
+// 购票码图片（2026-12-05）：小程序 {tk:'tickets/xxx.png'} 取回图片写进本机，长按才能识别图里的小程序码（见 miniprogram/utils/tkimg.js）。
+// 只允许网站 tickets/ 目录下的 png / jpg，最大 600KB，以 base64 返回（云函数返回上限约 1MB）。
+const TK_RE = /^tickets\/[\w.-]+\.(png|jpe?g)$/i;
+function getBin(url, ms, hops = 0) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, res => {
+      if ([301, 302, 307, 308].includes(res.statusCode) && res.headers.location && hops < 3) {
+        res.resume();
+        let next; try { next = new URL(res.headers.location, url).href; } catch (e) { return reject(new Error('bad redirect')); }
+        if (!next.startsWith('https://')) return reject(new Error('redirect to non-https'));
+        return getBin(next, ms, hops + 1).then(resolve, reject);
+      }
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error('HTTP ' + res.statusCode)); }
+      const chunks = []; let n = 0;
+      res.on('data', c => { n += c.length; if (n > 600 * 1024) { req.destroy(new Error('too large')); return; } chunks.push(c); });
+      res.on('error', reject);
+      res.on('end', () => resolve(Buffer.concat(chunks)));
+    });
+    req.setTimeout(ms, () => req.destroy(new Error('stalled')));
+    req.on('error', reject);
+  });
+}
+async function ticketImage(p) {
+  if (!TK_RE.test(p) || p.includes('..')) return { ok: false, err: 'bad path' };
+  try {
+    const buf = await getBin(SITE + p, 6000);
+    return { ok: true, b64: buf.toString('base64'), type: /\.png$/i.test(p) ? 'png' : 'jpg' };
+  } catch (e) { return { ok: false, err: e && e.message }; }
+}
+
 // 把网站数据转换成小程序使用的格式；安装包里已有的图片用本地路径，其余图片直接用网站地址
 async function fromSite(ms, prev) {
   const deadline = Date.now() + ms;
@@ -271,7 +301,8 @@ async function diagnose(context) {
 }
 
 exports.main = async (event, context) => {
-  if (event && event.diag === true) return diagnose(context); // 排查问题时在测试参数里写 {"diag":true}；默认测试恢复为正常返回
+  if (event && event.diag === true) return diagnose(context);
+  if (event && typeof event.tk === 'string') return ticketImage(event.tk); // 购票码图片，见 ticketImage // 排查问题时在测试参数里写 {"diag":true}；默认测试恢复为正常返回
   // 定时触发器（每 10 分钟，需在云开发控制台「上传触发器」才会生效）或 {"refresh":true}：去网站取最新数据并更新缓存
   const isTimer = !!(event && (event.Type === 'Timer' || event.TriggerName || event.Time));
   const force = isTimer || !!(event && event.refresh);

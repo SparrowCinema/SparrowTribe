@@ -669,3 +669,8 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 ## 推文链接（2026-11-30，网站工具页）
 
 - 网站 `#links`（不在导航里，直接打开 `https://sparrowcinema.org/#links`）：按专题列出每个专题和每部影片的「小程序路径」（`pages/programme/programme?id=…` / `pages/film/film?id=…`，公众号插入小程序时填页面路径）和「网页链接」（`/?go=prog-…` / `/?go=film-…`，有些 App 会去掉 `#` 后面的部分，`?go=` 由 `index.html` 换回 `#…`），点按钮即复制。可搜片名、导演或专题。代码 `js/programmes.js` 的 `linksPage`，样式 `.plk-*`（注意 `.lk-*` 是顶栏品牌标志在用的类名）。
+
+## 小程序购票码：长按识别与点击跳转（2026-12-05）
+
+- **长按识别**：购票码改走网站在线图（不再打进安装包）后，影片页 `image` 的 `show-menu-by-longpress` 在真机上认不出图里的小程序码（长按识别要先把图下载到本机，而小程序后台没有配置 `sparrowcinema.org` 为 downloadFile 合法域名）。现在 `miniprogram/utils/tkimg.js` 经 `getData` 云函数的 `{tk:'tickets/xxx.png'}` 动作取回图片（只允许网站 `tickets/` 下的 png / jpg，≤600KB，base64 返回），写进本机用户目录 `tk-<文件名>`，`image` 改用本地文件；本地文件保留 3 天，过期后先显示旧文件并在后台重取，取不到时仍用在线图。**`getData` 云函数需要重新部署**，小程序页面需上传新版本。
+- **点击跳转**：影片可写 `ticketShortLink`（目标小程序「··· → 复制链接」得到的 `#小程序://…`）或 `ticketAppId` + `ticketPath`，可选 `ticketJumpLabel`（按钮文字，默认「去购票」）；`tickets[]` 的条目和专题同名字段同样有效。专题可写 `filmTicketShortLink`：本专题影片自带的购票码没配跳转时都用它（院线新片的码都是麻雀映画小程序，2026-12-05 用户确认），影片自己配的优先。配了跳转时点购票码或下面的按钮直接 `wx.navigateToMiniProgram`，提示为「点击跳转购票 · 也可长按识别小程序码」；没配时点击放大（`previewImage`，预览里同样可以长按识别），微信码提示「长按识别小程序码购票 · 点击放大」，其他平台照旧「XX扫码购票」。网站不在微信里，购票卡片不变。
