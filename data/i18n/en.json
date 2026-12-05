@@ -19825,8 +19825,8 @@
       "store": "Hangzhou MIXC Laser IMAX",
       "halls": {
         "imax": {
-          "name": "Laser IMAX",
-          "short": "Laser IMAX"
+          "name": "Second-generation Laser IMAX CoLA Hall",
+          "short": "Laser IMAX CoLA"
         },
         "dolby": {
           "name": "Dolby Giant Screen",
