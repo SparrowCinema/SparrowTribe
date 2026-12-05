@@ -51,7 +51,8 @@
       "start": "2027-01-01",
       "end": "2027-12-31",
       "city": "杭州",
-      "file": "data/programmes/cinema-2027.json"
+      "file": "data/programmes/cinema-2027.json",
+      "filmTicketShortLink": "#小程序://麻雀映画/WUHek33elQaW6FE"
     },
     {
       "id": "sparrow-tribe-space",

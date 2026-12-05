@@ -3,8 +3,8 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 const root=path.join(__dirname,'..');
 const cat=JSON.parse(fs.readFileSync(path.join(root,'data/catalog.json'),'utf8'));
 const withLink=cat.programmes.filter(p=>p.filmTicketShortLink).map(p=>p.id);
-assert.deepEqual(withLink,['cinema-2026'],'只有院线新片配置了默认购票跳转（其他专题的购票码是别家小程序）');
-assert.match(cat.programmes.find(p=>p.id==='cinema-2026').filmTicketShortLink,/^#小程序:\/\/麻雀映画\//);
+assert.deepEqual(withLink,['cinema-2026','cinema-2027'],'只有院线新片配置了默认购票跳转（其他专题的购票码是别家小程序）');
+for(const id of withLink)assert.match(cat.programmes.find(p=>p.id===id).filmTicketShortLink,/^#小程序:\/\/麻雀映画\//);
 
 // 小程序页面
 const wxml=fs.readFileSync(path.join(root,'miniprogram/pages/programme/programme.wxml'),'utf8');
