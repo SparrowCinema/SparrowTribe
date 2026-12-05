@@ -42,12 +42,14 @@ const readMp=p=>fs.readFileSync(path.join(root,'miniprogram',p),'utf8');
   const f=data.films.find(x=>x.id==='avengers-doomsday');assert(f&&f.ticketUrl,'复仇者联盟5 有购票码');
   const tk=()=>{page.id=f.id;page.build();return page.data.tickets[0];};
   let x=tk();
+  const realLink=f.ticketShortLink;assert.equal(realLink,'#小程序://麻雀映画/HCUYTI5VUb7iTOz','复仇者联盟5 已配置跳转链接');
+  {const k=f.ticketShortLink;delete f.ticketShortLink;x=tk();
   if(!f.ticketShortLink){
     assert.equal(x.jump,false);assert.match(x.hint,/^长按识别小程序码购票 · 点击放大/);
     page.previewTicket({currentTarget:{dataset:{k:0}}});assert.equal(nav.length,0);assert.equal(prev.length,1);
   }
   await new Promise(r=>setTimeout(r,0));assert.equal(page.data.tickets[0].src,'wxfile://usr/tk-avengers-doomsday.png','换成本地文件');
-  page.previewTicket({currentTarget:{dataset:{k:0}}});assert.equal(prev[prev.length-1].urls[0],'wxfile://usr/tk-avengers-doomsday.png');
+  page.previewTicket({currentTarget:{dataset:{k:0}}});assert.equal(prev[prev.length-1].urls[0],'wxfile://usr/tk-avengers-doomsday.png');}
   // 配上 shortLink / appId 后点击直接跳转
   f.ticketShortLink='#小程序://测试/abc';x=tk();assert.equal(x.jump,true);assert.match(x.hint,/^点击跳转购票 · 也可长按识别小程序码/);assert.equal(x.jumpLabel,'去购票');
   assert.equal(x.src,'wxfile://usr/tk-avengers-doomsday.png','重建时保留本地文件');
