@@ -28,6 +28,7 @@
       "end": "2026-12-31",
       "city": "杭州",
       "file": "data/programmes/cinema-2026.json",
+      "filmTicketShortLink": "#小程序://麻雀映画/WUHek33elQaW6FE",
       "members": [
         "gr26-032",
         "gr26-002",

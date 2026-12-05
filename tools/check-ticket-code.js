@@ -43,7 +43,8 @@ const readMp=p=>fs.readFileSync(path.join(root,'miniprogram',p),'utf8');
   const tk=()=>{page.id=f.id;page.build();return page.data.tickets[0];};
   let x=tk();
   const realLink=f.ticketShortLink;assert.equal(realLink,'#小程序://麻雀映画/HCUYTI5VUb7iTOz','复仇者联盟5 已配置跳转链接');
-  {const k=f.ticketShortLink;delete f.ticketShortLink;x=tk();
+  const home=data.programmes.find(p=>p.id===f.prog);assert.equal(home.filmTicketShortLink,'#小程序://麻雀映画/WUHek33elQaW6FE','院线新片默认跳转到麻雀映画首页');
+  {const k=f.ticketShortLink,hd=home.filmTicketShortLink;delete f.ticketShortLink;delete home.filmTicketShortLink;x=tk();home.filmTicketShortLink=hd;
   if(!f.ticketShortLink){
     assert.equal(x.jump,false);assert.match(x.hint,/^长按识别小程序码购票 · 点击放大/);
     page.previewTicket({currentTarget:{dataset:{k:0}}});assert.equal(nav.length,0);assert.equal(prev.length,1);
