@@ -128,7 +128,9 @@ Page({
     // 按专题分开算（与网站 ticketLive 相同）：影展专题里本片在该专题还有未散场场次、或场次未公布时显示，全部放完隐藏，加场后自动恢复；院线专题看本片全部场次
     const tkLive = p => { if (U.endedIn(f, p) || progEnded(p)) return false; const mine = p && p.kind !== '院线' ? allShows.filter(s => (s.p || f.prog) === p.id) : allShows; return !mine.length || mine.some(s => !U.ended(s, idx)); };
     const filmLive = tkLive(idx.progOf(f));
-    if (filmLive) addTk(U.ticket(f), f.ticketPlatform, f.ticketLabel, f.ticketHint, idx.progOf(f), f.ticketShortLink, f.ticketJumpLabel, f.ticketAppId, f.ticketPath);
+    // 影片自带的码没配跳转时，用所属专题的默认跳转 filmTicketShortLink（如院线新片的码都是麻雀映画小程序）
+    const hp = idx.progOf(f) || {}, ownJump = !!(f.ticketShortLink || f.ticketAppId);
+    if (filmLive) addTk(U.ticket(f), f.ticketPlatform, f.ticketLabel, f.ticketHint, idx.progOf(f), ownJump ? f.ticketShortLink : hp.filmTicketShortLink, f.ticketJumpLabel, f.ticketAppId, f.ticketPath);
     (f.tickets || []).forEach(x => { const pp = (idx.progsOf(f).find(y => y.p && y.p.id === x.prog) || {}).p; if (pp && x.ticket && tkLive(pp)) addTk(/^https?:|^\//.test(x.ticket) ? x.ticket : SITE + x.ticket, x.ticketPlatform, x.ticketLabel, x.ticketHint, pp, x.ticketShortLink, x.ticketJumpLabel, x.ticketAppId, x.ticketPath); }); // 同一部影片在其他专题另有报名码（与网站 ticketsOf 一致）
     if (!f.ev) idx.progsOf(f).forEach(x => { if (x.p.ticket && tkLive(x.p) && !(f.hideProgTickets || []).includes(x.p.id)) addTk(/^https?:|^\//.test(x.p.ticket) ? x.p.ticket : SITE + x.p.ticket, x.p.ticketPlatform, '', x.p.ticketHint, x.p, x.p.ticketShortLink, x.p.ticketJumpLabel || x.p.ticketLabel, x.p.ticketAppId, x.p.ticketPath); });
     if (tks.length < 2) tks.forEach(x => { x.prog = ''; });

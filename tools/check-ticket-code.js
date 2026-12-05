@@ -54,6 +54,11 @@ const readMp=p=>fs.readFileSync(path.join(root,'miniprogram',p),'utf8');
   f.ticketShortLink='#小程序://测试/abc';x=tk();assert.equal(x.jump,true);assert.match(x.hint,/^点击跳转购票 · 也可长按识别小程序码/);assert.equal(x.jumpLabel,'去购票');
   assert.equal(x.src,'wxfile://usr/tk-avengers-doomsday.png','重建时保留本地文件');
   page.previewTicket({currentTarget:{dataset:{k:0}}});assert.deepEqual({s:nav[0].shortLink},{s:'#小程序://测试/abc'});
+  // 专题默认跳转：本片没配链接时用所属专题的 filmTicketShortLink，自己配了的优先
+  const hp=data.programmes.find(p=>p.id===f.prog);const keep=hp.filmTicketShortLink;hp.filmTicketShortLink='#小程序://麻雀映画/home';
+  f.ticketShortLink='#小程序://测试/abc';assert.equal(tk().shortLink,'#小程序://测试/abc','影片自己的链接优先');
+  delete f.ticketShortLink;x=tk();assert.equal(x.jump,true);assert.equal(x.shortLink,'#小程序://麻雀映画/home','没配时用专题默认');
+  if(keep===undefined)delete hp.filmTicketShortLink;else hp.filmTicketShortLink=keep;
   delete f.ticketShortLink;f.ticketAppId='wx0000000000000000';f.ticketPath='pages/index/index';tk();
   page.previewTicket({currentTarget:{dataset:{k:0}}});assert.equal(nav[1].appId,'wx0000000000000000');assert.equal(nav[1].path,'pages/index/index');
   // 跳转失败（非取消）时退回放大
