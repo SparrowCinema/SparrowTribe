@@ -274,7 +274,10 @@
     "签名": "Signed",
     "现场": "Live",
     "保存你的观影记录": "Keep your film records safe",
-    "下载备份": "Download backup"
+    "下载备份": "Download backup",
+    "小程序购票码": "Mini program ticket codes",
+    "去购票": "Buy tickets",
+    "去报名": "Sign up"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -22767,6 +22770,13 @@
     "每部影片详情页的资料表里现在都会列出画幅比例（如 1.85:1（遮幅）、2.39:1（宽银幕）、1.37:1（学院）；多画幅逐个标注，如 2.39:1（宽银幕）/ 1.90:1（IMAX）），方便选厅与观影参考；暂未公开或待核实的影片会标出状态。": "Every film page now lists its aspect ratio in the credits table (such as 1.85:1 (Flat), 2.39:1 (Scope) or 1.37:1 (Academy); multi-ratio films list each, e.g. 2.39:1 (Scope) / 1.90:1 (IMAX)) to help you pick a screen; titles whose aspect ratio is unannounced or pending verification are labeled accordingly.",
     "场次、购票码、简介、主创、画幅比例（含 IMAX 多画幅规格）、荣誉、内容提示和各站评分都在这里；放映场次旁可切「只看我的」，快速查看已加入排片的场次；场次多于 4 场时先显示最近 3 场，点「展开其余 N 场」看全部。": "Screenings, ticket QR codes, synopsis, credits, aspect ratio (including IMAX multi-ratio specs), honours, content notes and ratings all live here. Use “Only mine” next to Screenings to focus on shows already in your plan; when a film has more than 4 screenings, the next 3 show first — tap “Show N more screenings” to see them all.",
     "院线新片等场次多的影片，影片页先显示最近 3 场，其余收进「展开其余 N 场」，点开看全部、再点「收起」折回。筛选日期、影院或「只看我的」后不足 5 场时不折叠。": "For films with many screenings, such as new releases, the film page shows the next 3 first; the rest fold under “Show N more screenings”. Tap to see them all and “Collapse” to fold them back. With date, cinema or “Only mine” filters leaving fewer than 5, nothing folds.",
-    "嗨放·露天放映": "Have Fun · Open-Air Screenings"
+    "嗨放·露天放映": "Have Fun · Open-Air Screenings",
+    "点击跳转购票 · 也可长按识别小程序码": "Tap to open the ticketing mini program · or long-press the code to recognise it",
+    "点击跳转报名 · 也可长按识别小程序码": "Tap to open the sign-up mini program · or long-press the code to recognise it",
+    "长按识别小程序码购票 · 点击放大": "Long-press the code and choose “Recognise mini program code” to buy · tap to enlarge",
+    "长按识别小程序码报名 · 点击放大": "Long-press the code and choose “Recognise mini program code” to sign up · tap to enlarge",
+    "小程序购票码：长按识别、点击跳转": "Mini program ticket codes: long-press to recognise, tap to open",
+    "影片页的购票码恢复长按「识别小程序码」；配置了跳转的购票码，点一下直接打开购票小程序，其余点一下放大，放大后同样可以长按识别。": "Long-pressing the ticket code on a film page offers “Recognise mini program code” again. Where a ticketing link is set, one tap opens the ticketing mini program directly; otherwise a tap enlarges the code, which can also be long-pressed to recognise.",
+    "长按购票码选择「识别小程序码」即可打开购票小程序；配置了跳转的购票码点一下直接跳过去，其余点一下放大。": "Long-press a ticket code and choose “Recognise mini program code” to open the ticketing mini program; codes with a ticketing link open it in one tap, others enlarge on tap."
   }
 }

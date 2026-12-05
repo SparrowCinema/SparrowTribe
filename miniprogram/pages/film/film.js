@@ -13,6 +13,7 @@ const W = require('../../utils/watched.js');
 const Want = require('../../utils/want.js');
 const G = require('../../utils/growth.js');
 const I = require('../../utils/i18n.js');
+const TKI = require('../../utils/tkimg.js');
 const t = I.tr;
 const app = getApp();
 const RT = [['豆瓣', 10], ['IMDb', 10], ['烂番茄', 100], ['MTC', 100], ['Letterboxd', 5]];
@@ -116,19 +117,23 @@ Page({
     const para = s => String(s || '').split(/\n{2,}/).filter(Boolean);
     // 购票码：影片自带 + 所属各专题的购票码（跨影展影片可有多张，按专题标注）
     const SITE = 'https://sparrowcinema.org/', tks = [], seenTk = {};
-    const hintOf = (pl, lb, h) => t([pl ? pl + '扫码' + (lb || '购票') : '', (h || '').replace(/^淘票票扫码购票\s*[·・]?\s*/, '')].filter(Boolean).join(' · '));
+    // 提示（2026-12-05）：能跳转时「点击跳转购票 · 也可长按识别小程序码」；微信码「长按识别小程序码购票 · 点击放大」；其他平台照旧「XX扫码购票」
+    const hintOf = (pl, lb, h, jump) => { const w = lb || '购票', lead = jump ? '点击跳转' + w + ' · 也可长按识别小程序码' : (!pl || /^微信/.test(pl)) ? '长按识别小程序码' + w + ' · 点击放大' : pl + '扫码' + w; return t([lead, (h || '').replace(/^淘票票扫码购票\s*[·・]?\s*/, '')].filter(Boolean).join(' · ')); };
     // 去重只看文件路径（2026-11-24）：影片自带的码由 getData 拼地址、专题的码在这里拼，换域名期间两边站点前缀可能不同（旧 github.io / 新 sparrowcinema.org），同一张码会显示两次
     const tkKey = u => String(u).replace(/^https?:\/\/[^/]+\/(SparrowTribe\/)?/i, '').replace(/[?#].*$/, '');
-    const addTk = (url, pl, lb, h, p, sl, jl) => { if (!url || seenTk[tkKey(url)]) return; seenTk[tkKey(url)] = 1; tks.push({ url, hint: hintOf(pl, lb, h), label: t(lb || '购票'), prog: p ? p.name : '', shortLink: sl || '', jumpLabel: jl ? t(jl) : '' }); };
+    // 点击跳转：shortLink（目标小程序「··· → 复制链接」得到的 #小程序://…）或 appId + path，都没有时点击放大
+    const addTk = (url, pl, lb, h, p, sl, jl, ai, ap) => { if (!url || seenTk[tkKey(url)]) return; seenTk[tkKey(url)] = 1; const jump = !!(sl || ai); tks.push({ url, src: '', hint: hintOf(pl, lb, h, jump), label: t(lb || '购票'), prog: p ? p.name : '', jump, shortLink: sl || '', appId: ai || '', path: ap || '', jumpLabel: jump ? t(jl || '去' + (lb || '购票')) : '' }); };
     // 专题已结束 / 影片已下映 / 全部场次已放映后，不再显示购票码（待排片的保留）
     const progEnded = p => !!p && U.progInfo(p, data, idx).status === 'ended';
     // 按专题分开算（与网站 ticketLive 相同）：影展专题里本片在该专题还有未散场场次、或场次未公布时显示，全部放完隐藏，加场后自动恢复；院线专题看本片全部场次
     const tkLive = p => { if (U.endedIn(f, p) || progEnded(p)) return false; const mine = p && p.kind !== '院线' ? allShows.filter(s => (s.p || f.prog) === p.id) : allShows; return !mine.length || mine.some(s => !U.ended(s, idx)); };
     const filmLive = tkLive(idx.progOf(f));
-    if (filmLive) addTk(U.ticket(f), f.ticketPlatform, f.ticketLabel, f.ticketHint, idx.progOf(f));
-    (f.tickets || []).forEach(x => { const pp = (idx.progsOf(f).find(y => y.p && y.p.id === x.prog) || {}).p; if (pp && x.ticket && tkLive(pp)) addTk(/^https?:|^\//.test(x.ticket) ? x.ticket : SITE + x.ticket, x.ticketPlatform, x.ticketLabel, x.ticketHint, pp); }); // 同一部影片在其他专题另有报名码（与网站 ticketsOf 一致）
-    if (!f.ev) idx.progsOf(f).forEach(x => { if (x.p.ticket && tkLive(x.p) && !(f.hideProgTickets || []).includes(x.p.id)) addTk(/^https?:|^\//.test(x.p.ticket) ? x.p.ticket : SITE + x.p.ticket, x.p.ticketPlatform, '', x.p.ticketHint, x.p, x.p.ticketShortLink, x.p.ticketLabel); });
+    if (filmLive) addTk(U.ticket(f), f.ticketPlatform, f.ticketLabel, f.ticketHint, idx.progOf(f), f.ticketShortLink, f.ticketJumpLabel, f.ticketAppId, f.ticketPath);
+    (f.tickets || []).forEach(x => { const pp = (idx.progsOf(f).find(y => y.p && y.p.id === x.prog) || {}).p; if (pp && x.ticket && tkLive(pp)) addTk(/^https?:|^\//.test(x.ticket) ? x.ticket : SITE + x.ticket, x.ticketPlatform, x.ticketLabel, x.ticketHint, pp, x.ticketShortLink, x.ticketJumpLabel, x.ticketAppId, x.ticketPath); }); // 同一部影片在其他专题另有报名码（与网站 ticketsOf 一致）
+    if (!f.ev) idx.progsOf(f).forEach(x => { if (x.p.ticket && tkLive(x.p) && !(f.hideProgTickets || []).includes(x.p.id)) addTk(/^https?:|^\//.test(x.p.ticket) ? x.p.ticket : SITE + x.p.ticket, x.p.ticketPlatform, '', x.p.ticketHint, x.p, x.p.ticketShortLink, x.p.ticketJumpLabel || x.p.ticketLabel, x.p.ticketAppId, x.p.ticketPath); });
     if (tks.length < 2) tks.forEach(x => { x.prog = ''; });
+    { const was = {}; (this.data.tickets || []).forEach(x => { if (x.src) was[x.url] = x.src; }); tks.forEach(x => { x.src = was[x.url] || ''; }); }
+    this.localTickets(tks);
     this.setData({
       tickets: tks,
       f: {
@@ -332,14 +337,21 @@ Page({
       fail: (err) => { if (!/cancel/.test(err.errMsg || '')) wx.showToast({ title: t('未能加入日历'), icon: 'none' }); }
     });
   },
+  // 点购票码或下面的链接：配了跳转就直接打开购票小程序，否则（或跳转失败）放大预览，预览里同样可以长按识别
   previewTicket(e) {
-    const k = (e && e.currentTarget.dataset.k) || 0, x = (this.data.tickets || [])[k], u = x ? x.url : (this.data.f && this.data.f.ticket);
-    const prev = () => { if (u) wx.previewImage({ urls: [u], current: u }); };
-    if (x && x.shortLink && typeof wx.navigateToMiniProgram === 'function') {
-      wx.navigateToMiniProgram({ shortLink: x.shortLink, fail: err => { if (!/cancel/i.test((err && err.errMsg) || '')) prev(); } });
+    const k = (e && e.currentTarget.dataset.k) || 0, x = (this.data.tickets || [])[k], u = x ? (x.src || x.url) : (this.data.f && this.data.f.ticket);
+    const prev = () => { if (u) wx.previewImage({ urls: [u], current: u, showmenu: true }); };
+    if (x && x.jump && typeof wx.navigateToMiniProgram === 'function') {
+      const o = x.shortLink ? { shortLink: x.shortLink } : { appId: x.appId, path: x.path || '' };
+      wx.navigateToMiniProgram(Object.assign(o, { fail: err => { if (!/cancel/i.test((err && err.errMsg) || '')) prev(); } }));
       return;
     }
     prev();
+  },
+  // 购票码换成本地文件，长按「识别小程序码」才认得出（见 utils/tkimg.js）
+  localTickets(tks) {
+    if (!TKI || typeof TKI.local !== 'function') return;
+    (tks || []).forEach((x, i) => TKI.local(x.url).then(f => { const cur = (this.data.tickets || [])[i]; if (f && cur && cur.url === x.url && cur.src !== f) this.setData({ ['tickets[' + i + '].src']: f }); }));
   },
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
