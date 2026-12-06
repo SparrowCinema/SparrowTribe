@@ -5,6 +5,8 @@ require('./check-aspect-ratios.js');
 const cat=read('data/catalog.json'),en=read('data/i18n/en.json'),films=new Map();
 for(const p of cat.programmes){if(!p.file)continue;for(const f of read(p.file).films){
  const label=f.id+' '+f.cn,r=f.contentReview,e=en.films[f.id];
+ // 地区只能用小程序地区表里有的键：否则小程序影片页颜色为空，「加入排片」按钮与头像白底白字（2026-12-06 棕榈泉专题写成 intl）
+ assert(f.ev||['cn','eu','us','as','me','la'].includes(f.reg),label+' reg must be one of cn/eu/us/as/me/la (got '+f.reg+')');
  assert(Array.isArray(f.warnings),label+' requires a warnings array (empty only when explicitly unverified)');
  assert(r&&['synopsis-reviewed','official-advisory','pending'].includes(r.status),label+' requires contentReview.status');
  assert(/^\d{4}-\d{2}-\d{2}$/.test(r.checked||''),label+' requires review date');
