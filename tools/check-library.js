@@ -39,10 +39,10 @@ for (const group of pingyao) {
  }
 }
 const picked=new Set(),watched={},app={globalData:{data},onData:()=>()=>{}};
-const sandbox={Page:p=>page=p,getApp:()=>app,require:n=>n.endsWith('/remind.js')?{ask(){},cancel(){},has(){return false},hasWant(){return false},refresh(){},syncTmpl(){},tmpl(){return ''}}:n.endsWith('/stats.js')?{stat(){},flush(){}}:n.endsWith('/want.js')?{all:()=>({}),isOn:()=>false,newCount:()=>0,markSeen(){},onChange:()=>()=>{}}:n.endsWith('/library.js')?L:n.endsWith('/util.js')?U:n.endsWith('/plan.js')?{get:()=>picked,onChange:()=>()=>{}}:n.endsWith('/watched.js')?{all:()=>watched,onChange:()=>()=>{}}:{tr:x=>x,dict:()=>({}),isEn:()=>false},wx:{setNavigationBarTitle(){}}};
+const sandbox={Page:p=>page=p,getApp:()=>app,require:n=>n.endsWith('/remind.js')?{ask(){},cancel(){},has(){return false},hasWant(){return false},refresh(){},syncTmpl(){},tmpl(){return ''}}:n.endsWith('/stats.js')?{stat(){},flush(){}}:n.endsWith('/want.js')?{all:()=>({}),isOn:()=>false,newCount:()=>0,markSeen(){},onChange:()=>()=>{}}:n.endsWith('/library.js')?L:n.endsWith('/catalog-scale.js')?require('../miniprogram/utils/catalog-scale.js'):n.endsWith('/util.js')?U:n.endsWith('/plan.js')?{get:()=>picked,onChange:()=>()=>{}}:n.endsWith('/watched.js')?{all:()=>watched,onChange:()=>()=>{}}:{tr:x=>x,dict:()=>({}),isEn:()=>false},wx:{setNavigationBarTitle(){}}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'miniprogram/pages/films/films.js'),'utf8'),sandbox);page.data=JSON.parse(JSON.stringify(page.data));page.setData=x=>Object.assign(page.data,x);page.onLoad();
 const rows=()=>page.data.secs.flatMap(g=>g.live.concat(g.gone)).concat(page.data.past.flatMap(g=>g.rows)).concat((page.data.pastList||[]).flatMap(g=>g.rows));assert.equal(page.data.n,data.films.filter(L.catalogueFilm).length);
-page.data.pf='cinema-2026';page.build();assert(rows().some(f=>f.id==='gr26-032'),'shared film must remain searchable before cinema sessions are announced');page.resetFilters();
+page.data.pf='cinema-2026';page.build();assert(Object.values(page._rows.live).flat().concat(Object.values(page._rows.gone).flat(),Object.values(page._rows.past).flat()).some(f=>f.id==='gr26-032'),'shared film must remain searchable before cinema sessions are announced');page.resetFilters();
 const sample=data.shows.find(s=>s.p==='golden-rooster-2026')||data.shows.find(s=>U.progForShow(s,U.index(data)).id==='golden-rooster-2026');picked.add(U.keyOf(sample));page.data.mine='planned';page.build();assert.equal(page.data.n,1);assert.equal(rows()[0].id,sample.id);
 page.data.mine='watched';watched[sample.id]={d:'2026-11-01',r:8};page.build();assert.equal(page.data.n,1);watched[sample.id]={del:1,t:1};page.build();assert.equal(page.data.n,0);
 page.data.mine='all';page.openSelector({currentTarget:{dataset:{type:'personal'}}});assert.equal(page.data.selectorRows.length,10);// 全部 · 想看 · 已排片 · 看过 · 没看过 · 映后 · 字幕机 · 仅剩最后一场 · 全球首映 · 可凑空档
@@ -109,7 +109,7 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
   // 「我看过的」：只留看过的影片——书脊部数、展开的片单都只算看过的，一部没看过的专题不显示（2026-12-01 修复：以前只筛专题，片单原样）
   {
    page.togglePast({ currentTarget: { dataset: { id: firstId } } });
-   const firstRows = page.data.pastYears.find(y => y.panel).panel.rows, seenId = firstRows[firstRows.length - 1].id;
+   const firstPanel=page.data.pastYears.find(y=>y.panel).panel,firstRows=firstPanel.rows,firstTotal=firstPanel.pager.n, seenId = firstRows[firstRows.length - 1].id;
    page.closePastPanel();
    Object.keys(watched).forEach(k => delete watched[k]); watched[seenId] = { d: '2026-11-20', r: 8 };
    page.togglePastWatched();
@@ -117,12 +117,12 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
    assert(items.length >= 1 && items.every(x => x.n >= 1), 'only programmes with a watched film');
    assert(items.some(x => x.id === firstId), 'the programme with the watched film stays');
    assert(/const pool=flPastWatchedOnly\?endedGroups\.map\(\(\[p,r\]\)=>\[p,r\.filter\(seen\)\]\)/.test(fs.readFileSync(path.join(root, 'js/films.js'), 'utf8')), 'website filters films the same way');
-   const hit = items.find(x => x.id === firstId); assert(hit && hit.n < firstRows.length && hit.n >= 1, 'spine counts only watched films (' + (hit && hit.n) + ' of ' + firstRows.length + ')');
+   const hit = items.find(x => x.id === firstId); assert(hit && hit.n < firstTotal && hit.n >= 1, 'spine counts only watched films (' + (hit && hit.n) + ' of ' + firstTotal + ')');
    page.togglePast({ currentTarget: { dataset: { id: firstId } } });
    const panel = page.data.pastYears.find(y => y.panel).panel;
    assert(panel.rows.length >= 1 && panel.rows.every(r => watched[r.id] && !watched[r.id].del), 'panel lists only watched films');
    page.closePastPanel(); page.togglePastWatched(); delete watched[seenId];
-   assert.equal(page.data.pastYears.flatMap(y => y.items).find(x => x.id === firstId).n, firstRows.length, 'turning it off restores every film');
+   assert.equal(page.data.pastYears.flatMap(y => y.items).find(x => x.id === firstId).n, firstTotal, 'turning it off restores every film');
   }
   page.togglePastDrawer();
   assert.equal(page.data.pastDrawerOpen, false);
@@ -133,7 +133,8 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
    assert.equal(page.data.pastCount, 0, 'search should hide the spine drawer');
    assert.equal(page.data.pastDrawerOpen, false);
    assert(page.data.pastList.some(g => g.rows.some(r => r.id === pastFilm.id)), 'search hit in a past programme must be listed');
-   assert.equal(page.data.pastList.reduce((n, g) => n + g.rows.length, 0), page.data.past.reduce((n, g) => n + g.n, 0), 'every past match is listed');
+   assert.equal(Object.values(page._rows.past).reduce((n,g)=>n+g.length,0),page.data.past.reduce((n,g)=>n+g.n,0),'every past match remains in the pageable model');
+   assert(page.data.pastList.every(g=>g.rows.length<=48),'each visible group is bounded');
    page.resetFilters();
    assert.equal(page.data.pastList.length, 0);
   }

@@ -2,7 +2,7 @@
 // 安装包里的兜底数据只含常设专题（最小兜底），有了本机缓存，各影展的影片在启动瞬间和离线时也不会消失。
 // 只存列表 / 排片 / 护照需要的字段（长文字段联网后再取），文件放在用户目录，不占 storage 的 10MB 限额。
 const FILE = (wx.env && wx.env.USER_DATA_PATH ? wx.env.USER_DATA_PATH : '') + '/sparrow-data-cache.json';
-const KEYS = ['films', 'shows', 'venues', 'programmes', 'aliases'];
+const KEYS = ['films', 'shows', 'venues', 'programmes', 'aliases', 'scaleVersion', 'scaleLang', 'scaleEN', 'guide', 'config', 'changes'];
 const DROP = ['syn', 'bio', 'st', 'honors', 'parts', 'contentReview', 'contentNote', 'editorial', 'highlights', 'links'];
 
 // 读本机缓存；没有或读不出时返回 null。
@@ -23,7 +23,8 @@ function save(r) {
     if (!r || !Array.isArray(r.films) || !r.films.length || !Array.isArray(r.shows) || !r.shows.length) return;
     const o = { savedAt: Date.now() };
     KEYS.forEach(k => { if (r[k] !== undefined) o[k] = r[k]; });
-    o.films = r.films.map(f => { const x = Object.assign({}, f); DROP.forEach(k => { delete x[k]; }); return x; });
+    o.films = r.films.map(f => { const x = Object.assign({}, f); DROP.forEach(k => { if(k!=='honors'||!r.scaleVersion)delete x[k]; }); delete x._full;delete x._fullLang; return x; });
+    if(o.scaleEN && o.scaleEN.films){const f={};Object.keys(o.scaleEN.films).forEach(id=>{const x={...o.scaleEN.films[id]};DROP.forEach(k=>{if(k!=='honors')delete x[k];});f[id]=x;});o.scaleEN={...o.scaleEN,films:f};}
     wx.getFileSystemManager().writeFile({ filePath: FILE, data: JSON.stringify(o), encoding: 'utf8', fail() { } });
   } catch (e) { }
 }

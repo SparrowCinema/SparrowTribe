@@ -3,6 +3,7 @@ const Screenings = require('./utils/screenings.js');
 const showSortKey = s => { const U = require('./utils/util.js'), [m, d] = String(s.d).split('/').map(Number); return U.year(s.d, s.year) * 1e6 + m * 1e4 + d * 100 + U.toMin(s.t) / 1e4; };
 const sortShows = list => list.sort((a, b) => showSortKey(a) - showSortKey(b));
 const DataCache = require('./utils/datacache.js');
+const Scale = require('./utils/catalog-scale.js');
 // 启动数据：安装包里的兜底数据（只含进行中 / 即将开始的专题）；本机有更新的缓存（上次联网取到的完整片目）时优先用缓存
 const BUNDLED = require('./data/data.js');
 let CACHED = false;
@@ -39,7 +40,7 @@ App({
 
   onLaunch() {
     try { const g = wx.getStorageSync('sk-guide-v1'); if (g && g.chapters) this.globalData.guide = g; } catch (e) { }
-    I.init(); this.globalData.data = withEnded(I.localize(LOCAL)); this.chrome();
+    I.init(); if (I.isEn() && LOCAL.scaleEN) I.setEN(LOCAL.scaleEN); this.globalData.data = withEnded(I.localize(LOCAL)); this.chrome();
     try { require('./utils/update.js').check(wx, I.tr); } catch (e) { } // 新版本下载好后提示重启（utils/update.js）
     // 场次变更：个人排片一变就记下各场次的影片与时间（utils/planchange.js），之后数据里找不到时才能提示
     try { const PC = require('./utils/planchange.js'), P = require('./utils/plan.js'); P.onChange(() => PC.track(this.globalData.data)); PC.track(this.globalData.data); } catch (e) { } try { watched.migrate(LOCAL.aliases); } catch (e) { }
@@ -58,8 +59,17 @@ App({
       wx.cloud.callFunction({ name: 'getData', data: { refresh: true, quiet: true } }).then(() => this.loadRemote(false, true)).catch(() => {});
       return;
     }
-    // v2：首屏只要当期专题、不带长文；中文界面不要英文层（详见 cloudfunctions/getData 的 v2 说明）。云函数还没重新部署时返回旧格式，照旧处理。
     const lang = I.isEn() ? 'en' : 'zh';
+    const token = this._scaleToken = (this._scaleToken || 0) + 1;
+    this.loadScale(lang, token).then(ok => {
+      if (!ok && this._scaleToken === token) this.loadLegacy(lang, noRefresh);
+    }).catch(() => { if (this._scaleToken === token) this.loadLegacy(lang, noRefresh); });
+  },
+
+  // Old cloud deployment and old static site remain usable during a staged rollout.
+  loadLegacy(lang, noRefresh) {
+    this._scaleVersion = ''; this._detailReq = {};
+    // v2：首屏只要当期专题、不带长文；中文界面不要英文层（详见 cloudfunctions/getData 的 v2 说明）。云函数还没重新部署时返回旧格式，照旧处理。
     wx.cloud.callFunction({ name: 'getData', data: { v: 2, lang } }).then(res => {
       const r = res.result || {};
       if (r.guide) this.setGuide(r.guide);
@@ -69,7 +79,7 @@ App({
       if (r.config) CFG.set(r.config);
       if (r.films && r.films.length && r.shows && r.shows.length) {
         if (r.en) I.setEN(r.en);
-        this.globalData.raw = Screenings.apply(Object.assign({}, LOCAL, r, { reg: LOCAL.reg }));
+        this.globalData.raw = Screenings.apply(Object.assign({}, LOCAL, r, { reg: LOCAL.reg, scaleVersion:'',scaleEN:null }));
         this.globalData.data = withEnded(I.localize(this.globalData.raw));
         this.globalData.source = 'cloud';
         this.globalData.full = true;
@@ -80,6 +90,62 @@ App({
         if (r.lean && r.detailParts) this.loadDetail(r.detailParts, r.en);
       }
     }).catch(() => {});
+  },
+
+  // V3: first load the metadata and current catalogue, then fill the compact historical index.
+  // All details are on demand; a complete unchanged file cache needs only the manifest request.
+  async loadScale(lang, token) {
+    const request = data => wx.cloud.callFunction({name:'getData',data:Object.assign({lang},data)}).then(r=>r.result||{});
+    let m;
+    try { m = await request({v:3,kind:'manifest'}); } catch(e) { return false; }
+    if (!Scale.validManifest(m)) return false;
+    if (this._scaleToken !== token) return true;
+    const prev = this.globalData.raw || LOCAL;
+    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang) {
+      this._scaleVersion=m.version; this._enLang=lang;
+      if(lang==='en'&&prev.scaleEN){this._en=prev.scaleEN;I.setEN(this._en);}
+      if(prev.guide)this.setGuide(prev.guide); if(prev.config)CFG.set(prev.config);
+      this.globalData.source='cloud';
+      this.globalData.data=withEnded(I.localize(prev));
+      this._waiters.forEach(fn=>fn(this.globalData.data));
+      return true;
+    }
+    const d = Scale.empty();
+    await Scale.readPhase(m,'meta',0,m.metaPages,request,rows=>Scale.addMeta(d,rows));
+    await Scale.readPhase(m,'page',0,m.initialPages,request,rows=>Scale.addPage(d,rows));
+    if(this._scaleToken!==token)return true;
+    const act=new Set(m.active), known=new Set(d.programmes.map(p=>p.id));
+    const current=new Map((prev.films||[]).filter(f=>known.has(f.prog)&&!act.has(f.prog)&&!Object.prototype.hasOwnProperty.call(d.aliases,f.id)).map(f=>[f.id,f]));
+    d.films.forEach(f=>current.set(f.id,f));
+    const oldShows=(prev.shows||[]).filter(s=>known.has(s.p)&&!act.has(s.p));
+    const apply=(complete,films,shows)=>{
+      if(this._scaleToken!==token)return;
+      // A previous index can contain an older version of the film. Never mark a partial snapshot as cache-complete.
+      this._scaleVersion=m.version; this._detailReq={}; this._enLang=lang;
+      const en = lang==='en' ? { ...d.en, films:{...d.en.films} } : null;
+      this._en=en;
+      if(en)I.setEN(en);
+      const raw = Screenings.apply(Object.assign({},LOCAL,d,{en:undefined,films,shows:sortShows(shows.slice()),reg:LOCAL.reg,
+        scaleVersion:complete?m.version:'',scaleLang:lang,scaleEN:en}));
+      this.globalData.raw=raw; this.globalData.data=withEnded(I.localize(raw));this.globalData.source='cloud';this.globalData.full=complete;
+      if(d.guide)this.setGuide(d.guide); if(d.config)CFG.set(d.config);
+      try{watched.migrate(raw.aliases);}catch(e){}
+      if(complete){
+        DataCache.save(raw);
+        try{require('./utils/planchange.js').track(this.globalData.data);}catch(e){}
+      }
+      this._waiters.forEach(fn=>fn(this.globalData.data));
+    };
+    if(m.initialPages===m.pageCount){
+      if(!Scale.complete(m,d))return false;
+      apply(true,d.films,d.shows);return true;
+    }
+    apply(false,[...current.values()],oldShows.concat(d.shows));
+    // Background pages contain search/list fields only, not synopses or director essays.
+    Scale.readPhase(m,'page',m.initialPages,m.pageCount,request,rows=>Scale.addPage(d,rows)).then(()=>{
+      if(this._scaleToken===token&&Scale.complete(m,d))apply(true,d.films,d.shows);
+    }).catch(()=>{}); // Keep the last good cache; retry on next launch.
+    return true;
   },
 
   // v2 首屏：把当期专题的影片与场次叠加到已有数据上（往期专题先沿用本机缓存 / 上次的数据），再在后台逐个补齐往期专题，最后取长文
@@ -94,7 +160,7 @@ App({
     const shows = sortShows((prev.shows || []).filter(s => !act.has(s.p) && known.has(s.p)).concat(r.shows)); // 往期专题的场次先沿用旧数据，已删除的专题不再保留
     if (r.en) { this._en = r.en; I.setEN(r.en); }
     this._enLang = r.en ? 'en' : (this._enLang || '');
-    const base = Object.assign({}, LOCAL, r); delete base.en;
+    const base = Object.assign({}, LOCAL, r,{scaleVersion:'',scaleEN:null}); delete base.en;
     this.globalData.raw = Screenings.apply(Object.assign(base, { films: [...byId.values()], shows, reg: LOCAL.reg }));
     this.globalData.data = withEnded(I.localize(this.globalData.raw));
     this.globalData.source = 'cloud';
@@ -147,17 +213,19 @@ App({
   // 影片页打开时：这部片的长文还没取到，就单独取一次（云函数还没重新部署时取不到，照旧等分段）。不需要取时返回 null
   ensureDetail(id) {
     const raw = this.globalData.raw, f = raw && (raw.films || []).find(x => x.id === id);
-    if (!f || f._full || f.syn || f.bio || f.st || this.globalData.source !== 'cloud') return null;
+    const lang = I.isEn() ? 'en' : 'zh', en = this._en,version=this._scaleVersion;
+    if (!f || this.globalData.source !== 'cloud' || (version ? (f._full && (lang==='zh'||f._fullLang==='en')) : (f._full || f.syn || f.bio || f.st))) return null;
     this._detailReq = this._detailReq || {};
-    if (this._detailReq[id]) return this._detailReq[id];
-    const lang = I.isEn() ? 'en' : 'zh', en = this._en;
-    const p = wx.cloud.callFunction({ name: 'getData', data: { v: 2, film: id, lang } }).then(res => {
+    const key=id+'|'+lang;if(this._detailReq[key])return this._detailReq[key];
+    const req=version?{v:3,kind:'film',version,film:id,lang}:{v:2,film:id,lang};
+    const p = wx.cloud.callFunction({ name: 'getData', data: req }).then(res => {
       const r = res.result || {}; if (!r.ok || r.film !== id) return false;
       this.mergeDetail(raw, { [id]: r.d || {} }, en, r.e ? { [id]: r.e } : null);
+      const loaded=raw.films.find(x=>x.id===id);if(loaded&&version)loaded._fullLang=lang;
       if (this.globalData.raw === raw) { if (en) I.setEN(en); this.globalData.data = withEnded(I.localize(raw)); this._waiters.forEach(fn => fn(this.globalData.data)); }
       return true;
-    }).catch(() => false).then(ok => { if (!ok) delete this._detailReq[id]; return ok; });
-    this._detailReq[id] = p;
+    }).catch(() => false).then(ok => { if (!ok && this._detailReq[key]===p) delete this._detailReq[key]; return ok; });
+    this._detailReq[key] = p;
     return p;
   },
 

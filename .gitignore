@@ -23,3 +23,6 @@ data/changes.json
 /film/
 /programme/
 /en/
+
+# Versioned paged catalogue generated for deployment
+data/scale/

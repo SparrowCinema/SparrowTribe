@@ -13,7 +13,7 @@ function showsOverlap(a,b){if(!a||!b)return false;const sa=showDate(a),sb=showDa
 function catalogueFilms(){return FILMS.filter(window.SparrowLibrary.catalogueFilm);}
 function libraryContext(){return {films:FILMS,shows:SH,programmes:PROGRAMMES,picked,watched,want,keyOf,isPast,overlaps:showsOverlap,city:fcity,cityOfShow:s=>VN[s.v]?.city,programme:ffilt,programmeOf:f=>f.prog,programmeIds:f=>filmProgsOf(f).map(x=>x.p.id),showProgramme:s=>s.p||F[s.id]?.prog};}
 function filmSelectorOptions(type,query=''){
- const ctx=libraryContext(),q=query.trim().toLocaleLowerCase();let rows;
+ const ctx=window.SparrowLibrary.indexedContext(libraryContext()),q=query.trim().toLocaleLowerCase();let rows;
  if(type==='programme'){
   const ordered=progGroupOrder().sort((a,b)=>(progStatus(a)==='ended'?1:0)-(progStatus(b)==='ended'?1:0)||(progStatus(a)==='ended'?((progRange(b)[1]||0)-(progRange(a)[1]||0)):0));
   rows=[{id:'all',name:tr('全部专题'),sub:tr('浏览完整片目'),selected:!selList(ffilt).length},...ordered.map(p=>{
@@ -34,7 +34,8 @@ function filmSelectorOptions(type,query=''){
  return rows.filter(x=>!q||(x.name+' '+x.sub).toLocaleLowerCase().includes(q)).map(x=>`<button class="selector-option" role="option" aria-selected="${x.selected}" data-filter-value="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span><span class="selector-check" aria-hidden="true">${x.selected?'✓':''}</span></button>`).join('')||'<p class="selector-empty" role="status">没有匹配的结果</p>';
 }
 function libraryFiltersHTML(){return `<div class="schedule-filterbar library-filterbar" aria-label="片目筛选">${[['programme','专题',selLabel(ffilt,'全部专题',i=>PG[i]?.name||i,'个专题'),ffilt],['year','年代/年份',selLabel(fyear,'全部年份',i=>tr(window.SparrowLibrary.decadeLabel(i)),'项年份'),fyear],['city','城市',selLabel(fcity,'全部城市',i=>tr(i),'座城市'),fcity],['region','地区',selLabel(freg,'全部地区',i=>REG[i]?.n||i,'个地区'),freg],['length','片长',selLabel(flen,'全部片长',i=>(LEN_BINS.find(x=>x[0]===i)||[0,i])[1],'档片长'),flen],['personal','我的',selLabel(fmine,LIBRARY_MODES[0][1],i=>tr(mineModeLabel(i)),'个分类'),fmine]].map(([type,label,value,id])=>`<button class="schedule-filter${id!=='all'?' active':''}" data-film-filter="${type}" aria-haspopup="dialog" aria-label="${esc(label+'：'+value)}"><span><small>${label}</small><b>${esc(value||'')}</b></span>${filterChevron}</button>`).join('')}</div>${ffilt!=='all'||fcity!=='all'||fyear!=='all'||freg!=='all'||flen!=='all'||fmine!=='all'||fq?'<div class="filter-reset-row"><button class="filter-reset" data-reset-library>重置筛选 ↺</button></div>':''}`;}
-function libraryBadges(f){const x=window.SparrowLibrary.status(f,libraryContext()),wt=x.wanted&&typeof wantTier==='function'?wantTier(f.id):2;return '<span class="film-statuses">'+(x.wanted?(wantNew(f.id)?'<i class="new">新场次</i>':'')+'<i class="want'+(wt===1?' t1':wt===3?' t3':'')+'">'+(wt===1?'必看':wt===3?'随缘':'想看')+'</i>':'')+(x.planned?'<i>已排片</i>':'')+(x.watched?'<i>已看过</i>':'')+(x.event?'<i class="event">主创映后</i>':'')+(x.lastChance?'<i class="last">最后一场</i>':'')+'</span>';}
+let libraryRenderCtx=null;
+function libraryBadges(f){const x=window.SparrowLibrary.status(f,libraryRenderCtx||libraryContext()),wt=x.wanted&&typeof wantTier==='function'?wantTier(f.id):2;return '<span class="film-statuses">'+(x.wanted?(wantNew(f.id)?'<i class="new">新场次</i>':'')+'<i class="want'+(wt===1?' t1':wt===3?' t3':'')+'">'+(wt===1?'必看':wt===3?'随缘':'想看')+'</i>':'')+(x.planned?'<i>已排片</i>':'')+(x.watched?'<i>已看过</i>':'')+(x.event?'<i class="event">主创映后</i>':'')+(x.lastChance?'<i class="last">最后一场</i>':'')+'</span>';}
 
 function filmMatches(f,q){return window.SparrowLibrary.matches(f,q);}
 const nextShow = f => SH.find(s=>s.id===f.id&&!isPast(s));
@@ -149,13 +150,14 @@ function filmsPastHTML(endedGroups,autoOpen){
 function filmsListHTML(){
   { const sig=[fq,ffilt,fcity,fyear,freg,flen,fmine].join("|"); if(sig!==flSig){ flSig=sig; flShown={}; flPastPickNone=false; flPastOpen=null; } FL={}; requestAnimationFrame(flObserve); }
   // 跨影展影片在每个所属专题里都列出；「下一场」只取该专题的场次
-  const ctx=libraryContext();
+  const ctx=libraryRenderCtx=window.SparrowLibrary.indexedContext(libraryContext());
   const showPid=s=>s.p||F[s.id]?.prog;
-  const nextIn=(f,pid)=>SH.find(s=>s.id===f.id&&!isPast(s)&&selHas(fcity,VN[s.v]?.city)&&showPid(s)===pid);
+  const nextIn=(f,pid)=>window.SparrowLibrary.showsOf(f,ctx).find(s=>!isPast(s)&&selHas(fcity,VN[s.v]?.city)&&showPid(s)===pid);
   const orderIn=pid=>(a,b)=>{const x=nextIn(a,pid),y=nextIn(b,pid);return x&&y?showDate(x)-showDate(y)||a.cn.localeCompare(b.cn,"zh"):x?-1:y?1:filmOrder(a,b);};
   const base = catalogueFilms().filter(f=>window.SparrowLibrary.inProgramme(f,ffilt,ctx)&&window.SparrowLibrary.inCity(f,fcity,ctx)&&yearOk(f)&&regOk(f)&&lenOk(f)&&window.SparrowLibrary.category(f,fmine,ctx)&&filmMatches(f,fq));
-  const members=p=>!selHas(ffilt,p.id)?[]:base.filter(f=>filmProgsOf(f).some(x=>x.p.id===p.id)||SH.some(s=>s.id===f.id&&showPid(s)===p.id));
-  const isLiveIn=(f,p)=>!!nextIn(f,p.id)||(!endedIn(f,p.id)&&!SH.some(s=>s.id===f.id&&showPid(s)===p.id)&&progStatus(p)!=="ended");
+  const byProgramme=new Map(); for(const f of base){const ids=new Set(ctx.programmeIds(f).concat(window.SparrowLibrary.showsOf(f,ctx).map(showPid)));for(const id of ids){if(!byProgramme.has(id))byProgramme.set(id,[]);byProgramme.get(id).push(f);}}
+  const members=p=>!selHas(ffilt,p.id)?[]:(byProgramme.get(p.id)||[]);
+  const isLiveIn=(f,p)=>!!nextIn(f,p.id)||(!endedIn(f,p.id)&&!window.SparrowLibrary.showsOf(f,ctx).some(s=>showPid(s)===p.id)&&progStatus(p)!=="ended");
   const endedP=p=>progStatus(p)==="ended";
   const groups = progGroupOrder().filter(p=>!endedP(p)).map(p=>{const m=members(p);return [p,m.filter(f=>isLiveIn(f,p)).sort(orderIn(p.id)),m.filter(f=>!isLiveIn(f,p)).sort((a,b)=>relTime(b)-relTime(a))];}).filter(([,r,g])=>r.length||g.length);
   const endedGroups = progGroupOrder().filter(endedP).map(p=>[p,members(p).sort((a,b)=>relTime(b)-relTime(a))]).filter(([,r])=>r.length).sort((x,y)=>(progRange(y[0])[1]||0)-(progRange(x[0])[1]||0));

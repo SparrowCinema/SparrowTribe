@@ -69,10 +69,21 @@ function trNode(n){
   TR_ATTRS.forEach(a=>{ if(n.hasAttribute(a)) trAttr(n,a); });
   for(let c=n.firstChild;c;c=c.nextSibling) trNode(c);
 }
+let EN_FULL=false, EN_LOAD=null;
+function setEnglish(j){EN={ui:j.ui||{},exact:j.exact||{},films:j.films||{},programmes:j.programmes||{},venues:j.venues||{}};UIK=Object.keys(EN.ui).sort((a,b)=>b.length-a.length);}
+async function ensureENFull(){
+  if(LANG!=="en"||EN_FULL)return;
+  EN_LOAD=EN_LOAD||fetch("data/i18n/en.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("English layer");return r.json();}).then(j=>{setEnglish(j);EN_FULL=true;}).catch(()=>{EN_LOAD=null;});
+  return EN_LOAD;
+}
 async function startI18n(){
   if(LANG!=="en") return;
   document.documentElement.lang="en";
-  try{ const r=await fetch("data/i18n/en.json",{cache:"no-cache"}); if(r.ok){ const j=await r.json(); EN={ui:j.ui||{},exact:j.exact||{},films:j.films||{},programmes:j.programmes||{},venues:j.venues||{}}; UIK=Object.keys(EN.ui).sort((a,b)=>b.length-a.length); } }catch(e){ console.warn("English layer unavailable",e); }
+  try{
+    let r=await fetch("data/scale/en-lite.json",{cache:"no-cache"});
+    if(!r.ok) {r=await fetch("data/i18n/en.json",{cache:"no-cache"}); EN_FULL=true;}
+    if(r.ok) setEnglish(await r.json());
+  }catch(e){ console.warn("English layer unavailable",e); }
   const P=CanvasRenderingContext2D.prototype,ft=P.fillText,mt=P.measureText;   // 长图画布里的中文也走词典
   P.fillText=function(t,...a){ return ft.call(this,tr(String(t)),...a); };
   P.measureText=function(t){ return mt.call(this,tr(String(t))); };
