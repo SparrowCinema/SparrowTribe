@@ -13,6 +13,7 @@
 用法：python tools/localize-posters.py
 """
 import io
+import os
 import json
 import pathlib
 import sys
@@ -72,7 +73,15 @@ def main():
                             save(fetch(LIVE + rel), dest)
                             print(f'::warning::外站海报下载失败，沿用线上已部署的 {rel}（{fid}: {first}）', file=sys.stderr)
                         except Exception:
-                            raise first
+                            mode=os.environ.get('COS_POSTER_MODE')
+                            bucket=os.environ.get('COS_BUCKET',''); region=os.environ.get('COS_REGION','')
+                            if mode in ('mirror','offload') and bucket and region:
+                                try:
+                                    save(fetch(f'https://{bucket}.cos.{region}.myqcloud.com/' + rel), dest)
+                                except Exception:
+                                    raise first
+                            else:
+                                raise first
                 encoded = json.dumps(url, ensure_ascii=False)
                 if encoded not in text:
                     raise ValueError('在文件里找不到这条地址')

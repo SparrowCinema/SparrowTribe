@@ -26,3 +26,6 @@ data/changes.json
 
 # Versioned paged catalogue generated for deployment
 data/scale/
+
+# Generated public COS mirror inventory (not credentials)
+data/cos-mirror-manifest.json

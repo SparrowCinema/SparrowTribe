@@ -746,7 +746,7 @@ function unpackLook(text) {
   const [palette,finish,texture,motif]=text.split(".");
   return {palette,finish,texture,motif};
 }
-const normArt=url=>typeof url==="string" ? url.replace(SITE,"") : "";
+const normArt=url=>typeof url==="string" ? url.replace(SITE,"").replace(/^https:\/\/[a-z0-9-]+-\d+\.cos\.[a-z0-9-]+\.myqcloud\.com\/(?=posters\/)/i,"") : "";
 function pickArt(arts,stored) {
   if (!stored) return "";
   return (arts||[]).find(url=>url===stored || normArt(url)===stored || url.endsWith("/"+stored)) || (/^https:\/\//i.test(stored) ? stored : "");

@@ -1,0 +1,13 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm'),path=require('path');
+const root=path.join(__dirname,'..'),core=fs.readFileSync(path.join(root,'js/core.js'),'utf8');
+const poster='https://sparrow-posters-1250000000.cos.ap-shanghai.myqcloud.com/posters/new.jpg';
+const box={F:{new:{poster}},THUMBS:true};
+const extract=(name)=>core.split('\n').find(x=>x.startsWith(name));
+vm.createContext(box);
+vm.runInContext(extract('const pst =')+'\n'+extract('const pthumb =')+'\n'+extract('function artKey(')+'\nthis.x=pthumb("new",720);this.k=artKey(F.new.poster);',box);
+assert.equal(box.x,poster.replace('/posters/','/posters/w720/').replace('.jpg','.webp'));
+assert.equal(box.k,'posters/new.jpg');
+assert.equal(require('../miniprogram/utils/myposter.js').key(poster),'posters/new.jpg');
+assert.equal(require('../shared/tickets.js').normArt(poster),'posters/new.jpg');
+assert.equal(require('../miniprogram/utils/tickets.js').normArt(poster),'posters/new.jpg');
+console.log('PASS COS poster thumbnails and existing personal poster/ticket identity');
