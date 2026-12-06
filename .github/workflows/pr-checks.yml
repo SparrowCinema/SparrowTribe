@@ -21,6 +21,10 @@ jobs:
         run: |
           node tools/check-scale.js
           node tools/build-scale.js --check
+      - name: Check optional COS poster migration
+        run: |
+          python3 tools/check-cos-posters.py
+          node tools/check-cos-posters.js
       - name: Check JavaScript syntax
         run: |
           for f in js/*.js shared/*.js sw.js; do node --check "$f"; done

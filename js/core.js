@@ -160,7 +160,7 @@ const pst = id => (F[id]&&F[id].poster)||null;
 /* 海报缩略图：部署时 tools/build-thumbs.py 生成 posters/w360、w720（WebP），data/version.json 带 th:1 时启用；
    列表 / 网格 / 海报墙用 w360，影片页大图用 w720，长图与分享海报等画布仍用原图。图片带 data-full，缩略图读不到时自动换回原图。 */
 let THUMBS=false;
-const pthumb = (id,w=360) => { const p=pst(id); if(!p||!THUMBS) return p; const m=/^posters\/([^/?#]+)\.(jpe?g|png)$/i.exec(p); return m?'posters/w'+w+'/'+m[1]+'.webp':p; };
+const pthumb = (id,w=360) => { const p=pst(id); if(!p||!THUMBS) return p; const m=/^(https:\/\/[a-z0-9-]+-\d+\.cos\.[a-z0-9-]+\.myqcloud\.com\/)?posters\/([^/?#]+)\.(jpe?g|png)$/i.exec(p); return m?(m[1]||'')+'posters/w'+w+'/'+m[2]+'.webp':p; };
 const pimg = (id,w,attrs) => '<img src="'+esc(pthumb(id,w))+'" data-full="'+esc(pst(id))+'" '+attrs+'>';
 /* 我的海报（2026-11-23）：影片资料里已有的图（poster / posterUrl / stills，本站同一张图的两种地址只算一张）中，本人选的那张。
    本机 sparrow-poster-pick-v1 = {影片id:{u,t}|{del:1,t}}，随个人档案同步（shared/psync.js 的 pp）。
@@ -181,7 +181,7 @@ function filmArtwork(f){ if(!f) return [];
   const seen=new Set();
   return assets.filter(url=>typeof url==="string"&&/^(https:\/\/|posters\/|images\/)/i.test(url)).filter(url=>{const k=artKey(url);if(seen.has(k))return false;seen.add(k);return true;}); }
 /* 同一张图的比对键：本站地址去掉站点前缀和 ?v=，站内相对路径去掉 ?v=；外站地址原样（小程序 utils/myposter.js 同一规则） */
-function artKey(u){ u=String(u||"").replace(/^https:\/\/(?:www\.)?sparrowcinema\.org\//i,"").replace(/^https:\/\/sparrowcinema\.github\.io\/SparrowTribe\//i,""); /* 新旧站点地址都去掉前缀（换域名前保存的也认） */ return /^(posters|images)\//i.test(u)?u.replace(/[?#].*$/,""):u; }
+function artKey(u){ u=String(u||"").replace(/^https:\/\/(?:www\.)?sparrowcinema\.org\//i,"").replace(/^https:\/\/sparrowcinema\.github\.io\/SparrowTribe\//i,""); /* 新旧站点地址都去掉前缀（换域名前保存的也认） */ u=u.replace(/^https:\/\/[a-z0-9-]+-\d+\.cos\.[a-z0-9-]+\.myqcloud\.com\/(?=posters\/)/i,""); return /^(posters|images)\//i.test(u)?u.replace(/[?#].*$/,""):u; }
 const myPosterOf = f => { const arts=filmArtwork(f), r=f&&posterPicks[f.id], k=r&&!r.del?artKey(r.u):null, hit=k?arts.find(a=>artKey(a)===k):null; return hit||arts[0]||""; };
 const myPoster = id => myPosterOf(F[id])||pst(id);
 const myPosterPicked = id => { const f=F[id]; return !!f&&myPosterOf(f)!==(filmArtwork(f)[0]||""); };

@@ -9,7 +9,7 @@ const listeners = [];
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 // 同一张图的比对键：本站地址去掉站点前缀和 ?v=，站内相对路径去掉 ?v=；外站地址原样（网站同一规则）
 const OLD_SITE = 'https://sparrowcinema.github.io/SparrowTribe/'; // 换域名前的站点地址，旧数据里的海报地址也要认
-const key = u => { u = String(u || ''); for (const s of [SITE, OLD_SITE]) if (u.toLowerCase().indexOf(s.toLowerCase()) === 0) { u = u.slice(s.length); break; } return /^(posters|images)\//i.test(u) ? u.replace(/[?#].*$/, '') : u; };
+const key = u => { u = String(u || ''); for (const s of [SITE, OLD_SITE]) if (u.toLowerCase().indexOf(s.toLowerCase()) === 0) { u = u.slice(s.length); break; } u=u.replace(/^https:\/\/[a-z0-9-]+-\d+\.cos\.[a-z0-9-]+\.myqcloud\.com\/(?=posters\/)/i,''); return /^(posters|images)\//i.test(u) ? u.replace(/[?#].*$/, '') : u; };
 const absolute = src => /^(posters|images)\//i.test(src) ? SITE + src : src;
 // 可选的图（绝对地址，第一张是官方海报）
 function artOf(f) {

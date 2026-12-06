@@ -34,6 +34,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Save external posters as site files (canvas and mini program need same-site images)
+        env:
+          COS_POSTER_MODE: ${{ vars.COS_POSTER_MODE }}
+          COS_BUCKET: ${{ vars.COS_BUCKET }}
+          COS_REGION: ${{ vars.COS_REGION }}
         run: |
           python -m pip install --quiet pillow
           python tools/localize-posters.py
@@ -41,10 +45,22 @@ jobs:
         run: |
           python -m pip install --quiet fonttools brotli
           python tools/build-title-font.py
-      - name: Build share pages and calendar feeds
-        run: node tools/build-extras.js
       - name: Build poster thumbnails (WebP 360/720, JPEG 360)
         run: python tools/build-thumbs.py
+      - name: Optional Tencent COS poster mirror/offload
+        if: ${{ vars.COS_POSTER_MODE == 'mirror' || vars.COS_POSTER_MODE == 'offload' }}
+        env:
+          COS_POSTER_MODE: ${{ vars.COS_POSTER_MODE }}
+          COS_BUCKET: ${{ vars.COS_BUCKET }}
+          COS_REGION: ${{ vars.COS_REGION }}
+          COS_DOWNLOAD_DOMAIN_VERIFIED: ${{ vars.COS_DOWNLOAD_DOMAIN_VERIFIED }}
+          COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+          COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+        run: |
+          python -m pip install --quiet cos-python-sdk-v5
+          python tools/cos-posters.py
+      - name: Build share pages and calendar feeds
+        run: node tools/build-extras.js
       - name: Build screening change log (moves by stable screening id)
         run: node tools/build-changes.js
       - name: Build versioned paged catalogue (v3)
