@@ -232,10 +232,8 @@ App({
     return p;
   },
 
-  // 底部标签栏文字随语言切换（页面标题由各页 onShow 设置）
-  chrome() {
-    ['排片', '专题', '片目', '我的'].forEach((t, i) => { try { wx.setTabBarItem({ index: i, text: I.tr(t) }); } catch (e) { } });
-  },
+  // 底部标签栏是自定义组件（custom-tab-bar），切语言 reLaunch 后按新语言重建；这里保留空方法给旧调用
+  chrome() { },
   // 切换中英文：记住选择，重新进入首页，所有页面按新语言重建
   switchLang() { I.set(I.isEn() ? 'zh' : 'en'); if (I.isEn() && this.globalData.source === 'cloud' && this._enLang !== 'en') this.loadRemote(); /* 中文首屏没带英文层：切到英文时取一次，期间用安装包里的英文 */ this.globalData.data = withEnded(I.localize(this.globalData.raw)); this.chrome(); const ps = getCurrentPages(), r = ps.length === 1 && ps[0].route; wx.reLaunch({ url: '/' + (/^pages\/(schedule|programmes|films|my)\//.test(r || '') ? r : 'pages/schedule/schedule') }); },
 

@@ -2066,3 +2066,14 @@ a.my-entry{color:inherit;text-decoration:none}.my-dashboard .my-menu>a.my-entry:
 /* 不支持毛玻璃、或系统开启「降低透明度」时用实底，保证文字清楚 */
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.tabbar .in{--lg-tint:var(--surface)}}
 @media (prefers-reduced-transparency:reduce){.tabbar .in{--lg-tint:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== 液态玻璃 · 其他浮层（2026-12-06，与小程序 app.wxss「液态玻璃」一致）：回到顶部、轻提示 / 撤销、票根多选导出条、影片海报区按钮 ===== */
+:root{--glass:color-mix(in srgb,var(--surface) 68%,transparent);--glass-rim:rgba(255,255,255,.62);--glass-hi:rgba(255,255,255,.85);--glass-shade:rgba(43,33,23,.2);--glass-ink:rgba(36,28,21,.84);--glass-ink-rim:rgba(255,255,255,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:color-mix(in srgb,var(--surface) 70%,transparent);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shade:rgba(0,0,0,.55);--glass-ink:rgba(58,48,39,.82);--glass-ink-rim:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--glass:color-mix(in srgb,var(--surface) 70%,transparent);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shade:rgba(0,0,0,.55);--glass-ink:rgba(58,48,39,.82);--glass-ink-rim:rgba(255,255,255,.14)}
+.to-top,body .ticket-pickbar{background:var(--glass);border:1px solid var(--glass-rim);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 26px -8px var(--glass-shade)}
+#toast{background:var(--glass-ink);color:#fff;border:1px solid var(--glass-ink-rim);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px -6px rgba(0,0,0,.35)}
+#toast .toast-act{color:#fff}
+.fd-act{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.18)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glass:var(--surface);--glass-ink:rgba(36,28,21,.94)}}
+@media (prefers-reduced-transparency:reduce){:root{--glass:var(--surface);--glass-ink:rgba(36,28,21,.94)}.to-top,body .ticket-pickbar,#toast,.fd-act{-webkit-backdrop-filter:none;backdrop-filter:none}}

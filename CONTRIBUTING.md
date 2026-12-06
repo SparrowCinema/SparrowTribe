@@ -668,11 +668,15 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **网络慢时先用缓存（2026-11-30，`sw.js`）**：页面和 `data/` 下的 JSON 仍是网络优先，但页面超过 `SLOW_NAV_MS`（2 秒）、数据超过 `SLOW_DATA_MS`（1.5 秒）还没回来且有上次缓存时，先用缓存画出页面；网络请求在后台继续完成并更新缓存，`boot()` 8 秒后再核对一次版本（`refreshProgrammeData`），有新排片自动更新。实测服务器慢 3 秒时，回访打开从约 18 秒降到约 4 秒。部署后带哈希的 `app.js` / `app.css` 仍是缓存优先，不受影响。
 - **PR 检查**：`.github/workflows/pr-checks.yml` 在 PR 上运行与部署相同的四个检查脚本和 JS 语法检查，合并前就能看到是否会让部署失败。
 
-## 底栏液态玻璃（2026-12-06，仅网站）
+## 液态玻璃（2026-12-06，网站与小程序）
 
 - 网站底部导航（`.tabbar`）是悬浮的玻璃胶囊：`backdrop-filter` 毛玻璃 + 半透明底色 + 内侧高光描边，当前页下面有一块玻璃滑块（`.tabbar .in::before`，用 `:has(.tab:nth-child(N)[aria-current="page"])` 设 `--lg-i` 定位，切换时带回弹）。样式在 `app.css` 末尾「底栏液态玻璃」一节，浅色 / 暗色各一套。不支持毛玻璃或系统开启「降低透明度」时改用实底。
 - 胶囊最宽 420px，所有屏宽都一样（覆盖了前面各断点里 `.tabbar .in` 的 max-width）；离底部 `max(8px, 安全区 - 12px)`，总高度仍在 `.app` 底部留白（72px + 安全区）以内。新增贴底的浮动元素时注意别被胶囊挡住。
-- 小程序用的是微信原生 `tabBar`，原生栏不能做毛玻璃，这次没有改。
+- **小程序底栏改为自定义组件**：`app.json` 的 `tabBar` 加了 `"custom": true`（`list` 仍保留给 `switchTab`），底栏是 `miniprogram/custom-tab-bar/`，样式与网站一致（组件样式隔离，颜色与 `--r` 自带默认值，暗色与缩放经 `utils/cfg.js` 的 `bind` 传入 `ps`）。按当前路由点亮标签，再点当前标签回到顶部；切语言照旧 `reLaunch` 重建。原生标签栏接口（`setTabBarItem` / `setTabBarStyle`）不再调用，`app.chrome()` 留空。
+- 自定义底栏浮在页面之上，四个标签页的 wxss 里设 `page{--tabh:…}` 给它留位置（`.wrap` 底部留白与「回到顶部」都加上 `--tabh`）。页面里的弹层盖不住底栏：标签页在 `onLoad` 里用 `utils/tabbar.js` 的 `watch(this, [字段])`，这些字段为真时底栏收起（排片、片目的 `selectorType`，「我的」的 `rcOpen`）。**给标签页新增弹层时，把它的开关字段加进 `watch`**。测试 `tools/check-tabbar-mp.js`（随 check-companion 运行）。
+- **其他浮层同款玻璃**（两端变量同名：浅玻璃 `--glass` / `--glass-rim` / `--glass-hi` / `--glass-shade`，深玻璃 `--glass-ink` / `--glass-ink-rim`；网站在 `app.css` 末尾，小程序浅色在 `app.wxss` 末尾、暗色在 `cfg.js` 的 `DARK`）：回到顶部按钮、撤销条（网站 `#toast`，小程序 `.undo-bar`）、典藏票根册的多选导出条（网站 `.ticket-pickbar`，小程序 `.tk-pickbar`）、影片页海报区「分享影片 / 分享海报」（网站 `.fd-act`，小程序 `.hact`）、分享进入时的「主页」提示（小程序 `.home-tip`）。新做浮在内容上的按钮或栏，直接用这几个变量。
+- 不做玻璃的：弹层面板、列表、表单等需要大段阅读的地方，以及甘特图吸顶表头（透出下面的色块会干扰影院名）。
+- 小程序页面代码改动需在微信开发者工具上传新版本并提交审核；上传前在真机上看一下底栏、切换标签和打开筛选弹层时底栏收起。
 
 ## 推文链接（2026-11-30，网站工具页）
 

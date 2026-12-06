@@ -26,3 +26,6 @@
 .ps-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: calc(40 * var(--fr)); font-weight: 900; opacity: .4; }
 .undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(40 * var(--r) + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: calc(24 * var(--r)); max-width: 88vw; padding: calc(14 * var(--r)) calc(14 * var(--r)) calc(14 * var(--r)) calc(30 * var(--r)); border-radius: calc(18 * var(--r)); background: var(--fg); color: var(--bg); font-size: calc(24 * var(--fr)); box-shadow: 0 6rpx 24rpx rgba(0,0,0,.18); }
 .undo-act { font-weight: 700; text-decoration: underline; padding: calc(10 * var(--r)) calc(18 * var(--r)); }
+
+/* 撤销条：深色液态玻璃（与 app.wxss 的 --glass-ink 一致） */
+.undo-bar { background: var(--glass-ink); color: #fff; border: 1px solid var(--glass-ink-rim); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-8 * var(--r)) rgba(0, 0, 0, .35); }

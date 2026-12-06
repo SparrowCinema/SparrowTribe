@@ -176,3 +176,6 @@
 .tidy-chkt { flex: 1; font-size: calc(20 * var(--fr)); line-height: 1.5; color: var(--fg); }
 .tidy-foot { display: flex; gap: calc(16 * var(--r)); padding-top: calc(12 * var(--r)); }
 .tidy-foot .btn { flex: 1; text-align: center; }
+
+/* 撤销条：深色液态玻璃（与 app.wxss 的 --glass-ink 一致） */
+.undo-bar { background: var(--glass-ink); color: #fff; border: 1px solid var(--glass-ink-rim); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-8 * var(--r)) rgba(0, 0, 0, .35); }

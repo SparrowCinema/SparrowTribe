@@ -1,0 +1,39 @@
+/* 液态玻璃底栏：悬浮胶囊 + 毛玻璃 + 高光描边 + 随当前页滑动的玻璃透镜（与网站 app.css 末尾「底栏液态玻璃」一致）。
+   组件样式隔离，颜色与 --r 都在这里给默认值；cfg.js 的 ps（--r、--fr，暗色时再带一串颜色）经 style 覆盖。 */
+.tb {
+  --r: calc(100vw / 750); --fr: calc(100vw / 750);
+  --surface: #f8f2e6; --muted: #7a6a55; --accent: #8e2a22;
+  --g-tint: rgba(248, 242, 230, .7); --g-rim: rgba(255, 255, 255, .62); --g-hi: rgba(255, 255, 255, .85); --g-shade: rgba(43, 33, 23, .2);
+  --g-lens: rgba(255, 255, 255, .5); --g-lens-hi: rgba(255, 255, 255, .9);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; box-sizing: border-box;
+  display: flex; justify-content: center; pointer-events: none;
+  padding: 0 calc(24 * var(--r)) calc(16 * var(--r));
+  padding-bottom: max(calc(16 * var(--r)), calc(env(safe-area-inset-bottom) - 12px));
+  transition: transform .28s ease, opacity .2s;
+}
+.tb.dk { --g-tint: rgba(33, 27, 21, .72); --g-rim: rgba(255, 255, 255, .14); --g-hi: rgba(255, 255, 255, .18); --g-shade: rgba(0, 0, 0, .55); --g-lens: rgba(255, 255, 255, .12); --g-lens-hi: rgba(255, 255, 255, .22); }
+.tb.hide { transform: translateY(140%); opacity: 0; }
+.tb-in {
+  pointer-events: auto; position: relative; box-sizing: border-box; width: 100%; max-width: calc(760 * var(--r));
+  display: flex; padding: calc(8 * var(--r)); border-radius: 999px;
+  background: var(--g-tint); border: 1px solid var(--g-rim);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--g-hi), inset 0 -1px 1px rgba(255, 255, 255, .22), 0 calc(20 * var(--r)) calc(56 * var(--r)) calc(-12 * var(--r)) var(--g-shade), 0 calc(4 * var(--r)) calc(12 * var(--r)) rgba(43, 33, 23, .08);
+  overflow: hidden;
+}
+/* 上半部一层柔和反光 */
+.tb-in::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%; border-radius: 999px 999px 0 0; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0)); }
+.tb.dk .tb-in::after { opacity: .3; }
+.tb-lens {
+  position: absolute; top: calc(8 * var(--r)); bottom: calc(8 * var(--r)); left: calc(8 * var(--r)); width: calc((100% - 16 * var(--r)) / 4);
+  border-radius: 999px; background: linear-gradient(180deg, var(--g-lens), rgba(255, 255, 255, .18)); background-color: rgba(142, 42, 34, .08);
+  box-shadow: inset 0 1px 0 var(--g-lens-hi), 0 calc(2 * var(--r)) calc(8 * var(--r)) rgba(43, 33, 23, .12);
+  transition: transform .5s cubic-bezier(.32, 1.35, .5, 1);
+}
+.tb.dk .tb-lens { background-color: rgba(217, 99, 79, .16); }
+.tb-lens.off { opacity: 0; }
+.tb-it { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--r)); padding: calc(10 * var(--r)) 0 calc(8 * var(--r)); border-radius: 999px; }
+.tb-ic { width: calc(46 * var(--r)); height: calc(46 * var(--r)); transition: transform .25s cubic-bezier(.32, 1.35, .5, 1); }
+.tb-hv .tb-ic { transform: scale(.86); }
+.tb-t { font-size: calc(20 * var(--fr)); line-height: 1.3; color: var(--muted); }
+.tb-it.on .tb-t { color: var(--accent); font-weight: 700; }

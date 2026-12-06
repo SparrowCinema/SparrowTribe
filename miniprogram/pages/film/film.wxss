@@ -343,3 +343,6 @@
 .sh-fold.on { border-style: solid; border-color: var(--line); color: var(--fg); }
 .sh-fold.on .sh-i { transform: rotate(180deg); }
 .sh-fold.hv { opacity: .8; }
+
+/* 海报区「分享影片 / 分享海报」：透明玻璃按钮，透出背后的海报（与网站 .fd-act 一致） */
+.hact { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); border-color: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 calc(6 * var(--r)) calc(18 * var(--r)) rgba(0, 0, 0, .18); }
