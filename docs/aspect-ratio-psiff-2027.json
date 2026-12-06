@@ -1,0 +1,321 @@
+{
+  "programme": "psiff-2027",
+  "updated": "2026-12-06",
+  "verifiedRecords": {
+    "ps27-007": {
+      "cn": "突然之间",
+      "en": "All of a Sudden",
+      "ratios": [
+        "1.50:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.afcinema.com/Interview-with-Alan-Guichaoua-about-All-of-a-Sudden-by-Ryusuke-Hamaguchi.html",
+        "https://www.imdb.com/title/tt36834996/technical/"
+      ]
+    },
+    "ps27-018": {
+      "cn": "灰烬",
+      "en": "Ashes",
+      "ratios": [
+        "2.24:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt35717186/"
+      ]
+    },
+    "ps27-019": {
+      "cn": "暗杀者们",
+      "en": "The Assassin(S)",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt38708063/?_ssoLoop=1"
+      ]
+    },
+    "ps27-028": {
+      "cn": "捷克女孩",
+      "en": "Chica Checa",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.crew-united.com/en/Chica-Checa__347017.html"
+      ]
+    },
+    "ps27-031": {
+      "cn": "懦夫",
+      "en": "Coward",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.flandersimage.com/titles/coward",
+        "https://www.imdb.com/title/tt39328391/technical/"
+      ]
+    },
+    "ps27-036": {
+      "cn": "爱德华·萨义德：在世界之间",
+      "en": "Edward Said: Between Worlds",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt43677891"
+      ]
+    },
+    "ps27-038": {
+      "cn": "血肉与燃油",
+      "en": "Flesh and Fuel",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://strandreleasing.com/films/flesh-and-fuel/"
+      ]
+    },
+    "ps27-046": {
+      "cn": "脚下大地",
+      "en": "The Ground Beneath Our Feet",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://directorslibrary.com/2026/latest/film-tv/documentary/the-ground-beneath-our-feet/",
+        "https://www.evropafilmakt.com/wp-files/press-kit/2026/the-ground-beneath-our-feet.pdf#page=19"
+      ]
+    },
+    "ps27-050": {
+      "cn": "初学者心碎指南",
+      "en": "Heartbreak for Beginners",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.flandersimage.com/titles/heartbreak-for-beginners"
+      ]
+    },
+    "ps27-057": {
+      "cn": "战时离婚指南",
+      "en": "How to Divorce During the War",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://kinolorber.com/film/how-to-divorce-during-the-war"
+      ]
+    },
+    "ps27-063": {
+      "cn": "祖与占",
+      "en": "Jules and Jim",
+      "ratios": [
+        "2.35:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.criterion.com/films/218-jules-and-jim",
+        "https://www.imdb.com/title/tt0055032/technical/"
+      ]
+    },
+    "ps27-066": {
+      "cn": "拉普兰战争",
+      "en": "Lapland War",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt11947656/?_ssoLoop=1"
+      ]
+    },
+    "ps27-068": {
+      "cn": "假晚报",
+      "en": "Le Faux Soir",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.crew-united.com/en/Le-Faux-Soir__364334.html"
+      ]
+    },
+    "ps27-072": {
+      "cn": "此刻莉兹",
+      "en": "Liz Here Now",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://caribpressmagazine.com/aunjanue-ellis-taylor-plays-a-black-maid-in-liz-here-now/"
+      ]
+    },
+    "ps27-085": {
+      "cn": "弥诺陶洛斯",
+      "en": "Minotaur",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt37118301/technical/"
+      ]
+    },
+    "ps27-088": {
+      "cn": "小老鼠",
+      "en": "Mouse",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.theavalon.org/films/mouse/"
+      ]
+    },
+    "ps27-094": {
+      "cn": "扰民的北极熊",
+      "en": "Nuisance Bear",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rottentomatoes.com/m/nuisance_bear"
+      ]
+    },
+    "ps27-105": {
+      "cn": "红色机库",
+      "en": "The Red Hangar",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt37664358/technical/"
+      ]
+    },
+    "ps27-108": {
+      "cn": "罗丝",
+      "en": "Rose",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.the-match-factory.com/catalogue/films/rose.html",
+        "https://www.imdb.com/title/tt25399154/technical/"
+      ]
+    },
+    "ps27-112": {
+      "cn": "小羊肖恩：苔藓底的怪兽",
+      "en": "Shaun the Sheep: The Beast of Mossy Bottom",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rottentomatoes.com/m/shaun_the_sheep_the_beast_of_mossy_bottom",
+        "https://www.imdb.com/title/tt36841161/technical/"
+      ]
+    },
+    "ps27-123": {
+      "cn": "纠葛",
+      "en": "Tangles",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rottentomatoes.com/m/tangles",
+        "https://www.imdb.com/title/tt22183852"
+      ]
+    },
+    "ps27-125": {
+      "cn": "男高音：我叫帕蒂",
+      "en": "Tenor: My Name Is Pati",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt38598599/"
+      ]
+    },
+    "ps27-138": {
+      "cn": "余留之物",
+      "en": "What Remains",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.the-match-factory.com/catalogue/films/what-remains.html"
+      ]
+    },
+    "ps27-142": {
+      "cn": "九十度漂白",
+      "en": "Whites Wash at Ninety",
+      "ratios": [
+        "1.78:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://bsf.si/en/movie/belo-se-pere-na-devetdeset/"
+      ]
+    },
+    "ps27-144": {
+      "cn": "受审的女性",
+      "en": "Women on Trial",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt41593505"
+      ]
+    },
+    "ps27-146": {
+      "cn": "黄色信封",
+      "en": "Yellow Letters",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt32888226/?reasonForLanguagePrompt=language_preference_mismatch"
+      ]
+    },
+    "ps27-148": {
+      "cn": "尤里",
+      "en": "Youri",
+      "ratios": [
+        "2.39:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.levelk.dk/films/youri-11348"
+      ]
+    },
+    "9-temples-to-heaven-2026": {
+      "cn": "九庙上天堂",
+      "en": "9 Temples to Heaven",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.ewfilms.com.sg/directors/co-productions/"
+      ]
+    }
+  }
+}
