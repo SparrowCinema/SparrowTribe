@@ -67,7 +67,7 @@ Page({
       name: (en && p.kindEn && p.kindEn[k.id]) || k.name,
       items: evs.filter(e => e.kind === k.id).sort((a, b) => String((a.dates || [])[0] || '9').localeCompare(String((b.dates || [])[0] || '9'))).map(e => {
         const o = (en && p.evEn && p.evEn[e.id]) || {}, last = (e.dates || []).slice().sort().pop();
-        return { id: e.id, title: o.title || e.title, desc: o.desc || e.desc, lines: (o.lines || e.lines).map(l => ({ k: l[0], v: l[1] })), free: !!e.free, ended: !!last && last < today };
+        return { id: e.id, title: o.title || e.title, desc: o.desc || e.desc, lines: (o.lines || e.lines || []).map(l => ({ k: l[0], v: l[1] })), free: !!e.free, ended: !!last && last < today };
       })
     })).filter(g => g.items.length);
     this.setData({ evGroups: groups, evN: evs.length });

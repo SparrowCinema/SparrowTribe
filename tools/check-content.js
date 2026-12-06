@@ -19,6 +19,14 @@ for(const p of cat.programmes){if(!p.file)continue;for(const f of read(p.file).f
  if(films.has(f.id)){const prev=films.get(f.id);for(const k of ['warnings','contentReview','contentNote','editorial','mpa','worldPremiere','aspectRatio'])assert.deepStrictEqual(f[k],prev[k],label+' guidance differs between programmes');}
  films.set(f.id,f);
 }}
+// 影展活动格式：线上小程序（已发布版本）的专题页直接 e.lines.map，缺 lines 会让整页空白（2026-12-06 棕榈泉专题）
+for(const p of cat.programmes){const kinds=new Set((p.eventKinds||[]).map(k=>k.id)),evEn=((en.programmes||{})[p.id]||{}).evEn||{};
+ for(const e of p.events||[]){const label=p.id+' event '+e.id;
+  assert(e.id&&e.title&&kinds.has(e.kind),label+' needs id, title and a kind listed in eventKinds');
+  assert(Array.isArray(e.lines)&&e.lines.length&&e.lines.every(l=>Array.isArray(l)&&l.length===2&&l.every(x=>typeof x==='string')),label+' needs lines: [["时间","…"],["地点","…"]]');
+  assert(Array.isArray(e.dates)&&e.dates.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),label+' needs dates: ["YYYY-MM-DD"]');
+  const o=evEn[e.id];if(o&&o.lines)assert(Array.isArray(o.lines)&&o.lines.every(l=>Array.isArray(l)&&l.length===2),label+' English lines must be [[label,value]]');
+ }}
 // 用词规范（2026-12-02 用户要求）：介绍文字一律写「首作」，不写「处女作」。检查全部数据与界面文案
 for(const p of ['data/catalog.json','data/guide.json','data/i18n/en.json',...cat.programmes.filter(p=>p.file).map(p=>p.file)]){
  const txt=fs.readFileSync(path.join(root,p),'utf8');
