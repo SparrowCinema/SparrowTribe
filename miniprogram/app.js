@@ -1,4 +1,7 @@
-const Screenings = require('./utils/screenings.js');
+const Screenings0 = require('./utils/screenings.js');
+// 影片 reg 不在地区表里时（如录入成 intl），颜色为空，影片页「加入排片」按钮和头像会变成白底白字；与网站 normalizeFilm 一样归入「其他」（2026-12-06 棕榈泉专题）
+const regFix = d => { const R = d && d.reg; if (R) (d.films || []).forEach(f => { if (!R[f.reg]) { R.ot = R.ot || { n: '其他', c: '#5f6b73' }; f.reg = 'ot'; } }); return d; };
+const Screenings = Object.assign({}, Screenings0, { apply: d => regFix(Screenings0.apply(d)) });
 // 场次按日期、开场时间排好：往期专题沿用旧数据再拼上当期场次时顺序会乱，排片页日期条就会出现 18…29 之后才是 21、22
 const showSortKey = s => { const U = require('./utils/util.js'), [m, d] = String(s.d).split('/').map(Number); return U.year(s.d, s.year) * 1e6 + m * 1e4 + d * 100 + U.toMin(s.t) / 1e4; };
 const sortShows = list => list.sort((a, b) => showSortKey(a) - showSortKey(b));
