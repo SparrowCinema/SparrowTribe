@@ -25164,18 +25164,45 @@
       "evEn": {
         "ca-export": {
           "title": "California's Greatest Export: The Future of Filmmaking",
-          "venue": "Palm Springs Cultural Center · Camelot 1",
-          "note": "Free admission · Day-of box office tickets"
+          "desc": "Free admission · Day-of box office tickets",
+          "lines": [
+            [
+              "Time",
+              "Jan 8 (Fri) 2:00 PM (local time)"
+            ],
+            [
+              "Venue",
+              "Palm Springs Cultural Center · Camelot 1"
+            ]
+          ]
         },
         "biff-panel": {
           "title": "Road to the Oscars: Best International Feature Film Directors in Conversation (1:45 PM & 3:30 PM)",
-          "venue": "Annenberg Theater (Palm Springs Art Museum)",
-          "note": "Two free back-to-back panels · Day-of box office tickets"
+          "desc": "Two free back-to-back panels · Day-of box office tickets",
+          "lines": [
+            [
+              "Time",
+              "Jan 11 (Mon) 1:45 PM & 3:30 PM (local time)"
+            ],
+            [
+              "Venue",
+              "Annenberg Theater (Palm Springs Art Museum)"
+            ]
+          ]
         },
         "dave-karger": {
           "title": "50 Movie Nights: In Conversation with Dave Karger",
-          "venue": "Annenberg Theater (Palm Springs Art Museum)",
-          "note": "Live conversation with TCM host Dave Karger"
+          "desc": "Live conversation with TCM host Dave Karger",
+          "lines": [
+            [
+              "Time",
+              "Jan 14 (Thu) 4:30 PM (local time)"
+            ],
+            [
+              "Venue",
+              "Annenberg Theater (Palm Springs Art Museum)"
+            ]
+          ]
         }
       }
     },

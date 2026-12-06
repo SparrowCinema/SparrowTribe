@@ -22,7 +22,7 @@ Page({
       items: evs.filter(e => e.kind === k.id).sort((a, b) => String((a.dates || [])[0] || '9').localeCompare(String((b.dates || [])[0] || '9'))).map(e => {
         const o = (en && p.evEn && p.evEn[e.id]) || {}, last = (e.dates || []).slice().sort().pop();
         const slots = data.shows.filter(s => idx.F[s.id] && idx.F[s.id].evId === e.id && idx.F[s.id].prog === p.id).sort((a, b) => U.showDate(a) - U.showDate(b)).map(s => { const v = U.showView(s, idx, data, picked); return { key: v.key, when: v.d + ' ' + v.wk + ' ' + v.t + '–' + v.end, where: v.venue + ' ' + v.hall, picked: v.picked, past: v.past }; });
-        return { id: e.id, slots, title: o.title || e.title, desc: o.desc || e.desc, lines: (o.lines || e.lines).map(l => ({ k: l[0], v: l[1] })), free: !!e.free, ended: !!last && last < today };
+        return { id: e.id, slots, title: o.title || e.title, desc: o.desc || e.desc, lines: (o.lines || e.lines || []).map(l => ({ k: l[0], v: l[1] })), free: !!e.free, ended: !!last && last < today };
       })
     }));
     this.setData({ kindName: kind ? ((kinds.find(k => k.id === kind) && kn(kinds.find(k => k.id === kind))) || t('全部活动')) : t('全部活动'), kindN: kind ? evs.filter(e => e.kind === kind).length : evs.length, p: { name: p.name, period: p.period }, tabs: [{ id: '', name: t('全部活动') }, ...kinds.map(k => ({ id: k.id, name: kn(k) }))], groups });
