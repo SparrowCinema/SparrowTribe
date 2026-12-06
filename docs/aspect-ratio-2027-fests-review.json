@@ -1,0 +1,51 @@
+{
+  "checked": "2026-12-06",
+  "note": "Original or documented distribution ratios, not a claim that the 2027 projection container has the same ratio. Pending festival-specific specifications are noted explicitly.",
+  "verifiedRecords": {
+    "iffr27-yiannis": {
+      "cn": "扬尼斯",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.drytreefilms.com/filmography/yiannis",
+        "https://www.imdb.com/title/tt29256271/"
+      ]
+    },
+    "sd27-fools-fire": {
+      "cn": "愚人之火",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/title/tt0210047"
+      ]
+    },
+    "sd27-nitrate-kisses": {
+      "cn": "硝酸盐之吻",
+      "ratios": [
+        "1.37:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://lightcone.org/en/film-629-nitrate-kisses",
+        "https://www.imdb.com/title/tt0107693/"
+      ]
+    },
+    "sd27-dogtown-and-z-boys": {
+      "cn": "狗镇与Z男孩",
+      "ratios": [
+        "1.33:1"
+      ],
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.blu-ray.com/movies/Dogtown-and-Z-Boys-Blu-ray/7828/",
+        "https://bluray.highdefdigest.com/2786/dogtownandzboys.html",
+        "https://filmfreakcentral.net/2010/01/dogtown-z-boys/"
+      ],
+      "note": "1.33:1 home-video evidence; Rotten Tomatoes describes 1.85:1 theatrical release, so 2027 presentation not yet declared."
+    }
+  }
+}
