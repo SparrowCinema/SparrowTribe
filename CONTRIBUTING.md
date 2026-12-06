@@ -668,6 +668,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **网络慢时先用缓存（2026-11-30，`sw.js`）**：页面和 `data/` 下的 JSON 仍是网络优先，但页面超过 `SLOW_NAV_MS`（2 秒）、数据超过 `SLOW_DATA_MS`（1.5 秒）还没回来且有上次缓存时，先用缓存画出页面；网络请求在后台继续完成并更新缓存，`boot()` 8 秒后再核对一次版本（`refreshProgrammeData`），有新排片自动更新。实测服务器慢 3 秒时，回访打开从约 18 秒降到约 4 秒。部署后带哈希的 `app.js` / `app.css` 仍是缓存优先，不受影响。
 - **PR 检查**：`.github/workflows/pr-checks.yml` 在 PR 上运行与部署相同的四个检查脚本和 JS 语法检查，合并前就能看到是否会让部署失败。
 
+## 底栏液态玻璃（2026-12-06，仅网站）
+
+- 网站底部导航（`.tabbar`）是悬浮的玻璃胶囊：`backdrop-filter` 毛玻璃 + 半透明底色 + 内侧高光描边，当前页下面有一块玻璃滑块（`.tabbar .in::before`，用 `:has(.tab:nth-child(N)[aria-current="page"])` 设 `--lg-i` 定位，切换时带回弹）。样式在 `app.css` 末尾「底栏液态玻璃」一节，浅色 / 暗色各一套。不支持毛玻璃或系统开启「降低透明度」时改用实底。
+- 胶囊最宽 420px，所有屏宽都一样（覆盖了前面各断点里 `.tabbar .in` 的 max-width）；离底部 `max(8px, 安全区 - 12px)`，总高度仍在 `.app` 底部留白（72px + 安全区）以内。新增贴底的浮动元素时注意别被胶囊挡住。
+- 小程序用的是微信原生 `tabBar`，原生栏不能做毛玻璃，这次没有改。
+
 ## 推文链接（2026-11-30，网站工具页）
 
 - 网站 `#links`（不在导航里，直接打开 `https://sparrowcinema.org/#links`）：按专题列出每个专题和每部影片的「小程序路径」（`pages/programme/programme?id=…` / `pages/film/film?id=…`，公众号插入小程序时填页面路径）和「网页链接」（`/?go=prog-…` / `/?go=film-…`，有些 App 会去掉 `#` 后面的部分，`?go=` 由 `index.html` 换回 `#…`），点按钮即复制。可搜片名、导演或专题。代码 `js/programmes.js` 的 `linksPage`，样式 `.plk-*`（注意 `.lk-*` 是顶栏品牌标志在用的类名）。
