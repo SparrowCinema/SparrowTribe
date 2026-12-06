@@ -1,0 +1,9 @@
+<view class="tb {{dk ? 'dk' : ''}} {{hide ? 'hide' : ''}}" style="{{ps}}">
+  <view class="tb-in">
+    <view class="tb-lens {{selected < 0 ? 'off' : ''}}" style="transform:translateX({{selected * 100}}%)" />
+    <view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}" hover-class="tb-hv" hover-stay-time="80" data-i="{{index}}" bindtap="go" aria-role="tab" aria-label="{{item.t}}" aria-selected="{{selected === index}}">
+      <image class="tb-ic" src="/images/tab/{{item.n}}{{selected === index ? '-on' : ''}}{{dk ? '-d' : ''}}.png" mode="aspectFit" />
+      <text class="tb-t">{{item.t}}</text>
+    </view>
+  </view>
+</view>

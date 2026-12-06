@@ -79,3 +79,24 @@ input, textarea { color: var(--fg); }
 .prewarn.tight{color:var(--ochre)}
 .prewarn.clash{color:#c4372d}
 .prewarn.clash::before{content:"⚠ "}
+
+/* ===== 液态玻璃（2026-12-06，与网站 app.css「液态玻璃」一致）：浮在内容上的按钮与栏用半透明毛玻璃 + 内侧高光描边。
+   颜色变量浅色在这里，暗色在 utils/cfg.js 的 DARK。--glass 是浅玻璃（回到顶部、多选导出条），--glass-ink 是深玻璃（撤销条、轻提示）。
+   底部标签栏是 custom-tab-bar 组件（样式隔离，自带一套同样的变量）；标签页 wxss 里设 --tabh 给它留位置。 */
+page {
+  --glass: rgba(248, 242, 230, .68); --glass-rim: rgba(255, 255, 255, .62); --glass-hi: rgba(255, 255, 255, .85); --glass-shade: rgba(43, 33, 23, .2);
+  --glass-ink: rgba(36, 28, 21, .84); --glass-ink-rim: rgba(255, 255, 255, .16);
+  --tabh: 0px;
+}
+.wrap { padding-bottom: calc(150 * var(--r) + var(--tabh)); }
+.to-top {
+  bottom: calc(40 * var(--r) + var(--tabh));
+  background: var(--glass); border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(16 * var(--r)) calc(40 * var(--r)) calc(-14 * var(--r)) var(--glass-shade);
+}
+.home-tip, .home-tip-arrow {
+  background: var(--glass-ink);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+}
+.home-tip { border: 1px solid var(--glass-ink-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 calc(12 * var(--r)) calc(36 * var(--r)) rgba(0, 0, 0, .28); }

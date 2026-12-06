@@ -27,7 +27,7 @@ Page({
   toTop() { T.go(); },
   data: { reg:'all',len:'all',year:'all',city:'all',mine:'all',q:'',selectorType:'',selectorQuery:'',selectorRows:[],pf: 'all', progs: [], secs: [], past: [], pastN: 0, n: 0 },
   switchLang() { app.switchLang(); },
-  onLoad() {
+  onLoad() { try { const TB = require('../../utils/tabbar.js'); if (TB && TB.watch) TB.watch(this, ['selectorType']); } catch (e) { } /* 弹层打开时收起液态玻璃底栏 */
     let f = {}; try { f = wx.getStorageSync(FOLD_KEY) || {}; } catch (e) { }
     this.folds = f; this.pastOpen = {}; this.goneOpen = {};
     this.setData({ i: I.dict(), en: I.isEn() }); wx.setNavigationBarTitle({ title: t('片目') });

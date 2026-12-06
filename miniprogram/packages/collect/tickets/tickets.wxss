@@ -198,3 +198,8 @@
 .library-search{display:flex;align-items:center;gap:calc(16 * var(--r));border:calc(1 * var(--r)) solid var(--line);border-radius:calc(20 * var(--r));background:var(--surface);padding:calc(18 * var(--r)) calc(24 * var(--r));margin:calc(8 * var(--r)) 0 calc(16 * var(--r))}
 .library-search>text{font-size:calc(24 * var(--fr));color:var(--muted)}
 .library-search input{flex:1;min-width:0;font-size:calc(20 * var(--fr))}
+
+/* 多选导出条：液态玻璃（与 app.wxss 的 --glass 一致） */
+.tk-pickbar, .al-pickbar { background: var(--glass); border: 1px solid var(--glass-rim); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-10 * var(--r)) var(--glass-shade); }
+/* 月份吸顶标题：液态玻璃（与网站 .ticket-month-h 一致），滚过去的票根在下面透出模糊 */
+.tk-mh { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
