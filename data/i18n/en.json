@@ -285,7 +285,8 @@
     "已复制购票链接": "Ticket link copied",
     "院线新片：购票直达": "Now Showing: book tickets",
     "院线新片购票直达": "Now Showing: book tickets",
-    "动画": "Animation"
+    "动画": "Animation",
+    "底栏换上液态玻璃": "Liquid-glass tab bar"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -28720,6 +28721,7 @@
     "博尔德": "Boulder",
     "论文电影": "Essay Film",
     "新增 2027 圣丹斯与鹿特丹电影节专题": "Added 2027 Sundance & IFFR Rotterdam Specials",
-    "上线「2027年圣丹斯电影节」（博尔德首届，1月21日–31日）与「2027鹿特丹国际电影节」（第56届，1月28日–2月7日）两个影展专题，已率先收录两展官方首批公布片单、博尔德与鹿特丹官方放映场馆及鹿特丹竞赛评审团，后续将随官网发布持续同步完整片单与排片。": "Launched festival specials for the 2027 Sundance Film Festival (Boulder debut, Jan 21–31) and 56th IFFR Rotterdam (Jan 28–Feb 7), featuring their first officially announced titles, official venues, and IFFR 2027 competition juries. Full lineups and schedules will sync continuously as announced."
+    "上线「2027年圣丹斯电影节」（博尔德首届，1月21日–31日）与「2027鹿特丹国际电影节」（第56届，1月28日–2月7日）两个影展专题，已率先收录两展官方首批公布片单、博尔德与鹿特丹官方放映场馆及鹿特丹竞赛评审团，后续将随官网发布持续同步完整片单与排片。": "Launched festival specials for the 2027 Sundance Film Festival (Boulder debut, Jan 21–31) and 56th IFFR Rotterdam (Jan 28–Feb 7), featuring their first officially announced titles, official venues, and IFFR 2027 competition juries. Full lineups and schedules will sync continuously as announced.",
+    "网站底部导航改为悬浮的玻璃胶囊：半透明、带高光，切换页面时玻璃滑块跟着移动；系统开启「降低透明度」时自动改回实底。": "The site's bottom navigation is now a floating glass capsule: translucent with a soft highlight, and a glass slider that follows you between tabs. With Reduce Transparency turned on it switches back to a solid bar."
   }
 }

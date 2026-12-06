@@ -2031,3 +2031,38 @@ a.my-entry{color:inherit;text-decoration:none}.my-dashboard .my-menu>a.my-entry:
 /* 购票直达（院线新片专题页，2026-12-05） */
 .pg-buy .primary-button{width:100%}
 .bd-code{margin:0 auto 14px;text-align:center}.bd-code img{width:180px;max-width:60%;aspect-ratio:1;object-fit:contain;border-radius:var(--r-m);background:#fff;padding:8px}.bd-code figcaption{font-size:var(--t-xs);color:var(--muted);margin-top:6px}
+
+/* ===== 底栏液态玻璃（2026-12-06）：悬浮胶囊 + 毛玻璃 + 高光描边 + 随当前页滑动的玻璃透镜 ===== */
+.tabbar{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;
+  padding:0 max(12px,env(safe-area-inset-right,0px)) max(8px,calc(env(safe-area-inset-bottom,0px) - 12px)) max(12px,env(safe-area-inset-left,0px))}
+.tabbar .in{--lg-tint:color-mix(in srgb,var(--surface) 66%,transparent);--lg-rim:rgba(255,255,255,.62);--lg-hi:rgba(255,255,255,.85);--lg-shade:rgba(43,33,23,.18);
+  pointer-events:auto;position:relative;isolation:isolate;max-width:420px;padding:4px;border-radius:var(--r-pill);
+  background:var(--lg-tint);border:1px solid var(--lg-rim);
+  -webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);backdrop-filter:blur(22px) saturate(180%) brightness(1.05);
+  box-shadow:inset 0 1px 0 var(--lg-hi),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.2),0 10px 30px -6px var(--lg-shade),0 2px 6px rgba(43,33,23,.08)}
+/* 表面高光：上半部一层柔和反光 */
+.tabbar .in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.06) 48%,transparent 52%,rgba(255,255,255,.08) 100%);mix-blend-mode:soft-light}
+/* 当前页的玻璃透镜：按 aria-current 用 :has 定位，切换时带一点回弹 */
+.tabbar .in::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 4);border-radius:var(--r-pill);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22)),color-mix(in srgb,var(--accent) 10%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04),0 1px 4px rgba(43,33,23,.12);
+  transform:translateX(calc(var(--lg-i,0) * 100%));transition:transform .5s cubic-bezier(.32,1.35,.5,1),opacity .2s;opacity:0}
+.tabbar .in:has(.tab[aria-current="page"])::before{opacity:1}
+.tabbar .in:has(.tab:nth-child(2)[aria-current="page"]){--lg-i:1}
+.tabbar .in:has(.tab:nth-child(3)[aria-current="page"]){--lg-i:2}
+.tabbar .in:has(.tab:nth-child(4)[aria-current="page"]){--lg-i:3}
+.tabbar .tab{z-index:1;gap:1px;padding:6px 0 5px;border-radius:var(--r-pill);font-size:var(--t-xs);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tabbar .tab svg{transition:transform .25s cubic-bezier(.32,1.35,.5,1)}
+.tabbar .tab:active svg{transform:scale(.86)}
+.tabbar .tab[aria-current="page"]::before{display:none}
+.tabbar .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabbar .in{--lg-tint:color-mix(in srgb,var(--surface) 62%,transparent);--lg-rim:rgba(255,255,255,.14);--lg-hi:rgba(255,255,255,.18);--lg-shade:rgba(0,0,0,.55)}
+  :root:not([data-theme="light"]) .tabbar .in::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.4)}
+  :root:not([data-theme="light"]) .tabbar .in::after{opacity:.35}}
+:root[data-theme="dark"] .tabbar .in{--lg-tint:color-mix(in srgb,var(--surface) 62%,transparent);--lg-rim:rgba(255,255,255,.14);--lg-hi:rgba(255,255,255,.18);--lg-shade:rgba(0,0,0,.55)}
+:root[data-theme="dark"] .tabbar .in::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .tabbar .in::after{opacity:.35}
+/* 不支持毛玻璃、或系统开启「降低透明度」时用实底，保证文字清楚 */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.tabbar .in{--lg-tint:var(--surface)}}
+@media (prefers-reduced-transparency:reduce){.tabbar .in{--lg-tint:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
