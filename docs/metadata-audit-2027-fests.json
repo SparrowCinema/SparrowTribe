@@ -1,0 +1,376 @@
+{
+  "programmes": [
+    "iffr-2027",
+    "sundance-2027"
+  ],
+  "updated": "2026-12-06",
+  "ratingOrder": [
+    "Douban",
+    "IMDb",
+    "Rotten Tomatoes Tomatometer",
+    "Metacritic Metascore",
+    "Letterboxd"
+  ],
+  "note": "Review of 17 new records and shared Memento record. Ratings are retrieved snapshots of the original film, not festival-restoration-specific ratings. Cached sources may predate the check. Unverified values are null; reported values are explicitly transcribed from identified third-party replicas. No new screening dates, DCP crop, or premiere dates inferred from release windows.",
+  "records": {
+    "iffr27-in-the-name-of-galeela": {
+      "title": "In the Name of Galeela",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://letterboxd.com/film/in-the-name-of-galeela/",
+        "https://www.canneslions.com/awards/jury/mohamed-el-zayat-271878"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "Letterboxd 条目已核实；无聚合评分。",
+        "导演履历来源于 Cannes Lions 官方评审简介。"
+      ]
+    },
+    "iffr27-kids-go-free": {
+      "title": "Kids Go Free",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt3883738/",
+        "https://www.colum.edu/news-and-events/columbia-stories/2021/ctva-alum-driven-film-launches-fundraiser"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。"
+      ]
+    },
+    "iffr27-the-muglur": {
+      "title": "The Muglur",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt36839935/",
+        "https://www.imdb.com/title/tt36839935/fullcredits/"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。",
+        "已校正导演籍贯字段与原有导演简介一致；合拍国家仍为墨西哥/阿根廷。"
+      ]
+    },
+    "iffr27-portrait-of-a-young-criminal": {
+      "title": "Portrait of a Young Criminal",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt31614071/",
+        "https://www.imdb.com/title/tt31614071/"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。"
+      ]
+    },
+    "iffr27-ali-and-bens-spicy-meats": {
+      "title": "Ali and Ben's Spicy Meats",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt50289088/",
+        "https://www.imdb.com/name/nm6267015/"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。"
+      ]
+    },
+    "iffr27-karl-marx-luanda": {
+      "title": "Karl Marx, Luanda",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt50289087/",
+        "https://indielisboa.com/wp-content/uploads/2026/05/Booklet-Industry_2026.pdf#page=26",
+        "https://vp.eventival.com/portopostdoc/2026/film/1292985"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。",
+        "制作阶段演员及联合编剧名单。",
+        "工作样片资料；片长与站内影展数据不一致，不擅自覆盖。"
+      ]
+    },
+    "iffr27-the-lapse": {
+      "title": "The Lapse",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.rabbitravelogue.com/thelapse",
+        "https://filmsandfestivals.britishcouncil.org/index.php/projects/the-lapse"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "年份口径存在差异，暂保留影展登记2027；片长71分钟和英语均一致。"
+      ]
+    },
+    "iffr27-tehran-obscure-atelier": {
+      "title": "Tehran the Obscure Atelier of Desire",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。"
+      ]
+    },
+    "iffr27-waiting-room": {
+      "title": "Waiting Room",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "官方通稿转载确认纪录片主角为巴勒斯坦摄影记者及家人。"
+      ]
+    },
+    "iffr27-yiannis": {
+      "title": "Yiannis",
+      "sources": [
+        "https://www.screendaily.com/news/rotterdam-film-festival-unveils-first-world-premieres-for-2027-edition/5221886.article",
+        "https://kzk101.com/rotterdam-unveils-first-titles-locked-to-world-premiere-at-2027-edition/",
+        "https://www.imdb.com/title/tt29256271/",
+        "https://www.drytreefilms.com/filmography/yiannis"
+      ],
+      "notes": [
+        "首批世界首映入选及单元已复核；首映具体日期、分级、感官细节尚未确认。新片尚无可核实的五平台聚合评分，不填预测值。",
+        "IMDb 对应影片已确认，未显示聚合评分。",
+        "片长104分钟与IMDb100分钟有差异；保留站内100分钟，画幅一致。"
+      ]
+    },
+    "sd27-better-luck-tomorrow": {
+      "title": "Better Luck Tomorrow",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://movie.douban.com/subject/1459023/",
+        "https://www.imdb.com/title/tt0280477/ratings/",
+        "https://www.rottentomatoes.com/m/better_luck_tomorrow",
+        "https://www.imdb.com/title/tt0280477/",
+        "https://bingebase.com/movies/better-luck-tomorrow-2003",
+        "https://letterboxd.com/film/better-luck-tomorrow/"
+      ],
+      "ratings": [
+        7.5,
+        7,
+        82,
+        67,
+        3.6
+      ],
+      "ratingSources": {
+        "db": "https://movie.douban.com/subject/1459023/",
+        "imdb": "https://www.imdb.com/title/tt0280477/ratings/",
+        "rt": "https://www.rottentomatoes.com/m/better_luck_tomorrow",
+        "mc": "https://www.imdb.com/title/tt0280477/",
+        "lb": "https://bingebase.com/movies/better-luck-tomorrow-2003"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。"
+      ]
+    },
+    "sd27-dogtown-and-z-boys": {
+      "title": "Dogtown and Z-Boys",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://movie.douban.com/subject/1394828/",
+        "https://www.imdb.com/title/tt0275309/ratings/",
+        "https://www.rottentomatoes.com/m/dogtown_and_zboys",
+        "https://www.imdb.com/title/tt0275309/criticreviews/",
+        "https://www.flicks.com.au/movie/dogtown-and-zboys/",
+        "https://letterboxd.com/film/dogtown-and-z-boys/",
+        "https://fest.afi.com/2001/documentary-competition-2001/dogtown-and-z-boys/",
+        "https://s3.amazonaws.com/SA_SubForm_etc/2016_SA_NomsWinners_031316.pdf#page=30",
+        "https://bluray.highdefdigest.com/2786/dogtownandzboys.html"
+      ],
+      "ratings": [
+        8.5,
+        7.6,
+        91,
+        76,
+        3.8
+      ],
+      "ratingSources": {
+        "db": "https://movie.douban.com/subject/1394828/",
+        "imdb": "https://www.imdb.com/title/tt0275309/ratings/",
+        "rt": "https://www.rottentomatoes.com/m/dogtown_and_zboys",
+        "mc": "https://www.imdb.com/title/tt0275309/criticreviews/",
+        "lb": "https://www.flicks.com.au/movie/dogtown-and-zboys/"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。",
+        "独立精神奖年份按Film Independent官方2002年获奖名单修正为2002。",
+        "蓝光画幅有第二来源支持，原网站记录与RT院线资料冲突，保留1.33并备注。旧豆瓣编号改为通过2002奖项页核实的1394828。"
+      ]
+    },
+    "sd27-fools-fire": {
+      "title": "Fool's Fire",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://www.imdb.com/title/tt0210047",
+        "https://letterboxd.com/film/fools-fire/",
+        "https://www.julietaymor.org/foolsfire"
+      ],
+      "ratings": [
+        null,
+        7.1,
+        null,
+        null,
+        null
+      ],
+      "ratingSources": {
+        "imdb": "https://www.imdb.com/title/tt0210047"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。",
+        "导演官网核对首映日期和美术、摄影、舞蹈主创。"
+      ]
+    },
+    "sd27-nitrate-kisses": {
+      "title": "Nitrate Kisses",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://movie.douban.com/subject/4207609/",
+        "https://www.imdb.com/title/tt0107693/",
+        "https://www.rottentomatoes.com/m/nitrate_kisses",
+        "https://letterboxd.com/film/nitrate-kisses/",
+        "https://www.filmlinc.org/nyff2026/films/nitrate-kisses/",
+        "https://lightcone.org/en/film-629-nitrate-kisses"
+      ],
+      "ratings": [
+        null,
+        7.1,
+        null,
+        null,
+        null
+      ],
+      "ratingSources": {
+        "db": "https://movie.douban.com/subject/4207609/",
+        "imdb": "https://www.imdb.com/title/tt0107693/",
+        "rt": "https://www.rottentomatoes.com/m/nitrate_kisses"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。",
+        "豆瓣条目显示暂无评分；RT页面仅2篇评论，无Tomatometer；不写入百分比。",
+        "纽约电影节官方修复版世界首映、片长65分钟；不改原片片长。",
+        "原片及发行DCP画幅支持。"
+      ]
+    },
+    "sd27-real-women-have-curves": {
+      "title": "Real Women Have Curves",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://movie.douban.com/subject/1305802/",
+        "https://www.imdb.com/title/tt0296166/ratings",
+        "https://www.rottentomatoes.com/m/real_women_have_curves",
+        "https://www.imdb.com/title/tt0296166/criticreviews/",
+        "https://www.flicks.co.uk/movie/real-women-have-curves/",
+        "https://letterboxd.com/film/real-women-have-curves/"
+      ],
+      "ratings": [
+        7.6,
+        6.9,
+        85,
+        71,
+        4
+      ],
+      "ratingSources": {
+        "db": "https://movie.douban.com/subject/1305802/",
+        "imdb": "https://www.imdb.com/title/tt0296166/ratings",
+        "rt": "https://www.rottentomatoes.com/m/real_women_have_curves",
+        "mc": "https://www.imdb.com/title/tt0296166/criticreviews/",
+        "lb": "https://www.flicks.co.uk/movie/real-women-have-curves/"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。"
+      ]
+    },
+    "sd27-swoon": {
+      "title": "Swoon",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://movie.douban.com/subject/1306458/",
+        "https://www.imdb.com/title/tt0105508/",
+        "https://www.rottentomatoes.com/m/swoon",
+        "https://mdblist.com/movie/dboj-swoon",
+        "https://letterboxd.com/film/swoon/",
+        "https://www.imdb.com/title/tt0105508/"
+      ],
+      "ratings": [
+        7.9,
+        6.6,
+        75,
+        null,
+        3.4
+      ],
+      "ratingSources": {
+        "db": "https://movie.douban.com/subject/1306458/",
+        "imdb": "https://www.imdb.com/title/tt0105508/",
+        "rt": "https://www.rottentomatoes.com/m/swoon",
+        "lb": "https://mdblist.com/movie/dboj-swoon"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。",
+        "R为美国公映版分级，不代表本届修复版。"
+      ]
+    },
+    "sd27-y-tu-mama-tambien": {
+      "title": "Y tu mamá también",
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/",
+        "https://cupfox.love/list/TSPDT21%E4%B8%96%E7%BA%AA%E6%9C%80%E4%BD%B3%E5%BD%B1%E7%89%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89",
+        "https://www.imdb.com/title/tt0245574/ratings/",
+        "https://www.rottentomatoes.com/m/y_tu_mama_tambien",
+        "https://www.metacritic.com/movie/y-tu-mama-tambien/",
+        "https://tilt.guide/watch/movie/1391",
+        "https://letterboxd.com/film/y-tu-mama-tambien/"
+      ],
+      "ratings": [
+        7.6,
+        7.7,
+        90,
+        89,
+        4.2
+      ],
+      "ratingSources": {
+        "db": "https://cupfox.love/list/TSPDT21%E4%B8%96%E7%BA%AA%E6%9C%80%E4%BD%B3%E5%BD%B1%E7%89%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89",
+        "imdb": "https://www.imdb.com/title/tt0245574/ratings/",
+        "rt": "https://www.rottentomatoes.com/m/y_tu_mama_tambien",
+        "mc": "https://www.metacritic.com/movie/y-tu-mama-tambien/",
+        "lb": "https://tilt.guide/watch/movie/1391"
+      },
+      "notes": [
+        "原片评分快照，非2027修复版本独立评分；IMDb/RT/Metascore采用可查聚合信息。",
+        "豆瓣直接页面可获取的缓存较旧（部分约1.3至1.5年），Letterboxd通过具名聚合快照获取，标为reported，不宣称是当日实时值；空值保持未核实。",
+        "豆瓣主页面未能打开，以可核实的第三方豆瓣镜像收录7.6，标reported。"
+      ]
+    },
+    "memento": {
+      "title": "Memento",
+      "ratings": [
+        8.7,
+        8.4,
+        93,
+        83,
+        4.18
+      ],
+      "sources": [
+        "https://www.sundance.org/blogs/2027-sundance-film-festival-reveals-legacy-programming/"
+      ],
+      "notes": [
+        "已从院线2026专题共享条目关联，不重复创建或改动院线放映规格；已有五平台评分、深度介绍、首映及画幅。圣丹斯专题备注已正确标记4K Cinema Interruptus双场讨论活动。"
+      ]
+    }
+  }
+}
