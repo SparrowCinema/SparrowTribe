@@ -1,6 +1,6 @@
 {
   "programme": "psiff-2027",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "verifiedRecords": {
     "ps27-035": {
       "cn": "饮鸩：毒害美国",
@@ -40,6 +40,1264 @@
       "checked": "2026-12-05",
       "sources": [
         "https://www.psfilmfest.org/filmfest/film-finder/presenting-dita-von-teese"
+      ]
+    },
+    "ps27-001": {
+      "cn": "111号航班：哈利法克斯的回响",
+      "en": "111 - Echoes From Halifax",
+      "date": "2026-09",
+      "festival": "Atlantic International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://atlanticfilmfestival.ca/news-and-stories/aiff2026-openinggala"
+      ]
+    },
+    "ps27-003": {
+      "cn": "伴奏者",
+      "en": "The Accompanist",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://tribecafilm.com/festival/archive/accompanist-2026"
+      ]
+    },
+    "ps27-004": {
+      "cn": "亚当的苹果",
+      "en": "Adam’S Apple",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.bradfordoperations.com/post-production/adams-apple"
+      ]
+    },
+    "ps27-005": {
+      "cn": "成人监护",
+      "en": "Adult Supervision",
+      "date": "2026-09",
+      "festival": "Fantastic Fest",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/screen-network/adult-supervision-director-on-nightmarish-experience-that-inspired-swedish-oscar-entry/5223093.article"
+      ]
+    },
+    "ps27-006": {
+      "cn": "艾格尼丝与阿米尔",
+      "en": "Agnes & Amir",
+      "date": "2026-06-28",
+      "festival": "Filmfest München",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.talentrepublicagency.de/directors/helena-hufnagel",
+        "https://www.filmportal.de/film/lieblingsmenschen-die-aussergewoehnliche-freundschaft-von-agnes-amir"
+      ]
+    },
+    "ps27-007": {
+      "cn": "突然之间",
+      "en": "All of a Sudden",
+      "date": "2026-05-15",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/All_of_a_Sudden_%282026_film%29",
+        "https://www.asianworldfilmfest.org/2026-films/all-of-a-sudden"
+      ]
+    },
+    "ps27-009": {
+      "cn": "神奇活海猴",
+      "en": "Amazing Live Sea Monkeys",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://hechoamanofilms.net/about"
+      ]
+    },
+    "ps27-010": {
+      "cn": "亚马逊狂热",
+      "en": "Amazomania",
+      "date": "2026-03",
+      "festival": "CPH:DOX",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://cphdox.dk/film/amazomania/"
+      ]
+    },
+    "ps27-013": {
+      "cn": "昂格",
+      "en": "Angh",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://ipr.nagaland.gov.in/nagaland-government-fetes-theja-rio"
+      ]
+    },
+    "ps27-014": {
+      "cn": "阿尼玛",
+      "en": "Anima",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://saturation.io/press/release/sxsw-2026-world-premiere"
+      ]
+    },
+    "ps27-015": {
+      "cn": "反天后：卡罗尔·波普自白",
+      "en": "Antidiva: The Carole Pope Confessions",
+      "date": "2026-04-23",
+      "festival": "Hot Docs Canadian International Documentary Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://s3.amazonaws.com/assets.hotdocs.ca/releases/HDF26MK_FullMediaKit.pdf#page=7",
+        "https://s3.amazonaws.com/assets.hotdocs.ca/doc/HD26_Screening-Schedule.pdf#page=6"
+      ]
+    },
+    "ps27-016": {
+      "cn": "随时便利店",
+      "en": "Anymart",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://splatfilmfest.com/en/film/anymart-en/"
+      ]
+    },
+    "ps27-017": {
+      "cn": "阿鲁",
+      "en": "Árru",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://vimeo.com/1165986810"
+      ]
+    },
+    "ps27-018": {
+      "cn": "灰烬",
+      "en": "Ashes",
+      "date": "2026-05-13",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/news/mexicos-diego-luna-on-the-complicated-phenomenon-of-global-migration-and-finding-hope-in-filmmaking/5219426.article",
+        "https://en.wikipedia.org/wiki/Ashes_%282026_film%29"
+      ]
+    },
+    "ps27-019": {
+      "cn": "暗杀者们",
+      "en": "The Assassin(S)",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.koreanfilm.or.kr/mobile3/news/newsView.jsp?seq=6488"
+      ]
+    },
+    "ps27-020": {
+      "cn": "任务",
+      "en": "The Assignment",
+      "date": "2026-11",
+      "festival": "Tallinn Black Nights Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://poff.ee/en/film/the-assignment/"
+      ]
+    },
+    "ps27-021": {
+      "cn": "突袭天堂",
+      "en": "Attack on Paradise",
+      "date": "2026-07-19",
+      "festival": "Fantasia International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screenflanders.be/en/news-events/paradise-naar-fantasia-festival",
+        "https://www.dreadcentral.com/exclusive/579396/gun-ablaze-in-action-packed-attack-on-paradise-teaser-trailer-exclusive/"
+      ]
+    },
+    "ps27-023": {
+      "cn": "勇敢的小猫",
+      "en": "Brave Cat",
+      "date": "2026-06",
+      "festival": "Annecy International Animation Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.imdb.com/name/nm6594925/news/"
+      ]
+    },
+    "ps27-024": {
+      "cn": "布莱恩",
+      "en": "Brian",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://schedule.sxsw.com/contributors/2241351"
+      ]
+    },
+    "ps27-025": {
+      "cn": "勃艮第",
+      "en": "Burgundy",
+      "date": "2026-09-03",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Burgundy_%28film%29"
+      ]
+    },
+    "ps27-026": {
+      "cn": "卡尔·萨根：我们皆为星尘",
+      "en": "Carl Sagan: We Are Made of Star Stuff",
+      "date": "2026-09",
+      "festival": "Telluride Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.leonarddavid.com/world-premier-carl-sagan-documentary/"
+      ]
+    },
+    "ps27-027": {
+      "cn": "夏延",
+      "en": "Cheyenne",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.thefilmcollaborative.org/films/cheyenne"
+      ]
+    },
+    "ps27-028": {
+      "cn": "捷克女孩",
+      "en": "Chica Checa",
+      "date": "2026-07",
+      "festival": "Karlovy Vary International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.kviff.com/en/programme/film/84/49856-chica-checa"
+      ]
+    },
+    "ps27-029": {
+      "cn": "公民奥萨马",
+      "en": "Citizen Osama",
+      "date": "2026-09-05",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Citizen_Osama",
+        "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/al-mowaten-osama-citizen-osama-2026-09-05-17-00"
+      ]
+    },
+    "ps27-030": {
+      "cn": "克拉丽莎",
+      "en": "Clarissa",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.quinzaine-cineastes.fr/en/film/clarissa"
+      ]
+    },
+    "ps27-031": {
+      "cn": "懦夫",
+      "en": "Coward",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://mubifest.com/en/istanbul/tr-coward"
+      ]
+    },
+    "ps27-032": {
+      "cn": "达琳·洛夫：我知来时路",
+      "en": "Darlene Love: I Know Where I’Ve Been",
+      "date": "2026-09-15",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.broadwayworld.com/bwwtv/article/Photos-DARLENE-LOVE-I-KNOW-WHERE-IVE-BEEN-World-Premieres-at-TIFF-20260915"
+      ]
+    },
+    "ps27-034": {
+      "cn": "德恩西：布鲁斯·邓恩的非凡人生",
+      "en": "Dernsie: The Amazing Life of Bruce Dern",
+      "date": "2026-05-20",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.eyeforfilm.co.uk/news/2026-05-21-standing-ovation-for-bruce-dern-in-cannes-news-story-by-amber-wilkinson",
+        "https://www.justjared.com/2026/05/20/laura-dern-takes-break-from-white-lotus-filming-to-support-dad-bruce-derns-documentary-premiere-at-cannes-film-festival/"
+      ]
+    },
+    "ps27-036": {
+      "cn": "爱德华·萨义德：在世界之间",
+      "en": "Edward Said: Between Worlds",
+      "date": "2026-09-12",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Edward_Said%3A_Between_Worlds"
+      ]
+    },
+    "ps27-037": {
+      "cn": "家庭电影",
+      "en": "Family Movie",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://schedule.sxsw.com/2026/films/2241486"
+      ]
+    },
+    "ps27-038": {
+      "cn": "血肉与燃油",
+      "en": "Flesh and Fuel",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.semainedelacritique.com/en/edition/2026/movie/du-fioul-dans-les-arteres"
+      ]
+    },
+    "ps27-039": {
+      "cn": "大濛",
+      "en": "A Foggy Tale",
+      "date": "2025-11-06",
+      "festival": "Taipei Golden Horse Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.goldenhorse.org.tw/news/detail/2322?r=en"
+      ]
+    },
+    "ps27-040": {
+      "cn": "弗兰普顿",
+      "en": "Frampton",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://d13jj08vfqimqg.cloudfront.net/uploads/press_release/document/831/TF26_Features_%2B_Shorts_Press_Release_Embargoed_4.16.26_.docx.pdf#page=6"
+      ]
+    },
+    "ps27-041": {
+      "cn": "弗兰克与路易斯",
+      "en": "Frank & Louis",
+      "date": "2026-01",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/frank-louis"
+      ]
+    },
+    "ps27-042": {
+      "cn": "弗兰克与珀西",
+      "en": "Frank and Percy",
+      "date": "2026-10",
+      "festival": "BFI London Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://johngorestudios.com/frank-and-percy-world-premiere-at-the-bfi-london-film-festival/"
+      ]
+    },
+    "ps27-043": {
+      "cn": "复仇女神",
+      "en": "Furies",
+      "date": "2026-09-04",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Furies_%282026_film%29"
+      ]
+    },
+    "ps27-044": {
+      "cn": "梦想中的花园",
+      "en": "The Garden We Dreamed",
+      "date": "2026-02-13",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/media/download/presse/pr-agent-innen/76-ifb/76_th_berlinale_pr-agents_panorama.pdf#page=2",
+        "https://www.imdb.com/title/tt39367313/releaseinfo/"
+      ]
+    },
+    "ps27-046": {
+      "cn": "脚下大地",
+      "en": "The Ground Beneath Our Feet",
+      "date": "2025-03-25",
+      "festival": "CPH:DOX",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Ground_Beneath_Our_Feet"
+      ]
+    },
+    "ps27-047": {
+      "cn": "大地的成长",
+      "en": "Growth of the Soil",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.nfi.no/en/news/growth-of-the-soil-is-norways-oscar-submission"
+      ]
+    },
+    "ps27-048": {
+      "cn": "古古的世界",
+      "en": "Gugu’S World",
+      "date": "2026-02-13",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gugu%27s_World"
+      ]
+    },
+    "ps27-049": {
+      "cn": "古里亚",
+      "en": "Guria",
+      "date": "2026-09-09",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://swissfilms.ch/en/movie/guria/7ce55bdf0a434751a87f7ea8093a8ef0",
+        "https://1tv.ge/lang/en/news/83rd-venice-international-film-festival-opens-as-levan-koguashvilis-guria-prepares-for-world-premiere/"
+      ]
+    },
+    "ps27-052": {
+      "cn": "抓紧我",
+      "en": "Hold Onto Me",
+      "date": "2026-01-26",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.cbn.com.cy/article/125350/double-standing-ovation-for-first-cypriot-greek-language-production-to-premiere-at-sundance-hold-onto-me-by-myrsini-aristidou"
+      ]
+    },
+    "ps27-054": {
+      "cn": "落水之人",
+      "en": "Hombre Al Agua",
+      "date": "2026-09-06",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hombre_al_agua"
+      ]
+    },
+    "ps27-055": {
+      "cn": "热水",
+      "en": "Hot Water",
+      "date": "2026-01-23",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://nz.news.yahoo.com/sundance-road-movie-hot-water-153000413.html",
+        "https://fest26-wp.festival.sundance.org/blogs/a-moving-road-trip-across-the-american-west-in-hot-water/"
+      ]
+    },
+    "ps27-056": {
+      "cn": "批评之家",
+      "en": "House of Criticism",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://tribecafilm-production.herokuapp.com/press-center/press-releases/tribeca-festival-unveils-2026-feature-and-short-film-lineup-for-milestone-25th-anniversary-year"
+      ]
+    },
+    "ps27-057": {
+      "cn": "战时离婚指南",
+      "en": "How to Divorce During the War",
+      "date": "2026-01",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.kviff.com/en/programme/film/84/49696-how-to-divorce-during-the-war"
+      ]
+    },
+    "ps27-058": {
+      "cn": "蜂鸟绘芬芳之歌",
+      "en": "The Hummingbird Paints Fragrant Songs",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.heyhaveyouseen.com/tiff-2026-day-twelve/"
+      ]
+    },
+    "ps27-059": {
+      "cn": "我即他人",
+      "en": "I Is Another",
+      "date": "2026-08",
+      "festival": "Locarno Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://hypefiles.hypepark.be/i-is-another-ich-ist-ein-anderer"
+      ]
+    },
+    "ps27-060": {
+      "cn": "我亦重要",
+      "en": "I Matter",
+      "date": "2026-09",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.plutofilm.de/news/new-acquisition-i-matter/0164"
+      ]
+    },
+    "ps27-061": {
+      "cn": "今夜将会发生",
+      "en": "It Will Happen Tonight",
+      "date": "2026-09-05",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/It_Will_Happen_Tonight"
+      ]
+    },
+    "ps27-062": {
+      "cn": "哈里佩奥",
+      "en": "Jaripeo",
+      "date": "2026-01-25",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rebecca-zweig.com/film",
+        "https://www.sundance.org/blogs/jaripeo-unveils-the-complexity-and-beauty-of-queer-life-in-mexicos-rodeo-culture/"
+      ]
+    },
+    "ps27-064": {
+      "cn": "黑球",
+      "en": "La Bola Negra",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.movistarplus.es/comunicacion/notas-de-prensa/la-bola-negra-a-movistar-plus-original-film-by-javier-calvo-and-javier-ambrossi-shines-at-its-world-premiere-at-the-cannes-film-festival/"
+      ]
+    },
+    "ps27-065": {
+      "cn": "格拉迪瓦",
+      "en": "La Gradiva",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.semainedelacritique.com/en/edition/2026/movie/la-gradiva"
+      ]
+    },
+    "ps27-068": {
+      "cn": "假晚报",
+      "en": "Le Faux Soir",
+      "date": "2026-09-10",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screenflanders.be/en/news-events/le-faux-soir-is-the-closing-film-of-film-fest-gent",
+        "https://www.crew-united.com/en/Le-Faux-Soir__364334.html"
+      ]
+    },
+    "ps27-070": {
+      "cn": "解放",
+      "en": "The Liberation",
+      "date": "2026-09-04",
+      "festival": "Telluride Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Liberation_%28film%29"
+      ]
+    },
+    "ps27-071": {
+      "cn": "威尔逊·谢德的生与死",
+      "en": "The Life and Deaths of Wilson Shedd",
+      "date": "2026-09-13",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.youtube.com/watch?v=ou5NVLTyZkE",
+        "https://www.imdb.com/title/tt35308845/releaseinfo/"
+      ]
+    },
+    "ps27-072": {
+      "cn": "此刻莉兹",
+      "en": "Liz Here Now",
+      "date": "2026-10",
+      "festival": "Chicago International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.lizherenow.com/"
+      ]
+    },
+    "ps27-074": {
+      "cn": "漫长寒冬",
+      "en": "A Long Winter",
+      "date": "2026-09",
+      "festival": "Telluride Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/a-long-winter"
+      ]
+    },
+    "ps27-075": {
+      "cn": "狼群乐队：本土之子",
+      "en": "Los Lobos: Native Sons",
+      "date": "2026-03-15",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.loslobosfilm.com/screenings"
+      ]
+    },
+    "ps27-077": {
+      "cn": "终究是爱",
+      "en": "Love, After All",
+      "date": "2026",
+      "festival": "Zurich Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/news/andreas-dresens-zurich-title-love-after-all-acquired-for-international-sales/5219347.article"
+      ]
+    },
+    "ps27-078": {
+      "cn": "低伏的土地",
+      "en": "Low Lies the Land",
+      "date": "2026-09-11",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://nz.news.yahoo.com/drink-low-lies-land-documentary-175801408.html"
+      ]
+    },
+    "ps27-080": {
+      "cn": "狂放绝伦",
+      "en": "Madfabulous",
+      "date": "2026-03",
+      "festival": "BFI Flare: London LGBTQIA+ Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/madfabulous"
+      ]
+    },
+    "ps27-081": {
+      "cn": "玛戈的财务烦恼",
+      "en": "Margo's Got Money Troubles",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://schedule.sxsw.com/films/2241555"
+      ]
+    },
+    "ps27-082": {
+      "cn": "玛丽·玛德莲",
+      "en": "Marie Madeleine",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://rdvcanada.ca/en/product/marie-madeleine-3/"
+      ]
+    },
+    "ps27-083": {
+      "cn": "特立独行：大卫·里恩的史诗冒险",
+      "en": "Maverick: The Epic Adventures of David Lean",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/maverick-the-epic-adventures-of-david-lean"
+      ]
+    },
+    "ps27-084": {
+      "cn": "午间餐",
+      "en": "Midday Meal",
+      "date": "2026-10-09",
+      "festival": "Busan International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://newikis.com/en/Midday_Meal"
+      ]
+    },
+    "ps27-085": {
+      "cn": "弥诺陶洛斯",
+      "en": "Minotaur",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Minotaur_%282026_film%29"
+      ]
+    },
+    "ps27-086": {
+      "cn": "三谷：寿司与美酒的联姻",
+      "en": "Mitani-The Mariage of Sushi",
+      "date": "2026-09",
+      "festival": "San Sebastián International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/mitani--the-mariage-of-sushi-celebrates-acclaimed-sold-out-world-premiere-at-the-san-sebastian-international-film-festival-302897507.html"
+      ]
+    },
+    "ps27-087": {
+      "cn": "月辉",
+      "en": "Moonglow",
+      "date": "2026",
+      "festival": "International Film Festival Rotterdam",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://iffr.com/en/iffr/2026/films/moonglow"
+      ]
+    },
+    "ps27-088": {
+      "cn": "小老鼠",
+      "en": "Mouse",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rosalindproductions.com/mouse"
+      ]
+    },
+    "ps27-089": {
+      "cn": "妮娜·罗莎",
+      "en": "Nina Roza",
+      "date": "2026-02-16",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/media/download/presse/pr-agent-innen/76-ifb/76_th_berlinale_pr-agents_competition.pdf#page=9"
+      ]
+    },
+    "ps27-090": {
+      "cn": "没有好男人",
+      "en": "No Good Men",
+      "date": "2026-02-12",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/en/2026/news-press-releases/271853.html"
+      ]
+    },
+    "ps27-091": {
+      "cn": "死于女人之手无天堂",
+      "en": "No Paradise If You Are Killed by a Woman",
+      "date": "2026-09",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://npasyria.com/en/141279/"
+      ]
+    },
+    "ps27-092": {
+      "cn": "恶人无眠",
+      "en": "No Rest for the Wicked",
+      "date": "2026-07-22",
+      "festival": "Fantasia International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://press-international.sfstudios.se/post/no-rest-for-the-wicked-selected-for-fantasia-international-film-",
+        "https://en.wikipedia.org/wiki/No_Rest_for_the_Wicked_%282026_film%29"
+      ]
+    },
+    "ps27-094": {
+      "cn": "扰民的北极熊",
+      "en": "Nuisance Bear",
+      "date": "2026-01",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/nuisance-bear"
+      ]
+    },
+    "ps27-097": {
+      "cn": "我们的爱",
+      "en": "Our Loves",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.smartentertainmentgroup.com/blog/our-loves-speaking-with-writerdirector-avi-nesher"
+      ]
+    },
+    "ps27-098": {
+      "cn": "走出迷林",
+      "en": "Out of the Woods",
+      "date": "2026-05",
+      "festival": "Inside Out 2SLGBTQ+ Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://watch.eventive.org/insideoutfilmfestival2026/play/69e02a5dbe34f0213349fb9a"
+      ]
+    },
+    "ps27-099": {
+      "cn": "天堂",
+      "en": "Paradise",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/media/download/presse/pr-agent-innen/76-ifb/76_th_berlinale_pr-agents_panorama.pdf#page=7"
+      ]
+    },
+    "ps27-100": {
+      "cn": "变态者乌托邦指南",
+      "en": "The Pervert's Guide to Utopias",
+      "date": "2026-09-07",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/index.php/projects/the-perverts-guide-to-utopias",
+        "https://www.labiennale.org/en/cinema/2026/open-out-competition/pervert%E2%80%99s-guide-utopias"
+      ]
+    },
+    "ps27-101": {
+      "cn": "归属之地",
+      "en": "Place to Be",
+      "date": "2026-09-09",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Place_to_Be_%28film%29"
+      ]
+    },
+    "ps27-103": {
+      "cn": "伪装者乐队",
+      "en": "Pretenders",
+      "date": "2026-09-13",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/pretenders",
+        "https://www.imdb.com/title/tt43696895/releaseinfo/"
+      ]
+    },
+    "ps27-104": {
+      "cn": "拉皮诺埃",
+      "en": "Rapinoe",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/rapinoe"
+      ]
+    },
+    "ps27-105": {
+      "cn": "红色机库",
+      "en": "The Red Hangar",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/media/download/presse/pr-agent-innen/76-ifb/76_th_berlinale_pr-agents_perspectives.pdf#page=5"
+      ]
+    },
+    "ps27-106": {
+      "cn": "海上救援",
+      "en": "Rescue",
+      "date": "2026-09-15",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.fluidproduzioni.com/en/news/rescue-world-premiere-al-toronto-international-film-festival/"
+      ]
+    },
+    "ps27-107": {
+      "cn": "罗伯特·理查森：白魔鬼",
+      "en": "Robert Richardson: The White Devil",
+      "date": "2026-07",
+      "festival": "Karlovy Vary International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.rogerebert.com/interviews/you-have-to-commit-robert-richardson-on-robert-richardson-the-white-devil"
+      ]
+    },
+    "ps27-108": {
+      "cn": "罗丝",
+      "en": "Rose",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202614656.html"
+      ]
+    },
+    "ps27-113": {
+      "cn": "苹果的气味",
+      "en": "The Smell of Apples",
+      "date": "2026-09-11",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Smell_of_Apples_%28film%29"
+      ]
+    },
+    "ps27-114": {
+      "cn": "斯帕克斯",
+      "en": "Sparks",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://schedule.sxsw.com/2026/films/2249909"
+      ]
+    },
+    "ps27-118": {
+      "cn": "故事",
+      "en": "The Stories",
+      "date": "2025-11",
+      "festival": "Tallinn Black Nights Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://english.ahram.org.eg/NewsContent/5/32/572634/Arts--Culture/Screens/AlQasas-Abu-Bakr-Shky-tells-Egypt%3Bs-history-thro.aspx"
+      ]
+    },
+    "ps27-120": {
+      "cn": "三人之夏",
+      "en": "Summer of Three",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://tribecafilm.com/press-center/press-releases/tribeca-festival-unveils-2026-feature-and-short-film-lineup-for-milestone-25th-anniversary-year"
+      ]
+    },
+    "ps27-123": {
+      "cn": "纠葛",
+      "en": "Tangles",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://ebs.publicnow.com/view/B7996BDC9A3C68AC0A8345E8D99B60E019387A78"
+      ]
+    },
+    "ps27-124": {
+      "cn": "告诉我一切",
+      "en": "Tell Me Everything",
+      "date": "2026-01",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/index.php/projects/tell-me-everything"
+      ]
+    },
+    "ps27-125": {
+      "cn": "男高音：我叫帕蒂",
+      "en": "Tenor: My Name Is Pati",
+      "date": "2026-02",
+      "festival": "Santa Barbara International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.penepati.com/recording/tenor-my-name-is-pati"
+      ]
+    },
+    "ps27-126": {
+      "cn": "试炼",
+      "en": "Test",
+      "date": "2026-06-03",
+      "festival": "SXSW London",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://outshinefilm.com/films/info/2049/test",
+        "https://www.sxswlondon.com/film-and-tv/test-21ee705b"
+      ]
+    },
+    "ps27-127": {
+      "cn": "时空扭曲",
+      "en": "Time Warp",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://tribecafilm.com/festival/archive/time-warp-2026"
+      ]
+    },
+    "ps27-128": {
+      "cn": "守护大山",
+      "en": "To Hold a Mountain",
+      "date": "2026-01",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.natlab.nl/en/programma/to-hold-a-mountain-jm3p"
+      ]
+    },
+    "ps27-129": {
+      "cn": "痕迹",
+      "en": "Traces",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202601639.html"
+      ]
+    },
+    "ps27-130": {
+      "cn": "垃圾山",
+      "en": "Trash Mountain",
+      "date": "2026-09-11",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trash_Mountain"
+      ]
+    },
+    "ps27-133": {
+      "cn": "工会之城",
+      "en": "Union Town",
+      "date": "2026-09-09",
+      "festival": "Venice International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.thefilmcollaborative.org/films/uniontown",
+        "https://en.wikipedia.org/wiki/Union_Town_%28film%29"
+      ]
+    },
+    "ps27-135": {
+      "cn": "维伦纽夫：传奇崛起",
+      "en": "Villeneuve: The Rise of a Legend",
+      "date": "2026-09-19",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/news/toronto-unveils-2026-galas-and-special-presentations/5218722.article"
+      ]
+    },
+    "ps27-136": {
+      "cn": "律动之道",
+      "en": "The Way We Move",
+      "date": "2026-03",
+      "festival": "SXSW Film & TV Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://whatsupfilms.com/en/documentaire/the-way-we-move/"
+      ]
+    },
+    "ps27-138": {
+      "cn": "余留之物",
+      "en": "What Remains",
+      "date": "2026-09-22",
+      "festival": "San Sebastián International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/news/san-sebastian-competition-title-what-remains-acquired-for-international-sales/5218965.article",
+        "https://en.wikipedia.org/wiki/What_Remains_%282026_film%29"
+      ]
+    },
+    "ps27-139": {
+      "cn": "夜幕降临时",
+      "en": "When the Night Falls",
+      "date": "2026-05-17",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/When_the_Night_Falls"
+      ]
+    },
+    "ps27-140": {
+      "cn": "巨人沉睡之地",
+      "en": "Where Giants Sleep",
+      "date": "2026-11",
+      "festival": "Thessaloniki International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://vp.eventival.com/thessaloniki/tiff67/film/1280065"
+      ]
+    },
+    "ps27-141": {
+      "cn": "去往何方？",
+      "en": "Where To?",
+      "date": "2026-02",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.menemshafilms.com/where-to"
+      ]
+    },
+    "ps27-142": {
+      "cn": "九十度漂白",
+      "en": "Whites Wash at Ninety",
+      "date": "2025-08",
+      "festival": "Sarajevo Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://fccg.me/storage/documents/01KGMC8EECZ9HNSBNH7E18854T.pdf#page=11"
+      ]
+    },
+    "ps27-143": {
+      "cn": "狂野东方",
+      "en": "Wild Wild East",
+      "date": "2026-09",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://instytutpolski.pl/telaviv/en/2026/11/30/itay-tiran-stars-in-a-polish-film-at-the-jerusalem-jewish-film-festival/"
+      ]
+    },
+    "ps27-144": {
+      "cn": "受审的女性",
+      "en": "Women on Trial",
+      "date": "2026-05-18",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.screendaily.com/news/french-court-drama-women-on-trial-starring-charlotte-gainsbourg-heads-to-gaumont/5215744.article",
+        "https://en.wikipedia.org/wiki/Women_on_Trial_%282026_film%29"
+      ]
+    },
+    "ps27-145": {
+      "cn": "当之无愧",
+      "en": "Worthy",
+      "date": "2026-11",
+      "festival": "Thessaloniki International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://vp.eventival.com/thessaloniki/tiff67/film/1329367"
+      ]
+    },
+    "ps27-146": {
+      "cn": "黄色信封",
+      "en": "Yellow Letters",
+      "date": "2026-02-13",
+      "festival": "Berlin International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.berlinale.de/media/download/presse/pr-agent-innen/76-ifb/76_th_berlinale_pr-agents_competition.pdf#page=6"
+      ]
+    },
+    "ps27-147": {
+      "cn": "你绝对猜不到谁死了",
+      "en": "You’Ll Never Believe Who’S Dead",
+      "date": "2026-07-10",
+      "festival": "Galway Film Fleadh",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/You%27ll_Never_Believe_Who%27s_Dead",
+        "https://www.galwayfilmfleadh.com/wp-content/uploads/2026/06/GFF-Programme-inside-2026-Low.pdf#page=59"
+      ]
+    },
+    "ps27-063": {
+      "cn": "祖与占",
+      "en": "Jules and Jim",
+      "date": "1962-01-23",
+      "festival": "Theatrical premiere",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://catalogue.bnf.fr/ark%3A/12148/cb12446631b",
+        "https://cineuropa.org/fr/film/401053/"
+      ]
+    },
+    "ps27-066": {
+      "cn": "拉普兰战争",
+      "en": "Lapland War",
+      "date": "2026-10-23",
+      "festival": "Theatrical premiere",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://muud.fi/work/lapland-war/"
+      ]
+    },
+    "ps27-148": {
+      "cn": "尤里",
+      "en": "Youri",
+      "date": "2026-09-11",
+      "festival": "Theatrical premiere",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.levelk.dk/films/youri-11348"
+      ]
+    },
+    "ps27-022": {
+      "cn": "黑衣归来",
+      "en": "Back in Black",
+      "date": "2026-09-13",
+      "festival": "Toronto International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Back_in_Black_%28film%29",
+        "https://www.ciffcalgary.ca/films/2026/back-in-black"
+      ]
+    },
+    "ps27-051": {
+      "cn": "他最弱小的生灵",
+      "en": "His Weakest Creatures",
+      "date": "2026",
+      "festival": "Marrakech International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://marrakech-festival.com/wp-content/uploads/2026/11/FIFM26_-_CP_SELECTION_OFFICIELLE_ENG_c.pdf#page=6"
+      ]
+    },
+    "ps27-093": {
+      "cn": "努尔：品味历史",
+      "en": "Noor: Eating History",
+      "date": "2026-09",
+      "festival": "San Sebastián International Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.latidosporelcine.com/2026/09/noor-cocinar-pasados-posibles-estreno.html?m=0",
+        "https://www.audiovisual451.com/noor-cocinar-pasados-posibles-estreno-en-cines-13-de-noviembre/"
+      ]
+    },
+    "ps27-134": {
+      "cn": "维斯纳",
+      "en": "Vesna",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.medioq.com/XX/Unknown/398479344337/ESSE-House-Production",
+        "https://www.festivaljeancarmet.com/vesna/"
+      ]
+    },
+    "ps27-011": {
+      "cn": "美国帕丘科：路易斯·瓦尔德斯传奇",
+      "en": "American Pachuco: The Legend of Luis Valdez",
+      "date": "2026-01-22",
+      "festival": "Sundance Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://fest26-wp.festival.sundance.org/blogs/american-pachuco-gives-a-legend-of-stage-and-screen-his-due/"
+      ]
+    },
+    "ps27-033": {
+      "cn": "森林之女",
+      "en": "Daughters of the Forest",
+      "date": "2026-03",
+      "festival": "CPH:DOX",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://cphdox.dk/film/daughters-of-the-forest/"
+      ]
+    },
+    "ps27-073": {
+      "cn": "长途跋涉",
+      "en": "The Long Haul",
+      "date": "2026-06",
+      "festival": "Tribeca Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://tribecafilm.com/festival/archive/long-haul-2026",
+        "https://filmsandfestivals.britishcouncil.org/index.php/projects/the-long-haul"
+      ]
+    },
+    "ps27-079": {
+      "cn": "夫人",
+      "en": "Madame",
+      "date": "2026-05",
+      "festival": "Cannes Film Festival",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://www.festival-cannes.com/en/f/le-triangle-d-or/",
+        "https://www.festival-cannes.com/en/2026/le-triangle-dor-a-gilded-prison-according-to-helene-rosselet-ruiz/"
+      ]
+    },
+    "ps27-109": {
+      "cn": "神圣执念",
+      "en": "Sacred Obsession",
+      "date": "2025-11",
+      "festival": "International Film Festival of India",
+      "checked": "2026-12-06",
+      "sources": [
+        "https://filmguide.iffigoa.org/detail/?id=6721",
+        "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2196166&lang=2&reg=48"
       ]
     }
   }
