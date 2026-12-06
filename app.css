@@ -2077,3 +2077,13 @@ a.my-entry{color:inherit;text-decoration:none}.my-dashboard .my-menu>a.my-entry:
 .fd-act{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.18)}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glass:var(--surface);--glass-ink:rgba(36,28,21,.94)}}
 @media (prefers-reduced-transparency:reduce){:root{--glass:var(--surface);--glass-ink:rgba(36,28,21,.94)}.to-top,body .ticket-pickbar,#toast,.fd-act{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== 液态玻璃 · 第二批（2026-12-06）：顶栏、影片页章节条、影院地图按钮、同步提醒卡、吸顶标题 ===== */
+.topbar,body::before{background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.topbar{border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--glass-hi) 45%,transparent)}
+.fd-jump{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom-color:color-mix(in srgb,var(--line-soft) 70%,transparent)}
+.vm-seg,.vm-zbtns{background:var(--glass);border-color:var(--glass-rim);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 14px -4px var(--glass-shade)}
+#safe-nudge{background:var(--glass);border-color:var(--glass-rim);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 34px -12px var(--glass-shade)}
+.vm-open{background:color-mix(in srgb,var(--accent) 7%,var(--glass));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+body .ticket-month-h{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+@media (prefers-reduced-transparency:reduce){.topbar,body::before,.fd-jump,.vm-seg,.vm-zbtns,#safe-nudge,.vm-open,body .ticket-month-h{-webkit-backdrop-filter:none;backdrop-filter:none}}

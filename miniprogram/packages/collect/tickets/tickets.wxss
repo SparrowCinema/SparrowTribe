@@ -201,3 +201,5 @@
 
 /* 多选导出条：液态玻璃（与 app.wxss 的 --glass 一致） */
 .tk-pickbar, .al-pickbar { background: var(--glass); border: 1px solid var(--glass-rim); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-10 * var(--r)) var(--glass-shade); }
+/* 月份吸顶标题：液态玻璃（与网站 .ticket-month-h 一致），滚过去的票根在下面透出模糊 */
+.tk-mh { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
