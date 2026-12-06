@@ -24,7 +24,8 @@ const split = (rows, make) => {
   return out;
 };
 // Produces a manifest and immutable pages. Every film/detail and every screening is stored exactly once.
-function build(data, write, today = new Date().toISOString().slice(0,10)) {
+// today 按北京时间（与 v2 的 todayBJ 一致），凌晨 0–8 点部署时不会把昨天已结束的专题算成进行中
+function build(data, write, today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0,10)) {
   const active = new Set((data.programmes || []).filter(p => p.ongoing || !p.end || p.end >= today).map(p => p.id));
   const v = digest('scale-v3.1\n' + JSON.stringify([...active]) + '\n' + JSON.stringify(data)).slice(0,24);
   const base = 'data/scale/' + v + '/';

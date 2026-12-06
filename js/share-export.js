@@ -75,7 +75,7 @@ async function makeSharePoster(k,id){
  }catch(e){console.warn(e);toast(tr('海报生成失败，请稍后再试'));}finally{sposterBusy=false;}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sposter]');if(!b)return;const [k,id]=b.dataset.sposter.split(':');makeSharePoster(k,id);});
-function loadImg(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});}
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();if(/^https:\/\/[a-z0-9-]+-\d+\.cos\.[a-z0-9-]+\.myqcloud\.com\//i.test(src))im.crossOrigin='anonymous';/* 腾讯云 COS 海报（offload 模式）跨域加载，否则画布被污染、长图导不出；COS 桶需按 docs/cos-poster-storage.md 配好 CORS */im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 let pngBusy=false;
 async function exportPNG(){const list=currentExport;if(!list.length||pngBusy)return;pngBusy=true;toast('正在生成排片长图…');

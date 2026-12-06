@@ -439,7 +439,7 @@ document.addEventListener("click",e=>{
 function progPage(pid){
   if(sectionProgramme!==pid){sectionFilter="";sectionProgramme=pid;}
   const p=PG[pid]; if(!p){ notFoundPage("prog"); return; }
-  const shows=progShows(pid), fids=[...new Set(shows.map(x=>x.id))], films=catalogueFilms().filter(f=>f.prog===pid||p.sections?.[f.id]||p.members?.includes(f.id)||fids.includes(f.id)).sort(filmOrder);
+  const shows=progShows(pid), fids=new Set(shows.map(x=>x.id)), films=catalogueFilms().filter(f=>f.prog===pid||p.sections?.[f.id]||p.members?.includes(f.id)||fids.has(f.id)).sort(filmOrder);
   topEl.innerHTML = `<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">${esc(p.kind)}</span></div>`;
   main.innerHTML = `<article class="pg">
     ${p.cover?`<div class="pg-cover"><img src="${p.cover}"${p.coverPos?` style="object-position:${p.coverPos}"`:""} alt="${esc(p.name)} 主视觉"></div>`:""}

@@ -38,7 +38,10 @@ let libraryRenderCtx=null;
 function libraryBadges(f){const x=window.SparrowLibrary.status(f,libraryRenderCtx||libraryContext()),wt=x.wanted&&typeof wantTier==='function'?wantTier(f.id):2;return '<span class="film-statuses">'+(x.wanted?(wantNew(f.id)?'<i class="new">新场次</i>':'')+'<i class="want'+(wt===1?' t1':wt===3?' t3':'')+'">'+(wt===1?'必看':wt===3?'随缘':'想看')+'</i>':'')+(x.planned?'<i>已排片</i>':'')+(x.watched?'<i>已看过</i>':'')+(x.event?'<i class="event">主创映后</i>':'')+(x.lastChance?'<i class="last">最后一场</i>':'')+'</span>';}
 
 function filmMatches(f,q){return window.SparrowLibrary.matches(f,q);}
-const nextShow = f => SH.find(s=>s.id===f.id&&!isPast(s));
+/* 按影片分组的场次表（2026-12-06）：SH 换成新数组或长度变化时重建。nextShow 原来每次都扫一遍全部场次，片目排序与顶部统计在大片库时会变成「影片数 × 场次数」 */
+let shByFilm=null,shByFilmSrc=null,shByFilmN=-1;
+function showsByFilm(){if(shByFilmSrc!==SH||shByFilmN!==SH.length){shByFilm=new Map();for(const s of SH){let a=shByFilm.get(s.id);if(!a)shByFilm.set(s.id,a=[]);a.push(s);}shByFilmSrc=SH;shByFilmN=SH.length;}return shByFilm;}
+const nextShow = f => (showsByFilm().get(f.id)||[]).find(s=>!isPast(s));
 // 上映日期：优先解析 release 中的「YYYY年M月D日」，否则用年份
 const relTime = f => { const m=String(f.releaseZh||f.release||"").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/); if(m) return new Date(+m[1],m[2]-1,+m[3]).getTime(); return f.y?new Date(+f.y,0,1).getTime():0; };
 // 片单排序：有待放映场次的在前；同组内上映日期新的在前
