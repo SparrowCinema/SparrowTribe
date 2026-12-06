@@ -9,6 +9,7 @@ const db = cloud.database();
 const OLD_SITE = 'https://sparrowcinema.github.io/SparrowTribe/';
 const SITE = process.env.SITE_BASE || 'https://sparrowcinema.org/';
 const BUNDLED = require('./bundled.json');
+const Scale = require('./scale.js');
 
 // 读取网站 JSON：声明接受 gzip（压缩后体积约为原来的 1/5，云函数到 GitHub Pages 的链路慢，这是最有效的提速），失败自动重试一次
 const zlib = require('zlib');
@@ -302,6 +303,11 @@ async function diagnose(context) {
 }
 
 exports.main = async (event, context) => {
+  // v3 requests read only an immutable public catalogue page or one film, never the legacy full cache.
+  if (event && +event.v === 3) {
+    try { return await within(Scale.serve(event, p => getJSON(SITE + p, 5000, 2, 3500)), budget(context, 10000)); }
+    catch (e) { console.warn('v3 catalogue:', e && e.message); return { ok:false, scale:3, error:'catalogue unavailable' }; }
+  }
   if (event && event.diag === true) return diagnose(context);
   if (event && typeof event.tk === 'string') return ticketImage(event.tk); // 购票码图片，见 ticketImage // 排查问题时在测试参数里写 {"diag":true}；默认测试恢复为正常返回
   // 定时触发器（每 10 分钟，需在云开发控制台「上传触发器」才会生效）或 {"refresh":true}：去网站取最新数据并更新缓存

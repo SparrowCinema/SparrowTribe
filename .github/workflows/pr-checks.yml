@@ -17,6 +17,10 @@ jobs:
           node tools/check-library.js
           node tools/check-companion.js
           node tools/check-taste.js
+      - name: Check scalable catalogue
+        run: |
+          node tools/check-scale.js
+          node tools/build-scale.js --check
       - name: Check JavaScript syntax
         run: |
           for f in js/*.js shared/*.js sw.js; do node --check "$f"; done

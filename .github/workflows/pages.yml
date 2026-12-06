@@ -47,10 +47,14 @@ jobs:
         run: python tools/build-thumbs.py
       - name: Build screening change log (moves by stable screening id)
         run: node tools/build-changes.js
+      - name: Build versioned paged catalogue (v3)
+        run: node tools/build-scale.js
       - name: Build lite startup data and data version
         run: node tools/build-lite.js
       - name: Version app.css and app.js by content hash
         run: node tools/build-assets.js
+      - name: Check Pages capacity budget
+        run: node tools/check-pages-size.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

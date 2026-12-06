@@ -85,8 +85,19 @@
   for(const f of films)if(f.screeningParts?.includes(id))groups.set(f.id,f);
   return [...groups.values()];
  }
- function inProgramme(f,id,ctx){const a=list(id);return !a.length||a.some(p=>(f.prog||ctx.programmeOf?.(f))===p||(ctx.programmeIds?.(f)||[]).includes(p)||ctx.shows.some(s=>s.id===f.id&&ctx.showProgramme(s)===p));}
- function inCity(f,city,ctx){const c=list(city);if(!c.length)return true;const ids=[f.id,...screeningGroups(f.id,ctx.films||[]).map(x=>x.id)];return ctx.shows.some(s=>ids.includes(s.id)&&ctx.cityOfShow&&c.includes(ctx.cityOfShow(s))&&has(ctx.programme,ctx.showProgramme(s)));}
+ // Build immutable lookup tables once for a catalogue snapshot, not once per film.
+ function indexedContext(ctx){
+  const showsByFilm=new Map(), groupsByPart=new Map(), programmeByFilm=new Map();
+  const push=(map,k,v)=>{let a=map.get(k);if(!a)map.set(k,a=[]);a.push(v);};
+  for(const s of ctx.shows||[])push(showsByFilm,s.id,s);
+  for(const f of ctx.films||[])for(const id of f.screeningParts||[])push(groupsByPart,id,f.id);
+  for(const p of ctx.programmes||[])for(const id of new Set(Object.keys(p.sections||{}).filter(id=>p.sections[id]).concat(p.members||[])))push(programmeByFilm,id,p.id);
+  const programmeIds=f=>[...new Set([f.prog||ctx.programmeOf?.(f),...(programmeByFilm.get(f.id)||[])].filter(Boolean))];
+  return Object.assign({},ctx,{showsByFilm,groupsByPart,programmeIds,pickedShows:(ctx.shows||[]).filter(s=>ctx.picked?.has(ctx.keyOf(s))&&(!ctx.isPast||!ctx.isPast(s)))});
+ }
+ const showsOf=(f,ctx)=>ctx.showsByFilm?(ctx.showsByFilm.get(f.id)||[]):(ctx.shows||[]).filter(s=>s.id===f.id);
+ function inProgramme(f,id,ctx){const a=list(id);return !a.length||a.some(p=>(f.prog||ctx.programmeOf?.(f))===p||(ctx.programmeIds?.(f)||[]).includes(p)||showsOf(f,ctx).some(s=>ctx.showProgramme(s)===p));}
+ function inCity(f,city,ctx){const c=list(city);if(!c.length)return true;const ids=[f.id,...(ctx.groupsByPart?(ctx.groupsByPart.get(f.id)||[]):screeningGroups(f.id,ctx.films||[]).map(x=>x.id))];return ids.some(id=>showsOf({id},ctx).some(s=>ctx.cityOfShow&&c.includes(ctx.cityOfShow(s))&&has(ctx.programme,ctx.showProgramme(s))));}
  const DECADES=[
   ['d:2020','2020年代',2020,2029],
   ['d:2010','2010年代',2010,2019],
@@ -130,7 +141,7 @@
   });
  }
  function scopedShows(f,ctx){
-  return (ctx.shows||[]).filter(s=>s.id===f.id&&has(ctx.programme,ctx.showProgramme(s))&&has(ctx.city,ctx.cityOfShow&&ctx.cityOfShow(s)));
+  return showsOf(f,ctx).filter(s=>has(ctx.programme,ctx.showProgramme(s))&&has(ctx.city,ctx.cityOfShow&&ctx.cityOfShow(s)));
  }
  function hasQaShow(f,shows,ctx){
   return shows.some(s=>QA_RE.test((f.screeningNotes||{})[ctx.keyOf(s)]||'')||!!(f.qaGuest&&minutes(f.qaEnd)>minutes(f.qaStart)));
@@ -242,5 +253,5 @@
   years.forEach((g,i)=>{g.defOpen=!byYear||i===0||opened<PAST_OPEN_MIN;opened+=g.defOpen?g.items.length:0;});
   return {byYear,years,batchSize};
  }
- const api={catalogueFilm,inSection,screeningGroups,matches,honorHit,festList,festHay,FESTS,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
+ const api={indexedContext,showsOf,catalogueFilm,inSection,screeningGroups,matches,honorHit,festList,festHay,FESTS,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
 })(typeof window!=='undefined'?window:this);

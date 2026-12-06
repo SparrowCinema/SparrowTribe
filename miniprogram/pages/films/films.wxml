@@ -1,5 +1,12 @@
 <page-meta page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
+<template name="catalog-pager">
+  <view wx:if="{{p.pages>1}}" class="catalog-pager">
+    <button class="catalog-page-btn" disabled="{{!p.prev}}" data-key="{{p.key}}" data-delta="-1" bindtap="turnRowPage">{{L.t(i,'上一页')}}</button>
+    <text class="mono">{{p.page}} / {{p.pages}}</text>
+    <button class="catalog-page-btn" disabled="{{!p.next}}" data-key="{{p.key}}" data-delta="1" bindtap="turnRowPage">{{L.t(i,'下一页')}}</button>
+  </view>
+</template>
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
   <text class="x">×</text>
@@ -52,6 +59,7 @@
       <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
     </view>
       </block>
+      <template is="catalog-pager" data="{{p:g.livePager,i:i}}" />
       <view wx:if="{{g.goneN}}" class="gone {{g.goneOpen ? 'on' : ''}}" data-id="{{g.id}}" bindtap="toggleGone"><text>{{L.t(i,'本专题已放映')}}</text><text class="gn mono">{{g.goneN}}</text><text class="chev2">{{g.goneOpen ? '⌃' : '›'}}</text></view>
       <view wx:if="{{g.goneOpen}}" class="gone-list">
         <block wx:for="{{g.gone}}" wx:key="id">
@@ -70,9 +78,11 @@
       <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
     </view>
         </block>
+        <template is="catalog-pager" data="{{p:g.gonePager,i:i}}" />
       </view>
     </block>
   </view>
+  <template is="catalog-pager" data="{{p:liveGroupsPager,i:i}}" />
 
   <!-- 搜索或「我的」筛选时：命中的往期影片按专题全部列出，不用书架 -->
   <block wx:if="{{pastList.length}}">
@@ -99,8 +109,10 @@
             <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
           </view>
         </block>
+        <template is="catalog-pager" data="{{p:g.pager,i:i}}" />
       </view>
     </view>
+    <template is="catalog-pager" data="{{p:pastGroupsPager,i:i}}" />
   </block>
 
   <view wx:if="{{pastCount}}" class="past-drawer {{pastDrawerOpen ? 'open' : ''}}">
@@ -163,6 +175,7 @@
                   <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
                 </view>
               </block>
+              <template is="catalog-pager" data="{{p:yg.panel.pager,i:i}}" />
             </view>
           </view>
         </block>

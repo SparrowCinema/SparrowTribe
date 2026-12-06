@@ -109,12 +109,35 @@ let dataSignature="",dataRefreshBusy=false,lastDataCheck=0;
 /* 影片详情按需补全：精简数据里的影片带 _lite 标记和所在专题文件 _file；打开影片页时读取该专题文件，把长文字段合并回同一个影片对象 */
 /* 手指按到影片入口时就开始取详情，进影片页时多半已经到了 */
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-film]");if(b&&F[b.dataset.film])ensureFull(F[b.dataset.film]);},{passive:true});
-let LITE_DETAIL=["syn","bio","st","parts","contentReview","contentNote","editorial","highlights"], fullPacks={};
+let LITE_DETAIL=["syn","bio","st","parts","contentReview","contentNote","editorial","highlights"], fullPacks={}, fullFilms={}, SCALE_VERSION="";
 function ensureFull(f){
  if(!f||!f._lite||!f._file)return Promise.resolve(false);
+ if(!SCALE_VERSION||!globalThis.crypto?.subtle)return ensurePackFull(f);
+ const sig=dataSignature,v=SCALE_VERSION,id=f.id;
+ const cacheKey=v+':'+id;
+ if(!fullFilms[cacheKey])fullFilms[cacheKey]=(async()=>{
+  try {
+   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+   const key=Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+   const response=await fetch("data/scale/"+v+"/film/"+key+".json",{cache:"no-cache"});
+   if(!response.ok)throw Error('detail unavailable');
+   const x=await response.json();
+   if(!x.ok||x.film!==id||!x.d)throw Error('invalid detail');
+   if(sig!==dataSignature||v!==SCALE_VERSION)return false;
+   const t=F[id];if(!t||!t._lite)return false;
+   const nf=normalizeFilm({...t,...x.d,...(LANG==="en"?(x.e||{}):{})},t.prog);
+   LITE_DETAIL.forEach(k=>{if(k in nf)t[k]=nf[k];});delete t._lite;
+   return true;
+  } catch(e){return sig===dataSignature?ensurePackFull(f):false;}
+ })().finally(()=>{delete fullFilms[cacheKey];});
+ return fullFilms[cacheKey];
+}
+function ensurePackFull(f){
+ if(!f||!f._lite||!f._file)return Promise.resolve(false);
  const file=f._file,sig=dataSignature;
- fullPacks[file]=fullPacks[file]||fetch(file,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(file+" "+r.status);return r.json();}).then(pk=>{
+ fullPacks[file]=fullPacks[file]||fetch(file,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(file+" "+r.status);return r.json();}).then(async pk=>{
   if(sig!==dataSignature)return false; /* 期间数据已整体更新，丢弃这次结果 */
+  await ensureENFull(); if(sig!==dataSignature)return false;
   applyEN({},[pk]);
   (pk.films||[]).forEach(source=>{const t=F[source.id];if(!t||!t._lite||t._file!==file)return;const nf=normalizeFilm({...source},t.prog);LITE_DETAIL.forEach(k=>{if(k in nf)t[k]=nf[k];});delete t._lite;});
   return true;
@@ -168,15 +191,15 @@ async function loadData(){
     后台自动更新仍先只读 version.json，版本变了再同时取其余文件。 */
  const prefetch=()=>{const o={cat:get("data/catalog.json"),cit:Object.keys(CITIES).length?null:get("data/cities.json"),lite:get("data/lite.json"),ch:get("data/changes.json")};Object.values(o).forEach(x=>x&&x.catch(()=>{}));return o;};
  let pre=dataSignature?null:prefetch();
- let ver="";try{const vj=await get("data/version.json");ver=vj.v||"";THUMBS=!!vj.th;}catch(e){}
+ let ver="";try{const vj=await get("data/version.json");ver=vj.v||"";THUMBS=!!vj.th;SCALE_VERSION=/^[a-f0-9]{24}$/.test(vj.scale||"")?vj.scale:"";}catch(e){}
  if(ver&&"v:"+ver===dataSignature)return false;
  if(!pre)pre=prefetch();
  const cat=await pre.cat,programmes=cat.programmes||[],venues=cat.venues||[];
  if(!Object.keys(CITIES).length)try{CITIES=(await (pre.cit||get("data/cities.json"))).cities||{};}catch(e){console.warn("城市坐标未加载，定位仅用影院坐标",e);}
  let packs=null,signature="";
  if(ver)try{const lite=await pre.lite;if(lite.v===ver&&lite.packs){packs=programmes.map(p=>p.file?lite.packs[p.id]||null:null);if(programmes.some((p,i)=>p.file&&!packs[i]))packs=null;else{signature="v:"+ver;LITE_DETAIL=lite.detail||LITE_DETAIL;}}}catch(e){console.warn("精简数据未加载，改用完整数据",e);}
- if(!packs){packs=await Promise.all(programmes.map(p=>p.file?get(p.file):null));signature=JSON.stringify([cat,packs]);if(signature===dataSignature)return false;}
- fullPacks={};
+ if(!packs){await ensureENFull();packs=await Promise.all(programmes.map(p=>p.file?get(p.file):null));signature=JSON.stringify([cat,packs]);if(signature===dataSignature)return false;}
+ fullPacks={};fullFilms={};
  applyEN(cat,packs);
  const vn=Object.fromEntries(venues.map(v=>[v.id,v])),films=[],filmMap={},shows=[];
  programmes.forEach((p,i)=>{const pk=packs[i];if(!pk)return;

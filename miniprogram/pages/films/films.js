@@ -5,6 +5,7 @@ const plan = require('../../utils/plan.js');
 const W = require('../../utils/watched.js');
 const Want = require('../../utils/want.js');
 const Library = require('../../utils/library.js');
+const Scale = require('../../utils/catalog-scale.js');
 const Stats = require('../../utils/stats.js');
 const t = I.tr;
 // 多选：reg / len / year / city / mine / pf 是 'all' 或逗号连接的多个值（同一筛选内为「或」）
@@ -34,15 +35,14 @@ Page({
   },
   onUnload() {this.off&&this.off();this.offPlan&&this.offPlan();this.offWatched&&this.offWatched();},
   onShow() { Stats.stat('pv', 'films');const mode=app.globalData.jumpLibraryMine;if(mode){app.globalData.jumpLibraryMine='';this.setData({mine:mode,pf:'all',q:''});}try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build();},
-  context() {
-    const data=app.globalData.data,idx=U.index(data);
+  context(data=app.globalData.data,idx=U.index(data)) {
     const overlaps=(a,b)=>{const sa=U.showDate(a,idx),sb=U.showDate(b,idx),da=(idx.F[a.id]&&idx.F[a.id].min)||120,db=(idx.F[b.id]&&idx.F[b.id].min)||120;return sa<sb+db*60000-120000&&sb<sa+da*60000-120000;};
-    return {films:data.films,shows:data.shows,programmes:data.programmes,picked:plan.get(),watched:W.all(),want:Want.all(),keyOf:U.keyOf,isPast:s=>U.ended(s,idx),overlaps,programme:this.data.pf,city:this.data.city,cityOfShow:s=>idx.VN[s.v]?.city,programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id};
+    return Library.indexedContext({films:data.films,shows:data.shows,programmes:data.programmes,picked:plan.get(),watched:W.all(),want:Want.all(),keyOf:U.keyOf,isPast:s=>U.ended(s,idx),overlaps,programme:this.data.pf,city:this.data.city,cityOfShow:s=>idx.VN[s.v]?.city,programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id});
   },
 
-  row(f, data, idx, withNext, pid) {
-    const nx = withNext ? data.shows.filter(s=>s.id===f.id&&!U.ended(s,idx)&&(pid?U.progForShow(s,idx).id===pid:sh(this.data.pf,U.progForShow(s,idx).id))&&sh(this.data.city,idx.VN[s.v]?.city)).sort((a,b)=>U.showDate(a)-U.showDate(b)) : null, nxl = nx && U.localFirst(nx, idx), status=Library.status(f,this.context());
-    const wanted=status.wanted,fresh=wanted&&Want.newCount(f.id,data.shows.filter(s=>s.id===f.id&&!U.ended(s,idx)).map(U.keyOf))>0;
+  row(f, data, idx, withNext, pid, ctx) {
+    const nx = withNext ? Library.showsOf(f,ctx).filter(s=>!U.ended(s,idx)&&(pid?U.progForShow(s,idx).id===pid:sh(this.data.pf,U.progForShow(s,idx).id))&&sh(this.data.city,idx.VN[s.v]?.city)).sort((a,b)=>U.showDate(a)-U.showDate(b)) : null, nxl = nx && U.localFirst(nx, idx), status=Library.status(f,ctx);
+    const wanted=status.wanted,fresh=wanted&&Want.newCount(f.id,Library.showsOf(f,ctx).filter(s=>!U.ended(s,idx)).map(U.keyOf))>0;
     const wTier=wanted?Want.tierOf(f.id):2,wantTag=wTier===1?t('必看'):wTier===3?t('随缘'):t('想看');
     return {wanted,wTier,wantTag,fresh,planned:status.planned,watched:status.watched,event:status.event,lastChance:status.lastChance,id:f.id, cn: f.cn, en: f.en || f.o, dir: f.dir, c: t(f.c), y: f.y, version: t(f.version || ''), db: f.r && f.r[0] != null ? f.r[0] : '—',
       release: f.ended ? t('已下映') : t(f.release || ''), poster: U.thumb(f), color: (data.reg[f.reg] || {}).c, next: nxl ? U.ymd(nxl) + ' ' + nxl.t : '', hit: this.hitOf(f) };
@@ -53,13 +53,23 @@ Page({
     const h = Library.honorHit(f, q); if (!h) return '';
     const i = h.indexOf('｜'); return i >= 0 ? t(h.slice(0, i)) + ' · ' + h.slice(i + 1) : h;
   },
+  // Bound native view payloads: replace a page of rows rather than appending thousands to setData.
+  windowRows(rows,key,limit=48) {
+    return Scale.pageWindow(rows,key,this._pageWindows||(this._pageWindows={}),limit);
+  },
+  turnRowPage(e) {
+    const {key,delta}=e.currentTarget.dataset;this._pageWindows=this._pageWindows||{};
+    this._pageWindows[key]=Math.max(0,(this._pageWindows[key]||0)+Number(delta));this.build();
+  },
   build() {
-    const data = app.globalData.data, idx = U.index(data), {mine,pf,q}=this.data,ctx=this.context();
+    const sig=[this.data.mine,this.data.pf,this.data.q,this.data.city,this.data.year,this.data.reg,this.data.len].join('|');
+    if(sig!==this._pageSig){this._pageSig=sig;this._pageWindows={};}
+    const data = app.globalData.data, idx = U.index(data), {mine,pf,q}=this.data,ctx=this.context(data,idx);
     const fest = p => U.isFest(p) ? 0 : 1;
     const base=data.films.filter(Library.catalogueFilm).filter(f=>Library.inProgramme(f,pf,ctx)&&Library.inCity(f,this.data.city,ctx)&&Library.yearMatches(f,this.data.year)&&sh(this.data.reg,f.reg)&&lenOk(f,this.data.len)&&Library.category(f,mine,ctx)&&Library.matches(f,q));
-    const inP = (f, p) => idx.progsOf(f).some(x => x.p.id === p.id) || data.shows.some(s => s.id === f.id && U.progForShow(s, idx).id === p.id); // 跨影展影片在每个所属专题都列出
+    const byProgramme=new Map(); for(const f of base){const ids=new Set(ctx.programmeIds(f).concat(Library.showsOf(f,ctx).map(ctx.showProgramme)));for(const id of ids){if(!byProgramme.has(id))byProgramme.set(id,[]);byProgramme.get(id).push(f);}}
     const info = {}; data.programmes.forEach(p => { info[p.id] = U.progInfo(p, data, idx); });
-    const showsIn = (f, p) => data.shows.filter(s => s.id === f.id && U.progForShow(s, idx).id === p.id);
+    const showsIn = (f, p) => Library.showsOf(f,ctx).filter(s => U.progForShow(s, idx).id === p.id);
     const isLiveIn = (f, p) => { const ss = showsIn(f, p); return ss.some(s => !U.ended(s, idx)) || (!ss.length && !U.endedIn(f, p) && info[p.id].status !== 'ended'); };
     const loc = p => U.localProg(p, data, idx, info[p.id].status) ? 0 : 1; // 定位城市的专题排最前（没有定位时全为 1，保持原顺序）
     const order = data.programmes.slice().sort((a, b) => loc(a) - loc(b) || fest(a) - fest(b));
@@ -72,9 +82,9 @@ Page({
     const watchedMap = W.all();
     order.forEach(p => {
       if (!sh(pf, p.id)) return;
-      const ms = base.filter(f => inP(f, p)); if (!ms.length) return;
+      const ms = (byProgramme.get(p.id)||[]).slice(); if (!ms.length) return;
       if (info[p.id].status === 'ended') {
-        const rows = ms.sort((a, b) => U.relTime(b) - U.relTime(a)).map(f => this.row(f, data, idx, false, p.id));
+        const rows = ms.sort((a, b) => U.relTime(b) - U.relTime(a)).map(f => this.row(f, data, idx, false, p.id, ctx));
         const end = info[p.id].b || 0;
         const yr = Library.progEndYear ? Library.progEndYear(p, end) : '其他';
         const st = Library.spineStyle ? Library.spineStyle(p.id) : { bg: '#663c58', ink: '#fffaf2' };
@@ -86,17 +96,18 @@ Page({
         past.push({ id: p.id, kind: kind(p), name: p.name, spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, meta, sub: t(rows.length + ' 部'), period: p.period || '', n: rows.length, rows: [], stack: stack(rows), open: false, end, year: yr, bg: st.bg, ink: st.ink, art, ch: (p.name || '')[0] || '', hasWatched });
       } else {
         const autoSec = !!q || mine !== 'all';
-        const live = ms.filter(f => isLiveIn(f, p)).sort(U.filmOrder(data.shows.filter(s => U.progForShow(s, idx).id === p.id))).map(f => this.row(f, data, idx, true, p.id));
-        const gone = ms.filter(f => !isLiveIn(f, p)).sort((a, b) => U.relTime(b) - U.relTime(a)).map(f => this.row(f, data, idx, false, p.id));
+        const live = ms.filter(f => isLiveIn(f, p)).sort(U.filmOrder(data.shows.filter(s => U.progForShow(s, idx).id === p.id))).map(f => this.row(f, data, idx, true, p.id, ctx));
+        const gone = ms.filter(f => !isLiveIn(f, p)).sort((a, b) => U.relTime(b) - U.relTime(a)).map(f => this.row(f, data, idx, false, p.id, ctx));
         const all = live.concat(gone);
         const open = autoSec || this.folds[p.id] !== 0, goneOpen = autoSec || !!this.goneOpen[p.id]; full.live[p.id] = live; full.gone[p.id] = gone;
-        secs.push({ id: p.id, kind: kind(p), name: p.name, meta: all.length, en: p.en || '', live: open ? live : [], gone: open && goneOpen ? gone : [], goneN: gone.length, stack: stack(all), open, goneOpen });
+        const lp=this.windowRows(live,'live:'+p.id),gp=this.windowRows(gone,'gone:'+p.id);
+        secs.push({ id: p.id, kind: kind(p), name: p.name, meta: all.length, en: p.en || '', live: open ? lp.rows : [], gone: open && goneOpen ? gp.rows : [], livePager:lp.pager,gonePager:gp.pager,goneN: gone.length, stack: stack(all), open, goneOpen });
       }
     });
     past.sort((a, b) => b.end - a.end);
     // 搜索或「我的」筛选时不用书架：命中的往期影片按专题全部列出（pastList），不藏在没点开的书脊后面
     const listMode = !!q || mine !== 'all';
-    const pastList = listMode ? past.map(x => ({ id: x.id, kind: x.kind, name: x.name, period: x.period, n: x.n, stack: x.stack, rows: full.past[x.id] || [] })) : [];
+    const pastList = listMode ? past.map(x => {const w=this.windowRows(full.past[x.id]||[],'past:'+x.id);return { id: x.id, kind: x.kind, name: x.name, period: x.period, n: x.n, stack: x.stack, rows:w.rows,pager:w.pager };}) : [];
     // 选了某个往期专题时自动打开抽屉并选中它；用户手动开合过就以手动为准（换筛选后恢复自动）
     const autoOpen = !listMode && pf !== 'all' && past.length > 0;
     const pastDrawerOpen = !listMode && (this.pastDrawerOpen == null ? autoOpen : !!this.pastDrawerOpen);
@@ -119,8 +130,9 @@ Page({
       const hit = visItems.find(x => x.id === pickId);
       if (hit) {
         const hitRows = seenRows[hit.id] || full.past[hit.id] || [];
-        hit.open = true; hit.rows = hitRows;
-        pastPanel = { id: hit.id, kind: hit.kind, name: hit.name, meta: t(hit.n + ' 部') + (hit.period ? ' · ' + hit.period : ''), rows: hitRows };
+        const w=this.windowRows(hitRows,'panel:'+hit.id);
+        hit.open = true; hit.rows = w.rows;
+        pastPanel = { id: hit.id, kind: hit.kind, name: hit.name, meta: t(hit.n + ' 部') + (hit.period ? ' · ' + hit.period : ''), rows: w.rows,pager:w.pager };
       }
     }
     const yrLimits = this.pastYearLimit || {}, yrFolds = this.pastYearFold || {};
@@ -133,9 +145,10 @@ Page({
       const filmsCount = g.items.reduce((n, x) => n + x.n, 0);
       return { year: g.year, label: g.year === '其他' ? t('其他') : (I.isEn() ? g.year : g.year + ' 年'), meta: t(g.items.length + ' 个专题') + ' · ' + t(filmsCount + ' 部'), open, items: shown, rest, panel: open && hasPick ? pastPanel : null };
     }) : [];
-    const stat = { total: data.films.filter(f => !f.ev).length, live: data.films.filter(f => !f.ev).filter(f => U.nextShowOf(f, data.shows)).length, progs: data.programmes.filter(p => data.films.some(f => idx.progOf(f).id === p.id || ((p.sections || {})[f.id] || (p.members || []).includes(f.id)))).length };
+    const stat = { total: data.films.filter(f => !f.ev).length, live: data.films.filter(f => !f.ev).filter(f => U.nextShowOf(f, Library.showsOf(f,ctx),idx)).length, progs: data.programmes.filter(p => data.films.some(f => idx.progOf(f).id === p.id || ((p.sections || {})[f.id] || (p.members || []).includes(f.id)))).length };
     const hasPicked = !!(ctx.picked && ctx.picked.size);
-    this.setData({regName:summ(this.data.reg,t('全部地区'),i=>t((data.reg[i]||{}).n||i),'个地区'),lenName:summ(this.data.len,t('全部片长'),i=>t((LEN_BINS.find(x=>x[0]===i)||[0,i])[1]),'档片长'),yearName:summ(this.data.year,t('全部年份'),i=>t(Library.decadeLabel(i)),'项年份'),cityName:summ(this.data.city,t('全部城市'),i=>t(i),'座城市'),programmeName:summ(pf,t('全部专题'),i=>(idx.PG[i]||{}).name||i,'个专题'),mineName:summ(mine,t(MODES[0][1]),i=>modeName(i,hasPicked),'个分类'),active:pf!=='all'||this.data.city!=='all'||this.data.year!=='all'||this.data.reg!=='all'||this.data.len!=='all'||mine!=='all'||!!q,stat, secs, past, pastN, pastCount: listMode ? 0 : past.length, pastList, pastListN: t(past.length + ' 个专题') + ' · ' + t('命中的往期影片按专题列出'), pastSummary: t(past.length + ' 个专题') + ' · ' + t(pastN + ' 部影片'), pastDrawerOpen, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, pastAnyWatched, pastShowTools: pastYearPills.length > 0 || (past.length >= 6 && pastAnyWatched), pastWatchedOnly: !!this.pastWatchedOnly, pastPick: pickId, n: base.length, regs: Object.keys(data.reg).map(k => ({ k, n: t(data.reg[k].n) })), progs: data.programmes.length > 1 ? data.programmes : [] });
+    const liveGroups=this.windowRows(secs,'@active',6),pastGroups=this.windowRows(pastList,'@past',6);
+    this.setData({regName:summ(this.data.reg,t('全部地区'),i=>t((data.reg[i]||{}).n||i),'个地区'),lenName:summ(this.data.len,t('全部片长'),i=>t((LEN_BINS.find(x=>x[0]===i)||[0,i])[1]),'档片长'),yearName:summ(this.data.year,t('全部年份'),i=>t(Library.decadeLabel(i)),'项年份'),cityName:summ(this.data.city,t('全部城市'),i=>t(i),'座城市'),programmeName:summ(pf,t('全部专题'),i=>(idx.PG[i]||{}).name||i,'个专题'),mineName:summ(mine,t(MODES[0][1]),i=>modeName(i,hasPicked),'个分类'),active:pf!=='all'||this.data.city!=='all'||this.data.year!=='all'||this.data.reg!=='all'||this.data.len!=='all'||mine!=='all'||!!q,stat, secs:liveGroups.rows,liveGroupsPager:liveGroups.pager,past, pastN, pastCount: listMode ? 0 : past.length, pastList:pastGroups.rows,pastGroupsPager:pastGroups.pager, pastListN: t(past.length + ' 个专题') + ' · ' + t('命中的往期影片按专题列出'), pastSummary: t(past.length + ' 个专题') + ' · ' + t(pastN + ' 部影片'), pastDrawerOpen, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, pastAnyWatched, pastShowTools: pastYearPills.length > 0 || (past.length >= 6 && pastAnyWatched), pastWatchedOnly: !!this.pastWatchedOnly, pastPick: pickId, n: base.length, regs: Object.keys(data.reg).map(k => ({ k, n: t(data.reg[k].n) })), progs: data.programmes.length > 1 ? data.programmes.map(p=>({id:p.id,name:p.name})) : [] });
   },
   search(e) {this.pastPickNone = false; this.pastDrawerOpen = null; this.setData({q:e.detail.value});this.build();},
   resetFilters() {this.pastPickNone = false; this.pastDrawerOpen = null; this.setData({mine:'all',pf:'all',city:'all',year:'all',reg:'all',len:'all',q:''});this.build();},
@@ -156,8 +169,8 @@ Page({
   },
   closeSelector() {this.setData({selectorType:'',selectorQuery:''});},
   stopMove() {},
-  toggleSec(e) { const id = e.currentTarget.dataset.id, i = this.data.secs.findIndex(s => s.id === id); if (i < 0) return; const open = !this.data.secs[i].open; this.folds[id] = open ? 1 : 0; try { wx.setStorageSync(FOLD_KEY, this.folds); } catch (er) { } const R = this._rows || { live: {}, gone: {} }, o = { ['secs[' + i + '].open']: open }; if (open) { o['secs[' + i + '].live'] = R.live[id] || []; if (this.data.secs[i].goneOpen) o['secs[' + i + '].gone'] = R.gone[id] || []; } this.setData(o); },
-  toggleGone(e) { const id = e.currentTarget.dataset.id, i = this.data.secs.findIndex(s => s.id === id); if (i < 0) return; const v = !this.data.secs[i].goneOpen; this.goneOpen[id] = v; const o = { ['secs[' + i + '].goneOpen']: v }; if (v) o['secs[' + i + '].gone'] = ((this._rows || {}).gone || {})[id] || []; this.setData(o); },
+  toggleSec(e) { const id = e.currentTarget.dataset.id, i = this.data.secs.findIndex(s => s.id === id); if (i < 0) return; const open = !this.data.secs[i].open; this.folds[id] = open ? 1 : 0; try { wx.setStorageSync(FOLD_KEY, this.folds); } catch (er) { } const R = this._rows || { live: {}, gone: {} }, o = { ['secs[' + i + '].open']: open }; if (open) { const w=this.windowRows(R.live[id]||[],'live:'+id);o['secs['+i+'].live']=w.rows;o['secs['+i+'].livePager']=w.pager; if (this.data.secs[i].goneOpen) {const w=this.windowRows(R.gone[id]||[],'gone:'+id);o['secs['+i+'].gone']=w.rows;o['secs['+i+'].gonePager']=w.pager;} } this.setData(o); },
+  toggleGone(e) { const id = e.currentTarget.dataset.id, i = this.data.secs.findIndex(s => s.id === id); if (i < 0) return; const v = !this.data.secs[i].goneOpen; this.goneOpen[id] = v; const o = { ['secs[' + i + '].goneOpen']: v }; if(v){const w=this.windowRows(((this._rows||{}).gone||{})[id]||[],'gone:'+id);o['secs['+i+'].gone']=w.rows;o['secs['+i+'].gonePager']=w.pager;} this.setData(o); },
   togglePastDrawer() { this.pastDrawerOpen = !this.data.pastDrawerOpen; this.build(); },
   togglePast(e) { const id = e.currentTarget.dataset.id; if (this.pastPick === id) { this.pastPick = ''; this.pastPickNone = true; } else { this.pastPick = id; this.pastPickNone = false; } this.build(); },
   closePastPanel() { this.pastPick = ''; this.pastPickNone = true; this.build(); },

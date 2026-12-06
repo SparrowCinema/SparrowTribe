@@ -1,5 +1,6 @@
 {
   "exact": {
+    "大片库分页": "Large catalogue pagination",
     "到了新城市自动更新定位": "Location updates automatically in a new city",
     "场次多的影片自动折叠": "Films with many screenings now fold",
     "对照": "Compare",
@@ -26048,6 +26049,8 @@
     }
   },
   "ui": {
+    "小程序片目支持按页浏览大量影片；搜索、筛选仍覆盖已同步的全部专题，上一页和下一页切换当前列表。": "Browse large film lists page by page in the mini-program. Search and filters still cover all synced programmes; use Previous page and Next page to switch the current list.",
+    "列表较长时点上一页、下一页，搜索和筛选覆盖已同步的全部影片。": "For long lists, use Previous page and Next page. Search and filters cover all synced films.",
     "长按识别小程序码，整理你的影展排片": "Long-press the code to plan your festivals",
     "扫码整理你的影展排片": "Scan to plan your festivals",
     "麻雀观影护照：影展排片、观影护照与排片档案馆": "Sparrow Film Passport: festival plans, passport and plan archive",
