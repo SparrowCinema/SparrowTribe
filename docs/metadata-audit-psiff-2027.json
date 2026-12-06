@@ -1,0 +1,486 @@
+{
+  "programme": "psiff-2027",
+  "updated": "2026-12-06",
+  "records": {
+    "ps27-039": {
+      "title": "A Foggy Tale",
+      "fields": [
+        "y",
+        "syn",
+        "st",
+        "writers"
+      ],
+      "sources": [
+        "https://www.goldenhorse.org.tw/film/programme/films/detail/4241?ghff_id=691&search_category=FF&search_year=2025"
+      ],
+      "notes": [
+        "采用原始首映影展的年份与故事背景；保留棕榈泉片长和场次。"
+      ]
+    },
+    "ps27-046": {
+      "title": "The Ground Beneath Our Feet",
+      "fields": [
+        "y",
+        "writers",
+        "st"
+      ],
+      "sources": [
+        "https://cphdox.dk/film/the-ground-beneath-our-feet/",
+        "https://www.evropafilmakt.com/wp-files/press-kit/2026/the-ground-beneath-our-feet.pdf#page=19"
+      ],
+      "notes": [
+        "首映影展标注2025，保留本届排片片长。"
+      ]
+    },
+    "ps27-026": {
+      "title": "Carl Sagan: We Are Made of Star Stuff",
+      "fields": [
+        "writers"
+      ],
+      "sources": [
+        "https://www.chicagofilmfestival.com/film/carl-sagan/"
+      ],
+      "notes": []
+    },
+    "ps27-066": {
+      "title": "Lapland War",
+      "fields": [
+        "writers",
+        "cast"
+      ],
+      "sources": [
+        "https://www.ses.fi/en/catalogue/film/lapland-war/",
+        "https://www.tiff.no/en/film/5ffab306-8fad-491b-8a2b-d4b752af65ce"
+      ],
+      "notes": []
+    },
+    "ps27-081": {
+      "title": "Margo's Got Money Troubles",
+      "fields": [
+        "writers",
+        "links",
+        "r",
+        "ratingChecked",
+        "st",
+        "editorial"
+      ],
+      "sources": [
+        "https://www.imdb.com/title/tt31140164/fullcredits/",
+        "https://www.imdb.com/title/tt31140164",
+        "https://www.rottentomatoes.com/tv/margos_got_money_troubles/s01/e01",
+        "https://www.imdb.com/title/tt31137273/episodes/",
+        "https://www.psfilmfest.org/filmfest/film-finder/margos-got-money-troubles"
+      ],
+      "notes": [
+        "仅列首集实际编剧；鲁菲·索普为原著作者。",
+        "IMDb 首集 The Hungry Ghost 评分；不把整季评分混入单集。",
+        "避免将已播出剧集当成未上映电影，也不修改棕榈泉官方60分钟活动长度。"
+      ]
+    },
+    "ps27-103": {
+      "title": "Pretenders",
+      "fields": [
+        "writers"
+      ],
+      "sources": [
+        "https://fest.afi.com/2026/documentary-2026/pretenders/"
+      ],
+      "notes": []
+    },
+    "ps27-112": {
+      "title": "Shaun the Sheep: The Beast of Mossy Bottom",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/projects/shaun-the-sheep-the-beast-of-mossy-bottom"
+      ],
+      "notes": [
+        "原版配音阵容。"
+      ]
+    },
+    "ps27-128": {
+      "title": "To Hold a Mountain",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://filmfestival.me/en/film/to-hold-a-mountain/"
+      ],
+      "notes": [
+        "纪录片当事人非虚构角色。"
+      ]
+    },
+    "ps27-129": {
+      "title": "Traces",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://www.berlinale.de/en/2026/programme/202601639.html"
+      ],
+      "notes": [
+        "按柏林官方公开姓名记录；不补未披露姓氏。"
+      ]
+    },
+    "ps27-073": {
+      "title": "The Long Haul",
+      "fields": [
+        "printSource",
+        "printSourceEn",
+        "bio"
+      ],
+      "sources": [
+        "https://filmsandfestivals.britishcouncil.org/index.php/projects/the-long-haul",
+        "https://tribecafilm.com/festival/archive/long-haul-2026"
+      ],
+      "notes": [
+        "英国文化协会明确列为销售公司。"
+      ]
+    },
+    "ps27-084": {
+      "title": "Midday Meal",
+      "fields": [
+        "printSource",
+        "printSourceEn"
+      ],
+      "sources": [
+        "https://d1nslcd7m2225b.cloudfront.net/reviews/midday-meal-review-an-iranian-teacher-fights-to-keep-his-school-open-in-majid-majidis-engrossing-and-timely-film/5221168.article"
+      ],
+      "notes": [
+        "销售公司。"
+      ]
+    },
+    "ps27-017": {
+      "title": "Árru",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://www.imdb.com/title/tt13975248/",
+        "https://letterboxd.com/film/arru/",
+        "https://www.rottentomatoes.com/m/arru"
+      ],
+      "notes": [
+        "62票，搜索公开快照。"
+      ]
+    },
+    "ps27-106": {
+      "title": "Rescue",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked",
+        "writers",
+        "cast"
+      ],
+      "sources": [
+        "https://www.imdb.com/title/tt43581573/",
+        "https://letterboxd.com/film/rescue-2026-1/crew/",
+        "https://www.rottentomatoes.com/m/rescue_2026"
+      ],
+      "notes": [
+        "纠正原有IMDb ID；当前可验证快照9票。",
+        "网站公开列名。"
+      ]
+    },
+    "ps27-109": {
+      "title": "Sacred Obsession",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://www.imdb.com/title/tt38651971/",
+        "https://embed.letterboxd.com/film/gondhal/releases/",
+        "https://ov-berlin.info/movies/13999-gondhal-sacred-obsession/",
+        "https://bingebase.com/movies/gondhal-2025"
+      ],
+      "notes": [
+        "IMDb 10K 票，Letterboxd 578票的交叉索引快照。"
+      ]
+    },
+    "ps27-019": {
+      "title": "The Assassin(S)",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://letterboxd.com/film/the-assassins-2026/",
+        "https://www.rottentomatoes.com/m/the_assassins_2026",
+        "https://mdblist.com/movie/3sesh-the-assassin-s"
+      ],
+      "notes": [
+        "RT 11篇，Letterboxd 约1.4k票。"
+      ]
+    },
+    "ps27-018": {
+      "title": "Ashes",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/ashes_2026_2"
+      ],
+      "notes": [
+        "RT 21篇"
+      ]
+    },
+    "ps27-041": {
+      "title": "Frank & Louis",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/frank_and_louis"
+      ],
+      "notes": [
+        "RT 24篇"
+      ]
+    },
+    "ps27-089": {
+      "title": "Nina Roza",
+      "fields": [
+        "links",
+        "r",
+        "ratingChecked"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/nina_roza"
+      ],
+      "notes": [
+        "RT 11篇"
+      ]
+    },
+    "ps27-003": {
+      "title": "The Accompanist",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/the_accompanist_2026"
+      ],
+      "notes": []
+    },
+    "ps27-091": {
+      "title": "No Paradise If You Are Killed by a Woman",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/no_paradise_if_you_are_killed_by_a_woman"
+      ],
+      "notes": []
+    },
+    "ps27-095": {
+      "title": "Old Bandits",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/old_bandits"
+      ],
+      "notes": []
+    },
+    "ps27-100": {
+      "title": "The Pervert's Guide to Utopias",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://www.rottentomatoes.com/m/the_perverts_guide_to_utopias"
+      ],
+      "notes": []
+    },
+    "ps27-115": {
+      "title": "Spirit Guardians: The Last Secret of the First Emperor",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://embed.letterboxd.com/film/spirit-guardians-the-last-secret-of-the-first/"
+      ],
+      "notes": []
+    },
+    "ps27-132": {
+      "title": "Two Peas in a Pod",
+      "fields": [
+        "links"
+      ],
+      "sources": [
+        "https://letterboxd.com/film/two-peas-in-a-pod/"
+      ],
+      "notes": []
+    },
+    "ps27-063": {
+      "title": "Jules and Jim",
+      "fields": [
+        "syn",
+        "st"
+      ],
+      "sources": [
+        "https://www.criterion.com/films/218-jules-and-jim",
+        "https://cineuropa.org/fr/film/401053/",
+        "https://www.psfilmfest.org/filmfest/film-finder/jules-and-jim"
+      ],
+      "notes": [
+        "原简介只有导赏活动介绍，补足故事与影史形式。"
+      ]
+    },
+    "ps27-007": {
+      "title": "All of a Sudden",
+      "fields": [
+        "st"
+      ],
+      "sources": [
+        "https://www.afcinema.com/Interview-with-Alan-Guichaoua-about-All-of-a-Sudden-by-Ryusuke-Hamaguchi.html",
+        "https://www.imdb.com/title/tt36834996/technical/",
+        "https://www.asianworldfilmfest.org/2026-films/all-of-a-sudden"
+      ],
+      "notes": [
+        "基于摄影师本人技术访谈，具体解释1.50:1构图。"
+      ]
+    },
+    "ps27-133": {
+      "title": "Union Town",
+      "fields": [
+        "st"
+      ],
+      "sources": [
+        "https://www.thefilmcollaborative.org/films/uniontown",
+        "https://festival.idfa.nl/en/film/4eef626d-bcba-4ba9-9840-2b660ff43ee3/Union-Town/"
+      ],
+      "notes": []
+    },
+    "ps27-010": {
+      "title": "Amazomania",
+      "fields": [
+        "st",
+        "cast"
+      ],
+      "sources": [
+        "https://cphdox.dk/film/amazomania/",
+        "https://documentary.org/feature/cphdox-2026-question-ownership"
+      ],
+      "notes": [
+        "历史影像所涉记者及考察负责人，纪录片当事人。"
+      ]
+    },
+    "ps27-033": {
+      "title": "Daughters of the Forest",
+      "fields": [
+        "st"
+      ],
+      "sources": [
+        "https://cphdox.dk/film/daughters-of-the-forest/"
+      ],
+      "notes": []
+    },
+    "ps27-079": {
+      "title": "Madame",
+      "fields": [
+        "bio"
+      ],
+      "sources": [
+        "https://www.festival-cannes.com/en/f/le-triangle-d-or/",
+        "https://www.festival-cannes.com/en/2026/le-triangle-dor-a-gilded-prison-according-to-helene-rosselet-ruiz/"
+      ],
+      "notes": []
+    },
+    "ps27-146": {
+      "title": "Yellow Letters",
+      "fields": [
+        "st"
+      ],
+      "sources": [
+        "https://viff.org/whats-on/yellow-letters/",
+        "https://filmswelike.com/press/releases/yellow-letters-press-release/"
+      ],
+      "notes": []
+    },
+    "ps27-023": {
+      "title": "Brave Cat",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://www.seminci.com/en/peliculas/brave-cat/?sf_pelicula-117394_page=2"
+      ],
+      "notes": [
+        "配音阵容，据巴利亚多利德影展。"
+      ]
+    },
+    "ps27-029": {
+      "title": "Citizen Osama",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://www.labiennale.org/en/cinema/2026/venice-open-out-competition/al-mowaten-osama-citizen-osama"
+      ],
+      "notes": []
+    },
+    "ps27-125": {
+      "title": "Tenor: My Name Is Pati",
+      "fields": [
+        "cast"
+      ],
+      "sources": [
+        "https://www.nzfilm.co.nz/films/tenor-my-name-is-pati",
+        "https://www.imdb.com/title/tt38598599/fullcredits/"
+      ],
+      "notes": []
+    },
+    "ps27-111": {
+      "title": "The Secret Gospels, the Life & Work of Elaine Pagels",
+      "fields": [
+        "cast",
+        "st"
+      ],
+      "sources": [
+        "https://www.whyreligionfilm.org/about-the-film",
+        "https://www.psfilmfest.org/filmfest/film-finder/beyond-belief-the-remarkable-work-and-life-of-elaine-pagels",
+        "https://www.whyreligionfilm.org/"
+      ],
+      "notes": [
+        "公开纪录片主体。",
+        "保留已录入题名及影片ID，提供别名信息。"
+      ]
+    },
+    "ps27-071": {
+      "title": "The Life and Deaths of Wilson Shedd",
+      "fields": [
+        "printSource",
+        "printSourceEn"
+      ],
+      "sources": [
+        "https://ramolaw.com/variety-the-life-and-deaths-of-wilson-shedd-westend-films-1236828335/"
+      ],
+      "notes": [
+        "公开国际销售代理或版权接洽机构，非擅自认定本场实际DCP供片方。"
+      ]
+    },
+    "ps27-037": {
+      "title": "Family Movie",
+      "fields": [
+        "printSource",
+        "printSourceEn"
+      ],
+      "sources": [
+        "https://schedule.sxsw.com/2026/films/2241486"
+      ],
+      "notes": [
+        "公开国际销售代理或版权接洽机构，非擅自认定本场实际DCP供片方。"
+      ]
+    }
+  }
+}
