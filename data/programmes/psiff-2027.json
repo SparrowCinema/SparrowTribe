@@ -34,11 +34,12 @@
       "contentNote": "基于官方简介整理，涉及空难余波与丧亲之痛；全片实际画面及感官刺激强度尚未核验。",
       "editorial": "影片避开灾难奇观，将镜头对准空难余波中幸存者与陌生人之间的守望相助，以克制而深情的群像书写灾难后的疗愈与人性微光。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "大西洋国际电影节",
+        "festivalEn": "Atlantic International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -183,11 +184,12 @@
       "contentNote": "基于官方简介整理，涉及亲人失智与个人哀伤主题；全片实际情绪与感官强度尚未核验。",
       "editorial": "喜剧演员扎克·伍兹转型导演的长片首作，汇聚苏珊·萨兰登与奥布瑞·普拉扎，以细腻笔触刻画代际羁绊与走出哀伤的温柔力量。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -220,7 +222,7 @@
       "links": {
         "imdb": "tt33335295",
         "lb": "the-accompanist-2026",
-        "rt": "https://www.rottentomatoes.com/m/the_accompanist"
+        "rt": "https://www.rottentomatoes.com/m/the_accompanist_2026"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-003.jpg?v=2"
     },
@@ -256,11 +258,12 @@
       "contentNote": "基于官方简介整理，为跨越二十年的家庭成长纪录片；全片实际内容与感官强度尚未核验。",
       "editorial": "母子二人跨越二十年的私人影像长卷，在横扫多座独立影展纪录片大奖的同时，以真挚而轻盈的家庭凝视回应时代喧嚣。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -332,11 +335,12 @@
       "contentNote": "基于官方简介整理，属黑色喜剧惊悚题材，含局势失控与心理压迫感；全片实际尺度与感官强度尚未核验。",
       "editorial": "瑞典畅销作家亚历克斯·舒尔曼的导演首作，古斯塔·斯卡斯加德与法瑞斯·法瑞斯联袂演绎，在孤岛校外旅行中把中年父权的尴尬与危机推向黑色幽默的极限。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "奇幻电影节",
+        "festivalEn": "Fantastic Fest",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -404,11 +408,12 @@
       "contentNote": "基于官方简介整理，提及流亡背景，整体基调温暖轻快；全片实际内容与感官强度尚未核验。",
       "editorial": "改编自真实跨代同居佳话，慕尼黑电影节观众奖得主，在百岁柏林老太与伊朗青年之间碰撞出跨越年龄与文化的幽默火花。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-06-28",
+        "festival": "慕尼黑国际电影节",
+        "festivalEn": "Filmfest München",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -480,17 +485,21 @@
       "contentNote": "基于官方简介整理，涉及照护议题与生死思考；全片实际节奏与感官强度尚未核验。",
       "editorial": "滨口龙介跨国新作，两位主演凭借细腻动人的对手戏共享戛纳影后桂冠，以标志性的对话张力探问照护、艺术与共情的边界。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-05-15",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.50:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "滨口龙介",
         "莱娅·勒·迪姆纳"
@@ -505,7 +514,7 @@
       "printSource": "Neon",
       "printSourceEn": "Neon",
       "poster": "posters/ps27-007.jpg",
-      "st": "继《驾驶我的车》与《邪恶不存在》之后，滨口龙介将敏锐的人文目光延伸至跨国语境，借由一位法国居家照护机构负责人与一位日本戏剧导演的相遇，继续深挖他标志性的“对话、倾听与共情”母题。影片在克制精准的剧作结构中，直面老龄化社会、机构照护与生命终点的沉重命题，赋予日常交谈以震动心灵的戏剧力量。维尔日妮·埃菲拉与冈本多绪势均力敌、丝丝入扣的对手戏不仅共享戛纳影后桂冠，也让本片成为本届冲奥焦点的重磅力作。",
+      "st": "滨口龙介延续《驾驶我的车》对对话、倾听与共情的探索，将两位女性的相遇放在机构照护与临终议题之中。摄影师阿兰·吉肖阿在访谈中说明，影片经过测试选择了较少见的1.50:1画幅，便于并置两位人物，同时保留接近学院画幅的亲密感；长时间的交谈与人物之间的空间关系，是理解这部作品的重要入口。维尔日妮·埃菲拉与冈本多绪在本届戛纳共享最佳女演员奖。",
       "bio": "滨口龙介（Ryusuke Hamaguchi），日本当代最具国际影响力的作者导演之一，擅长以绵密对话揭示现代人隐秘情感，代表作有《欢乐时光》（2015）、《夜以继日》（2018）、《偶然与想象》（2021）、奥斯卡获奖片《驾驶我的车》（2021）及《邪恶不存在》（2023）。",
       "r": [
         null,
@@ -622,11 +631,12 @@
       "contentNote": "基于官方简介整理，涉及商业欺骗与遗产争夺纠纷；全片实际内容与感官强度尚未核验。",
       "editorial": "从风靡美国漫画封底的“海猴”神话一路追至当代商战与古怪家族秘史，兼具怀旧猎奇趣味与鲜活人物魅力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -693,17 +703,18 @@
       "contentNote": "基于官方简介整理，包含1996年雨林探险档案影像及文化碰撞反思；全片实际画面与感官强度尚未核验。",
       "editorial": "摘得哥本哈根国际纪录片节费比西奖，影片以一段尘封三十年的雨林档案反向审视镜头权力，带来发人深省的影像思辨。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "哥本哈根国际纪录片电影节",
+        "festivalEn": "CPH:DOX",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "内森·格罗斯曼"
       ],
@@ -712,7 +723,7 @@
       "printSource": "Autlook Filmsales",
       "printSourceEn": "Autlook Filmsales",
       "poster": "posters/ps27-010.jpg",
-      "st": "曾以《我是格蕾塔》闻名的内森·格罗斯曼，此番将尘封三十年的1996年亚马逊雨林探险影像化作锋利的后殖民反思文本。表面上是一段惊心动魄的秘境奇遇，实则步步拆解西方探险影像背后的权力结构与凝视惯性。影片敏锐叩问跨文化翻译中的误读与失真，更将镜头反指银幕前的观众，迫使我们审视自身在猎奇快感中所扮演的共谋角色。凭借高度自觉的影像思辨，本片先后斩获哥本哈根纪录片节费比西奖及巴塞罗那纪录片节最佳影片。",
+      "st": "影片以1996年瑞典记者赴亚马孙与科鲁博族接触的旧影像为上半部素材，随后跟随记者三十年后重返当地。两段影像构成的时间对照让观众重新审视同一场跨文化接触：谁得以讲述、谁被呈现、原住民如何回应曾经的拍摄者。导演此前执导《我是格蕾塔》，这次将生态议题与纪录片制作自身的权力关系连接起来。",
       "bio": "内森·格罗斯曼（Nathan Grossman），瑞典纪录片导演兼编剧，擅长以贴近现场的观察视角探讨生态议题与当代媒介文化，代表作包括《我是格蕾塔》（2020）与《疗愈中的气候》（2025）。",
       "r": [
         null,
@@ -727,7 +738,11 @@
         "lb": "amazomania",
         "rt": "https://www.rottentomatoes.com/m/amazomania"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-010.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-010.jpg?v=2",
+      "cast": [
+        "埃尔林·瑟德斯特伦",
+        "悉尼·波苏埃洛"
+      ]
     },
     {
       "id": "ps27-011",
@@ -759,11 +774,12 @@
       "contentNote": "基于官方简介整理，为文化与民权历史人物纪录片；全片实际内容与感官强度尚未核验。",
       "editorial": "圣丹斯美国纪录片观众奖得主，以饱满的视觉能量与珍贵历史影像，致敬奇卡诺戏剧与电影之父路易斯·瓦尔德斯的非凡生涯。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-01-22",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -897,11 +913,12 @@
       "contentNote": "基于官方简介整理，聚焦1960年代部落传统与外来传教的碰撞；全片实际画面与感官强度尚未核验。",
       "editorial": "多伦多电影节站台单元最佳影片得主，导演特贾·里奥以诗意克制的镜头为渐逝的印度东北原住民文化谱写一首动人挽歌。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -973,11 +990,12 @@
       "contentNote": "基于官方简介整理，涉及近未来数字来世与生死议题；全片实际视听与感官强度尚未核验。",
       "editorial": "由《幕府将军》男星平岳大与西德妮·钱德勒领衔，将高概念“数字来世”化为温柔抒情的科幻公路之旅，余韵悠长。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1047,11 +1065,12 @@
       "contentNote": "基于官方简介整理，为摇滚音乐人物纪录片；全片实际言语尺度与舞台视听强度尚未核验。",
       "editorial": "Inside Out影展最佳加拿大影片，以热辣直率的节奏回溯多伦多地下朋克先驱卡罗尔·波普的叛逆音乐史，摇滚乐迷不容错过。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-04-23",
+        "festival": "加拿大国际纪录片电影节",
+        "festivalEn": "Hot Docs Canadian International Documentary Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1124,11 +1143,12 @@
       "contentNote": "基于官方简介整理，包含潜伏的暴力与黑色惊悚氛围；全片实际血腥尺度与感官强度尚未核验。",
       "editorial": "斩获柏林电影节费比西奖与蒙特利尔奇幻影展亚洲长片观众金奖，染谷将太领衔，将日本便利店的日常规训拍出毛骨悚然的黑色荒诞。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1197,11 +1217,12 @@
       "contentNote": "基于官方简介整理，聚焦萨米文化传承与内心抉择；全片实际内容与感官强度尚未核验。",
       "editorial": "在辽阔壮美的北极雪原与摄人心魄的萨米传统吟唱中，细腻呈现当代原住民在传统与自我抉择间的深沉回响。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1226,9 +1247,19 @@
       "st": "挪威、瑞典与芬兰联合出品的《阿鲁》，以深植土地的原住民视角，细致剖开当代萨米人在传统守望与个人良知之间的精神张力。导演艾勒·索菲·萨拉拒绝将民族文化简化为单一符号，而是诚实呈现文化传承既是支撑尊严的源泉、亦可能成为沉重枷锁的双重面貌。苍茫壮丽的北极雪原影像与饱含穿透力的传统“约伊克”吟唱融为一体，使自然风貌与声音美学成为角色内心的延伸，为观众带来一场兼具思想分量与视听震撼的北欧人文体验。",
       "bio": "艾勒·索菲·萨拉（Elle Sofe Sara），挪威萨米族导演兼编剧，作品深耕北欧原住民身份认同与音乐文化表达，此次携最新长片《阿鲁》亮相2027棕榈泉国际电影节世界电影当下单元。",
       "links": {
-        "rt": "https://www.rottentomatoes.com/m/rru"
+        "rt": "https://www.rottentomatoes.com/m/arru",
+        "imdb": "tt13975248",
+        "lb": "arru"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-017.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-017.jpg?v=2",
+      "r": [
+        null,
+        6.4,
+        null,
+        null,
+        null
+      ],
+      "ratingChecked": "2026-12-06"
     },
     {
       "id": "ps27-018",
@@ -1261,15 +1292,19 @@
       "contentNote": "基于官方简介整理，描绘异乡团聚后的现实困境与家庭压力；全片实际情绪与感官强度尚未核验。",
       "editorial": "知名演员迭戈·鲁纳执导并斩获罗马电影节最佳编剧，以真挚而锐利的笔触刻画跨洋寻母少女在现实重压下的倔强成长。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-05-13",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.24:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -1297,14 +1332,14 @@
       "r": [
         null,
         6.2,
-        null,
+        81,
         null,
         null
       ],
-      "ratingChecked": "2026-12-05",
+      "ratingChecked": "2026-12-06",
       "links": {
         "imdb": "tt35717186",
-        "rt": "https://www.rottentomatoes.com/m/ashes_2026"
+        "rt": "https://www.rottentomatoes.com/m/ashes_2026_2"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-018.jpg?v=2"
     },
@@ -1341,15 +1376,19 @@
       "contentNote": "基于官方简介整理，取材于1974年真实政治暗杀案，涉及审查压迫与暴力事件；全片实际画面与感官强度尚未核验。",
       "editorial": "许秦豪执导，集结柳海真、朴海日与李敏镐三大实力卡司，重现1974年韩国政坛惊天暗杀悬案，兼具类型张力与历史锋芒。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -1371,14 +1410,15 @@
       "r": [
         null,
         7.2,
+        100,
         null,
-        null,
-        null
+        3.6
       ],
-      "ratingChecked": "2026-12-05",
+      "ratingChecked": "2026-12-06",
       "links": {
         "imdb": "tt38708063",
-        "rt": "https://www.rottentomatoes.com/m/the_assassin_s"
+        "rt": "https://www.rottentomatoes.com/m/the_assassins_2026",
+        "lb": "the-assassins-2026"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-019.jpg?v=2"
     },
@@ -1416,11 +1456,12 @@
       "contentNote": "基于官方简介整理，涉及二战后青少年战争创伤与群体权力压迫；全片实际情绪与感官强度尚未核验。",
       "editorial": "塔林黑夜电影节最佳男演员得主，以考究摄影与敏锐心理刻画，回望战后少年在权威诱惑与群体归属感之间的危险失衡。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-11",
+        "festival": "塔林黑夜国际电影节",
+        "festivalEn": "Tallinn Black Nights Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1491,11 +1532,12 @@
       "contentNote": "基于官方简介整理，包含警匪突袭、近身搏斗与紧张动作场面；全片实际暴力尺度与感官强度尚未核验。",
       "editorial": "比利时版“突袭大厦”式高能爽片，将紧凑的逐层突围动作设计与市井机智幽默巧妙融合，节奏明快过瘾。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-07-19",
+        "festival": "蒙特利尔奇幻国际电影节",
+        "festivalEn": "Fantasia International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1569,11 +1611,12 @@
       "contentNote": "基于官方简介整理，属涉及死亡与犯罪点子的黑色喜剧；全片实际惊悚或血腥尺度尚未核验。",
       "editorial": "克里斯托弗·沃肯化身生意惨淡的古怪殡仪馆老板，以冷面幽默和荒诞反转撑起一部趣味十足的加拿大黑色喜剧。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-13",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1643,17 +1686,18 @@
       "contentNote": "基于官方简介整理，属合家欢动画冒险片，含母亲被绑架等情节；全片实际惊险程度尚未核验。",
       "editorial": "奥斯卡获奖动画短片《熊的故事》导演加布里埃尔·奥索里奥新作，斩获安锡国际动画节观众奖，温暖动人且老少咸宜。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "安纳西国际动画电影节",
+        "festivalEn": "Annecy International Animation Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "加布里埃尔·奥索里奥",
         "安赫拉·迪亚斯"
@@ -1670,7 +1714,7 @@
       "bio": "加布里埃尔·奥索里奥（Gabriel Osorio），智利动画导演兼编剧，致力于以富有温度与艺术表现力的动画语言讲述南美情感故事，此次携昂西观众奖获奖长片《勇敢的小猫》亮相2027棕榈泉国际电影节。",
       "r": [
         null,
-        8.0,
+        8,
         null,
         null,
         null
@@ -1681,7 +1725,14 @@
         "lb": "brave-cat",
         "rt": "https://www.rottentomatoes.com/m/brave_cat"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-023.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-023.jpg?v=2",
+      "cast": [
+        "纳瓦·利斯曼",
+        "达娜·斯佩日",
+        "克里斯·雅恩",
+        "玛格丽塔·科埃戈",
+        "莱昂诺尔·瓦雷拉"
+      ]
     },
     {
       "id": "ps27-024",
@@ -1715,11 +1766,12 @@
       "contentNote": "基于官方简介整理，提及惊恐发作与粗口桥段，整体为青春成长喜剧；全片实际语言尺度尚未核验。",
       "editorial": "丹佛电影节“珍稀明珠奖”得主，王班、朴兰道与威廉·H·梅西等喜剧好手齐聚，带来一部笑泪交织的另类校园成长喜剧。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1788,11 +1840,12 @@
       "contentNote": "基于官方简介整理，为法国葡萄酒文化观察式纪录片；全片实际内容与感官强度尚未核验。",
       "editorial": "《松露猎人》导演组合再献银幕盛宴，以童话般的构图与俏皮眼光捕捉勃艮第酿酒人背后的执念、传承与生活美学。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-03",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1863,17 +1916,18 @@
       "contentNote": "基于官方简介整理，为科学家人物传记纪录片，提及气候变化议题；全片实际内容与感官强度尚未核验。",
       "editorial": "以珍贵影像与真挚访谈立体还原科普巨擘卡尔·萨根的星辰理想与凡人一面，在当下重听他对地球未来的警示尤显振聋发聩。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "特柳赖德电影节",
+        "festivalEn": "Telluride Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "cast": [
         "卡尔·萨根"
       ],
@@ -1897,7 +1951,11 @@
         "lb": "carl-sagan-we-are-made-of-star-stuff",
         "rt": "https://www.rottentomatoes.com/m/carl_sagan_we_are_made_of_star_stuff"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-026.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-026.jpg?v=2",
+      "writers": [
+        "塔尔·本-戴维",
+        "纳内特·伯斯坦"
+      ]
     },
     {
       "id": "ps27-027",
@@ -1931,11 +1989,12 @@
       "contentNote": "基于官方简介整理，涉及个人创伤回顾及牛仔竞技中的受伤风险；全片实际画面与感官强度尚未核验。",
       "editorial": "直击美国西部最具传奇色彩的牛仔竞技赛场，以极具力量感的跟拍见证新一代女牛仔冲破百年偏见与伤痛、重返荣耀巅峰。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -1995,15 +2054,19 @@
       "contentNote": "基于官方简介整理，涉及年迈母亲病重与遗愿，整体基调温暖轻快；全片实际内容与感官强度尚未核验。",
       "editorial": "充满中欧乡村生活气息的温情小品，透过一位守寡女邮递员的日常与觉醒，细腻道出中年重启人生的勇气与母子和解。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-07",
+        "festival": "卡罗维发利国际电影节",
+        "festivalEn": "Karlovy Vary International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -2069,17 +2132,18 @@
       "contentNote": "基于官方简介整理，直面加沙北部战火下的生存危机与生命失落；全片实际战地画面与感官冲击强度尚未核验。",
       "editorial": "艾尔古纳电影节最佳纪录片得主，以战地摄影师兼新晋父亲的双重视角，在硝烟与新生之间留下极具分量的个体见证。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-05",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "艾哈迈德·哈苏纳"
       ],
@@ -2103,7 +2167,10 @@
         "lb": "citizen-osama",
         "rt": "https://www.rottentomatoes.com/m/citizen_osama"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-029.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-029.jpg?v=2",
+      "cast": [
+        "奥萨马·阿尔-阿希（本人）"
+      ]
     },
     {
       "id": "ps27-030",
@@ -2137,11 +2204,12 @@
       "contentNote": "基于官方简介整理，探讨战争余波与阶级分化带来的情感张力；全片实际内容与感官强度尚未核验。",
       "editorial": "埃西里兄弟大胆将《达洛维夫人》搬到当代拉各斯，苏菲·奥康内多与大卫·奥伊罗领衔全明星阵容，横扫斯德哥尔摩影后与塞萨洛尼基最佳导演。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -2219,15 +2287,19 @@
       "contentNote": "基于官方简介整理，以一战战场为背景，涉及战火险境与情感压抑；全片实际战争场面与感官强度尚未核验。",
       "editorial": "比利时名导卢卡斯·德霍特继《亲密》后再登戛纳并助双男主共享影帝，将一战战场的冷酷与隐秘深情锻造成直击心底的情感史诗。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -2294,11 +2366,12 @@
       "contentNote": "基于官方简介整理，为传奇女歌手音乐生涯纪录片；全片实际内容与舞台视听强度尚未核验。",
       "editorial": "多伦多电影节纪录片观众选择奖得主，斯普林斯汀与雪儿等巨星现身致敬，带你领略灵魂乐传奇达琳·洛夫迟来却耀眼的舞台荣光。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-15",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -2379,17 +2452,18 @@
       "contentNote": "基于官方简介整理，为自然生态与原住民知识探索纪录片；全片实际画面与感官强度尚未核验。",
       "editorial": "囊括西南偏南与温哥华等六大影展奖项，以迷人的森林生态视角交融现代真菌学与墨西哥原住民智慧，静谧而充满生命哲思。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "哥本哈根国际纪录片电影节",
+        "festivalEn": "CPH:DOX",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "奥蒂莉亚·波蒂略·帕杜亚"
       ],
@@ -2403,7 +2477,7 @@
       "printSource": "Oscura Producciones",
       "printSourceEn": "Oscura Producciones",
       "poster": "posters/ps27-033.jpg",
-      "st": "横扫西南偏南、温哥华、卑尔根等六大国际影展奖项的《森林之女》，以诗意灵动的纪实影像，打开了一扇通往墨西哥森林深处微观宇宙的大门。影片跟随原住民真菌学家胡莉与莉丝的脚步，看她们如何借由形态万千的野生菌类，将现代科学探索与世代相传的族群智慧温柔衔接。镜头在湿润林地、原住民语言与古老记忆之间自在流转，揭示出真菌作为自然界隐形网络的深层哲思，既是献给生态多样性的颂歌，也是对女性科学守护者的深情致敬。",
+      "st": "影片跟随两位受过现代真菌学训练的原住民研究者埃莉塞特与胡列塔，在墨西哥森林中探寻野生菌类、社区知识与生态共存的联系。哥本哈根纪录片电影节将其描述为古老实践与科幻元素的相遇；观影可关注科学观察与族群记忆并存的叙事方法，以及森林砍伐如何改变人类与非人类生命之间的关系。",
       "bio": "奥蒂莉亚·波蒂略·帕杜亚（Otilia Portillo Padua），墨西哥纪录片导演兼编剧，长期关注自然生态、原住民知识体系与本土文化记忆，此前曾执导《抵达天际》（2006）与《三种声音》（2012）。",
       "r": [
         null,
@@ -2450,11 +2524,12 @@
       "contentNote": "基于官方简介整理，为好莱坞性格演员传记纪录片，含经典影片片段；全片实际内容与感官强度尚未核验。",
       "editorial": "锡切斯电影节最佳纪录片，昆汀·塔伦蒂诺、亚历山大·佩恩与女儿劳拉·邓恩齐聚畅谈，为影坛“怪才”布鲁斯·邓恩奉上精彩致敬。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-05-20",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -2591,15 +2666,19 @@
       "contentNote": "基于官方简介整理，涉及巴以历史与流亡议题；全片实际档案画面与感官强度尚未核验。",
       "editorial": "本德电影节最佳纪录片，以珍稀影像让萨义德本人亲自“发声”，为观众打开重读这位二十世纪重要思想家的窗口。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-12",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "cast": [
@@ -2660,17 +2739,18 @@
       "contentNote": "基于官方简介整理，属午夜档砍杀恐怖喜剧，涉及命案与惊悚桥段；全片实际血腥尺度与感官强度尚未核验。",
       "editorial": "凯文·贝肯自导自演，携妻女与儿子“全家总动员”玩转B级砍杀片元喜剧，午夜档最不容错过的疯狂家庭狂欢。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "丹·比尔斯"
       ],
@@ -2701,7 +2781,9 @@
         "lb": "family-movie",
         "rt": "https://www.rottentomatoes.com/m/family_movie"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-037.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-037.jpg?v=2",
+      "printSource": "Gersh",
+      "printSourceEn": "Gersh"
     },
     {
       "id": "ps27-038",
@@ -2738,15 +2820,21 @@
       "contentNote": "基于官方简介整理，描绘欧洲长途卡车司机的艰辛日常与公路情缘；全片实际情欲尺度与感官强度尚未核验。",
       "editorial": "摘得戛纳酷儿棕榈发现奖、苏黎世最佳长片与斯德哥尔摩最佳首作，将欧洲公路货运的粗粝现实与突如其来的温柔爱意动人交融。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "partial",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-06",
+        "note": "北美发行 DCP 公开规格；其他版本资料有差异。",
+        "noteEn": "North American distributor's listed DCP specification; other listings differ."
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -2787,13 +2875,13 @@
       "cn": "大濛",
       "o": "大濛",
       "en": "A Foggy Tale",
-      "y": 2026,
+      "y": 2025,
       "c": "中国台湾",
       "min": 134,
       "reg": "cn",
       "dir": "陈玉勋",
       "dirO": "Chen Yu-Hsun",
-      "syn": "1953年的台湾，一名勇敢的少女只身前往台北，只为将兄长的遗骸带回故乡安葬。在一位善良的三轮车夫协助下，她穿越政治迫害与不公阴霾笼罩的社会，努力为家人寻得一份迟来的安息。",
+      "syn": "1954年的台湾，一名勇敢的少女只身前往台北，只为将兄长的遗骸带回故乡安葬。在一位善良的三轮车夫协助下，她穿越政治迫害与不公阴霾笼罩的社会，努力为家人寻得一份迟来的安息。",
       "genre": [
         "剧情",
         "历史"
@@ -2816,17 +2904,18 @@
       "contentNote": "基于官方简介整理，以1953年台湾白色恐怖时期为背景，涉及政治迫害与丧亲寻骸；全片实际画面与情绪强度尚未核验。",
       "editorial": "横扫金马奖最佳剧情片、最佳原著剧本等四项大奖及台北电影奖五项殊荣，陈玉勋携手方郁婷、柯炜林与曾敬骅，在时代迷雾中写下温柔而沉重的历史回响。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2025-11-06",
+        "festival": "台北金马影展",
+        "festivalEn": "Taipei Golden Horse Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "cast": [
         "方郁婷",
         "柯炜林",
@@ -2838,7 +2927,7 @@
       "printSource": "Mandarin Vision Co., Ltd.",
       "printSourceEn": "Mandarin Vision Co., Ltd.",
       "poster": "posters/ps27-039.jpg",
-      "st": "在金马奖与台北电影奖双双横扫最佳剧情片、最佳剧本及多项技术大奖的《大濛》，是台湾名导陈玉勋积淀深厚的时代力作，也代表中国台湾角逐奥斯卡最佳国际影片。故事回望1953年白色恐怖阴霾笼罩的台北，讲述一名勇敢少女只身北上寻回兄长遗骸的艰难旅程。在善良三轮车夫的相助下，小人物的朴素善意与大时代的冷酷压迫形成强烈对照。方郁婷、柯炜林、9m88与曾敬骅联袂献上动人演出，精良的美术与造型重现雾霭沉沉的旧日市井，令全片既催人泪下又饱含温柔力量。",
+      "st": "在金马奖与台北电影奖双双横扫最佳剧情片、最佳剧本及多项技术大奖的《大濛》，是台湾名导陈玉勋积淀深厚的时代力作，也代表中国台湾角逐奥斯卡最佳国际影片。故事回望1954年白色恐怖阴霾笼罩的台北，讲述一名勇敢少女只身北上寻回兄长遗骸的艰难旅程。在善良三轮车夫的相助下，小人物的朴素善意与大时代的冷酷压迫形成强烈对照。方郁婷、柯炜林、9m88与曾敬骅联袂献上动人演出，精良的美术与造型重现雾霭沉沉的旧日市井，令全片既催人泪下又饱含温柔力量。",
       "bio": "陈玉勋（Chen Yu-Hsun），中国台湾著名导演兼编剧，擅长以幽默温暖的奇思妙想关照本土小人物命运与时代记忆，代表作有《热带鱼》（1995）、《总铺师》（2013）及金马佳作《消失的情人节》（2020）。",
       "r": [
         null,
@@ -2853,7 +2942,10 @@
         "lb": "a-foggy-tale",
         "rt": "https://www.rottentomatoes.com/m/a_foggy_tale"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-039.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-039.jpg?v=2",
+      "writers": [
+        "陈玉勋"
+      ]
     },
     {
       "id": "ps27-040",
@@ -2884,11 +2976,12 @@
       "contentNote": "基于官方简介整理，为摇滚音乐人传记纪录片；全片实际内容与舞台视听强度尚未核验。",
       "editorial": "经典现场专辑问世五十周年纪念之作，卡梅伦·克罗、爱丽丝·库珀与汤姆·莫雷洛齐聚追忆吉他大师彼得·弗兰普顿的传奇舞台生涯。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -2964,11 +3057,12 @@
       "contentNote": "基于官方简介整理，以监狱照护病房为背景，涉及监禁生活与失智症；全片实际情绪与感官强度尚未核验。",
       "editorial": "洛迦诺电影节观众奖得主，佩特拉·沃尔佩携手金斯利·本-阿迪尔与罗布·摩根，在铁窗之内拍出关于照护、尊严与救赎的深沉人性光辉。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-01",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -2996,15 +3090,15 @@
       "r": [
         null,
         7.1,
-        null,
+        92,
         68,
         3.59
       ],
-      "ratingChecked": "2026-12-05",
+      "ratingChecked": "2026-12-06",
       "links": {
         "imdb": "tt20495188",
         "lb": "frank-louis",
-        "rt": "https://www.rottentomatoes.com/m/frank_louis"
+        "rt": "https://www.rottentomatoes.com/m/frank_and_louis"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-041.jpg?v=2"
     },
@@ -3038,11 +3132,12 @@
       "contentNote": "基于官方简介整理，改编自温情喜剧话剧，未见明显不适内容提示；全片实际内容与感官强度尚未核验。",
       "editorial": "作为本届影展闭幕片迎来北美首映，伊恩·麦克莱恩与罗杰·阿拉姆两位英国戏骨同台飙戏，加上斯蒂芬·弗雷等英伦黄金配角助阵，幽默温馨、举重若轻。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-10",
+        "festival": "伦敦电影节",
+        "festivalEn": "BFI London Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3079,7 +3174,7 @@
       "bio": "肖恩·马蒂亚斯（Sean Mathias），英国资深戏剧与电影导演，深耕伦敦西区与影坛数十载，以优雅细腻的演员调度与酷儿人文视角著称，银幕代表作包括《生命中不能承受之情》（1997）与《哈姆雷特》（2024）。",
       "r": [
         null,
-        8.0,
+        8,
         null,
         null,
         3.45
@@ -3125,11 +3220,12 @@
       "contentNote": "基于官方简介整理，涉及银行劫案及黎巴嫩经济崩溃背景；全片实际暴力与紧张尺度尚未核验。",
       "editorial": "乔治·克鲁尼监制并亮相美国首映，将黎巴嫩现实金融危机化作酣畅淋漓的姐妹银行劫案类型片，兼具爽感与社会锋芒。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-04",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3202,11 +3298,12 @@
       "contentNote": "基于官方简介整理，涉及非法伐木、暴力威胁与流离失所处境；全片实际画面与感官强度尚未核验。",
       "editorial": "斩获西雅图电影节评委会大奖与马拉加电影节最佳导演、最佳摄影等三项荣誉，以壮美森林与帝王蝶意象反衬流亡家庭的脆弱与尊严。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-02-13",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3318,7 +3415,7 @@
       "cn": "脚下大地",
       "o": "The Ground Beneath Our Feet",
       "en": "The Ground Beneath Our Feet",
-      "y": 2026,
+      "y": 2025,
       "c": "冰岛",
       "min": 82,
       "reg": "intl",
@@ -3344,27 +3441,31 @@
       "contentNote": "基于官方简介整理，真实记录冰岛养老院日常与老年生活；全片实际情绪与感官强度尚未核验。",
       "editorial": "深入雷克雅未克格伦德养老院，以不煽情、不回避的温柔目光凝视生命晚景，在苦乐参半的日常里照见人的尊严与温度。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2025-03-25",
+        "festival": "哥本哈根国际纪录片电影节",
+        "festivalEn": "CPH:DOX",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "language": "冰岛语",
       "subtitles": "原文发音，英文字幕",
       "printSource": "IN PERSPECTIVE",
       "printSourceEn": "IN PERSPECTIVE",
       "poster": "posters/ps27-046.jpg",
-      "st": "代表冰岛角逐奥斯卡最佳国际影片的纪录片《脚下大地》，将克制而充满敬意的镜头对准了雷克雅未克的格伦德养老院。在现代社会习惯性回避衰老与死亡的语境下，导演伊尔莎·罗卡·范伯格选择平视这片生命的暮色疆域，以多维度的群像观察记录老人们日常的脆弱、幽默、回忆与尊严。影片没有居高临下的怜悯，而是在苦乐参半的细碎日常里，展现出人生最后阶段依然可能拥有的丰盈与光亮，成为近年来最温柔真挚的北欧人文纪录片之一。",
+      "st": "代表冰岛角逐奥斯卡最佳国际影片的纪录片《脚下大地》，将克制而充满敬意的镜头对准了雷克雅未克的格伦德养老院。在现代社会习惯性回避衰老与死亡的语境下，导演伊尔莎·罗卡·范伯格选择平视这片生命的暮色疆域，以多维度的群像观察记录老人们日常的脆弱、幽默、回忆与尊严。影片没有居高临下的怜悯，而是在苦乐参半的细碎日常里，展现出人生最后阶段依然可能拥有的丰盈与光亮，成为近年来最温柔真挚的北欧人文纪录片之一。 公开制作资料注明以16毫米胶片拍摄，1.66:1画幅、2K DCP放映规格；不应将相机格式与影院放映格式混为一谈。",
       "bio": "伊尔莎·罗卡·范伯格（Yrsa Roca Fannberg），冰岛纪录片导演，擅长以沉静克制的观察视角直面生命衰老与日常人性，此次携代表冰岛冲奥的纪录片《脚下大地》亮相2027棕榈泉国际电影节。",
       "r": [
         null,
-        6.0,
+        6,
         null,
         null,
         3.62
@@ -3375,7 +3476,11 @@
         "lb": "the-ground-beneath-our-feet",
         "rt": "https://www.rottentomatoes.com/m/the_ground_beneath_our_feet_2026"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-046.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-046.jpg?v=2",
+      "writers": [
+        "伊尔莎·罗卡·范伯格",
+        "埃琳·阿格拉·布里姆"
+      ]
     },
     {
       "id": "ps27-047",
@@ -3409,11 +3514,12 @@
       "contentNote": "基于官方简介整理，改编自诺贝尔文学奖名著，描绘二十世纪初严酷的农耕拓荒生活；全片实际画面与感官强度尚未核验。",
       "editorial": "挪威名导汉斯·皮特·莫朗将诺贝尔文学奖名著搬上大银幕，斩获圣塞巴斯蒂安最佳女主角与最佳摄影，尽显北欧史诗的苍茫质感。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3487,11 +3593,12 @@
       "contentNote": "基于官方简介整理，涉及外婆健康恶化、丧亲之痛及外界偏见；全片实际情绪与感官强度尚未核验。",
       "editorial": "狂揽柏林电影节新生代单元水晶熊奖与评委会大奖，并横扫圣保罗与瓜达拉哈拉影展，以炽热饱满的巴西色彩颂扬祖孙深情与少年勇做自我的光芒。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-02-13",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3563,11 +3670,12 @@
       "contentNote": "基于官方简介整理，以1990年代格鲁吉亚乡村生活为背景，含经济困顿与黑色幽默；全片实际内容与感官强度尚未核验。",
       "editorial": "亚太电影大奖最佳影片得主，将格鲁吉亚西部著名的多声部合唱传统融入后苏联时期的乡土轻喜剧，质朴幽默、风味独具。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-09",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3644,8 +3752,11 @@
         "checked": "2026-12-05"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -3704,11 +3815,12 @@
       "contentNote": "据官方简介，本片为黑色喜剧，涉及职场与家庭经济困境及道德抉择；完整成片的视听刺激程度尚未经核验。",
       "editorial": "以开罗吉萨动物园的真实荒诞往事为切口，借黑色幽默折射体制衰败下普通人的道德拉锯，北美首映值得关注。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026",
+        "festival": "马拉喀什国际电影节",
+        "festivalEn": "Marrakech International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3777,11 +3889,12 @@
       "contentNote": "据官方简介，本片涉及疏离的父女关系与家庭摩擦；完整成片的视听刺激程度尚未经核验。",
       "editorial": "圣丹斯世界电影剧情片观众奖得主，以克制而温热的夏日海滨笔触刻画少女与失职父亲之间微妙而易碎的情感拉扯。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-01-26",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -3920,11 +4033,12 @@
       "contentNote": "据官方简介，本片包含家族权力争斗与心理操控情节；完整成片的视听刺激程度尚未经核验。",
       "editorial": "盖尔·加西亚·贝纳尔自导自演并集结拉美全明星阵容，以反常规的喜剧节奏拆解豪门权力游戏，充满意外转折。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-06",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4003,11 +4117,12 @@
       "contentNote": "据官方简介，本片为公路喜剧，涉及母子摩擦与家庭压力；完整成片的视听刺激程度尚未经核验。",
       "editorial": "横扫多座美国独立影展观众奖与最佳剧情片的长片首作，凭借卢布娜·阿扎巴尔的生动演技，将母子公路冲突化作笑泪交织的温暖共鸣。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-01-23",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4031,7 +4146,7 @@
       "bio": "拉姆齐·巴舒尔（Ramzi Bashour），美国导演、编剧，擅长以轻快幽默的笔调刻画跨文化家庭关系与人物成长。《热水》为其导演长片首作，斩获多座北美影展大奖，并入选2027年棕榈泉国际电影节美国独立电影单元。",
       "r": [
         null,
-        7.0,
+        7,
         91,
         null,
         3.59
@@ -4073,11 +4188,12 @@
       "contentNote": "据官方简介，本片为人物艺术纪录片，基调温暖平和；完整成片的视听刺激程度尚未经核验。",
       "editorial": "走近纽约艺坛最具影响力的评论家伉俪，在机智交锋与相濡以沫之间，呈现写给当代艺术与伴侣情谊的双重情书。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4137,15 +4253,19 @@
       "contentNote": "据官方简介，本片以俄乌战争爆发及难民危机为背景，聚焦夫妻离婚冲突；完整成片的视听刺激程度尚未经核验。",
       "editorial": "圣丹斯最佳导演奖得主，将私人婚姻裂痕置于地缘政治剧变的震荡之中，以冷峻而敏锐的东欧视角折射当代人的失序与抉择。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-01",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -4209,11 +4329,12 @@
       "contentNote": "据官方简介，本片为人物艺术纪录片，聚焦亚马孙原住民艺术创作；完整成片的视听刺激程度尚未经核验。",
       "editorial": "追踪七旬希皮博原住民艺术家跨越亚马孙与欧美画廊的传奇轨迹，在绚丽纹样与自然灵性中拓宽当代艺术的边界。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4281,11 +4402,12 @@
       "contentNote": "据官方简介，本片涉及纳粹集中营历史背景与心理博弈；完整成片的视听刺激程度尚未经核验。",
       "editorial": "克拉斯·邦与瓦莱丽·帕赫纳同台飙戏，借希姆莱私人按摩师的真实历史争议，构建出一场关于自恋、谎言与历史叙事权的冷峻心理交锋。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-08",
+        "festival": "洛迦诺电影节",
+        "festivalEn": "Locarno Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4352,11 +4474,12 @@
       "contentNote": "据官方简介，本片为自传性质的成长剧情片，背景涉及孤儿院生活；完整成片的视听刺激程度尚未经核验。",
       "editorial": "威尼斯影展观众奖得主，导演将亲身成长记忆化为炽热而动人的银幕首作，让边缘少女的梦想与尊严熠熠生辉。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4425,11 +4548,12 @@
       "contentNote": "据官方简介，本片为跨越数十年的浪漫爱情情节剧；完整成片的视听刺激程度尚未经核验。",
       "editorial": "金棕榈得主南尼·莫莱蒂携手路易·加瑞尔与杰丝敏·特丽卡，以古典而深情的大银幕笔法谱写一场迟来却炽热的浪漫情缘。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-05",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4503,11 +4627,12 @@
       "contentNote": "据官方简介，本片为混合形态纪录片，记录墨西哥传统骑牛盛会中的酷儿亚文化；完整成片的视听刺激程度尚未经核验。",
       "editorial": "屡获北美纪录片大奖的惊艳之作，在传统骑牛场的尘土与霓虹间捕捉隐秘而炽热的渴望，影像极具迷幻诗意。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-01-25",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4551,7 +4676,7 @@
       "reg": "intl",
       "dir": "弗朗索瓦·特吕弗",
       "dirO": "François Truffaut",
-      "syn": "著名电影学者克里斯汀·汤普森（与大卫·波德维尔合著经典教材《电影艺术：形式与风格》）亲临导赏法国新浪潮大师弗朗索瓦·特吕弗历久弥新的三角恋经典《祖与占》。这也是她在1972年PBS“电影奥德赛”系列中观看的第一部法国新浪潮影片。",
+      "syn": "20世纪初，奥地利青年祖与法国青年占在巴黎相识，亲密的友谊因共同爱上的凯瑟琳而改变。第一次世界大战令三人暂时分离；战后重聚，他们尝试重新定义爱情、友谊与自由，直至命运走向无法挽回的结局。本场由电影学者、《电影艺术：形式与风格》合著者克里斯汀·汤普森导赏。",
       "genre": [
         "剧情",
         "爱情"
@@ -4569,17 +4694,21 @@
       "contentNote": "据官方简介，本片为1962年法国新浪潮经典爱情片并附学者导赏；完整成片的视听刺激程度尚未经核验。",
       "editorial": "大银幕重温特吕弗永不褪色的自由与爱欲绝唱，更有影史教材作者克里斯汀·汤普森现身导赏，影迷不容错过的朝圣场次。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
+        "status": "verified",
+        "date": "1962-01-23",
         "festival": null,
         "festivalEn": null,
-        "kind": "unknown"
+        "kind": "theatrical",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.35:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "弗朗索瓦·特吕弗",
         "让·格吕奥"
@@ -4595,7 +4724,7 @@
       "printSource": "Janus Films",
       "printSourceEn": "Janus Films",
       "poster": "posters/ps27-063.jpg",
-      "st": "作为法国新浪潮最具自由精神的永恒杰作，《祖与占》以轻盈灵动的剪辑、奔放的摄影与让娜·莫罗无可替代的银幕魅力，谱写了一段超越时代束缚的三人情感诗篇。本次放映特邀电影学泰斗、《电影艺术》合著者克里斯汀·汤普森亲临导赏，回溯1972年她初遇新浪潮的启蒙记忆，为影迷提供一次既贴近影史经典、又富有学术纵深的珍贵大银幕体验。",
+      "st": "改编自亨利-皮埃尔·罗谢的同名小说，影片是法国新浪潮的重要作品。拉乌尔·库塔尔的摄影、快速剪辑、画外叙述、定格与新闻影像，让跨越多年的人物关系获得轻盈而复杂的时间感；让娜·莫罗饰演的凯瑟琳拒绝被简单归为传统三角恋中的被动对象。观影时可尤其关注战争前后的影像节奏与三人关系如何互相映照。本场另有克里斯汀·汤普森的学术导赏。",
       "bio": "弗朗索瓦·特吕弗（François Truffaut），法国新浪潮电影核心奠基人之一、导演兼影评人，以深情细腻的人文视角与灵动自由的叙事风格影响深远。代表作包括《四百击》（1959）、《射杀钢琴师》（1960）、《日以作夜》（1973）、《绿房间》（1978）及《最后一班地铁》（1980）。",
       "r": [
         null,
@@ -4647,11 +4776,12 @@
       "contentNote": "据官方简介，本片跨越西班牙近百年动荡历史，涉及痛苦与国家撕裂主题；完整成片的视听刺激程度尚未经核验。",
       "editorial": "戛纳最佳导演与多伦多观众选择奖双料赢家，佩内洛普·克鲁兹与格伦·克洛斯强势助阵，以百年西班牙历史为幕布奏响荡气回肠的情感史诗。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4736,11 +4866,12 @@
       "contentNote": "据官方简介，本片为青春成长群像剧情片，基调细腻抒情；完整成片的视听刺激程度尚未经核验。",
       "editorial": "横扫戛纳影评人周大奖及全球十余座影展桂冠的年度现象级长片首作，将庞贝古城的废墟光影化为少年悸动与成长的绝美寓言。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -4812,17 +4943,21 @@
       "contentNote": "据官方简介，本片为二战题材战争史诗，涉及军事冲突与历史动荡；完整成片的视听刺激程度尚未经核验。",
       "editorial": "芬兰战争片名导阿库·洛希米耶斯国际首映新作，将镜头对准二战末期极少被银幕呈现的拉普兰战场，兼具壮阔雪原景观与厚重人文关怀。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
+        "status": "verified",
+        "date": "2026-10-23",
         "festival": null,
         "festivalEn": null,
-        "kind": "unknown"
+        "kind": "theatrical",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "language": "芬兰语 / 瑞典语 / 德语",
       "subtitles": "原文发音，英文字幕",
       "printSource": "Beta Cinema",
@@ -4843,7 +4978,17 @@
         "lb": "lapland-war",
         "rt": "https://www.rottentomatoes.com/m/lapland_war"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-066.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-066.jpg?v=2",
+      "writers": [
+        "安蒂·图里",
+        "阿库·洛希米耶斯"
+      ],
+      "cast": [
+        "桑娜·内德高德",
+        "沃尔克·布鲁赫",
+        "彼得·弗兰森",
+        "卢卡斯·尼斯卡宁"
+      ]
     },
     {
       "id": "ps27-067",
@@ -4952,15 +5097,19 @@
       "contentNote": "据官方简介，本片以纳粹占领与地下抵抗运动为背景；完整成片的视听刺激程度尚未经核验。",
       "editorial": "迈克尔·R·罗斯卡姆以充满爽感与讽刺张力的笔法重现二战比利时“假晚报”奇袭行动，历史真实与娱乐性兼具。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-10",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -5106,11 +5255,12 @@
       "contentNote": "据官方简介，本片涉及大屠杀创伤、邪教控制及家庭营救冲突；完整成片的视听刺激程度尚未经核验。",
       "editorial": "凯莉·库恩、莉莉·詹姆斯与贝拉·拉姆齐同台飙戏，奥斯卡得主盖·纳蒂夫将历史创伤与邪教迷思编织成极具张力的女性心理角力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-04",
+        "festival": "特柳赖德电影节",
+        "festivalEn": "Telluride Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5186,17 +5336,18 @@
       "contentNote": "据官方简介，本片涉及家暴婚姻、监狱环境及惩戒议题；完整成片的视听刺激程度尚未经核验。",
       "editorial": "罗马电影节评委会大奖得主，蒂姆·布莱克·尼尔森自导自演并携手阿曼达·塞弗里德，在铁窗禁忌情愫中深挖罪罚与人性的灰色边界。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-13",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "蒂姆·布莱克·尼尔森"
       ],
@@ -5226,7 +5377,9 @@
         "lb": "the-life-and-deaths-of-wilson-shedd",
         "rt": "https://www.rottentomatoes.com/m/the_life_and_deaths_of_wilson_shedd"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-071.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-071.jpg?v=2",
+      "printSource": "WestEnd Films",
+      "printSourceEn": "WestEnd Films"
     },
     {
       "id": "ps27-072",
@@ -5260,15 +5413,19 @@
       "contentNote": "据官方简介，本片改编自真实事件，涉及儿童家暴与体制暴力；完整成片的视听刺激程度尚未经核验。",
       "editorial": "安洁纽·艾莉丝-泰勒以极具震撼力的表演撑起一段1960年代真实守护往事，直击种族、阶级与司法体制的沉重伤痕。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-10",
+        "festival": "芝加哥国际电影节",
+        "festivalEn": "Chicago International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -5334,17 +5491,18 @@
       "contentNote": "据官方简介，本片聚焦假释过往与个人救赎；完整成片的视听刺激程度尚未经核验。",
       "editorial": "黄金配角玛格·马丁戴尔罕见担纲绝对主角，在美西公路的尘土与孤独中献上粗粝而动人的年度演技范本。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "大卫·德雷克"
       ],
@@ -5360,7 +5518,7 @@
       "subtitles": "英语原声",
       "poster": "posters/ps27-073.jpg",
       "st": "金牌实力派戏骨玛格·马丁戴尔罕见担纲绝对主角，以炉火纯青的表演撑起这部质朴粗粝的美国工人阶级人物肖像。饰演倔强干练、不吃一套的资深长途卡车司机CJ，她在收到一封假释委员会来信后，不得不直面尘封往事与未来抉择。科尔·斯普罗斯、斯蒂芬·鲁特与亚利扎·阿巴里西奥等实力阵容甘作绿叶，共同烘托出一段沾满公路尘土却直抵灵魂深处的和解之旅。",
-      "bio": "大卫·N·德雷克（David N. Drake），美国导演、编剧，擅长以写实笔触刻画美国底层劳动者的人物肖像与情感重量。本片集结玛格·马丁戴尔等实力卡司，于2027年棕榈泉国际电影节举行加州首映。",
+      "bio": "大卫·N·德雷克（David N. Drake），美国出身、常驻英国的导演、编剧与摄影师。《长途跋涉》是其剧情长片首作，2026年在翠贝卡电影节聚焦剧情片单元世界首映，玛格·马丁戴尔领衔。其摄影创作背景为影片中美国西南部劳动者的生活空间提供了重要观察角度。",
       "r": [
         null,
         7.6,
@@ -5374,7 +5532,9 @@
         "lb": "the-long-haul-2026",
         "rt": "https://www.rottentomatoes.com/m/the_long_haul_2026"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-073.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-073.jpg?v=2",
+      "printSource": "Global Constellation",
+      "printSourceEn": "Global Constellation"
     },
     {
       "id": "ps27-074",
@@ -5407,11 +5567,12 @@
       "contentNote": "据官方简介，本片为带有情感压抑色彩的家庭悬疑剧情片；完整成片的视听刺激程度尚未经核验。",
       "editorial": "《都是陌生人》导演安德鲁·海格最新力作，以落基山脉的凛冽寒冬外化中世纪美国男性的缄默与隐痛，卡司阵容星光熠熠。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "特柳赖德电影节",
+        "festivalEn": "Telluride Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5486,11 +5647,12 @@
       "contentNote": "据官方简介，本片为音乐传记纪录片，包含大量演出与访谈影像；完整成片的视听刺激程度尚未经核验。",
       "editorial": "横扫多座影展最佳音乐片与观众奖，以五十年珍贵影像再现东洛杉矶传奇乐队的血脉与律动，乐迷必看。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-03-15",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5629,11 +5791,12 @@
       "contentNote": "据官方简介，本片聚焦老年婚姻危机与积压已久的家庭情绪；完整成片的视听刺激程度尚未经核验。",
       "editorial": "德国人文大师安德里亚斯·德里森北美首映新作，以细腻克制的笔触凝视四十年婚姻在人生暮年的裂痕与和解。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026",
+        "festival": "苏黎世电影节",
+        "festivalEn": "Zurich Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5701,11 +5864,12 @@
       "contentNote": "据官方简介，本片为观察式生态与人文纪录片，节奏沉静；完整成片的视听刺激程度尚未经核验。",
       "editorial": "镜头游走于皮埃蒙特葡萄园的四季流转，将葡萄酒手艺人的坚守与气候变迁的时代焦虑凝结成诗意悠长的影像散文。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-11",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5762,17 +5926,18 @@
       "contentNote": "据官方简介，本片聚焦主仆之间的阶级与心理张力；完整成片的视听刺激程度尚未经核验。",
       "editorial": "在巴黎奢华公寓的封闭空间里，两位身份悬殊的女性展开微妙而锐利的心理拉锯，对阶级与欲望的剖析精准入微。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "海伦娜·罗塞莱-鲁伊斯",
         "波琳·盖纳"
@@ -5789,7 +5954,7 @@
       "printSourceEn": "MK2 Films",
       "poster": "posters/ps27-079.jpg",
       "st": "以巴黎奢华“黄金三角”区为隐秘舞台，影片借一名法国工薪女性与海湾酋长情妇之间的主仆互动，展开一场张力十足的心理角力。看似处于权力两端的两位女性，实则各自受困于经济依附与“金丝笼”的无形枷锁。导演海伦娜·罗塞莱-鲁伊斯以机敏犀利的剧作笔法，精准剖开阶级、性别与跨文化权力的微妙博弈，两位女演员间暗流涌动的对手戏令人目不转睛。",
-      "bio": "海伦娜·罗塞莱-鲁伊斯（Hélène Rosselet-Ruiz），法国导演、编剧，擅长以敏锐的心理刻画探讨当代社会中的阶级与性别权力关系。此次携剧情长片新作《夫人》亮相2027年棕榈泉国际电影节世界电影当下单元。",
+      "bio": "海伦娜·罗塞莱-鲁伊斯（Hélène Rosselet-Ruiz），法国导演、编剧。《夫人》（原名《Le Triangle d’or》）是她的剧情长片首作，由她与波利娜·盖纳共同编剧，2026年入选戛纳特别展映。导演曾在戛纳官方访谈中谈到自己为富裕沙特女性担任家政人员的经历，它为该片的阶级与女性关系观察提供了创作起点。",
       "r": [
         null,
         6.4,
@@ -5834,11 +5999,12 @@
       "contentNote": "据官方简介，本片为风格张扬的维多利亚时代古装喜剧；完整成片的视听刺激程度尚未经核验。",
       "editorial": "以华丽叛逆的现代神采重塑维多利亚时代传奇贵族，卡勒姆·斯科特·豪威尔斯与鲁伯特·艾弗雷特的搭档火花四溅。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "伦敦 LGBTQIA+ 电影节",
+        "festivalEn": "BFI Flare: London LGBTQIA+ Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -5903,19 +6069,20 @@
         "sensory": "unverified"
       },
       "contentNote": "据官方简介，本片为剧集首集特别放映，涉及新手妈妈的经济压力与线上谋生；完整成片的视听刺激程度尚未经核验。",
-      "editorial": "艾丽·范宁、米歇尔·菲佛与尼克·奥弗曼联袂出演Apple TV年度热门改编剧集，现场更附原著作者与主创深度对谈。",
+      "editorial": "从书页到银幕特别展映：聚焦已上线剧集《玛戈的财务烦恼》的文学改编过程，并安排原著作者及编剧制片人对谈。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "cast": [
         "艾丽·范宁",
         "尼克·奥弗曼",
@@ -5926,12 +6093,24 @@
       "printSource": "Apple TV",
       "printSourceEn": "Apple TV",
       "poster": "posters/ps27-081.jpg",
-      "st": "作为“从书页到银幕”单元的重磅剧集特别展映，本场不仅率先呈现Apple TV备受期待的改编新作，更集结艾丽·范宁、尼克·奥弗曼与米歇尔·菲佛的耀眼阵容。故事以犀利幽默的当代视角，刻画年轻单亲妈妈在账单重压与写作梦想之间另辟蹊径的生存突围。映后特设原著畅销书作家鲁菲·索普与编剧制片人布·基尔布鲁的深度对谈，为观众揭秘文字走向荧屏的创作幕后。",
+      "st": "这是Apple TV剧集《玛戈的财务烦恼》的特别展映与改编对谈，而非独立电影新片。首集《The Hungry Ghost》由德芙拉·沃尔什执导、大卫·E·凯利编剧，于2026年4月15日上线。影片以玛戈面对意外怀孕、经济压力及写作梦想的处境为切口，值得关注原著小说如何转化为剧集对阶层、劳动与母职的喜剧化叙事。电影节公布的60分钟为特别展映安排，保留官方场次长度；映后为原著作者鲁菲·索普与编剧制片人布·基尔布鲁对谈。",
       "bio": "德芙拉·沃尔什（Dearbhla Walsh），著名影视导演，以细腻幽默的人物塑造与敏锐的女性视角见长，执导了本剧首集。此次携Apple TV新作《玛戈的财务烦恼》亮相2027年棕榈泉国际电影节从书页到银幕单元。",
       "links": {
-        "rt": "https://www.rottentomatoes.com/m/margos_got_money_troubles"
+        "rt": "https://www.rottentomatoes.com/tv/margos_got_money_troubles/s01/e01",
+        "imdb": "tt31140164"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-081.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-081.jpg?v=2",
+      "writers": [
+        "大卫·E·凯利"
+      ],
+      "r": [
+        null,
+        7.2,
+        null,
+        null,
+        null
+      ],
+      "ratingChecked": "2026-12-06"
     },
     {
       "id": "ps27-082",
@@ -5965,11 +6144,12 @@
       "contentNote": "据官方简介，本片涉及性工作题材、宗教道德压迫及社会冲突；完整成片的视听刺激程度尚未经核验。",
       "editorial": "芝加哥影展新导演竞赛最佳影片得主，海地导演杰西卡·热内于斯自导自演，以热烈而诗意的镜头书写挣脱道德桎梏的女性生命力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6036,11 +6216,12 @@
       "contentNote": "据官方简介，本片为电影大师人物纪录片，包含影史经典片段与名导访谈；完整成片的视听刺激程度尚未经核验。",
       "editorial": "凯特·布兰切特旁白，汇聚科波拉、阿方索·卡隆、韦斯·安德森等当代影坛巨匠致敬大卫·里恩，是影迷必赴的胶片史诗盛宴。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6116,17 +6297,18 @@
       "contentNote": "据官方简介，本片为温情现实主义剧情片，涉及乡村贫困与教育困境；完整成片的视听刺激程度尚未经核验。",
       "editorial": "《小鞋子》名导马基德·马基迪凭釜山最佳影片载誉归来，以一顿乡村午餐折射伊朗底层教育的尊严与母爱的光辉，质朴催泪。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-10-09",
+        "festival": "釜山国际电影节",
+        "festivalEn": "Busan International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "胡曼·贝赫马内什",
         "马基德·马基迪"
@@ -6154,7 +6336,9 @@
         "lb": "midday-meal",
         "rt": "https://www.rottentomatoes.com/m/midday_meal"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-084.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-084.jpg?v=2",
+      "printSource": "Institute for the Intellectual Development of Children and Young Adults (Kanoon)",
+      "printSourceEn": "Institute for the Intellectual Development of Children and Young Adults (Kanoon)"
     },
     {
       "id": "ps27-085",
@@ -6189,15 +6373,19 @@
       "contentNote": "据官方简介，本片涉及俄乌战争征兵配额压力与婚姻猜疑危机；完整成片的视听刺激程度尚未经核验。",
       "editorial": "俄罗斯大师安德烈·萨金塞夫凭戛纳评委会大奖与最佳配乐强势回归，以神话隐喻冷峻解剖战争阴影下的道德迷宫与婚姻溃败。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -6262,11 +6450,12 @@
       "contentNote": "据官方简介，本片为美食匠人纪录片，节奏沉静雅致；完整成片的视听刺激程度尚未经核验。",
       "editorial": "走入东京一位难求的六席寿司圣殿，在极致的刀工与餐酒搭配哲学中感受东方匠心与风味美学的禅意共鸣。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "圣塞巴斯蒂安国际电影节",
+        "festivalEn": "San Sebastián International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6326,11 +6515,12 @@
       "contentNote": "据官方简介，本片为新黑色犯罪爱情片，涉及劫案与体制腐败；完整成片的视听刺激程度尚未经核验。",
       "editorial": "伊莎贝尔·桑多瓦尔自编自导自演，在1979年马尼拉潮湿迷离的夜色中将新黑色悬疑与旧情复燃编织得风情万种。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026",
+        "festival": "鹿特丹国际电影节",
+        "festivalEn": "International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6399,15 +6589,19 @@
       "contentNote": "据官方简介，本片围绕突发悲剧后的哀伤与情感抚慰展开；完整成片的视听刺激程度尚未经核验。",
       "editorial": "《幽灵之光》黄金搭档最新独立佳作，苏菲·奥康内多奉献影后级细腻演出，在猝不及防的丧痛中书写温柔治愈的人间微光。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -6475,11 +6669,12 @@
       "contentNote": "据官方简介，本片为聚焦艺术鉴定、记忆与归乡主题的剧情片；完整成片的视听刺激程度尚未经核验。",
       "editorial": "柏林电影节最佳编剧奖得主，借一场真假难辨的童画鉴定之旅，优雅探问离散者的乡愁、记忆与艺术的神秘力量。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-02-16",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6504,15 +6699,15 @@
       "r": [
         null,
         6.6,
-        null,
+        82,
         null,
         3.47
       ],
-      "ratingChecked": "2026-12-05",
+      "ratingChecked": "2026-12-06",
       "links": {
         "imdb": "tt29271639",
         "lb": "nina-roza",
-        "rt": "https://www.rottentomatoes.com/m/nina_roza_2026"
+        "rt": "https://www.rottentomatoes.com/m/nina_roza"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-089.jpg?v=2"
     },
@@ -6550,11 +6745,12 @@
       "contentNote": "据官方简介，本片设定于2021年塔利班接管前夕的阿富汗，涉及生死存亡的政治动荡；完整成片的视听刺激程度尚未经核验。",
       "editorial": "亚太电影大奖评委会大奖与新加坡影展最佳导演得主，以轻盈机智的职场喜剧外壳包裹喀布尔巨变前夕的女性坚守，既笑中带泪又直击人心。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-02-12",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6624,11 +6820,12 @@
       "contentNote": "据官方简介，本片涉及反恐战争与狙击交火情节；完整成片的视听刺激程度尚未经核验。",
       "editorial": "以伊拉克库尔德女狙击手的凌厉视角颠覆传统孤胆英雄叙事，北美首映兼具震撼视觉奇观与深厚民族尊严。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6662,7 +6859,7 @@
       "links": {
         "imdb": "tt43705006",
         "lb": "no-paradise-if-you-are-killed-by-a-woman",
-        "rt": "https://www.rottentomatoes.com/m/no_paradise_if_you_are_killed_by_a_woman_2026"
+        "rt": "https://www.rottentomatoes.com/m/no_paradise_if_you_are_killed_by_a_woman"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-091.jpg?v=2"
     },
@@ -6699,11 +6896,12 @@
       "contentNote": "据官方简介，本片入选午夜惊悚单元并具幽暗诡谲氛围；完整成片的视听刺激程度尚未经核验。",
       "editorial": "奇幻电影节最佳导演与最佳男演员双料得主，在19世纪法罗群岛的凛冽海风中，皮鲁·埃斯贝克以危险迷人的气场编织出哥特式的海洋噩梦。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-07-22",
+        "festival": "蒙特利尔奇幻国际电影节",
+        "festivalEn": "Fantasia International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6769,11 +6967,12 @@
       "contentNote": "据官方简介，本片为高端餐饮与历史文化纪录片；完整成片的视听刺激程度尚未经核验。",
       "editorial": "跟随米其林三星名厨帕科·莫拉莱斯以味蕾考古安达卢西亚千年文明，堪称将历史厚重感与分子美学融为一炉的银幕盛宴。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "圣塞巴斯蒂安国际电影节",
+        "festivalEn": "San Sebastián International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -6833,15 +7032,19 @@
       "contentNote": "据官方简介，本片为野生动物与气候变化主题纪录片，涉及人熊接触；完整成片的视听刺激程度尚未经核验。",
       "editorial": "圣丹斯美国纪录片评委会大奖得主，以令人屏息的极地摄影直击气候变暖下人类与北极熊的微妙边界，清醒而发人深省。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-01",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "language": "因纽特语 / 英语",
@@ -6938,7 +7141,7 @@
       "links": {
         "imdb": "tt34382332",
         "lb": "old-bandits",
-        "rt": "https://www.rottentomatoes.com/m/old_bandits_2025"
+        "rt": "https://www.rottentomatoes.com/m/old_bandits"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-095.jpg?v=2"
     },
@@ -7047,11 +7250,12 @@
       "contentNote": "据官方简介，本片背景设定于2023年10月7日袭击事件前夕，涉及危机与动荡；完整成片的视听刺激程度尚未经核验。",
       "editorial": "以色列资深名导阿维·内舍尔以群像叙事回望2023年10月7日前夜的脆弱日常，在山雨欲来的历史前夕凝望普通人的爱与希冀。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7130,11 +7334,12 @@
       "contentNote": "据官方简介，本片涉及早期记忆力衰退与晚年情感抉择；完整成片的视听刺激程度尚未经核验。",
       "editorial": "弗朗西丝·费舍凭多座影展最佳女演员奖证明宝刀未老，以克制温润的表演诠释暮年重逢与记忆流逝间的深情抉择。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "多伦多 Inside Out 电影节",
+        "festivalEn": "Inside Out 2SLGBTQ+ Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7206,11 +7411,12 @@
       "contentNote": "据官方简介，本片涉及网络欺诈、情感操控与跨国安全危机；完整成片的视听刺激程度尚未经核验。",
       "editorial": "奥斯卡提名短片导演热雷米·孔特跨洲新作，犀利剖开网络情感骗局背后的孤独与后殖民结构，悬念与同理心并存。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7277,11 +7483,12 @@
       "contentNote": "据官方简介，本片为哲学与电影评论纪录片，包含大量经典影视片段解析；完整成片的视听刺激程度尚未经核验。",
       "editorial": "齐泽克与索菲·费因斯“变态者指南”三部曲重磅续篇，从《现代启示录》聊到《使女的故事》，以毒辣思辨拆解流行文化里的乌托邦幻梦。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-07",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7309,7 +7516,7 @@
       "links": {
         "imdb": "tt43696767",
         "lb": "the-perverts-guide-to-utopias",
-        "rt": "https://www.rottentomatoes.com/m/the_perverts_guide_to_utopias_2026"
+        "rt": "https://www.rottentomatoes.com/m/the_perverts_guide_to_utopias"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-100.jpg?v=2"
     },
@@ -7343,11 +7550,12 @@
       "contentNote": "基于官方剧情简介整理，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "作为本届影展开幕片，匈牙利名导凯内尔·穆德卢佐一改往日的沉重笔调，集结奥斯卡影后艾伦·伯斯汀与塔伊加·维迪提，以一场护送赛鸽的公路之旅编织出轻盈动人的人情喜剧。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-09",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7481,17 +7689,18 @@
       "contentNote": "基于官方剧情简介整理，未提及明显暴力或刺激性内容；完整成片尺度与演唱会音量等视听强度尚未经实地审片核验。",
       "editorial": "摇滚乐迷不可错过的音乐纪录片，以罕见历史影像重现克里斯·海德跨越美英地下音乐场景的桀骜锋芒，展现伪装者乐队如何融合朋克能量与流行旋律重塑摇滚版图。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-13",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "cast": [
         "克里斯·海德"
       ],
@@ -7515,7 +7724,10 @@
         "lb": "pretenders-2026",
         "rt": "https://www.rottentomatoes.com/m/pretenders_2026"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-103.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-103.jpg?v=2",
+      "writers": [
+        "乔斯·克劳利"
+      ]
     },
     {
       "id": "ps27-104",
@@ -7549,11 +7761,12 @@
       "contentNote": "基于官方剧情简介整理，涉及公众人物承受的心理压力与社会争议讨论；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "影片跳出常规体育传记的凯歌叙事，不仅重现拉皮诺埃在绿茵场与平权前线的耀眼时刻，也坦率呈现公众审视背后的脆弱与代价，塑造出一个立体而鲜活的时代人物。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7615,15 +7828,19 @@
       "contentNote": "基于官方剧情简介整理，涉及军事政变、政治迫害与酷刑拘留中心题材；完整成片暴力尺度与视听强度尚未经实地审片核验。",
       "editorial": "横扫瓜达拉哈拉、马拉加、利马等多项拉美与国际影展大奖，影片以体制内执行者的道德困境为切口，冷静而锋利地解剖极权暴力如何在日常服从中滋长。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -7692,18 +7909,20 @@
       "contentNote": "基于官方剧情简介整理，涉及地中海难民船遇险、武装民兵劫持与家庭离散；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "导演西内·普兰贝克将宏大的地缘政治议题落回一位母亲寻亲的具体命运，双线并行记录海上救援与陆上求生，极具紧迫感与人道主义穿透力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-15",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
+        "雅努斯·梅茨",
         "西内·普兰贝克"
       ],
       "language": "阿拉伯语 / 英语 / 德语 / 意大利语",
@@ -7715,16 +7934,23 @@
       "bio": "西内·普兰贝克（Sine Plambech）是丹麦纪录片导演与人类学者，长期关注跨国移民、女性处境与全球化浪潮下的人道议题。代表作包括《人口贩卖》（2010）及《心之所系：别样爱情故事》（2018），新作《海上救援》于2027棕榈泉国际电影节举行加州首映。",
       "r": [
         null,
-        7.3,
+        6.9,
         null,
         null,
         null
       ],
-      "ratingChecked": "2026-12-05",
+      "ratingChecked": "2026-12-06",
       "links": {
-        "imdb": "tt45077719"
+        "imdb": "tt43581573",
+        "lb": "rescue-2026-1",
+        "rt": "https://www.rottentomatoes.com/m/rescue_2026"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-106.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-106.jpg?v=2",
+      "cast": [
+        "哈尼·加莱卜·奥斯曼·阿尔-谢哈布",
+        "奈杰玛",
+        "拉瓦·穆罕默德·哈扎亚·艾哈迈德·卡塞姆"
+      ]
     },
     {
       "id": "ps27-107",
@@ -7756,11 +7982,12 @@
       "contentNote": "基于官方剧情简介整理，未提及明显暴力或刺激性内容；完整成片可能包含其代表作片段，具体尺度与视听强度尚未经实地审片核验。",
       "editorial": "三届奥斯卡最佳摄影得主亲自出镜，斯科塞斯、昆汀与斯通三大名导罕见齐聚畅谈幕后交锋，是影迷深入理解好莱坞现代光影美学的珍贵课堂。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-07",
+        "festival": "卡罗维发利国际电影节",
+        "festivalEn": "Karlovy Vary International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7834,15 +8061,19 @@
       "contentNote": "基于官方剧情简介整理，为涉及17世纪退伍军人背景的民间悲剧题材；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "桑德拉·惠勒凭借本片摘得柏林电影节最佳主角银熊奖，奥地利导演马库斯·施莱泽以极简克制的影像雕琢出深沉凌厉的古装悲剧，堪称本届国际长片奖季焦点之作。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -7913,11 +8144,12 @@
       "contentNote": "基于官方剧情简介整理，涉及通宵宗教仪式背景下的背叛与谋杀密谋；完整成片暴力尺度与视听强度尚未经实地审片核验。",
       "editorial": "横扫印度国际电影节最佳导演及费比西影评人奖，影片将马拉地传统夜间民俗仪式与莎剧式的欲望暗流熔于一炉，视听张力与悬疑氛围双双拉满。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2025-11",
+        "festival": "印度国际电影节",
+        "festivalEn": "International Film Festival of India",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -7941,10 +8173,19 @@
       "st": "将印度传统通宵神圣仪式化作欲望与杀机的密闭剧场，《神圣执念》展现出令人惊叹的视觉奇观与莎士比亚式的悲剧张力。导演桑托什·达瓦卡尔以浓烈绚丽的色彩美学、富有催眠感的仪式韵律和高度凝练的戏剧空间，将新娘与秘密情人密谋杀夫的伦理漩涡推向极致。在神圣信仰与世俗贪欲的剧烈对撞中，影片既呈现出扣人心弦的心理惊悚节奏，也折射出传统礼教束缚下的人性暗面，横扫印度国内多项最佳导演大奖。",
       "bio": "桑托什·达瓦卡尔（Santosh Davakhar）是印度电影导演兼编剧。其执导的神话风惊悚片《神圣执念》在印度国际电影节、班加罗尔及浦那国际电影节屡获最佳导演与影评人奖，并入选2027棕榈泉国际电影节“冲奥焦点”单元。",
       "links": {
-        "imdb": "tt52957460",
-        "rt": "https://www.rottentomatoes.com/m/sacred_obsession_2025"
+        "imdb": "tt38651971",
+        "rt": "https://www.rottentomatoes.com/m/sacred_obsession_2025",
+        "lb": "gondhal"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-109.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-109.jpg?v=2",
+      "r": [
+        null,
+        8.4,
+        null,
+        null,
+        3.5
+      ],
+      "ratingChecked": "2026-12-06"
     },
     {
       "id": "ps27-110",
@@ -8063,18 +8304,21 @@
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "language": "英语",
       "subtitles": "英语原声",
       "printSource": "Jenny Mackenzie Films",
       "printSourceEn": "Jenny Mackenzie Films",
       "poster": "posters/ps27-111.jpg",
-      "st": "这部静谧而富有智性光芒的纪录片，为著名宗教学者伊莱恩·佩格尔斯绘制了一幅深刻的精神肖像。导演珍妮·麦肯齐并未将镜头局限于枯燥的经卷考据，而是将佩格尔斯围绕《诺斯替福音》的颠覆性学术探索，与她亲历挚爱离世的人生重创交织并置。在坦诚而克制的回望中，学术求真与个体疗愈彼此映照，温和却有力地叩问着信仰、苦难与生命意义的永恒命题，带给观众难得的沉思与慰藉。",
+      "st": "这部静谧而富有智性光芒的纪录片，为著名宗教学者伊莱恩·佩格尔斯绘制了一幅深刻的精神肖像。导演珍妮·麦肯齐并未将镜头局限于枯燥的经卷考据，而是将佩格尔斯围绕《诺斯替福音》的颠覆性学术探索，与她亲历挚爱离世的人生重创交织并置。在坦诚而克制的回望中，学术求真与个体疗愈彼此映照，温和却有力地叩问着信仰、苦难与生命意义的永恒命题，带给观众难得的沉思与慰藉。 电影节另一个正式节目页以《Beyond Belief: The Remarkable Work and Life of Elaine Pagels》为名，制作方官网使用《Why Religion?》；三者均指向珍妮·麦肯齐执导的同一纪录片。",
       "bio": "珍妮·麦肯齐（Jenny Mackenzie）是美国纪录片导演，长期致力于以温暖而富有同理心的视角探讨教育、医疗、社会正义与人类精神世界。代表作包括《糖果宝贝》（2012）、《静脉凋零》（2016）、《无声英雄》（2018）、《无论多久》（2019）及《阅读的权利》（2023）。",
       "links": {
         "rt": "https://www.rottentomatoes.com/m/the_secret_gospels_the_life_work_of_elaine_pagels"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-111.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-111.jpg?v=2",
+      "cast": [
+        "伊莱恩·佩格尔斯（本人）"
+      ]
     },
     {
       "id": "ps27-112",
@@ -8112,10 +8356,13 @@
         "kind": "unknown"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "马克·伯顿",
         "贾尔斯·皮尔布罗"
@@ -8143,7 +8390,15 @@
         "lb": "shaun-the-sheep-the-beast-of-mossy-bottom",
         "rt": "https://www.rottentomatoes.com/m/shaun_the_sheep_the_beast_of_mossy_bottom"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-112.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-112.jpg?v=2",
+      "cast": [
+        "贾斯汀·弗莱彻",
+        "约翰·斯帕克斯",
+        "凯特·哈伯",
+        "理查德·韦伯",
+        "艾玛·泰特",
+        "西蒙·格里纳尔"
+      ]
     },
     {
       "id": "ps27-113",
@@ -8177,11 +8432,12 @@
       "contentNote": "基于官方剧情简介整理，以1974年南非种族隔离时期为背景，涉及残酷偏见与潜藏暴力真相；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "改编自南非争议名著，由《伤口》导演约翰·特伦戈夫执导，通过孩童纯真视角的缓慢崩塌，犀利揭开种族隔离体制与跨国军政勾结下的道德腐朽。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-11",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -8252,11 +8508,12 @@
       "contentNote": "基于官方剧情简介整理，为融合都市传说与青春叛逆气息的独立成长片；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "艾尔西·费舍尔领衔出演，将90年代格雷格·阿拉基式的迷幻朋克美学注入当代小镇青春叙事，洋溢着迷影热忱与献给边缘少年的浪漫想象力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -8366,7 +8623,7 @@
       "bio": "阮潘光平（Nguyễn Phan Quang Bình）是越南资深导演、编剧兼制片人，作品横跨历史、情感与当代社会题材。代表作包括《鹳鸟之歌》（2002）、《39度爱》（2005）、《无尽的稻田》（2010）、《告别柏林墙》（2015）及《风的秘密》（2019）。",
       "r": [
         null,
-        5.0,
+        5,
         null,
         null,
         null
@@ -8374,7 +8631,8 @@
       "ratingChecked": "2026-12-05",
       "links": {
         "imdb": "tt36966583",
-        "rt": "https://www.rottentomatoes.com/m/spirit_guardians_the_last_secret_of_the_first_emperor"
+        "rt": "https://www.rottentomatoes.com/m/spirit_guardians_the_last_secret_of_the_first_emperor",
+        "lb": "spirit-guardians-the-last-secret-of-the-first"
       },
       "posterUrl": "https://sparrowcinema.org/posters/ps27-115.jpg?v=2"
     },
@@ -8569,11 +8827,12 @@
       "contentNote": "基于官方剧情简介整理，以1970年代埃及社会变迁为背景，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "《审判日》导演阿布·巴克尔·肖基新作，阿米尔·埃尔-马斯里与瓦莱丽·帕赫纳隔空书信传情，在开罗与维也纳的时空交错间写就一曲温暖浪漫的跨文化恋歌。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2025-11",
+        "festival": "塔林黑夜国际电影节",
+        "festivalEn": "Tallinn Black Nights Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -8720,11 +8979,12 @@
       "contentNote": "基于官方剧情简介整理，涉及家庭创伤与青春情感波动；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "在翠贝卡电影节一举夺得美国叙事单元最佳编剧与最佳表演双料大奖，将波多黎各炽热的夏日气息与少年隐秘的心事融为一体，青涩而富有感染力。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -8748,7 +9008,7 @@
       "bio": "卡利托斯·鲁伊斯-鲁伊斯（Carlitos Ruiz-Ruiz）是波多黎各导演兼编剧，擅长在海岛日常与细腻人物关系中挖掘成长的情感暗涌。其过往代表作包括《相思病》（2007），新作《三人之夏》在翠贝卡电影节斩获双奖后亮相2027棕榈泉国际电影节。",
       "r": [
         null,
-        8.0,
+        8,
         null,
         null,
         null
@@ -8925,15 +9185,19 @@
       "contentNote": "基于官方剧情简介整理，涉及亲人罹患阿尔茨海默病及原生家庭磨合等沉重情感主题；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "斩获多维尔电影节评委会奖与影评人奖，凭借灵动奔放的黑白手绘美学与豪华喜剧大咖配音阵容，将照护失智母亲的痛楚与爱意转化为笑泪交织的艺术佳作。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -8962,7 +9226,7 @@
       "bio": "莉亚·尼尔森（Leah Nelson）是活跃于加拿大与美国的动画导演兼编剧。她执导并参与编剧的表现主义黑白动画长片《纠葛》在多维尔美国电影节连夺评审团奖与影评人奖，并入选2027棕榈泉国际电影节“酷儿盛典”单元。",
       "r": [
         null,
-        8.0,
+        8,
         95,
         76,
         4.19
@@ -9006,11 +9270,12 @@
       "contentNote": "基于官方剧情简介整理，涉及1980年代末艾滋病疫情背景与父子关系裂痕；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "以色列导演摩西·罗森塔尔以细腻克制的笔触回望八十年代末的家庭隐痛，通过少年从崇拜到谅解的漫长心路，叩问亲情中沉默与坦诚的重量。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-01",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9080,17 +9345,21 @@
       "contentNote": "基于官方剧情简介整理，为励志音乐传记纪录片，未提及明显暴力或刺激性内容；完整成片视听强度尚未经实地审片核验。",
       "editorial": "温哥华国际电影节观众奖得主，既有震撼人心的世界级歌剧现场华彩，又洋溢着太平洋岛屿大家庭的真挚温情，观影体验畅快而振奋。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "圣巴巴拉国际电影节",
+        "festivalEn": "Santa Barbara International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "丽贝卡·坦斯利"
       ],
@@ -9112,7 +9381,11 @@
         "lb": "tenor-my-name-is-pati",
         "rt": "https://www.rottentomatoes.com/m/tenor_my_name_is_pati"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-125.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-125.jpg?v=2",
+      "cast": [
+        "佩内·帕蒂（本人）",
+        "阿米泰·帕蒂（本人）"
+      ]
     },
     {
       "id": "ps27-126",
@@ -9150,11 +9423,12 @@
       "contentNote": "基于官方剧情简介整理，涉及高强度健美训练、家庭情感羁绊与自我探索；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "横扫Frameline、多维尔、NewFest等多项影展大奖，自编自演的布罗克·尤里奇以极具说服力的身心投入，打破男性气质与小镇生活的刻板印象，细腻动人。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-06-03",
+        "festival": "西南偏南伦敦电影节",
+        "festivalEn": "SXSW London",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9222,11 +9496,12 @@
       "contentNote": "基于官方剧情简介整理，记录保守小镇社区剧场排演经典音乐剧的历程；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "一部热血又欢快的草根剧场纪录片，看一群怀俄明小镇艺术家如何用《洛基恐怖秀》的狂欢精神点亮保守小城，歌颂社区凝聚力与勇敢做自己的快乐。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "翠贝卡电影节",
+        "festivalEn": "Tribeca Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9290,17 +9565,18 @@
       "contentNote": "基于官方剧情简介整理，记录高原牧民对抗土地军事化的漫长抗争；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "圣丹斯世界纪录片评审团大奖兼波兰摄影节最佳纪录片得主，将黑山高地的壮美摄影与母女相濡以沫的日常相融合，是一部兼具史诗气度与私密温度的生态抗争力作。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-01",
+        "festival": "圣丹斯电影节",
+        "festivalEn": "Sundance Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "比利亚娜·图托罗夫",
         "佩塔尔·格洛马济奇"
@@ -9325,7 +9601,11 @@
         "lb": "to-hold-a-mountain",
         "rt": "https://www.rottentomatoes.com/m/to_hold_a_mountain"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-128.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-128.jpg?v=2",
+      "cast": [
+        "米莱娃·约万诺维奇（本人）",
+        "娜达·斯坦尼希奇（本人）"
+      ]
     },
     {
       "id": "ps27-129",
@@ -9362,17 +9642,18 @@
       "contentNote": "基于官方剧情简介整理，涉及战时性暴力幸存者的创伤叙述与证词；完整成片情感冲击与视听强度尚未经实地审片核验，请观影前留意心理承受力。",
       "editorial": "柏林电影节全景单元最佳纪录片观众奖得主，两位乌克兰女导演以极大的尊重与克制记录幸存者互相搀扶的勇气，让沉默的伤痕化作追求正义与疗愈的强大回响。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "阿莉莎·科瓦连科"
       ],
@@ -9396,7 +9677,15 @@
         "lb": "traces-2026",
         "rt": "https://www.rottentomatoes.com/m/traces_2026"
       },
-      "posterUrl": "https://sparrowcinema.org/posters/ps27-129.jpg?v=2"
+      "posterUrl": "https://sparrowcinema.org/posters/ps27-129.jpg?v=2",
+      "cast": [
+        "伊琳娜·多夫甘",
+        "泰季亚娜·瓦西连科",
+        "柳德米拉·梅福迪伊芙娜",
+        "哈琳娜·特什琴科",
+        "奥尔哈·切尔尼亚克",
+        "妮娜"
+      ]
     },
     {
       "id": "ps27-130",
@@ -9431,11 +9720,12 @@
       "contentNote": "基于官方剧情简介整理，涉及丧父返乡与家庭隔阂，整体基调偏向幽默温情；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "脱口秀人气笑匠凯莱布·希伦携佐伊·丹斯切尔、杰基·韦弗联袂出演，用机锋百出的中西部冷幽默化解原生家庭的尴尬与哀伤，笑点密集且余味悠长。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-11",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9648,23 +9938,24 @@
       "contentNote": "基于官方剧情简介整理，聚焦当代美国物流与零工经济劳工组织抗争；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "纪录片大师芭芭拉·科普尔在《哈兰县，美国》半世纪后再度出山，从昔日煤矿工转战今日算法与快递时代的新工人前线，延续其直面现实的凌厉观察与深切共情。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-09",
+        "festival": "威尼斯国际电影节",
+        "festivalEn": "Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
         "ratios": []
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "language": "英语",
       "subtitles": "英语原声",
       "printSource": "The Film Collaborative",
       "printSourceEn": "The Film Collaborative",
       "poster": "posters/ps27-133.jpg",
-      "st": "距离影史里程碑《哈兰县，美国》问世整整半个世纪，两届奥斯卡得主芭芭拉·科普尔再度以饱满的现场热情回归她最擅长的劳工纪实领域。《工会之城》将镜头对准当下纽约市的UPS工人、亚马逊外包员工以及以移民为主的外卖骑手群体，真实捕捉零工经济与算法时代下新一代劳工运动的组织浪潮。科普尔凭借半生积淀的信任感与敏锐抓拍，记录下抗争背后的风险、微小胜利与动人的日常团结，堪称当代大师跨越五十年的深情回响。",
+      "st": "在《哈兰县，美国》（1976）与《美国梦》（1990）之后，两届奥斯卡纪录片得主芭芭拉·科普尔以本片形成跨越半个世纪的劳工纪录片三部曲。本片历时三年观察纽约末端配送劳动者，交织UPS、亚马逊仓储与外卖骑手三条组织线索，将工会形成的日常过程与移民劳动者面临的经济压力放在同一框架中。可与导演早期记录煤矿工人与肉类加工工人斗争的作品对照，观察劳动形态变迁之后，集体团结如何被重新建立。",
       "bio": "芭芭拉·科普尔（Barbara Kopple）是享誉国际的美国纪录片大师，两度荣膺奥斯卡最佳纪录长片奖，长期以贴身纪实手法关注美国劳工与社会议题。代表作包括《哈兰县，美国》（1976）、《野人蓝调》（1997）、《莎伦·琼斯小姐！》（2015）及《沙漠一号》（2019）。",
       "r": [
         null,
@@ -9714,11 +10005,12 @@
       "contentNote": "基于官方剧情简介整理，涉及战争占领区平民遇害与停尸房场景；完整成片暴力尺度与情感冲击尚未经实地审片核验。",
       "editorial": "北美首映的东欧战争剧情片，以“为死者争取体面安葬”这一古典悲剧般的母题切入当代战火，在压抑窒息的占领日常中折射出惊人的良知与勇气。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9788,11 +10080,12 @@
       "contentNote": "基于官方剧情简介整理，为F1传奇车手传记剧情片，含高速赛车竞技场面；完整成片视听强度尚未经实地审片核验。",
       "editorial": "聚焦法拉利传奇F1车手吉尔·维伦纽夫的燃情传记，不仅重现草根车手挑战顶级赛道的惊险速度感，更直面孤注一掷的追梦背后家庭所付出的情感代价。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-19",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -9860,11 +10153,12 @@
       "contentNote": "基于官方剧情简介整理，为温暖励志的音乐节手语演绎纪录片，未提及明显刺激性内容；完整成片视听强度尚未经实地审片核验。",
       "editorial": "荣获洛杉矶电影入侵节最佳剪辑与最佳音效设计，影片用极具感染力的节奏打破“听觉”的单一定义，让观众亲眼“看见”音乐在指尖与肢体间迸发的澎湃能量。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "西南偏南电影节",
+        "festivalEn": "SXSW Film & TV Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10007,15 +10301,19 @@
       "contentNote": "基于官方剧情简介整理，为舒缓内省的女性独行疗愈剧情片，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "横扫安塔利亚金橘电影节最佳导演、最佳女主角、最佳摄影与最佳美术四项大奖，土耳其名导耶西姆·乌斯塔奥卢用诗意辽阔的公路影像，细描女性挣脱家庭规训、重寻自我的静谧蜕变。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-09-22",
+        "festival": "圣塞巴斯蒂安国际电影节",
+        "festivalEn": "San Sebastián International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -10081,11 +10379,12 @@
       "contentNote": "基于官方剧情简介整理，以二战纳粹占领法国及拘留营营救儿童历史为背景；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "法国传奇影帝丹尼尔·奥特伊自导自演，携手安托万·雷纳茨与格雷戈里·加德布瓦，以扎实的古典叙事重现一段鲜为人知的里昂暗夜营救史诗，沉稳而充满良知力量。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-05-17",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10153,11 +10452,12 @@
       "contentNote": "基于官方剧情简介整理，为轻松荒诞的乡村寻宝剧情喜剧，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "北美首映的比利时与科索沃合拍片，在空心化山村的荒凉图景中注入轻盈魔幻的寻宝童趣，以荒诞幽默温柔抚慰留守青年的迷茫与情谊。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-11",
+        "festival": "塞萨洛尼基国际电影节",
+        "festivalEn": "Thessaloniki International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10223,11 +10523,12 @@
       "contentNote": "基于官方剧情简介整理，聚焦柏林异乡人的跨群体情谊与日常对话，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "包揽耶路撒冷电影节最佳影片、编剧、男演员及以色列学院奖双料表演大奖，这部举重若轻的导演首作在方寸出租车厢里化开历史坚冰，幽默且直抵人心。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-02",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10305,15 +10606,19 @@
       "contentNote": "基于官方剧情简介整理，涉及挚爱离世与个人悲剧，但整体以乐观幽默的笔调呈现；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "萨拉热窝电影节观众奖得主兼斯洛文尼亚年度票房爆款，借自传体畅销书的真挚底色，将前南斯拉夫时代记忆与家族伤痛化作笑中带泪的成长赞歌。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2025-08",
+        "festival": "萨拉热窝电影节",
+        "festivalEn": "Sarajevo Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "1.78:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -10380,11 +10685,12 @@
       "contentNote": "基于官方剧情简介整理，以纳粹占领波兰及大屠杀历史为背景，具强悬疑类型张力；完整成片暴力尺度与视听强度尚未经实地审片核验。",
       "editorial": "波兰实力派导演扬·霍洛贝克携《冷战》女主尤安娜·库里克与罗伯特·维凯威兹打造，大胆借用西部片与悬疑惊悚框架重述二战占领区往事，结局反转令人拍案。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "多伦多国际电影节",
+        "festivalEn": "Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10455,15 +10761,19 @@
       "contentNote": "基于官方剧情简介整理，改编自1972年法国博比尼堕胎案历史，涉及校园性侵与非法堕胎庭审情节；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "夏洛特·甘斯布与西西·迪·法兰丝联袂还原改写法国女性权利史的1972年“博比尼案”，庭辩交锋铿锵有力，在当下依然激荡着强烈的现实回响。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-05-18",
+        "festival": "戛纳电影节",
+        "festivalEn": "Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
@@ -10484,7 +10794,7 @@
       "bio": "洛里亚娜·埃斯卡弗（Lauriane Escaffre）与伊沃·穆勒（Yvo Muller）是法国导演兼编剧搭档，擅长以细腻而富有社会关怀的视角刻画女性的觉醒与蜕变。两人此前曾合作执导剧情长片《玛丽亚的蜕变》（2022）。",
       "r": [
         null,
-        7.0,
+        7,
         null,
         null,
         3.48
@@ -10527,11 +10837,12 @@
       "contentNote": "基于官方剧情简介整理，为围绕乡村圣像展开的人情讽刺喜剧，未提及明显暴力或刺激性内容；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "国际首映的地中海群像喜剧，借一幅“显灵圣像”照见世间百态与凡人执念，既有辛辣而不失善意的讽刺，也流露出地中海小城独有的烟火温情。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "partial",
+        "date": "2026-11",
+        "festival": "塞萨洛尼基国际电影节",
+        "festivalEn": "Thessaloniki International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10610,17 +10921,21 @@
       "contentNote": "基于官方剧情简介整理，聚焦威权体制下的政治迫害与言论打压；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "2026年柏林金熊奖得主！《教师休息室》导演伊尔凯尔·恰塔克再次展现掌控心理压迫感的顶尖功力，精准描摹政治审查如何一步步侵蚀中产家庭的尊严与日常，绝对是本届必看重头戏。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-02-13",
+        "festival": "柏林国际电影节",
+        "festivalEn": "Berlin International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
-      "metadataChecked": "2026-12-05",
+      "metadataChecked": "2026-12-06",
       "writers": [
         "伊尔凯尔·恰塔克",
         "艾达·梅尔耶姆·恰塔克",
@@ -10637,7 +10952,7 @@
       "printSource": "Be For Films",
       "printSourceEn": "Be For Films",
       "poster": "posters/ps27-146.jpg",
-      "st": "继奥斯卡提名佳作《教师休息室》之后，德国名导伊尔凯尔·恰塔克凭借《黄色信封》一举摘得柏林国际电影节金熊奖，再次证明其对权力机制与日常窒息感无与伦比的掌控力。影片讲述一对原本生活优渥的夫妇，因被当局贴上“政治思想错误”的标签而骤然坠入迫害漩涡。恰塔克以步步紧逼的心理悬疑节奏与冷静克制的视听语言，剖析体制暴力如何悄然瓦解体面生活与亲密信任，堪称2027冲奥焦点单元最具分量的政治剧情杰作。",
+      "st": "《教师休息室》导演伊尔凯尔·恰塔克以剧场工作者德里娅与阿齐兹遭遇政治审查、失业和迁居的过程，观察公共权力如何逐步侵入家庭生活。影片虽以土耳其为故事背景，却在德国取景，并以片头字幕明确提示柏林代替安卡拉、汉堡代替伊斯坦布尔；这一空间置换让审查与自我审查不再只是某一国的特殊经验。影片在2026年柏林国际电影节获得金熊奖，适合从表演、戏剧空间与政治寓言三个角度观看。",
       "bio": "伊尔凯尔·恰塔克（İlker Çatak）是德国导演兼编剧，擅长在日常空间与社会压力中构建高度紧绷的道德困境。代表作包括《从前有个印第安人乐园》（2017）、《我曾是，我是，我将是》（2019）、《伊斯坦布尔花园》（2021）及奥斯卡提名作《教师休息室》（2023）。",
       "r": [
         null,
@@ -10688,11 +11003,12 @@
       "contentNote": "基于官方剧情简介整理，为涉及入室抢劫与命案的黑色犯罪喜剧；完整成片暴力尺度与视听强度尚未经实地审片核验。",
       "editorial": "高威电影节最佳爱尔兰首作兼纽波特海滩电影节观众奖得主，老戏骨斯蒂芬·瑞与米歇尔·费尔利同台斗法，将爱尔兰圣诞家庭聚会搅成一场荒诞失控的黑色犯罪闹剧。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown"
+        "status": "verified",
+        "date": "2026-07-10",
+        "festival": "戈尔韦电影节",
+        "festivalEn": "Galway Film Fleadh",
+        "kind": "festival",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
         "status": "pending",
@@ -10765,15 +11081,19 @@
       "contentNote": "基于官方剧情简介整理，涉及冷战时期流亡背景与艺术家个人沉浮；完整成片尺度与视听强度尚未经实地审片核验。",
       "editorial": "《然后我们跳了舞》惊艳男主列万·格尔巴希亚尼化身传奇苏联钢琴家尤里·叶戈罗夫，以八十年代阿姆斯特丹为画布，细腻描绘两种截然不同灵魂在艺术与自由中的彼此照亮。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
+        "status": "verified",
+        "date": "2026-09-11",
         "festival": null,
         "festivalEn": null,
-        "kind": "unknown"
+        "kind": "theatrical",
+        "checked": "2026-12-06"
       },
       "aspectRatio": {
-        "status": "pending",
-        "ratios": []
+        "status": "verified",
+        "ratios": [
+          "2.39:1"
+        ],
+        "checked": "2026-12-06"
       },
       "metadataChecked": "2026-12-05",
       "writers": [
