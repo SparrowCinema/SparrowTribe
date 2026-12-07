@@ -8,6 +8,10 @@ const Screenings = require('../../utils/screenings.js');
 const Stats = require('../../utils/stats.js');
 const Remind = require('../../utils/remind.js');
 const TixCheck = require('../../utils/tickets.js');
+const TC = require('../../utils/taste-compare.js');
+const W = require('../../utils/watched.js');
+const Growth = require('../../utils/growth.js');
+const POST_DISMISS_KEY = 'sk-post-dismiss-v1';
 const t = I.tr;
 // 多选：pf / city / vf 是 'all' 或逗号连接的多个 id（同一筛选内为「或」）
 const sl = Lib.list, sh = Lib.has;
@@ -117,6 +121,26 @@ Page({
     const myToday = upc.filter(s => s.d === nkey)
       .sort((a, b) => U.toMin(a.t) - U.toMin(b.t))
       .map(s => { const vw = U.showView(s, idx, data, picked); return { key: vw.key, id: s.id, t: vw.t, end: vw.end, endTxt: I.isEn() ? 'ends ' + vw.end : vw.end + ' 散场', cn: vw.cn, venue: vw.venue, hall: vw.hall, tone: vw.tone, color: vw.color, poster: vw.poster, dir: vw.dir, minTxt: vw.minTxt, version: vw.version }; });
+    let dis = []; try { dis = wx.getStorageSync(POST_DISMISS_KEY) || []; } catch (e) { }
+    const wAll = W.all();
+    const justEnded = TC.recentEnded(data.shows.filter(s => idx.F[s.id] && picked.has(U.keyOf(s))), {
+      now: Date.now(),
+      key: U.keyOf,
+      span: s => { const a = U.showDate(s, idx).getTime(); return [a, a + U.durationOf(s, idx) * 60000]; },
+      dismissed: dis,
+      isStamped: s => {
+        const rec = wAll[s.id];
+        if (!rec || rec.del || !rec.d) return false;
+        const k = U.keyOf(s), iso = U.showIso(s);
+        const vs = Growth.views(rec);
+        return vs.some(v => v.k === k || v.d === iso);
+      }
+    }).map(it => {
+      const s = it.show, f = idx.F[s.id], v = idx.VN[s.v] || {};
+      const m = it.agoMin;
+      const ago = I.isEn() ? (m < 60 ? m + 'm ago' : Math.floor(m / 60) + 'h ago') : (m < 60 ? '散场 ' + m + ' 分钟前' : '散场约 ' + Math.floor(m / 60) + ' 小时前');
+      return { key: it.key, id: s.id, cn: f ? f.cn : s.id, sub: ago + ' · ' + vShort(v), iso: U.showIso(s) };
+    });
     const dayKey = d => { const [m, dd] = d.split('/').map(Number); return U.year(d) * 1e4 + m * 100 + dd; }, allDays = [...new Set(data.shows.map(s => s.d))].sort((a, b) => dayKey(a) - dayKey(b)); // 日期条按日期排，不依赖场次数组的顺序
     const ds = allDays.filter(d => list.some(s => s.d === d));
     let day = this.data.day;
@@ -179,7 +203,7 @@ Page({
     if (day !== this._ttDay) { this._ttDay = day; if (this.data.ttLeft) this.setData({ ttLeft: 0 }); }
     this.setData({
       city,
-      venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, /* 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 */ progs, venues, myToday, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
+      venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, /* 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 */ progs, venues, myToday, justEnded, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
       myTodayDay: nkey.replace('/', '/') + ' ' + U.wk(nkey), myTodayRange: myToday.length ? myToday[0].t + ' – ' + myToday[myToday.length - 1].end : '',
       todayHead: t(off <= 0 ? '今日我的排片' : off === 1 ? '明日我的排片' : '近期我的排片'),
       myTodayTitle: t(nkey.replace('/', '月') + '日') + ' ' + U.wk(nkey) + ' · ' + t(off <= 0 ? '接下来 ' + myToday.length + ' 场' : off === 1 ? myToday.length + ' 场' : off + ' 天后 · ' + myToday.length + ' 场'),
@@ -245,6 +269,26 @@ Page({
         wx.navigateTo({ url: '/pages/checkin/checkin?q=' + encodeURIComponent(raw) });
       }
     });
+  },
+  jeDismiss(e) {
+    const k = e.currentTarget.dataset.key;
+    let dis = []; try { dis = wx.getStorageSync(POST_DISMISS_KEY) || []; } catch (err) { }
+    if (!dis.includes(k)) dis = dis.concat([k]).slice(-30);
+    try { wx.setStorageSync(POST_DISMISS_KEY, dis); } catch (err) { }
+    this.build();
+  },
+  jeStamp(e) {
+    const { id, key, iso } = e.currentTarget.dataset;
+    const cur = W.get(id);
+    if (cur && cur.d) {
+      const res = Growth.putView(cur, -1, { d: iso || W.iso(new Date()), k: key || '', r: 0, f: '' });
+      if (res.rec) W.set(id, res.rec);
+    } else {
+      W.set(id, { d: iso || W.iso(new Date()), k: key || '', r: 0 });
+    }
+    wx.showToast({ title: t('已盖章 · 顺手打个星'), icon: 'none' });
+    this.build();
+    wx.navigateTo({ url: '/pages/film/film?id=' + id });
   },
   onShareAppMessage() { return { title: t('麻雀观影护照 · 影展排片与观影日程'), path: '/pages/schedule/schedule' }; },
   onShareTimeline() { return { title: t('麻雀观影护照 · 影展排片与观影日程') }; }

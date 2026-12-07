@@ -49,7 +49,7 @@ function route(){
   const returning=changing&&viewPositions.has(h)&&(bk||!fwd||(activeRoute.startsWith("film-")&&h===filmReturn));
   activeRoute=h;
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
-  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-") ? null : h;
+  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-") ? null : h;
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current", t.dataset.tab===(tab||lastList)?"page":"false"));
   if(tab){ lastList = tab; topEl.innerHTML = brandBar(); }
   if(h.startsWith("film-")){ detail(h.slice(5)); wantMarkSeen(h.slice(5)); const lf=F[h.slice(5)]; if(lf&&lf._lite) ensureFull(lf).then(ok=>{ if(!ok) return; const paint=()=>{ if(activeRoute!==h||location.hash.slice(1)!==h) return; if(document.querySelector("dialog[open],.img-sheet,.ts-wrap")){ setTimeout(paint,600); return; } const y=window.scrollY; detail(h.slice(5)); window.scrollTo(0,y); }; paint(); }); }
@@ -67,6 +67,7 @@ function route(){
   else if(h==="poster-wall") posterWallPage();
   else if(h==="ticket-wall") {if(changing){ticketDraft=null;ticketMode="album";ticketPick=null;ticketExportOpen=false;if(ticketFilmJump)ticketFilmJump=false;else ticketQ.film="";}ticketWallPage();}
   else if(h==="taste-map") { if(window.SparrowTasteReport&&window.SparrowTastePortrait) tasteMapPage(); else { main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载中…")+'</p>'; Promise.all([loadLib("tasteReport"),loadLib("tastePortrait")]).then(()=>{ if((location.hash.slice(1)||"schedule")==="taste-map") tasteMapPage(); }).catch(()=>{ main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载失败，请检查网络后刷新")+'</p>'; }); } }
+  else if(h==="taste-compare"||h.startsWith("taste-compare=")) tasteComparePage(h.startsWith("taste-compare=")?h.slice(14):"");
   else if(h==="guide") guidePage();
   else if(h==="install") installPage();
   else if(h==="export") exportPage();

@@ -177,6 +177,55 @@ const nx=cur=>value==='all'?'all':selToggle(cur,value);
  d._dirty=1;const sr=d.querySelector('#selector-results'),top=sr.scrollTop;sr.innerHTML=selectorContent(type,d.dataset.scope,d.querySelector('#schedule-filter-search').value);sr.scrollTop=top;
 });
 window.addEventListener('hashchange',()=>{const d=document.getElementById('schedule-selector');if(d){d._nav=1;d.close();}});
+// 刚散场提醒：已选排片里过去 4 小时内刚散场、还没盖章的场次，顺手一键盖章打分
+const POST_DISMISS_KEY = 'sparrow-post-dismiss-v1';
+function readPostDismiss(){try{const a=JSON.parse(localStorage.getItem(POST_DISMISS_KEY)||'[]');return new Set(Array.isArray(a)?a:[]);}catch{return new Set();}}
+function addPostDismiss(k){const s=readPostDismiss();s.add(k);try{localStorage.setItem(POST_DISMISS_KEY,JSON.stringify([...s].slice(-30)));}catch{}}
+function justEndedHTML(){
+  if(typeof SparrowTasteCompare==='undefined'||!SparrowTasteCompare.recentEnded)return '';
+  const items=SparrowTasteCompare.recentEnded(selectedRows(),{
+    now:now(),
+    key:keyOf,
+    span:s=>[showDate(s).getTime(),showEnd(s)],
+    dismissed:readPostDismiss(),
+    isStamped:s=>{
+      const rec=watched[s.id];
+      if(!rec||rec.del||!rec.d)return false;
+      const k=keyOf(s), iso=showIso(s);
+      const vs=window.SparrowGrowth?window.SparrowGrowth.views(rec):[{d:rec.d,k:rec.k||''}];
+      return vs.some(v=>v.k===k||v.d===iso);
+    }
+  });
+  if(!items.length)return '';
+  const agoLabel=m=>LANG==='en'?(m<60?m+'m ago':Math.floor(m/60)+'h ago'):(m<60?'散场 '+m+' 分钟前':'散场约 '+Math.floor(m/60)+' 小时前');
+  return '<section class="just-ended" aria-label="'+esc(tr('刚散场的排片'))+'">'+items.map(it=>{
+    const s=it.show, f=F[s.id]; if(!f)return '';
+    const v=VN[s.v]||{};
+    return '<div class="je-card"><div class="je-copy"><span class="je-pill">'+tr('刚散场')+'</span><div class="je-txt"><b>'+esc(f.cn)+'</b><small>'+esc(agoLabel(it.agoMin))+' · '+esc(vShort(v))+'</small></div></div><div class="je-acts"><button type="button" class="primary-button je-btn" data-je-stamp="'+esc(it.key)+'" data-je-film="'+esc(s.id)+'">'+tr('盖章打分')+'</button><button type="button" class="je-x" data-je-dismiss="'+esc(it.key)+'" aria-label="'+esc(tr('暂不提醒'))+'">×</button></div></div>';
+  }).join('')+'</section>';
+}
+document.addEventListener('click',e=>{
+  const dm=e.target.closest('[data-je-dismiss]');
+  if(dm){addPostDismiss(dm.dataset.jeDismiss);schedule();return;}
+  const st=e.target.closest('[data-je-stamp]');
+  if(st){
+    const id=st.dataset.jeFilm, k=st.dataset.jeStamp, s=SH.find(x=>keyOf(x)===k);
+    if(F[id]){
+      const iso=s?showIso(s):isoOf(new Date(now()));
+      const cur=watched[id];
+      if(cur&&!cur.del&&cur.d&&window.SparrowGrowth){
+        const res=window.SparrowGrowth.putView(cur,-1,{d:iso,k:k,r:0,f:''});
+        if(res.rec)watched[id]=Object.assign(res.rec,{t:Date.now()});
+      }else{
+        watched[id]={d:iso,k:k,r:0,t:Date.now()};
+      }
+      saveWatched();
+      toast(tr('已盖章 · 顺手打个星，或看看今天的典藏票根'));
+      if(typeof safeNudge==='function')safeNudge();
+      go('film-'+id);
+    }
+  }
+});
 // 首页顶部：今天我的排片中尚未散场的场次，按时间线排列
 function myTodayHTML(){
   // 今天还有没散场的就显示今天；今天都散场后顺延到之后最近一个有排片的日子（到了当天自动变回「今日」）
@@ -244,6 +293,7 @@ function schedule(){
   const vTz = SparrowTZ.viewerTz();
   const tzNote = (vTz && !SparrowTZ.sameOffset(vTz, dayTz, now())) ? ` · ${tr("当地时间")} ${SparrowTZ.tzShort(dayTz, now())}` : "";
   main.innerHTML = `<section class="view gut">
+    ${justEndedHTML()}
     ${myTodayHTML()}
     <div class="sched-head"><h1 class="sec">排片表</h1><button type="button" class="ci-home-btn" data-checkin-scan aria-label="现场签到"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><line x1="6" y1="12" x2="18" y2="12"/></svg><span>现场签到</span></button></div><p class="sub">${cur?`${esc(cur.name)}${cur.city?` · ${esc(cur.city)}`:""} · `:""}${list.length?`${dateSpan(list)} · ${list.length} 场 · `:""}按日期查看，点击色块看影片</p>
     ${scheduleFiltersHTML()}

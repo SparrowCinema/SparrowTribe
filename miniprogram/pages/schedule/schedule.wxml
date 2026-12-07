@@ -12,6 +12,21 @@
 
 <view wx:if="{{notice}}" class="cfg-notice">{{notice}}</view>
 <view class="wrap">
+  <view wx:if="{{justEnded.length}}" class="je-wrap">
+    <view wx:for="{{justEnded}}" wx:key="key" class="je-card">
+      <view class="je-copy">
+        <text class="je-pill">{{L.t(i,'刚散场')}}</text>
+        <view class="je-txt">
+          <text class="je-t">{{item.cn}}</text>
+          <text class="je-s">{{item.sub}}</text>
+        </view>
+      </view>
+      <view class="je-acts">
+        <view class="je-btn" hover-class="hv" data-id="{{item.id}}" data-key="{{item.key}}" data-iso="{{item.iso}}" bindtap="jeStamp">{{L.t(i,'盖章打分')}}</view>
+        <view class="je-x" hover-class="hv" data-key="{{item.key}}" bindtap="jeDismiss">×</view>
+      </view>
+    </view>
+  </view>
   <view wx:if="{{myToday.length}}" class="today card">
     <view class="today-h"><text class="b">{{todayHead}}</text><text class="muted small">{{myTodayTitle}}</text></view>
     <view class="tp-day"><text class="tp-d mono">{{myTodayDay}}</text><text class="tp-r mono">{{myToday.length}} {{L.t(i,'场')}} · {{myTodayRange}}</text></view>

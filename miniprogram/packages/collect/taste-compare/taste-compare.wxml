@@ -1,0 +1,127 @@
+<page-meta page-style="{{ps}}" />
+<wxs src="../../../utils/l.wxs" module="L" />
+<view class="wrap tc-page">
+  <block wx:if="{{mode === 'self'}}">
+    <view class="tc-head">
+      <text class="tc-k">TASTE MATCH</text>
+      <text class="tc-h1">{{L.t(i,'和朋友比比电影口味')}}</text>
+    </view>
+    <view wx:if="{{selfStats && selfStats.empty}}" class="tc-card tc-empty">
+      <text class="tc-em-t">{{L.t(i,'先在护照里盖几枚章')}}</text>
+      <text class="tc-em-s">{{L.t(i,'标记你看过的电影并打个星级，就能发给朋友立刻算出契合度。')}}</text>
+      <view class="tc-pri-btn" hover-class="hv" bindtap="toFilms">{{L.t(i,'去片目标记看过')}}</view>
+    </view>
+    <view wx:elif="{{selfStats}}" class="tc-card">
+      <view class="tc-stats">
+        <view class="tc-st"><text class="tc-st-v mono">{{selfStats.total}}</text><text class="tc-st-k">{{L.t(i,'看过')}}</text></view>
+        <view class="tc-st"><text class="tc-st-v mono">{{selfStats.rated}}</text><text class="tc-st-k">{{L.t(i,'已评分')}}</text></view>
+        <view class="tc-st"><text class="tc-st-v mono">{{selfStats.want}}</text><text class="tc-st-k">{{L.t(i,'想看')}}</text></view>
+      </view>
+      <view class="tc-nick">
+        <text class="tc-nick-l">{{L.t(i,'你的昵称')}}</text>
+        <input class="tc-nick-i" type="text" maxlength="16" value="{{nick}}" placeholder="{{L.t(i,'显示在对比页上的名字（选填）')}}" bindinput="onNick" />
+      </view>
+      <button class="tc-pri-btn" open-type="share" hover-class="hv">{{L.t(i,'转发给微信好友比一比')}}</button>
+      <view class="tc-sec-btn" hover-class="hv" bindtap="copyWebLink">{{L.t(i,'复制网页对比链接')}}</view>
+      <text wx:if="{{capNote}}" class="tc-note">{{capNote}}</text>
+    </view>
+    <text class="tc-foot-note">{{L.t(i,'零账号、纯本机比对：仅含片目、星级、趣味分与想看列表，不含私密笔记与同步码。')}}</text>
+  </block>
+
+  <block wx:elif="{{bad}}">
+    <view class="tc-card tc-empty">
+      <text class="tc-em-t">{{L.t(i,'这个口味对比链接无法读取')}}</text>
+      <text class="tc-em-s">{{L.t(i,'链接可能不完整，请让朋友重新转发一份。')}}</text>
+      <view class="tc-pri-btn" hover-class="hv" bindtap="toSelf">{{L.t(i,'生成我的口味对比链接')}}</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{cmp}}">
+    <view class="tc-head">
+      <text class="tc-k">TASTE MATCH</text>
+      <text class="tc-h1">{{cmp.friendName}} × {{L.t(i,'我')}}</text>
+    </view>
+    <view class="tc-card tc-hero">
+      <view class="tc-ring"><text class="tc-ring-v mono">{{cmp.scoreTxt}}</text><text class="tc-ring-k">{{L.t(i,'口味契合度')}}</text></view>
+      <view class="tc-vd">
+        <text class="tc-vd-t">{{cmp.verdict}}</text>
+        <text class="tc-vd-s">{{cmp.verdictSub}}</text>
+        <text wx:if="{{cmp.lowConf}}" class="tc-conf">{{L.t(i,'目前只有 1 部共同评分，再多评几部会更准')}}</text>
+      </view>
+      <view class="tc-kpis">
+        <view class="tc-kpi"><text class="tc-kpi-v mono">{{cmp.commonN}}</text><text class="tc-kpi-k">{{L.t(i,'共同看过')}}</text></view>
+        <view class="tc-kpi"><text class="tc-kpi-v mono">{{cmp.sharedWantN}}</text><text class="tc-kpi-k">{{L.t(i,'共同想看')}}</text></view>
+        <view class="tc-kpi"><text class="tc-kpi-v mono">{{cmp.avgDiff}}</text><text class="tc-kpi-k">{{L.t(i,'平均分差')}}</text></view>
+        <view class="tc-kpi"><text class="tc-kpi-v mono">{{cmp.theirsCount}}</text><text class="tc-kpi-k">{{cmp.friendName}} {{L.t(i,'看过')}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{cmp.quick.length}}" class="tc-card {{cmp.needsQuick ? 'tc-hi' : ''}}">
+      <view class="tc-sh">
+        <view class="tc-sh-c">
+          <text class="tc-sh-t">{{cmp.needsQuick ? L.t(i,'10 秒极速勾片 · 立刻算出契合度') : L.t(i,'补勾几部 TA 看过的片')}}</text>
+          <text class="tc-sh-s">{{L.t(i,'点出你也看过的电影（顺手打个星更准），会自动收入你的本地观影护照。')}}</text>
+        </view>
+        <view wx:if="{{!cmp.needsQuick}}" class="tc-tog" bindtap="toggleQuick">{{quickOpen ? L.t(i,'收起') : L.t(i,'展开')}}</view>
+      </view>
+      <block wx:if="{{cmp.needsQuick || quickOpen}}">
+        <view wx:for="{{cmp.quick}}" wx:key="id" class="tc-qrow">
+          <view class="tc-qtop">
+            <view class="tc-f" data-id="{{item.id}}" bindtap="openFilm">
+              <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
+              <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.y}} · {{item.taTag}}</text></view>
+            </view>
+            <view class="tc-qbtn {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleWatch">{{item.on ? '✓ ' + L.t(i,'看过') : '+ ' + L.t(i,'我也看过')}}</view>
+          </view>
+          <view wx:if="{{item.on}}" class="tc-qrates">
+            <text class="tc-qrl">{{L.t(i,'我的评分')}}</text>
+            <view wx:for="{{scores}}" wx:for-item="sc" wx:key="*this" class="tc-sc {{item.rB === sc ? 'on' : ''}}" data-id="{{item.id}}" data-r="{{sc}}" bindtap="setQuickRate">{{sc}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{cmp.agreements.length}}" class="tc-card">
+      <view class="tc-sh"><view class="tc-sh-c"><text class="tc-sh-t">{{L.t(i,'最默契')}}</text><text class="tc-sh-s">{{L.t(i,'两人都打分且分差不超过 1 分的电影')}}</text></view></view>
+      <view wx:for="{{cmp.agreements}}" wx:key="id" class="tc-row" data-id="{{item.id}}" bindtap="openFilm">
+        <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
+        <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.sub}}</text></view>
+        <view class="tc-pills"><text class="tc-pill">{{cmp.friendName}} {{item.rA}}</text><text class="tc-pill me">{{L.t(i,'我')}} {{item.rB}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{cmp.clashes.length}}" class="tc-card">
+      <view class="tc-sh"><view class="tc-sh-c"><text class="tc-sh-t">{{L.t(i,'最大分歧')}}</text><text class="tc-sh-s">{{L.t(i,'分差 2 分及以上，最适合散场后辩论的片')}}</text></view></view>
+      <view wx:for="{{cmp.clashes}}" wx:key="id" class="tc-row" data-id="{{item.id}}" bindtap="openFilm">
+        <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
+        <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.sub}}</text></view>
+        <view class="tc-pills"><text class="tc-pill">{{cmp.friendName}} {{item.rA}}</text><text class="tc-pill me">{{L.t(i,'我')}} {{item.rB}}</text><text class="tc-delta">Δ{{item.diff}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{cmp.sharedWants.length}}" class="tc-card">
+      <view class="tc-sh"><view class="tc-sh-c"><text class="tc-sh-t">{{L.t(i,'共同想看')}}</text><text class="tc-sh-s">{{L.t(i,'你们都标了想看，有排片的话正好约一场')}}</text></view></view>
+      <view wx:for="{{cmp.sharedWants}}" wx:key="id" class="tc-row" data-id="{{item.id}}" bindtap="openFilm">
+        <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
+        <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.nextTxt || item.sub}}</text></view>
+        <text class="tc-go">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{cmp.faves.length}}" class="tc-card">
+      <view class="tc-sh"><view class="tc-sh-c"><text class="tc-sh-t">{{cmp.friendName}} {{L.t(i,'的高分安利（你还没看）')}}</text><text class="tc-sh-s">{{L.t(i,'点「想看」直接加入你的想看清单')}}</text></view></view>
+      <view wx:for="{{cmp.faves}}" wx:key="id" class="tc-row">
+        <view class="tc-f" data-id="{{item.id}}" bindtap="openFilm">
+          <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
+          <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.rA ? cmp.friendName + ' ' + item.rA + ' 分' : item.sub}}</text></view>
+        </view>
+        <view class="tc-qbtn {{item.wanted ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleWant">{{item.wanted ? '★ ' + L.t(i,'已想看') : '☆ ' + L.t(i,'想看')}}</view>
+      </view>
+    </view>
+
+    <view class="tc-card tc-cta">
+      <text class="tc-cta-t">{{L.t(i,'也把你的电影口味发给朋友测一测')}}</text>
+      <view class="tc-pri-btn" hover-class="hv" bindtap="toSelf">{{L.t(i,'生成我的口味对比链接')}}</view>
+    </view>
+  </block>
+</view>
