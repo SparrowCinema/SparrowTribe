@@ -16,7 +16,7 @@
       <view class="h1">{{L.t(i,'影院地图与交通')}}</view>
       <view class="sub">{{p.name}} · {{L.n(i, venueN, 'j')}}</view>
 
-      <view wx:if="{{venueRows.length > 1}}" class="vn-sort">
+      <view wx:if="{{venueRows.length > 1}}" class="vn-sort glass-seg" style="--n:2;--k:{{nearOn?1:0}}"><view class="seg-lens" aria-hidden="true" />
         <view class="vn-sb {{nearOn ? '' : 'on'}}" data-on="off" bindtap="sortBy">{{L.t(i,'默认顺序')}}</view>
         <view class="vn-sb {{nearOn ? 'on' : ''}}" data-on="on" bindtap="sortBy">{{L.t(i,'离我最近')}}</view>
       </view>

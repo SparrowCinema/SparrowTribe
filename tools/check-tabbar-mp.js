@@ -24,4 +24,13 @@ def.lifetimes.detached.call(c);
 const TB=require(path.join(root,'utils/tabbar.js'));const tb={data:{},setData(d){Object.assign(this.data,d)}};
 const pg={data:{selectorType:''},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb};TB.watch(pg,['selectorType']);
 pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city'});a.equal(tb.data.hide,true);pg.setData({selectorType:''});a.equal(tb.data.hide,false);
-console.log('PASS: liquid-glass tab bar — custom tabBar, route highlight, re-tap scrolls to top, dark mode, hides under popups.');
+// 跨页滑动：新页面的透镜先无动画停在上一页点亮的位置，下一帧滑到自己的标签
+const G={};global.getApp=()=>({globalData:G});
+const mk=()=>({data:JSON.parse(JSON.stringify(def.data)),setData(d,cb){Object.assign(this.data,d);cb&&cb()},...def.methods});
+route='pages/schedule/schedule';const p1=mk();def.lifetimes.attached.call(p1);a.equal(p1.data.selected,0);a.equal(p1.data.snap,false);a.equal(G.tabSel,0);
+route='pages/my/my';const p2=mk();def.lifetimes.attached.call(p2);a.equal(p2.data.selected,0);a.equal(p2.data.snap,true);a.equal(G.tabSel,3);
+setTimeout(()=>{a.equal(p2.data.selected,3);a.equal(p2.data.snap,false);
+  route='pages/schedule/schedule';def.pageLifetimes.show.call(p1);a.equal(p1.data.selected,3);a.equal(p1.data.snap,true);
+  setTimeout(()=>{a.equal(p1.data.selected,0);a.equal(p1.data.snap,false);def.lifetimes.detached.call(p1);def.lifetimes.detached.call(p2);
+    console.log('PASS: liquid-glass tab bar — custom tabBar, route highlight, re-tap scrolls to top, dark mode, hides under popups, lens slides over from the previous tab.');},60);
+},60);

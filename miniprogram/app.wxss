@@ -120,54 +120,69 @@ page .view-switch, page .pw-view-seg {
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(24 * var(--r)) calc(-12 * var(--r)) var(--glass-shade);
 }
-page .view-switch { padding: calc(6 * var(--r)); gap: calc(6 * var(--r)); }
-/* 排片页 schedule.wxss 里有同权重的实底按钮和棕色选中块，这里多一层 view 选择器才能盖过（页面样式后加载） */
-page .view-switch > view { border-radius: 999px; color: var(--muted); background: transparent; border: 0; }
-page .view-switch > view.on, page .pw-view-b.on {
-  background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-acc);
-  color: var(--accent);
-  box-shadow: inset 0 1px 0 var(--glass-lens-hi), 0 1px 4px rgba(43, 33, 23, .12);
-}
+page .view-switch > view.on, page .pw-view-b.on { color: var(--accent); }
 /* 海报上的小标签（影片页「可换 N」、海报墙票根数）：深玻璃 */
 page .pp-badge, page .wall-tix {
   background: var(--glass-ink); border: 1px solid var(--glass-ink-rim);
   -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
 }
-/* ===== 液态玻璃第四批（2026-12-07）：其他分段切换统一成玻璃胶囊，选中项是玻璃透镜。
-   排片密度、中 / EN、护照「签章 / 成长」、外观、结算年份、影院排序、趣味四象限切换、影片页「我的评价」档位；
-   档位（t1/t2/t3）和四象限（青色）保留各自的语义色，只加透镜高光。 */
+/* ===== 液态玻璃第四批（2026-12-07）：分段切换统一成玻璃胶囊 + 一块连续滑动的玻璃透镜（和底栏一样）。
+   WXML 里容器加 glass-seg 类和 style="--n:项数;--k:选中序号"，第一个子元素是 <view class="seg-lens" />（--k 为 -1 时加 off 隐藏）。
+   容器改成等宽网格（grid-auto-columns:1fr，各项宽度取最宽那项），透镜按 --k 平移；各项本身不再换背景。
+   用到的地方：排片「时间轴 / 清单」与密度、中 / EN、护照「签章 / 成长」、外观、影院排序、趣味四象限（青色）、海报墙「网格 / 放映」、
+   影片页「我的评价」档位（透镜换成档位本色）。结算年份 .rc-seg 可横向滚动、各项不等宽，保留逐项高亮。 */
 page { --glass-lens-teal: rgba(47, 111, 108, .14); }
-page .dens, page .lang, page .fp-tabs, page .th-seg, page .rc-seg, page .vn-sort, page .taste-switch, page .mr-tier-seg {
+page .glass-seg, page .rc-seg {
   background: var(--glass); border: 1px solid var(--glass-rim);
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(24 * var(--r)) calc(-12 * var(--r)) var(--glass-shade);
 }
-page .vn-sort { padding: calc(4 * var(--r)); }
-page .vn-sb { border-radius: 999px; }
-page .taste-switch { gap: calc(6 * var(--r)); padding: calc(6 * var(--r)); border-radius: 999px; }
-page .taste-switch button { background: transparent; border: 0; border-radius: 999px; color: var(--muted); }
-page .taste-switch button::after { border: 0; }
-page .dens > view.on, page .lang text.on, page .fp-tab.on, page .th-o.on, page .rc-y.on, page .vn-sb.on {
+page .glass-seg {
+  --sp: calc(5 * var(--r)); --sg: calc(4 * var(--r));
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center;
+  padding: var(--sp); gap: var(--sg); border-radius: 999px; overflow: hidden; box-sizing: border-box;
+}
+page .mr-tier-seg.glass-seg, page .taste-switch.glass-seg { display: grid; }
+page .mr-tier-seg.glass-seg { border-radius: calc(16 * var(--r)); }
+page .glass-seg > .seg-lens {
+  position: absolute; z-index: 0; top: var(--sp); bottom: var(--sp); left: var(--sp); height: auto; margin: 0; padding: 0; border: 0; box-sizing: border-box;
+  width: calc((100% - 2 * var(--sp) - (var(--n) - 1) * var(--sg)) / var(--n));
+  transform: translateX(calc(var(--k) * (100% + var(--sg))));
+  border-radius: 999px; pointer-events: none;
   background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-acc);
-  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-lens-hi), 0 1px 4px rgba(43, 33, 23, .12);
+  transition: transform .45s cubic-bezier(.32, 1.35, .5, 1), opacity .2s;
+}
+page .glass-seg > .seg-lens.off { opacity: 0; }
+page .glass-seg > .seg-lens.teal { background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-teal); }
+page .glass-seg > .seg-lens.tier { border-radius: calc(11 * var(--r)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 4px rgba(43, 33, 23, .18); }
+page .glass-seg > .seg-lens.t1 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), var(--accent); }
+page .glass-seg > .seg-lens.t2 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), #b8892c; }
+page .glass-seg > .seg-lens.t3 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), var(--teal); }
+/* 各项：透明、在透镜上面；选中项只换字色。页面 wxss 里的实底选中样式在这里清掉 */
+page .glass-seg > view, page .glass-seg > text, page .glass-seg > button { position: relative; z-index: 1; text-align: center; white-space: nowrap; transition: color .25s; }
+page .glass-seg > view:not(.seg-lens), page .glass-seg > text, page .glass-seg > button, page .glass-seg > view.on, page .glass-seg > text.on, page .glass-seg > button.on {
+  background: transparent; border: 0; box-shadow: none; border-radius: 999px; margin: 0;
+}
+page .glass-seg > view.on, page .glass-seg > text.on { color: var(--accent); }
+page .taste-switch.glass-seg > button { color: var(--muted); width: auto; min-width: 0; padding-left: 0; padding-right: 0; }
+page .taste-switch.glass-seg > button::after { border: 0; }
+page .taste-switch.glass-seg > button.on { color: var(--teal); }
+page .mr-tier-seg > .mr-tier-b.on { background: transparent; color: #fffaf0; }
+page .view-switch.glass-seg > view:not(.seg-lens) { display: flex; align-items: center; justify-content: center; }
+page .view-switch.glass-seg > view.on { color: var(--accent); }
+/* 结算年份（可横向滚动、不等宽）：逐项玻璃透镜 */
+page .rc-y.on {
+  background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-acc);
   box-shadow: inset 0 1px 0 var(--glass-lens-hi), 0 1px 4px rgba(43, 33, 23, .12);
 }
-page .taste-switch button.on {
-  background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-teal);
-  color: var(--teal);
-  box-shadow: inset 0 1px 0 var(--glass-lens-hi), 0 1px 4px rgba(43, 33, 23, .12);
-}
-page .mr-tier-b.on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 4px rgba(43, 33, 23, .18); }
-page .mr-tier-b.on.t1 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), var(--accent); }
-page .mr-tier-b.on.t2 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), #b8892c; }
-page .mr-tier-b.on.t3 { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 60%), var(--teal); }
 /* 浮在海报和舞台上的小控件：影片页头图上的单元 / 版本 / 片长标签（保留原来的颜色，只加模糊和高光），
    海报墙放映环的「‹ ›」「全景」，票根详情的「票面图像 / 手绘风格」 */
 page .unit, page .tg {
   -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
-page .pr-btn, page .pr-zoom, page .te-style {
+page .pr-btn, page .pr-zoom, page .te-style, page .fp-nav .nb {
   background: var(--glass); border: 1px solid var(--glass-rim);
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(24 * var(--r)) calc(-12 * var(--r)) var(--glass-shade);
@@ -178,5 +193,15 @@ page .pr.far .pr-zoom {
 }
 /* 不支持毛玻璃的机型：弹层和切换条退回实底 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  page .selector-panel, page .sel-panel, page .ad-modal, page .rc-panel, page .ts-sheet, page .view-switch, page .pw-view-seg, page .dens, page .lang, page .fp-tabs, page .th-seg, page .rc-seg, page .vn-sort, page .taste-switch, page .mr-tier-seg, page .pr-btn, page .pr-zoom, page .te-style { background: var(--surface); }
+  page .selector-panel, page .sel-panel, page .ad-modal, page .rc-panel, page .ts-sheet, page .view-switch, page .pw-view-seg, page .dens, page .lang, page .fp-tabs, page .th-seg, page .rc-seg, page .vn-sort, page .taste-switch, page .mr-tier-seg, page .pr-btn, page .pr-zoom, page .te-style, page .fp-nav .nb { background: var(--surface); }
+}
+
+/* 不支持毛玻璃时（部分安卓 / 旧版微信）：浮在内容上的玻璃改成实底，字照样看得清 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  page .to-top, page .tk-pickbar, page .al-pickbar, page .tk-mh, page .glass-seg { background: var(--surface); }
+  page .undo-bar, page .home-tip, page .home-tip-arrow, page .pp-badge, page .wall-tix { background: rgba(36, 28, 21, .96); }
+}
+/* 系统开了「减少动态效果」（iOS 辅助功能）：透镜直接跳到选中项，不回弹 */
+@media (prefers-reduced-motion: reduce) {
+  page .glass-seg > .seg-lens, page .glass-seg > view, page .glass-seg > text, page .glass-seg > button { transition: none; }
 }

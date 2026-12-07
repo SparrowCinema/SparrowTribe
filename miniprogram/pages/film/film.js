@@ -210,7 +210,7 @@ Page({
       : { text: note.text.replace(/\s+/g, ' '), locked: false, badge: note.tb || note.rc ? [note.tb ? (en ? 'Ticket' : '票根') : '', note.rc ? (en ? 'Recap' : '总结') : ''].filter(Boolean).join('·') : (note.encrypted ? (en ? 'E2E' : '加密同步') : (en ? 'Local' : '仅本机')) };
     const wantOn = Want.isOn(this.id), wTier = Want.tierOf(this.id);
     this.setData({ community:C.model(this.id,I.isEn()), tsRow:this.tsRowModel(), noteRow, taste, mine: { seen: !!rec, n, r, diary: shown, dyFold: fold, dyOpen: open, dyMoreTxt: open ? (en ? 'Show fewer' : '收起较早的观影') : (en ? 'Show ' + hid + ' earlier' : '展开其余 ' + hid + ' 次'), nTxt: en ? '×' + n : n + ' 次', stars: [1, 2, 3, 4, 5].map(i => Math.max(0, Math.min(2, r - (i - 1) * 2)) * 50),
-      want: wantOn, wantTier: wTier, wantTiers: [1, 2, 3].map(p => ({ p, label: Want.tierLabel(p, en), on: wTier === p })),
+      want: wantOn, wantTier: wTier, wantK: wTier >= 1 && wTier <= 3 ? wTier - 1 : -1, wantTiers: [1, 2, 3].map(p => ({ p, label: Want.tierLabel(p, en), on: wTier === p })),
       wantTxt: wantOn ? (en ? '★ On my list' : '★ 已想看') : (en ? '☆ Want to see' : '☆ 想看'),
       seenTxt: I.isEn() ? '+ Watched · stamp' : '＋ 看过 · 盖章', scoreTxt: r ? r + '/10' : t('点星打分') } });
     this.buildRecs();
