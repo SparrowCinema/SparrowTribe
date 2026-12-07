@@ -17,7 +17,7 @@ const watch = (page, keys) => {
 const select = (page, i) => {
   try {
     const tb = page.getTabBar && page.getTabBar();
-    if (tb && (tb.data.selected !== i || !tb.data.snap)) tb.setData({ selected: i, snap: true });
+    if (tb) { tb._going = false; if (tb.data.selected !== i || tb.data.own !== i || !tb.data.snap) tb.setData({ selected: i, own: i, snap: true }); }
   } catch (e) { }
 };
 module.exports = { watch, select };

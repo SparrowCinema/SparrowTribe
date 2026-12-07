@@ -29,7 +29,7 @@
       <view class="gh-stats"><view wx:for="{{gr.stats}}" wx:key="index" class="gh-st"><text class="gh-sn">{{item[0]}}</text><text class="gh-sl">{{item[1]}}</text></view></view>
     </view>
     <view wx:if="{{gr.next}}" class="gn"><view class="gn-c"><text class="gn-k mono">{{L.t(i,'下一枚')}} · {{gr.next.grp}}</text><text class="gn-n">{{gr.next.name}}</text><text class="gn-t">{{gr.next.txt}}</text><view class="gn-bar"><view class="gn-fill" style="width:{{gr.next.pct}}%" /></view></view><text class="gn-p mono">{{gr.next.pct}}%</text></view>
-    <view class="gt"><view wx:for="{{gr.subs}}" wx:key="k" class="gt-i {{gt === item.k ? 'on' : ''}}" data-t="{{item.k}}" bindtap="grSub"><text class="gt-n">{{item.n}}</text><text class="gt-c mono">{{item.c}}</text></view></view>
+    <view class="gt glass-seg" style="--n:3;--k:{{gt==='trail'?1:(gt==='medals'?2:0)}}"><view class="seg-lens" aria-hidden="true" /><view wx:for="{{gr.subs}}" wx:key="k" class="gt-i {{gt === item.k ? 'on' : ''}}" data-t="{{item.k}}" bindtap="grSub"><text class="gt-n">{{item.n}}</text><text class="gt-c mono">{{item.c}}</text></view></view>
     <view wx:if="{{gt === 'level'}}" class="gs"><view class="gs-h"><text class="gs-t">{{i.__en?'Levels':'影迷等级'}}</text><text class="gs-s">{{L.t(i,'按看过的不同影片数')}}</text></view>
       <view class="gl"><view wx:for="{{gr.ladder}}" wx:key="name" class="gl-i {{item.st}}"><view class="gl-dot" /><text class="gl-n">{{item.name}}</text><text class="gl-sub">{{item.sub}}</text><text wx:if="{{item.tag}}" class="gl-tag">{{item.tag}}</text></view></view>
       <view class="gl-more" bindtap="lvToggle">{{gr.lvMore}}</view></view>
