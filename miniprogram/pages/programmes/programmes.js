@@ -1,4 +1,5 @@
 const T = require('../../utils/totop.js');
+const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
 const Library = require('../../utils/library.js');
@@ -16,7 +17,7 @@ Page({
   data: { live: [], soon: [], past: [], pastYears: [], pastYearPills: [], pastMinis: [], pastByYear: false, pastYearFilt: '', total: 0, pastOpen: false },
   switchLang() { app.switchLang(); },
   onLoad() { this.setData({ i: I.dict(), en: I.isEn() }); this.off = app.onData(() => this.build()); this.build(); },
-  onShow() { Stats.stat('pv', 'programmes'); wx.setNavigationBarTitle({ title: t('专题') }); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build(); },
+  onShow() { TB.select(this, 1); Stats.stat('pv', 'programmes'); wx.setNavigationBarTitle({ title: t('专题') }); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build(); },
   onUnload() { this.off && this.off(); },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
   build() {

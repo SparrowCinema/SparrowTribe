@@ -1,5 +1,6 @@
 const Taste=require('../../utils/taste.js'),C=require('../../utils/community.js');
 const T = require('../../utils/totop.js');
+const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const MyP = require('../../utils/myposter.js');
 const plan = require('../../utils/plan.js');
@@ -38,7 +39,7 @@ Page({
   onUnload() { this.offC&&this.offC();this._rz && wx.offWindowResize && wx.offWindowResize(this._rz); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   // 使用手册有没看过的更新（app.guideLatest 来自 getData 带回的 data/guide.json）时，「使用指南」一行显示「新」
   guideBadge() { let seen = ''; try { seen = wx.getStorageSync('sk-guide-seen') || ''; } catch (e) { } const l = getApp().guideLatest(); this.setData({ guideNew: !!l && l > seen }); },
-  onShow() { this.guideBadge(); Stats.stat('pv', 'my'); wx.setNavigationBarTitle({ title: t('我的观影护照') }); this.openPassportFromFilm(); this.build(); this.buildPassport(); this.ppJump(); this.buildSync();C.flush(); if (!this.offS) this.offS = SY.onStatus(() => this.buildSync()); if (SY.stale()) SY.quiet(); },
+  onShow() { TB.select(this, 3); this.guideBadge(); Stats.stat('pv', 'my'); wx.setNavigationBarTitle({ title: t('我的观影护照') }); this.openPassportFromFilm(); this.build(); this.buildPassport(); this.ppJump(); this.buildSync();C.flush(); if (!this.offS) this.offS = SY.onStatus(() => this.buildSync()); if (SY.stale()) SY.quiet(); },
   onHide() { this.cuReset(); this.offS && this.offS(); this.offS = null; },
   toggleCollection() {
     this.cuReset();

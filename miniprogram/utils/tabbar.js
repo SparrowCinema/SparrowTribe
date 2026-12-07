@@ -12,4 +12,12 @@ const watch = (page, keys) => {
     try { const tb = this.getTabBar && this.getTabBar(); if (tb) tb.setData({ hide: h }); } catch (e) { }
   };
 };
-module.exports = { watch };
+// 标签页 onShow 里调 TB.select(this, 序号)：把本页底栏直接、无动画地点亮到自己的标签（0 排片 1 专题 2 片目 3 我的）。
+// 微信官方自定义 tabBar 的做法；不要改回让底栏按 getCurrentPages() 猜，切页瞬间会猜成上一页。
+const select = (page, i) => {
+  try {
+    const tb = page.getTabBar && page.getTabBar();
+    if (tb && (tb.data.selected !== i || !tb.data.snap)) tb.setData({ selected: i, snap: true });
+  } catch (e) { }
+};
+module.exports = { watch, select };
