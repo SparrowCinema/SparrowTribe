@@ -29527,6 +29527,12 @@
     "看场次": "Showtimes",
     "看详情": "Details",
     "已想看": "In watchlist",
-    "趣味图谱": "Taste Map"
+    "趣味图谱": "Taste Map",
+    "已在护照": "In passport",
+    "一位影友": "A friend",
+    "默认匿名，可填昵称（不带护照真名）": "Anonymous by default (never uses passport name)",
+    "点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。": "Tap films you have seen (rate for precision); older titles are logged under their release year so they do not affect this year's recap.",
+    "已补记进观影护照 · 顺手打个星更准": "Backfilled to passport · rate for a tighter match",
+    "已补记进观影护照": "Backfilled to passport"
   }
 }

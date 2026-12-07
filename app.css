@@ -2152,7 +2152,8 @@ body .ticket-month-h{background:var(--glass);-webkit-backdrop-filter:blur(20px) 
 .tc-pill.me b{color:var(--accent)}
 .tc-delta{font-size:var(--t-xs);font-weight:700;padding:3px 8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);white-space:nowrap}
 .tc-qbtn,.tc-want-btn{font-size:var(--t-xs);padding:6px 10px;min-height:32px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;white-space:nowrap}
-.tc-qbtn.on,.tc-want-btn.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-weight:600}
+.tc-qbtn.on,.tc-want-btn.on,.tc-qbadge{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-weight:600}
+.tc-qbadge{font-size:var(--t-xs);padding:5px 10px;border-radius:var(--r-pill);white-space:nowrap}
 .tc-qscore{font-size:var(--t-xs);color:var(--muted);min-width:24px;text-align:center}
 .tc-go-btn{padding:6px 10px;min-height:32px;font-size:var(--t-xs)}
 .tc-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

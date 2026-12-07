@@ -1,10 +1,10 @@
-const U = require('../../../utils/util.js');
-const W = require('../../../utils/watched.js');
-const Want = require('../../../utils/want.js');
-const plan = require('../../../utils/plan.js');
-const TC = require('../../../utils/taste-compare.js');
-const I = require('../../../utils/i18n.js');
-const cfg = require('../../../utils/cfg.js');
+const U = require('../../utils/util.js');
+const W = require('../../utils/watched.js');
+const Want = require('../../utils/want.js');
+const plan = require('../../utils/plan.js');
+const TC = require('../../utils/taste-compare.js');
+const I = require('../../utils/i18n.js');
+const CFG = require('../../utils/cfg.js');
 const t = I.tr;
 const app = getApp();
 const NICK_KEY = 'sk-tc-nick';
@@ -20,23 +20,32 @@ Page({
     capNote: '',
     cmp: null,
     quickOpen: false,
-    scores: [2, 4, 6, 7, 8, 9, 10]
+    scores: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   },
 
   onLoad(q) {
-    this.setData({ i: I.dict(), ps: cfg.pageStyle ? cfg.pageStyle() : '' });
+    CFG.bind(this);
+    this.setData({ i: I.dict() });
     const raw = q && q.c ? decodeURIComponent(q.c) : '';
     let nick = '';
-    try { nick = wx.getStorageSync(NICK_KEY) || (W.holder && W.holder()) || ''; } catch (e) { }
+    try { nick = wx.getStorageSync(NICK_KEY) || ''; } catch (e) { }
     this._code = raw;
     this.setData({ nick, mode: raw ? 'compare' : 'self' });
     wx.setNavigationBarTitle({ title: t(raw ? '电影口味对比' : '和朋友比比电影口味') });
     this.render();
+    this._offData = app.onData(() => this.render());
     this._offW = W.onChange(() => this.render());
     this._offQ = Want.onChange(() => this.render());
   },
 
+  onShow() {
+    CFG.chrome();
+    this.render();
+  },
+
   onUnload() {
+    this.__cfgOff && this.__cfgOff();
+    this._offData && this._offData();
     this._offW && this._offW();
     this._offQ && this._offQ();
   },
@@ -81,7 +90,7 @@ Page({
 
     const mine = this._localProfile();
     const cmp = TC.compareProfiles(theirs, mine, { validFilm: id => !!idx.F[id] });
-    const friendName = theirs.n || t('朋友');
+    const friendName = theirs.n || t('一位影友');
     const wAll = W.all();
 
     const mapFilm = (id, extra) => {
@@ -92,7 +101,7 @@ Page({
         cn: f.cn,
         y: f.y || '',
         sub: [f.y, f.dir].filter(Boolean).join(' · '),
-        poster: U.posterUrl ? U.posterUrl(f, data) : (f.poster || '')
+        poster: U.thumb(f)
       }, extra || {});
     };
 
@@ -158,20 +167,18 @@ Page({
     this.setData({ quickOpen: !this.data.quickOpen });
   },
 
-  toggleWatch(e) {
+  markWatched(e) {
     const id = e.currentTarget.dataset.id;
     const data = app.globalData.data || { films: [], shows: [] };
     const idx = U.index(data);
-    if (!idx.F[id]) return;
+    const f = idx.F[id];
+    if (!f) return;
     const cur = W.get(id);
-    if (cur && cur.d) {
-      W.remove(id);
-      wx.showToast({ title: t('已移出观影护照'), icon: 'none' });
-    } else {
-      const g = W.guess(id, data, idx, plan.get());
-      W.set(id, { d: g.d, k: g.k, r: 0 });
-      wx.showToast({ title: t('已收入观影护照'), icon: 'none' });
-    }
+    if (cur && cur.d) return; // 已在护照的影片不在对比页直接移出，避免误删
+    const g = W.guess(id, data, idx, plan.get());
+    const d = TC.quickDate(f.y, g.d, !!g.k);
+    W.set(id, { d, k: g.k, r: 0 });
+    wx.showToast({ title: t('已补记进观影护照'), icon: 'none' });
   },
 
   setQuickRate(e) {
@@ -179,14 +186,16 @@ Page({
     const r = Number(e.currentTarget.dataset.r) || 0;
     const data = app.globalData.data || { films: [], shows: [] };
     const idx = U.index(data);
-    if (!idx.F[id]) return;
+    const f = idx.F[id];
+    if (!f) return;
     const cur = W.get(id);
     const nextR = cur && cur.r === r ? 0 : r;
     if (cur && cur.d) {
       W.set(id, Object.assign({}, cur, { r: nextR }));
     } else {
       const g = W.guess(id, data, idx, plan.get());
-      W.set(id, { d: g.d, k: g.k, r: nextR });
+      const d = TC.quickDate(f.y, g.d, !!g.k);
+      W.set(id, { d, k: g.k, r: nextR });
     }
   },
 
@@ -202,7 +211,7 @@ Page({
   },
 
   toSelf() {
-    wx.redirectTo({ url: '/packages/collect/taste-compare/taste-compare' });
+    wx.redirectTo({ url: '/pages/taste-compare/taste-compare' });
   },
 
   toFilms() {
@@ -210,12 +219,19 @@ Page({
   },
 
   onShareAppMessage() {
+    if (this._code) {
+      const friendName = (this.data.cmp && this.data.cmp.friendName) || t('一位影友');
+      return {
+        title: I.isEn() ? 'Compare film tastes with ' + friendName : '来测测你和 ' + friendName + ' 的电影口味契合度',
+        path: '/pages/taste-compare/taste-compare?c=' + encodeURIComponent(this._code)
+      };
+    }
     const prof = this._localProfile();
-    const code = this._code || (prof.w.length ? TC.encodeProfile(prof) : '');
-    const name = this.data.nick || t('我');
+    const code = prof.w.length ? TC.encodeProfile(prof) : '';
+    const name = this.data.nick || t('一位影友');
     return {
       title: I.isEn() ? 'Compare film tastes with ' + name : '来测测你和 ' + name + ' 的电影口味契合度',
-      path: code ? '/packages/collect/taste-compare/taste-compare?c=' + encodeURIComponent(code) : '/packages/collect/taste-compare/taste-compare'
+      path: code ? '/pages/taste-compare/taste-compare?c=' + encodeURIComponent(code) : '/pages/taste-compare/taste-compare'
     };
   }
 });

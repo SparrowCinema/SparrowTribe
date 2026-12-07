@@ -210,18 +210,23 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('[data-je-stamp]');
   if(st){
     const id=st.dataset.jeFilm, k=st.dataset.jeStamp, s=SH.find(x=>keyOf(x)===k);
+    addPostDismiss(k);
     if(F[id]){
       const iso=s?showIso(s):isoOf(new Date(now()));
       const cur=watched[id];
-      if(cur&&!cur.del&&cur.d&&window.SparrowGrowth){
-        const res=window.SparrowGrowth.putView(cur,-1,{d:iso,k:k,r:0,f:''});
-        if(res.rec)watched[id]=Object.assign(res.rec,{t:Date.now()});
-      }else{
-        watched[id]={d:iso,k:k,r:0,t:Date.now()};
+      const vs=cur&&!cur.del&&cur.d?(window.SparrowGrowth?window.SparrowGrowth.views(cur):[{d:cur.d,k:cur.k||''}]):[];
+      const already=vs.some(v=>v.k===k||v.d===iso);
+      if(!already){
+        if(cur&&!cur.del&&cur.d&&window.SparrowGrowth){
+          const res=window.SparrowGrowth.putView(cur,-1,{d:iso,k:k,r:0,f:''});
+          if(res.rec)watched[id]=Object.assign(res.rec,{t:Date.now()});
+        }else{
+          watched[id]={d:iso,k:k,r:0,t:Date.now()};
+        }
+        saveWatched();
+        toast(tr('已盖章 · 顺手打个星，或看看今天的典藏票根'));
+        if(typeof safeNudge==='function')safeNudge();
       }
-      saveWatched();
-      toast(tr('已盖章 · 顺手打个星，或看看今天的典藏票根'));
-      if(typeof safeNudge==='function')safeNudge();
       go('film-'+id);
     }
   }

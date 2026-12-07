@@ -69,9 +69,10 @@ Page({
     if (q && q.day) this.setData({ day: q.day });
     this.off1 = app.onData(() => this.build());
     this.off2 = plan.onChange(() => this.build());
+    this.off3 = W.onChange(() => this.build());
     this.build();
   },
-  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.stopTick(); },
+  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.stopTick(); },
   onHide() { this.stopTick(); },
   // 当前时间线：每 30 秒移动一次（跨天时整页重建）
   startTick() { this.stopTick(); this.timer = setInterval(() => this.tick(), 30000); },
@@ -279,14 +280,24 @@ Page({
   },
   jeStamp(e) {
     const { id, key, iso } = e.currentTarget.dataset;
-    const cur = W.get(id);
-    if (cur && cur.d) {
-      const res = Growth.putView(cur, -1, { d: iso || W.iso(new Date()), k: key || '', r: 0, f: '' });
-      if (res.rec) W.set(id, res.rec);
-    } else {
-      W.set(id, { d: iso || W.iso(new Date()), k: key || '', r: 0 });
+    let dis = []; try { dis = wx.getStorageSync(POST_DISMISS_KEY) || []; } catch (err) { }
+    if (key && !dis.includes(key)) {
+      dis = dis.concat([key]).slice(-30);
+      try { wx.setStorageSync(POST_DISMISS_KEY, dis); } catch (err) { }
     }
-    wx.showToast({ title: t('已盖章 · 顺手打个星'), icon: 'none' });
+    const day = iso || W.iso(new Date());
+    const cur = W.get(id);
+    const vs = cur && cur.d ? Growth.views(cur) : [];
+    const already = vs.some(v => (key && v.k === key) || v.d === day);
+    if (!already) {
+      if (cur && cur.d) {
+        const res = Growth.putView(cur, -1, { d: day, k: key || '', r: 0, f: '' });
+        if (res.rec) W.set(id, res.rec);
+      } else {
+        W.set(id, { d: day, k: key || '', r: 0 });
+      }
+      wx.showToast({ title: t('已盖章 · 顺手打个星'), icon: 'none' });
+    }
     this.build();
     wx.navigateTo({ url: '/pages/film/film?id=' + id });
   },

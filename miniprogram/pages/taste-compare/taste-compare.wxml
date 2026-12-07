@@ -1,5 +1,5 @@
 <page-meta page-style="{{ps}}" />
-<wxs src="../../../utils/l.wxs" module="L" />
+<wxs src="../../utils/l.wxs" module="L" />
 <view class="wrap tc-page">
   <block wx:if="{{mode === 'self'}}">
     <view class="tc-head">
@@ -19,7 +19,7 @@
       </view>
       <view class="tc-nick">
         <text class="tc-nick-l">{{L.t(i,'你的昵称')}}</text>
-        <input class="tc-nick-i" type="text" maxlength="16" value="{{nick}}" placeholder="{{L.t(i,'显示在对比页上的名字（选填）')}}" bindinput="onNick" />
+        <input class="tc-nick-i" type="text" maxlength="16" value="{{nick}}" placeholder="{{L.t(i,'默认匿名，可填昵称（不带护照真名）')}}" bindinput="onNick" />
       </view>
       <button class="tc-pri-btn" open-type="share" hover-class="hv">{{L.t(i,'转发给微信好友比一比')}}</button>
       <view class="tc-sec-btn" hover-class="hv" bindtap="copyWebLink">{{L.t(i,'复制网页对比链接')}}</view>
@@ -60,7 +60,7 @@
       <view class="tc-sh">
         <view class="tc-sh-c">
           <text class="tc-sh-t">{{cmp.needsQuick ? L.t(i,'10 秒极速勾片 · 立刻算出契合度') : L.t(i,'补勾几部 TA 看过的片')}}</text>
-          <text class="tc-sh-s">{{L.t(i,'点出你也看过的电影（顺手打个星更准），会自动收入你的本地观影护照。')}}</text>
+          <text class="tc-sh-s">{{L.t(i,'点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。')}}</text>
         </view>
         <view wx:if="{{!cmp.needsQuick}}" class="tc-tog" bindtap="toggleQuick">{{quickOpen ? L.t(i,'收起') : L.t(i,'展开')}}</view>
       </view>
@@ -71,7 +71,8 @@
               <image wx:if="{{item.poster}}" class="tc-th" src="{{item.poster}}" mode="aspectFill" />
               <view class="tc-fm"><text class="tc-fn">{{item.cn}}</text><text class="tc-fs">{{item.y}} · {{item.taTag}}</text></view>
             </view>
-            <view class="tc-qbtn {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleWatch">{{item.on ? '✓ ' + L.t(i,'看过') : '+ ' + L.t(i,'我也看过')}}</view>
+            <text wx:if="{{item.on}}" class="tc-qbadge">✓ {{L.t(i,'已在护照')}}</text>
+            <view wx:else class="tc-qbtn" data-id="{{item.id}}" bindtap="markWatched">+ {{L.t(i,'我也看过')}}</view>
           </view>
           <view wx:if="{{item.on}}" class="tc-qrates">
             <text class="tc-qrl">{{L.t(i,'我的评分')}}</text>

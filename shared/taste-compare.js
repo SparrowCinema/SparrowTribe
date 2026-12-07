@@ -8,8 +8,8 @@
   else root.SparrowTasteCompare = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  const MAX_WATCHED = 120;
-  const MAX_WANT = 40;
+  const MAX_WATCHED = 50;
+  const MAX_WANT = 15;
   const POST_WINDOW_MS = 4 * 3600 * 1000;
 
   function utf8Encode(str) {
@@ -90,7 +90,17 @@
   }
 
   function normNick(n) {
-    return String(n || '').trim().slice(0, 16);
+    return String(n || '').replace(/[\r\n]/g, ' ').trim().slice(0, 16);
+  }
+
+  // 补记观影日期：旧片按上映年份记为 YYYY-01-01，避免把几年前看过的老片算进今年观影结算；当年新片或有明确排片场次时沿用场次/今天
+  function quickDate(filmYear, fallbackIso, hasScreening) {
+    const fb = String(fallbackIso || '');
+    if (hasScreening && /^\d{4}-\d{2}-\d{2}$/.test(fb)) return fb;
+    const curY = Number(fb.slice(0, 4)) || new Date().getFullYear();
+    const fy = Number(String(filmYear || '').slice(0, 4));
+    if (Number.isFinite(fy) && fy >= 1895 && fy < curY) return fy + '-01-01';
+    return /^\d{4}-\d{2}-\d{2}$/.test(fb) ? fb : (curY + '-01-01');
   }
 
   // 把本地 watched / want 结构整理成待编码或待比对的标准化档案
@@ -147,37 +157,62 @@
     };
   }
 
+  // v2 紧凑文本格式：2\n<nick>\n<total>\n<id>[:r[:fun:bore]],...\n<want1>,<want2>...
+  // 去掉 JSON 引号与括号开销，50 部片链接控制在 ~1KB 左右，微信内不易截断且可出二维码
   function encodeProfile(profile) {
     const p = profile || {};
     const wList = (Array.isArray(p.w) ? p.w : []).slice(0, MAX_WATCHED);
-    const qList = [...new Set((Array.isArray(p.q) ? p.q : []).filter(x => typeof x === 'string' && x && x.length <= 80))].slice(0, MAX_WANT);
-    const wCompact = [];
+    const qList = [...new Set((Array.isArray(p.q) ? p.q : []).filter(x => typeof x === 'string' && x && x.length <= 80 && !/[\r\n,:]/.test(x)))].slice(0, MAX_WANT);
+    const wTokens = [];
     const seen = new Set();
     wList.forEach(item => {
-      if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 80 || seen.has(item.id)) return;
+      if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 80 || /[\r\n,:]/.test(item.id) || seen.has(item.id)) return;
       seen.add(item.id);
       const r = validRate(item.r);
       const fun = validTaste(item.fun);
       const bore = validTaste(item.bore);
-      if (fun >= 0 && bore >= 0) wCompact.push([item.id, r, fun, bore]);
-      else if (r > 0) wCompact.push([item.id, r]);
-      else wCompact.push([item.id]);
+      if (fun >= 0 && bore >= 0) wTokens.push(item.id + ':' + r + ':' + fun + ':' + bore);
+      else if (r > 0) wTokens.push(item.id + ':' + r);
+      else wTokens.push(item.id);
     });
-    const total = Math.max(wCompact.length, Number(p.t) || wCompact.length);
-    const payload = { v: 1, n: normNick(p.n), t: total, w: wCompact };
-    if (qList.length) payload.q = qList;
-    return b64uEncode(utf8Encode(JSON.stringify(payload)));
+    const total = Math.max(wTokens.length, Number(p.t) || wTokens.length);
+    const lines = ['2', normNick(p.n), String(total), wTokens.join(',')];
+    if (qList.length) lines.push(qList.join(','));
+    return b64uEncode(utf8Encode(lines.join('\n')));
   }
 
   function decodeProfile(str) {
     try {
       const bytes = b64uDecode(str);
       if (!bytes || !bytes.length) return null;
-      const d = JSON.parse(utf8Decode(bytes));
+      const text = utf8Decode(bytes);
+      if (text.startsWith('2\n')) {
+        const lines = text.split('\n');
+        const nick = normNick(lines[1]);
+        const rawW = (lines[3] || '').split(',').filter(Boolean);
+        const seen = new Set();
+        const w = [];
+        rawW.slice(0, MAX_WATCHED).forEach(tok => {
+          const parts = tok.split(':');
+          const id = parts[0];
+          if (!id || id.length > 80 || seen.has(id)) return;
+          seen.add(id);
+          const r = validRate(parts[1]);
+          const fun = validTaste(parts[2]);
+          const bore = validTaste(parts[3]);
+          const hasTaste = fun >= 0 && bore >= 0;
+          w.push({ id, r, fun: hasTaste ? fun : -1, bore: hasTaste ? bore : -1 });
+        });
+        const q = [...new Set((lines[4] || '').split(',').filter(id => id && id.length <= 80 && !seen.has(id)))].slice(0, MAX_WANT);
+        const t = Math.max(w.length, Number.isFinite(Number(lines[2])) ? Math.round(Number(lines[2])) : w.length);
+        return { n: nick, t, w, q };
+      }
+      // 兼容 v1 JSON 载荷
+      const d = JSON.parse(text);
       if (!d || d.v !== 1 || !Array.isArray(d.w)) return null;
       const seen = new Set();
       const w = [];
-      d.w.slice(0, MAX_WATCHED).forEach(row => {
+      d.w.slice(0, 120).forEach(row => {
         if (!Array.isArray(row) || typeof row[0] !== 'string' || !row[0] || row[0].length > 80) return;
         const id = row[0];
         if (seen.has(id)) return;
@@ -188,7 +223,7 @@
         const hasTaste = fun >= 0 && bore >= 0;
         w.push({ id, r, fun: hasTaste ? fun : -1, bore: hasTaste ? bore : -1 });
       });
-      const q = [...new Set((Array.isArray(d.q) ? d.q : []).filter(x => typeof x === 'string' && x && x.length <= 80 && !seen.has(x)))].slice(0, MAX_WANT);
+      const q = [...new Set((Array.isArray(d.q) ? d.q : []).filter(x => typeof x === 'string' && x && x.length <= 80 && !seen.has(x)))].slice(0, 40);
       const t = Math.max(w.length, Number.isFinite(Number(d.t)) ? Math.round(Number(d.t)) : w.length);
       return { n: normNick(d.n), t, w, q };
     } catch (e) {
@@ -408,6 +443,7 @@
     MAX_WATCHED,
     MAX_WANT,
     POST_WINDOW_MS,
+    quickDate,
     buildProfile,
     encodeProfile,
     decodeProfile,

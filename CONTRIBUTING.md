@@ -696,3 +696,13 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **长按识别**：购票码改走网站在线图（不再打进安装包）后，影片页 `image` 的 `show-menu-by-longpress` 在真机上认不出图里的小程序码（长按识别要先把图下载到本机，而小程序后台没有配置 `sparrowcinema.org` 为 downloadFile 合法域名）。现在 `miniprogram/utils/tkimg.js` 经 `getData` 云函数的 `{tk:'tickets/xxx.png'}` 动作取回图片（只允许网站 `tickets/` 下的 png / jpg，≤600KB，base64 返回），写进本机用户目录 `tk-<文件名>`，`image` 改用本地文件；本地文件保留 3 天，过期后先显示旧文件并在后台重取，取不到时仍用在线图。**`getData` 云函数需要重新部署**，小程序页面需上传新版本。
 - **点击跳转**：影片可写 `ticketShortLink`（目标小程序「··· → 复制链接」得到的 `#小程序://…`）或 `ticketAppId` + `ticketPath`，可选 `ticketJumpLabel`（按钮文字，默认「去购票」）；`tickets[]` 的条目和专题同名字段同样有效。专题可写 `filmTicketShortLink`：本专题影片自带的购票码没配跳转时都用它（院线新片的码都是麻雀映画小程序，2026-12-05 用户确认），影片自己配的优先。配了跳转时点购票码或下面的按钮直接 `wx.navigateToMiniProgram`，提示为「点击跳转购票 · 也可长按识别小程序码」；没配时点击放大（`previewImage`，预览里同样可以长按识别），微信码提示「长按识别小程序码购票 · 点击放大」，其他平台照旧「XX扫码购票」。网站不在微信里，购票卡片不变。
 - **专题页「购票直达」（2026-12-05）**：专题填了 `filmTicketShortLink`（目前是 2026、2027 院线新片）且未结束时，专题页多一个整行「购票直达」按钮（可用 `filmTicketJumpLabel` 改文字，`filmTicketApp` 改小程序名，默认「麻雀映画」）。小程序 `pages/programme` 的 `buyDirect` 直接 `wx.navigateToMiniProgram`，跳转失败（非用户取消）时复制短链并提示发到微信聊天里点开。网站打不开 `#小程序://` 短链：`js/programmes.js` 的 `buyDirectHTML` / `bdOpen` 弹层说明并提供「复制小程序链接」；专题另填 `filmTicketCode`（小程序码图片路径）时弹层里一并显示可扫码。不要给其他专题填 `filmTicketShortLink`，除非它们影片的购票码同样都是这一个小程序。网站英文版里要原样保留中文的文字用 `data-notr` 包住（`js/i18n.js` 跳过）。测试 `tools/check-buy-direct.js`（随 check-companion 运行）。
+
+## 电影口味对比与刚散场顺手盖章（2026-12-07，网站与小程序同步）
+
+- **共用逻辑**：`shared/taste-compare.js`（小程序副本 `miniprogram/utils/taste-compare.js` 由 `node tools/build-fallback.js` 复制，不要直接改小程序那份）。
+- **口味对比（`#taste-compare` / 小程序主包 `pages/taste-compare`）**：
+  - 零账号、纯本机比对。采用 v2 紧凑文本编码（兼容 v1 JSON），最多收入 50 部优先精选的看过片目（评分与趣味分优先、其次最近看过）和 15 部想看（必看优先），保留真实看过总数，不含私密笔记、票根座位与同步码；默认匿名，不自动带入护照持有人姓名。
+  - 新朋友或尚无交集时展开「10 秒极速勾片」，已看过的影片只展示「已在护照」状态、不在对比页提供一键移出（避免误删印章与评分）；新勾入的旧片按上映年份补记（`YYYY-01-01`），不污染当年观影结算。
+  - 小程序端放在主包 `pages/taste-compare` 以加快分享直达，接上 `CFG.bind`/`CFG.chrome` 深色模式与 `--fr`/`--r` 字号缩放，海报统一走 `U.thumb(f)`，且 `onShareAppMessage` 在对比页保持标题与分享数据归属一致。
+- **排片首页刚散场提醒**：`SparrowTasteCompare.recentEnded` 筛选个人排片中过去 4 小时内刚散场且尚未盖章、未忽略（`sparrow-post-dismiss-v1` / `sk-post-dismiss-v1`）的场次，点「盖章打分」幂等盖章并立即收起提示；小程序首页通过 `W.onChange` 实时刷新。
+- **验证脚本**：`node tools/check-taste-compare.js`。

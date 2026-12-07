@@ -6,7 +6,7 @@ let currentTasteCode = '';
 let tcQuickExpanded = false;
 
 function tcDefaultNick() {
-  try { return localStorage.getItem(TC_NICK_KEY) || holderName() || ''; } catch (e) { return holderName() || ''; }
+  try { return localStorage.getItem(TC_NICK_KEY) || ''; } catch (e) { return ''; }
 }
 
 function tcLocalProfile(nickOverride) {
@@ -57,8 +57,8 @@ function tcQuickRowHTML(item, friendLabel) {
       (on
         ? starInput('data-tc-rate="' + esc(item.id) + '"', r, tr('给这部电影打分')) +
           '<span class="tc-qscore mono">' + (r ? r : tr('打分')) + '</span>' +
-          '<button type="button" class="tc-qbtn on" data-tc-watch="' + esc(item.id) + '" aria-pressed="true">✓ ' + tr('看过') + '</button>'
-        : '<button type="button" class="tc-qbtn" data-tc-watch="' + esc(item.id) + '" aria-pressed="false">+ ' + tr('我也看过') + '</button>') +
+          '<span class="tc-qbadge">✓ ' + tr('已在护照') + '</span>'
+        : '<button type="button" class="tc-qbtn" data-tc-watch="' + esc(item.id) + '">+ ' + tr('我也看过') + '</button>') +
     '</div>' +
   '</li>';
 }
@@ -77,7 +77,7 @@ function tasteCompareSelfHTML() {
   const url = tcShareURL(code);
   const ratedN = prof.w.filter(x => x.r > 0).length;
   const canShare = !!navigator.share;
-  const qr = url.length <= 1400 ? qrSVG(url) : '';
+  const qr = url.length <= 1800 ? qrSVG(url) : '';
   const capNote = prof.t > SparrowTasteCompare.MAX_WATCHED
     ? '<p class="tc-cap-note">' + (LANG === 'en'
         ? 'You have ' + prof.t + ' watched films; the link carries your top ' + SparrowTasteCompare.MAX_WATCHED + ' rated & recent titles.'
@@ -94,7 +94,7 @@ function tasteCompareSelfHTML() {
         '<span><b>' + prof.q.length + '</b><small>' + tr('想看') + '</small></span>' +
       '</div>' +
       '<label class="tc-nick-row"><span>' + tr('你的昵称') + '</span>' +
-        '<input id="tc-nick" type="text" maxlength="16" value="' + esc(nick) + '" placeholder="' + esc(tr('显示在对比页上的名字（选填）')) + '"></label>' +
+        '<input id="tc-nick" type="text" maxlength="16" value="' + esc(nick) + '" placeholder="' + esc(tr('默认匿名，可填昵称（不带护照真名）')) + '"></label>' +
       '<div class="link-row"><input id="tc-url" readonly value="' + esc(url) + '" aria-label="' + esc(tr('口味对比链接')) + '">' +
         '<button type="button" class="primary-button" data-tc-action="copy">' + tr('复制链接') + '</button></div>' +
       (canShare ? '<button type="button" class="text-button share-sys" data-tc-action="share">' + tr('通过手机转发给朋友…') + '</button>' : '') +
@@ -122,7 +122,7 @@ function tasteComparePage(code) {
 
   const mine = tcLocalProfile();
   const cmp = SparrowTasteCompare.compareProfiles(theirs, mine, { validFilm: id => !!F[id] });
-  const friendName = theirs.n || tr('朋友');
+  const friendName = theirs.n || tr('一位影友');
   const vTitle = LANG === 'en' ? cmp.verdict.en : cmp.verdict.zh;
   const vSub = LANG === 'en' ? cmp.verdict.subEn : cmp.verdict.subZh;
   const scoreTxt = cmp.score == null ? '—' : cmp.score + '%';
@@ -157,9 +157,7 @@ function tasteComparePage(code) {
   const quickHTML = cmp.quickPickCandidates.length
     ? '<section class="tc-sec tc-quick' + (cmp.needsQuickPick ? ' highlight' : '') + '">' +
         '<div class="tc-sec-h"><div><h3>' + tr(cmp.needsQuickPick ? '10 秒极速勾片 · 立刻算出契合度' : '补勾几部 ' + friendName + ' 看过的片') + '</h3>' +
-        '<p>' + tr(cmp.needsQuickPick
-          ? '点出你也看过的电影（顺手打个星更准），会自动收入你的本地观影护照。'
-          : '有看过但还没盖章的片？点一下顺手补进护照，契合度会实时更新。') + '</p></div>' +
+        '<p>' + tr('点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。') + '</p></div>' +
         (!cmp.needsQuickPick ? '<button type="button" class="text-button" data-tc-action="toggle-quick">' + tr(showQuick ? '收起' : '展开') + '</button>' : '') +
         '</div>' +
         (showQuick ? '<ul class="tc-list">' + cmp.quickPickCandidates.map(x => tcQuickRowHTML(x, friendName)).join('') + '</ul>' : '') +
@@ -248,20 +246,16 @@ document.addEventListener('click', async e => {
   const wBtn = e.target.closest('[data-tc-watch]');
   if (wBtn) {
     const id = wBtn.dataset.tcWatch;
-    if (!F[id]) return;
+    const f = F[id];
+    if (!f) return;
     const rec = watched[id];
-    const on = !!(rec && !rec.del && rec.d);
-    if (on) {
-      watched[id] = { del: 1, t: Date.now() };
-      saveWatched();
-      toast(tr('已移出观影护照'));
-    } else {
-      const g = watchGuess(id);
-      watched[id] = { d: g.d, k: g.k, r: 0, t: Date.now() };
-      saveWatched();
-      toast(tr('已收入观影护照 · 顺手打个星更准'));
-      if (typeof safeNudge === 'function') safeNudge();
-    }
+    if (rec && !rec.del && rec.d) return; // 已在护照的影片不在对比页直接移出，避免误删
+    const g = watchGuess(id);
+    const d = SparrowTasteCompare.quickDate(f.y, g.d, !!g.k);
+    watched[id] = { d, k: g.k, r: 0, t: Date.now() };
+    saveWatched();
+    toast(tr('已补记进观影护照 · 顺手打个星更准'));
+    if (typeof safeNudge === 'function') safeNudge();
     const y = window.scrollY;
     tasteComparePage(currentTasteCode);
     window.scrollTo(0, y);
@@ -271,14 +265,16 @@ document.addEventListener('click', async e => {
   const rBtn = e.target.closest('[data-tc-rate]');
   if (rBtn) {
     const id = rBtn.dataset.tcRate, v = +rBtn.dataset.v;
-    if (!F[id] || !v) return;
+    const f = F[id];
+    if (!f || !v) return;
     const cur = watched[id];
     const nextR = cur && cur.r === v ? 0 : v;
     if (cur && !cur.del && cur.d) {
       watched[id] = Object.assign({}, cur, { r: nextR, t: Date.now() });
     } else {
       const g = watchGuess(id);
-      watched[id] = { d: g.d, k: g.k, r: nextR, t: Date.now() };
+      const d = SparrowTasteCompare.quickDate(f.y, g.d, !!g.k);
+      watched[id] = { d, k: g.k, r: nextR, t: Date.now() };
     }
     saveWatched();
     const y = window.scrollY;

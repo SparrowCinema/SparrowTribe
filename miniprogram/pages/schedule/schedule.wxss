@@ -207,13 +207,13 @@
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
 
 /* 刚散场提醒条 */
-.je-wrap{display:flex;flex-direction:column;gap:14rpx;margin-bottom:20rpx}
-.je-card{display:flex;align-items:center;justify-content:space-between;gap:16rpx;padding:18rpx 20rpx;border-radius:18rpx;background:var(--surface);border:1rpx solid var(--accent)}
-.je-copy{display:flex;align-items:center;gap:14rpx;min-width:0;flex:1}
-.je-pill{flex:0 0 auto;font-size:20rpx;font-weight:700;padding:4rpx 14rpx;border-radius:999rpx;background:var(--accent);color:#fffaf0}
-.je-txt{display:flex;flex-direction:column;min-width:0;gap:4rpx}
-.je-t{font-size:26rpx;font-weight:700;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.je-s{font-size:22rpx;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.je-acts{display:flex;align-items:center;gap:8rpx;flex:0 0 auto}
-.je-btn{font-size:24rpx;font-weight:600;padding:10rpx 22rpx;border-radius:999rpx;background:var(--accent);color:#fffaf0}
-.je-x{width:48rpx;height:48rpx;display:flex;align-items:center;justify-content:center;font-size:34rpx;color:var(--muted)}
+.je-wrap{display:flex;flex-direction:column;gap:calc(14 * var(--r));margin-bottom:calc(20 * var(--r))}
+.je-card{display:flex;align-items:center;justify-content:space-between;gap:calc(16 * var(--r));padding:calc(18 * var(--r)) calc(20 * var(--r));border-radius:calc(18 * var(--r));background:var(--surface);border:1rpx solid var(--accent)}
+.je-copy{display:flex;align-items:center;gap:calc(14 * var(--r));min-width:0;flex:1}
+.je-pill{flex:0 0 auto;font-size:calc(19 * var(--fr));font-weight:700;padding:calc(4 * var(--r)) calc(14 * var(--r));border-radius:999rpx;background:var(--accent);color:#fffaf0}
+.je-txt{display:flex;flex-direction:column;min-width:0;gap:calc(4 * var(--r))}
+.je-t{font-size:calc(23 * var(--fr));font-weight:700;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.je-s{font-size:calc(19.7 * var(--fr));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.je-acts{display:flex;align-items:center;gap:calc(8 * var(--r));flex:0 0 auto}
+.je-btn{font-size:calc(21 * var(--fr));font-weight:600;padding:calc(10 * var(--r)) calc(22 * var(--r));border-radius:999rpx;background:var(--accent);color:#fffaf0}
+.je-x{width:calc(48 * var(--r));height:calc(48 * var(--r));display:flex;align-items:center;justify-content:center;font-size:calc(30 * var(--fr));color:var(--muted)}
