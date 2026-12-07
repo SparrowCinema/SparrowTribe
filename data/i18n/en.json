@@ -1,5 +1,7 @@
 {
   "exact": {
+    "网页端液态玻璃升级": "Liquid glass on the web",
+    "网页玻璃控件": "Glass controls on the web",
     "继续显示": "Show more",
     "大片库分页": "Large catalogue pagination",
     "到了新城市自动更新定位": "Location updates automatically in a new city",
@@ -29533,6 +29535,8 @@
     "默认匿名，可填昵称（不带护照真名）": "Anonymous by default (never uses passport name)",
     "点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。": "Tap films you have seen (rate for precision); older titles are logged under their release year so they do not affect this year's recap.",
     "已补记进观影护照 · 顺手打个星更准": "Backfilled to passport · rate for a tighter match",
-    "已补记进观影护照": "Backfilled to passport"
+    "已补记进观影护照": "Backfilled to passport",
+    "网站的筛选、笔记与结算弹层采用厚玻璃，排片视图、护照、外观和海报墙等分段控件采用滑动玻璃透镜；支持降低透明度和减少动态效果。": "The website now uses denser frosted glass for filters, notes and recap panels, plus sliding glass lenses on schedule, passport, appearance and poster-wall switches. Reduce Transparency and Reduce Motion are respected where supported.",
+    "网页上的分段切换与弹层使用液态玻璃；在支持的浏览器中，开启系统的降低透明度或减少动态效果可降低这些视觉效果。": "The website uses liquid glass for segmented switches and panels. On supported browsers, the system’s Reduce Transparency and Reduce Motion settings reduce these effects."
   }
 }
