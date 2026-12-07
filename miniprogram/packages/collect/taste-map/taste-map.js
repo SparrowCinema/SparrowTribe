@@ -97,6 +97,7 @@ Page({
    },fail});
   }catch(e){fail();}});
  },
+ toTasteCompare(){wx.navigateTo({url:'/packages/share/taste-compare/taste-compare'});},
  makeReport(){if(this.busy)return;const data=app.globalData.data;if(!data)return;const TR=require('../utils/taste-report.js'),R=require('../../../utils/recap.js'),en=I.isEn(),a=TR.analyze(W.entries(data,U.index(data)),{en,T:I.tr,...this.scope(),community:id=>{const x=C.get(id);return x&&x.pairN>=3?{fun:x.pairFun,bore:x.pairBore}:null;}});if(!a.ok){wx.showToast({title:I.tr('至少给 3 部电影的有趣度和无聊度都打分后才能生成'),icon:'none'});return;}
   this.busy=true;wx.showLoading({title:I.tr('正在生成趣味图谱…'),mask:true});const fail=()=>{this.busy=false;wx.hideLoading();wx.showToast({title:I.tr('图片生成失败，请稍后再试'),icon:'none'});};
   wx.createSelectorQuery().in(this).select('#taste-canvas').fields({node:true,size:true}).exec(async res=>{try{const canvas=res&&res[0]&&res[0].node;if(!canvas)return fail();const load=src=>new Promise(r=>{const im=canvas.createImage();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});

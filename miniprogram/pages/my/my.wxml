@@ -121,7 +121,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
     </block>
   </block>
   </view>
-  <view class="my-library-links"><view data-mode="planned" bindtap="openLibrary">{{L.t(i,'已加入排片')}} ↗</view><view data-mode="watched" bindtap="openLibrary">{{L.t(i,'已看过')}} ↗</view><view data-mode="qa" bindtap="openLibrary">{{L.t(i,'主创映后场')}} ↗</view></view>
+  <view class="my-library-links"><view data-mode="planned" bindtap="openLibrary">{{L.t(i,'已加入排片')}} ↗</view><view data-mode="watched" bindtap="openLibrary">{{L.t(i,'已看过')}} ↗</view><view data-mode="qa" bindtap="openLibrary">{{L.t(i,'主创映后场')}} ↗</view><view bindtap="toTasteCompare">{{L.t(i,'口味对比')}} ↗</view></view>
   </view>
  </view>
  <view class="my-group">{{L.t(i,'我的电影')}} <text wx:if="{{!i.__en}}" class="mono">MY CINEMA</text></view>

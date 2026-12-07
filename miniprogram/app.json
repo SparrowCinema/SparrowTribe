@@ -26,6 +26,13 @@
         "archive/archive",
         "archive-detail/archive-detail"
       ]
+    },
+    {
+      "root": "packages/share",
+      "name": "share",
+      "pages": [
+        "taste-compare/taste-compare"
+      ]
     }
   ],
   "preloadRule": {
