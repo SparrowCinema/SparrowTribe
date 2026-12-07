@@ -77,7 +77,7 @@ try{
   // 开场线：色块顶边用本片深色加粗
   assert(/border-top:calc\(6 \* var\(--r\)\) solid \{\{item\.tone\.ink\}\}/.test(wxml),'mini-program start-time line');
   assert(/\.tt-b\.fc\{border-top:3px solid var\(--i\)\}/.test(fs.readFileSync(path.join(root,'app.css'),'utf8')),'web start-time line');
-  assert(/class="cap"[^\n]*class="dens"[^\n]*data-mode="std"[^\n]*data-mode="overview"/.test(wxml)&&!/tt-zoom/.test(wxml),'「标准 / 总览」 text toggle next to the date, no icon button');
+  assert(/class="cap"[^\n]*class="dens[ "][^\n]*data-mode="std"[^\n]*data-mode="overview"/.test(wxml)&&!/tt-zoom/.test(wxml),'「标准 / 总览」 text toggle next to the date, no icon button');
   assert(/scroll-left="\{\{ttLeft\}\}"/.test(wxml)&&/change:left="\{\{TS\.left\}\}"/.test(wxml),'scroll-view and header follow ttLeft');
   // ttsync.wxs：滚动时表头跟着平移，重建时归位
   const W={};vm.runInNewContext(fs.readFileSync(path.join(dir,'ttsync.wxs'),'utf8'),{module:{set exports(v){Object.assign(W,v);}}});

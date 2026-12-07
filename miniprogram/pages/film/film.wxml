@@ -91,7 +91,7 @@
       <view wx:if="{{!mine.seen && mine.want}}" class="mr-tier">
         <view class="mr-tier-row">
           <text class="mr-tier-k">{{L.t(i,'有多想看')}}</text>
-          <view class="mr-tier-seg">
+          <view class="mr-tier-seg glass-seg" style="--n:3;--k:{{mine.wantK}}"><view class="seg-lens tier t{{mine.wantTier}} {{mine.wantK<0?'off':''}}" aria-hidden="true" />
             <view wx:for="{{mine.wantTiers}}" wx:key="p" class="mr-tier-b t{{item.p}} {{item.on?'on':''}}" data-p="{{item.p}}" bindtap="setWantTier">{{item.label}}</view>
           </view>
         </view>

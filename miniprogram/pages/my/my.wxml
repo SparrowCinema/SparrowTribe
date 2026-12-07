@@ -6,7 +6,7 @@
   <text class="x">×</text>
   <image class="sq" src="{{dk ? '/images/brand/sparrow-tribe-sq-dark.png' : '/images/brand/sparrow-tribe-sq.png'}}" mode="aspectFit" />
   <view class="bb-sp" />
-  <view class="lang" hover-class="hv" bindtap="switchLang"><text class="{{en ? '' : 'on'}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
+  <view class="lang glass-seg" style="--n:2;--k:{{en?1:0}}" hover-class="hv" bindtap="switchLang"><view class="seg-lens" aria-hidden="true" /><text class="{{en ? '' : 'on'}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
   <view class="tag" bindtap="tapHostBadge"><text>{{L.t(i,'观影')}}\n{{L.t(i,'护照')}}</text></view>
 </view>
 <view class="wrap">
@@ -19,7 +19,7 @@
     <view class="k mono">YOUR LIFE IN CINEMA</view>
     <view class="h1 fp-h1">{{L.t(i,'我的观影护照')}}</view>
     <view class="sub">{{L.t(i,'把每一次银幕相遇，收进自己的电影档案。')}}</view>
-  <view class="fp-tabs"><view class="fp-tab {{ppTab!=='growth'?'on':''}}" data-t="stamps" bindtap="ppTabSw">{{i.__en?'Stamps':'签章'}}</view><view class="fp-tab {{ppTab==='growth'?'on':''}}" data-t="growth" bindtap="ppTabSw">{{i.__en?'Growth':'成长'}}</view></view>
+  <view class="fp-tabs glass-seg" style="--n:2;--k:{{ppTab==='growth'?1:0}}"><view class="seg-lens" aria-hidden="true" /><view class="fp-tab {{ppTab!=='growth'?'on':''}}" data-t="stamps" bindtap="ppTabSw">{{i.__en?'Stamps':'签章'}}</view><view class="fp-tab {{ppTab==='growth'?'on':''}}" data-t="growth" bindtap="ppTabSw">{{i.__en?'Growth':'成长'}}</view></view>
   <view wx:if="{{ppTab==='growth'}}" class="gw">
     <view class="gh">
       <text class="gh-k mono">{{L.t(i,'我的影迷等级')}}</text>
@@ -181,7 +181,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
  <view wx:if="{{sy.on}}" class="care-danger" bindtap="clearCloudProfile">{{L.t(i,'清空云端内容并断开同步')}}</view>
   </view>
   <view class="me-row" bindtap="toggleAppearance" hover-class="hv"><image class="me-ic" src="/images/menu/theme.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'外观')}}</text><text class="me-s">{{tpref==='light'?L.t(i,'浅色'):tpref==='dark'?L.t(i,'暗色'):L.t(i,'跟随系统')}}</text></view><text class="me-go">{{appearanceOpen?'⌄':'›'}}</text></view>
-  <view wx:if="{{appearanceOpen}}" class="appearance-body"><text class="me-s">{{L.t(i,'自动跟随手机或电脑，也可固定浅色、暗色')}}</text><view class="th-seg"><view class="th-o {{tpref==='auto'?'on':''}}" data-p="auto" bindtap="setTheme">{{L.t(i,'跟随系统')}}</view><view class="th-o {{tpref==='light'?'on':''}}" data-p="light" bindtap="setTheme">{{L.t(i,'浅色')}}</view><view class="th-o {{tpref==='dark'?'on':''}}" data-p="dark" bindtap="setTheme">{{L.t(i,'暗色')}}</view></view></view>
+  <view wx:if="{{appearanceOpen}}" class="appearance-body"><text class="me-s">{{L.t(i,'自动跟随手机或电脑，也可固定浅色、暗色')}}</text><view class="th-seg glass-seg" style="--n:3;--k:{{tpref==='light'?1:(tpref==='dark'?2:0)}}"><view class="seg-lens" aria-hidden="true" /><view class="th-o {{tpref==='auto'?'on':''}}" data-p="auto" bindtap="setTheme">{{L.t(i,'跟随系统')}}</view><view class="th-o {{tpref==='light'?'on':''}}" data-p="light" bindtap="setTheme">{{L.t(i,'浅色')}}</view><view class="th-o {{tpref==='dark'?'on':''}}" data-p="dark" bindtap="setTheme">{{L.t(i,'暗色')}}</view></view></view>
   <view class="me-row" hover-class="hv" bindtap="openGuide"><image class="me-ic" src="/images/menu/guide.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'观影护照使用指南')}}<text wx:if="{{guideNew}}" class="me-new">{{L.t(i,'新')}}</text></text><text class="me-s">{{L.t(i,'排片、护照、典藏票根、同步，一页看懂')}}</text></view><text class="me-go">›</text></view>
   <view class="me-row" hover-class="hv" bindtap="toggleFb"><image class="me-ic" src="/images/menu/feedback.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'影展合作&反馈与纠错')}}</text><text class="me-s">{{L.t(i,'影展合作 · 排片问题与使用建议')}}</text></view><text class="me-go {{fbOpen?'on':''}}">›</text></view>
   <view wx:if="{{fbOpen}}" class="me-body fb">

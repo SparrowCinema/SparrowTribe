@@ -6,7 +6,7 @@
   <text class="x">×</text>
   <image class="sq" src="{{dk ? '/images/brand/sparrow-tribe-sq-dark.png' : '/images/brand/sparrow-tribe-sq.png'}}" mode="aspectFit" />
   <view class="bb-sp" />
-  <view class="lang" hover-class="hv" bindtap="switchLang"><text class="{{en ? '' : 'on'}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
+  <view class="lang glass-seg" style="--n:2;--k:{{en?1:0}}" hover-class="hv" bindtap="switchLang"><view class="seg-lens" aria-hidden="true" /><text class="{{en ? '' : 'on'}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
   <view class="tag"><text>{{L.t(i,'观影')}}\n{{L.t(i,'护照')}}</text></view>
 </view>
 
@@ -60,7 +60,7 @@
 
   <view class="sched-tools">
     <view class="mine-only"><view class="mine-chip {{onlyMine?'on':''}}" hover-class="hv" bindtap="toggleMine"><view class="mc-i"><text>✓</text></view><text class="mc-t">{{L.t(i,'只看我的排片')}}</text><text class="mc-n mono">{{mineN}}</text></view><view class="mine-chip geo-chip {{geoOn?'on':''}}" hover-class="hv" bindtap="locate"><text class="geo-pin">⌖</text><text class="mc-t">{{geoText}}</text></view></view>
-    <view class="view-switch"><view class="{{view==='gantt'?'on':''}}" data-view="gantt" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'时间轴')}}"><view class="grid-icon"><view/><view/><view/><view/></view></view><view class="{{view==='list'?'on':''}}" data-view="list" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'清单')}}"><view class="list-icon"><view/><view/><view/></view></view></view>
+    <view class="view-switch glass-seg" style="--n:2;--k:{{view==='list'?1:0}}"><view class="seg-lens" aria-hidden="true" /><view class="{{view==='gantt'?'on':''}}" data-view="gantt" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'时间轴')}}"><view class="grid-icon"><view/><view/><view/><view/></view></view><view class="{{view==='list'?'on':''}}" data-view="list" bindtap="setView" aria-role="button" aria-label="{{L.t(i,'清单')}}"><view class="list-icon"><view/><view/><view/></view></view></view>
   </view>
   <view wx:if="{{restN || hideRestricted || accN || onlyAccess}}" class="ctx-strip">
     <view wx:if="{{restN || hideRestricted}}" class="ctx-chip {{hideRestricted?'on':''}}" bindtap="toggleRestricted"><text>{{L.t(i,'仅看公众场')}}</text><text class="ctx-n mono">{{restN}}</text></view>
@@ -83,7 +83,7 @@
       </view>
     </scroll-view>
 
-    <view class="cap"><text class="ct">{{dayTitle}}</text><text class="cs">{{L.n(i,dayList.length,'sc')}} · {{L.n(i,hallCount,'h')}}</text><view wx:if="{{view==='gantt'}}" class="dens"><view class="{{dense?'':'on'}}" data-mode="std" bindtap="setDense" aria-role="button">{{L.t(i,'标准')}}</view><view class="{{dense?'on':''}}" data-mode="overview" bindtap="setDense" aria-role="button">{{L.t(i,'总览')}}</view></view></view>
+    <view class="cap"><text class="ct">{{dayTitle}}</text><text class="cs">{{L.n(i,dayList.length,'sc')}} · {{L.n(i,hallCount,'h')}}</text><view wx:if="{{view==='gantt'}}" class="dens glass-seg" style="--n:2;--k:{{dense?1:0}}"><view class="seg-lens" aria-hidden="true" /><view class="{{dense?'':'on'}}" data-mode="std" bindtap="setDense" aria-role="button">{{L.t(i,'标准')}}</view><view class="{{dense?'on':''}}" data-mode="overview" bindtap="setDense" aria-role="button">{{L.t(i,'总览')}}</view></view></view>
     <view class="legend"><text>{{view==='gantt'&&dense ? L.t(i,'总览 · 色块只显示开场时间与片名，点色块看详情或加入排片') : L.t(i,'每部影片一种颜色 · 色块标注版本、对白语言与字幕')}}</text></view>
 
     <!-- 单日时刻表：纵轴时间，横向影厅 -->
