@@ -1,0 +1,2775 @@
+{
+  "programme": "psiff-2027",
+  "checked": "2026-12-08",
+  "scope": "148部本专题影片及34部跨专题共享影片；不计3个非影片论坛/对谈节目。",
+  "method": "以原文/英文名、导演、年份及可验证IMDb编号匹配，优先豆瓣电影节提名/获奖页、豆瓣片单中的电影条目主标题。豆瓣条目无法直接读取时保留来源分类；国内正规影展或可交叉验证中文资料是次级证据；未确认不强行更名、不猜测豆瓣ID。共享影片改统一主标题，保留既有ID，原影展译名记录于previousTitle。",
+  "counts": {
+    "total": 182,
+    "matched": 98,
+    "renamed": 60,
+    "newDoubanLinks": 45,
+    "pending": 84,
+    "byStatus": {
+      "pending": 84,
+      "domestic-reference": 7,
+      "douban-list": 79,
+      "douban-cross-reference": 6,
+      "domestic-official": 3,
+      "existing-douban-metadata": 3
+    }
+  },
+  "records": [
+    {
+      "id": "ps27-001",
+      "sourceProgramme": "psiff-2027",
+      "original": "111 - Echoes From Halifax",
+      "english": "111 - Echoes From Halifax",
+      "director": "Mauro Mueller",
+      "year": 2026,
+      "imdb": "tt33480983",
+      "previousTitle": "111号航班：哈利法克斯的回响",
+      "title": "111号航班：哈利法克斯的回响",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-002",
+      "sourceProgramme": "psiff-2027",
+      "original": "5 Minutos Mas",
+      "english": "5 More Minutes",
+      "director": "Javier Ruiz Caldera",
+      "year": 2026,
+      "imdb": "tt38632412",
+      "previousTitle": "再多五分钟",
+      "title": "再多五分钟",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/再多五分钟/67545803"
+      ]
+    },
+    {
+      "id": "ps27-003",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Accompanist",
+      "english": "The Accompanist",
+      "director": "Zach Woods",
+      "year": 2026,
+      "imdb": "tt33335295",
+      "previousTitle": "伴奏者",
+      "title": "伴奏者",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-004",
+      "sourceProgramme": "psiff-2027",
+      "original": "Adam’S Apple",
+      "english": "Adam’S Apple",
+      "director": "Amy Jenkins",
+      "year": 2026,
+      "imdb": "tt28718613",
+      "previousTitle": "亚当的苹果",
+      "title": "亚当的苹果",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-005",
+      "sourceProgramme": "psiff-2027",
+      "original": "Arkipelag",
+      "english": "Adult Supervision",
+      "director": "Alex Schulman",
+      "year": 2026,
+      "imdb": "tt36462731",
+      "previousTitle": "成人监护",
+      "title": "成人监护",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-006",
+      "sourceProgramme": "psiff-2027",
+      "original": "Lieblingsmenschen",
+      "english": "Agnes & Amir",
+      "director": "Helena Hufnagel",
+      "year": 2026,
+      "imdb": "tt43598591",
+      "previousTitle": "艾格尼丝与阿米尔",
+      "title": "艾格尼丝与阿米尔",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-007",
+      "sourceProgramme": "psiff-2027",
+      "original": "Soudain",
+      "english": "All of a Sudden",
+      "director": "Ryusuke Hamaguchi",
+      "year": 2026,
+      "imdb": "tt36834996",
+      "previousTitle": "突然之间",
+      "title": "突如其来",
+      "status": "douban-list",
+      "douban": "37342630",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-008",
+      "sourceProgramme": "psiff-2027",
+      "original": "All the Music in the World",
+      "english": "All the Music in the World",
+      "director": "Joseph Levy",
+      "year": 2026,
+      "imdb": "tt38779483",
+      "previousTitle": "世间所有音乐",
+      "title": "世间所有音乐",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-009",
+      "sourceProgramme": "psiff-2027",
+      "original": "Amazing Live Sea Monkeys",
+      "english": "Amazing Live Sea Monkeys",
+      "director": "Mark Becker, Aaron Schock",
+      "year": 2026,
+      "imdb": "tt39368463",
+      "previousTitle": "神奇活海猴",
+      "title": "神奇活海猴",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-010",
+      "sourceProgramme": "psiff-2027",
+      "original": "Amazomania",
+      "english": "Amazomania",
+      "director": "Nathan Grossman",
+      "year": 2026,
+      "imdb": "tt39920935",
+      "previousTitle": "亚马逊狂热",
+      "title": "亚马逊狂热",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-011",
+      "sourceProgramme": "psiff-2027",
+      "original": "American Pachuco: The Legend of Luis Valdez",
+      "english": "American Pachuco: The Legend of Luis Valdez",
+      "director": "David Alvarado",
+      "year": 2026,
+      "imdb": "tt39150003",
+      "previousTitle": "美国帕丘科：路易斯·瓦尔德斯传奇",
+      "title": "美国帕丘科：路易斯·瓦尔德斯传奇",
+      "status": "douban-list",
+      "douban": "37923615",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-012",
+      "sourceProgramme": "psiff-2027",
+      "original": "Angela Allen: The Woman Who Saw Everything",
+      "english": "Angela Allen: The Woman Who Saw Everything",
+      "director": "David Thompson",
+      "year": 2026,
+      "imdb": "tt52966470",
+      "previousTitle": "安吉拉·艾伦：见证一切的女人",
+      "title": "安吉拉·艾伦：见证一切的女人",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-013",
+      "sourceProgramme": "psiff-2027",
+      "original": "Angh",
+      "english": "Angh",
+      "director": "Theja Rio",
+      "year": 2026,
+      "imdb": "tt36460247",
+      "previousTitle": "昂格",
+      "title": "昂",
+      "status": "douban-list",
+      "douban": "37308906",
+      "sources": [
+        "https://movie.douban.com/awards/tiff/51/nominees"
+      ]
+    },
+    {
+      "id": "ps27-014",
+      "sourceProgramme": "psiff-2027",
+      "original": "Anima",
+      "english": "Anima",
+      "director": "Brian Tetsuro Ivie",
+      "year": 2026,
+      "imdb": "tt35534428",
+      "previousTitle": "阿尼玛",
+      "title": "阿尼玛",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-015",
+      "sourceProgramme": "psiff-2027",
+      "original": "Antidiva: The Carole Pope Confessions",
+      "english": "Antidiva: The Carole Pope Confessions",
+      "director": "Michelle Mama",
+      "year": 2026,
+      "imdb": "tt33549474",
+      "previousTitle": "反天后：卡罗尔·波普自白",
+      "title": "反天后：卡罗尔·波普自白",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-016",
+      "sourceProgramme": "psiff-2027",
+      "original": "チルド",
+      "english": "Anymart",
+      "director": "Yusuke Iwasaki",
+      "year": 2026,
+      "imdb": "tt39382917",
+      "previousTitle": "随时便利店",
+      "title": "冷藏",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-017",
+      "sourceProgramme": "psiff-2027",
+      "original": "Árru",
+      "english": "Árru",
+      "director": "Elle Sofe Sara",
+      "year": 2026,
+      "imdb": "tt13975248",
+      "previousTitle": "阿鲁",
+      "title": "阿鲁",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-018",
+      "sourceProgramme": "psiff-2027",
+      "original": "Ceniza en la boca",
+      "english": "Ashes",
+      "director": "Diego Luna",
+      "year": 2026,
+      "imdb": "tt35717186",
+      "previousTitle": "灰烬",
+      "title": "口中余烬",
+      "status": "douban-list",
+      "douban": "37234852",
+      "sources": [
+        "https://www.douban.com/doulist/154546194/"
+      ]
+    },
+    {
+      "id": "ps27-019",
+      "sourceProgramme": "psiff-2027",
+      "original": "암살자(들)",
+      "english": "The Assassin(S)",
+      "director": "Hur Jin-ho",
+      "year": 2026,
+      "imdb": "tt38708063",
+      "previousTitle": "暗杀者们",
+      "title": "暗杀者们",
+      "status": "douban-list",
+      "douban": "36733255",
+      "sources": [
+        "https://movie.douban.com/awards/tiff/51/nominees"
+      ]
+    },
+    {
+      "id": "ps27-020",
+      "sourceProgramme": "psiff-2027",
+      "original": "De Opdracht",
+      "english": "The Assignment",
+      "director": "Patrice Toye",
+      "year": 2026,
+      "imdb": "tt36303422",
+      "previousTitle": "任务",
+      "title": "任务",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-021",
+      "sourceProgramme": "psiff-2027",
+      "original": "Attack on Paradise",
+      "english": "Attack on Paradise",
+      "director": "Bob Colaers",
+      "year": 2026,
+      "imdb": "tt38573542",
+      "previousTitle": "突袭天堂",
+      "title": "突袭天堂",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-022",
+      "sourceProgramme": "psiff-2027",
+      "original": "Back in Black",
+      "english": "Back in Black",
+      "director": "Ron Murphy",
+      "year": 2026,
+      "imdb": "tt6367170",
+      "previousTitle": "黑衣归来",
+      "title": "黑衣归来",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-023",
+      "sourceProgramme": "psiff-2027",
+      "original": "Brave Cat",
+      "english": "Brave Cat",
+      "director": "Gabriel Osorio",
+      "year": 2026,
+      "imdb": "tt38772301",
+      "previousTitle": "勇敢的小猫",
+      "title": "勇敢的小猫",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-024",
+      "sourceProgramme": "psiff-2027",
+      "original": "Brian",
+      "english": "Brian",
+      "director": "Will Ropp",
+      "year": 2026,
+      "imdb": "tt34093882",
+      "previousTitle": "布莱恩",
+      "title": "布莱恩",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-025",
+      "sourceProgramme": "psiff-2027",
+      "original": "Burgundy",
+      "english": "Burgundy",
+      "director": "Michael Dweck, Gregory Kershaw",
+      "year": 2026,
+      "imdb": "tt43704294",
+      "previousTitle": "勃艮第",
+      "title": "勃艮第",
+      "status": "douban-list",
+      "douban": "38569866",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-026",
+      "sourceProgramme": "psiff-2027",
+      "original": "Carl Sagan: We Are Made of Star Stuff",
+      "english": "Carl Sagan: We Are Made of Star Stuff",
+      "director": "Nanette Burstein",
+      "year": 2026,
+      "imdb": "tt27371518",
+      "previousTitle": "卡尔·萨根：我们皆为星尘",
+      "title": "卡尔·萨根：我们皆为星尘",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-027",
+      "sourceProgramme": "psiff-2027",
+      "original": "Cheyenne",
+      "english": "Cheyenne",
+      "director": "Taimi Arvidson",
+      "year": 2026,
+      "imdb": "tt43747887",
+      "previousTitle": "夏延",
+      "title": "夏延",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-028",
+      "sourceProgramme": "psiff-2027",
+      "original": "Chica Checa",
+      "english": "Chica Checa",
+      "director": "Šimon Holý",
+      "year": 2026,
+      "imdb": "tt13665532",
+      "previousTitle": "捷克女孩",
+      "title": "捷克姑娘",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/捷克姑娘/65398277"
+      ]
+    },
+    {
+      "id": "ps27-029",
+      "sourceProgramme": "psiff-2027",
+      "original": "Citizen Osama",
+      "english": "Citizen Osama",
+      "director": "Ahmed Hassouna",
+      "year": 2026,
+      "imdb": "tt43704371",
+      "previousTitle": "公民奥萨马",
+      "title": "公民奥萨马",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-030",
+      "sourceProgramme": "psiff-2027",
+      "original": "Clarissa",
+      "english": "Clarissa",
+      "director": "Arie Esiri, Chuko Esiri",
+      "year": 2026,
+      "imdb": "tt33335610",
+      "previousTitle": "克拉丽莎",
+      "title": "克拉丽莎",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-031",
+      "sourceProgramme": "psiff-2027",
+      "original": "Coward",
+      "english": "Coward",
+      "director": "Lukas Dhont",
+      "year": 2026,
+      "imdb": "tt39328391",
+      "previousTitle": "懦夫",
+      "title": "懦夫",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-032",
+      "sourceProgramme": "psiff-2027",
+      "original": "Darlene Love: I Know Where I’Ve Been",
+      "english": "Darlene Love: I Know Where I’Ve Been",
+      "director": "Barry Avrich",
+      "year": 2026,
+      "imdb": "tt42387153",
+      "previousTitle": "达琳·洛夫：我知来时路",
+      "title": "我知来路",
+      "status": "douban-list",
+      "douban": "38452505",
+      "sources": [
+        "https://movie.douban.com/awards/tiff/51/nominees"
+      ]
+    },
+    {
+      "id": "ps27-033",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hijas del bosque",
+      "english": "Daughters of the Forest",
+      "director": "Otilia Portillo Padua",
+      "year": 2026,
+      "imdb": "tt30012780",
+      "previousTitle": "森林之女",
+      "title": "森林之女",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-034",
+      "sourceProgramme": "psiff-2027",
+      "original": "Dernsie: The Amazing Life of Bruce Dern",
+      "english": "Dernsie: The Amazing Life of Bruce Dern",
+      "director": "Mike Mendez",
+      "year": 2026,
+      "imdb": "tt42416280",
+      "previousTitle": "德恩西：布鲁斯·邓恩的非凡人生",
+      "title": "德恩西：布鲁斯·邓恩的非凡人生",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-035",
+      "sourceProgramme": "psiff-2027",
+      "original": "Drink: The Poisoning of America",
+      "english": "Drink: The Poisoning of America",
+      "director": "Frank Ponce, James Swanwick",
+      "year": 2026,
+      "imdb": "tt39400538",
+      "previousTitle": "饮鸩：毒害美国",
+      "title": "饮鸩：毒害美国",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-036",
+      "sourceProgramme": "psiff-2027",
+      "original": "Edward Said: Between Worlds",
+      "english": "Edward Said: Between Worlds",
+      "director": "Maiken Baird",
+      "year": 2026,
+      "imdb": "tt43677891",
+      "previousTitle": "爱德华·萨义德：在世界之间",
+      "title": "爱德华·萨义德：在世界之间",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-037",
+      "sourceProgramme": "psiff-2027",
+      "original": "Family Movie",
+      "english": "Family Movie",
+      "director": "Kevin Bacon",
+      "year": 2026,
+      "imdb": "tt34440913",
+      "previousTitle": "家庭电影",
+      "title": "家庭电影",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-038",
+      "sourceProgramme": "psiff-2027",
+      "original": "Du Fioul dans les artères",
+      "english": "Flesh and Fuel",
+      "director": "Pierre Le Gall",
+      "year": 2026,
+      "imdb": "tt35495082",
+      "previousTitle": "血肉与燃油",
+      "title": "血肉与燃油",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-039",
+      "sourceProgramme": "psiff-2027",
+      "original": "大濛",
+      "english": "A Foggy Tale",
+      "director": "Chen Yu-Hsun",
+      "year": 2025,
+      "imdb": "tt32080855",
+      "previousTitle": "大濛",
+      "title": "大濛",
+      "status": "douban-cross-reference",
+      "douban": "36680492",
+      "sources": [
+        "https://www.goldenhorse.org.tw/film/programme/films/detail/4241",
+        "https://mooviebox.c2v2.com/m/48435"
+      ]
+    },
+    {
+      "id": "ps27-040",
+      "sourceProgramme": "psiff-2027",
+      "original": "Frampton",
+      "english": "Frampton",
+      "director": "Rob Arthur",
+      "year": 2026,
+      "imdb": "tt32199321",
+      "previousTitle": "弗兰普顿",
+      "title": "弗兰普顿",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-041",
+      "sourceProgramme": "psiff-2027",
+      "original": "Frank & Louis",
+      "english": "Frank & Louis",
+      "director": "Petra Volpe",
+      "year": 2026,
+      "imdb": "tt20495188",
+      "previousTitle": "弗兰克与路易斯",
+      "title": "罪途有光",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/locarno/79/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-042",
+      "sourceProgramme": "psiff-2027",
+      "original": "Frank and Percy",
+      "english": "Frank and Percy",
+      "director": "Sean Mathias",
+      "year": 2026,
+      "imdb": "tt38886745",
+      "previousTitle": "弗兰克与珀西",
+      "title": "弗兰克与珀西",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/弗兰克与珀西/68259481"
+      ]
+    },
+    {
+      "id": "ps27-043",
+      "sourceProgramme": "psiff-2027",
+      "original": "غضب",
+      "english": "Furies",
+      "director": "Rami Kodeih",
+      "year": 2026,
+      "imdb": "tt36985382",
+      "previousTitle": "复仇女神",
+      "title": "复仇女神",
+      "status": "douban-list",
+      "douban": "37359305",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-044",
+      "sourceProgramme": "psiff-2027",
+      "original": "El jardín que soñamos",
+      "english": "The Garden We Dreamed",
+      "director": "Joaquín del Paso",
+      "year": 2026,
+      "imdb": "tt39367313",
+      "previousTitle": "梦想中的花园",
+      "title": "梦中花园",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.siff.com/content?aid=101260422110531816592107455123461669"
+      ]
+    },
+    {
+      "id": "ps27-045",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hyviä vuosia",
+      "english": "Good Times",
+      "director": "Pamela Tola",
+      "year": 2026,
+      "imdb": null,
+      "previousTitle": "好时光",
+      "title": "好时光",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-046",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Ground Beneath Our Feet",
+      "english": "The Ground Beneath Our Feet",
+      "director": "Yrsa Roca Fannberg",
+      "year": 2025,
+      "imdb": "tt20425286",
+      "previousTitle": "脚下大地",
+      "title": "我们脚下的大地",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/films/24/"
+      ]
+    },
+    {
+      "id": "ps27-047",
+      "sourceProgramme": "psiff-2027",
+      "original": "Markens grøde",
+      "english": "Growth of the Soil",
+      "director": "Hans Petter Moland",
+      "year": 2026,
+      "imdb": "tt5782552",
+      "previousTitle": "大地的成长",
+      "title": "生生之土",
+      "status": "douban-list",
+      "douban": "36741380",
+      "sources": [
+        "https://www.douban.com/doulist/164600765/"
+      ]
+    },
+    {
+      "id": "ps27-048",
+      "sourceProgramme": "psiff-2027",
+      "original": "Feito Pipa",
+      "english": "Gugu’S World",
+      "director": "Allan Deberton",
+      "year": 2026,
+      "imdb": "tt11826250",
+      "previousTitle": "古古的世界",
+      "title": "童梦如鸢",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-049",
+      "sourceProgramme": "psiff-2027",
+      "original": "გურია",
+      "english": "Guria",
+      "director": "Levan Koguashvili",
+      "year": 2026,
+      "imdb": "tt29550106",
+      "previousTitle": "古里亚",
+      "title": "榛子之乡",
+      "status": "douban-list",
+      "douban": "35814078",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-050",
+      "sourceProgramme": "psiff-2027",
+      "original": "Kartonnen Dozen",
+      "english": "Heartbreak for Beginners",
+      "director": "Bavo Defurne, Yves Verbraeken",
+      "year": 2027,
+      "imdb": "tt39391212",
+      "previousTitle": "初学者心碎指南",
+      "title": "初学者心碎指南",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-051",
+      "sourceProgramme": "psiff-2027",
+      "original": "أضعف خلقه",
+      "english": "His Weakest Creatures",
+      "director": "Omar Hilal",
+      "year": 2026,
+      "imdb": "tt38856723",
+      "previousTitle": "他最弱小的生灵",
+      "title": "他最弱小的生灵",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-052",
+      "sourceProgramme": "psiff-2027",
+      "original": "Κράτα με",
+      "english": "Hold Onto Me",
+      "director": "Myrsini Aristidou",
+      "year": 2025,
+      "imdb": "tt36840995",
+      "previousTitle": "抓紧我",
+      "title": "艾瑞斯的忧夏",
+      "status": "douban-list",
+      "douban": "37344293",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-053",
+      "sourceProgramme": "psiff-2027",
+      "original": "Che Dio perdona a tutti",
+      "english": "Holy Cannoli",
+      "director": "Pif",
+      "year": 2026,
+      "imdb": "tt38681843",
+      "previousTitle": "神圣卡诺里",
+      "title": "神圣卡诺里",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-054",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hombre Al Agua",
+      "english": "Hombre Al Agua",
+      "director": "Gael García Bernal",
+      "year": 2026,
+      "imdb": "tt39019415",
+      "previousTitle": "落水之人",
+      "title": "溺水者",
+      "status": "douban-list",
+      "douban": "38241303",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-055",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hot Water",
+      "english": "Hot Water",
+      "director": "Ramzi Bashour",
+      "year": 2026,
+      "imdb": "tt30833294",
+      "previousTitle": "热水",
+      "title": "战斧泉",
+      "status": "douban-list",
+      "douban": "36636816",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-056",
+      "sourceProgramme": "psiff-2027",
+      "original": "House of Criticism",
+      "english": "House of Criticism",
+      "director": "Alison Chernick",
+      "year": 2026,
+      "imdb": "tt42037771",
+      "previousTitle": "批评之家",
+      "title": "批评之家",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-057",
+      "sourceProgramme": "psiff-2027",
+      "original": "Skyrybos karo metu",
+      "english": "How to Divorce During the War",
+      "director": "Andrius Blaževičius",
+      "year": 2026,
+      "imdb": "tt29009930",
+      "previousTitle": "战时离婚指南",
+      "title": "战时离婚指南",
+      "status": "douban-list",
+      "douban": "36513585",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-058",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Hummingbird Paints Fragrant Songs",
+      "english": "The Hummingbird Paints Fragrant Songs",
+      "director": "Èlia Gasull Balada, Matteo Norzi",
+      "year": 2026,
+      "imdb": "tt39052657",
+      "previousTitle": "蜂鸟绘芬芳之歌",
+      "title": "蜂鸟绘芬芳之歌",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-059",
+      "sourceProgramme": "psiff-2027",
+      "original": "Ich ist ein Anderer",
+      "english": "I Is Another",
+      "director": "Felix Randau",
+      "year": 2026,
+      "imdb": "tt35871759",
+      "previousTitle": "我即他人",
+      "title": "我即他人",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/locarno/79/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-060",
+      "sourceProgramme": "psiff-2027",
+      "original": "Eu contez",
+      "english": "I Matter",
+      "director": "Alina Șerban",
+      "year": 2026,
+      "imdb": "tt29256288",
+      "previousTitle": "我亦重要",
+      "title": "吾有其重",
+      "status": "douban-list",
+      "douban": "35384241",
+      "sources": [
+        "https://movie.douban.com/awards/venice/83/nominees"
+      ]
+    },
+    {
+      "id": "ps27-061",
+      "sourceProgramme": "psiff-2027",
+      "original": "Succederà questa notte",
+      "english": "It Will Happen Tonight",
+      "director": "Nanni Moretti",
+      "year": 2026,
+      "imdb": "tt37341481",
+      "previousTitle": "今夜将会发生",
+      "title": "今晚将会发生",
+      "status": "douban-list",
+      "douban": "37292381",
+      "sources": [
+        "https://movie.douban.com/awards/venice/83/nominees"
+      ]
+    },
+    {
+      "id": "ps27-062",
+      "sourceProgramme": "psiff-2027",
+      "original": "Jaripeo",
+      "english": "Jaripeo",
+      "director": "Efraín Mojica, Rebecca Zweig",
+      "year": 2026,
+      "imdb": "tt38589440",
+      "previousTitle": "哈里佩奥",
+      "title": "牛仔们",
+      "status": "douban-list",
+      "douban": "36821240",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-063",
+      "sourceProgramme": "psiff-2027",
+      "original": "Jules et Jim",
+      "english": "Jules and Jim",
+      "director": "François Truffaut",
+      "year": 1962,
+      "imdb": "tt0055032",
+      "previousTitle": "祖与占",
+      "title": "祖与占",
+      "status": "douban-list",
+      "douban": "1292338",
+      "sources": [
+        "https://www.douban.com/doulist/164492885/"
+      ]
+    },
+    {
+      "id": "ps27-064",
+      "sourceProgramme": "psiff-2027",
+      "original": "La Bola Negra",
+      "english": "La Bola Negra",
+      "director": "Javier Ambrossi, Javier Calvo",
+      "year": 2026,
+      "imdb": "tt35511966",
+      "previousTitle": "黑球",
+      "title": "黑球",
+      "status": "douban-list",
+      "douban": "37215318",
+      "sources": [
+        "https://movie.douban.com/awards/tiff/51/nominees"
+      ]
+    },
+    {
+      "id": "ps27-065",
+      "sourceProgramme": "psiff-2027",
+      "original": "La Gradiva",
+      "english": "La Gradiva",
+      "director": "Marine Atlan",
+      "year": 2026,
+      "imdb": "tt36107185",
+      "previousTitle": "格拉迪瓦",
+      "title": "行走之人",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-066",
+      "sourceProgramme": "psiff-2027",
+      "original": "Lapland War",
+      "english": "Lapland War",
+      "director": "Aku Louhimies",
+      "year": 2026,
+      "imdb": "tt11947656",
+      "previousTitle": "拉普兰战争",
+      "title": "拉普兰战争",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-067",
+      "sourceProgramme": "psiff-2027",
+      "original": "Paradis",
+      "english": "The Last Resort",
+      "director": "Maria Sødahl",
+      "year": 2026,
+      "imdb": "tt27552049",
+      "previousTitle": "最后的度假地",
+      "title": "最后的度假地",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-068",
+      "sourceProgramme": "psiff-2027",
+      "original": "Le Faux Soir",
+      "english": "Le Faux Soir",
+      "director": "Michaël R. Roskam",
+      "year": 2026,
+      "imdb": "tt26758789",
+      "previousTitle": "假晚报",
+      "title": "假晚报",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-069",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Leader",
+      "english": "The Leader",
+      "director": "Michael J. Gallagher",
+      "year": 2026,
+      "imdb": "tt13751042",
+      "previousTitle": "教主",
+      "title": "教主",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-070",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Liberation",
+      "english": "The Liberation",
+      "director": "Guy Nattiv",
+      "year": 2026,
+      "imdb": "tt8613988",
+      "previousTitle": "解放",
+      "title": "解放",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-071",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Life and Deaths of Wilson Shedd",
+      "english": "The Life and Deaths of Wilson Shedd",
+      "director": "Tim Blake Nelson",
+      "year": 2026,
+      "imdb": "tt35308845",
+      "previousTitle": "威尔逊·谢德的生与死",
+      "title": "威尔逊·谢德的生与死",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-072",
+      "sourceProgramme": "psiff-2027",
+      "original": "Liz Here Now",
+      "english": "Liz Here Now",
+      "director": "Sterling Macer",
+      "year": 2026,
+      "imdb": "tt19507666",
+      "previousTitle": "此刻莉兹",
+      "title": "此刻莉兹",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-073",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Long Haul",
+      "english": "The Long Haul",
+      "director": "David N. Drake",
+      "year": 2026,
+      "imdb": "tt11429408",
+      "previousTitle": "长途跋涉",
+      "title": "长途跋涉",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-074",
+      "sourceProgramme": "psiff-2027",
+      "original": "A Long Winter",
+      "english": "A Long Winter",
+      "director": "Andrew Haigh",
+      "year": 2026,
+      "imdb": "tt38220998",
+      "previousTitle": "漫长寒冬",
+      "title": "长冬",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/长冬/69392329",
+        "https://neodb.social/movie/4NWV9Tm6iBv2mhJBiMSNye"
+      ]
+    },
+    {
+      "id": "ps27-075",
+      "sourceProgramme": "psiff-2027",
+      "original": "Los Lobos: Native Sons",
+      "english": "Los Lobos: Native Sons",
+      "director": "Doug Blush, Piero F. Giunti",
+      "year": 2026,
+      "imdb": "tt32139153",
+      "previousTitle": "狼群乐队：本土之子",
+      "title": "狼群乐队：本土之子",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-076",
+      "sourceProgramme": "psiff-2027",
+      "original": "Love - Love",
+      "english": "Love - Love",
+      "director": "Thomas Leisten Schneider",
+      "year": 2026,
+      "imdb": "tt39169187",
+      "previousTitle": "零比零",
+      "title": "零比零",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-077",
+      "sourceProgramme": "psiff-2027",
+      "original": "Alte Liebe",
+      "english": "Love, After All",
+      "director": "Andreas Dresen",
+      "year": 2026,
+      "imdb": "tt44112686",
+      "previousTitle": "终究是爱",
+      "title": "终究是爱",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-078",
+      "sourceProgramme": "psiff-2027",
+      "original": "Low Lies the Land",
+      "english": "Low Lies the Land",
+      "director": "Emanuele Gerosa",
+      "year": 2026,
+      "imdb": "tt43685571",
+      "previousTitle": "低伏的土地",
+      "title": "低伏的土地",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-079",
+      "sourceProgramme": "psiff-2027",
+      "original": "Le Triangle D’Or",
+      "english": "Madame",
+      "director": "Hélène Rosselet-Ruiz",
+      "year": 2026,
+      "imdb": "tt39462979",
+      "previousTitle": "夫人",
+      "title": "巴黎金三角",
+      "status": "douban-cross-reference",
+      "douban": "37089573",
+      "sources": [
+        "https://ddys.io/movie/le-triangle-dor"
+      ]
+    },
+    {
+      "id": "ps27-080",
+      "sourceProgramme": "psiff-2027",
+      "original": "Madfabulous",
+      "english": "Madfabulous",
+      "director": "Celyn Jones",
+      "year": 2026,
+      "imdb": "tt4931958",
+      "previousTitle": "狂放绝伦",
+      "title": "狂放绝伦",
+      "status": "pending",
+      "douban": null,
+      "sources": [],
+      "note": "存在多个中文译名，尚无足够证据确认豆瓣主标题，暂保留。"
+    },
+    {
+      "id": "ps27-081",
+      "sourceProgramme": "psiff-2027",
+      "original": "Margo's Got Money Troubles",
+      "english": "Margo's Got Money Troubles",
+      "director": "Dearbhla Walsh (episode 1)",
+      "year": 2026,
+      "imdb": "tt31140164",
+      "previousTitle": "玛戈的财务烦恼",
+      "title": "玛戈没钱了 第一季",
+      "status": "douban-list",
+      "douban": "36763417",
+      "sources": [
+        "https://www.douban.com/doulist/152802430/?playable=0&sort=time&start=100&sub_type="
+      ],
+      "note": "豆瓣条目是第一季，棕榈泉仅放映第一集及对谈；节目性质、场次和评分均不改变。"
+    },
+    {
+      "id": "ps27-082",
+      "sourceProgramme": "psiff-2027",
+      "original": "Marie Madeleine",
+      "english": "Marie Madeleine",
+      "director": "Gessica Généus",
+      "year": 2026,
+      "imdb": "tt42007280",
+      "previousTitle": "玛丽·玛德莲",
+      "title": "玛丽·玛德琳",
+      "status": "douban-list",
+      "douban": "37499745",
+      "sources": [
+        "https://www.douban.com/doulist/154546194/"
+      ]
+    },
+    {
+      "id": "ps27-083",
+      "sourceProgramme": "psiff-2027",
+      "original": "Maverick: The Epic Adventures of David Lean",
+      "english": "Maverick: The Epic Adventures of David Lean",
+      "director": "Barnaby Thompson",
+      "year": 2026,
+      "imdb": "tt35675151",
+      "previousTitle": "特立独行：大卫·里恩的史诗冒险",
+      "title": "独行者：大卫·里恩的史诗人生",
+      "status": "douban-list",
+      "douban": "37234228",
+      "sources": [
+        "https://www.douban.com/doulist/164018140/?sort=time&sub_type="
+      ]
+    },
+    {
+      "id": "ps27-084",
+      "sourceProgramme": "psiff-2027",
+      "original": "غذای نیمروز",
+      "english": "Midday Meal",
+      "director": "Majid Majidi",
+      "year": 2026,
+      "imdb": "tt46024727",
+      "previousTitle": "午间餐",
+      "title": "午间餐",
+      "status": "douban-list",
+      "douban": "37386979",
+      "sources": [
+        "https://movie.douban.com/awards/busan/31/nominees"
+      ]
+    },
+    {
+      "id": "ps27-085",
+      "sourceProgramme": "psiff-2027",
+      "original": "Минотавр",
+      "english": "Minotaur",
+      "director": "Andrey Zvyagintsev",
+      "year": 2026,
+      "imdb": "tt37118301",
+      "previousTitle": "弥诺陶洛斯",
+      "title": "米诺陶",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-086",
+      "sourceProgramme": "psiff-2027",
+      "original": "Mitani-The Mariage of Sushi",
+      "english": "Mitani-The Mariage of Sushi",
+      "director": "Ivan Kovac, Keita Ideno",
+      "year": 2026,
+      "imdb": "tt52966266",
+      "previousTitle": "三谷：寿司与美酒的联姻",
+      "title": "三谷：寿司与美酒的联姻",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-087",
+      "sourceProgramme": "psiff-2027",
+      "original": "Moonglow",
+      "english": "Moonglow",
+      "director": "Isabel Sandoval",
+      "year": 2026,
+      "imdb": "tt31722480",
+      "previousTitle": "月辉",
+      "title": "月光",
+      "status": "douban-list",
+      "douban": "36895628",
+      "sources": [
+        "https://movie.douban.com/awards/rotterdam/55/nominees"
+      ]
+    },
+    {
+      "id": "ps27-088",
+      "sourceProgramme": "psiff-2027",
+      "original": "Mouse",
+      "english": "Mouse",
+      "director": "Kelly O’Sullivan, Alex Thompson",
+      "year": 2026,
+      "imdb": "tt13652154",
+      "previousTitle": "小老鼠",
+      "title": "迷鼠",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-089",
+      "sourceProgramme": "psiff-2027",
+      "original": "Nina Roza",
+      "english": "Nina Roza",
+      "director": "Geneviève Dulude-De Celles",
+      "year": 2026,
+      "imdb": "tt29271639",
+      "previousTitle": "妮娜·罗莎",
+      "title": "尼娜与萝扎",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-090",
+      "sourceProgramme": "psiff-2027",
+      "original": "No Good Men",
+      "english": "No Good Men",
+      "director": "Shahrbanoo Sadat",
+      "year": 2026,
+      "imdb": "tt13868840",
+      "previousTitle": "没有好男人",
+      "title": "男人没有好东西",
+      "status": "douban-cross-reference",
+      "douban": "36948226",
+      "sources": [
+        "https://mooviebox.c2v2.com/m/23318",
+        "https://www.drys.top/movie/38905.html/"
+      ]
+    },
+    {
+      "id": "ps27-091",
+      "sourceProgramme": "psiff-2027",
+      "original": "بەهەشت نابینیت ئەگەر ژن بتکوژێت",
+      "english": "No Paradise If You Are Killed by a Woman",
+      "director": "Halkawt Mustafa",
+      "year": 2026,
+      "imdb": "tt43705006",
+      "previousTitle": "死于女人之手无天堂",
+      "title": "被女人杀死，便无天堂",
+      "status": "douban-list",
+      "douban": "37895384",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-092",
+      "sourceProgramme": "psiff-2027",
+      "original": "No Rest for the Wicked",
+      "english": "No Rest for the Wicked",
+      "director": "Kasper Kalle",
+      "year": 2026,
+      "imdb": "tt35669487",
+      "previousTitle": "恶人无眠",
+      "title": "恶未眠",
+      "status": "douban-cross-reference",
+      "douban": "36832881",
+      "sources": [
+        "https://xzyshd.com/item/e-wei-mian/"
+      ]
+    },
+    {
+      "id": "ps27-093",
+      "sourceProgramme": "psiff-2027",
+      "original": "Noor: cocinar pasados posibles",
+      "english": "Noor: Eating History",
+      "director": "Carlos Velasco, Kate Hu",
+      "year": 2026,
+      "imdb": "tt39019045",
+      "previousTitle": "努尔：品味历史",
+      "title": "努尔：品味历史",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-094",
+      "sourceProgramme": "psiff-2027",
+      "original": "Nuisance Bear",
+      "english": "Nuisance Bear",
+      "director": "Gabriela Osio Vanden, Jack Weisman",
+      "year": 2026,
+      "imdb": "tt39150922",
+      "previousTitle": "扰民的北极熊",
+      "title": "麻烦熊",
+      "status": "douban-list",
+      "douban": "37923681",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-095",
+      "sourceProgramme": "psiff-2027",
+      "original": "Velhos Bandidos",
+      "english": "Old Bandits",
+      "director": "Cláudio Torres",
+      "year": 2025,
+      "imdb": "tt34382332",
+      "previousTitle": "老牌大盗",
+      "title": "老牌大盗",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-096",
+      "sourceProgramme": "psiff-2027",
+      "original": "Die andere Seite",
+      "english": "The Other Side",
+      "director": "Mariko Minoguchi",
+      "year": 2026,
+      "imdb": "tt42373658",
+      "previousTitle": "另一边",
+      "title": "另一边",
+      "status": "pending",
+      "douban": null,
+      "sources": [],
+      "note": "同名《消失的裂痕》是不同导演的中国台湾剧集，排除误匹配；本片为 Mariko Minoguchi 的 Die andere Seite。"
+    },
+    {
+      "id": "ps27-097",
+      "sourceProgramme": "psiff-2027",
+      "original": "האהבות שלנו",
+      "english": "Our Loves",
+      "director": "Avi Nesher",
+      "year": 2026,
+      "imdb": "tt43099279",
+      "previousTitle": "我们的爱",
+      "title": "我们的爱",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-098",
+      "sourceProgramme": "psiff-2027",
+      "original": "Out of the Woods",
+      "english": "Out of the Woods",
+      "director": "Sal Bardo",
+      "year": 2026,
+      "imdb": "tt35284988",
+      "previousTitle": "走出迷林",
+      "title": "走出迷林",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-099",
+      "sourceProgramme": "psiff-2027",
+      "original": "Paradise",
+      "english": "Paradise",
+      "director": "Jérémy Comte",
+      "year": 2026,
+      "imdb": "tt43705006",
+      "previousTitle": "天堂",
+      "title": "天堂",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-100",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Pervert's Guide to Utopias",
+      "english": "The Pervert's Guide to Utopias",
+      "director": "Sophie Fiennes",
+      "year": 2026,
+      "imdb": "tt43696767",
+      "previousTitle": "变态者乌托邦指南",
+      "title": "变态者乌托邦指南",
+      "status": "douban-list",
+      "douban": "35400456",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-101",
+      "sourceProgramme": "psiff-2027",
+      "original": "Place to Be",
+      "english": "Place to Be",
+      "director": "Kornél Mundruczó",
+      "year": 2026,
+      "imdb": "tt36146079",
+      "previousTitle": "归属之地",
+      "title": "鸽之旅",
+      "status": "douban-list",
+      "douban": "37271012",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-102",
+      "sourceProgramme": "psiff-2027",
+      "original": "Presenting Dita von Teese",
+      "english": "Presenting Dita von Teese",
+      "director": "Tiffany Bartok",
+      "year": 2027,
+      "imdb": "tt11095610",
+      "previousTitle": "亮相：蒂塔·万提斯",
+      "title": "亮相：蒂塔·万提斯",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-103",
+      "sourceProgramme": "psiff-2027",
+      "original": "Pretenders",
+      "english": "Pretenders",
+      "director": "Joss Crowley",
+      "year": 2026,
+      "imdb": "tt43696895",
+      "previousTitle": "伪装者乐队",
+      "title": "伪装者乐队",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-104",
+      "sourceProgramme": "psiff-2027",
+      "original": "Rapinoe",
+      "english": "Rapinoe",
+      "director": "Rebeca Huntt",
+      "year": 2026,
+      "imdb": "tt43746605",
+      "previousTitle": "拉皮诺埃",
+      "title": "拉皮诺埃",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-105",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hangar Rojo",
+      "english": "The Red Hangar",
+      "director": "Juan Pablo Sallato",
+      "year": 2026,
+      "imdb": "tt37664358",
+      "previousTitle": "红色机库",
+      "title": "血色机库",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-106",
+      "sourceProgramme": "psiff-2027",
+      "original": "Rescue",
+      "english": "Rescue",
+      "director": "Sine Plambech",
+      "year": 2026,
+      "imdb": "tt43581573",
+      "previousTitle": "海上救援",
+      "title": "海上救援",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-107",
+      "sourceProgramme": "psiff-2027",
+      "original": "Robert Richardson: The White Devil",
+      "english": "Robert Richardson: The White Devil",
+      "director": "Jana Hojdová",
+      "year": 2026,
+      "imdb": "tt43329860",
+      "previousTitle": "罗伯特·理查森：白魔鬼",
+      "title": "罗伯特·理查森：白魔鬼",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-108",
+      "sourceProgramme": "psiff-2027",
+      "original": "Rose",
+      "english": "Rose",
+      "director": "Markus Schleinzer",
+      "year": 2026,
+      "imdb": "tt25399154",
+      "previousTitle": "罗丝",
+      "title": "罗斯",
+      "status": "douban-list",
+      "douban": "35322132",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-109",
+      "sourceProgramme": "psiff-2027",
+      "original": "गोंधळ",
+      "english": "Sacred Obsession",
+      "director": "Santosh Davakhar",
+      "year": 2025,
+      "imdb": "tt38651971",
+      "previousTitle": "神圣执念",
+      "title": "神圣执念",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-110",
+      "sourceProgramme": "psiff-2027",
+      "original": "木挽町のあだ討ち",
+      "english": "Samurai Vengeance",
+      "director": "Takashi Minamoto",
+      "year": 2026,
+      "imdb": "tt40224018",
+      "previousTitle": "木挽町的复仇",
+      "title": "木挽町复仇记",
+      "status": "douban-cross-reference",
+      "douban": "37516907",
+      "sources": [
+        "https://ddys.io/movie/revenge-in-kobikicho"
+      ]
+    },
+    {
+      "id": "ps27-111",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Secret Gospels, the Life & Work of Elaine Pagels",
+      "english": "The Secret Gospels, the Life & Work of Elaine Pagels",
+      "director": "Jenny Mackenzie",
+      "year": 2026,
+      "imdb": null,
+      "previousTitle": "隐秘福音：伊莱恩·佩格尔斯的人生与研究",
+      "title": "隐秘福音：伊莱恩·佩格尔斯的人生与研究",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-112",
+      "sourceProgramme": "psiff-2027",
+      "original": "Shaun the Sheep: The Beast of Mossy Bottom",
+      "english": "Shaun the Sheep: The Beast of Mossy Bottom",
+      "director": "Steve Cox, Matthew Walker",
+      "year": 2026,
+      "imdb": "tt36841161",
+      "previousTitle": "小羊肖恩：苔藓底的怪兽",
+      "title": "小羊肖恩3：怪兽来袭",
+      "status": "douban-list",
+      "douban": "37344902",
+      "sources": [
+        "https://www.douban.com/doulist/153443587/",
+        "https://bgm-api-anitabi.magiconch.com/subject/557818"
+      ]
+    },
+    {
+      "id": "ps27-113",
+      "sourceProgramme": "psiff-2027",
+      "original": "Die Reuk van Appels",
+      "english": "The Smell of Apples",
+      "director": "John Trengrove",
+      "year": 2026,
+      "imdb": "tt36594684",
+      "previousTitle": "苹果的气味",
+      "title": "苹果香",
+      "status": "douban-list",
+      "douban": "38399475",
+      "sources": [
+        "https://movie.douban.com/awards/tiff/51/nominees"
+      ]
+    },
+    {
+      "id": "ps27-114",
+      "sourceProgramme": "psiff-2027",
+      "original": "Sparks",
+      "english": "Sparks",
+      "director": "Fergus Campbell",
+      "year": 2026,
+      "imdb": "tt36136694",
+      "previousTitle": "斯帕克斯",
+      "title": "斯帕克斯",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-115",
+      "sourceProgramme": "psiff-2027",
+      "original": "Hộ Linh Tráng Sĩ: Bí Ẩn Mộ Vua Đinh",
+      "english": "Spirit Guardians: The Last Secret of the First Emperor",
+      "director": "Nguyễn Phan Quang Bình",
+      "year": 2026,
+      "imdb": "tt36966583",
+      "previousTitle": "护灵壮士：丁王陵之谜",
+      "title": "护灵壮士：丁王陵之谜",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-116",
+      "sourceProgramme": "psiff-2027",
+      "original": "Orava",
+      "english": "The Squirrel",
+      "director": "Markus Lehmusruusu",
+      "year": 2026,
+      "imdb": "tt34566800",
+      "previousTitle": "松鼠",
+      "title": "松鼠",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-117",
+      "sourceProgramme": "psiff-2027",
+      "original": "Steps",
+      "english": "Steps",
+      "director": "Alyce Tzue, John Ripa",
+      "year": 2026,
+      "imdb": "tt14413964",
+      "previousTitle": "继妹奇缘",
+      "title": "童话继姐妹",
+      "status": "douban-list",
+      "douban": "37383586",
+      "sources": [
+        "https://www.douban.com/doulist/162551726/?ck=None&collect=yes"
+      ]
+    },
+    {
+      "id": "ps27-118",
+      "sourceProgramme": "psiff-2027",
+      "original": "القِصَص",
+      "english": "The Stories",
+      "director": "Abu Bakr Shawky",
+      "year": 2025,
+      "imdb": "tt37679242",
+      "previousTitle": "故事",
+      "title": "故事",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-119",
+      "sourceProgramme": "psiff-2027",
+      "original": "La más dulce",
+      "english": "Strawberries",
+      "director": "Laïla Marrakchi",
+      "year": 2026,
+      "imdb": "tt36629723",
+      "previousTitle": "草莓",
+      "title": "苦甜之地",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "ps27-120",
+      "sourceProgramme": "psiff-2027",
+      "original": "Summer of Three",
+      "english": "Summer of Three",
+      "director": "Carlitos Ruiz-Ruiz",
+      "year": 2026,
+      "imdb": "tt34568344",
+      "previousTitle": "三人之夏",
+      "title": "三人之夏",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-121",
+      "sourceProgramme": "psiff-2027",
+      "original": "Sumo: Spirit Weighs Nothing",
+      "english": "Sumo: Spirit Weighs Nothing",
+      "director": "Erik Shirai",
+      "year": 2026,
+      "imdb": "tt43704156",
+      "previousTitle": "相扑：魂无轻重",
+      "title": "相扑：精神无量",
+      "status": "douban-list",
+      "douban": "38569757",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-122",
+      "sourceProgramme": "psiff-2027",
+      "original": "Radio bonheur",
+      "english": "Sunshine Radio",
+      "director": "Valéry Rosier",
+      "year": 2026,
+      "imdb": "tt38499355",
+      "previousTitle": "阳光电台",
+      "title": "阳光电台",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-123",
+      "sourceProgramme": "psiff-2027",
+      "original": "Tangles",
+      "english": "Tangles",
+      "director": "Leah Nelson",
+      "year": 2026,
+      "imdb": "tt22183852",
+      "previousTitle": "纠葛",
+      "title": "缠结：关于阿尔茨海默病、母亲和我的故事",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/缠结：关于阿尔茨海默病、母亲和我的故事/67785307"
+      ]
+    },
+    {
+      "id": "ps27-124",
+      "sourceProgramme": "psiff-2027",
+      "original": "עצמאות",
+      "english": "Tell Me Everything",
+      "director": "Moshe Rosenthal",
+      "year": 2026,
+      "imdb": "tt39149971",
+      "previousTitle": "告诉我一切",
+      "title": "告诉我一切",
+      "status": "douban-list",
+      "douban": "37924882",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-125",
+      "sourceProgramme": "psiff-2027",
+      "original": "Tenor: My Name Is Pati",
+      "english": "Tenor: My Name Is Pati",
+      "director": "Rebecca Tansley",
+      "year": 2026,
+      "imdb": "tt38598599",
+      "previousTitle": "男高音：我叫帕蒂",
+      "title": "男高音：我叫帕蒂",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-126",
+      "sourceProgramme": "psiff-2027",
+      "original": "Test",
+      "english": "Test",
+      "director": "Sam McConnell",
+      "year": 2026,
+      "imdb": "tt35432768",
+      "previousTitle": "试炼",
+      "title": "试炼",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-127",
+      "sourceProgramme": "psiff-2027",
+      "original": "Time Warp",
+      "english": "Time Warp",
+      "director": "Allison Berg",
+      "year": 2026,
+      "imdb": "tt42047992",
+      "previousTitle": "时空扭曲",
+      "title": "时空扭曲",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-128",
+      "sourceProgramme": "psiff-2027",
+      "original": "Planina",
+      "english": "To Hold a Mountain",
+      "director": "Biljana Tutorov, Petar Glomazić",
+      "year": 2026,
+      "imdb": "tt39150043",
+      "previousTitle": "守护大山",
+      "title": "持守此山",
+      "status": "douban-list",
+      "douban": "35335913",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "ps27-129",
+      "sourceProgramme": "psiff-2027",
+      "original": "Сліди",
+      "english": "Traces",
+      "director": "Alisa Kovalenko, Marysia Nikitiuk",
+      "year": 2026,
+      "imdb": "tt39368581",
+      "previousTitle": "痕迹",
+      "title": "痕迹",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-130",
+      "sourceProgramme": "psiff-2027",
+      "original": "Trash Mountain",
+      "english": "Trash Mountain",
+      "director": "Kris Rey",
+      "year": 2026,
+      "imdb": "tt34784974",
+      "previousTitle": "垃圾山",
+      "title": "垃圾山",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-131",
+      "sourceProgramme": "psiff-2027",
+      "original": "Une affaire turque",
+      "english": "A Turkish Case",
+      "director": "Hüseyin Aydin Gürsoy",
+      "year": 2026,
+      "imdb": "tt43338262",
+      "previousTitle": "土耳其案件",
+      "title": "土耳其案件",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-132",
+      "sourceProgramme": "psiff-2027",
+      "original": "Two Peas in a Pod",
+      "english": "Two Peas in a Pod",
+      "director": "Elite Zexer",
+      "year": 2026,
+      "imdb": "tt13868890",
+      "previousTitle": "如出一辙",
+      "title": "如出一辙",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-133",
+      "sourceProgramme": "psiff-2027",
+      "original": "Union Town",
+      "english": "Union Town",
+      "director": "Barbara Kopple",
+      "year": 2026,
+      "imdb": "tt40792103",
+      "previousTitle": "工会之城",
+      "title": "工会之城",
+      "status": "douban-list",
+      "douban": "38569638",
+      "sources": [
+        "https://www.douban.com/doulist/164516983/"
+      ]
+    },
+    {
+      "id": "ps27-134",
+      "sourceProgramme": "psiff-2027",
+      "original": "Vesna",
+      "english": "Vesna",
+      "director": "Rostislav Kirpičenko",
+      "year": 2026,
+      "imdb": "tt42007279",
+      "previousTitle": "维斯纳",
+      "title": "维斯纳",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-135",
+      "sourceProgramme": "psiff-2027",
+      "original": "Villeneuve : l'ascension d'une légende",
+      "english": "Villeneuve: The Rise of a Legend",
+      "director": "Yan Lanouette Turgeon",
+      "year": 2026,
+      "imdb": "tt27920880",
+      "previousTitle": "维伦纽夫：传奇崛起",
+      "title": "维伦纽夫：传奇崛起",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-136",
+      "sourceProgramme": "psiff-2027",
+      "original": "The Way We Move",
+      "english": "The Way We Move",
+      "director": "Vanessa Joo Dumont, Nicolas Davenel",
+      "year": 2026,
+      "imdb": "tt36059194",
+      "previousTitle": "律动之道",
+      "title": "律动之道",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-137",
+      "sourceProgramme": "psiff-2027",
+      "original": "Pět švestek",
+      "english": "What a Way to Go",
+      "director": "Jan Svěrák",
+      "year": 2026,
+      "imdb": "tt41126967",
+      "previousTitle": "如此谢幕",
+      "title": "如此谢幕",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-138",
+      "sourceProgramme": "psiff-2027",
+      "original": "Artakalan",
+      "english": "What Remains",
+      "director": "Yeşim Ustaoğlu",
+      "year": 2026,
+      "imdb": "tt38624847",
+      "previousTitle": "余留之物",
+      "title": "余存",
+      "status": "douban-list",
+      "douban": "38226570",
+      "sources": [
+        "https://www.douban.com/doulist/164600765/"
+      ]
+    },
+    {
+      "id": "ps27-139",
+      "sourceProgramme": "psiff-2027",
+      "original": "La Troisième Nuit",
+      "english": "When the Night Falls",
+      "director": "Daniel Auteuil",
+      "year": 2026,
+      "imdb": "tt35422726",
+      "previousTitle": "夜幕降临时",
+      "title": "夜幕降临",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/夜幕降临/67797639"
+      ]
+    },
+    {
+      "id": "ps27-140",
+      "sourceProgramme": "psiff-2027",
+      "original": "Ku flenë gjigantët",
+      "english": "Where Giants Sleep",
+      "director": "Arthur Michel",
+      "year": 2026,
+      "imdb": "tt46928195",
+      "previousTitle": "巨人沉睡之地",
+      "title": "巨人沉睡之地",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-141",
+      "sourceProgramme": "psiff-2027",
+      "original": "Where To?",
+      "english": "Where To?",
+      "director": "Assaf Machnes",
+      "year": 2026,
+      "imdb": "tt35253781",
+      "previousTitle": "去往何方？",
+      "title": "适彼何方",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-142",
+      "sourceProgramme": "psiff-2027",
+      "original": "Belo se pere na devetdeset",
+      "english": "Whites Wash at Ninety",
+      "director": "Marko Naberšnik",
+      "year": 2025,
+      "imdb": "tt23887364",
+      "previousTitle": "九十度漂白",
+      "title": "九十度漂白",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-143",
+      "sourceProgramme": "psiff-2027",
+      "original": "Dziki, dziki wschód",
+      "english": "Wild Wild East",
+      "director": "Jan Holoubek",
+      "year": 2026,
+      "imdb": "tt36315406",
+      "previousTitle": "狂野东方",
+      "title": "狂野东部",
+      "status": "domestic-reference",
+      "douban": null,
+      "sources": [
+        "https://bkso.baidu.com/item/狂野东部/69045485"
+      ]
+    },
+    {
+      "id": "ps27-144",
+      "sourceProgramme": "psiff-2027",
+      "original": "L’Affaire Marie-Claire",
+      "english": "Women on Trial",
+      "director": "Lauriane Escaffre, Yvo Muller",
+      "year": 2026,
+      "imdb": "tt35494574",
+      "previousTitle": "受审的女性",
+      "title": "受审的女性",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-145",
+      "sourceProgramme": "psiff-2027",
+      "original": "Άξιος",
+      "english": "Worthy",
+      "director": "Christos Georgiou",
+      "year": 2026,
+      "imdb": "tt42829148",
+      "previousTitle": "当之无愧",
+      "title": "当之无愧",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-146",
+      "sourceProgramme": "psiff-2027",
+      "original": "Sarı Zarflar",
+      "english": "Yellow Letters",
+      "director": "İlker Çatak",
+      "year": 2026,
+      "imdb": "tt32888226",
+      "previousTitle": "黄色信封",
+      "title": "告知信",
+      "status": "douban-list",
+      "douban": "35740374",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "ps27-147",
+      "sourceProgramme": "psiff-2027",
+      "original": "You’Ll Never Believe Who’S Dead",
+      "english": "You’Ll Never Believe Who’S Dead",
+      "director": "Dallan Shovlin",
+      "year": 2026,
+      "imdb": "tt37445738",
+      "previousTitle": "你绝对猜不到谁死了",
+      "title": "你绝对猜不到谁死了",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "ps27-148",
+      "sourceProgramme": "psiff-2027",
+      "original": "Youri",
+      "english": "Youri",
+      "director": "Sander Burger",
+      "year": 2026,
+      "imdb": "tt36217285",
+      "previousTitle": "尤里",
+      "title": "尤里",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "once-upon-a-time-in-the-middle-east",
+      "sourceProgramme": "cinema-2026",
+      "original": "Once Upon a Time in the Middle East",
+      "english": "Once Upon a Time in the Middle East",
+      "director": "Wen Muye",
+      "year": 2026,
+      "imdb": "tt34386754",
+      "previousTitle": "欢迎来龙餐馆",
+      "title": "欢迎来龙餐馆",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/"
+      ]
+    },
+    {
+      "id": "gr26-001",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Ben'imana",
+      "english": "Ben'imana",
+      "director": "Marie-Clémentine Dusabejambo",
+      "year": 2026,
+      "imdb": "tt38820979",
+      "previousTitle": "神之子",
+      "title": "神之子",
+      "status": "douban-list",
+      "douban": "36976760",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-009",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Iron Boy",
+      "english": "Iron Boy",
+      "director": "Louis Clichy",
+      "year": 2026,
+      "imdb": "tt36639956",
+      "previousTitle": "钢铁男孩",
+      "title": "钢铁男孩",
+      "status": "douban-list",
+      "douban": "36614615",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-015",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Fatherland",
+      "english": "Fatherland",
+      "director": "Paweł Pawlikowski",
+      "year": 2026,
+      "imdb": "tt37304295",
+      "previousTitle": "故土",
+      "title": "故土",
+      "status": "douban-list",
+      "douban": "37487816",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-025",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Everytime",
+      "english": "Everytime",
+      "director": "Sandra Wollner",
+      "year": 2026,
+      "imdb": "tt41592057",
+      "previousTitle": "每时每刻",
+      "title": "每时每刻",
+      "status": "douban-list",
+      "douban": "36159749",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-038",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "A Man of His Time",
+      "english": "A Man of His Time",
+      "director": "Emmanuel Marre",
+      "year": 2026,
+      "imdb": "tt41593304",
+      "previousTitle": "我们的救赎",
+      "title": "我们的救赎",
+      "status": "douban-list",
+      "douban": "36660162",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-057",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "The Meltdown",
+      "english": "The Meltdown",
+      "director": "Manuela Martelli",
+      "year": 2026,
+      "imdb": "tt39571626",
+      "previousTitle": "冰释雪融",
+      "title": "冰释雪融",
+      "status": "douban-list",
+      "douban": "36131687",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-064",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "We Are All Strangers",
+      "english": "We Are All Strangers",
+      "director": "Anthony Chen",
+      "year": 2026,
+      "imdb": "tt13848364",
+      "previousTitle": "我们不是陌生人",
+      "title": "我们不是陌生人",
+      "status": "douban-list",
+      "douban": "35328629",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "gr26-069",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Congo Boy",
+      "english": "Congo Boy",
+      "director": "Rafiki Fariala",
+      "year": 2026,
+      "imdb": "tt41592086",
+      "previousTitle": "刚果男孩",
+      "title": "刚果男孩",
+      "status": "douban-list",
+      "douban": "36903388",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gr26-074",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Tender Loving Care",
+      "english": "Tender Loving Care",
+      "director": "Mike Leigh",
+      "year": 2026,
+      "imdb": "tt35638092",
+      "previousTitle": "温柔以待",
+      "title": "温柔以待",
+      "status": "douban-list",
+      "douban": "37077011",
+      "sources": [
+        "https://www.douban.com/doulist/164600765/"
+      ]
+    },
+    {
+      "id": "gr26-075",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "Chronicles from the Siege",
+      "english": "Chronicles from the Siege",
+      "director": "Abdallah Al-Khatib",
+      "year": 2026,
+      "imdb": "tt34734549",
+      "previousTitle": "围城纪事",
+      "title": "围城纪事",
+      "status": "douban-list",
+      "douban": "37202681",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "gr26-076",
+      "sourceProgramme": "golden-rooster-2026",
+      "original": "All About Corinne",
+      "english": "All About Corinne",
+      "director": "Marc Fitoussi",
+      "year": 2026,
+      "imdb": "tt37799310",
+      "previousTitle": "杰出的无名氏",
+      "title": "杰出的无名氏",
+      "status": "douban-list",
+      "douban": "37354880",
+      "sources": [
+        "https://movie.douban.com/awards/locarno/79/nominees?k=a"
+      ]
+    },
+    {
+      "id": "shame-and-money",
+      "sourceProgramme": "german-film-2026",
+      "original": "Von Scham und Geld",
+      "english": "Shame and Money",
+      "director": "Visar Morina",
+      "year": 2026,
+      "imdb": "tt39140264",
+      "previousTitle": "羞耻与金钱",
+      "title": "羞耻与金钱",
+      "status": "douban-list",
+      "douban": "36948178",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "gh63-050",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Fjord",
+      "english": "Fjord",
+      "director": "Cristian MUNGIU",
+      "year": 2026,
+      "imdb": "tt35410859",
+      "previousTitle": "完美家庭风暴",
+      "title": "峡湾",
+      "status": "douban-list",
+      "douban": "37168181",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gh63-061",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "The Beloved",
+      "english": "The Beloved",
+      "director": "Rodrigo SOROGOYEN",
+      "year": 2026,
+      "imdb": "tt33451014",
+      "previousTitle": "爱的对峙",
+      "title": "所爱之人",
+      "status": "douban-cross-reference",
+      "douban": "37055925",
+      "sources": [
+        "https://www.douban.com/doulist/154546194/",
+        "https://bkso.baidu.com/item/《所爱之人》/67599081"
+      ]
+    },
+    {
+      "id": "gh63-068",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Rehearsals for a Revolution",
+      "english": "Rehearsals for a Revolution",
+      "director": "Pegah AHANGARANI",
+      "year": 2026,
+      "imdb": "tt41593500",
+      "previousTitle": "革命练习曲",
+      "title": "革命的预演",
+      "status": "douban-list",
+      "douban": "38415392",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gh63-071",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Wishful Thinking",
+      "english": "Wishful Thinking",
+      "director": "Graham PARKES",
+      "year": 2026,
+      "imdb": "tt37599264",
+      "previousTitle": "当恋爱显化时",
+      "title": "痴心妄想",
+      "status": "existing-douban-metadata",
+      "douban": "37438570",
+      "sources": [
+        "repo:data/programmes/golden-horse-2026.json#gh63-071"
+      ]
+    },
+    {
+      "id": "gh63-076",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Bedford Park",
+      "english": "Bedford Park",
+      "director": "Stephanie AHN",
+      "year": 2026,
+      "imdb": "tt35504660",
+      "previousTitle": "破碎之后我们相拥",
+      "title": "贝德福德公园",
+      "status": "douban-list",
+      "douban": "37211136",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "gh63-079",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "The Dreamed Adventure",
+      "english": "The Dreamed Adventure",
+      "director": "Valeska GRISEBACH",
+      "year": 2026,
+      "imdb": "tt21188986",
+      "previousTitle": "梦回险路",
+      "title": "向往的冒险",
+      "status": "douban-list",
+      "douban": "35954702",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gh63-083",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Elephants in the Fog",
+      "english": "Elephants in the Fog",
+      "director": "Abinash Bikram SHAH",
+      "year": 2026,
+      "imdb": "tt29279937",
+      "previousTitle": "迷雾中的大象",
+      "title": "雾中的大象",
+      "status": "douban-list",
+      "douban": "36473054",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "gh63-087",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Filipiñana",
+      "english": "Filipiñana",
+      "director": "Rafael MANUEL",
+      "year": 2026,
+      "imdb": "tt29512008",
+      "previousTitle": "菲律宾女孩",
+      "title": "菲律宾女孩",
+      "status": "douban-list",
+      "douban": "35745636",
+      "sources": [
+        "https://movie.douban.com/awards/sundance/42/nominees"
+      ]
+    },
+    {
+      "id": "gh63-089",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Our Share of Sand",
+      "english": "Our Share of Sand",
+      "director": "Shalini ADNANI",
+      "year": 2026,
+      "imdb": "tt40823211",
+      "previousTitle": "沙河下的秘密",
+      "title": "科兰之砂",
+      "status": "existing-douban-metadata",
+      "douban": "36728342",
+      "sources": [
+        "repo:data/programmes/golden-horse-2026.json#gh63-089"
+      ]
+    },
+    {
+      "id": "gh63-107",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Iván & Hadoum",
+      "english": "Iván & Hadoum",
+      "director": "Ian de la ROSA",
+      "year": 2026,
+      "imdb": "tt27219371",
+      "previousTitle": "跨出温室的爱恋",
+      "title": "伊万与哈杜姆",
+      "status": "douban-list",
+      "douban": "37418042",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "gh63-153",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "Bunker",
+      "english": "Bunker",
+      "director": "Florian ZELLER",
+      "year": 2026,
+      "imdb": "tt36770512",
+      "previousTitle": "地堡危情",
+      "title": "地堡",
+      "status": "douban-list",
+      "douban": "37337765",
+      "sources": [
+        "https://movie.douban.com/awards/venice/83/nominees"
+      ]
+    },
+    {
+      "id": "gh63-154",
+      "sourceProgramme": "golden-horse-2026",
+      "original": "The Only Living Pickpocket in New York",
+      "english": "The Only Living Pickpocket in New York",
+      "director": "Noah SEGAN",
+      "year": 2026,
+      "imdb": "tt36482679",
+      "previousTitle": "纽约最后一个扒手",
+      "title": "纽约最后的扒手",
+      "status": "existing-douban-metadata",
+      "douban": "37310760",
+      "sources": [
+        "repo:data/programmes/golden-horse-2026.json#gh63-154"
+      ]
+    },
+    {
+      "id": "gh63-058",
+      "sourceProgramme": "hainan-2026",
+      "original": "가능한 사랑",
+      "english": "Possible Love",
+      "director": "LEE Chang-dong",
+      "year": 2026,
+      "imdb": "tt37803364",
+      "previousTitle": "可能的爱",
+      "title": "可能的爱",
+      "status": "douban-list",
+      "douban": "36847425",
+      "sources": [
+        "https://movie.douban.com/awards/venice/83/nominees"
+      ]
+    },
+    {
+      "id": "the-spiral-2026",
+      "sourceProgramme": "hainan-2026",
+      "original": "L’estranea",
+      "english": "The Spiral",
+      "director": "Paolo Strippoli",
+      "year": 2026,
+      "imdb": "tt23411728",
+      "previousTitle": "不速之母",
+      "title": "不速之母",
+      "status": "douban-list",
+      "douban": "36193150",
+      "sources": [
+        "https://movie.douban.com/awards/venice/83/nominees"
+      ]
+    },
+    {
+      "id": "four-seasons-in-java-2026",
+      "sourceProgramme": "hainan-2026",
+      "original": "Empat Musim Pertiwi",
+      "english": "Four Seasons in Java",
+      "director": "Kamila Andini",
+      "year": 2026,
+      "imdb": "tt36459577",
+      "previousTitle": "爪哇四季",
+      "title": "爪哇四季",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "9-temples-to-heaven-2026",
+      "sourceProgramme": "hainan-2026",
+      "original": "Kao Wat Su Sawan",
+      "english": "9 Temples to Heaven",
+      "director": "Sompot Chidgasornpongse",
+      "year": 2026,
+      "imdb": "tt37740247",
+      "previousTitle": "九庙上天堂",
+      "title": "九庙上天堂",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "everybody-digs-bill-evans-2026",
+      "sourceProgramme": "hainan-2026",
+      "original": "Everybody Digs Bill Evans",
+      "english": "Everybody Digs Bill Evans",
+      "director": "Grant Gee",
+      "year": 2026,
+      "imdb": "tt34347792",
+      "previousTitle": "人人都爱比尔·埃文斯",
+      "title": "人人都爱比尔·埃文斯",
+      "status": "douban-list",
+      "douban": "37105480",
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    },
+    {
+      "id": "the-peril-at-pincer-point-2026",
+      "sourceProgramme": "hainan-2026",
+      "original": "The Peril at Pincer Point",
+      "english": "The Peril at Pincer Point",
+      "director": "Jake Kuhn / Noah Stratton-Twine",
+      "year": 2026,
+      "imdb": "tt34874865",
+      "previousTitle": "钳尖岛惊魂",
+      "title": "钳尖岛惊魂",
+      "status": "pending",
+      "douban": null,
+      "sources": []
+    },
+    {
+      "id": "hn26-heysel-85",
+      "sourceProgramme": "hainan-2026",
+      "original": "Heysel 85",
+      "english": "Heysel 85",
+      "director": "Teodora Ana Mihai",
+      "year": 2026,
+      "imdb": "tt30135000",
+      "previousTitle": "海瑟尔，1985",
+      "title": "海瑟尔惨案",
+      "status": "douban-list",
+      "douban": "36846022",
+      "sources": [
+        "https://movie.douban.com/awards/tiff-jp/39/nominees?k=a"
+      ]
+    },
+    {
+      "id": "parallel-tales",
+      "sourceProgramme": "wutianming-2026",
+      "original": "Histoires parallèles",
+      "english": "Parallel Tales",
+      "director": "Asghar Farhadi",
+      "year": 2026,
+      "imdb": "tt36646880",
+      "previousTitle": "平行故事",
+      "title": "平行故事",
+      "status": "douban-list",
+      "douban": "37296242",
+      "sources": [
+        "https://movie.douban.com/awards/cannes/79/nominees"
+      ]
+    },
+    {
+      "id": "py26-021",
+      "sourceProgramme": "pingyao-2026",
+      "original": "Forest High",
+      "english": "Forest High",
+      "director": "Manon COUBIA",
+      "year": 2026,
+      "imdb": "tt39381659",
+      "previousTitle": "林中密语",
+      "title": "林中密语",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
+      ]
+    }
+  ]
+}
