@@ -16,22 +16,21 @@ const a=require('assert');
 a.ok(!def.pageLifetimes||!def.pageLifetimes.show,'tab bar must not guess the route on show');
 const src=fs.readFileSync(root+'/custom-tab-bar/index.js','utf8').replace(/\/\/.*$/gm,'');a.ok(!/getCurrentPages|tabSel/.test(src),'tab bar does not guess from getCurrentPages / tabSel');
 const TB=require(path.join(root,'utils/tabbar.js'));
-let sets=0;const mk=()=>{const c={data:JSON.parse(JSON.stringify(def.data)),setData(d){sets++;Object.assign(this.data,d)},...def.methods};def.lifetimes.created.call(c);c.first=JSON.parse(JSON.stringify(c.data));def.lifetimes.attached.call(c);return c;};
+// 仿微信：渲染层只收到定义里的初始 data 和之后的 setData；在 created 里直接改 this.data 不会被画出来（#846 真机底栏变成空胶囊）。
+// 所以断言都看 c.view（渲染层看到的），不看 c.data。
+let sets=0;const mk=()=>{const clone=o=>JSON.parse(JSON.stringify(o));const c={data:clone(def.data),view:clone(def.data),setData(d){sets++;Object.assign(this.data,d);Object.assign(this.view,clone(d))},...def.methods};if(def.lifetimes.created)def.lifetimes.created.call(c);def.lifetimes.attached.call(c);return c;};
 const page=tb=>({data:{},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb});
 // 复现：切到「专题」时 getCurrentPages() 还是「片目」——底栏不再按它点亮，以页面 onShow 告诉的为准
 route='pages/films/films';
-const c=mk();a.equal(c.data.selected,-1);a.equal(c.first.items.length,4,'labels are in the first frame (created), not a setData later');a.equal(c.first.items[0].t,'排片');a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
-TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true,'page show snaps without animation');
+const c=mk();a.equal(c.view.selected,-1);a.equal(c.view.items.length,4,'render layer receives all 4 tabs');a.deepEqual(c.view.items.map(x=>x.t),['排片','专题','片目','我的']);a.ok(c.view.items.every(x=>x.n&&x.url),'every tab has icon name and url');a.ok(!def.lifetimes.created,'no data mutation in created (not rendered on device)');a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
+TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equal(c.view.own,1);a.equal(c.view.snap,true,'page show snaps without animation');
 // 每个标签页源码在 onShow 里点亮自己的序号
 [['schedule',0],['programmes',1],['films',2],['my',3]].forEach(([n,i])=>{const js=fs.readFileSync(root+`/pages/${n}/${n}.js`,'utf8');a.ok(new RegExp(`onShow\\(\\)\\s*\\{\\s*TB\\.select\\(this, ${i}\\)`).test(js),n+' onShow selects '+i);a.ok(/^const TB = require\('..\/..\/utils\/tabbar.js'\)/m.test(js),n+' requires tabbar at top level');});
 // 再点当前标签：回到顶部，不切页
 c.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,1);a.equal(switched,null);
 // 点别的标签：本实例透镜滑过去（有动画），并切页
 c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedule');a.equal(c.data.selected,0);a.equal(c.data.snap,false);
-// 新页面的底栏第一帧就停在刚点的标签（无动画），不再先画一帧没有透镜、没有文字的空栏
-{a.equal(G.globalData.tabNext,0,'go remembers the tapped tab');const nb=mk();a.equal(nb.first.selected,0,'new bar starts on the tapped tab');a.equal(nb.first.own,0);a.equal(nb.first.snap,true);
- const n0=sets;TB.select(page(nb),0);a.equal(sets,n0,'select is a no-op when the first frame was already right');a.equal(G.globalData.tabNext,-1,'select clears tabNext');
- const nb2=mk();a.equal(nb2.first.selected,-1,'no stale pre-selection after select');def.lifetimes.detached.call(nb);def.lifetimes.detached.call(nb2);}
+a.ok(!/tabNext/.test(fs.readFileSync(root+'/custom-tab-bar/index.js','utf8')+fs.readFileSync(root+'/utils/tabbar.js','utf8')),'no tabNext pre-selection');
 // 回到这一页：onShow 无动画地停回自己的标签（不会从上次点的位置滑回来）
 TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true);
 // 四个实例来回切，各自始终亮在自己的标签
@@ -48,7 +47,7 @@ const bars=[mk(),mk(),mk(),mk()];[0,3,1,2,0,1,3].forEach(i=>{bars[i].go({current
 require(path.join(root,'utils/cfg.js')).setTheme('dark');a.equal(c.data.dk,true);a.ok(/--glass:/.test(c.data.ps));
 def.lifetimes.detached.call(c);bars.forEach(b=>def.lifetimes.detached.call(b));
 // 英文版：底栏第一帧就是英文（以前先空白再出文字）
-{const I=require(path.join(root,'utils/i18n.js'));I.set('en');const e=mk();a.notEqual(e.first.items[0].t,'排片','English labels in the first frame');a.ok(!/[\u4e00-\u9fff]/.test(e.first.items.map(x=>x.t).join('')),'no Chinese in English tab bar');def.lifetimes.detached.call(e);I.set('zh');const z=mk();a.equal(z.first.items[3].t,'我的');def.lifetimes.detached.call(z);}
+{const I=require(path.join(root,'utils/i18n.js'));I.set('en');const e=mk();a.equal(e.view.items.length,4);a.notEqual(e.view.items[0].t,'排片','English labels');a.ok(!/[\u4e00-\u9fff]/.test(e.view.items.map(x=>x.t).join('')),'no Chinese in English tab bar');TB.select(page(e),2);a.equal(e.view.selected,2,'lens rendered at own tab');def.lifetimes.detached.call(e);I.set('zh');const z=mk();a.equal(z.view.items[3].t,'我的');def.lifetimes.detached.call(z);}
 // 切回标签页不再整页重建：stale / mark / touch
 {const p={};a.equal(TB.stale(p),true);TB.mark(p);a.equal(TB.stale(p),false,'fresh right after build');a.equal(TB.stale(p,'pp'),true,'keys are separate');
  TB.touch();a.equal(TB.stale(p),true,'cloud sync marks pages stale');TB.mark(p);p._tb-=TB.FRESH+1;a.equal(TB.stale(p),true,'stale after FRESH');
@@ -76,4 +75,4 @@ pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city
    a.ok(lt&&dk,'tier '+n+' colours defined');a.ok(cr('#fffaf0',lt)>=4.5&&cr('#fffaf0',dk)>=4.5,'tier '+n+' white text contrast ≥ 4.5');
    a.ok(new RegExp(`seg-lens\\.t${n} \\{[^}]*var\\(--tier${n}\\)`).test(wx),'tier lens '+n+' uses --tier'+n);}
  const my=fs.readFileSync(root+'/pages/my/my.wxml','utf8');a.ok(/class="gt glass-seg"[^>]*--n:3/.test(my)&&/class="gt glass-seg"[^>]*><view class="seg-lens"/.test(my),'growth sub-tabs use glass-seg');}
-console.log('PASS: liquid-glass tab bar — first frame already has labels in the current language and the tapped tab, tab pages skip rebuilding when fresh, titles set once, pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
+console.log('PASS: liquid-glass tab bar — render layer gets all 4 tabs (zh/en) and the lens via setData, tab pages skip rebuilding when fresh, titles set once, pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
