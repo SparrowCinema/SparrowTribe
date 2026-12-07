@@ -61,6 +61,7 @@ Page({
   onLoad(q) { try { const TB = require('../../utils/tabbar.js'); if (TB && TB.watch) TB.watch(this, ['selectorType']); } catch (e) { } /* 弹层打开时收起液态玻璃底栏 */
     let om = false, hr = false; try { om = !!wx.getStorageSync('sk-only-mine'); hr = !!wx.getStorageSync('sk-hide-restricted'); } catch (e) { }
     this.setData({ i: I.dict(), en: I.isEn(), onlyMine: om, hideRestricted: hr });
+    wx.setNavigationBarTitle({ title: t('麻雀观影护照') }); // 标题只需设一次（标签页不销毁），放 onLoad 比 onShow 早，英文版少闪一下中文标题
     if (q && q.day) this.setData({ day: q.day });
     this.off1 = app.onData(() => this.build());
     this.off2 = plan.onChange(() => this.build());
@@ -82,7 +83,7 @@ Page({
     const p = U.TZ.nowParts(Date.now(), c.tz || U.TZ.DEFAULT_TZ), m = p.min;
     return m >= c.S && m <= c.E ? { top: PAD + Math.round((m - c.S) * c.K), label: U.fmt(m) } : null;
   },
-  onShow() { TB.select(this, 0); Stats.stat('pv', 'schedule'); wx.setNavigationBarTitle({ title: t('麻雀观影护照') }); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } this.build(); },
+  onShow() { TB.select(this, 0); Stats.stat('pv', 'schedule'); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } if (j || jp || TB.stale(this)) this.build(); /* 刚建过就不重建，见 utils/tabbar.js 的 stale */ },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
 
   // 排片页城市（2026-12-01 起，与网站一致）：默认显示全部城市，不再自动只看所在城市；定位后所在城市的影院排最前（utils/util.js 的 index）。
@@ -95,6 +96,7 @@ Page({
   },
 
   build() {
+    TB.mark(this);
     const data = app.globalData.data, idx = U.index(data), picked = plan.get();
     this.cityDefault(data, idx);
     const { pf, vf, city, venueQuery, hideRestricted, onlyAccess } = this.data;

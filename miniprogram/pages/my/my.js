@@ -35,11 +35,11 @@ Page({
     this._hostTapT = now;
     if (++this._hostTapN >= 5) { this._hostTapN = 0; wx.navigateTo({ url: '/packages/collect/checkin-host/checkin-host' }); }
   },
-  onLoad() { try { const TB = require('../../utils/tabbar.js'); if (TB && TB.watch) TB.watch(this, ['rcOpen']); } catch (e) { } /* 弹层打开时收起液态玻璃底栏 */ try{const v=wx.getStorageSync('sk-recap-sections-v1');if(Array.isArray(v))this.setData({rcSections:R.SECTIONS.map(x=>x[0]).filter(k=>v.includes(k))});}catch(e){} this.setData({ i: I.dict(), en: I.isEn() }); this.measure(); this._rz = () => { this.cuReset(); this.measure(); this.buildSpreads(); }; wx.onWindowResize && wx.onWindowResize(this._rz); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => { this.build(); this.buildPassport(); }); this.off3 = W.onChange(() => this.buildPassport()); this.off4 = Arch.onChange(() => this.build()); },
-  onUnload() { this.offC&&this.offC();this._rz && wx.offWindowResize && wx.offWindowResize(this._rz); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
+  onLoad() { try { const TB = require('../../utils/tabbar.js'); if (TB && TB.watch) TB.watch(this, ['rcOpen']); } catch (e) { } /* 弹层打开时收起液态玻璃底栏 */ try{const v=wx.getStorageSync('sk-recap-sections-v1');if(Array.isArray(v))this.setData({rcSections:R.SECTIONS.map(x=>x[0]).filter(k=>v.includes(k))});}catch(e){} this.setData({ i: I.dict(), en: I.isEn() }); this.measure(); this._rz = () => { this.cuReset(); this.measure(); this.buildSpreads(); }; wx.onWindowResize && wx.onWindowResize(this._rz); this.off1 = plan.onChange(() => this.build()); this.off2 = app.onData(() => { this.build(); this.buildPassport(); }); this.off3 = W.onChange(() => this.buildPassport()); this.off4 = Arch.onChange(() => this.build()); this.off5 = Want.onChange(() => this.build()); wx.setNavigationBarTitle({ title: t('我的观影护照') }); },
+  onUnload() { this.offC&&this.offC();this._rz && wx.offWindowResize && wx.offWindowResize(this._rz); this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); this.off5 && this.off5(); },
   // 使用手册有没看过的更新（app.guideLatest 来自 getData 带回的 data/guide.json）时，「使用指南」一行显示「新」
   guideBadge() { let seen = ''; try { seen = wx.getStorageSync('sk-guide-seen') || ''; } catch (e) { } const l = getApp().guideLatest(); this.setData({ guideNew: !!l && l > seen }); },
-  onShow() { TB.select(this, 3); this.guideBadge(); Stats.stat('pv', 'my'); wx.setNavigationBarTitle({ title: t('我的观影护照') }); this.openPassportFromFilm(); this.build(); this.buildPassport(); this.ppJump(); this.buildSync();C.flush(); if (!this.offS) this.offS = SY.onStatus(() => this.buildSync()); if (SY.stale()) SY.quiet(); },
+  onShow() { TB.select(this, 3); this.guideBadge(); Stats.stat('pv', 'my'); this.openPassportFromFilm(); if (TB.stale(this)) this.build(); if (TB.stale(this, 'pp')) this.buildPassport(); /* 排片、看过、想看、档案、数据变了都有订阅即时重建，刚建过就不再整页重算，见 utils/tabbar.js 的 stale */ this.ppJump(); this.buildSync();C.flush(); if (!this.offS) this.offS = SY.onStatus(() => this.buildSync()); if (SY.stale()) SY.quiet(); },
   onHide() { this.cuReset(); this.offS && this.offS(); this.offS = null; },
   toggleCollection() {
     this.cuReset();
@@ -62,6 +62,7 @@ Page({
   clearCloudProfile(){wx.showModal({title:t('清空云端内容并断开同步'),content:t('请先保存完整备份，并在其他设备停止同步。请先在影片页撤回不想保留的社区评分。清空云端内容并断开本设备？本机档案仍会保留。'),success:async r=>{if(!r.confirm)return;try{await SY.clearCloud();this.buildSync();wx.showToast({title:t('云端内容已清空，本机档案保留'),icon:'none'});}catch{wx.showToast({title:t('云端清空未完成，请稍后重试'),icon:'none'});}}});},
   // ===== 观影护照：封面 → 资料页 → 印章页（每页 15 枚），印章外观与网站一致 =====
   buildPassport() {
+    TB.mark(this, 'pp');
     const data = app.globalData.data, idx = U.index(data), list = W.entries(data, idx);
     const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
     const st = { n: list.length, progs: new Set(list.map(e => idx.progOf(e.f).id)).size, venues: new Set(list.filter(e => e.s).map(e => e.s.v)).size,
@@ -203,6 +204,7 @@ Page({
   },
   // 「我的」菜单里个人排片行的副标题；完整排片在 pages/plan/plan
   build() {
+    TB.mark(this);
     const data = app.globalData.data, idx = U.index(data), picked = plan.get();
     const list = data.shows.filter(s => idx.F[s.id] && picked.has(U.keyOf(s))).sort((a, b) => U.showDate(a) - U.showDate(b));
     const now = Date.now(), next = list.find(s => U.showDate(s) >= now);
@@ -210,7 +212,7 @@ Page({
     { const d = app.globalData.data, ix = U.index(d), ids = d.films.filter(f => !f.ev && Want.isOn(f.id)).map(f => f.id), up = id => d.shows.filter(s => s.id === id && !U.ended(s, ix)).map(U.keyOf);
       const live = ids.filter(id => up(id).length).length, fresh = ids.filter(id => Want.newCount(id, up(id))).length;
       this.setData({ wantSub: ids.length ? (en ? ids.length + (ids.length === 1 ? ' film' : ' films') + (fresh ? ' · ' + fresh + ' with new screenings' : live ? ' · ' + live + ' now screening' : '') : ids.length + ' 部' + (fresh ? ' · ' + fresh + ' 部有新场次' : live ? ' · ' + live + ' 部有场次' : '')) : t('在影片页点「想看」，有新场次时会标出') }); }
-    const goneN = (() => { try { const d = app.globalData.data; PC.track(d); return PC.list(d).length; } catch (e) { return 0; } })(), goneTxt = goneN ? (en ? goneN + (goneN === 1 ? ' screening changed · ' : ' screenings changed · ') : goneN + ' 场排片有变动 · ') : '';
+    const goneN = (() => { try { const d = app.globalData.data; return PC.list(d).length; } /* 不在这里 track：app.js 在排片变化、取到数据时已经 track 过；这里每次切到「我的」都遍历全部场次并写两次本机存储 */ catch (e) { return 0; } })(), goneTxt = goneN ? (en ? goneN + (goneN === 1 ? ' screening changed · ' : ' screenings changed · ') : goneN + ' 场排片有变动 · ') : '';
     const archN = Arch.count(), archTxt = archN ? ' · ' + (en ? archN + ' archived plan' + (archN === 1 ? '' : 's') : '档案 ' + archN + ' 份') : '';
     this.setData({ planSub: goneTxt + (list.length ? (en ? list.length + (list.length === 1 ? ' show' : ' shows') + ' · ' + (next ? 'next ' + md : 'all screened') : list.length + ' 场 · ' + (next ? '下一场 ' + md : '已全部放映')) : t('按天查看日程 · 导出长图 · 导入日历 · 分享')) + archTxt });
   },

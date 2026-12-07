@@ -31,10 +31,10 @@ Page({
     let f = {}; try { f = wx.getStorageSync(FOLD_KEY) || {}; } catch (e) { }
     this.folds = f; this.pastOpen = {}; this.goneOpen = {};
     this.setData({ i: I.dict(), en: I.isEn() }); wx.setNavigationBarTitle({ title: t('片目') });
-    this.off = app.onData(() => this.build());this.offPlan=plan.onChange(()=>this.build());this.offWatched=W.onChange(()=>this.build());this.build();
+    this.off = app.onData(() => this.build());this.offPlan=plan.onChange(()=>this.build());this.offWatched=W.onChange(()=>this.build());this.offWant=Want.onChange(()=>this.build());this.build();
   },
-  onUnload() {if(this._io)this._io.disconnect();this.off&&this.off();this.offPlan&&this.offPlan();this.offWatched&&this.offWatched();},
-  onShow() { TB.select(this, 2); Stats.stat('pv', 'films');const mode=app.globalData.jumpLibraryMine;if(mode){app.globalData.jumpLibraryMine='';this.setData({mine:mode,pf:'all',q:''});}try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build();},
+  onUnload() {if(this._io)this._io.disconnect();this.off&&this.off();this.offPlan&&this.offPlan();this.offWatched&&this.offWatched();this.offWant&&this.offWant();},
+  onShow() { TB.select(this, 2); Stats.stat('pv', 'films');const mode=app.globalData.jumpLibraryMine;if(mode){app.globalData.jumpLibraryMine='';this.setData({mine:mode,pf:'all',q:''});}try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } if (mode || TB.stale(this)) this.build(); /* 刚建过就不重建，见 utils/tabbar.js 的 stale */},
   context(data=app.globalData.data,idx=U.index(data)) {
     const overlaps=(a,b)=>{const sa=U.showDate(a,idx),sb=U.showDate(b,idx),da=(idx.F[a.id]&&idx.F[a.id].min)||120,db=(idx.F[b.id]&&idx.F[b.id].min)||120;return sa<sb+db*60000-120000&&sb<sa+da*60000-120000;};
     return Library.indexedContext({films:data.films,shows:data.shows,programmes:data.programmes,picked:plan.get(),watched:W.all(),want:Want.all(),keyOf:U.keyOf,isPast:s=>U.ended(s,idx),overlaps,programme:this.data.pf,city:this.data.city,cityOfShow:s=>idx.VN[s.v]?.city,programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id});
@@ -77,6 +77,7 @@ Page({
     }catch(e){}
   },
   build() {
+    TB.mark(this);
     const sig=[this.data.mine,this.data.pf,this.data.q,this.data.city,this.data.year,this.data.reg,this.data.len].join('|');
     if(sig!==this._pageSig){this._pageSig=sig;this._pageWindows={};}
     const data = app.globalData.data, idx = U.index(data), {mine,pf,q}=this.data,ctx=this.context(data,idx);

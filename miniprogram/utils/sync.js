@@ -60,7 +60,7 @@ function apply(d) {
     if (d.pp) MyP.replaceAll(S.mergePP(MyP.all(), d.pp));
     if (d.notes) Notes.mergeCloud(d.notes);
     W.setMeta({ holder: d.holder.t, photo: d.photo.t, picks: d.picks.t });
-  } finally { applying = false; }
+  } finally { applying = false; try { require('./tabbar.js').touch(); } catch (e) { } } // 静默写入不触发 onChange：让标签页下次显示时重建
 }
 
 // 云函数报错原文很长且看不懂，转成一句人话（完整原文仍在控制台）
