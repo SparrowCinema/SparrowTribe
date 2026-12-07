@@ -10,8 +10,7 @@
     "pages/venues/venues",
     "pages/share/share",
     "pages/plan/plan",
-    "pages/checkin/checkin",
-    "pages/taste-compare/taste-compare"
+    "pages/checkin/checkin"
   ],
   "subPackages": [
     {
@@ -26,6 +25,13 @@
         "checkin-host/checkin-host",
         "archive/archive",
         "archive-detail/archive-detail"
+      ]
+    },
+    {
+      "root": "packages/share",
+      "name": "share",
+      "pages": [
+        "taste-compare/taste-compare"
       ]
     }
   ],

@@ -1,11 +1,11 @@
-const U = require('../../utils/util.js');
-const W = require('../../utils/watched.js');
-const Want = require('../../utils/want.js');
-const plan = require('../../utils/plan.js');
-const TC = require('../../utils/taste-compare.js');
-const Growth = require('../../utils/growth.js');
-const I = require('../../utils/i18n.js');
-const CFG = require('../../utils/cfg.js');
+const U = require('../../../utils/util.js');
+const W = require('../../../utils/watched.js');
+const Want = require('../../../utils/want.js');
+const plan = require('../../../utils/plan.js');
+const TC = require('../../../utils/taste-compare.js');
+const Growth = require('../../../utils/growth.js');
+const I = require('../../../utils/i18n.js');
+const CFG = require('../../../utils/cfg.js');
 const t = I.tr;
 const app = getApp();
 const NICK_KEY = 'sk-tc-nick';
@@ -219,7 +219,7 @@ Page({
   },
 
   toSelf() {
-    wx.redirectTo({ url: '/pages/taste-compare/taste-compare' });
+    wx.redirectTo({ url: '/packages/share/taste-compare/taste-compare' });
   },
 
   toFilms() {
@@ -231,7 +231,7 @@ Page({
       const friendName = (this.data.cmp && this.data.cmp.friendName) || t('一位影友');
       return {
         title: I.isEn() ? 'Compare film tastes with ' + friendName : '来测测你和 ' + friendName + ' 的电影口味契合度',
-        path: '/pages/taste-compare/taste-compare?c=' + encodeURIComponent(this._code)
+        path: '/packages/share/taste-compare/taste-compare?c=' + encodeURIComponent(this._code)
       };
     }
     const prof = this._localProfile();
@@ -239,7 +239,7 @@ Page({
     const name = this.data.nick || t('一位影友');
     return {
       title: I.isEn() ? 'Compare film tastes with ' + name : '来测测你和 ' + name + ' 的电影口味契合度',
-      path: code ? '/pages/taste-compare/taste-compare?c=' + encodeURIComponent(code) : '/pages/taste-compare/taste-compare'
+      path: code ? '/packages/share/taste-compare/taste-compare?c=' + encodeURIComponent(code) : '/packages/share/taste-compare/taste-compare'
     };
   }
 });

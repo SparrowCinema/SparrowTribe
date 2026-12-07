@@ -1,5 +1,5 @@
 <page-meta page-style="{{ps}}" />
-<wxs src="../../utils/l.wxs" module="L" />
+<wxs src="../../../utils/l.wxs" module="L" />
 <view class="wrap tc-page">
   <block wx:if="{{mode === 'self'}}">
     <view class="tc-head">

@@ -107,13 +107,15 @@ const ended = TC.recentEnded(shows, {
 assert.deepStrictEqual(ended.map(x => x.show.id), ['just30m', 'just2h']);
 assert.strictEqual(ended[0].agoMin, 30);
 
-// 6. 检查小程序主包接线、海报/深色模式/隐私/防误删与 JS 语法
+// 6. 检查小程序轻量分包接线、海报/深色模式/隐私/防误删与 JS 语法
 const root = path.join(__dirname, '..');
 const mpCopy = fs.readFileSync(path.join(root, 'miniprogram/utils/taste-compare.js'), 'utf8');
 assert.ok(mpCopy.includes('quickDate'), 'miniprogram/utils/taste-compare.js synced');
 const mpAppJson = JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8'));
-assert.ok(mpAppJson.pages.includes('pages/taste-compare/taste-compare'), 'taste-compare registered in main package');
-const mpTcJs = fs.readFileSync(path.join(root, 'miniprogram/pages/taste-compare/taste-compare.js'), 'utf8');
+const sharePkg = (mpAppJson.subPackages || []).find(p => p.root === 'packages/share');
+assert.ok(sharePkg && sharePkg.pages.includes('taste-compare/taste-compare'), 'taste-compare registered in packages/share subpackage');
+assert.ok(!mpAppJson.pages.includes('pages/taste-compare/taste-compare'), 'taste-compare does not occupy main package');
+const mpTcJs = fs.readFileSync(path.join(root, 'miniprogram/packages/share/taste-compare/taste-compare.js'), 'utf8');
 assert.ok(mpTcJs.includes('U.thumb(f)'), 'mp taste-compare uses U.thumb(f)');
 assert.ok(mpTcJs.includes('CFG.bind(this)') && mpTcJs.includes('CFG.chrome()'), 'mp taste-compare binds CFG theme/font');
 assert.ok(!mpTcJs.includes('W.holder'), 'mp taste-compare does not leak holder real name');
@@ -132,7 +134,7 @@ for (const rel of [
   'js/passport.js',
   'js/my.js',
   'miniprogram/pages/schedule/schedule.js',
-  'miniprogram/pages/taste-compare/taste-compare.js'
+  'miniprogram/packages/share/taste-compare/taste-compare.js'
 ]) {
   new vm.Script(fs.readFileSync(path.join(root, rel), 'utf8'), { filename: rel });
 }

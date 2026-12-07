@@ -700,9 +700,9 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 ## 电影口味对比与刚散场顺手盖章（2026-12-07，网站与小程序同步）
 
 - **共用逻辑**：`shared/taste-compare.js`（小程序副本 `miniprogram/utils/taste-compare.js` 由 `node tools/build-fallback.js` 复制，不要直接改小程序那份）。
-- **口味对比（`#taste-compare` / 小程序主包 `pages/taste-compare`）**：
+- **口味对比（`#taste-compare` / 小程序轻量分包 `packages/share/taste-compare`）**：
   - 零账号、纯本机比对。采用 v2 紧凑文本编码（兼容 v1 JSON），最多收入 50 部优先精选的看过片目（评分与趣味分优先、其次最近看过）和 15 部想看（必看优先），保留真实看过总数，不含私密笔记、票根座位与同步码；默认匿名，不自动带入护照持有人姓名。
   - 新朋友或尚无交集时展开「10 秒极速勾片」，已看过的影片只展示「已在护照」状态、不在对比页提供一键移出（避免误删印章与评分）；新勾入的旧片按上映年份补记（`YYYY-01-01`），不污染当年观影结算。
-  - 小程序端放在主包 `pages/taste-compare` 以加快分享直达，接上 `CFG.bind`/`CFG.chrome` 深色模式与 `--fr`/`--r` 字号缩放，海报统一走 `U.thumb(f)`，且 `onShareAppMessage` 在对比页保持标题与分享数据归属一致。
+  - 小程序端放在独立轻量分包 `packages/share`（不占主包配额、冷启动仅十余 KB），接上 `CFG.bind`/`CFG.chrome` 深色模式与 `--fr`/`--r` 字号缩放，海报统一走 `U.thumb(f)`，且 `onShareAppMessage` 在对比页保持标题与分享数据归属一致。
 - **排片首页刚散场提醒**：`SparrowTasteCompare.recentEnded` 筛选个人排片中过去 4 小时内刚散场且尚未盖章、未忽略（`sparrow-post-dismiss-v1` / `sk-post-dismiss-v1`）的场次，点「盖章打分」幂等盖章并立即收起提示；小程序首页通过 `W.onChange` 实时刷新。
 - **验证脚本**：`node tools/check-taste-compare.js`。
