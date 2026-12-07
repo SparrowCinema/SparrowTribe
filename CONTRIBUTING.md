@@ -677,7 +677,8 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **小程序底栏改为自定义组件**：`app.json` 的 `tabBar` 加了 `"custom": true`（`list` 仍保留给 `switchTab`），底栏是 `miniprogram/custom-tab-bar/`，样式与网站一致（组件样式隔离，颜色与 `--r` 自带默认值，暗色与缩放经 `utils/cfg.js` 的 `bind` 传入 `ps`）。按当前路由点亮标签，再点当前标签回到顶部；切语言照旧 `reLaunch` 重建。原生标签栏接口（`setTabBarItem` / `setTabBarStyle`）不再调用，`app.chrome()` 留空。
 - 自定义底栏浮在页面之上，四个标签页的 wxss 里设 `page{--tabh:…}` 给它留位置（`.wrap` 底部留白与「回到顶部」都加上 `--tabh`）。页面里的弹层盖不住底栏：标签页在 `onLoad` 里用 `utils/tabbar.js` 的 `watch(this, [字段])`，这些字段为真时底栏收起（排片、片目的 `selectorType`，「我的」的 `rcOpen`）。**给标签页新增弹层时，把它的开关字段加进 `watch`**。测试 `tools/check-tabbar-mp.js`（随 check-companion 运行）。
 - **其他浮层同款玻璃**（两端变量同名：浅玻璃 `--glass` / `--glass-rim` / `--glass-hi` / `--glass-shade`，深玻璃 `--glass-ink` / `--glass-ink-rim`；网站在 `app.css` 末尾，小程序浅色在 `app.wxss` 末尾、暗色在 `cfg.js` 的 `DARK`）：回到顶部按钮、撤销条（网站 `#toast`，小程序 `.undo-bar`）、典藏票根册的多选导出条（网站 `.ticket-pickbar`，小程序 `.tk-pickbar`）、影片页海报区「分享影片 / 分享海报」（网站 `.fd-act`，小程序 `.hact`）、分享进入时的「主页」提示（小程序 `.home-tip`）、典藏票根册的月份吸顶标题（网站 `.ticket-month-h`，小程序 `.tk-mh`）；只有网站有的：顶栏 `.topbar`（含刘海区 `body::before`，底色 80% 比其他玻璃更实，返回按钮要清楚）、影片页章节条 `.fd-jump`、影院地图上的「街道 / 插画」切换与缩放按钮 `.vm-seg` / `.vm-zbtns`、展开影院的吸顶标题 `.vm-open`、同步提醒卡 `#safe-nudge`（小程序导航栏是原生的、地图是原生组件、同步走微信自动同步，没有对应）。新做浮在内容上的按钮或栏，直接用这几个变量。
-- 不做玻璃的：弹层面板、列表、表单等需要大段阅读的地方，以及甘特图吸顶表头（透出下面的色块会干扰影院名）。
+- **小程序第三批（2026-12-07）**：弹层面板用更实的「厚玻璃」`--glass-thick`（浅 88% / 暗 90%，只透出一点模糊底色，字照样清楚）：各页筛选弹层 `.selector-panel`、影片页 `.sel-panel`、档案详情 `.ad-modal`、「我的」结算 `.rc-panel`、影片页底部弹层 `.ts-sheet`；对应遮罩加 3px 轻模糊（影片页 `page-container` 写在 `overlay-style`）。分段切换（排片「时间轴 / 清单」`.view-switch`、海报墙「网格 / 放映」`.pw-view-seg`）改成玻璃胶囊，选中项是和底栏同款的玻璃透镜（变量 `--glass-lens` / `--glass-lens-lo` / `--glass-lens-acc`）。海报上的小标签（影片页「可换 N」`.pp-badge`、海报墙票根数 `.wall-tix`）用深玻璃。都写在 `app.wxss` 末尾，用 `page .类名` 提高优先级盖过页面里的实底；暗色值在 `cfg.js` 的 `DARK`。
+- 不做玻璃的：列表、表单、卡片等大段阅读的地方，以及甘特图吸顶表头（透出下面的色块会干扰影院名）。
 - 小程序页面代码改动需在微信开发者工具上传新版本并提交审核；上传前在真机上看一下底栏、切换标签和打开筛选弹层时底栏收起。
 
 ## 推文链接（2026-11-30，网站工具页）

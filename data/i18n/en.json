@@ -287,6 +287,7 @@
     "院线新片：购票直达": "Now Showing: book tickets",
     "院线新片购票直达": "Now Showing: book tickets",
     "动画": "Animation",
+    "弹层也换上玻璃": "Glass panels and switches",
     "换上液态玻璃": "Liquid glass"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
@@ -28723,6 +28724,7 @@
     "论文电影": "Essay Film",
     "新增 2027 圣丹斯与鹿特丹电影节专题": "Added 2027 Sundance & IFFR Rotterdam Specials",
     "上线「2027年圣丹斯电影节」（博尔德首届，1月21日–31日）与「2027鹿特丹国际电影节」（第56届，1月28日–2月7日）两个影展专题，已率先收录两展官方首批公布片单、博尔德与鹿特丹官方放映场馆及鹿特丹竞赛评审团，后续将随官网发布持续同步完整片单与排片。": "Launched festival specials for the 2027 Sundance Film Festival (Boulder debut, Jan 21–31) and 56th IFFR Rotterdam (Jan 28–Feb 7), featuring their first officially announced titles, official venues, and IFFR 2027 competition juries. Full lineups and schedules will sync continuously as announced.",
+    "筛选弹层、底部弹层和观影结算面板换成更实的毛玻璃，背后的页面轻轻模糊；排片「时间轴 / 清单」和海报墙「网格 / 放映」切换改成和底栏同款的玻璃胶囊。": "Filter pop-ups, bottom sheets and the viewing-recap panel now use a denser frosted glass with the page softly blurred behind; the Timeline / List and Grid / Screening switches are glass capsules matching the tab bar.",
     "底部导航改为悬浮的玻璃胶囊：半透明、带高光，切换页面时玻璃滑块跟着移动，再点当前标签回到顶部；回到顶部、撤销提示、票根导出条和影片页分享按钮也换成同款玻璃。": "The bottom navigation is now a floating glass capsule: translucent with a soft highlight, and a glass slider that follows you between tabs; tap the current tab again to jump to the top. Back-to-top, undo prompts, the ticket export bar and the film page share buttons use the same glass."
   }
 }
