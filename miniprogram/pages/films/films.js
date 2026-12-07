@@ -1,4 +1,5 @@
 const T = require('../../utils/totop.js');
+const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
 const plan = require('../../utils/plan.js');
@@ -33,7 +34,7 @@ Page({
     this.off = app.onData(() => this.build());this.offPlan=plan.onChange(()=>this.build());this.offWatched=W.onChange(()=>this.build());this.build();
   },
   onUnload() {if(this._io)this._io.disconnect();this.off&&this.off();this.offPlan&&this.offPlan();this.offWatched&&this.offWatched();},
-  onShow() { Stats.stat('pv', 'films');const mode=app.globalData.jumpLibraryMine;if(mode){app.globalData.jumpLibraryMine='';this.setData({mine:mode,pf:'all',q:''});}try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build();},
+  onShow() { TB.select(this, 2); Stats.stat('pv', 'films');const mode=app.globalData.jumpLibraryMine;if(mode){app.globalData.jumpLibraryMine='';this.setData({mine:mode,pf:'all',q:''});}try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build();},
   context(data=app.globalData.data,idx=U.index(data)) {
     const overlaps=(a,b)=>{const sa=U.showDate(a,idx),sb=U.showDate(b,idx),da=(idx.F[a.id]&&idx.F[a.id].min)||120,db=(idx.F[b.id]&&idx.F[b.id].min)||120;return sa<sb+db*60000-120000&&sb<sa+da*60000-120000;};
     return Library.indexedContext({films:data.films,shows:data.shows,programmes:data.programmes,picked:plan.get(),watched:W.all(),want:Want.all(),keyOf:U.keyOf,isPast:s=>U.ended(s,idx),overlaps,programme:this.data.pf,city:this.data.city,cityOfShow:s=>idx.VN[s.v]?.city,programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id});

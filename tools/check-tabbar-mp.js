@@ -11,26 +11,30 @@ global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>store[k]=v,removeSto
 global.getCurrentPages=()=>[{route}];
 let def;global.Component=d=>def=d;
 require(path.join(root,'custom-tab-bar/index.js'));
-const c={data:JSON.parse(JSON.stringify(def.data)),setData(d){Object.assign(this.data,d)},...def.methods};
-def.lifetimes.attached.call(c);
 const a=require('assert');
-a.equal(c.data.selected,2);a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
-c.go({currentTarget:{dataset:{i:'2'}}});a.equal(scrolled,1);a.equal(switched,null);
-c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedule');a.equal(c.data.selected,0);
-route='pages/my/my';def.pageLifetimes.show.call(c);a.equal(c.data.selected,3);
+a.ok(!def.pageLifetimes||!def.pageLifetimes.show,'tab bar must not guess the route on show');
+const src=fs.readFileSync(root+'/custom-tab-bar/index.js','utf8').replace(/\/\/.*$/gm,'');a.ok(!/getCurrentPages|tabSel/.test(src),'tab bar does not guess from getCurrentPages / tabSel');
+const TB=require(path.join(root,'utils/tabbar.js'));
+const mk=()=>{const c={data:JSON.parse(JSON.stringify(def.data)),setData(d){Object.assign(this.data,d)},...def.methods};def.lifetimes.attached.call(c);return c;};
+const page=tb=>({data:{},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb});
+// 复现：切到「专题」时 getCurrentPages() 还是「片目」——底栏不再按它点亮，以页面 onShow 告诉的为准
+route='pages/films/films';
+const c=mk();a.equal(c.data.selected,-1);a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
+TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true,'page show snaps without animation');
+// 每个标签页源码在 onShow 里点亮自己的序号
+[['schedule',0],['programmes',1],['films',2],['my',3]].forEach(([n,i])=>{const js=fs.readFileSync(root+`/pages/${n}/${n}.js`,'utf8');a.ok(new RegExp(`onShow\\(\\)\\s*\\{\\s*TB\\.select\\(this, ${i}\\)`).test(js),n+' onShow selects '+i);a.ok(/^const TB = require\('..\/..\/utils\/tabbar.js'\)/m.test(js),n+' requires tabbar at top level');});
+// 再点当前标签：回到顶部，不切页
+c.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,1);a.equal(switched,null);
+// 点别的标签：本实例透镜滑过去（有动画），并切页
+c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedule');a.equal(c.data.selected,0);a.equal(c.data.snap,false);
+// 回到这一页：onShow 无动画地停回自己的标签（不会从上次点的位置滑回来）
+TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true);
+// 四个实例来回切，各自始终亮在自己的标签
+const bars=[mk(),mk(),mk(),mk()];[0,3,1,2,0,1,3].forEach(i=>{bars[i].go({currentTarget:{dataset:{i:String((i+1)%4)}}});TB.select(page(bars[i]),i);});bars.forEach((b,i)=>{TB.select(page(b),i);a.equal(b.data.selected,i);a.equal(b.data.snap,true);});
 require(path.join(root,'utils/cfg.js')).setTheme('dark');a.equal(c.data.dk,true);a.ok(/--glass:/.test(c.data.ps));
-def.lifetimes.detached.call(c);
+def.lifetimes.detached.call(c);bars.forEach(b=>def.lifetimes.detached.call(b));
 // watch
-const TB=require(path.join(root,'utils/tabbar.js'));const tb={data:{},setData(d){Object.assign(this.data,d)}};
+const tb={data:{},setData(d){Object.assign(this.data,d)}};
 const pg={data:{selectorType:''},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb};TB.watch(pg,['selectorType']);
 pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city'});a.equal(tb.data.hide,true);pg.setData({selectorType:''});a.equal(tb.data.hide,false);
-// 跨页滑动：新页面的透镜先无动画停在上一页点亮的位置，下一帧滑到自己的标签
-const G={};global.getApp=()=>({globalData:G});
-const mk=()=>({data:JSON.parse(JSON.stringify(def.data)),setData(d,cb){Object.assign(this.data,d);cb&&cb()},...def.methods});
-route='pages/schedule/schedule';const p1=mk();def.lifetimes.attached.call(p1);a.equal(p1.data.selected,0);a.equal(p1.data.snap,false);a.equal(G.tabSel,0);
-route='pages/my/my';const p2=mk();def.lifetimes.attached.call(p2);a.equal(p2.data.selected,0);a.equal(p2.data.snap,true);a.equal(G.tabSel,3);
-setTimeout(()=>{a.equal(p2.data.selected,3);a.equal(p2.data.snap,false);
-  route='pages/schedule/schedule';def.pageLifetimes.show.call(p1);a.equal(p1.data.selected,3);a.equal(p1.data.snap,true);
-  setTimeout(()=>{a.equal(p1.data.selected,0);a.equal(p1.data.snap,false);def.lifetimes.detached.call(p1);def.lifetimes.detached.call(p2);
-    console.log('PASS: liquid-glass tab bar — custom tabBar, route highlight, re-tap scrolls to top, dark mode, hides under popups, lens slides over from the previous tab.');},60);
-},60);
+console.log('PASS: liquid-glass tab bar — pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, dark mode, hides under popups.');
