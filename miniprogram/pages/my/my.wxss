@@ -480,3 +480,6 @@
 
 
 .me-new{display:inline-block;margin-left:calc(10 * var(--r));padding:0 calc(12 * var(--r));border-radius:calc(99 * var(--r));background:var(--accent);color:var(--bg);font-size:calc(17 * var(--fr));font-weight:700;line-height:1.6;vertical-align:middle}
+
+/* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
+page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }

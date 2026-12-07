@@ -225,7 +225,7 @@
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 
-<page-container show="{{tsShow || lgShow || ntShow}}" position="bottom" round="{{true}}" z-index="1200" custom-style="background:transparent" overlay-style="background:rgba(24,16,8,0.45)" bind:afterleave="sheetLeave">
+<page-container show="{{tsShow || lgShow || ntShow}}" position="bottom" round="{{true}}" z-index="1200" custom-style="background:transparent" overlay-style="background:rgba(24,16,8,0.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)" bind:afterleave="sheetLeave">
 <block wx:if="{{tsShow}}">
   <view class="ts-sheet" style="{{ps}}">
     <view class="ts-grab" />

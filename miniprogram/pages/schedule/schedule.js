@@ -57,7 +57,7 @@ Page({
   setView(e){const view=e.currentTarget.dataset.view;this.setData({view});try{wx.setStorageSync('sk-schedule-view',view);}catch{}},
   data: {view:wx.getStorageSync('sk-schedule-view')||'gantt', dense:wx.getStorageSync('sk-tt-density')==='overview', ttHH:204, onlyMine: false, hideRestricted: false, onlyAccess: false, restN: 0, accN: 0, selectorType: '', selectorQuery: '', selectorRows: [], programmeName: '', cityName: '', city: 'all', cityIndex: 0, cities: [], venueQuery: '', venueName: '', pf: 'all', vf: 'all', day: '', days: [], nowLine: null, todayOpen: false, myToday: [], myTodayTitle: '', progs: [], vchips: [], venues: [], vOpen: false, cols: [], ticks: [], H: 0, dayList: [], legend: [], span: '', count: 0, dayTitle: '', empty: '', scrollInto: '' },
 
-  onLoad(q) {
+  onLoad(q) { try { const TB = require('../../utils/tabbar.js'); if (TB && TB.watch) TB.watch(this, ['selectorType']); } catch (e) { } /* 弹层打开时收起液态玻璃底栏 */
     let om = false, hr = false; try { om = !!wx.getStorageSync('sk-only-mine'); hr = !!wx.getStorageSync('sk-hide-restricted'); } catch (e) { }
     this.setData({ i: I.dict(), en: I.isEn(), onlyMine: om, hideRestricted: hr });
     if (q && q.day) this.setData({ day: q.day });

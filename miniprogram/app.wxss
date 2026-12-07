@@ -79,3 +79,59 @@ input, textarea { color: var(--fg); }
 .prewarn.tight{color:var(--ochre)}
 .prewarn.clash{color:#c4372d}
 .prewarn.clash::before{content:"⚠ "}
+
+/* ===== 液态玻璃（2026-12-06，与网站 app.css「液态玻璃」一致）：浮在内容上的按钮与栏用半透明毛玻璃 + 内侧高光描边。
+   颜色变量浅色在这里，暗色在 utils/cfg.js 的 DARK。--glass 是浅玻璃（回到顶部、多选导出条），--glass-ink 是深玻璃（撤销条、轻提示）。
+   底部标签栏是 custom-tab-bar 组件（样式隔离，自带一套同样的变量）；标签页 wxss 里设 --tabh 给它留位置。 */
+page {
+  --glass: rgba(248, 242, 230, .68); --glass-rim: rgba(255, 255, 255, .62); --glass-hi: rgba(255, 255, 255, .85); --glass-shade: rgba(43, 33, 23, .2);
+  --glass-ink: rgba(36, 28, 21, .84); --glass-ink-rim: rgba(255, 255, 255, .16);
+  --tabh: 0px;
+}
+.wrap { padding-bottom: calc(150 * var(--r) + var(--tabh)); }
+.to-top {
+  bottom: calc(40 * var(--r) + var(--tabh));
+  background: var(--glass); border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(16 * var(--r)) calc(40 * var(--r)) calc(-14 * var(--r)) var(--glass-shade);
+}
+.home-tip, .home-tip-arrow {
+  background: var(--glass-ink);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+}
+.home-tip { border: 1px solid var(--glass-ink-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 calc(12 * var(--r)) calc(36 * var(--r)) rgba(0, 0, 0, .28); }
+
+/* ===== 液态玻璃第三批（2026-12-07）：弹层面板、遮罩、分段切换、图上小标签。
+   弹层要读字，用更实的「厚玻璃」--glass-thick（浅 88% / 暗 90%），只透出一点模糊的底色；遮罩加一层轻模糊。
+   这里用 page 前缀提高优先级，盖过各页面 wxss 里同名类的实底（页面样式比 app.wxss 后加载）。 */
+page { --glass-thick: rgba(248, 242, 230, .88); --glass-lens: rgba(255, 255, 255, .55); --glass-lens-hi: rgba(255, 255, 255, .9); --glass-lens-lo: rgba(255, 255, 255, .2); --glass-lens-acc: rgba(142, 42, 34, .1); }
+page .selector-mask, page .sel-mask, page .ad-mask, page .rc-mask {
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+page .selector-panel, page .sel-panel, page .ad-modal, page .rc-panel, page .ts-sheet {
+  background: var(--glass-thick); border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(30 * var(--r)) calc(90 * var(--r)) calc(-20 * var(--r)) var(--glass-shade);
+}
+page .rc-panel, page .ts-sheet { border-bottom: 0; }
+/* 分段切换（排片「时间轴 / 清单」、海报墙「网格 / 放映」）：玻璃胶囊 + 选中项是玻璃透镜，和底栏一致 */
+page .view-switch, page .pw-view-seg {
+  background: var(--glass); border: 1px solid var(--glass-rim); border-radius: 999px;
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(24 * var(--r)) calc(-12 * var(--r)) var(--glass-shade);
+}
+page .view-switch > view { border-radius: 999px; color: var(--muted); }
+page .view-switch .on, page .pw-view-b.on {
+  background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass-lens-acc);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-lens-hi), 0 1px 4px rgba(43, 33, 23, .12);
+}
+/* 海报上的小标签（影片页「可换 N」、海报墙票根数）：深玻璃 */
+page .pp-badge, page .wall-tix {
+  background: var(--glass-ink); border: 1px solid var(--glass-ink-rim);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+}
+/* 不支持毛玻璃的机型：弹层和切换条退回实底 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  page .selector-panel, page .sel-panel, page .ad-modal, page .rc-panel, page .ts-sheet, page .view-switch, page .pw-view-seg { background: var(--surface); }
+}

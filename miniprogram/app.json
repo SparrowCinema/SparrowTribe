@@ -41,6 +41,7 @@
     "pageOrientation": "auto"
   },
   "tabBar": {
+    "custom": true,
     "color": "@tabColor",
     "selectedColor": "@tabSel",
     "backgroundColor": "@tabBg",

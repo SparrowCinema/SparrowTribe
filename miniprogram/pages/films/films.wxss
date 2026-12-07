@@ -118,3 +118,6 @@
 .fhit { display: block; font-size: calc(19 * var(--fr)); line-height: 1.45; color: var(--muted); margin-top: calc(4 * var(--r)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .cat-more { margin:12rpx 0 4rpx; padding:18rpx 0; text-align:center; color:var(--muted); font-size:var(--t-s,22rpx); border-top:1px dashed var(--line); }
+
+/* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
+page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }

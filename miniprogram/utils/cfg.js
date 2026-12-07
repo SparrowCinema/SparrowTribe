@@ -21,20 +21,18 @@ let T = 'auto';
 try { const v = wx.getStorageSync(TKEY); if (v === 'light' || v === 'dark') T = v; } catch (e) { }
 const sysTheme = () => { try { const b = wx.getAppBaseInfo ? wx.getAppBaseInfo() : wx.getSystemInfoSync(); return b && b.theme === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
 const isDark = () => T === 'dark' || (T === 'auto' && sysTheme() === 'dark');
-const DARK = '--bg:#17130f;--surface:#211b15;--line:#3b3128;--line-soft:#2c241d;--fg:#f1e6d3;--muted:#a8977f;--accent:#d9634f;--teal:#4aa39d;--ochre:#d9953a;--chip:#2e261e;--float:rgba(33,27,21,.94);--bad-bg:#3b1f1b;--bad-fg:#ff8f80;--ic-filter:brightness(0) invert(.88);--ic-bg:transparent;--barS:22%;--barL:26%;--lineL:40%;--inkL:90%;';
+const DARK = '--bg:#17130f;--surface:#211b15;--line:#3b3128;--line-soft:#2c241d;--fg:#f1e6d3;--muted:#a8977f;--accent:#d9634f;--teal:#4aa39d;--ochre:#d9953a;--chip:#2e261e;--float:rgba(33,27,21,.94);--glass:rgba(33,27,21,.7);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shade:rgba(0,0,0,.55);--glass-ink:rgba(58,48,39,.82);--glass-ink-rim:rgba(255,255,255,.14);--glass-thick:rgba(33,27,21,.9);--glass-lens:rgba(255,255,255,.14);--glass-lens-hi:rgba(255,255,255,.22);--glass-lens-lo:rgba(255,255,255,.05);--glass-lens-acc:rgba(217,99,79,.16);--bad-bg:#3b1f1b;--bad-fg:#ff8f80;--ic-filter:brightness(0) invert(.88);--ic-bg:transparent;--barS:22%;--barL:26%;--lineL:40%;--inkL:90%;';
 // 微信原生的导航栏、底部标签栏、页面底色不吃 CSS，只能用接口按当前外观改；非标签页调用标签栏接口会失败，已吞掉
 const PAL = {
   light: { front: '#000000', nav: '#f8f2e6', page: '#efe6d4', tab: '#7a6a55', sel: '#8e2a22', border: 'white', bgt: 'dark', ic: '' },
   dark: { front: '#ffffff', nav: '#211b15', page: '#17130f', tab: '#a8977f', sel: '#d9634f', border: 'black', bgt: 'light', ic: '-d' }
 };
-const TABS = ['schedule', 'programmes', 'films', 'my'];
 const chrome = () => {
   const p = PAL[isDark() ? 'dark' : 'light'], nop = { fail() { } };
   try { wx.setNavigationBarColor(Object.assign({ frontColor: p.front, backgroundColor: p.nav }, nop)); } catch (e) { }
   try { wx.setBackgroundColor(Object.assign({ backgroundColor: p.page, backgroundColorTop: p.page, backgroundColorBottom: p.page }, nop)); } catch (e) { }
   try { wx.setBackgroundTextStyle(Object.assign({ textStyle: p.bgt }, nop)); } catch (e) { }
-  try { wx.setTabBarStyle(Object.assign({ color: p.tab, selectedColor: p.sel, backgroundColor: p.nav, borderStyle: p.border }, nop)); } catch (e) { }
-  TABS.forEach((n, i) => { try { wx.setTabBarItem(Object.assign({ index: i, iconPath: 'images/tab/' + n + p.ic + '.png', selectedIconPath: 'images/tab/' + n + '-on' + p.ic + '.png' }, nop)); } catch (e) { } });
+  // 底部标签栏已改为自定义液态玻璃组件（custom-tab-bar），它经 bind 自己跟随外观，不再调原生标签栏接口
 };
 const view = route => ({ ps: ps(route), notice: String(C.notice || ''), dk: isDark(), tpref: T });
 const set = c => {
