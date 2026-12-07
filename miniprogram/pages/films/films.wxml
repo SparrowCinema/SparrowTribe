@@ -1,11 +1,7 @@
 <page-meta page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <template name="catalog-pager">
-  <view wx:if="{{p.pages>1}}" class="catalog-pager">
-    <button class="catalog-page-btn" disabled="{{!p.prev}}" data-key="{{p.key}}" data-delta="-1" bindtap="turnRowPage">{{L.t(i,'上一页')}}</button>
-    <text class="mono">{{p.page}} / {{p.pages}}</text>
-    <button class="catalog-page-btn" disabled="{{!p.next}}" data-key="{{p.key}}" data-delta="1" bindtap="turnRowPage">{{L.t(i,'下一页')}}</button>
-  </view>
+  <view wx:if="{{p.more>0}}" class="cat-more" data-key="{{p.key}}" bindtap="moreRows" hover-class="hv">{{L.t(i,'继续显示')}}（{{p.more}}）</view>
 </template>
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
@@ -82,7 +78,6 @@
       </view>
     </block>
   </view>
-  <template is="catalog-pager" data="{{p:liveGroupsPager,i:i}}" />
 
   <!-- 搜索或「我的」筛选时：命中的往期影片按专题全部列出，不用书架 -->
   <block wx:if="{{pastList.length}}">

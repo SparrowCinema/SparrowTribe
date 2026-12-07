@@ -117,10 +117,7 @@
 /* 片目搜索：只靠影展与荣誉搜到时，显示命中的那条荣誉（films.js hitOf） */
 .fhit { display: block; font-size: calc(19 * var(--fr)); line-height: 1.45; color: var(--muted); margin-top: calc(4 * var(--r)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.catalog-pager { display:flex; align-items:center; justify-content:center; gap:16rpx; margin:12rpx 0; color:var(--muted); font-size:var(--t-s,22rpx); }
-.catalog-page-btn { margin:0; min-width:120rpx; padding:6rpx 16rpx; border:1px solid var(--line); border-radius:12rpx; line-height:1.7; background:var(--surface); color:var(--fg); font-size:inherit; }
-.catalog-page-btn::after { border:0; }
-.catalog-page-btn[disabled] { opacity:.4; background:var(--surface); color:var(--muted); }
+.cat-more { margin:12rpx 0 4rpx; padding:18rpx 0; text-align:center; color:var(--muted); font-size:var(--t-s,22rpx); border-top:1px dashed var(--line); }
 
 /* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
