@@ -1,5 +1,7 @@
 {
   "exact": {
+    "网页端液态玻璃升级": "Liquid glass on the web",
+    "网页玻璃控件": "Glass controls on the web",
     "继续显示": "Show more",
     "大片库分页": "Large catalogue pagination",
     "到了新城市自动更新定位": "Location updates automatically in a new city",
@@ -28725,6 +28727,8 @@
     "新增 2027 圣丹斯与鹿特丹电影节专题": "Added 2027 Sundance & IFFR Rotterdam Specials",
     "上线「2027年圣丹斯电影节」（博尔德首届，1月21日–31日）与「2027鹿特丹国际电影节」（第56届，1月28日–2月7日）两个影展专题，已率先收录两展官方首批公布片单、博尔德与鹿特丹官方放映场馆及鹿特丹竞赛评审团，后续将随官网发布持续同步完整片单与排片。": "Launched festival specials for the 2027 Sundance Film Festival (Boulder debut, Jan 21–31) and 56th IFFR Rotterdam (Jan 28–Feb 7), featuring their first officially announced titles, official venues, and IFFR 2027 competition juries. Full lineups and schedules will sync continuously as announced.",
     "筛选弹层、底部弹层和观影结算面板换成更实的毛玻璃，背后的页面轻轻模糊；排片「时间轴 / 清单」与密度、中 / EN、护照「签章 / 成长」、外观、影院排序等切换都改成和底栏同款的玻璃胶囊。": "Filter sheets, bottom sheets and the recap panel now use denser frosted glass with a softly blurred page behind; the schedule's timeline/list and density switches, 中/EN, the passport's Stamps/Growth tabs, appearance and venue sorting now share the tab bar's glass capsule.",
-    "底部导航改为悬浮的玻璃胶囊：半透明、带高光，切换页面时玻璃滑块跟着移动，再点当前标签回到顶部；回到顶部、撤销提示、票根导出条和影片页分享按钮也换成同款玻璃。": "The bottom navigation is now a floating glass capsule: translucent with a soft highlight, and a glass slider that follows you between tabs; tap the current tab again to jump to the top. Back-to-top, undo prompts, the ticket export bar and the film page share buttons use the same glass."
+    "底部导航改为悬浮的玻璃胶囊：半透明、带高光，切换页面时玻璃滑块跟着移动，再点当前标签回到顶部；回到顶部、撤销提示、票根导出条和影片页分享按钮也换成同款玻璃。": "The bottom navigation is now a floating glass capsule: translucent with a soft highlight, and a glass slider that follows you between tabs; tap the current tab again to jump to the top. Back-to-top, undo prompts, the ticket export bar and the film page share buttons use the same glass.",
+    "网站的筛选、笔记与结算弹层采用厚玻璃，排片视图、护照、外观和海报墙等分段控件采用滑动玻璃透镜；支持降低透明度和减少动态效果。": "The website now uses denser frosted glass for filters, notes and recap panels, plus sliding glass lenses on schedule, passport, appearance and poster-wall switches. Reduce Transparency and Reduce Motion are respected where supported.",
+    "网页上的分段切换与弹层使用液态玻璃；在支持的浏览器中，开启系统的降低透明度或减少动态效果可降低这些视觉效果。": "The website uses liquid glass for segmented switches and panels. On supported browsers, the system’s Reduce Transparency and Reduce Motion settings reduce these effects."
   }
 }
