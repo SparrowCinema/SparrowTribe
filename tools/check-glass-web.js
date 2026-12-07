@@ -5,7 +5,7 @@ const root=path.join(__dirname,'..');
 const src=fs.readFileSync(path.join(root,'js/glass.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'app.css'),'utf8');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.ok(html.indexOf('js/glass.js')>=0&&html.indexOf('js/glass.js')<html.indexOf('js/router.js'),'loaded before router');
+assert.ok(html.indexOf('js/glass.js')>=0&&html.indexOf('js/glass.js')<html.indexOf('<script src="js/router.js"'),'loaded before router');
 assert.ok(css.includes('webGlassReplay')&&css.includes('prefers-reduced-motion:reduce')&&css.includes('prefers-reduced-transparency:reduce'));
 const make=(cls,tag='div',attrs={},rect={x:0,y:0,w:100,h:32})=>{
   const classes=new Set(cls.split(' ').filter(Boolean)),a=new Map(Object.entries(attrs)),s=new Map();

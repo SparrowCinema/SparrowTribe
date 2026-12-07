@@ -29536,7 +29536,7 @@
     "点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。": "Tap films you have seen (rate for precision); older titles are logged under their release year so they do not affect this year's recap.",
     "已补记进观影护照 · 顺手打个星更准": "Backfilled to passport · rate for a tighter match",
     "已补记进观影护照": "Backfilled to passport",
-    "网站的筛选、笔记与结算弹层采用厚玻璃，排片视图、护照、外观和海报墙等分段控件采用滑动玻璃透镜；支持降低透明度和减少动态效果。": "The website now uses denser frosted glass for filters, notes and recap panels, plus sliding glass lenses on schedule, passport, appearance and poster-wall switches. Reduce Transparency and Reduce Motion are respected where supported.",
+    "网站的筛选弹层、底部弹层和观影结算面板换成更实的毛玻璃；排片「时间轴 / 清单」与密度、中 / EN、护照「签章 / 成长」、外观、海报墙等切换改成玻璃胶囊，选中的玻璃透镜会滑过去。和小程序一致，系统开启「降低透明度」或「减少动态效果」时自动减弱。": "Filter sheets, bottom sheets and the recap panel on the website now use denser frosted glass; the schedule's timeline/list and density switches, 中/EN, the passport's Stamps/Growth tabs, appearance and poster-wall switches become glass capsules with a sliding glass lens. As in the mini-program, Reduce Transparency and Reduce Motion tone the effects down.",
     "网页上的分段切换与弹层使用液态玻璃；在支持的浏览器中，开启系统的降低透明度或减少动态效果可降低这些视觉效果。": "The website uses liquid glass for segmented switches and panels. On supported browsers, the system’s Reduce Transparency and Reduce Motion settings reduce these effects."
   }
 }
