@@ -15,33 +15,35 @@ const a=require('assert');
 a.ok(!def.pageLifetimes||!def.pageLifetimes.show,'tab bar must not guess the route on show');
 const src=fs.readFileSync(root+'/custom-tab-bar/index.js','utf8').replace(/\/\/.*$/gm,'');a.ok(!/getCurrentPages|tabSel/.test(src),'tab bar does not guess from getCurrentPages / tabSel');
 const TB=require(path.join(root,'utils/tabbar.js'));
-const mk=()=>{const c={data:JSON.parse(JSON.stringify(def.data)),setData(d){Object.assign(this.data,d)},...def.methods};def.lifetimes.attached.call(c);return c;};
+const mk=()=>{const c={data:JSON.parse(JSON.stringify(def.data)),setData(d,cb){Object.assign(this.data,d);cb&&cb();},...def.methods};def.lifetimes.attached.call(c);return c;};
 const page=tb=>({data:{},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb});
 // 复现：切到「专题」时 getCurrentPages() 还是「片目」——底栏不再按它点亮，以页面 onShow 告诉的为准
 route='pages/films/films';
 const c=mk();a.equal(c.data.selected,-1);a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
-TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true,'page show snaps without animation');
+TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.own,1);a.equal(c.data.snap,true,'cold launch snaps without animation');
 // 每个标签页源码在 onShow 里点亮自己的序号
 [['schedule',0],['programmes',1],['films',2],['my',3]].forEach(([n,i])=>{const js=fs.readFileSync(root+`/pages/${n}/${n}.js`,'utf8');a.ok(new RegExp(`onShow\\(\\)\\s*\\{\\s*TB\\.select\\(this, ${i}\\)`).test(js),n+' onShow selects '+i);a.ok(/^const TB = require\('..\/..\/utils\/tabbar.js'\)/m.test(js),n+' requires tabbar at top level');});
 // 再点当前标签：回到顶部，不切页
 c.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,1);a.equal(switched,null);
-// 点别的标签：本实例透镜滑过去（有动画），并切页
-c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedule');a.equal(c.data.selected,0);a.equal(c.data.snap,false);
-// 回到这一页：onShow 无动画地停回自己的标签（不会从上次点的位置滑回来）
+// 点别的标签：不抢先移动旧页透镜（避免切页瞬间回跳），直接切页
+c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedule');a.equal(c.data.selected,1);a.equal(c.data.own,1);
+// 回到同一页（如从详情页返回）：不重播滑动，直接无动画停在本页
 TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true);
-// 四个实例来回切，各自始终亮在自己的标签
-const bars=[mk(),mk(),mk(),mk()];[0,3,1,2,0,1,3].forEach(i=>{bars[i].go({currentTarget:{dataset:{i:String((i+1)%4)}}});TB.select(page(bars[i]),i);});bars.forEach((b,i)=>{TB.select(page(b),i);a.equal(b.data.selected,i);a.equal(b.data.snap,true);});
-// 切页途中（switchTab 还没回调）再点同一个标签：不当成「回到顶部」，也不重复切页
-{const b=mk();TB.select(page(b),1);swMode='hold';switched=null;const sc=scrolled;
+// 切到另一页：新页透镜先无动画停在上一页（1），下一帧带回弹滑到本页（0）
+const b0=mk();TB.select(page(b0),0);a.equal(b0.data.selected,1,'incoming bar starts at prev tab');a.equal(b0.data.own,0);a.equal(b0.data.snap,true);
+// 切页途中（switchTab 还没回调）再点任何标签：不当成「回到顶部」，也不重复切页
+{TB.reset();const b=mk();TB.select(page(b),1);swMode='hold';switched=null;const sc=scrolled;
  b.go({currentTarget:{dataset:{i:'2'}}});a.equal(switched,'/pages/films/films');switched=null;
  b.go({currentTarget:{dataset:{i:'2'}}});a.equal(scrolled,sc,'tap during switch is not scroll-to-top');a.equal(switched,null);
+ b.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,sc,'tap own during switch is ignored');
  held.complete();swMode='ok';
- // 切页失败：透镜回到本页自己的标签
- swMode='fail';b.go({currentTarget:{dataset:{i:'3'}}});a.equal(b.data.selected,1,'switchTab fail restores own tab');a.equal(b.data.own,1);swMode='ok';
+ // 切页失败：透镜仍停在本页自己的标签
+ swMode='fail';b.go({currentTarget:{dataset:{i:'3'}}});a.equal(b.data.selected,1,'switchTab fail keeps own tab');a.equal(b.data.own,1);swMode='ok';
  // 失败后再点本页标签仍是回到顶部
  b.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,sc+1);def.lifetimes.detached.call(b);}
 require(path.join(root,'utils/cfg.js')).setTheme('dark');a.equal(c.data.dk,true);a.ok(/--glass:/.test(c.data.ps));
-def.lifetimes.detached.call(c);bars.forEach(b=>def.lifetimes.detached.call(b));
+def.lifetimes.detached.call(c);
+setTimeout(()=>{a.equal(b0.data.selected,0,'incoming bar slides to target tab with spring');a.equal(b0.data.snap,false);def.lifetimes.detached.call(b0);},50);
 // watch
 const tb={data:{},setData(d){Object.assign(this.data,d)}};
 const pg={data:{selectorType:''},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb};TB.watch(pg,['selectorType']);
@@ -54,4 +56,4 @@ pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city
    a.ok(lt&&dk,'tier '+n+' colours defined');a.ok(cr('#fffaf0',lt)>=4.5&&cr('#fffaf0',dk)>=4.5,'tier '+n+' white text contrast ≥ 4.5');
    a.ok(new RegExp(`seg-lens\\.t${n} \\{[^}]*var\\(--tier${n}\\)`).test(wx),'tier lens '+n+' uses --tier'+n);}
  const my=fs.readFileSync(root+'/pages/my/my.wxml','utf8');a.ok(/class="gt glass-seg"[^>]*--n:3/.test(my)&&/class="gt glass-seg"[^>]*><view class="seg-lens"/.test(my),'growth sub-tabs use glass-seg');}
-console.log('PASS: liquid-glass tab bar — pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
+console.log('PASS: liquid-glass tab bar — pages set their own tab on show (no route guessing), cross-tab spring slide from prev tab, re-tap scrolls to top, no scroll-to-top mid-switch, switchTab fail safe, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');

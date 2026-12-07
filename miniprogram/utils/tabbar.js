@@ -12,12 +12,25 @@ const watch = (page, keys) => {
     try { const tb = this.getTabBar && this.getTabBar(); if (tb) tb.setData({ hide: h }); } catch (e) { }
   };
 };
-// 标签页 onShow 里调 TB.select(this, 序号)：把本页底栏直接、无动画地点亮到自己的标签（0 排片 1 专题 2 片目 3 我的）。
-// 微信官方自定义 tabBar 的做法；不要改回让底栏按 getCurrentPages() 猜，切页瞬间会猜成上一页。
+// 标签页 onShow 里调 TB.select(this, 序号)（0 排片 1 专题 2 片目 3 我的）。
+// 由页面显式告知自己的序号，不按 getCurrentPages() 猜路由；从别的标签切过来时，新页底栏透镜先无动画停在上一页位置，下一帧滑到本页并回弹。
+let last = -1;
 const select = (page, i) => {
   try {
+    const prev = last;
+    last = i;
     const tb = page.getTabBar && page.getTabBar();
-    if (tb) { tb._going = false; if (tb.data.selected !== i || tb.data.own !== i || !tb.data.snap) tb.setData({ selected: i, own: i, snap: true }); }
+    if (!tb) return;
+    clearTimeout(tb._slide);
+    tb._going = false;
+    if (prev >= 0 && prev !== i) {
+      tb.setData({ selected: prev, own: i, snap: true }, () => {
+        tb._slide = setTimeout(() => tb.setData({ selected: i, snap: false }), 24);
+      });
+    } else if (tb.data.selected !== i || tb.data.own !== i || !tb.data.snap) {
+      tb.setData({ selected: i, own: i, snap: true });
+    }
   } catch (e) { }
 };
-module.exports = { watch, select };
+const reset = () => { last = -1; };
+module.exports = { watch, select, reset };

@@ -15,20 +15,20 @@ Component({
       this.setData({ items: TABS.map(([n, t]) => ({ n, t: I.tr(t), url: '/pages/' + n + '/' + n })) });
       cfg.bind(this);
     },
-    detached() { if (this.__cfgOff) this.__cfgOff(); }
+    detached() { if (this.__cfgOff) this.__cfgOff(); clearTimeout(this._slide); }
   },
   methods: {
-    // own：本页自己的标签（页面 onShow 经 TB.select 设好）；selected 只是透镜现在停在哪儿。
-    // 正在切页（_going）时再点：同一个标签忽略，不当成「回到顶部」；switchTab 失败就回到本页自己的标签。
+    // own：本页自己的标签（页面 onShow 经 TB.select 设好）；selected 是透镜现在停在哪儿。
+    // 切页时不抢先改本页透镜，交由目标页 onShow 的 TB.select 从上一页位置连续滑过来并回弹，避免切页瞬间回跳；
+    // 正在切页（_going）时忽略重复点击，不误判为「回到顶部」。
     go(e) {
       const i = Number(e.currentTarget.dataset.i);
-      if (this._going) { if (i === this.data.selected) return; }
-      else if (i === this.data.own) { wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部
+      if (this._going) return;
+      if (i === this.data.own) { wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部
+      clearTimeout(this._slide);
       this._going = true;
-      this.setData({ selected: i, snap: false });
       wx.switchTab({
         url: this.data.items[i].url,
-        fail: () => { if (this.data.own >= 0) this.setData({ selected: this.data.own, snap: false }); },
         complete: () => { this._going = false; }
       });
     }
