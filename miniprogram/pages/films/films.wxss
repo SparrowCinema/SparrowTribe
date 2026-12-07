@@ -20,10 +20,10 @@
 .ghm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .gh2 .gh-name { white-space: normal; font-size: calc(25.8 * var(--fr)); font-weight: 900; }
 .gh-meta { font-size: calc(23.2 * var(--fr)); color: var(--muted); letter-spacing: calc(2 * var(--r)); margin-top: calc(8 * var(--r)); }
-.fold { flex: none; width: calc(60 * var(--r)); height: calc(60 * var(--r)); border-radius: 50%; border: calc(2 * var(--r)) solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: center; transition: transform .25s; }
-.fold .chev { font-size: calc(28.1 * var(--fr)); line-height: 1; margin-top: calc(-10 * var(--r)); color: var(--fg); transition: transform .25s; }
-.fold.shut { background: var(--fg); border-color: var(--fg); }
-.fold.shut .chev { color: var(--bg); transform: rotate(-90deg); margin-top: 0; margin-left: calc(-8 * var(--r)); }
+.fold { flex: none; width: calc(60 * var(--r)); height: calc(60 * var(--r)); box-sizing: border-box; border-radius: 50%; border: 1px solid var(--glass-rim); background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-lo)), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(20 * var(--r)) calc(-10 * var(--r)) var(--glass-shade); display: flex; align-items: center; justify-content: center; transition: transform .25s, background .2s, border-color .2s, box-shadow .2s; }
+.fold .chev { font-size: calc(28.1 * var(--fr)); line-height: 1; margin-top: calc(-10 * var(--r)); color: var(--fg); transition: transform .25s, color .2s; }
+.fold.shut { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%), var(--glass-ink); border-color: var(--glass-ink-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 calc(8 * var(--r)) calc(20 * var(--r)) calc(-8 * var(--r)) rgba(0, 0, 0, .28); }
+.fold.shut .chev { color: #fffaf0; transform: rotate(-90deg); margin-top: 0; margin-left: calc(-8 * var(--r)); }
 .stk { display: flex; align-items: center; flex: none; }
 .sp { width: calc(38 * var(--r)); height: calc(54 * var(--r)); border-radius: calc(8 * var(--r)); margin-left: calc(-16 * var(--r)); border: calc(4 * var(--r)) solid var(--bg); box-shadow: 0 calc(2 * var(--r)) calc(6 * var(--r)) rgba(40,25,10,.18); }
 .stk .sp:first-child { margin-left: 0; }

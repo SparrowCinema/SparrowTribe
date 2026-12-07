@@ -2087,3 +2087,9 @@ a.my-entry{color:inherit;text-decoration:none}.my-dashboard .my-menu>a.my-entry:
 .vm-open{background:color-mix(in srgb,var(--accent) 7%,var(--glass));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 body .ticket-month-h{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 @media (prefers-reduced-transparency:reduce){.topbar,body::before,.fd-jump,.vm-seg,.vm-zbtns,#safe-nudge,.vm-open,body .ticket-month-h{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* 片目与往期专题展开/折叠圆钮（与小程序 films.wxss .fold 一致）：统一轻玻璃高光描边，保留展开浅玻璃 / 收起深玻璃两态，不加 backdrop-filter 模糊负担 */
+.fold-btn{background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.08)),var(--glass);border-color:var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 12px -6px var(--glass-shade)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fold-btn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),var(--glass)}}
+:root[data-theme="dark"] .fold-btn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),var(--glass)}
+.fsec.closed .fold-btn,details:not([open])>summary .fold-btn,.past-drawer:not(.open) .past-drawer-h .fold-btn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),var(--glass-ink);color:#fffaf0;border-color:var(--glass-ink-rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px -5px rgba(0,0,0,.28)}
