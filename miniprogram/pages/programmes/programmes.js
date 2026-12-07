@@ -16,11 +16,12 @@ Page({
   toTop() { T.go(); },
   data: { live: [], soon: [], past: [], pastYears: [], pastYearPills: [], pastMinis: [], pastByYear: false, pastYearFilt: '', total: 0, pastOpen: false },
   switchLang() { app.switchLang(); },
-  onLoad() { this.setData({ i: I.dict(), en: I.isEn() }); this.off = app.onData(() => this.build()); this.build(); },
-  onShow() { TB.select(this, 1); Stats.stat('pv', 'programmes'); wx.setNavigationBarTitle({ title: t('专题') }); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.build(); },
+  onLoad() { this.setData({ i: I.dict(), en: I.isEn() }); wx.setNavigationBarTitle({ title: t('专题') }); this.off = app.onData(() => this.build()); this.build(); },
+  onShow() { TB.select(this, 1); Stats.stat('pv', 'programmes'); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } if (TB.stale(this)) this.build(); /* 刚建过就不重建，见 utils/tabbar.js 的 stale */ },
   onUnload() { this.off && this.off(); },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
   build() {
+    TB.mark(this);
     const data = app.globalData.data, idx = U.index(data), now = Date.now();
     const list = data.programmes.map((p, i) => {
       const { shows, up, a, b, status } = U.progInfo(p, data, idx, now);
