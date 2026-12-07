@@ -6,8 +6,8 @@ const appJson=JSON.parse(fs.readFileSync(root+'/app.json','utf8'));
 require('node:assert').ok(appJson.tabBar.custom===true&&appJson.tabBar.list.length===4,'app.json uses the custom tab bar and keeps the list');
 const wxml=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8');require('node:assert').ok(/tb-lens/.test(wxml)&&/bindtap="go"/.test(wxml),'tab bar has the glass lens and taps');
 const path=require('node:path');
-let route='pages/films/films',switched=null,scrolled=0,store={};
-global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>store[k]=v,removeStorageSync(){},getWindowInfo:()=>({windowWidth:390}),getAppBaseInfo:()=>({theme:'light'}),onThemeChange(){},switchTab:o=>switched=o.url,pageScrollTo:()=>scrolled++,setNavigationBarColor(){},setBackgroundColor(){},setBackgroundTextStyle(){}};
+let swMode='ok',held=null,route='pages/films/films',switched=null,scrolled=0,store={};
+global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>store[k]=v,removeStorageSync(){},getWindowInfo:()=>({windowWidth:390}),getAppBaseInfo:()=>({theme:'light'}),onThemeChange(){},switchTab:o=>{switched=o.url;if(swMode==='hold'){held=o;return;}if(swMode==='fail')o.fail&&o.fail({});else o.success&&o.success();o.complete&&o.complete();},pageScrollTo:()=>scrolled++,setNavigationBarColor(){},setBackgroundColor(){},setBackgroundTextStyle(){}};
 global.getCurrentPages=()=>[{route}];
 let def;global.Component=d=>def=d;
 require(path.join(root,'custom-tab-bar/index.js'));
@@ -31,10 +31,27 @@ c.go({currentTarget:{dataset:{i:'0'}}});a.equal(switched,'/pages/schedule/schedu
 TB.select(page(c),1);a.equal(c.data.selected,1);a.equal(c.data.snap,true);
 // 四个实例来回切，各自始终亮在自己的标签
 const bars=[mk(),mk(),mk(),mk()];[0,3,1,2,0,1,3].forEach(i=>{bars[i].go({currentTarget:{dataset:{i:String((i+1)%4)}}});TB.select(page(bars[i]),i);});bars.forEach((b,i)=>{TB.select(page(b),i);a.equal(b.data.selected,i);a.equal(b.data.snap,true);});
+// 切页途中（switchTab 还没回调）再点同一个标签：不当成「回到顶部」，也不重复切页
+{const b=mk();TB.select(page(b),1);swMode='hold';switched=null;const sc=scrolled;
+ b.go({currentTarget:{dataset:{i:'2'}}});a.equal(switched,'/pages/films/films');switched=null;
+ b.go({currentTarget:{dataset:{i:'2'}}});a.equal(scrolled,sc,'tap during switch is not scroll-to-top');a.equal(switched,null);
+ held.complete();swMode='ok';
+ // 切页失败：透镜回到本页自己的标签
+ swMode='fail';b.go({currentTarget:{dataset:{i:'3'}}});a.equal(b.data.selected,1,'switchTab fail restores own tab');a.equal(b.data.own,1);swMode='ok';
+ // 失败后再点本页标签仍是回到顶部
+ b.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,sc+1);def.lifetimes.detached.call(b);}
 require(path.join(root,'utils/cfg.js')).setTheme('dark');a.equal(c.data.dk,true);a.ok(/--glass:/.test(c.data.ps));
 def.lifetimes.detached.call(c);bars.forEach(b=>def.lifetimes.detached.call(b));
 // watch
 const tb={data:{},setData(d){Object.assign(this.data,d)}};
 const pg={data:{selectorType:''},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb};TB.watch(pg,['selectorType']);
 pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city'});a.equal(tb.data.hide,true);pg.setData({selectorType:''});a.equal(tb.data.hide,false);
-console.log('PASS: liquid-glass tab bar — pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, dark mode, hides under popups.');
+// 必看 / 可看 / 随缘透镜上的白字（#fffaf0）浅色、暗色都要 ≥ 4.5:1（WCAG AA）
+{const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(x,y)=>{const p=lum(x),q=lum(y);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05)};
+ const wx=fs.readFileSync(root+'/app.wxss','utf8'),cj=fs.readFileSync(root+'/utils/cfg.js','utf8');
+ for(const n of [1,2,3]){const lt=(wx.match(new RegExp(`--tier${n}: (#[0-9a-f]{6})`))||[])[1],dk=(cj.match(new RegExp(`--tier${n}:(#[0-9a-f]{6})`))||[])[1];
+   a.ok(lt&&dk,'tier '+n+' colours defined');a.ok(cr('#fffaf0',lt)>=4.5&&cr('#fffaf0',dk)>=4.5,'tier '+n+' white text contrast ≥ 4.5');
+   a.ok(new RegExp(`seg-lens\\.t${n} \\{[^}]*var\\(--tier${n}\\)`).test(wx),'tier lens '+n+' uses --tier'+n);}
+ const my=fs.readFileSync(root+'/pages/my/my.wxml','utf8');a.ok(/class="gt glass-seg"[^>]*--n:3/.test(my)&&/class="gt glass-seg"[^>]*><view class="seg-lens"/.test(my),'growth sub-tabs use glass-seg');}
+console.log('PASS: liquid-glass tab bar — pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');

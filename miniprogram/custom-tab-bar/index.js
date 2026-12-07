@@ -9,7 +9,7 @@ Component({
   // selected 由页面告诉底栏（页面 onShow 里调 utils/tabbar.js 的 select），底栏自己不再猜路由：
   // 切页那一刻 getCurrentPages() 可能还是上一页，猜错就会亮在别的标签上、来回跳。
   // snap 为真时透镜没有过渡（页面显示时直接停到位）；只有在本页底栏上点击（go）才有滑动动画。
-  data: { selected: -1, hide: false, items: [], ps: '', dk: false, snap: true },
+  data: { selected: -1, own: -1, hide: false, items: [], ps: '', dk: false, snap: true },
   lifetimes: {
     attached() {
       this.setData({ items: TABS.map(([n, t]) => ({ n, t: I.tr(t), url: '/pages/' + n + '/' + n })) });
@@ -18,11 +18,19 @@ Component({
     detached() { if (this.__cfgOff) this.__cfgOff(); }
   },
   methods: {
+    // own：本页自己的标签（页面 onShow 经 TB.select 设好）；selected 只是透镜现在停在哪儿。
+    // 正在切页（_going）时再点：同一个标签忽略，不当成「回到顶部」；switchTab 失败就回到本页自己的标签。
     go(e) {
       const i = Number(e.currentTarget.dataset.i);
-      if (i === this.data.selected) { wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部
+      if (this._going) { if (i === this.data.selected) return; }
+      else if (i === this.data.own) { wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部
+      this._going = true;
       this.setData({ selected: i, snap: false });
-      wx.switchTab({ url: this.data.items[i].url });
+      wx.switchTab({
+        url: this.data.items[i].url,
+        fail: () => { if (this.data.own >= 0) this.setData({ selected: this.data.own, snap: false }); },
+        complete: () => { this._going = false; }
+      });
     }
   }
 });
