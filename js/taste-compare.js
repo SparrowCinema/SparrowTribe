@@ -270,7 +270,14 @@ document.addEventListener('click', async e => {
     const cur = watched[id];
     const nextR = cur && cur.r === v ? 0 : v;
     if (cur && !cur.del && cur.d) {
-      watched[id] = Object.assign({}, cur, { r: nextR, t: Date.now() });
+      if (Array.isArray(cur.v) && cur.v.length >= 2 && window.SparrowGrowth) {
+        const vs = window.SparrowGrowth.views(cur);
+        const last = vs[vs.length - 1];
+        const res = window.SparrowGrowth.putView(cur, vs.length - 1, Object.assign({}, last, { r: nextR }));
+        watched[id] = Object.assign(res.rec || cur, { r: nextR, t: Date.now() });
+      } else {
+        watched[id] = Object.assign({}, cur, { r: nextR, t: Date.now() });
+      }
     } else {
       const g = watchGuess(id);
       const d = SparrowTasteCompare.quickDate(f.y, g.d, !!g.k);

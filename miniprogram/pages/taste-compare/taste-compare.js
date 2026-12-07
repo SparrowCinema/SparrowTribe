@@ -3,6 +3,7 @@ const W = require('../../utils/watched.js');
 const Want = require('../../utils/want.js');
 const plan = require('../../utils/plan.js');
 const TC = require('../../utils/taste-compare.js');
+const Growth = require('../../utils/growth.js');
 const I = require('../../utils/i18n.js');
 const CFG = require('../../utils/cfg.js');
 const t = I.tr;
@@ -191,7 +192,14 @@ Page({
     const cur = W.get(id);
     const nextR = cur && cur.r === r ? 0 : r;
     if (cur && cur.d) {
-      W.set(id, Object.assign({}, cur, { r: nextR }));
+      if (Array.isArray(cur.v) && cur.v.length >= 2) {
+        const vs = Growth.views(cur);
+        const last = vs[vs.length - 1];
+        const res = Growth.putView(cur, vs.length - 1, Object.assign({}, last, { r: nextR }));
+        W.set(id, Object.assign(res.rec || cur, { r: nextR }));
+      } else {
+        W.set(id, Object.assign({}, cur, { r: nextR }));
+      }
     } else {
       const g = W.guess(id, data, idx, plan.get());
       const d = TC.quickDate(f.y, g.d, !!g.k);
