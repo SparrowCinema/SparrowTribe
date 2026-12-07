@@ -15,10 +15,9 @@ const watch = (page, keys) => {
 // 标签页 onShow 里调 TB.select(this, 序号)：把本页底栏直接、无动画地点亮到自己的标签（0 排片 1 专题 2 片目 3 我的）。
 // 微信官方自定义 tabBar 的做法；不要改回让底栏按 getCurrentPages() 猜，切页瞬间会猜成上一页。
 const select = (page, i) => {
-  try { getApp().globalData.tabNext = -1; } catch (e) { }
   try {
     const tb = page.getTabBar && page.getTabBar();
-    if (tb) { tb._going = false; if (tb.data.selected !== i || tb.data.own !== i || !tb.data.snap) tb.setData({ selected: i, own: i, snap: true }); }
+    if (tb) { tb._going = false; tb.setData({ selected: i, own: i, snap: true }); } // 每次都 setData：只看 tb.data 判断「已经对了」不可靠，渲染层可能没收到
   } catch (e) { }
 };
 // 标签页 onShow 里先问 TB.stale(this)：build 过、不到 FRESH（60 秒）、期间也没有云端同步改写本机记录，就不再整页重建。
