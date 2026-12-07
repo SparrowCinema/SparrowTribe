@@ -9,8 +9,9 @@ const itemsOf = () => TABS.map(([n, t]) => ({ n, t: I.tr(t), url: '/pages/' + n 
 Component({
   // selected 由页面告诉底栏（页面 onShow 里调 utils/tabbar.js 的 select），底栏自己不再猜路由：
   // 切页那一刻 getCurrentPages() 可能还是上一页，猜错就会亮在别的标签上、来回跳。
+  // pop：页面显示时透镜在原地淡入、微微放大回弹（1 / 2 两个同样的动画轮换，换名字才会重播）；只看本实例自己的状态，不记跨页位置。
   // snap 为真时透镜没有过渡（页面显示时直接停到位）；只有在本页底栏上点击（go）才有滑动动画。
-  data: { selected: -1, own: -1, hide: false, items: [], ps: '', dk: false, snap: true },
+  data: { selected: -1, own: -1, hide: false, items: [], ps: '', dk: false, snap: true, pop: 0 },
   lifetimes: {
     // 文字一定要在 attached 里 setData：在 created 里直接改 this.data 不会送到渲染层（2026-12-07 #846 这样做过，
     // 真机上底栏只剩一条空胶囊、没有图标和文字，#847 改回）。透镜位置也只能由 setData（TB.select）决定。

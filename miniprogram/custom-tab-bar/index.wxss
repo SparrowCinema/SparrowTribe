@@ -26,18 +26,28 @@
 .tb.dk .tb-in::after { opacity: .3; }
 .tb-lens {
   position: absolute; top: calc(8 * var(--r)); bottom: calc(8 * var(--r)); left: calc(8 * var(--r)); width: calc((100% - 16 * var(--r)) / 4);
+  transition: transform .48s cubic-bezier(.32, 1.38, .48, 1), opacity .2s;
+}
+/* 透镜的玻璃画在里层：外层只管位置（translateX），里层才能单独做缩放回弹 */
+.tb-lg {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0;
   border-radius: 999px; background: linear-gradient(180deg, var(--g-lens), rgba(255, 255, 255, .18)); background-color: rgba(142, 42, 34, .08);
   box-shadow: inset 0 1px 0 var(--g-lens-hi), 0 calc(2 * var(--r)) calc(8 * var(--r)) rgba(43, 33, 23, .12);
-  transition: transform .48s cubic-bezier(.32, 1.38, .48, 1);
 }
-.tb.dk .tb-lens { background-color: rgba(217, 99, 79, .16); }
+.tb.dk .tb-lg { background-color: rgba(217, 99, 79, .16); }
+/* 进入页面：透镜在当前位置淡入、从 0.9 回弹到 1（两个同样的动画轮换，每次显示都会重播） */
+.tb-lg.pop1 { animation: tbPop1 .32s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-lg.pop2 { animation: tbPop2 .32s cubic-bezier(.32, 1.45, .5, 1) both; }
+@keyframes tbPop1 { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes tbPop2 { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 .tb-lens.off { opacity: 0; }
 .tb-it { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--r)); padding: calc(10 * var(--r)) 0 calc(8 * var(--r)); border-radius: 999px; }
-.tb-ic { width: calc(46 * var(--r)); height: calc(46 * var(--r)); transition: transform .25s cubic-bezier(.32, 1.35, .5, 1); }
-.tb-hv .tb-ic { transform: scale(.86); }
+.tb-ic { width: calc(46 * var(--r)); height: calc(46 * var(--r)); transition: transform .34s cubic-bezier(.32, 1.6, .5, 1); }
+/* 按下：图标轻轻缩小；松手按回弹曲线弹回（hover-class 只改样式，不拦点击） */
+.tb-hv .tb-ic { transform: scale(.88); transition-duration: .12s; }
 .tb-t { font-size: calc(20 * var(--fr)); line-height: 1.3; color: var(--muted); }
 .tb-it.on .tb-t { color: var(--accent); font-weight: 700; }
-/* 跨页切换时先无动画停在上一页的位置（见 index.js 的 pick） */
+/* 页面显示时透镜直接停到本页标签，不滑动（见 utils/tabbar.js 的 select） */
 .tb-lens.snap { transition: none; }
 /* 不支持毛玻璃：胶囊改成实底 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
@@ -47,4 +57,6 @@
 /* 系统开了「减少动态效果」：透镜直接跳到当前标签 */
 @media (prefers-reduced-motion: reduce) {
   .tb-lens, .tb-ic, .tb { transition: none; }
+  .tb-lg.pop1, .tb-lg.pop2 { animation: none; }
+  .tb-hv .tb-ic { transform: none; }
 }

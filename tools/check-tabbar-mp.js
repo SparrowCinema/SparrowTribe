@@ -24,6 +24,14 @@ const page=tb=>({data:{},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb
 route='pages/films/films';
 const c=mk();a.equal(c.view.selected,-1);a.equal(c.view.items.length,4,'render layer receives all 4 tabs');a.deepEqual(c.view.items.map(x=>x.t),['排片','专题','片目','我的']);a.ok(c.view.items.every(x=>x.n&&x.url),'every tab has icon name and url');a.ok(!def.lifetimes.created,'no data mutation in created (not rendered on device)');a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
 TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equal(c.view.own,1);a.equal(c.view.snap,true,'page show snaps without animation');
+// 回弹反馈：每次页面显示，渲染层收到轮换的 pop（1/2），透镜在原地淡入回弹；点击不被吞（go 照常切页）
+{const b=mk();a.equal(b.view.pop,0);TB.select(page(b),2);a.equal(b.view.pop,1,'lens pops on show (rendered)');TB.select(page(b),2);a.equal(b.view.pop,2,'pop alternates so the animation replays');TB.select(page(b),2);a.equal(b.view.pop,1);a.equal(b.view.selected,2);a.equal(b.view.snap,true);
+ const wm=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8'),ws=fs.readFileSync(root+'/custom-tab-bar/index.wxss','utf8');
+ a.ok(/class="tb-lens[^"]*"[^>]*translateX\(\{\{selected \* 100\}\}%\)"><view class="tb-lg \{\{pop \? 'pop' \+ pop : ''\}\}" \/><\/view>/.test(wm),'lens glass is an inner view so it can scale without fighting translateX');
+ a.ok(/@keyframes tbPop1 \{ from \{ opacity: 0; transform: scale\(\.9\)/.test(ws)&&/@keyframes tbPop2/.test(ws),'pop keyframes 0.9 -> 1');
+ a.ok(/\.tb-hv \.tb-ic \{ transform: scale\(\.88\)/.test(ws),'press shrinks icon to 0.88');
+ const rm=ws.slice(ws.indexOf('prefers-reduced-motion'));a.ok(/\.tb-lg\.pop1, \.tb-lg\.pop2 \{ animation: none; \}/.test(rm)&&/\.tb-hv \.tb-ic \{ transform: none; \}/.test(rm),'reduced motion drops the bounce');
+ a.ok(!/catchtap|catchtouch/.test(wm),'taps are never swallowed');def.lifetimes.detached.call(b);}
 // 每个标签页源码在 onShow 里点亮自己的序号
 [['schedule',0],['programmes',1],['films',2],['my',3]].forEach(([n,i])=>{const js=fs.readFileSync(root+`/pages/${n}/${n}.js`,'utf8');a.ok(new RegExp(`onShow\\(\\)\\s*\\{\\s*TB\\.select\\(this, ${i}\\)`).test(js),n+' onShow selects '+i);a.ok(/^const TB = require\('..\/..\/utils\/tabbar.js'\)/m.test(js),n+' requires tabbar at top level');});
 // 再点当前标签：回到顶部，不切页
@@ -75,4 +83,4 @@ pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city
    a.ok(lt&&dk,'tier '+n+' colours defined');a.ok(cr('#fffaf0',lt)>=4.5&&cr('#fffaf0',dk)>=4.5,'tier '+n+' white text contrast ≥ 4.5');
    a.ok(new RegExp(`seg-lens\\.t${n} \\{[^}]*var\\(--tier${n}\\)`).test(wx),'tier lens '+n+' uses --tier'+n);}
  const my=fs.readFileSync(root+'/pages/my/my.wxml','utf8');a.ok(/class="gt glass-seg"[^>]*--n:3/.test(my)&&/class="gt glass-seg"[^>]*><view class="seg-lens"/.test(my),'growth sub-tabs use glass-seg');}
-console.log('PASS: liquid-glass tab bar — render layer gets all 4 tabs (zh/en) and the lens via setData, tab pages skip rebuilding when fresh, titles set once, pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
+console.log('PASS: liquid-glass tab bar — press shrink + lens pop on show (alternating, rendered, off under reduced motion), render layer gets all 4 tabs (zh/en) and the lens via setData, tab pages skip rebuilding when fresh, titles set once, pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
