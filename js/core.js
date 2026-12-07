@@ -37,7 +37,9 @@ const editionHTML = f => f.version ? ` <small class="edition">${esc(f.version)}<
 const progOf = f => PG[f.prog||"style-kaleidoscope"];
 /* 同一部影片可出现在多个影展：主影展 f.prog 加上 catalog 里 sections 登记过的影展 */
 const filmProgsOf = f => { const main=progOf(f), out=[{p:main,sec:f.section||main.sections?.[f.id]||""}]; PROGRAMMES.forEach(p=>{ if(p.id!==main.id&&(p.sections?.[f.id]||p.members?.includes(f.id))) out.push({p,sec:p.sections?.[f.id]||""}); }); return out; };
-const progShows = pid => SH.filter(x=>x.p===pid);
+/* 按专题分组的场次（SH 换成新数组或长度变化时重建）：progShows 在散场判断、时区推导里每场都会调用，原来每次扫一遍全部场次 */
+let shByProg=null,shByProgSrc=null,shByProgN=-1;
+const progShows = pid => { if(shByProgSrc!==SH||shByProgN!==SH.length){shByProg=new Map();for(const x of SH){let a=shByProg.get(x.p);if(!a)shByProg.set(x.p,a=[]);a.push(x);}shByProgSrc=SH;shByProgN=SH.length;} return (shByProg.get(pid)||[]).slice(); };
 let pfilt = "all";
 let sectionFilter="", sectionProgramme="";
 const durationOf=s=>{const e=F[s.id].screeningEnds?.[keyOf(s)];return e?toMin(e)-toMin(s.t):F[s.id].min;};
