@@ -13564,7 +13564,7 @@
       ],
       "editorial": "Winner of the Tiger Award at the 55th IFFR, Variations on a Theme unfolds like a stately, visual elegy for aging and land. Pay close attention to its deeply personal core: co-director Jason Jacobs casts his own grandmother, Hettie Farmer, in the lead and speaks the Afrikaans voiceover himself as her grandson—turning patient, recurring static frames of Western Cape life into a deeply moving meditation on time and endurance.",
       "screeningNotes": {
-        "12/8-12:00-hn-bona-sanya-joycity-hall-6": "Post-screening event · Q&A with the filmmakers (subject to change)"
+        "12/8-12:00-hn-bona-sanya-joycity-hall-6": "Post-screening event · Making-of documentary director: Gui Shunyu (subject to change)"
       }
     },
     "july-rhapsody-2002": {
@@ -29537,6 +29537,8 @@
     "已补记进观影护照 · 顺手打个星更准": "Backfilled to passport · rate for a tighter match",
     "已补记进观影护照": "Backfilled to passport",
     "网站的筛选弹层、底部弹层和观影结算面板换成更实的毛玻璃；排片「时间轴 / 清单」与密度、中 / EN、护照「签章 / 成长」、外观、海报墙等切换改成玻璃胶囊，选中的玻璃透镜会滑过去。和小程序一致，系统开启「降低透明度」或「减少动态效果」时自动减弱。": "Filter sheets, bottom sheets and the recap panel on the website now use denser frosted glass; the schedule's timeline/list and density switches, 中/EN, the passport's Stamps/Growth tabs, appearance and poster-wall switches become glass capsules with a sliding glass lens. As in the mini-program, Reduce Transparency and Reduce Motion tone the effects down.",
-    "网页上的分段切换与弹层使用液态玻璃；在支持的浏览器中，开启系统的降低透明度或减少动态效果可降低这些视觉效果。": "The website uses liquid glass for segmented switches and panels. On supported browsers, the system’s Reduce Transparency and Reduce Motion settings reduce these effects."
+    "网页上的分段切换与弹层使用液态玻璃；在支持的浏览器中，开启系统的降低透明度或减少动态效果可降低这些视觉效果。": "The website uses liquid glass for segmented switches and panels. On supported browsers, the system’s Reduce Transparency and Reduce Motion settings reduce these effects.",
+    "散场时间以排片表为准，未公布时按影片片长计算。含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times follow the schedule, or film runtime when unlisted. Screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance.",
+    "散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times use runtime; screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance."
   }
 }
