@@ -53,3 +53,11 @@ next.children[1].setAttribute('aria-pressed','true');next.children[1].offsetWidt
 next.children[1].offsetWidth=70;resizeCallback();flush();assert.ok(next.hasAttribute('data-glass-ready'));
 const count=reads;const unrelated=make('movie-card');observers([{type:'childList',target:doc.body,addedNodes:[unrelated],removedNodes:[]}]);flush();assert.equal(reads,count,'unrelated list updates do not remeasure all switches');
 console.log('PASS: web glass — selection semantics, variable widths, rerender replay, route isolation, reduced motion, hidden/no selection, multiselect and bounded observation.');
+// 样式表括号必须配平：漏掉一个 } 会把后面的玻璃规则全关进某个 @media（2026-12-08 桌面端玻璃失效、按钮图标偏移）。
+for(const f of ['app.css','styles/companion.css','styles/tickets.css']){
+  const t=fs.readFileSync(path.join(root,f),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+  let d=0,min=0;for(const ch of t){if(ch==='{')d++;else if(ch==='}'){d--;min=Math.min(min,d);}}
+  assert.ok(d===0&&min===0,f+' braces unbalanced ('+d+')');
+}
+assert.ok(/body \.view-switch>button[^{]*\{[^}]*padding:0/.test(css),'view-switch icons centred (no padding inside fixed 40x36 button)');
+console.log('PASS: web glass stylesheet braces balanced, view-switch icons centred.');
