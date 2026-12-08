@@ -66,7 +66,8 @@ const durationOf = (s, idx) => { const f=idx.F[s.id]||{}, e=(f.screeningEnds||{}
 const progForShow = (s, idx) => { const f=idx.F[s.id]||{}; return idx.PG[s.p] || Object.values(idx.PG).find(p => (p.sections||{})[s.id] && (f.screeningEnds||{})[keyOf(s)]) || idx.progOf(f); };
 // 影片在某专题里是否按已结束处理：全局已下映，或院线专题里的 cinEnded
 const endedIn = (f, p) => !!f.ended || (!!f.cinEnded && !!p && p.kind === '院线');
-const ended = (s, idx) => showDate(s, idx).getTime() + durationOf(s, idx) * 60000 < Date.now();
+const postMinOf = (s, idx) => (Planner && Planner.postMinOf) ? Planner.postMinOf(s, { F: idx.F, keyOf, durationOf: x => durationOf(x, idx) }) : 0;
+const ended = (s, idx) => showDate(s, idx).getTime() + (durationOf(s, idx) + postMinOf(s, idx)) * 60000 < Date.now();
 
 // 专题状态：有起止日期按日期，否则按场次范围（与网站 progStatus 一致）：soon 即将开始 / live 进行中 / ended 已结束
 const ymd = (v, tz) => TZ.ymdMs(v, tz || TZ.DEFAULT_TZ);
@@ -186,4 +187,4 @@ const SITE_URL = 'https://sparrowcinema.org/';
 const webTip = (hash, lines, t, title) => {
   wx.setClipboardData({ data: SITE_URL + (hash || ''), success: () => wx.showModal({ title: t(title || '网页版地址已复制'), content: lines.map(x => t(x)).join('\n'), showCancel: false, confirmText: t('知道了') }) });
 };
-module.exports = { TZ, Planner, plannerCtx, preWarn, tzOf, progTz, showIso, markAutoEnded, endedIn, thumb, localFirst, homeCity, ymd: showYmd, geoCity, localProg, webTip, calSub, geoOf, distKm, transfer, openMap, progForShow, durationOf, progInfo, qaOf, ended, isFest, keepPast, relTime, nextShowOf, filmOrder, filmTone, langSub, WK, year, wk, toMin, fmt, keyOf, showDate, poster, ticket, durText, index, showView };
+module.exports = { TZ, Planner, plannerCtx, preWarn, tzOf, progTz, showIso, markAutoEnded, endedIn, thumb, localFirst, homeCity, ymd: showYmd, geoCity, localProg, webTip, calSub, geoOf, distKm, transfer, openMap, progForShow, durationOf, postMinOf, progInfo, qaOf, ended, isFest, keepPast, relTime, nextShowOf, filmOrder, filmTone, langSub, WK, year, wk, toMin, fmt, keyOf, showDate, poster, ticket, durText, index, showView };

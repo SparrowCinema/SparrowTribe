@@ -52,7 +52,8 @@ const progTzOf = p => SparrowTZ.progTz(p, VN, progShows(p.id));
 const showIso = s => SparrowTZ.showIso(s);
 const ymd = (v, tz) => SparrowTZ.ymdMs(v, tz || SparrowTZ.DEFAULT_TZ);
 const showEnd = s => showDate(s).getTime()+durationOf(s)*60000;
-const isPast = s => showEnd(s) < now();
+const showPostMin = s => (typeof SparrowPlanner !== "undefined" && SparrowPlanner.postMinOf) ? SparrowPlanner.postMinOf(s, { F, keyOf, durationOf }) : 0;
+const isPast = s => showEnd(s) + showPostMin(s) * 60000 < now();
 const STATUS = {live:"进行中", soon:"即将开始", ended:"已结束"};
 function progRange(p){ const sh=progShows(p.id), tz=progTzOf(p); const a=p.start?ymd(p.start,tz):(sh.length?showDate(sh[0]).getTime():null); const b=p.end?ymd(p.end,tz)+864e5:(sh.length?Math.max(...sh.map(showEnd)):null); return [a,b]; }
 /* 常设专题（catalog 中 ongoing:true，如麻雀部落电影空间）：开始后一直算进行中，不进入往期 */
