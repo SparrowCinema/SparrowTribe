@@ -5,16 +5,16 @@
   "method": "以原文/英文名、导演、年份及可验证IMDb编号匹配，优先豆瓣电影节提名/获奖页、豆瓣片单中的电影条目主标题。豆瓣条目无法直接读取时保留来源分类；国内正规影展或可交叉验证中文资料是次级证据；未确认不强行更名、不猜测豆瓣ID。共享影片改统一主标题，保留既有ID，原影展译名记录于previousTitle。",
   "counts": {
     "total": 182,
-    "matched": 98,
-    "renamed": 60,
+    "matched": 102,
+    "renamed": 62,
     "newDoubanLinks": 45,
-    "pending": 84,
+    "pending": 80,
     "byStatus": {
-      "pending": 84,
+      "pending": 80,
       "domestic-reference": 7,
-      "douban-list": 79,
-      "douban-cross-reference": 6,
-      "domestic-official": 3,
+      "douban-list": 80,
+      "douban-cross-reference": 7,
+      "domestic-official": 5,
       "existing-douban-metadata": 3
     }
   },
@@ -1441,10 +1441,15 @@
       "year": 2025,
       "imdb": "tt34382332",
       "previousTitle": "老牌大盗",
-      "title": "老牌大盗",
-      "status": "pending",
+      "title": "雌雄老匪",
+      "status": "douban-cross-reference",
       "douban": null,
-      "sources": []
+      "sources": [
+        "https://neodb.social/movie/2hfuGafHGrMIFZ08U2m4RA",
+        "https://mooviebox.c2v2.com/m/533385",
+        "https://moviewiser.com/cn/movie/1362786"
+      ],
+      "note": "NeoDB关联IMDb tt34382332及豆瓣条目37210355，原文名、导演、片长一致；豆瓣详情页无法读取，未修改片库链接、年份或评分。"
     },
     {
       "id": "ps27-096",
@@ -1602,10 +1607,15 @@
       "year": 2026,
       "imdb": "tt43581573",
       "previousTitle": "海上救援",
-      "title": "海上救援",
-      "status": "pending",
+      "title": "谁在救援",
+      "status": "douban-list",
       "douban": null,
-      "sources": []
+      "sources": [
+        "https://www.douban.com/doulist/154546194/?playable=0&sort=seq&start=200&sub_type=",
+        "https://www.psfilmfest.org/filmfest/film-finder/rescue",
+        "https://vimeo.com/1226406666"
+      ],
+      "note": "豆瓣片单的同名纪录片列Sine Plambech与Janus Metz；制作方明确后者为编剧／执行制片，其题材、导演及制作地区与棕榈泉同片。豆瓣片单年份为早期计划年份，不改影片年份。"
     },
     {
       "id": "ps27-107",
@@ -2673,9 +2683,12 @@
       "imdb": "tt36459577",
       "previousTitle": "爪哇四季",
       "title": "爪哇四季",
-      "status": "pending",
+      "status": "domestic-official",
       "douban": null,
-      "sources": []
+      "sources": [
+        "https://www.hiiff.net/films/207/"
+      ],
+      "note": "海南官方中英文片页及导演吻合，现名已是内地官方片名。"
     },
     {
       "id": "9-temples-to-heaven-2026",
@@ -2719,9 +2732,13 @@
       "imdb": "tt34874865",
       "previousTitle": "钳尖岛惊魂",
       "title": "钳尖岛惊魂",
-      "status": "pending",
+      "status": "domestic-official",
       "douban": null,
-      "sources": []
+      "sources": [
+        "https://www.hiiff.net/films/280/",
+        "https://zunzheng.com/news/archives/63958"
+      ],
+      "note": "海南官方与国内行业媒体同名，原英文名及导演匹配。"
     },
     {
       "id": "hn26-heysel-85",
@@ -2771,5 +2788,13 @@
         "https://movie.douban.com/awards/berlinale/76/nominees?k=a"
       ]
     }
-  ]
+  ],
+  "followup": {
+    "checked": "2026-12-08",
+    "scope": "复查上一轮84部待确认影片，以英文名、原名、导演及可用的IMDb编号搜索豆瓣与国内资料。",
+    "renamed": 2,
+    "confirmedUnchanged": 2,
+    "remainingPending": 80,
+    "note": "豆瓣详情页面大多无法读取；仅在豆瓣片单、可交叉验证来源或国内正式影展资料明确对应时改名。其余不强行替换；《天堂》（ps27-099）与ps27-091的IMDb编号重复，实际对应不同影片；本次只修改片名，不调整评分、链接与首映等其他元数据。"
+  }
 }
