@@ -167,7 +167,7 @@
       </block>
     </view>
     <canvas type="2d" id="poster" class="poster-cv" />
-    <view class="note">{{L.t(i,'散场时间按片长计算；含映后活动的场次已按约 30 分钟纳入转场提醒，跨影院用时按距离估算。')}}</view>
+    <view class="note">{{L.t(i,'散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。')}}</view>
   </block>
 
   <view class="makers">

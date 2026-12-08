@@ -123,13 +123,13 @@ const ctx = {
   preferredCity: '杭州'
 };
 
-// 4a. 同影院 + 映后 30 分钟提醒：A 14:00-15:40（含映后至 16:10），B 16:00 开场 → 间隔 20 分钟本够换厅，但留步映后会重叠！
+// 4a. 同影院 + 映后 40 分钟提醒：A 14:00-15:40（含映后至 16:20），B 16:00 开场 → 间隔 20 分钟本够换厅，但留步映后会重叠！
 const sA = { d: '11/20', t: '14:00', id: 'a', v: 'v1', h: 'h1' };
 const sB = { d: '11/20', t: '16:00', id: 'b', v: 'v1', h: 'h2' };
 const trSameQa = P.transfer(sA, sB, ctx);
 assert.strictEqual(trSameQa.kind, 'same');
 assert.strictEqual(trSameQa.gap, 20);
-assert.strictEqual(trSameQa.postMin, 30);
+assert.strictEqual(trSameQa.postMin, 40);
 assert.strictEqual(trSameQa.postOverlap, true);
 const fgQa = P.formatGap(trSameQa, { en: false, toVenue: '百美汇' });
 assert.strictEqual(fgQa.cls, 'tight');

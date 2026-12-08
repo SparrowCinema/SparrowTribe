@@ -1,11 +1,11 @@
-/* 转场估算、地图导航、映后 30 分钟提醒、冲突一键换场与想看清单智能排片建议（2026-11-24）。
+/* 转场估算、地图导航、映后 40 分钟提醒、冲突一键换场与想看清单智能排片建议（2026-11-24）。
  * 网站与小程序共用；小程序副本 miniprogram/utils/planner.js 由 node tools/build-fallback.js 复制。 */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SparrowPlanner = api;
 })(typeof self !== 'undefined' ? self : this, function () {
-  const POST_MIN = 30;
+  const POST_MIN = 40;
   const EV_RE = /^(映后活动|Post-screening event)\s*·\s*/;
   const MAINLAND_TZS = new Set(['Asia/Shanghai', 'Asia/Urumqi', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Kashgar']);
   const NON_MAINLAND_CITIES = new Set(['台北', '台中', '高雄', '台南', '新竹', '桃园', '台湾', '香港', '澳门']);

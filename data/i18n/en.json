@@ -29533,6 +29533,8 @@
     "默认匿名，可填昵称（不带护照真名）": "Anonymous by default (never uses passport name)",
     "点出你也看过的电影（顺手打个星更准）；旧片按上映年份补记，不计入今年结算，可在影片页修改或移出。": "Tap films you have seen (rate for precision); older titles are logged under their release year so they do not affect this year's recap.",
     "已补记进观影护照 · 顺手打个星更准": "Backfilled to passport · rate for a tighter match",
-    "已补记进观影护照": "Backfilled to passport"
+    "已补记进观影护照": "Backfilled to passport",
+    "散场时间以排片表为准，未公布时按影片片长计算。含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times follow the schedule, or film runtime when unlisted. Screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance.",
+    "散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times use runtime; screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance."
   }
 }
