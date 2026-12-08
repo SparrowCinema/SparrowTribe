@@ -65,6 +65,26 @@ const tick = () => new Promise(r => setTimeout(r, 0));
   assert.strictEqual(await app.ensureDetail(f3.id), true, 'retry after failure');
   assert.strictEqual(f3.syn, '后来取到');
 
+  // v3：网站部署后旧版本目录被删，v3 取不到 → 退回 v2 单片长文，并在后台重新读清单（一分钟内只读一次）
+  const f5 = raw.films[4]; delete f5.syn; delete f5.bio; delete f5.st; delete f5._full;
+  const OLD = 'a'.repeat(24), NEW = 'b'.repeat(24); let reloads = 0;
+  app._scaleVersion = OLD; app.loadRemote = () => { reloads++; };
+  calls.length = 0;
+  respond = d => (d.v === 3 ? { ok: false, scale: 3, error: 'catalogue unavailable' } : { ok: true, film: d.film, d: { syn: 'v2 兜底简介', bio: '导演', st: '背景' } });
+  assert.strictEqual(await app.ensureDetail(f5.id), true, 'v3 miss falls back to v2');
+  assert.deepStrictEqual(calls.map(c => c.v), [3, 2]);
+  assert.strictEqual(f5.syn, 'v2 兜底简介'); assert.strictEqual(f5.st, '背景');
+  assert.strictEqual(reloads, 1, 'stale version triggers one manifest reload');
+  // 云函数已在新版本里找到（返回的 version 与本机不同）：直接用，不再退回 v2；一分钟内不重复重载
+  const f6 = raw.films[5]; delete f6.syn; delete f6.bio; delete f6.st; delete f6._full;
+  calls.length = 0;
+  respond = d => ({ ok: true, scale: 3, version: NEW, film: d.film, d: { syn: '新版本简介' }, e: null });
+  assert.strictEqual(await app.ensureDetail(f6.id), true);
+  assert.deepStrictEqual(calls.map(c => c.v), [3]);
+  assert.strictEqual(f6.syn, '新版本简介');
+  assert.strictEqual(reloads, 1, 'reload throttled');
+  app._scaleVersion = ''; delete app.loadRemote;
+
   // 分段：合并到当前影片对象（往期专题换成新对象后），失败的分段重试一次
   const f4 = raw.films[3]; delete f4.syn; delete f4._full;
   let fail = 1; calls.length = 0;

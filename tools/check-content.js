@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 require('./check-premieres.js');
 require('./check-aspect-ratios.js');
+require('./check-intro.js').run();
 const cat=read('data/catalog.json'),en=read('data/i18n/en.json'),films=new Map();
 for(const p of cat.programmes){if(!p.file)continue;for(const f of read(p.file).films){
  const label=f.id+' '+f.cn,r=f.contentReview,e=en.films[f.id];

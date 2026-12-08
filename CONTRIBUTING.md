@@ -225,6 +225,11 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 美国 MPA 分级只使用已核实的 `mpa: {rating, edition, checked}`，证据记录在内部文档。不同剪辑版不能套用旧版分级；未知时不显示破折号占位。
 - 提交前运行 `node tools/build-fallback.js`、`node tools/check-content.js`、`node tools/check-library.js`、`node tools/check-companion.js`、`node tools/check-config.js`（改小程序云端配置 data/config.json 后）`；部署也会执行后三项，避免后续片目漏掉提醒。
 
+## 影展影片介绍完整性（2026-12-08）
+
+- 新影展导入时以前常常只写了剧情简介，导演介绍（`bio`）和创作背景（`st`）要等之后补资料的 PR 才补上，期间影片页是空的。现在 `node tools/check-intro.js`（由 `check-content.js` 调用，部署与 PR 检查都会跑）：**即将开始**的影展专题里，非活动、非合辑 / 联映的影片缺剧情简介、导演介绍（有导演时）或创作背景就报错；进行中的只提示；已结束、常设、院线专题不检查。`node tools/check-intro.js --list` 列出全部专题待补的影片。`tools/import-festival.js` 的诊断也会列出缺 `bio` / `st` 的新片。只用可核实的资料补写，查不到的不要编。
+- 小程序影片页（`pages/film`）与网站一致：剧情简介、导演介绍、创作背景没有内容时整块不显示（`f.hasDir` 同网站 `has.dir`）；一项介绍都没有时显示「影片介绍整理中，排片与场次信息已可查看。」，长文还在加载时显示「影片介绍加载中…」。
+
 ## 全球首映资料（每部新片必备）
 
 - 每部非活动影片使用 `worldPremiere: {status, date, festival, festivalEn, kind, checked}`。日期用 ISO `YYYY-MM-DD`；只证实年/月时保留 `YYYY` / `YYYY-MM`，状态为 `partial`，禁止补猜日。
@@ -479,6 +484,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 体积（2026-11-18）：首屏 中文 826KB → 407KB、英文 608KB；金马、金鸡结束后 中文约 130KB。首屏大小只跟当期专题有关，不随片库变大。
 - `tools/check-getdata.js`（随 check-companion 和部署检查运行）用当前网站数据模拟 v2 首屏、每个往期专题包和每段长文，任何一包超过 900KB 就报错；也检查首屏不带长文、中文不带英文层、首屏 + 往期 = 全部影片与场次。报错时说明当期专题太大，需要继续拆分（例如把当期专题也按专题分包）。
 - 改动后需在开发者工具重新部署 `getData` 云函数，并上传小程序新版本。
+
+## 小程序 v3 影片长文取不到（2026-12-08 修复）
+
+- 现象：小程序点进影片，剧情简介、导演介绍、创作背景经常整块空白，网站正常。原因：v3 分页数据（`data/scale/<版本>/`）每次部署只保留当前版本（`tools/build-scale.js` 先整目录删除），版本号随数据变化，一天会变很多次；小程序开着期间网站一部署，它手里的旧版本号就取不到任何影片长文（`{v:3,kind:'film'}` 404）。
+- 现在：`getData` 的 `scale.js` 在旧版本取不到时改读当前清单的版本再取（影片文件名与版本无关），返回的 `version` 是实际用到的版本；小程序 `app.js` 的 `ensureDetail` 在 v3 失败时退回 `{v:2, film}`（读云端缓存），并在后台重新读清单换成新版本（一分钟内最多一次）。测试在 `tools/check-scale.js`、`tools/check-mp-detail.js`。
+- 服务端兜底只需重新部署 `getData` 云函数即可生效；客户端兜底需上传小程序新版本。
 
 ## 稳定场次编号与场次变更记录（2026-11-18）
 

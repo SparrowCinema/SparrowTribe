@@ -220,9 +220,19 @@ App({
     if (!f || this.globalData.source !== 'cloud' || (version ? (f._full && (lang==='zh'||f._fullLang==='en')) : (f._full || f.syn || f.bio || f.st))) return null;
     this._detailReq = this._detailReq || {};
     const key=id+'|'+lang;if(this._detailReq[key])return this._detailReq[key];
-    const req=version?{v:3,kind:'film',version,film:id,lang}:{v:2,film:id,lang};
-    const p = wx.cloud.callFunction({ name: 'getData', data: req }).then(res => {
-      const r = res.result || {}; if (!r.ok || r.film !== id) return false;
+    const call = data => wx.cloud.callFunction({ name: 'getData', data }).then(res => res.result || {});
+    const ok = r => r && r.ok && r.film === id;
+    // v3 取不到（网站部署后旧版本目录已删除、或旧版 getData 云函数）时退回 v2 单片长文（读云端缓存），并在后台重新读清单换成新版本（2026-12-08）
+    const fetch = version
+      ? call({v:3,kind:'film',version,film:id,lang}).catch(() => ({})).then(r => {
+          const stale = () => { if (!this._scaleStaleAt || Date.now() - this._scaleStaleAt > 60000) { this._scaleStaleAt = Date.now(); this.loadRemote(); } };
+          if (ok(r)) { if (r.version && r.version !== version) stale(); return r; }
+          stale();
+          return call({v:2,film:id,lang});
+        })
+      : call({v:2,film:id,lang});
+    const p = fetch.then(r => {
+      if (!ok(r)) return false;
       this.mergeDetail(raw, { [id]: r.d || {} }, en, r.e ? { [id]: r.e } : null);
       const loaded=raw.films.find(x=>x.id===id);if(loaded&&version)loaded._fullLang=lang;
       if (this.globalData.raw === raw) { if (en) I.setEN(en); this.globalData.data = withEnded(I.localize(raw)); this._waiters.forEach(fn => fn(this.globalData.data)); }

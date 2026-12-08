@@ -36,6 +36,11 @@ async function main(){
  const zh=await Scale.serve({v:3,kind:'page',version:m.version,index:0,lang:'zh'},read);
  assert(zh.rows.filter(r=>r[0]==='film').every(r=>r.length===2));
  const wrong=await Scale.serve({v:3,kind:'page',version:'../../',index:0},read);assert(!wrong.ok);
+ // 网站部署后旧版本目录已删除：影片长文改读当前清单的版本（2026-12-08）
+ {const stale='0'.repeat(24),fid=[...files.keys()].find(k=>k.includes('/film/'));const id=files.get(fid).film;
+  const r=await Scale.serve({v:3,kind:'film',version:stale,film:id,lang:'zh'},read);
+  assert(r.ok&&r.film===id&&r.version===m.version,'stale version film detail falls back to current manifest');
+  const miss=await Scale.serve({v:3,kind:'film',version:stale,film:'no-such-film',lang:'zh'},read);assert(!miss.ok);}
  const invalid=await Scale.serve({v:3,kind:'page',version:m.version,index:-1},read);assert(!invalid.ok);
  let failed=0;await Client.readPhase(m,'page',0,1,async ev=>{if(!failed++)return {ok:false};return request(ev)},()=>{});assert.equal(failed,2);
  const pages=[];let state={};
