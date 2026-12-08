@@ -1,0 +1,2319 @@
+{
+  "programme": "hainan-2026",
+  "checked": "2026-12-08",
+  "scope": "海南专题134部单独影片记录（包括跨专题引用与合辑内已有独立影片条目；不计4个大师班和7个联映/合辑记录）。",
+  "method": "与海南官方展映索引及金椰奖入围名单、三亚市政府露天展映报道交叉比对，同时复查豆瓣电影节条目及片单。优先明确对应的豆瓣主标题；没有可靠豆瓣主标题可核实则用内地正式放映名称。共有影片在所有定义处统一，原影展译名留审计记录及已有正文别名；不改排片、版本、ID或其他信息。",
+  "counts": {
+    "total": 134,
+    "matched": 134,
+    "renamed": 9,
+    "pending": 0,
+    "byStatus": {
+      "domestic-official": 132,
+      "douban-list": 1,
+      "existing-douban-metadata": 1
+    }
+  },
+  "records": [
+    {
+      "id": "gr26-006",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "Red Rocks",
+      "english": "Red Rocks",
+      "director": "Bruno Dumont",
+      "year": 2026,
+      "previousTitle": "夏日红炎",
+      "title": "夏日红炎",
+      "status": "domestic-official",
+      "douban": "36778280",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-009",
+      "sourceProgrammes": [
+        "golden-rooster-2026"
+      ],
+      "original": "Iron Boy",
+      "english": "Iron Boy",
+      "director": "Louis Clichy",
+      "year": 2026,
+      "previousTitle": "钢铁男孩",
+      "title": "钢铁男孩",
+      "status": "domestic-official",
+      "douban": "36614615",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-011",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "阿 Girl",
+      "english": "Ah Girl",
+      "director": "Ang Geck Geck",
+      "year": 2026,
+      "previousTitle": "泡泡糖女孩",
+      "title": "泡泡糖女孩",
+      "status": "domestic-official",
+      "douban": "37030720",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-013",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "Zoom In, Zoom Out",
+      "english": "Zoom In, Zoom Out",
+      "director": "Dong Jie",
+      "year": 2026,
+      "previousTitle": "发现之旅",
+      "title": "发现之旅",
+      "status": "domestic-official",
+      "douban": "36146113",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-015",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "Fatherland",
+      "english": "Fatherland",
+      "director": "Paweł Pawlikowski",
+      "year": 2026,
+      "previousTitle": "故土",
+      "title": "故土",
+      "status": "domestic-official",
+      "douban": "37487816",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-036",
+      "sourceProgrammes": [
+        "golden-rooster-2026"
+      ],
+      "original": "The Violinist",
+      "english": "The Violinist",
+      "director": "Ervin Han / Raúl García",
+      "year": 2026,
+      "previousTitle": "沧海琴声",
+      "title": "沧海琴声",
+      "status": "domestic-official",
+      "douban": "36575404",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-038",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "A Man of His Time",
+      "english": "A Man of His Time",
+      "director": "Emmanuel Marre",
+      "year": 2026,
+      "previousTitle": "我们的救赎",
+      "title": "我们的救赎",
+      "status": "domestic-official",
+      "douban": "36660162",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-045",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "Nowhere to Lay My Eyes",
+      "english": "Nowhere to Lay My Eyes",
+      "director": "Hong Sang-soo",
+      "year": 2026,
+      "previousTitle": "无处安放我的双眼",
+      "title": "无处安放我的双眼",
+      "status": "domestic-official",
+      "douban": "38208000",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-058",
+      "sourceProgrammes": [
+        "golden-rooster-2026"
+      ],
+      "original": "Goodbye South, Goodbye",
+      "english": "Goodbye South, Goodbye",
+      "director": "Hou Hsiao-hsien",
+      "year": 1996,
+      "previousTitle": "南国再见，南国",
+      "title": "南国再见，南国",
+      "status": "domestic-official",
+      "douban": "1303458",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-064",
+      "sourceProgrammes": [
+        "golden-rooster-2026",
+        "hainan-2026"
+      ],
+      "original": "We Are All Strangers",
+      "english": "We Are All Strangers",
+      "director": "Anthony Chen",
+      "year": 2026,
+      "previousTitle": "我们不是陌生人",
+      "title": "我们不是陌生人",
+      "status": "domestic-official",
+      "douban": "35328629",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-067",
+      "sourceProgrammes": [
+        "golden-rooster-2026"
+      ],
+      "original": "Ghost in the Cell",
+      "english": "Ghost in the Cell",
+      "director": "Joko Anwar",
+      "year": 2026,
+      "previousTitle": "囚魂之地",
+      "title": "牢笼鬼魂",
+      "status": "domestic-official",
+      "douban": "36146114",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gr26-080",
+      "sourceProgrammes": [
+        "golden-rooster-2026"
+      ],
+      "original": "Viva Carmen!",
+      "english": "Viva Carmen!",
+      "director": "Sébastien Laudenbach",
+      "year": 2026,
+      "previousTitle": "浓情卡门",
+      "title": "浓情卡门",
+      "status": "domestic-official",
+      "douban": "36308708",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gh63-050",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "Fjord",
+      "english": "Fjord",
+      "director": "Cristian MUNGIU",
+      "year": 2026,
+      "previousTitle": "峡湾",
+      "title": "峡湾",
+      "status": "domestic-official",
+      "douban": "37168181",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gh63-075",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "The Guest",
+      "english": "The Guest",
+      "director": "Mads MENGEL",
+      "year": 2026,
+      "previousTitle": "亲爱的不速之客",
+      "title": "客人",
+      "status": "domestic-official",
+      "douban": "37505232",
+      "sources": [
+        "https://www.hiiff.net/films/295/"
+      ]
+    },
+    {
+      "id": "gh63-079",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "The Dreamed Adventure",
+      "english": "The Dreamed Adventure",
+      "director": "Valeska GRISEBACH",
+      "year": 2026,
+      "previousTitle": "向往的冒险",
+      "title": "向往的冒险",
+      "status": "domestic-official",
+      "douban": "35954702",
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "gh63-082",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "Vertiginous",
+      "english": "Vertiginous",
+      "director": "Quentin DUPIEUX",
+      "year": 2026,
+      "previousTitle": "人间坏格",
+      "title": "眩晕",
+      "status": "domestic-official",
+      "douban": "38424785",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/",
+        "https://xzyshd.com/item/xuan-yun/"
+      ]
+    },
+    {
+      "id": "gh63-084",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "The Burning Giants",
+      "english": "The Burning Giants",
+      "director": "Phuttiphong AROONPHENG",
+      "year": 2026,
+      "previousTitle": "燃烧幻梦",
+      "title": "燃烧的巨人",
+      "status": "domestic-official",
+      "douban": "36191127",
+      "sources": [
+        "https://www.hiiff.net/films/293/",
+        "https://chinafilmnews.cn/Html/2026-07-29/21509.html"
+      ]
+    },
+    {
+      "id": "gh63-102",
+      "sourceProgrammes": [
+        "golden-horse-2026",
+        "hainan-2026"
+      ],
+      "original": "A Place to Heal",
+      "english": "A Place to Heal",
+      "director": "Cédric KAHN",
+      "year": 2026,
+      "previousTitle": "无处安放的青春",
+      "title": "15/18",
+      "status": "domestic-official",
+      "douban": "38193967",
+      "sources": [
+        "https://www.hiiff.net/films/217/",
+        "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/1518-place-heal"
+      ]
+    },
+    {
+      "id": "gh63-104",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "Sad Girlz",
+      "english": "Sad Girlz",
+      "director": "Fernanda TOVAR",
+      "year": 2026,
+      "previousTitle": "池畔的夏日忧伤",
+      "title": "悲伤女孩",
+      "status": "domestic-official",
+      "douban": "35503140",
+      "sources": [
+        "https://www.hiiff.net/films/260/",
+        "https://movie.douban.com/review/17757834/"
+      ]
+    },
+    {
+      "id": "gh63-116",
+      "sourceProgrammes": [
+        "golden-horse-2026",
+        "hainan-2026"
+      ],
+      "original": "The Loneliest Man in Town",
+      "english": "The Loneliest Man in Town",
+      "director": "Tizza COVI / Rainer FRIMMEL",
+      "year": 2026,
+      "previousTitle": "世界上最寂寞的蓝调",
+      "title": "当地最孤单的男人",
+      "status": "domestic-official",
+      "douban": "37105044",
+      "sources": [
+        "https://www.hiiff.net/films/223/",
+        "https://m.thepaper.cn/newsDetail_forward_32599351"
+      ]
+    },
+    {
+      "id": "gh63-125",
+      "sourceProgrammes": [
+        "golden-horse-2026"
+      ],
+      "original": "Muyi",
+      "english": "Muyi",
+      "director": "Julien CHHENG",
+      "year": 2026,
+      "previousTitle": "牧一：女人村传奇",
+      "title": "牧一：女人村传奇",
+      "status": "domestic-official",
+      "douban": "36821436",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "triangle-of-sadness",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Triangle of Sadness",
+      "english": "Triangle of Sadness",
+      "director": "Ruben Östlund",
+      "year": 2022,
+      "previousTitle": "悲情三角",
+      "title": "悲情三角",
+      "status": "domestic-official",
+      "douban": "27066152",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-square-2017",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Square",
+      "english": "The Square",
+      "director": "Ruben Östlund",
+      "year": 2017,
+      "previousTitle": "方形",
+      "title": "方形",
+      "status": "domestic-official",
+      "douban": "26610229",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "force-majeure-2014",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Turist",
+      "english": "Force Majeure",
+      "director": "Ruben Östlund",
+      "year": 2014,
+      "previousTitle": "游客",
+      "title": "游客",
+      "status": "domestic-official",
+      "douban": "7155005",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "play-2011",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Play",
+      "english": "Play",
+      "director": "Ruben Östlund",
+      "year": 2011,
+      "previousTitle": "儿戏",
+      "title": "儿戏",
+      "status": "domestic-official",
+      "douban": "3556728",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "incident-by-a-bank",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Händelse vid bank",
+      "english": "Incident by a Bank",
+      "director": "Ruben Östlund",
+      "year": 2009,
+      "previousTitle": "银行事件",
+      "title": "银行事件",
+      "status": "domestic-official",
+      "douban": "4303769",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "involuntary-2008",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "De ofrivilliga",
+      "english": "Involuntary",
+      "director": "Ruben Östlund",
+      "year": 2008,
+      "previousTitle": "身不由己",
+      "title": "身不由己",
+      "status": "domestic-official",
+      "douban": "3073479",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "autobiographical-scene-6882",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Scen nr: 6882 ur mitt liv",
+      "english": "Autobiographical Scene Number 6882",
+      "director": "Ruben Östlund",
+      "year": 2005,
+      "previousTitle": "自传场景：编号6882",
+      "title": "自传场景：编号6882",
+      "status": "domestic-official",
+      "douban": "6114938",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-guitar-mongoloid",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Gitarrmongot",
+      "english": "The Guitar Mongoloid",
+      "director": "Ruben Östlund",
+      "year": 2004,
+      "previousTitle": "吉他蒙古人",
+      "title": "吉他蒙古人",
+      "status": "domestic-official",
+      "douban": "3893421",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "faith-lacking-deed-lies-dead",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Fe sense obres morta és",
+      "english": "Faith Lacking Deed Lies Death",
+      "director": "Albert Serra",
+      "year": 2025,
+      "previousTitle": "没有作品的信仰是死的",
+      "title": "没有作品的信仰是死的",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "from-dawn-to-dawn-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "La noche de la infancia",
+      "english": "From Dawn to Dawn",
+      "director": "Xisi Sofia Ye Chen",
+      "year": 2026,
+      "previousTitle": "昨夜的歌",
+      "title": "昨夜的歌",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "let-us-through-dear-ancestors",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Makikiraan po",
+      "english": "Let Us through, Dear Ancestors",
+      "director": "Lav Diaz",
+      "year": 2026,
+      "previousTitle": "先祖，借过一下",
+      "title": "先祖，借过一下",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "lover-not-a-fighter-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Milovník, nie bojovník",
+      "english": "Lover, Not a Fighter",
+      "director": "Martina Buchelová",
+      "year": 2026,
+      "previousTitle": "情人，不是战士",
+      "title": "情人，不是战士",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gh63-054",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Mariage au goût d’orange",
+      "english": "Orange-Flavoured Wedding",
+      "director": "Christophe Honoré",
+      "year": 2026,
+      "previousTitle": "橘子味的婚礼",
+      "title": "橘子味的婚礼",
+      "status": "domestic-official",
+      "douban": "37667487",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "gh63-058",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "가능한 사랑",
+      "english": "Possible Love",
+      "director": "LEE Chang-dong",
+      "year": 2026,
+      "previousTitle": "可能的爱",
+      "title": "可能的爱",
+      "status": "domestic-official",
+      "douban": "36847425",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-daughters-of-abraham",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Les Filles d’Abraham",
+      "english": "The Daughters of Abraham",
+      "director": "Hanaël El Yousfi",
+      "year": 2026,
+      "previousTitle": "亚伯拉罕的女儿们",
+      "title": "亚伯拉罕的女儿们",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-spiral-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "L’estranea",
+      "english": "The Spiral",
+      "director": "Paolo Strippoli",
+      "year": 2026,
+      "previousTitle": "不速之母",
+      "title": "不速之母",
+      "status": "domestic-official",
+      "douban": "36193150",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "time-and-water-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Time and Water",
+      "english": "Time and Water",
+      "director": "Sara Dosa",
+      "year": 2026,
+      "previousTitle": "逝水与流年",
+      "title": "逝水与流年",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "woman-unknown-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Kvinde ukendt",
+      "english": "Woman Unknown",
+      "director": "May el-Toukhy",
+      "year": 2026,
+      "previousTitle": "女人，未知",
+      "title": "女人，未知",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "bleda-y-rosa-a-place-an-image",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Bleda y Rosa. Un lloc, una imatge",
+      "english": "Bleda y Rosa. A Place, an Image",
+      "director": "Xavier Crespo",
+      "year": 2025,
+      "previousTitle": "布莱达与罗莎：一个地方，一张图像",
+      "title": "布莱达与罗莎：一个地方，一张图像",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "foreign-travel-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Auslandsreise",
+      "english": "Foreign Travel",
+      "director": "Ted Fendt",
+      "year": 2026,
+      "previousTitle": "出国旅行",
+      "title": "出国旅行",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "otium-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Otium",
+      "english": "Otium",
+      "director": "Christopher Beaulieu",
+      "year": 2026,
+      "previousTitle": "灵活就业",
+      "title": "灵活就业",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "september-afternoon-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "September Afternoon",
+      "english": "September Afternoon",
+      "director": "Nicolaas Schmidt",
+      "year": 2026,
+      "previousTitle": "九月午后",
+      "title": "九月午后",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-birds-tell-me-all-there-is-to-know",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Birds Tell Me All There Is To Know",
+      "english": "The Birds Tell Me All There Is To Know",
+      "director": "Aidan Cronin",
+      "year": 2026,
+      "previousTitle": "鸟儿知道我所想的一切",
+      "title": "鸟儿知道我所想的一切",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-mirage-bingham-bryant-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "El espejismo",
+      "english": "The Mirage",
+      "director": "Bingham Bryant",
+      "year": 2026,
+      "previousTitle": "海市流影",
+      "title": "海市流影",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "another-green-world-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Another Green World",
+      "english": "Another Green World",
+      "director": "Wang Kejing",
+      "year": 2026,
+      "previousTitle": "小洞天",
+      "title": "小洞天",
+      "status": "domestic-official",
+      "douban": "36714349",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "cassowary-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Cassowary",
+      "english": "Cassowary",
+      "director": "Zhang Hanyi",
+      "year": 2026,
+      "previousTitle": "吉光",
+      "title": "吉光",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "four-seasons-in-java-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Empat Musim Pertiwi",
+      "english": "Four Seasons in Java",
+      "director": "Kamila Andini",
+      "year": 2026,
+      "previousTitle": "爪哇四季",
+      "title": "爪哇四季",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "head-to-head-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Sar beh Sar",
+      "english": "Head to Head",
+      "director": "Ghasideh Golmakani",
+      "year": 2026,
+      "previousTitle": "头对头",
+      "title": "头对头",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "master-rezwan-shahriar-sumit-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "মাস্টার",
+      "english": "Master",
+      "director": "Rezwan Shahriar Sumit",
+      "year": 2026,
+      "previousTitle": "掌权者",
+      "title": "掌权者",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-remotes-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Remotes",
+      "english": "The Remotes",
+      "director": "John Torres",
+      "year": 2026,
+      "previousTitle": "遥控人",
+      "title": "遥控人",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "water-of-the-sea-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Water of the Sea",
+      "english": "Water of the Sea",
+      "director": "Zhou Lidong",
+      "year": 2026,
+      "previousTitle": "水流千遭归大海",
+      "title": "水流千遭归大海",
+      "status": "domestic-official",
+      "douban": "38589642",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "whispers-in-may-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Chun ri huan you",
+      "english": "Whispers in May",
+      "director": "Chen Dongnan",
+      "year": 2026,
+      "previousTitle": "春日幻游",
+      "title": "春日幻游",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "9-temples-to-heaven-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Kao Wat Su Sawan",
+      "english": "9 Temples to Heaven",
+      "director": "Sompot Chidgasornpongse",
+      "year": 2026,
+      "previousTitle": "九庙上天堂",
+      "title": "九庙上天堂",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "a-good-little-soldier-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Un bon petit soldat",
+      "english": "A Good Little Soldier",
+      "director": "Stéphane Brizé",
+      "year": 2026,
+      "previousTitle": "优秀卒子",
+      "title": "优秀卒子",
+      "status": "domestic-official",
+      "douban": "37447589",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "back-to-buenos-aires-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Ritorno a Buenos Aires",
+      "english": "Back to Buenos Aires",
+      "director": "Marco Bechis",
+      "year": 2026,
+      "previousTitle": "重返布宜诺斯艾利斯",
+      "title": "重返布宜诺斯艾利斯",
+      "status": "domestic-official",
+      "douban": "37925580",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "one-minute-to-midnight-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Un peu avant minuit",
+      "english": "One Minute to Midnight",
+      "director": "Nicolas Pariser",
+      "year": 2026,
+      "previousTitle": "午夜前不久",
+      "title": "午夜前不久",
+      "status": "domestic-official",
+      "douban": "37526161",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "variations-on-a-theme-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Variasies op 'n tema",
+      "english": "Variations on a Theme",
+      "director": "Jason Jacobs / Devon Delmar",
+      "year": 2026,
+      "previousTitle": "主题变奏曲",
+      "title": "主题变奏曲",
+      "status": "domestic-official",
+      "douban": "37113817",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "july-rhapsody-2002",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "男人四十",
+      "english": "July Rhapsody",
+      "director": "Ann Hui",
+      "year": 2002,
+      "previousTitle": "男人四十",
+      "title": "男人四十",
+      "status": "domestic-official",
+      "douban": "1304530",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "echoes-of-the-rainbow-2010",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "歲月神偷",
+      "english": "Echoes of the Rainbow",
+      "director": "Alex Law Kai-yui",
+      "year": 2010,
+      "previousTitle": "岁月神偷",
+      "title": "岁月神偷",
+      "status": "domestic-official",
+      "douban": "3792799",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "my-heart-is-that-eternal-rose-1989",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "殺手蝴蝶夢",
+      "english": "My Heart Is That Eternal Rose",
+      "director": "Patrick Tam Kar-ming",
+      "year": 1989,
+      "previousTitle": "杀手蝴蝶梦",
+      "title": "杀手蝴蝶梦",
+      "status": "domestic-official",
+      "douban": "1306313",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "full-alert-1997",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "高度戒備",
+      "english": "Full Alert",
+      "director": "Ringo Lam Ling-tung",
+      "year": 1997,
+      "previousTitle": "高度戒备",
+      "title": "高度戒备",
+      "status": "domestic-official",
+      "douban": "1298492",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "shanghai-blues-1984",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "上海之夜",
+      "english": "Shanghai Blues",
+      "director": "Tsui Hark",
+      "year": 1984,
+      "previousTitle": "上海之夜",
+      "title": "上海之夜",
+      "status": "domestic-official",
+      "douban": "1299523",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "days-of-being-wild-1990",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "阿飛正傳",
+      "english": "Days of Being Wild",
+      "director": "Wong Kar Wai",
+      "year": 1990,
+      "previousTitle": "阿飞正传",
+      "title": "阿飞正传",
+      "status": "domestic-official",
+      "douban": "1305690",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "love-at-sea-1963",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "L'Amour à la mer",
+      "english": "Love at Sea",
+      "director": "Guy Gilles",
+      "year": 1963,
+      "previousTitle": "海上的爱",
+      "title": "海上的爱",
+      "status": "domestic-official",
+      "douban": "5116552",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "wall-engravings-1968",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Au pan coupé",
+      "english": "Wall Engravings",
+      "director": "Guy Gilles",
+      "year": 1968,
+      "previousTitle": "墙上的雕刻",
+      "title": "墙上的雕刻",
+      "status": "domestic-official",
+      "douban": "24704409",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "earth-light-1970",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Le Clair de terre",
+      "english": "Earth Light",
+      "director": "Guy Gilles",
+      "year": 1970,
+      "previousTitle": "大地之光",
+      "title": "大地之光",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "land-and-freedom-1995",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Land and Freedom",
+      "english": "Land and Freedom",
+      "director": "Ken Loach",
+      "year": 1995,
+      "previousTitle": "土地与自由",
+      "title": "土地与自由",
+      "status": "domestic-official",
+      "douban": "1301866",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "alexandria-new-york-2004",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "إسكندرية - نيويورك",
+      "english": "Alexandria... New York",
+      "director": "Youssef Chahine",
+      "year": 2004,
+      "previousTitle": "纽约的亚历山大",
+      "title": "纽约的亚历山大",
+      "status": "domestic-official",
+      "douban": "1828565",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "cairo-station-1958",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "باب الحديد",
+      "english": "Cairo Station",
+      "director": "Youssef Chahine",
+      "year": 1958,
+      "previousTitle": "开罗车站",
+      "title": "开罗车站",
+      "status": "domestic-official",
+      "douban": "2979522",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "destiny-1997",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "المصير",
+      "english": "Destiny",
+      "director": "Youssef Chahine",
+      "year": 1997,
+      "previousTitle": "命运",
+      "title": "命运",
+      "status": "domestic-official",
+      "douban": "1466065",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "hand-of-justice-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Ruka pravde",
+      "english": "Hand of Justice",
+      "director": "Nemanja Ćeranić",
+      "year": 2026,
+      "previousTitle": "正义之手",
+      "title": "正义之手",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "how-come-its-all-green-out-here-2025",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Kako je ovde tako zeleno?",
+      "english": "How Come It's All Green Out Here?",
+      "director": "Nikola Ležaić",
+      "year": 2025,
+      "previousTitle": "绿意何所生",
+      "title": "绿意何所生",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-home-resort-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Biće novih leta",
+      "english": "The Home Resort",
+      "director": "Gvozden Đurić",
+      "year": 2026,
+      "previousTitle": "家庭度假胜地",
+      "title": "家庭度假胜地",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "wind-talk-to-me-2025",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Vetre, pričaj sa mnom",
+      "english": "Wind, Talk to Me",
+      "director": "Stefan Đorđević",
+      "year": 2025,
+      "previousTitle": "且听风言",
+      "title": "且听风言",
+      "status": "domestic-official",
+      "douban": "36678125",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "exile-s-tales-from-an-island-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "EXILE(S), ιστορίες ενός νησιού",
+      "english": "EXILE (S), tales from an island",
+      "director": "Yorgos Iliopoulos",
+      "year": 2026,
+      "previousTitle": "流亡（者）：一座岛屿的故事",
+      "title": "流亡（者）：一座岛屿的故事",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "kyuka-before-summers-end-2024",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Κιούκα: Πριν το τέλος του καλοκαιριού",
+      "english": "Kyuka: Before Summer's End",
+      "director": "Kostis Charamountanis",
+      "year": 2024,
+      "previousTitle": "穿越无尽的海洋前往月球",
+      "title": "穿越无尽的海洋前往月球",
+      "status": "domestic-official",
+      "douban": "36749546",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-way-elsewhere-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Αλλού ο δρόμος",
+      "english": "The Way Elsewhere",
+      "director": "Eirini Vourloumis",
+      "year": 2026,
+      "previousTitle": "驶向别处",
+      "title": "驶向别处",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "north-an-epic-journey-of-friendship-2025",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Reisen mot nord",
+      "english": "North: An Epic Journey of Friendship",
+      "director": "Bente Lohne",
+      "year": 2025,
+      "previousTitle": "冰雪坏皇后",
+      "title": "冰雪坏皇后",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "titina-2022",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Titina",
+      "english": "Titina",
+      "director": "Kajsa Næss",
+      "year": 2022,
+      "previousTitle": "探险小狗媞蒂娜",
+      "title": "探险小狗媞蒂娜",
+      "status": "domestic-official",
+      "douban": "34953773",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-fox-king-2025",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Semusim Lara",
+      "english": "The Fox King",
+      "director": "Woo Ming Jin",
+      "year": 2025,
+      "previousTitle": "他叫我狐狸",
+      "title": "他叫我狐狸",
+      "status": "domestic-official",
+      "douban": "36575384",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "white-building-2021",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "ប៊ូឌីញ ស (Bodeng Sar)",
+      "english": "White Building",
+      "director": "Kavich Neang",
+      "year": 2021,
+      "previousTitle": "白色大厦",
+      "title": "白色大厦",
+      "status": "domestic-official",
+      "douban": "35031562",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "extra-geography-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Extra Geography",
+      "english": "Extra Geography",
+      "director": "Molly Manners",
+      "year": 2026,
+      "previousTitle": "地理补习课",
+      "title": "地理补习课",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "forever-your-maternal-animal-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Siempre soy tu animal materno",
+      "english": "Forever Your Maternal Animal",
+      "director": "Valentina Maurel",
+      "year": 2026,
+      "previousTitle": "永恒的母性本能",
+      "title": "永恒的母性本能",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "i-built-a-rocket-imagining-your-arrival-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Fiz um Foguete Imaginando que Você Vinha",
+      "english": "I Built A Rocket Imagining Your Arrival",
+      "director": "Janaína Marques",
+      "year": 2026,
+      "previousTitle": "我造了一枚火箭，想象着你的到来",
+      "title": "筑梦以待",
+      "status": "douban-list",
+      "douban": null,
+      "sources": [
+        "https://movie.douban.com/awards/berlinale/76/nominees?k=a",
+        "https://www.hiiff.net/screenings/units/quandao-jianianhua/"
+      ],
+      "festivalTitle": "我造了一枚火箭，想象着你的到来",
+      "note": "豆瓣柏林电影节条目主标题为筑梦以待，保留海南官方译名为别名。"
+    },
+    {
+      "id": "shana-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Shana",
+      "english": "Shana",
+      "director": "Lila Pinell",
+      "year": 2026,
+      "previousTitle": "萨娜",
+      "title": "萨娜",
+      "status": "domestic-official",
+      "douban": "36338749",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "small-talk-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Small Talk",
+      "english": "Small Talk",
+      "director": "Mateo Ybarra",
+      "year": 2026,
+      "previousTitle": "闲谈",
+      "title": "闲谈",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "everybody-digs-bill-evans-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Everybody Digs Bill Evans",
+      "english": "Everybody Digs Bill Evans",
+      "director": "Grant Gee",
+      "year": 2026,
+      "previousTitle": "人人都爱比尔·埃文斯",
+      "title": "人人都爱比尔·埃文斯",
+      "status": "domestic-official",
+      "douban": "37105480",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "providence-and-the-guitar-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "A Providência e a Guitarra",
+      "english": "Providence and the Guitar",
+      "director": "João Nicolau",
+      "year": 2026,
+      "previousTitle": "天意与吉他",
+      "title": "天意与吉他",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "rider-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Rider",
+      "english": "Rider",
+      "director": "Roan Johnson / Davide Pavanello",
+      "year": 2026,
+      "previousTitle": "骑手",
+      "title": "骑手",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "rock-weed-and-wheels-2025",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Autos, mota y rocanrol",
+      "english": "Rock, Weed and Wheels",
+      "director": "J.M. Cravioto",
+      "year": 2025,
+      "previousTitle": "飞车，狂草与摇滚",
+      "title": "飞车，狂草与摇滚",
+      "status": "domestic-official",
+      "douban": "37647495",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-moment-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Moment",
+      "english": "The Moment",
+      "director": "Aidan Zamiri",
+      "year": 2026,
+      "previousTitle": "绚烂一刻",
+      "title": "绚烂一刻",
+      "status": "domestic-official",
+      "douban": "37207219",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "still-standing-still-stuffed-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Kuko, Drobček & Raťafák znovu zasahujú",
+      "english": "Still Standing, Still Stuffed",
+      "director": "Andrej Kolenčík / Juro Šlauka",
+      "year": 2026,
+      "previousTitle": "库科、德罗布切克和拉恰法克再次登场",
+      "title": "库科、德罗布切克和拉恰法克再次登场",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "american-dollhouse-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "American Dollhouse",
+      "english": "American Dollhouse",
+      "director": "John Valley",
+      "year": 2026,
+      "previousTitle": "美国玩偶屋",
+      "title": "美国玩偶屋",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "imposters-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Imposters",
+      "english": "Imposters",
+      "director": "Caleb Phillips",
+      "year": 2026,
+      "previousTitle": "冒牌货",
+      "title": "冒牌货",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "silenced-nights-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Silenced Nights",
+      "english": "Silenced Nights",
+      "director": "Lawrence Fajardo",
+      "year": 2026,
+      "previousTitle": "暗夜噤声",
+      "title": "暗夜噤声",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "snapshot-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Snapshot",
+      "english": "Snapshot",
+      "director": "Joseph Archer",
+      "year": 2026,
+      "previousTitle": "开膛手案：影像钩沉",
+      "title": "开膛手案：影像钩沉",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "crocodile-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Crocodile",
+      "english": "Crocodile",
+      "director": "The Critics / Pietra Brettkelly",
+      "year": 2026,
+      "previousTitle": "鳄城少年",
+      "title": "鳄城少年",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "the-peril-at-pincer-point-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Peril at Pincer Point",
+      "english": "The Peril at Pincer Point",
+      "director": "Jake Kuhn / Noah Stratton-Twine",
+      "year": 2026,
+      "previousTitle": "钳尖岛惊魂",
+      "title": "钳尖岛惊魂",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "this-is-not-a-french-film-2026",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Ceci n'est pas un film français",
+      "english": "This is Not a French Film",
+      "director": "Tom Adjibi",
+      "year": 2026,
+      "previousTitle": "这不是一部法国电影",
+      "title": "这不是一部法国电影",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "hn26-god-skin",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "God Skin",
+      "english": "God Skin",
+      "director": "Paween Purijitpanya",
+      "year": 2026,
+      "previousTitle": "神拳赌约",
+      "title": "神拳赌约",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/syyw/202612/60930ca06fae4b14af2215965cdb12f3.shtml"
+      ]
+    },
+    {
+      "id": "hn26-slow-road-to-hainan",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "慢慢到达",
+      "english": "Slow Road to Hainan",
+      "director": "Fu Jin / He Lei",
+      "year": 2026,
+      "previousTitle": "慢慢到达",
+      "title": "慢慢到达",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "hn26-my-maan-ridge",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "我的马鞍岭",
+      "english": "My Ma'an Ridge",
+      "director": "Wang Jipan",
+      "year": 2026,
+      "previousTitle": "我的马鞍岭",
+      "title": "我的马鞍岭",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "hn26-the-cloud-remembers",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "云记得",
+      "english": "The Cloud Remembers",
+      "director": "Zhang Zongyao",
+      "year": 2026,
+      "previousTitle": "云记得",
+      "title": "云记得",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/syyw/202612/60930ca06fae4b14af2215965cdb12f3.shtml"
+      ]
+    },
+    {
+      "id": "hn26-red-communication-station",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "红色交通站",
+      "english": "Red Communication Station",
+      "director": null,
+      "year": 2026,
+      "previousTitle": "红色交通站",
+      "title": "红色交通站",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/syyw/202612/60930ca06fae4b14af2215965cdb12f3.shtml"
+      ]
+    },
+    {
+      "id": "hn26-exclusion-beyond-the-silence",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Exclusion: Beyond the Silence",
+      "english": "Exclusion: Beyond the Silence",
+      "director": "Keira Loughran",
+      "year": 2024,
+      "previousTitle": "百年沉默",
+      "title": "百年沉默",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/syyw/202612/60930ca06fae4b14af2215965cdb12f3.shtml"
+      ]
+    },
+    {
+      "id": "hn26-gohan",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "โกฮัง..หัวใจโกโฮม",
+      "english": "Gohan",
+      "director": "Baz Poonpiriya / Chayanop Boonprakob / Atta Hemwadee",
+      "year": 2026,
+      "previousTitle": "心犬相随",
+      "title": "心犬相随",
+      "status": "domestic-official",
+      "douban": "37354866",
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/syyw/202612/60930ca06fae4b14af2215965cdb12f3.shtml"
+      ]
+    },
+    {
+      "id": "hn26-day-in-life-of-jo",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "A Day in the Life of Jo: Chapter Phaedra",
+      "english": "A Day in the Life of Jo: Chapter Phaedra",
+      "director": "Jacqueline Lentzou",
+      "year": 2026,
+      "previousTitle": "JO的一天：菲德拉篇",
+      "title": "JO的一天：菲德拉篇",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-arrows",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "箭",
+      "english": "Arrows",
+      "director": "Yuan Xu",
+      "year": 2026,
+      "previousTitle": "箭",
+      "title": "箭",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-goodbye-cruel-world",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Adieu monde cruel",
+      "english": "Goodbye Cruel World",
+      "director": "Félix de Givry",
+      "year": 2026,
+      "previousTitle": "拜了，残酷的世界",
+      "title": "拜了，残酷的世界",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-heysel-85",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Heysel 85",
+      "english": "Heysel 85",
+      "director": "Teodora Ana Mihai",
+      "year": 2026,
+      "previousTitle": "海瑟尔惨案",
+      "title": "海瑟尔惨案",
+      "status": "existing-douban-metadata",
+      "douban": "36846022",
+      "sources": [
+        "https://movie.douban.com/awards/tiff-jp/39/nominees?k=a",
+        "https://bkso.baidu.com/item/海瑟尔惨案/69610387",
+        "https://www.hiiff.net/films/289/"
+      ],
+      "festivalTitle": "海瑟尔，1985",
+      "note": "棕榈泉先前审核已采用豆瓣及国内通用名；海南的正式译名不同，保留统一主标题，不重复改回。"
+    },
+    {
+      "id": "hn26-house-of-the-wind",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "La maison du vent",
+      "english": "House of the Wind",
+      "director": "Auguste Bernard Kouemo Yanghu",
+      "year": 2026,
+      "previousTitle": "风起之家",
+      "title": "风起之家",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-poems-of-the-rainy-season",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "雨季诗章",
+      "english": "Poems of the Rainy Season",
+      "director": "Wang Lina",
+      "year": 2026,
+      "previousTitle": "雨季诗章",
+      "title": "雨季诗章",
+      "status": "domestic-official",
+      "douban": "38934586",
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-sometimes-sadness",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "A veces me entra tristeza, otras veces rebelión",
+      "english": "Sometimes Sadness, Sometimes Rebellion",
+      "director": "María Aparicio",
+      "year": 2026,
+      "previousTitle": "有时是悲伤，有时是反抗",
+      "title": "有时是悲伤，有时是反抗",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-the-phantom",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "El fantasma",
+      "english": "The Phantom",
+      "director": "Ignacio Masllorens / David Lamelas",
+      "year": 2026,
+      "previousTitle": "黯淡旧影",
+      "title": "黯淡旧影",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-there-will-be-snow",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "有一场雪",
+      "english": "There Will Be Snow",
+      "director": "Story Chen",
+      "year": 2026,
+      "previousTitle": "有一场雪",
+      "title": "有一场雪",
+      "status": "domestic-official",
+      "douban": "36025672",
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-too-many-beasts",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "L'Espèce explosive",
+      "english": "Too Many Beasts",
+      "director": "Sarah Arnold",
+      "year": 2026,
+      "previousTitle": "爆炸性物种",
+      "title": "爆炸性物种",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-agaar",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "阿嘎日",
+      "english": "Agaar",
+      "director": "Yang Bo",
+      "year": 2026,
+      "previousTitle": "阿嘎日",
+      "title": "阿嘎日",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-gabin",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Gabin",
+      "english": "Gabin",
+      "director": "Maxence Voiseux",
+      "year": 2026,
+      "previousTitle": "嘉宾",
+      "title": "加宾",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/films/300/",
+        "https://www.thepaper.cn/newsDetail_forward_34643439"
+      ]
+    },
+    {
+      "id": "hn26-hazara-town",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "هزاره تاون",
+      "english": "Hazara Town",
+      "director": "Khadim Dai",
+      "year": 2026,
+      "previousTitle": "哈扎拉镇",
+      "title": "哈扎拉镇",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-like-any-other-mortal",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Como todo mortal",
+      "english": "Like Any Other Mortal",
+      "director": "María Molina Peiró",
+      "year": 2026,
+      "previousTitle": "凡人皆如此",
+      "title": "凡人皆如此",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-the-clearing",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "The Clearing",
+      "english": "The Clearing",
+      "director": "Sabine Groenewegen",
+      "year": 2026,
+      "previousTitle": "雨林灰烬",
+      "title": "雨林灰烬",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-amma-do-giraffes-cry",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Amma, Do Giraffes Cry?",
+      "english": "Amma, Do Giraffes Cry?",
+      "director": "Kartikeya Saxena",
+      "year": 2026,
+      "previousTitle": "妈妈，长颈鹿会哭吗？",
+      "title": "妈妈，长颈鹿会哭吗？",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-barely-teddy",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Barely Teddy",
+      "english": "Barely Teddy",
+      "director": "Jiang Zizhong",
+      "year": 2025,
+      "previousTitle": "皑皑星辉",
+      "title": "皑皑星辉",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-language-of-heart",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Language of Heart",
+      "english": "Language of Heart",
+      "director": "Kasra Yazdani",
+      "year": 2026,
+      "previousTitle": "语言的尽头",
+      "title": "语言的尽头",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-moon-palace",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "月宫",
+      "english": "Moon Palace",
+      "director": "Jiaqi Yu",
+      "year": 2026,
+      "previousTitle": "月宫",
+      "title": "月宫",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-multo",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Multo",
+      "english": "Multo",
+      "director": "Coleman Weimer",
+      "year": 2026,
+      "previousTitle": "穆尔托",
+      "title": "穆尔托",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-normal-planet",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Normal Planet",
+      "english": "Normal Planet",
+      "director": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h",
+      "year": 2026,
+      "previousTitle": "普通星球",
+      "title": "普通星球",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-our-songs",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Our Songs",
+      "english": "Our Songs",
+      "director": "Daniel Huss",
+      "year": 2026,
+      "previousTitle": "我们的歌",
+      "title": "我们的歌",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-see-you-someday",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "何日再相逢",
+      "english": "See You, Someday",
+      "director": "Luka Yuanyuan Yang",
+      "year": 2026,
+      "previousTitle": "何日再相逢",
+      "title": "何日再相逢",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-thunder-platoon",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Pelotón trueno",
+      "english": "Thunder Platoon",
+      "director": "Theo Montoya",
+      "year": 2026,
+      "previousTitle": "雷霆排",
+      "title": "雷霆排",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "hn26-whispers-of-a-burning-scent",
+      "sourceProgrammes": [
+        "hainan-2026"
+      ],
+      "original": "Whispers of a Burning Scent",
+      "english": "Whispers of a Burning Scent",
+      "director": "Mo Harawe",
+      "year": 2026,
+      "previousTitle": "灰烬的呢喃",
+      "title": "灰烬的呢喃",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/"
+      ]
+    },
+    {
+      "id": "wtm26-west-chamber",
+      "sourceProgrammes": [
+        "wutianming-2026"
+      ],
+      "original": "西厢记（昆曲）",
+      "english": "The Romance of the Western Chamber",
+      "director": "Cui Xiaodong",
+      "year": 2026,
+      "previousTitle": "西厢记（昆曲）",
+      "title": "西厢记（昆曲）",
+      "status": "domestic-official",
+      "douban": null,
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    },
+    {
+      "id": "py26-022",
+      "sourceProgrammes": [
+        "pingyao-2026"
+      ],
+      "original": "Hope",
+      "english": "Hope",
+      "director": "NA Hong-Jin",
+      "year": 2026,
+      "previousTitle": "希望",
+      "title": "希望",
+      "status": "domestic-official",
+      "douban": "36179101",
+      "sources": [
+        "https://www.hiiff.net/screenings/archive/"
+      ]
+    }
+  ]
+}
