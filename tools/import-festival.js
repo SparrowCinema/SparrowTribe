@@ -358,6 +358,8 @@ function ingest(options) {
       if (!filmObj.min) miss.push('min');
       if (!filmObj.y) miss.push('y');
       if (!filmObj.syn) miss.push('syn');
+      if (!filmObj.bio) miss.push('bio'); // 导演介绍：即将开始的专题缺它会被 check-intro.js 拦下
+      if (!filmObj.st) miss.push('st');   // 创作背景：同上
       if (!filmObj.aspectRatio || filmObj.aspectRatio.status === 'pending') miss.push('aspectRatio');
       if (miss.length) diagnostics.missingFields.push({ filmId, title: rec.title, missing: miss });
     }

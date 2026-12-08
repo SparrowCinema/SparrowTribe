@@ -76,10 +76,21 @@ async function serve(event, read) {
   const v = String(event.version || '');
   if (!VERSION.test(v)) return {ok:false, scale:3, error:'invalid version'};
   const base = 'data/scale/' + v + '/';
-  let result;
+  let result, used = v;
   if (kind === 'film') {
     if (typeof event.film !== 'string' || !event.film || event.film.length > 512) return {ok:false, scale:3, error:'invalid film'};
-    const x = await read(base + 'film/' + filmKey(event.film) + '.json');
+    const key = 'film/' + filmKey(event.film) + '.json';
+    let x = await read(base + key).catch(() => null);
+    // 网站每次部署只保留当前版本的 data/scale/<版本>/（build-scale.js 先整目录删除）。小程序开着期间网站一更新，
+    // 它手里的旧版本号就取不到任何影片长文，影片页简介、导演介绍、创作背景整块空白（2026-12-08 修复）。
+    // 影片文件名与版本无关，所以旧版本取不到时改读当前清单的版本再取一次。
+    if (!x || x.film !== event.film) {
+      const m = await read('data/scale/manifest.json').catch(() => null);
+      if (m && m.scale === 3 && VERSION.test(m.version) && m.version !== v) {
+        x = await read('data/scale/' + m.version + '/' + key).catch(() => null);
+        used = m.version;
+      }
+    }
     if (!x || x.film !== event.film) return {ok:false, scale:3, error:'unknown film'};
     result = {...x, e:lang ? x.e : null};
   } else if (kind === 'meta' || kind === 'page') {
@@ -89,7 +100,7 @@ async function serve(event, read) {
     if (!x || !Array.isArray(x.rows)) throw Error('invalid page');
     result = kind === 'meta' ? metaFor(x,lang) : pageFor(x,lang);
   } else return {ok:false, scale:3, error:'invalid kind'};
-  const out = {...result, scale:3, version:v};
+  const out = {...result, scale:3, version:used};
   if (bytes(out) > DETAIL_MAX) throw Error('response exceeds budget');
   return out;
 }

@@ -161,12 +161,15 @@
       <view class="sec-h">{{L.t(i,splitScreening ? '联映影片' : '收录短片')}}</view>
       <view wx:for="{{parts}}" wx:key="n" class="part"><text class="pn">{{item.n}}</text><navigator wx:if="{{item.id}}" class="sf-clear" url="/pages/film/film?id={{item.id}}">{{L.t(i,'查看单片详情')}}</navigator><text class="ps">{{item.sub}}</text><text wx:if="{{item.dir}}" class="ps">{{L.t(i,'导演')}}：{{item.dir}}</text><text wx:if="{{item.src}}" class="ps">{{L.t(i,'影片版权')}}：{{item.src}}</text><text wx:if="{{item.aspect}}" class="ps">{{i.__en ? 'Aspect ratio' : '画幅'}}：{{item.aspect}}</text><text wx:if="{{item.syn}}" class="pd">{{item.syn}}</text><text wx:if="{{item.bio}}" class="pd">{{L.t(i,'导演介绍')}}：{{item.bio}}</text><view wx:for="{{item.honors}}" wx:for-item="h" wx:key="a" class="ps">{{h.t}} {{h.yr}} {{h.a}} {{h.b}}</view></view>
     </block>
+    <view wx:if="{{detailLoading && !f.syn.length}}" class="p dl-wait">{{L.t(i,'影片介绍加载中…')}}</view>
+    <view wx:elif="{{f.noIntro}}" class="p dl-wait">{{L.t(i,'影片介绍整理中，排片与场次信息已可查看。')}}</view>
+    <block wx:if="{{f.syn.length}}">
     <view class="st"><text class="stt">{{L.t(i,'剧情简介')}}</text><text class="ste mono">SYNOPSIS</text></view>
     <view class="syn {{f.long && !open ? 'clamp' : ''}}">
       <view wx:for="{{f.syn}}" wx:key="index" class="p">{{item}}</view>
-      <view wx:if="{{detailLoading && !f.syn.length}}" class="p dl-wait">{{L.t(i,'影片介绍加载中…')}}</view>
     </view>
     <view wx:if="{{f.long}}" class="more" bindtap="more">{{open ? L.t(i,'收起') : L.t(i,'展开全文')}}</view>
+    </block>
 
     <block wx:if="{{f.highlights.length}}">
       <view class="st"><text class="stt">{{L.t(i,'荐片笔记')}}</text><text class="ste mono">CURATOR'S NOTES</text></view>
@@ -181,14 +184,18 @@
       </view>
     </block>
 
+    <block wx:if="{{f.hasDir}}">
     <view class="st"><text class="stt">{{L.t(i,'导演介绍')}}</text><text class="ste mono">DIRECTOR</text></view>
     <view class="dc card">
       <view class="dh"><view class="av">{{f.ini}}</view><view><view class="dn">{{f.dir}}</view><view wx:if="{{f.dirO && f.dirO !== f.dir}}" class="ds">{{f.dirO}}</view><view class="ds">{{f.dirLife}}</view></view></view>
       <view wx:for="{{f.bio}}" wx:key="index" class="p">{{item}}</view>
     </view>
+    </block>
 
+    <block wx:if="{{f.st.length}}">
     <view class="st"><text class="stt">{{L.t(i,'创作背景')}}</text><text class="ste mono">CONTEXT</text></view>
     <view class="ctx"><view wx:for="{{f.st}}" wx:key="index" class="p">{{item}}</view></view>
+    </block>
 
     <block wx:if="{{!f.ev && recs.length}}">
       <view class="st"><text class="stt">{{L.t(i,'看完再看')}}</text><text class="ste mono">NEXT UP</text></view>
