@@ -2166,4 +2166,126 @@ body .ticket-month-h{background:var(--glass);-webkit-backdrop-filter:blur(20px) 
   .tc-qrow,.tc-row{flex-wrap:wrap}
   .tc-right,.tc-qact{width:100%;justify-content:flex-end}
   .tc-qr-wrap{flex-direction:column;text-align:center}
+/* ===== 液态玻璃 2.0（网站）：同步小程序第三、四批的交互层，不改变影片、排片、护照纸页。 =====
+   玻璃实底优先；支持毛玻璃时才透出内容。分段控件的透镜由 js/glass.js 按真实按钮尺寸定位，
+   保留 aria/原有事件与布局；没有 JS 增强时各选中项仍有自己的可读底色。 */
+:root{
+  --web-glass-float:var(--surface);--web-glass-thick:var(--surface);--web-glass-ink:rgba(36,28,21,.96);
+  --web-glass-rim:var(--line);--web-glass-hi:rgba(255,255,255,.65);
+  --web-glass-tint:rgba(248,242,230,.68);--web-glass-dense:rgba(248,242,230,.88);
+  --web-glass-lens:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22)),rgba(142,42,34,.1);
+  --web-glass-teal:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22)),rgba(47,111,108,.14);
+  --web-glass-teal-fg:#285c59;
+  --web-tier1:#8e2a22;--web-tier2:#7d5a12;--web-tier3:#2c6f6a;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --web-glass-tint:rgba(33,27,21,.70);--web-glass-dense:rgba(33,27,21,.90);
+  --web-glass-rim:rgba(255,255,255,.14);--web-glass-hi:rgba(255,255,255,.18);
+  --web-glass-lens:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(224,112,94,.16);
+  --web-glass-teal:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(74,163,157,.18);
+  --web-glass-teal-fg:#8ad1c9;--web-tier1:#a83a2a;
+}}
+:root[data-theme="dark"]{
+  --web-glass-tint:rgba(33,27,21,.70);--web-glass-dense:rgba(33,27,21,.90);
+  --web-glass-rim:rgba(255,255,255,.14);--web-glass-hi:rgba(255,255,255,.18);
+  --web-glass-lens:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(224,112,94,.16);
+  --web-glass-teal:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(74,163,157,.18);
+  --web-glass-teal-fg:#8ad1c9;--web-tier1:#a83a2a;
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  :root{--web-glass-float:var(--web-glass-tint);--web-glass-thick:var(--web-glass-dense);--web-glass-ink:var(--glass-ink);--web-glass-rim:var(--glass-rim)}
+}
+/* 分段控件：保留原布局与点击面积，不强制等宽；结算年份为多选，不用单块透镜。 */
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort))){
+  position:relative;isolation:isolate;box-sizing:border-box;max-width:100%;
+  background:var(--web-glass-float);border:1px solid var(--web-glass-rim);
+  border-radius:var(--r-pill);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--web-glass-hi),0 4px 14px -7px var(--glass-shade);
+}
+/* 外框尺寸与原控件一致：玻璃胶囊不让页面布局变高、变宽。 */
+body .view-switch{padding:2px;gap:2px}
+body .view-switch>button{width:40px;height:36px;min-height:0}
+body .lang-btn{padding:2px}
+body .vm-seg{padding:0;gap:0}
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-seg)>:is(button,b){
+  position:relative;z-index:1;background:transparent;border-color:transparent;
+  border-radius:var(--r-pill);box-shadow:none;min-width:0;white-space:nowrap;
+}
+body :is(.mr-tier-seg,.gt){border-radius:14px}
+body :is(.mr-tier-seg,.gt)>button{border-radius:10px}
+body .taste-tabs>button{flex:1 1 0;white-space:normal;overflow-wrap:anywhere;padding-block:9px}
+body .lang-btn>b{min-width:16px}
+body .fp-tabs>button{min-width:84px}
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))>:is(button,b):is(.on,[aria-selected="true"],[aria-checked="true"],[aria-pressed="true"]){
+  background:var(--web-glass-lens);color:var(--accent);box-shadow:inset 0 1px 0 var(--web-glass-hi);
+}
+body .taste-tabs.taste-tabs>button[aria-pressed=true]{background:var(--web-glass-teal);color:var(--web-glass-teal-fg)}
+body .mr-tier-seg{--web-glass-tier:var(--web-tier1)}
+body .mr-tier-seg[data-glass-tone=t2]{--web-glass-tier:var(--web-tier2)}
+body .mr-tier-seg[data-glass-tone=t3]{--web-glass-tier:var(--web-tier3)}
+body .mr-tier-seg>.mr-tier-b.on{color:#fffaf0;background:var(--web-glass-tier)}
+body .mr-tier-seg>.mr-tier-b.on.t1{background:var(--web-tier1);color:#fffaf0}
+body .mr-tier-seg>.mr-tier-b.on.t2{background:var(--web-tier2);color:#fffaf0}
+body .mr-tier-seg>.mr-tier-b.on.t3{background:var(--web-tier3);color:#fffaf0}
+/* JS 增强：单个伪元素透镜，不加可点击 DOM，也不修改真实选中状态。 */
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))[data-glass-ready]::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:0;top:0;
+  width:var(--glass-w,0px);height:var(--glass-h,0px);
+  transform:translate(var(--glass-x,0px),var(--glass-y,0px));
+  border-radius:var(--r-pill);background:var(--web-glass-lens);
+  box-shadow:inset 0 1px 0 var(--web-glass-hi),0 1px 4px rgba(43,33,23,.13);
+  opacity:0;transition:transform .38s cubic-bezier(.22,1.15,.48,1),width .38s cubic-bezier(.22,1.15,.48,1),height .25s,opacity .16s;
+}
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))[data-glass-ready][data-glass-active]::before{opacity:1}
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))[data-glass-ready]>:is(button,b):is(.on,[aria-selected="true"],[aria-checked="true"],[aria-pressed="true"]){background:transparent;box-shadow:none}
+body .taste-tabs[data-glass-ready]::before{background:var(--web-glass-teal)}
+body .mr-tier-seg[data-glass-ready]::before{border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%),var(--web-glass-tier)}
+body .mr-tier-seg[data-glass-ready]>.mr-tier-b.on{color:#fffaf0;background:transparent}
+body .gt[data-glass-ready]::before{border-radius:10px}
+/* 部分操作会重绘整个页面：新节点以旧按钮的布局位置起步，不让透镜闪到默认项。 */
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))[data-glass-replay]::before{animation:webGlassReplay .38s cubic-bezier(.22,1.15,.48,1) both}
+@keyframes webGlassReplay{
+  from{width:var(--glass-from-w);height:var(--glass-from-h);transform:translate(var(--glass-from-x),var(--glass-from-y))}
+  to{width:var(--glass-w);height:var(--glass-h);transform:translate(var(--glass-x),var(--glass-y))}
+}
+body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))>:is(button,b):focus-visible,body .lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body .lang-btn>b{pointer-events:none}
+body .rc-seg{background:var(--web-glass-float);border-color:var(--web-glass-rim);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body .rc-y[aria-pressed=true]{background:var(--web-glass-lens);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 1px 4px rgba(43,33,23,.12)}
+/* 厚玻璃弹层：阅读信息保持高不透明度，桌面居中、移动端抽屉结构不变。 */
+body :is(.schedule-selector,.ticket-modal,.ts-sheet,.is-panel.rc-panel){
+  background:var(--web-glass-thick);border:1px solid var(--web-glass-rim);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--web-glass-hi),0 24px 64px -18px var(--glass-shade);
+}
+body :is(.schedule-selector,.ticket-modal)::backdrop,body .ts-backdrop{
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)
+}
+body .img-sheet:has(.rc-panel){-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body :is(.fp-nav button,.pwr-btn,.pwr-zoom,.te-style,.ts-x,.selector-close){
+  background:var(--web-glass-float);border:1px solid var(--web-glass-rim);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--web-glass-hi),0 3px 10px -6px var(--glass-shade);
+}
+body .pw-ring.far .pwr-zoom{background:var(--web-glass-lens);color:var(--accent)}
+body :is(.fd-pp-badge,.pw-tix){
+  background:var(--web-glass-ink);border:1px solid var(--glass-ink-rim);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+}
+body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+/* 降级覆盖早期玻璃层；高光和文字仍保留，不能让不支持模糊的浏览器显示低对比度透底。 */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .topbar,body::before,.fd-jump,body .vm-open,.tabbar .in,body .ticket-month-h{background:var(--surface)}
+}
+@supports not selector(:has(*)){.tabbar .tab[aria-current="page"]{background:var(--web-glass-lens)}}
+@media(prefers-reduced-transparency:reduce){
+  :root,:root[data-theme],:root:not([data-theme="light"]){--web-glass-float:var(--surface);--web-glass-thick:var(--surface);--web-glass-ink:rgba(36,28,21,.96);--web-glass-rim:var(--line)}
+  .topbar,body::before,.fd-jump,body .vm-open,.tabbar .in,body .ticket-month-h{background:var(--surface)}
+  body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)),.rc-seg,.schedule-selector,.ticket-modal,.ts-sheet,.is-panel.rc-panel,.ts-backdrop,.fp-nav button,.pwr-btn,.pwr-zoom,.te-style,.ts-x,.selector-close,.fd-pp-badge,.pw-tix,.fd-unit,.fd-chips>span:not(.fd-ed)),
+  body :is(.schedule-selector,.ticket-modal)::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+  body .img-sheet:has(.rc-panel){-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .tabbar .in::before,.tabbar .tab svg,body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))::before,body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))>:is(button,b){transition:none!important;animation:none!important}
 }
