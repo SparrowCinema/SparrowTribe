@@ -2206,7 +2206,7 @@ body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-ti
 }
 /* 外框尺寸与原控件一致：玻璃胶囊不让页面布局变高、变宽。 */
 body .view-switch{padding:2px;gap:2px}
-body .view-switch>button{width:40px;height:36px;min-height:0}
+body .view-switch>button,body .view-switch>button[aria-pressed]{width:40px;height:36px;min-height:0;padding:0;border-color:transparent;place-items:center}
 body .lang-btn{padding:2px}
 body .vm-seg{padding:0;gap:0}
 body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-seg)>:is(button,b){
@@ -2306,3 +2306,40 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 @keyframes tiFrames{0%{transform:translateX(0)}36%{transform:translateX(-4.5px)}72%{transform:translateX(2.5px)}100%{transform:translateX(0)}}
 @keyframes tiPass{0%{transform:perspective(80px) rotateY(0) translateY(0) scale(.92)}40%{transform:perspective(80px) rotateY(-62deg) translateY(-2.5px) scale(1.16)}74%{transform:perspective(80px) rotateY(18deg) translateY(.5px) scale(1.03)}100%{transform:perspective(80px) rotateY(0) translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.tab.tab-anim svg,.tab.tab-anim .ti-clap,.tab.tab-anim .ti-frames{animation:none!important}}
+
+/* ===== 底栏放大镜透镜（2026-12-09，与小程序 custom-tab-bar 同步；结构由 js/glass.js 末尾插入） =====
+   停着：0.9 × 0.72 的半透明小玻璃，副本反向放大抵消、与真标签一比一重合，不做背景模糊、彩虹很淡；
+   .mov（按住或切换的约半秒）：膨胀到 1，副本放大 1.22 倍，亮起彩虹边、边缘色差与背景模糊。透镜与副本的平移用同一条过渡曲线。 */
+.tabbar .in.has-tbm::before{display:none}
+.tabbar .in.has-tbm{--tbm-bub:color-mix(in srgb,var(--surface) 82%,transparent);--tbm-rest:rgba(255,252,246,.46);--tbm-rim:rgba(255,255,255,.75);--tbm-rainbow:.85;--tbm-rainbow-rest:.14;--tbm-glint:1;--tbm-shade:rgba(43,33,23,.2)}
+.tbm{position:absolute;z-index:3;pointer-events:none;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 4);
+  transform:translateX(calc(var(--lg-i,0) * 100%));transition:transform .5s cubic-bezier(.32,1.35,.5,1),opacity .2s}
+.tbm.off{opacity:0}
+.tbm-lg{position:absolute;inset:-7px -5px}
+.tbm-bub{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(#fff,#000);
+  background:var(--tbm-rest);box-shadow:inset 0 0 0 1px var(--tbm-rim),inset 0 1px 2px rgba(255,255,255,.6),0 1px 4px rgba(43,33,23,.12);
+  transform:scale(.9,.72);transition:transform .4s cubic-bezier(.3,1.45,.5,1),background-color .22s,box-shadow .22s}
+.tbm.mov .tbm-bub{background:var(--tbm-bub);transform:scale(1);
+  -webkit-backdrop-filter:blur(8px) saturate(160%);backdrop-filter:blur(8px) saturate(160%);
+  box-shadow:inset 0 0 0 1px var(--tbm-rim),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -4px 9px rgba(255,255,255,.55),0 7px 18px -4px var(--tbm-shade)}
+.tbm-mag{position:absolute;inset:0;transform:scale(1.1111,1.3889);transition:transform .4s cubic-bezier(.3,1.45,.5,1),opacity .22s}
+.tbm.mov .tbm-mag{transform:scale(1.22)}
+.tbm-track{position:absolute;left:5px;top:7px;width:calc(4 * (100% - 10px));height:calc(100% - 14px);display:grid;grid-template-columns:repeat(4,1fr);
+  transform:translateX(calc(var(--lg-i,0) * -25%));transition:transform .5s cubic-bezier(.32,1.35,.5,1)}
+.tbm .tbm-it{z-index:auto}
+.tbm-fr,.tbm-rim{display:none}
+@supports ((-webkit-mask-image:radial-gradient(#000,transparent)) or (mask-image:radial-gradient(#000,transparent))){
+  .tbm-fr{display:block;opacity:0;-webkit-mask-image:radial-gradient(closest-side,transparent 68%,#000 90%);mask-image:radial-gradient(closest-side,transparent 68%,#000 90%)}
+  .tbm.mov .tbm-fr{transform:scale(1.42);opacity:.75}
+  .tbm-fr .tbm-it{filter:drop-shadow(2px 0 0 rgba(255,50,130,.5)) drop-shadow(-2px 0 0 rgba(30,160,255,.5))}
+  .tbm-rim{display:block;position:absolute;inset:0;border-radius:50%;opacity:var(--tbm-rainbow-rest);transition:opacity .22s;
+    background:conic-gradient(from 180deg,rgba(120,90,255,.9),rgba(60,180,255,.85) 12%,rgba(90,255,220,.6) 20%,transparent 30%,transparent 44%,rgba(255,120,200,.7) 52%,rgba(255,210,120,.6) 58%,transparent 66%,transparent 76%,rgba(80,140,255,.8) 86%,rgba(200,110,255,.85) 94%,rgba(120,90,255,.9));
+    -webkit-mask-image:radial-gradient(closest-side,transparent 74%,rgba(0,0,0,.9) 94%,transparent 100%);mask-image:radial-gradient(closest-side,transparent 74%,rgba(0,0,0,.9) 94%,transparent 100%)}
+  .tbm.mov .tbm-rim{opacity:var(--tbm-rainbow)}
+}
+.tbm-bub::after{content:"";position:absolute;left:18%;right:18%;top:4%;height:16%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));opacity:var(--tbm-glint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabbar .in.has-tbm{--tbm-bub:rgba(40,33,26,.86);--tbm-rest:rgba(255,255,255,.08);--tbm-rim:rgba(255,255,255,.2);--tbm-rainbow:.6;--tbm-rainbow-rest:.1;--tbm-glint:.35;--tbm-shade:rgba(0,0,0,.55)}}
+:root[data-theme="dark"] .tabbar .in.has-tbm{--tbm-bub:rgba(40,33,26,.86);--tbm-rest:rgba(255,255,255,.08);--tbm-rim:rgba(255,255,255,.2);--tbm-rainbow:.6;--tbm-rainbow-rest:.1;--tbm-glint:.35;--tbm-shade:rgba(0,0,0,.55)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.tabbar .in.has-tbm{--tbm-bub:var(--surface)}}
+@media (prefers-reduced-transparency:reduce){.tabbar .in.has-tbm{--tbm-bub:var(--surface)}.tbm.mov .tbm-bub{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.tbm,.tbm-bub,.tbm-mag,.tbm-track,.tbm-rim{transition:none!important}}
