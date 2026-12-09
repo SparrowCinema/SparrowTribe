@@ -18,7 +18,7 @@ const watch = (page, keys) => {
 const select = (page, i) => {
   try {
     const tb = page.getTabBar && page.getTabBar();
-    if (tb) { tb._going = false; tb.setData({ selected: i, own: i, snap: true, pop: tb.data.pop === 1 ? 2 : 1 }); } // 每次都 setData：只看 tb.data 判断「已经对了」不可靠，渲染层可能没收到
+    if (tb) { tb._going = false; tb.setData({ selected: i, own: i, snap: true, nudge: 0, pop: tb.data.pop === 1 ? 2 : 1 }); } // 每次都 setData：只看 tb.data 判断「已经对了」不可靠，渲染层可能没收到
   } catch (e) { }
 };
 // 标签页 onShow 里先问 TB.stale(this)：build 过、不到 FRESH（60 秒）、期间也没有云端同步改写本机记录，就不再整页重建。

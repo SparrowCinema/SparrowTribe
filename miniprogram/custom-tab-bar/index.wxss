@@ -71,10 +71,27 @@
 @keyframes mpStrip2 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
 @keyframes mpPass1 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
 @keyframes mpPass2 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
+/* 重复点当前标签：轻微回弹动作 */
+.tb-ic-schedule.ic-n1 { animation: mpClapN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.tb-ic-schedule.ic-n2 { animation: mpClapN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.tb-ic-programmes.ic-n1 { animation: mpReelN1 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
+.tb-ic-programmes.ic-n2 { animation: mpReelN2 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
+.tb-ic-films.ic-n1 { animation: mpStripN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.tb-ic-films.ic-n2 { animation: mpStripN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.tb-ic-my.ic-n1 { animation: mpPassN1 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
+.tb-ic-my.ic-n2 { animation: mpPassN2 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
+@keyframes mpClapN1 { 0% { transform: rotate(0); } 40% { transform: rotate(-11deg) scale(1.05); } 76% { transform: rotate(3deg); } 100% { transform: rotate(0) scale(1); } }
+@keyframes mpClapN2 { 0% { transform: rotate(0); } 40% { transform: rotate(-11deg) scale(1.05); } 76% { transform: rotate(3deg); } 100% { transform: rotate(0) scale(1); } }
+@keyframes mpReelN1 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
+@keyframes mpReelN2 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
+@keyframes mpStripN1 { 0% { transform: scale(.95); } 48% { transform: translateX(calc(-4 * var(--r))) rotate(-5deg) scale(1.06); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes mpStripN2 { 0% { transform: scale(.95); } 48% { transform: translateX(calc(-4 * var(--r))) rotate(-5deg) scale(1.06); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes mpPassN1 { 0% { transform: perspective(110px) rotateY(0) scale(.96); } 45% { transform: perspective(110px) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(110px) rotateY(0) scale(1); } }
+@keyframes mpPassN2 { 0% { transform: perspective(110px) rotateY(0) scale(.96); } 45% { transform: perspective(110px) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(110px) rotateY(0) scale(1); } }
 /* 系统开了「减少动态效果」：透镜直接跳到当前标签 */
 @media (prefers-reduced-motion: reduce) {
   .tb-lens, .tb-ic, .tb { transition: none; }
   .tb-lg.pop1, .tb-lg.pop2 { animation: none; }
-  .tb-ic.ic-a1, .tb-ic.ic-a2 { animation: none; }
+  .tb-ic.ic-a1, .tb-ic.ic-a2, .tb-ic.ic-n1, .tb-ic.ic-n2 { animation: none; }
   .tb-hv .tb-ic { transform: none; }
 }

@@ -11,7 +11,7 @@ Component({
   // 切页那一刻 getCurrentPages() 可能还是上一页，猜错就会亮在别的标签上、来回跳。
   // pop：页面显示时透镜在原地淡入、微微放大回弹（1 / 2 两个同样的动画轮换，换名字才会重播）；只看本实例自己的状态，不记跨页位置。
   // snap 为真时透镜没有过渡（页面显示时直接停到位）；只有在本页底栏上点击（go）才有滑动动画。
-  data: { selected: -1, own: -1, hide: false, items: [], ps: '', dk: false, snap: true, pop: 0 },
+  data: { selected: -1, own: -1, hide: false, items: [], ps: '', dk: false, snap: true, pop: 0, nudge: 0 },
   lifetimes: {
     // 文字一定要在 attached 里 setData：在 created 里直接改 this.data 不会送到渲染层（2026-12-07 #846 这样做过，
     // 真机上底栏只剩一条空胶囊、没有图标和文字，#847 改回）。透镜位置也只能由 setData（TB.select）决定。
@@ -27,9 +27,9 @@ Component({
     go(e) {
       const i = Number(e.currentTarget.dataset.i);
       if (this._going) { if (i === this.data.selected) return; }
-      else if (i === this.data.own) { wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部
+      else if (i === this.data.own) { this.setData({ nudge: this.data.nudge === 1 ? 2 : 1 }); wx.pageScrollTo({ scrollTop: 0, duration: 300 }); return; } // 再点当前标签：回到顶部 + 图标轻动
       this._going = true;
-      this.setData({ selected: i, snap: false });
+      this.setData({ selected: i, snap: false, nudge: 0 });
       wx.switchTab({
         url: this.data.items[i].url,
         fail: () => { if (this.data.own >= 0) this.setData({ selected: this.data.own, snap: false }); },

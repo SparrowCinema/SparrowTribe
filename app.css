@@ -2291,18 +2291,50 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
   .tabbar .in::before,.tabbar .tab svg,body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))::before,body :is(.view-switch,.tt-dens,.lang-btn,.fp-tabs,.theme-seg,.pw-view-seg,.mr-tier-seg,.gt,.taste-tabs,.vm-sort,.vm-seg:where(:not(.vm-sort)))>:is(button,b){transition:none!important;animation:none!important}
 }
 
-/* ===== 底栏四格图标切换微动效（2026-12-09，从其他栏切过来时播一次） ===== */
+/* ===== 底栏四格图标切换动效 + 重复点击轻回弹（2026-12-09） ===== */
+.tabbar .tab svg{overflow:visible}
 .tab .ti-clap{transform-box:view-box;transform-origin:3px 10px}
+.tab .ti-reel{transform-box:view-box;transform-origin:12px 12px}
+.tab .ti-stamp{transform-box:view-box;transform-origin:12px 9.6px}
+.tab .ti-sparks,.tab .ti-psparks{transform-box:view-box;transform-origin:20px 6px;opacity:0}
+.tab .ti-coil{stroke-dasharray:14 28;stroke-dashoffset:42;opacity:0}
+.tab .ti-ribbon{stroke-dasharray:10;stroke-dashoffset:10;opacity:0}
+.tab .ti-glint{stroke-dasharray:8;stroke-dashoffset:8;opacity:0}
+/* 1. 从其他栏切入：大幅电影主题动效 + 细节笔触/星芒 */
 .tab.tab-anim .ti-clap{animation:tiClap .48s cubic-bezier(.32,1.45,.5,1) both}
 .tab.tab-anim .ti-sched{animation:tiSched .48s cubic-bezier(.32,1.45,.5,1) both}
-.tab.tab-anim .ti-reel{animation:tiReel .62s cubic-bezier(.22,1.18,.36,1) both}
+.tab.tab-anim .ti-sparks{animation:tiSparks .52s ease-out both}
+.tab.tab-anim .ti-reel{animation:tiReel .64s cubic-bezier(.22,1.18,.36,1) both}
+.tab.tab-anim .ti-coil{animation:tiCoil .64s ease-out both}
+.tab.tab-anim .ti-ribbon{animation:tiRibbon .68s cubic-bezier(.25,1.1,.4,1) both}
 .tab.tab-anim .ti-strip{animation:tiStrip .52s cubic-bezier(.32,1.45,.5,1) both}
 .tab.tab-anim .ti-frames{animation:tiFrames .52s cubic-bezier(.25,1.25,.4,1) both}
+.tab.tab-anim .ti-glint{animation:tiGlint .54s ease-out both}
 .tab.tab-anim .ti-pass{animation:tiPass .56s cubic-bezier(.32,1.45,.5,1) both}
+.tab.tab-anim .ti-stamp{animation:tiStamp .56s cubic-bezier(.32,1.45,.5,1) both}
+.tab.tab-anim .ti-psparks{animation:tiSparks .56s ease-out .12s both}
+/* 2. 重复点当前栏：轻微回弹动作 */
+.tab.tab-nudge .ti-clap{animation:tiClapN .34s cubic-bezier(.32,1.4,.5,1) both}
+.tab.tab-nudge .ti-reel{animation:tiReelN .38s cubic-bezier(.22,1.15,.36,1) both}
+.tab.tab-nudge .ti-ribbon{animation:tiRibbonN .4s ease-out both}
+.tab.tab-nudge .ti-strip{animation:tiStripN .34s cubic-bezier(.32,1.4,.5,1) both}
+.tab.tab-nudge .ti-frames{animation:tiFramesN .34s ease-out both}
+.tab.tab-nudge .ti-pass{animation:tiPassN .36s cubic-bezier(.32,1.4,.5,1) both}
 @keyframes tiClap{0%{transform:rotate(0)}32%{transform:rotate(-28deg)}68%{transform:rotate(5deg)}100%{transform:rotate(0)}}
 @keyframes tiSched{0%{transform:translateY(0)}32%{transform:translateY(-2px) scale(1.06)}68%{transform:translateY(1px) scale(.98)}100%{transform:translateY(0) scale(1)}}
+@keyframes tiSparks{0%,45%{opacity:0;transform:scale(.4) translate(-2px,2px)}68%{opacity:1;transform:scale(1.15) translate(1px,-1px)}100%{opacity:0;transform:scale(1.25) translate(2px,-2px)}}
 @keyframes tiReel{0%{transform:rotate(0) scale(.9)}58%{transform:rotate(232deg) scale(1.16)}100%{transform:rotate(216deg) scale(1)}}
+@keyframes tiCoil{0%{opacity:0;stroke-dashoffset:42}25%{opacity:.85}75%{opacity:.75;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-14}}
+@keyframes tiRibbon{0%{opacity:0;stroke-dashoffset:10}22%{opacity:1;stroke-dashoffset:0}72%{opacity:.95;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-10}}
 @keyframes tiStrip{0%{transform:translateX(0) rotate(0) scale(.92)}32%{transform:translateX(-4.5px) rotate(-12deg) scale(1.14)}66%{transform:translateX(3.5px) rotate(7deg) scale(1.05)}100%{transform:translateX(0) rotate(0) scale(1)}}
 @keyframes tiFrames{0%{transform:translateX(0)}36%{transform:translateX(-4.5px)}72%{transform:translateX(2.5px)}100%{transform:translateX(0)}}
+@keyframes tiGlint{0%,20%{opacity:0;stroke-dashoffset:8}50%{opacity:.95;stroke-dashoffset:0}85%{opacity:.6;stroke-dashoffset:-8}100%{opacity:0;stroke-dashoffset:-8}}
 @keyframes tiPass{0%{transform:perspective(80px) rotateY(0) translateY(0) scale(.92)}40%{transform:perspective(80px) rotateY(-62deg) translateY(-2.5px) scale(1.16)}74%{transform:perspective(80px) rotateY(18deg) translateY(.5px) scale(1.03)}100%{transform:perspective(80px) rotateY(0) translateY(0) scale(1)}}
-@media (prefers-reduced-motion:reduce){.tab.tab-anim svg,.tab.tab-anim .ti-clap,.tab.tab-anim .ti-frames{animation:none!important}}
+@keyframes tiStamp{0%,38%{transform:scale(1)}56%{transform:scale(1.32)}78%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes tiClapN{0%{transform:rotate(0)}40%{transform:rotate(-13deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes tiReelN{0%{transform:rotate(0) scale(.96)}60%{transform:rotate(80deg) scale(1.05)}100%{transform:rotate(72deg) scale(1)}}
+@keyframes tiRibbonN{0%{opacity:0;stroke-dashoffset:10}45%{opacity:.85;stroke-dashoffset:3}100%{opacity:0;stroke-dashoffset:-6}}
+@keyframes tiStripN{0%{transform:scale(.95)}48%{transform:rotate(-5deg) scale(1.06)}100%{transform:rotate(0) scale(1)}}
+@keyframes tiFramesN{0%{transform:translateX(-2px)}60%{transform:translateX(1px)}100%{transform:translateX(0)}}
+@keyframes tiPassN{0%{transform:perspective(110px) rotateY(0) scale(.96)}45%{transform:perspective(110px) rotateY(-22deg) scale(1.06)}100%{transform:perspective(110px) rotateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.tab.tab-anim svg,.tab.tab-anim g,.tab.tab-anim path,.tab.tab-anim circle,.tab.tab-nudge svg,.tab.tab-nudge g,.tab.tab-nudge path,.tab.tab-nudge circle{animation:none!important}}
