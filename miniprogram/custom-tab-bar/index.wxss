@@ -104,23 +104,23 @@
   .tb-bub, .mov .tb-bub { background: var(--surface); }
   .tb.dk .tb-bub, .tb.dk .mov .tb-bub { background: #2a221b; }
 }
-/* 四格图标切换微动效（2026-12-09，与网站同步）：排片场记板拍下、专题胶片盘转 72°、片目胶片过格、我的护照 3D 轻翻；借 pop 1/2 轮换每次切页重播 */
-.tb-ic-schedule.ic-a1 { animation: mpClap1 .44s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-schedule.ic-a2 { animation: mpClap2 .44s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-programmes.ic-a1 { animation: mpReel1 .52s cubic-bezier(.22, 1.15, .36, 1) both; }
-.tb-ic-programmes.ic-a2 { animation: mpReel2 .52s cubic-bezier(.22, 1.15, .36, 1) both; }
-.tb-ic-films.ic-a1 { animation: mpStrip1 .42s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-films.ic-a2 { animation: mpStrip2 .42s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-my.ic-a1 { animation: mpPass1 .46s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-my.ic-a2 { animation: mpPass2 .46s cubic-bezier(.32, 1.45, .5, 1) both; }
-@keyframes mpClap1 { 0% { transform: rotate(0) scale(.94); } 34% { transform: rotate(-15deg) translateY(calc(-3 * var(--r))) scale(1.06); } 70% { transform: rotate(4deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpClap2 { 0% { transform: rotate(0) scale(.94); } 34% { transform: rotate(-15deg) translateY(calc(-3 * var(--r))) scale(1.06); } 70% { transform: rotate(4deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpReel1 { 0% { transform: rotate(0) scale(.92); } 55% { transform: rotate(80deg) scale(1.06); } 100% { transform: rotate(72deg) scale(1); } }
-@keyframes mpReel2 { 0% { transform: rotate(0) scale(.92); } 55% { transform: rotate(80deg) scale(1.06); } 100% { transform: rotate(72deg) scale(1); } }
-@keyframes mpStrip1 { 0% { transform: translateX(calc(-5 * var(--r))) scale(.94); } 52% { transform: translateX(calc(3 * var(--r))) scale(1.06); } 100% { transform: translateX(0) scale(1); } }
-@keyframes mpStrip2 { 0% { transform: translateX(calc(-5 * var(--r))) scale(.94); } 52% { transform: translateX(calc(3 * var(--r))) scale(1.06); } 100% { transform: translateX(0) scale(1); } }
-@keyframes mpPass1 { 0% { transform: perspective(140px) rotateY(0) scale(.94); } 42% { transform: perspective(140px) rotateY(-24deg) scale(1.07); } 76% { transform: perspective(140px) rotateY(7deg) scale(.99); } 100% { transform: perspective(140px) rotateY(0) scale(1); } }
-@keyframes mpPass2 { 0% { transform: perspective(140px) rotateY(0) scale(.94); } 42% { transform: perspective(140px) rotateY(-24deg) scale(1.07); } 76% { transform: perspective(140px) rotateY(7deg) scale(.99); } 100% { transform: perspective(140px) rotateY(0) scale(1); } }
+/* 四格图标切换微动效（2026-12-09，与网站同步）：排片场记板拍下、专题胶片盘转三格（216°）、片目胶片大幅过格、我的护照 3D 翻本；借 pop 1/2 轮换每次切页重播 */
+.tb-ic-schedule.ic-a1 { animation: mpClap1 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-schedule.ic-a2 { animation: mpClap2 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-programmes.ic-a1 { animation: mpReel1 .62s cubic-bezier(.22, 1.18, .36, 1) both; }
+.tb-ic-programmes.ic-a2 { animation: mpReel2 .62s cubic-bezier(.22, 1.18, .36, 1) both; }
+.tb-ic-films.ic-a1 { animation: mpStrip1 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-films.ic-a2 { animation: mpStrip2 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-my.ic-a1 { animation: mpPass1 .56s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-my.ic-a2 { animation: mpPass2 .56s cubic-bezier(.32, 1.45, .5, 1) both; }
+@keyframes mpClap1 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
+@keyframes mpClap2 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
+@keyframes mpReel1 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
+@keyframes mpReel2 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
+@keyframes mpStrip1 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes mpStrip2 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes mpPass1 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
+@keyframes mpPass2 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
 /* 系统开了「减少动态效果」：透镜直接跳到当前标签 */
 @media (prefers-reduced-motion: reduce) {
   .tb-lens, .tb-track, .tb-ic, .tb, .tb-bub, .tb-mag, .tb-rim { transition: none; }
