@@ -79,39 +79,3 @@
   document.fonts?.ready.then(queue);
   queue();
 })();
-
-/* 底栏放大镜透镜（2026-12-09，与小程序 custom-tab-bar 同步）：停着时是收平的半透明小玻璃，里面的副本和真标签一比一重合；
-   按住标签或切换标签的那一下（.mov）膨胀成凸透镜，副本放大 1.22 倍，边缘亮起彩虹折射，约半秒后收回。
-   副本只是显示用（aria-hidden，没有 data-tab，不接收点击）；选中状态、图标微动效从真标签同步过来，不写任何业务状态。 */
-(function(){
-  "use strict";
-  const nav=typeof document.querySelector==="function"?document.querySelector(".tabbar .in"):null;
-  if(!nav||typeof MutationObserver!=="function"||nav.querySelector(".tbm"))return;
-  const tabs=[...nav.children].filter(el=>el.classList.contains("tab"));
-  if(tabs.length<2)return;
-  const track=()=>'<div class="tbm-track">'+tabs.map(t=>'<span class="tab tbm-it">'+t.innerHTML+'</span>').join("")+'</div>';
-  const lens=document.createElement("div");
-  lens.className="tbm off";lens.setAttribute("aria-hidden","true");
-  lens.innerHTML='<div class="tbm-lg"><div class="tbm-bub"><div class="tbm-mag">'+track()+'</div><div class="tbm-mag tbm-fr">'+track()+'</div><i class="tbm-rim"></i></div></div>';
-  nav.appendChild(lens);nav.classList.add("has-tbm");
-  const rows=[...lens.querySelectorAll(".tbm-track")].map(r=>[...r.children]);
-  let last=-1,timer=0;
-  const calm=ms=>{clearTimeout(timer);timer=setTimeout(()=>lens.classList.remove("mov"),ms);};
-  const swell=ms=>{lens.classList.add("mov");calm(ms);};
-  function sync(){
-    const k=tabs.findIndex(t=>t.getAttribute("aria-current")==="page");
-    rows.forEach(row=>row.forEach((c,i)=>{
-      const t=tabs[i];
-      if(c.textContent!==t.textContent)c.innerHTML=t.innerHTML; /* 切换中 / EN 后文字跟着换 */
-      const cur=i===k?"page":"false";if(c.getAttribute("aria-current")!==cur)c.setAttribute("aria-current",cur);
-      c.classList.toggle("tab-anim",t.classList.contains("tab-anim"));
-    }));
-    if(k>=0){nav.style.setProperty("--lg-i",String(k));if(last>=0&&k!==last)swell(560);last=k;}
-    lens.classList.toggle("off",k<0);
-  }
-  const mo=new MutationObserver(sync);
-  tabs.forEach(t=>mo.observe(t,{attributes:true,attributeFilter:["aria-current","class"],childList:true,characterData:true,subtree:true}));
-  nav.addEventListener("pointerdown",e=>{if(e.target.closest(".tab")){clearTimeout(timer);lens.classList.add("mov");}},{passive:true});
-  ["pointerup","pointercancel","pointerleave"].forEach(ev=>nav.addEventListener(ev,()=>{if(lens.classList.contains("mov"))calm(260);},{passive:true}));
-  sync();
-})();
