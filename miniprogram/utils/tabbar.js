@@ -13,12 +13,18 @@ const watch = (page, keys) => {
   };
 };
 // 标签页 onShow 里调 TB.select(this, 序号)：把本页底栏直接、无动画地点亮到自己的标签（0 排片 1 专题 2 片目 3 我的）。
-// pop 让透镜在原地淡入回弹一下（只是本页底栏自己的动画，不从上一页滑过来）。
+// pop 让透镜在原地淡入回弹、图标播切换动效：只在真正换了标签时触发；首次打开、从子页面返回或从后台切回不重播。
 // 微信官方自定义 tabBar 的做法；不要改回让底栏按 getCurrentPages() 猜，切页瞬间会猜成上一页。
+let lastTab = -1;
 const select = (page, i) => {
   try {
     const tb = page.getTabBar && page.getTabBar();
-    if (tb) { tb._going = false; tb.setData({ selected: i, own: i, snap: true, nudge: 0, pop: tb.data.pop === 1 ? 2 : 1 }); } // 每次都 setData：只看 tb.data 判断「已经对了」不可靠，渲染层可能没收到
+    if (tb) {
+      const switched = lastTab >= 0 && lastTab !== i;
+      lastTab = i;
+      tb._going = false;
+      tb.setData({ selected: i, own: i, snap: true, nudge: 0, pop: switched ? (tb.data.pop === 1 ? 2 : 1) : 0 }); // 每次都 setData：只看 tb.data 判断「已经对了」不可靠，渲染层可能没收到
+    }
   } catch (e) { }
 };
 // 标签页 onShow 里先问 TB.stale(this)：build 过、不到 FRESH（60 秒）、期间也没有云端同步改写本机记录，就不再整页重建。

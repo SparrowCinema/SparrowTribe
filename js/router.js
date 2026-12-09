@@ -47,12 +47,15 @@ function route(){
   if(changing){if(capturedRoute!==activeRoute)rememberView(activeRoute);capturedRoute="";resetFilmSwipe();if(h.startsWith("film-")&&activeRoute&&!activeRoute.startsWith("film-"))filmReturn=activeRoute;}
   const fwd=navFwd,bk=navBack;navFwd=false;navBack=false;
   const returning=changing&&viewPositions.has(h)&&(bk||!fwd||(activeRoute.startsWith("film-")&&h===filmReturn));
+  const firstRoute=!activeRoute;
   activeRoute=h;
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
   const prevTab = lastList;
   const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-") ? null : h;
   document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
-  if(tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el){el.classList.remove("tab-anim","tab-nudge");void el.offsetWidth;el.classList.add("tab-anim");}}
+  const tbIn=document.querySelector(".tabbar .in");
+  if(tbIn&&!tbIn.classList.contains("tb-ready")){void tbIn.offsetWidth;requestAnimationFrame(()=>tbIn.classList.add("tb-ready"));}
+  if(!firstRoute&&tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el){el.classList.remove("tab-anim","tab-nudge");void el.offsetWidth;el.classList.add("tab-anim");}}
   if(tab){ lastList = tab; topEl.innerHTML = brandBar(); }
   if(h.startsWith("film-")){ detail(h.slice(5)); wantMarkSeen(h.slice(5)); const lf=F[h.slice(5)]; if(lf&&lf._lite) ensureFull(lf).then(ok=>{ if(!ok) return; const paint=()=>{ if(activeRoute!==h||location.hash.slice(1)!==h) return; if(document.querySelector("dialog[open],.img-sheet,.ts-wrap")){ setTimeout(paint,600); return; } const y=window.scrollY; detail(h.slice(5)); window.scrollTo(0,y); }; paint(); }); }
   else if(h.startsWith("prog-")) progPage(h.slice(5));

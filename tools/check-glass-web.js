@@ -60,4 +60,7 @@ for(const f of ['app.css','styles/companion.css','styles/tickets.css']){
   assert.ok(d===0&&min===0,f+' braces unbalanced ('+d+')');
 }
 assert.ok(/body \.view-switch>button[^{]*\{[^}]*padding:0/.test(css),'view-switch icons centred (no padding inside fixed 40x36 button)');
-console.log('PASS: web glass stylesheet braces balanced, view-switch icons centred.');
+assert.ok(/\.tabbar \.in\.tb-ready::before\{[^}]*transition:transform/.test(css)&&!/\.tabbar \.in::before\{[^}]*transition:[^}]*transform/.test(css),'tabbar lens does not slide on initial load before tb-ready');
+const routerJs=fs.readFileSync(path.join(root,'js/router.js'),'utf8');
+assert.ok(routerJs.includes('tb-ready')&&routerJs.includes('firstRoute'),'router snaps initial tabbar lens and suppresses first-load tab-anim');
+console.log('PASS: web glass stylesheet braces balanced, view-switch icons centred, tabbar initial snap guarded.');

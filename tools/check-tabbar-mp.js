@@ -23,9 +23,9 @@ const page=tb=>({data:{},setData(d){Object.assign(this.data,d)},getTabBar:()=>tb
 // 复现：切到「专题」时 getCurrentPages() 还是「片目」——底栏不再按它点亮，以页面 onShow 告诉的为准
 route='pages/films/films';
 const c=mk();a.equal(c.view.selected,-1);a.equal(c.view.items.length,4,'render layer receives all 4 tabs');a.deepEqual(c.view.items.map(x=>x.t),['排片','专题','片目','我的']);a.ok(c.view.items.every(x=>x.n&&x.url),'every tab has icon name and url');a.ok(!def.lifetimes.created,'no data mutation in created (not rendered on device)');a.equal(c.data.items.length,4);a.equal(c.data.items[0].t,'排片');a.ok(/--r:/.test(c.data.ps));a.equal(c.data.dk,false);
-TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equal(c.view.own,1);a.equal(c.view.snap,true,'page show snaps without animation');
-// 回弹反馈：每次页面显示，渲染层收到轮换的 pop（1/2），透镜在原地淡入回弹；点击不被吞（go 照常切页）
-{const b=mk();a.equal(b.view.pop,0);TB.select(page(b),2);a.equal(b.view.pop,1,'lens pops on show (rendered)');TB.select(page(b),2);a.equal(b.view.pop,2,'pop alternates so the animation replays');TB.select(page(b),2);a.equal(b.view.pop,1);a.equal(b.view.selected,2);a.equal(b.view.snap,true);
+TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equal(c.view.own,1);a.equal(c.view.snap,true,'page show snaps without animation');a.equal(c.view.pop,0,'first show does not replay pop');
+// 回弹反馈：只在真正换了标签时触发轮换的 pop（1/2）；从子页返回或后台切回同一标签不重播；点击不被吞（go 照常切页）
+{const b=mk();a.equal(b.view.pop,0);TB.select(page(b),2);a.equal(b.view.pop,1,'lens pops when switching from another tab');TB.select(page(b),2);a.equal(b.view.pop,0,'same-tab return does not replay pop');TB.select(page(c),1);a.equal(c.view.pop,1,'switching to another tab pops');TB.select(page(b),2);a.equal(b.view.pop,1,'switching back pops again');TB.select(page(c),1);a.equal(c.view.pop,2,'pop alternates 1/2 across consecutive switches');TB.select(page(b),2);a.equal(b.view.pop,2);a.equal(b.view.selected,2);a.equal(b.view.snap,true);
  const wm=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8'),ws=fs.readFileSync(root+'/custom-tab-bar/index.wxss','utf8');
  a.ok(/class="tb-lens[^"]*"[^>]*translateX\(\{\{selected \* 100\}\}%\)"><view class="tb-lg \{\{pop \? 'pop' \+ pop : ''\}\}" \/><\/view>/.test(wm),'lens glass is an inner view so it can scale without fighting translateX');
  a.ok(/@keyframes tbPop1 \{ from \{ opacity: 0; transform: scale\(\.9\)/.test(ws)&&/@keyframes tbPop2/.test(ws),'pop keyframes 0.9 -> 1');
