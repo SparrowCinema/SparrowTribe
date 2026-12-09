@@ -2344,3 +2344,13 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 @keyframes tiFramesN{0%{transform:translateX(-2px)}60%{transform:translateX(1px)}100%{transform:translateX(0)}}
 @keyframes tiPassN{0%{transform:perspective(110px) rotateY(0) scale(.96)}45%{transform:perspective(110px) rotateY(-22deg) scale(1.06)}100%{transform:perspective(110px) rotateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.tab.tab-anim svg,.tab.tab-anim g,.tab.tab-anim path,.tab.tab-anim circle,.tab.tab-nudge svg,.tab.tab-nudge g,.tab.tab-nudge path,.tab.tab-nudge circle{animation:none!important}}
+
+/* ===== 试验：?lg=1 开源 Liquid Glass UI 底栏（vendor/liquid-glass，MIT）。只在加 lg-on 时生效，平时不影响 ===== */
+.tabbar .in.lg-on{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.tabbar .in.lg-on::before,.tabbar .in.lg-on::after{display:none}
+.tabbar .in.lg-on .lg-pill{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
+.tabbar .in.lg-on .tab{position:relative}
+.tabbar .in.lg-on .tab>svg,.tabbar .in.lg-on .tab{z-index:1}
+.tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.7);z-index:-1;pointer-events:none}
+.tabbar .in.lg-on[data-glass-moving] .lg-hl{opacity:0}
+html.lg-on,html.lg-on body{height:auto;min-height:100%} /* 截图库按 body 的盒子裁剪，body 固定为一屏高时滚动后的内容会被漏掉 */
