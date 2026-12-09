@@ -2,7 +2,9 @@
   <view class="tb-in">
     <view class="tb-lens {{selected < 0 ? 'off' : ''}} {{snap ? 'snap' : ''}}" style="transform:translateX({{selected * 100}}%)"><view class="tb-lg {{pop ? 'pop' + pop : ''}}" /></view>
     <view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}" hover-class="tb-hv" hover-stay-time="80" data-i="{{index}}" bindtap="go" aria-role="tab" aria-label="{{item.t}}" aria-selected="{{selected === index}}">
-      <image class="tb-ic tb-ic-{{item.n}} {{selected === index ? (nudge ? 'ic-n' + nudge : (pop ? 'ic-a' + pop : '')) : ''}}" src="/images/tab/{{item.n}}{{selected === index ? '-on' : ''}}{{dk ? '-d' : ''}}.png" mode="aspectFit" />
+      <view class="tb-ic"><view class="tb-ib ib-{{item.n}} {{selected === index ? (nudge ? 'n' + nudge : (pop ? 'a' + pop : '')) : ''}}">
+        <view wx:for="{{selected === index ? item.on : item.off}}" wx:for-item="g" wx:key="c" class="tl tl-{{g.c}}"><image class="tli" src="{{g.u}}" /><view wx:for="{{g.k}}" wx:for-item="h" wx:key="c" class="tl tl-{{h.c}}"><image class="tli" src="{{h.u}}" /></view></view>
+      </view></view>
       <text class="tb-t">{{item.t}}</text>
     </view>
   </view>

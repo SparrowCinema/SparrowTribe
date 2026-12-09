@@ -54,44 +54,101 @@
   .tb-in { background: var(--surface); }
   .tb.dk .tb-in { background: #211b15; }
 }
-/* 四格图标切换微动效（2026-12-09，与网站同步）：排片场记板拍下、专题胶片盘转三格（216°）、片目胶片大幅过格、我的护照 3D 翻本；借 pop 1/2 轮换每次切页重播 */
-.tb-ic-schedule.ic-a1 { animation: mpClap1 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-schedule.ic-a2 { animation: mpClap2 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-programmes.ic-a1 { animation: mpReel1 .62s cubic-bezier(.22, 1.18, .36, 1) both; }
-.tb-ic-programmes.ic-a2 { animation: mpReel2 .62s cubic-bezier(.22, 1.18, .36, 1) both; }
-.tb-ic-films.ic-a1 { animation: mpStrip1 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-films.ic-a2 { animation: mpStrip2 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-my.ic-a1 { animation: mpPass1 .72s cubic-bezier(.28, 1.25, .45, 1) both; }
-.tb-ic-my.ic-a2 { animation: mpPass2 .72s cubic-bezier(.28, 1.25, .45, 1) both; }
-@keyframes mpClap1 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpClap2 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpReel1 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
-@keyframes mpReel2 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
-@keyframes mpStrip1 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
-@keyframes mpStrip2 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
-@keyframes mpPass1 { 0% { transform: perspective(90px) rotateY(-170deg) scale(.9); } 45% { transform: perspective(90px) rotateY(0deg) scale(1.04); } 68% { transform: perspective(90px) rotateY(0deg) scale(1.16); } 85% { transform: perspective(90px) rotateY(0deg) scale(.96); } 100% { transform: perspective(90px) rotateY(0deg) scale(1); } }
-@keyframes mpPass2 { 0% { transform: perspective(90px) rotateY(-170deg) scale(.9); } 45% { transform: perspective(90px) rotateY(0deg) scale(1.04); } 68% { transform: perspective(90px) rotateY(0deg) scale(1.16); } 85% { transform: perspective(90px) rotateY(0deg) scale(.96); } 100% { transform: perspective(90px) rotateY(0deg) scale(1); } }
-/* 重复点当前标签：轻微回弹动作 */
-.tb-ic-schedule.ic-n1 { animation: mpClapN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
-.tb-ic-schedule.ic-n2 { animation: mpClapN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
-.tb-ic-programmes.ic-n1 { animation: mpReelN1 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
-.tb-ic-programmes.ic-n2 { animation: mpReelN2 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
-.tb-ic-films.ic-n1 { animation: mpStripN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
-.tb-ic-films.ic-n2 { animation: mpStripN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
-.tb-ic-my.ic-n1 { animation: mpPassN1 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
-.tb-ic-my.ic-n2 { animation: mpPassN2 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
-@keyframes mpClapN1 { 0% { transform: rotate(0); } 40% { transform: rotate(-11deg) scale(1.05); } 76% { transform: rotate(3deg); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpClapN2 { 0% { transform: rotate(0); } 40% { transform: rotate(-11deg) scale(1.05); } 76% { transform: rotate(3deg); } 100% { transform: rotate(0) scale(1); } }
-@keyframes mpReelN1 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
-@keyframes mpReelN2 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
-@keyframes mpStripN1 { 0% { transform: scale(.95); } 48% { transform: translateX(calc(-4 * var(--r))) rotate(-5deg) scale(1.06); } 100% { transform: translateX(0) rotate(0) scale(1); } }
-@keyframes mpStripN2 { 0% { transform: scale(.95); } 48% { transform: translateX(calc(-4 * var(--r))) rotate(-5deg) scale(1.06); } 100% { transform: translateX(0) rotate(0) scale(1); } }
-@keyframes mpPassN1 { 0% { transform: perspective(110px) rotateY(0) scale(.96); } 45% { transform: perspective(110px) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(110px) rotateY(0) scale(1); } }
-@keyframes mpPassN2 { 0% { transform: perspective(110px) rotateY(0) scale(.96); } 45% { transform: perspective(110px) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(110px) rotateY(0) scale(1); } }
+/* 四格图标切换动效（2026-12-09，与网站 app.css「底栏四格图标切换动效」逐帧一致）：图标按网站 SVG 拆成几层（icons.js），
+   每层用和网站同样的关键帧动；网站描线（胶片缠绕、出片丝带、片目高光）在这里换成转动的弧段和裁切露出。
+   a1 / a2、n1 / n2 两套同样的动画轮换，换名字每次切页才会重播。网站整个图标上的 1px ＝ 这里 46/22 * --r（网站图标 22px），图标里各层上的 1 个画布单位 ＝ 46/24 * --r。 */
+.tb-ib { position: relative; width: 100%; height: 100%; }
+.tl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.tli { display: block; width: 100%; height: 100%; }
+/* 各层的转动中心与网站 transform-origin 一致（24 × 24 画布里的坐标换成百分比） */
+.tl-clap { transform-origin: 12.5% 41.667%; }
+.tl-sparks { transform-origin: 83.333% 25%; opacity: 0; }
+.tl-coil { transform-origin: 50% 50%; opacity: 0; }
+.tl-ribbon { opacity: 0; }
+.tl-glint { opacity: 0; }
+.tl-leaf { transform-origin: 20.833% 50%; opacity: 0; }
+.tl-stamp { transform-origin: 50% 40%; }
+.tl-psparks { transform-origin: 83.333% 25%; opacity: 0; }
+.ib-schedule.a1 { animation: tiSched1 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.ib-schedule.a2 { animation: tiSched2 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a1 .tl-clap { animation: tiClap1 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a2 .tl-clap { animation: tiClap2 .48s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a1 .tl-sparks { animation: tiSparks1 .52s ease-out both; }
+.a2 .tl-sparks { animation: tiSparks2 .52s ease-out both; }
+.a1 .tl-reel { animation: tiReel1 .64s cubic-bezier(.22, 1.18, .36, 1) both; }
+.a2 .tl-reel { animation: tiReel2 .64s cubic-bezier(.22, 1.18, .36, 1) both; }
+.a1 .tl-coil { animation: tiCoil1 .64s ease-out both; }
+.a2 .tl-coil { animation: tiCoil2 .64s ease-out both; }
+.a1 .tl-ribbon { animation: tiRibbon1 .68s cubic-bezier(.25, 1.1, .4, 1) both; }
+.a2 .tl-ribbon { animation: tiRibbon2 .68s cubic-bezier(.25, 1.1, .4, 1) both; }
+.ib-films.a1 { animation: tiStrip1 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
+.ib-films.a2 { animation: tiStrip2 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a1 .tl-frames { animation: tiFrames1 .52s cubic-bezier(.25, 1.25, .4, 1) both; }
+.a2 .tl-frames { animation: tiFrames2 .52s cubic-bezier(.25, 1.25, .4, 1) both; }
+.a1 .tl-glint { animation: tiGlint1 .54s ease-out both; }
+.a2 .tl-glint { animation: tiGlint2 .54s ease-out both; }
+.ib-my.a1 { animation: tiPass1 .68s cubic-bezier(.28, 1.2, .45, 1) both; }
+.ib-my.a2 { animation: tiPass2 .68s cubic-bezier(.28, 1.2, .45, 1) both; }
+.a1 .tl-leaf { animation: tiLeaf1 .68s cubic-bezier(.25, .9, .35, 1) both; }
+.a2 .tl-leaf { animation: tiLeaf2 .68s cubic-bezier(.25, .9, .35, 1) both; }
+.a1 .tl-stamp { animation: tiStamp1 .68s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a2 .tl-stamp { animation: tiStamp2 .68s cubic-bezier(.32, 1.45, .5, 1) both; }
+.a1 .tl-psparks { animation: tiPSparks1 .68s ease-out both; }
+.a2 .tl-psparks { animation: tiPSparks2 .68s ease-out both; }
+.n1 .tl-clap { animation: tiClapN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.n2 .tl-clap { animation: tiClapN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.n1 .tl-reel { animation: tiReelN1 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
+.n2 .tl-reel { animation: tiReelN2 .38s cubic-bezier(.22, 1.15, .36, 1) both; }
+.n1 .tl-ribbon { animation: tiRibbonN1 .4s ease-out both; }
+.n2 .tl-ribbon { animation: tiRibbonN2 .4s ease-out both; }
+.ib-films.n1 { animation: tiStripN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.ib-films.n2 { animation: tiStripN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
+.n1 .tl-frames { animation: tiFramesN1 .34s ease-out both; }
+.n2 .tl-frames { animation: tiFramesN2 .34s ease-out both; }
+.ib-my.n1 { animation: tiPassN1 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
+.ib-my.n2 { animation: tiPassN2 .36s cubic-bezier(.32, 1.4, .5, 1) both; }
+@keyframes tiSched1 { 0% { transform: translateY(0); } 32% { transform: translateY(calc(-4.18 * var(--r))) scale(1.06); } 68% { transform: translateY(calc(2.09 * var(--r))) scale(.98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes tiSched2 { 0% { transform: translateY(0); } 32% { transform: translateY(calc(-4.18 * var(--r))) scale(1.06); } 68% { transform: translateY(calc(2.09 * var(--r))) scale(.98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes tiClap1 { 0% { transform: rotate(0); } 32% { transform: rotate(-28deg); } 68% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+@keyframes tiClap2 { 0% { transform: rotate(0); } 32% { transform: rotate(-28deg); } 68% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+@keyframes tiSparks1 { 0%, 45% { opacity: 0; transform: scale(.4) translate(calc(-3.83 * var(--r)), calc(3.83 * var(--r))); } 68% { opacity: 1; transform: scale(1.15) translate(calc(1.92 * var(--r)), calc(-1.92 * var(--r))); } 100% { opacity: 0; transform: scale(1.25) translate(calc(3.83 * var(--r)), calc(-3.83 * var(--r))); } }
+@keyframes tiSparks2 { 0%, 45% { opacity: 0; transform: scale(.4) translate(calc(-3.83 * var(--r)), calc(3.83 * var(--r))); } 68% { opacity: 1; transform: scale(1.15) translate(calc(1.92 * var(--r)), calc(-1.92 * var(--r))); } 100% { opacity: 0; transform: scale(1.25) translate(calc(3.83 * var(--r)), calc(-3.83 * var(--r))); } }
+@keyframes tiReel1 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
+@keyframes tiReel2 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
+@keyframes tiCoil1 { 0% { opacity: 0; transform: rotate(0); } 25% { opacity: .85; transform: rotate(123deg); } 75% { opacity: .75; transform: rotate(370deg); } 100% { opacity: 0; transform: rotate(494deg); } }
+@keyframes tiCoil2 { 0% { opacity: 0; transform: rotate(0); } 25% { opacity: .85; transform: rotate(123deg); } 75% { opacity: .75; transform: rotate(370deg); } 100% { opacity: 0; transform: rotate(494deg); } }
+@keyframes tiRibbon1 { 0% { opacity: 0; -webkit-clip-path: inset(0 29.4% 0 70.6%); clip-path: inset(0 29.4% 0 70.6%); } 22% { opacity: 1; -webkit-clip-path: inset(0 0 0 70.6%); clip-path: inset(0 0 0 70.6%); } 72% { opacity: .95; -webkit-clip-path: inset(0 0 0 70.6%); clip-path: inset(0 0 0 70.6%); } 100% { opacity: 0; -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); } }
+@keyframes tiRibbon2 { 0% { opacity: 0; -webkit-clip-path: inset(0 29.4% 0 70.6%); clip-path: inset(0 29.4% 0 70.6%); } 22% { opacity: 1; -webkit-clip-path: inset(0 0 0 70.6%); clip-path: inset(0 0 0 70.6%); } 72% { opacity: .95; -webkit-clip-path: inset(0 0 0 70.6%); clip-path: inset(0 0 0 70.6%); } 100% { opacity: 0; -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); } }
+@keyframes tiStrip1 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-9.41 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7.32 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes tiStrip2 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-9.41 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7.32 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
+@keyframes tiFrames1 { 0% { transform: translateX(0); } 36% { transform: translateX(calc(-8.63 * var(--r))); } 72% { transform: translateX(calc(4.79 * var(--r))); } 100% { transform: translateX(0); } }
+@keyframes tiFrames2 { 0% { transform: translateX(0); } 36% { transform: translateX(calc(-8.63 * var(--r))); } 72% { transform: translateX(calc(4.79 * var(--r))); } 100% { transform: translateX(0); } }
+@keyframes tiGlint1 { 0%, 20% { opacity: 0; -webkit-clip-path: inset(60.4% 0 39.6% 0); clip-path: inset(60.4% 0 39.6% 0); } 35.75% { -webkit-clip-path: inset(39.6% 0 39.6% 0); clip-path: inset(39.6% 0 39.6% 0); } 50% { opacity: .95; -webkit-clip-path: inset(39.6% 0 39.6% 0); clip-path: inset(39.6% 0 39.6% 0); } 68.4% { -webkit-clip-path: inset(39.6% 0 60.4% 0); clip-path: inset(39.6% 0 60.4% 0); } 85% { opacity: .6; } 100% { opacity: 0; -webkit-clip-path: inset(39.6% 0 60.4% 0); clip-path: inset(39.6% 0 60.4% 0); } }
+@keyframes tiGlint2 { 0%, 20% { opacity: 0; -webkit-clip-path: inset(60.4% 0 39.6% 0); clip-path: inset(60.4% 0 39.6% 0); } 35.75% { -webkit-clip-path: inset(39.6% 0 39.6% 0); clip-path: inset(39.6% 0 39.6% 0); } 50% { opacity: .95; -webkit-clip-path: inset(39.6% 0 39.6% 0); clip-path: inset(39.6% 0 39.6% 0); } 68.4% { -webkit-clip-path: inset(39.6% 0 60.4% 0); clip-path: inset(39.6% 0 60.4% 0); } 85% { opacity: .6; } 100% { opacity: 0; -webkit-clip-path: inset(39.6% 0 60.4% 0); clip-path: inset(39.6% 0 60.4% 0); } }
+@keyframes tiPass1 { 0% { transform: translateX(calc(5.23 * var(--r))) scale(.94); } 44% { transform: translateX(0) scale(1.08); } 68% { transform: scale(.96); } 86% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes tiPass2 { 0% { transform: translateX(calc(5.23 * var(--r))) scale(.94); } 44% { transform: translateX(0) scale(1.08); } 68% { transform: scale(.96); } 86% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes tiLeaf1 { 0% { opacity: 1; transform: perspective(163rpx) rotateY(-178deg); } 24% { opacity: 1; transform: perspective(163rpx) rotateY(-88deg) scaleY(1.04); } 46% { opacity: 1; transform: perspective(163rpx) rotateY(0deg); } 52%, 100% { opacity: 0; transform: perspective(163rpx) rotateY(0deg); } }
+@keyframes tiLeaf2 { 0% { opacity: 1; transform: perspective(163rpx) rotateY(-178deg); } 24% { opacity: 1; transform: perspective(163rpx) rotateY(-88deg) scaleY(1.04); } 46% { opacity: 1; transform: perspective(163rpx) rotateY(0deg); } 52%, 100% { opacity: 0; transform: perspective(163rpx) rotateY(0deg); } }
+@keyframes tiStamp1 { 0%, 40% { opacity: 0; transform: scale(1.45); } 46% { opacity: 1; transform: scale(1.36); } 68% { opacity: 1; transform: scale(.86); } 84% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes tiStamp2 { 0%, 40% { opacity: 0; transform: scale(1.45); } 46% { opacity: 1; transform: scale(1.36); } 68% { opacity: 1; transform: scale(.86); } 84% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes tiPSparks1 { 0%, 60% { opacity: 0; transform: scale(.4) translate(calc(-3.83 * var(--r)), calc(3.83 * var(--r))); } 80% { opacity: 1; transform: scale(1.2) translate(calc(1.92 * var(--r)), calc(-1.92 * var(--r))); } 100% { opacity: 0; transform: scale(1.3) translate(calc(3.83 * var(--r)), calc(-3.83 * var(--r))); } }
+@keyframes tiPSparks2 { 0%, 60% { opacity: 0; transform: scale(.4) translate(calc(-3.83 * var(--r)), calc(3.83 * var(--r))); } 80% { opacity: 1; transform: scale(1.2) translate(calc(1.92 * var(--r)), calc(-1.92 * var(--r))); } 100% { opacity: 0; transform: scale(1.3) translate(calc(3.83 * var(--r)), calc(-3.83 * var(--r))); } }
+@keyframes tiClapN1 { 0% { transform: rotate(0); } 40% { transform: rotate(-13deg); } 75% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@keyframes tiClapN2 { 0% { transform: rotate(0); } 40% { transform: rotate(-13deg); } 75% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@keyframes tiReelN1 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
+@keyframes tiReelN2 { 0% { transform: rotate(0) scale(.96); } 60% { transform: rotate(80deg) scale(1.05); } 100% { transform: rotate(72deg) scale(1); } }
+@keyframes tiRibbonN1 { 0% { opacity: 0; -webkit-clip-path: inset(0 29.4% 0 70.6%); clip-path: inset(0 29.4% 0 70.6%); } 45% { opacity: .85; -webkit-clip-path: inset(0 8.8% 0 70.6%); clip-path: inset(0 8.8% 0 70.6%); } 100% { opacity: 0; -webkit-clip-path: inset(0 0 0 88.2%); clip-path: inset(0 0 0 88.2%); } }
+@keyframes tiRibbonN2 { 0% { opacity: 0; -webkit-clip-path: inset(0 29.4% 0 70.6%); clip-path: inset(0 29.4% 0 70.6%); } 45% { opacity: .85; -webkit-clip-path: inset(0 8.8% 0 70.6%); clip-path: inset(0 8.8% 0 70.6%); } 100% { opacity: 0; -webkit-clip-path: inset(0 0 0 88.2%); clip-path: inset(0 0 0 88.2%); } }
+@keyframes tiStripN1 { 0% { transform: scale(.95); } 48% { transform: rotate(-5deg) scale(1.06); } 100% { transform: rotate(0) scale(1); } }
+@keyframes tiStripN2 { 0% { transform: scale(.95); } 48% { transform: rotate(-5deg) scale(1.06); } 100% { transform: rotate(0) scale(1); } }
+@keyframes tiFramesN1 { 0% { transform: translateX(calc(-3.83 * var(--r))); } 60% { transform: translateX(calc(1.92 * var(--r))); } 100% { transform: translateX(0); } }
+@keyframes tiFramesN2 { 0% { transform: translateX(calc(-3.83 * var(--r))); } 60% { transform: translateX(calc(1.92 * var(--r))); } 100% { transform: translateX(0); } }
+@keyframes tiPassN1 { 0% { transform: perspective(230rpx) rotateY(0) scale(.96); } 45% { transform: perspective(230rpx) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(230rpx) rotateY(0) scale(1); } }
+@keyframes tiPassN2 { 0% { transform: perspective(230rpx) rotateY(0) scale(.96); } 45% { transform: perspective(230rpx) rotateY(-22deg) scale(1.06); } 100% { transform: perspective(230rpx) rotateY(0) scale(1); } }
 /* 系统开了「减少动态效果」：透镜直接跳到当前标签 */
 @media (prefers-reduced-motion: reduce) {
   .tb-lens, .tb-ic, .tb { transition: none; }
   .tb-lg.pop1, .tb-lg.pop2 { animation: none; }
-  .tb-ic.ic-a1, .tb-ic.ic-a2, .tb-ic.ic-n1, .tb-ic.ic-n2 { animation: none; }
+  .tb-ib, .tl { animation: none !important; }
   .tb-hv .tb-ic { transform: none; }
 }

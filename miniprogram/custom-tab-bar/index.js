@@ -3,8 +3,10 @@
 // 外观（浅色 / 暗色、--r 缩放）走 utils/cfg.js 的 bind；文字走 utils/i18n.js（切语言会 reLaunch，组件随之重建）。
 const cfg = require('../utils/cfg.js');
 const I = require('../utils/i18n.js');
+const IC = require('./icons.js');
 const TABS = [['schedule', '排片'], ['programmes', '专题'], ['films', '片目'], ['my', '我的']];
-const itemsOf = () => TABS.map(([n, t]) => ({ n, t: I.tr(t), url: '/pages/' + n + '/' + n }));
+// off / on：未选中、选中两套分层图标（icons.js），随浅色 / 暗色重新生成
+const itemsOf = dk => TABS.map(([n, t]) => ({ n, t: I.tr(t), url: '/pages/' + n + '/' + n, off: IC.layers(n, dk, false), on: IC.layers(n, dk, true) }));
 
 Component({
   // selected 由页面告诉底栏（页面 onShow 里调 utils/tabbar.js 的 select），底栏自己不再猜路由：
@@ -16,10 +18,14 @@ Component({
     // 文字一定要在 attached 里 setData：在 created 里直接改 this.data 不会送到渲染层（2026-12-07 #846 这样做过，
     // 真机上底栏只剩一条空胶囊、没有图标和文字，#847 改回）。透镜位置也只能由 setData（TB.select）决定。
     attached() {
-      this.setData({ items: itemsOf() });
+      this.setData({ items: itemsOf(this.data.dk) });
       cfg.bind(this);
     },
     detached() { if (this.__cfgOff) this.__cfgOff(); }
+  },
+  observers: {
+    // 外观切换（cfg.bind 写入 dk）后换成对应颜色的图标
+    dk(v) { if (this.data.items.length) this.setData({ items: itemsOf(v) }); }
   },
   methods: {
     // own：本页自己的标签（页面 onShow 经 TB.select 设好）；selected 只是透镜现在停在哪儿。

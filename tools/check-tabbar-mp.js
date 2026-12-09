@@ -84,3 +84,16 @@ pg.setData({x:1});a.equal(tb.data.hide,undefined);pg.setData({selectorType:'city
    a.ok(new RegExp(`seg-lens\\.t${n} \\{[^}]*var\\(--tier${n}\\)`).test(wx),'tier lens '+n+' uses --tier'+n);}
  const my=fs.readFileSync(root+'/pages/my/my.wxml','utf8');a.ok(/class="gt glass-seg"[^>]*--n:3/.test(my)&&/class="gt glass-seg"[^>]*><view class="seg-lens"/.test(my),'growth sub-tabs use glass-seg');}
 console.log('PASS: liquid-glass tab bar — press shrink + lens pop on show (alternating, rendered, off under reduced motion), render layer gets all 4 tabs (zh/en) and the lens via setData, tab pages skip rebuilding when fresh, titles set once, pages set their own tab on show (no route guessing, no cross-page slide), re-tap scrolls to top, taps slide within one bar, no scroll-to-top mid-switch, switchTab fail restores, dark mode, hides under popups, tier lens contrast AA, growth sub-tabs glass.');
+// 分层图标（2026-12-09）：每层路径都来自网站底栏 SVG；网站每个有动效的部件，小程序都有同名层的切入（a1/a2）动效，重复点击（n1/n2）同理
+{const IC=require(path.join(root,'custom-tab-bar/icons.js'));const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');const ws=fs.readFileSync(root+'/custom-tab-bar/index.wxss','utf8');const css=fs.readFileSync(path.join(__dirname,'..','app.css'),'utf8');
+ const web={};for(const n of Object.keys(IC.LAYERS)){const m=html.match(new RegExp('data-tab="'+n+'">(<svg[\\s\\S]*?</svg>)'));a.ok(m,'web svg for '+n);web[n]=m[1];}
+ const flat=l=>l.flatMap(([c,b,k])=>[[c,b],...(k?flat(k):[])]);
+ for(const [n,list] of Object.entries(IC.LAYERS))for(const [c,b] of flat(list)){
+   if(c==='coil'){a.ok(/r="6\.5"/.test(web[n]),'coil arc follows the web r=6.5 coil');continue;}
+   for(const el of b.match(/<(path|circle|rect)[^>]*>/g)){const key=(el.match(/ (d|cx|x)="[^"]*"/)||[])[0];a.ok(key&&web[n].includes(key.trim()),n+'/'+c+' shape matches the web icon: '+key);}}
+ const sect=css.slice(css.indexOf('/* ===== 底栏四格图标切换动效'));const map={sched:'.ib-schedule',strip:'.ib-films',pass:'.ib-my'};
+ for(const [,kind,part] of sect.matchAll(/\.tab\.tab-(anim|nudge) \.ti-([a-z]+)\{animation/g)){const s=(map[part]||'.X .tl-'+part);for(const v of [1,2]){const k=(kind==='anim'?'a':'n')+v;const sel=map[part]?s+'.'+k:s.replace('X',k);a.ok(ws.includes(sel+' { animation: '),'mini program animates '+kind+' '+part+' ('+sel+')');}}
+ const it=IC.layers('my',true,true);a.ok(it.length===4&&it.every(x=>/^data:image\/svg\+xml;base64,/.test(x.u)),'layers are svg data URIs');a.notEqual(IC.layers('my',false,true)[0].u,it[0].u,'dark mode uses its own colour');
+ const wm=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8');a.ok(/class="tb-ic"><view class="tb-ib ib-\{\{item\.n\}\}/.test(wm),'press scale stays on .tb-ic, animations on the inner .tb-ib (fill-mode does not cancel the press shrink)');
+ a.ok(!/images\/tab\//.test(wm),'tab bar draws layered svg icons, not PNGs');}
+console.log('PASS: mini program tab icons are layered copies of the web SVG icons with matching animations.');
