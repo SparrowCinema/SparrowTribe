@@ -346,3 +346,12 @@
 
 /* 海报区「分享影片 / 分享海报」：透明玻璃按钮，透出背后的海报（与网站 .fd-act 一致） */
 .hact { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); border-color: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 calc(6 * var(--r)) calc(18 * var(--r)) rgba(0, 0, 0, .18); }
+
+/* 宽屏（横屏手机 / 折叠屏 / iPad，≥600px）：两栏，与网站 .fd-side / .fd-main 一致。
+   左栏：场次、购票、我的观影、评分、内容提示、映后、伴手礼、影片信息；右栏：简介、导演、创作背景、看完再看、上下篇。
+   手机横屏只有约 280px 高，两栏都随页面滚动，不做吸顶。竖屏（<600px）这两层没有样式，仍是一整列。 */
+@media (min-width: 600px) {
+  .fd-body { display: grid; grid-template-columns: calc(600 * var(--r)) minmax(0, 1fr); column-gap: calc(52 * var(--r)); align-items: start; }
+  .fd-side, .fd-main { min-width: 0; }
+}
+@media (min-width: 1000px) { .fd-body { grid-template-columns: calc(680 * var(--r)) minmax(0, 1fr); column-gap: calc(64 * var(--r)); } }
