@@ -27,7 +27,9 @@
     </view>
   </view>
 
-  <view class="wrap">
+  <view class="wrap fd-body">
+    <!-- 宽屏（横屏 / 折叠屏 / iPad）分两栏，与网站 .fd-side / .fd-main 一致；竖屏这两层没有样式，仍是一整列 -->
+    <view class="fd-side">
     <!-- 顺序：先看场次、加入排片，再购票、记录观影，最后是各家评分（与网站影片页一致） -->
     <view class="sec-h {{sfAll ? 'sec-h-shows' : ''}}"><view class="sec-h-l"><text>{{L.t(i,'放映场次')}}</text><text class="muted small">{{cnt}}</text></view><view wx:if="{{sfAll}}" class="mine-chip fd-mine-chip {{sf.mine?'on':''}} {{!sf.mineN&&!sf.mine?'off':''}}" hover-class="{{!sf.mineN&&!sf.mine?'none':'hv'}}" bindtap="toggleMine" aria-disabled="{{!sf.mineN&&!sf.mine}}"><view class="mc-i"><text>✓</text></view><text class="mc-t">{{L.t(i,'只看我的')}}</text><text class="mc-n mono">{{sf.mineN}}</text></view></view>
     <view wx:if="{{sf.show}}" class="sf-bar" style="grid-template-columns:repeat({{sf.hasD && sf.hasV ? 2 : 1}},minmax(0,1fr))"><view wx:if="{{sf.hasD}}" class="sf-cell {{sf.dOn?'active':''}}" data-type="date" bindtap="sfOpen"><text class="sf-label">{{L.t(i,'放映日期')}}</text><view class="sf-value"><text class="sf-v">{{sf.dText}}</text><text class="sf-arrow">⌄</text></view></view><view wx:if="{{sf.hasV}}" class="sf-cell {{sf.vOn?'active':''}}" data-type="venue" bindtap="sfOpen"><text class="sf-label">{{L.t(i,'影院')}}</text><view class="sf-value"><text class="sf-v">{{sf.vText}}</text><text class="sf-arrow">⌄</text></view></view></view>
@@ -161,6 +163,8 @@
       <view class="sec-h">{{L.t(i,splitScreening ? '联映影片' : '收录短片')}}</view>
       <view wx:for="{{parts}}" wx:key="n" class="part"><text class="pn">{{item.n}}</text><navigator wx:if="{{item.id}}" class="sf-clear" url="/pages/film/film?id={{item.id}}">{{L.t(i,'查看单片详情')}}</navigator><text class="ps">{{item.sub}}</text><text wx:if="{{item.dir}}" class="ps">{{L.t(i,'导演')}}：{{item.dir}}</text><text wx:if="{{item.src}}" class="ps">{{L.t(i,'影片版权')}}：{{item.src}}</text><text wx:if="{{item.aspect}}" class="ps">{{i.__en ? 'Aspect ratio' : '画幅'}}：{{item.aspect}}</text><text wx:if="{{item.syn}}" class="pd">{{item.syn}}</text><text wx:if="{{item.bio}}" class="pd">{{L.t(i,'导演介绍')}}：{{item.bio}}</text><view wx:for="{{item.honors}}" wx:for-item="h" wx:key="a" class="ps">{{h.t}} {{h.yr}} {{h.a}} {{h.b}}</view></view>
     </block>
+    </view>
+    <view class="fd-main">
     <view wx:if="{{detailLoading && !f.syn.length}}" class="p dl-wait">{{L.t(i,'影片介绍加载中…')}}</view>
     <view wx:elif="{{f.noIntro}}" class="p dl-wait">{{L.t(i,'影片介绍整理中，排片与场次信息已可查看。')}}</view>
     <block wx:if="{{f.syn.length}}">
@@ -228,6 +232,7 @@
       </view>
     </view>
     <button wx:if="{{f.ev}}" class="btn ghost share" open-type="share">{{L.t(i,'分享这部影片')}}</button>
+    </view>
   </view>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
