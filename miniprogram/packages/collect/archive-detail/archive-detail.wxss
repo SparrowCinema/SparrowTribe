@@ -56,3 +56,12 @@
 .ad-ctag { display: inline-block; margin: calc(6 * var(--r)) 0 0 calc(8 * var(--r)); font-size: calc(17 * var(--fr)); color: var(--accent); border: 1px solid var(--accent); border-radius: calc(6 * var(--r)); padding: 0 calc(8 * var(--r)); }
 .ad-actions button.btn { margin: 0; line-height: inherit; }
 .ad-canvas { position: fixed; left: -9999px; top: 0; width: 1080px; height: 1080px; }
+
+/* 宽屏（≥600px）：左栏扉页、对照与操作按钮，右栏按天日程；两栏都随页面滚动、不吸顶 */
+@media (min-width: 600px) {
+  .ad-body { display: grid; grid-template-columns: calc(600 * var(--r)) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: calc(48 * var(--r)); align-items: start; }
+  .ad-side { grid-column: 1; grid-row: 1; min-width: 0; }
+  .ad-foot { grid-column: 1; grid-row: 2; min-width: 0; }
+  .ad-main { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+  .ad-foot .ad-actions { margin-top: 0; }
+}

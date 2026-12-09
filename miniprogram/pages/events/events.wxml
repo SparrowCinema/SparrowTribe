@@ -4,7 +4,7 @@
   <view class="h1">{{L.t(i,'活动与论坛')}}</view>
   <view class="sub">{{p.name}} · {{p.period}}</view>
   <view class="scope-btn" hover-class="hv" bindtap="openSel"><view class="scope-copy"><text class="small">{{L.t(i,'选择板块')}}</text><text class="b">{{kindName}}</text></view><text class="scope-n mono">{{kindN}} {{L.t(i,'项')}}</text><text class="scope-chev">⌄</text></view>
-  <view wx:for="{{groups}}" wx:key="name" wx:for-item="g">
+  <view wx:for="{{groups}}" wx:key="name" wx:for-item="g" class="ev-g">
     <view class="ev-h">{{g.name}}</view>
     <view wx:for="{{g.items}}" wx:key="id" class="ev-card {{item.ended ? 'ev-done' : ''}}">
       <view class="ev-t">{{item.title}}<text wx:if="{{item.free}}" class="ev-tag">{{L.t(i,'免费')}}</text><text wx:if="{{item.ended}}" class="ev-tag ev-end">{{L.t(i,'已结束')}}</text></view>

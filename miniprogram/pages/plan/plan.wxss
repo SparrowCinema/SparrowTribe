@@ -179,3 +179,15 @@
 
 /* 撤销条：深色液态玻璃（与 app.wxss 的 --glass-ink 一致） */
 .undo-bar { background: var(--glass-ink); color: #fff; border: 1px solid var(--glass-ink-rim); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-8 * var(--r)) rgba(0, 0, 0, .35); }
+
+/* 宽屏（≥600px，横屏手机、折叠屏内屏、iPad）：左栏统计、专题、工具与提醒，右栏按天日程。
+   两栏都随页面滚动、不吸顶（手机横屏只有约 280–390px 高）。没有排片时不分栏。竖屏这两层没有样式。 */
+@media (min-width: 600px) {
+  .pl-body.two { display: grid; grid-template-columns: calc(600 * var(--r)) minmax(0, 1fr); column-gap: calc(48 * var(--r)); align-items: start; }
+  .pl-side, .pl-main { min-width: 0; }
+  .pl-body.two .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-body.two .pl-main > :first-child { margin-top: calc(24 * var(--r)); }
+}
+@media (min-width: 1000px) {
+  .pl-body.two { grid-template-columns: calc(680 * var(--r)) minmax(0, 1fr); column-gap: calc(64 * var(--r)); }
+}

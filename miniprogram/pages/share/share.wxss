@@ -67,3 +67,9 @@
 .grp-tag.pick { background: rgba(232, 217, 170, .3); color: #8a6516; }
 .grp-tag.want { background: rgba(47, 111, 108, .1); color: var(--teal); }
 .grp-tag.clash { background: rgba(179, 38, 30, .12); color: var(--bad-fg); }
+
+/* 宽屏（≥600px，横屏手机、折叠屏内屏、iPad）：左栏横幅 / 对排片（接龙时为成员与加入），右栏场次；两栏都随页面滚动、不吸顶 */
+@media (min-width: 600px) {
+  .sh-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(48 * var(--r)); align-items: start; }
+  .sh-side, .sh-main { min-width: 0; }
+}

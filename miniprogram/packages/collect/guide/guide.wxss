@@ -15,3 +15,9 @@
 .gd-ni { display: flex; gap: calc(14 * var(--r)); padding: calc(16 * var(--r)) 0; border-top: calc(1 * var(--r)) solid var(--line); }
 .gd-ni:first-of-type { border-top: 0; }
 .gd-d { flex: none; width: calc(64 * var(--r)); font: 600 calc(18 * var(--fr)) Menlo, monospace; color: var(--accent); line-height: 1.7; }
+
+/* 宽屏（≥600px）：每章条目两列，章节标题占满整行，避免一行字拉得太长 */
+@media (min-width: 600px) {
+  .gd-ch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(48 * var(--r)); align-items: start; }
+  .gd-ch > .gd-h { grid-column: 1 / -1; }
+}

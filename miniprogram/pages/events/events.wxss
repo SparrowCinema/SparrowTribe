@@ -24,3 +24,10 @@
 .ev-sd { font-size: calc(16.5 * var(--fr)); color: var(--muted); }
 .ev-add { flex: none; border: calc(2 * var(--r)) solid var(--accent); color: var(--accent); border-radius: calc(99 * var(--r)); padding: calc(10 * var(--r)) calc(24 * var(--r)); font-size: calc(17.6 * var(--fr)); font-weight: 700; }
 .ev-add.on { background: var(--accent); color: #fff; }
+
+/* 宽屏（≥600px）：活动卡片两列，≥1100px 三列；板块标题占满整行 */
+@media (min-width: 600px) {
+  .ev-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(48 * var(--r)); align-items: start; }
+  .ev-g > .ev-h { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) { .ev-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
