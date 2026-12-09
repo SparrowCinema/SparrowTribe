@@ -2296,6 +2296,8 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tab .ti-clap{transform-box:view-box;transform-origin:3px 10px}
 .tab .ti-reel{transform-box:view-box;transform-origin:12px 12px}
 .tab .ti-stamp{transform-box:view-box;transform-origin:12px 9.6px}
+.tab .ti-leaf{transform-box:view-box;transform-origin:5px 12px;opacity:0}
+.tab .ti-fan-l,.tab .ti-fan-r{transform-box:view-box;transform-origin:12px 18px;opacity:0}
 .tab .ti-sparks,.tab .ti-psparks{transform-box:view-box;transform-origin:20px 6px;opacity:0}
 .tab .ti-coil{stroke-dasharray:14 28;stroke-dashoffset:42;opacity:0}
 .tab .ti-ribbon{stroke-dasharray:10;stroke-dashoffset:10;opacity:0}
@@ -2310,9 +2312,12 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tab.tab-anim .ti-strip{animation:tiStrip .52s cubic-bezier(.32,1.45,.5,1) both}
 .tab.tab-anim .ti-frames{animation:tiFrames .52s cubic-bezier(.25,1.25,.4,1) both}
 .tab.tab-anim .ti-glint{animation:tiGlint .54s ease-out both}
-.tab.tab-anim .ti-pass{animation:tiPass .56s cubic-bezier(.32,1.45,.5,1) both}
-.tab.tab-anim .ti-stamp{animation:tiStamp .56s cubic-bezier(.32,1.45,.5,1) both}
-.tab.tab-anim .ti-psparks{animation:tiSparks .56s ease-out .12s both}
+.tab.tab-anim .ti-pass{animation:tiPass .88s cubic-bezier(.28,1.2,.45,1) both}
+.tab.tab-anim .ti-leaf{animation:tiLeaf .88s cubic-bezier(.25,.9,.35,1) both}
+.tab.tab-anim .ti-fan-l{animation:tiFanL .88s cubic-bezier(.25,1.15,.4,1) both}
+.tab.tab-anim .ti-fan-r{animation:tiFanR .88s cubic-bezier(.25,1.15,.4,1) both}
+.tab.tab-anim .ti-stamp{animation:tiStamp .88s cubic-bezier(.32,1.45,.5,1) both}
+.tab.tab-anim .ti-psparks{animation:tiPSparks .88s ease-out both}
 /* 2. 重复点当前栏：轻微回弹动作 */
 .tab.tab-nudge .ti-clap{animation:tiClapN .34s cubic-bezier(.32,1.4,.5,1) both}
 .tab.tab-nudge .ti-reel{animation:tiReelN .38s cubic-bezier(.22,1.15,.36,1) both}
@@ -2329,8 +2334,13 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 @keyframes tiStrip{0%{transform:translateX(0) rotate(0) scale(.92)}32%{transform:translateX(-4.5px) rotate(-12deg) scale(1.14)}66%{transform:translateX(3.5px) rotate(7deg) scale(1.05)}100%{transform:translateX(0) rotate(0) scale(1)}}
 @keyframes tiFrames{0%{transform:translateX(0)}36%{transform:translateX(-4.5px)}72%{transform:translateX(2.5px)}100%{transform:translateX(0)}}
 @keyframes tiGlint{0%,20%{opacity:0;stroke-dashoffset:8}50%{opacity:.95;stroke-dashoffset:0}85%{opacity:.6;stroke-dashoffset:-8}100%{opacity:0;stroke-dashoffset:-8}}
-@keyframes tiPass{0%{transform:perspective(80px) rotateY(0) translateY(0) scale(.92)}40%{transform:perspective(80px) rotateY(-62deg) translateY(-2.5px) scale(1.16)}74%{transform:perspective(80px) rotateY(18deg) translateY(.5px) scale(1.03)}100%{transform:perspective(80px) rotateY(0) translateY(0) scale(1)}}
-@keyframes tiStamp{0%,38%{transform:scale(1)}56%{transform:scale(1.32)}78%{transform:scale(.92)}100%{transform:scale(1)}}
+/* 我的（护照）：0-36% 打开的护照 180° 3D 翻合 → 34-64% 三本护照合并 → 62-84% 中央印章盖下回弹 → 74-100% 右上角双星芒 */
+@keyframes tiPass{0%{transform:translateX(2.5px) scale(.94)}36%{transform:translateX(0) scale(1.04)}58%{transform:scale(.95)}68%{transform:scale(1.12)}84%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes tiLeaf{0%{opacity:1;transform:perspective(85px) rotateY(-178deg)}20%{opacity:1;transform:perspective(85px) rotateY(-88deg) scaleY(1.04)}36%{opacity:1;transform:perspective(85px) rotateY(0deg)}42%,100%{opacity:0;transform:perspective(85px) rotateY(0deg)}}
+@keyframes tiFanL{0%,32%{opacity:0;transform:translateX(0) rotate(0) scale(.9)}44%{opacity:.85;transform:translateX(-5.5px) rotate(-15deg) scale(.92)}64%{opacity:.9;transform:translateX(0) rotate(0) scale(1)}70%,100%{opacity:0;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes tiFanR{0%,32%{opacity:0;transform:translateX(0) rotate(0) scale(.9)}44%{opacity:.85;transform:translateX(5.5px) rotate(15deg) scale(.92)}64%{opacity:.9;transform:translateX(0) rotate(0) scale(1)}70%,100%{opacity:0;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes tiStamp{0%,60%{opacity:0;transform:scale(1.45)}64%{opacity:1;transform:scale(1.38)}78%{opacity:1;transform:scale(.86)}90%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes tiPSparks{0%,72%{opacity:0;transform:scale(.4) translate(-2px,2px)}86%{opacity:1;transform:scale(1.2) translate(1px,-1px)}100%{opacity:0;transform:scale(1.3) translate(2px,-2px)}}
 @keyframes tiClapN{0%{transform:rotate(0)}40%{transform:rotate(-13deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0)}}
 @keyframes tiReelN{0%{transform:rotate(0) scale(.96)}60%{transform:rotate(80deg) scale(1.05)}100%{transform:rotate(72deg) scale(1)}}
 @keyframes tiRibbonN{0%{opacity:0;stroke-dashoffset:10}45%{opacity:.85;stroke-dashoffset:3}100%{opacity:0;stroke-dashoffset:-6}}
