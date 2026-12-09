@@ -34,6 +34,14 @@ TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equ
  a.ok(/\.tb-lens \{[^}]*pointer-events: none/.test(ws)&&/\.tb-lens \{[^}]*translateX\(calc\(var\(--k\) \* 100%\)\)/.test(ws)&&/\.tb-track \{[^}]*translateX\(calc\(var\(--k\) \* -25%\)\)/.test(ws),'lens and copy move in opposite directions');
  const tr=x=>(ws.match(new RegExp('\\'+x+' \\{[^}]*transition: transform ([^;,]+)'))||[])[1];a.ok(tr('.tb-lens')&&tr('.tb-lens')===tr('.tb-track'),'lens and copy share the same transition so the magnified content stays aligned');
  a.ok(/\.tb-lens\.snap, \.tb-lens\.snap \.tb-track \{ transition: none; \}/.test(ws),'snap stops both');
+ // 动时膨胀、静时收平：停着时副本与真标签一比一（0.9×0.72 的玻璃泡 × 反向 1.1111×1.3889），不做背景模糊、彩虹很淡；.mov 时才放大 1.22、亮起彩虹与边缘色差
+ a.ok(/\.tb-bub \{[^}]*transform: scale\(\.9, \.72\)/.test(ws)&&/\.tb-mag \{[^}]*transform: scale\(1\.1111, 1\.3889\)/.test(ws),'rest bubble maps the copy 1:1 onto the real tab');
+ a.ok(Math.abs(.9*1.1111-1)<1e-3&&Math.abs(.72*1.3889-1)<1e-3,'rest scales cancel');
+ a.ok(!/backdrop-filter/.test(ws.slice(ws.indexOf('.tb-bub {'),ws.indexOf('}',ws.indexOf('.tb-bub {')))),'no backdrop blur at rest (no halo under the copy)');
+ a.ok(/\.mov \.tb-mag \{ transform: scale\(1\.22\); \}/.test(ws)&&/\.mov \.tb-rim \{ opacity: var\(--g-rainbow\); \}/.test(ws)&&/\.mov \.tb-fr \{/.test(ws),'magnify + rainbow only while moving');
+ a.ok(!/\.tb-mag \.tb-ic, \.tb-mag \.tb-t \{ filter/.test(ws),'centre labels have no colour-fringe shadow');
+ a.ok(/bindtouchstart="press" bindtouchend="release" bindtouchcancel="release"/.test(wm)&&/\{\{mov \? 'mov' : ''\}\}/.test(wm),'press swells the lens');
+ {const m=mk();TB.select(page(m),1);a.equal(m.view.mov,false,'calm on show');m.press();a.equal(m.view.mov,true,'press swells');m.release();m.go({currentTarget:{dataset:{i:'2'}}});a.equal(m.view.mov,true,'swells while sliding');switched=null;def.lifetimes.detached.call(m);}
  a.ok(/\.tb-fr, \.tb-rim \{ display: none; \}/.test(ws)&&/@supports \(\(-webkit-mask-image/.test(ws),'edge refraction only where masks work');
  a.ok(/@keyframes tbPop1 \{ from \{ opacity: 0; transform: scale\(\.9\)/.test(ws)&&/@keyframes tbPop2/.test(ws),'pop keyframes 0.9 -> 1');
  a.ok(/\.tb-hv \.tb-ic \{ transform: scale\(\.88\)/.test(ws),'press shrinks icon to 0.88');

@@ -1,16 +1,16 @@
 <view class="tb {{dk ? 'dk' : ''}} {{hide ? 'hide' : ''}}" style="{{ps}}">
   <view class="tb-in" style="--k:{{selected < 0 ? 0 : selected}}">
-    <view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}" hover-class="tb-hv" hover-stay-time="80" data-i="{{index}}" bindtap="go" aria-role="tab" aria-label="{{item.t}}" aria-selected="{{selected === index}}">
+    <view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}" hover-class="tb-hv" hover-stay-time="80" data-i="{{index}}" bindtap="go" bindtouchstart="press" bindtouchend="release" bindtouchcancel="release" aria-role="tab" aria-label="{{item.t}}" aria-selected="{{selected === index}}">
       <image class="tb-ic" src="/images/tab/{{item.n}}{{selected === index ? '-on' : ''}}{{dk ? '-d' : ''}}.png" mode="aspectFit" />
       <text class="tb-t">{{item.t}}</text>
     </view>
-    <!-- 放大镜透镜：盖在标签上、不接收点击。里面是同一排标签的放大副本（tb-mag），边缘再叠一圈更大的副本 + 彩虹色散（tb-fr / tb-rim），模拟凸透镜的折射。 -->
-    <view class="tb-lens {{selected < 0 ? 'off' : ''}} {{snap ? 'snap' : ''}}" aria-hidden="true">
-      <view class="tb-lg {{pop ? 'pop' + pop : ''}}">
+    <!-- 放大镜透镜：盖在标签上、不接收点击。停着时是收平的半透明小玻璃（副本与真标签一比一重合），按下或切换的那一下（mov）才膨胀成凸透镜、亮起彩虹折射。里面是同一排标签的放大副本（tb-mag），边缘再叠一圈更大的副本 + 彩虹色散（tb-fr / tb-rim），模拟凸透镜的折射。 -->
+    <view class="tb-lens {{selected < 0 ? 'off' : ''}} {{snap ? 'snap' : ''}} {{mov ? 'mov' : ''}}" aria-hidden="true">
+      <view class="tb-lg {{pop ? 'pop' + pop : ''}}"><view class="tb-bub">
         <view class="tb-mag"><view class="tb-track"><view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}"><image class="tb-ic" src="/images/tab/{{item.n}}{{selected === index ? '-on' : ''}}{{dk ? '-d' : ''}}.png" mode="aspectFit" /><text class="tb-t">{{item.t}}</text></view></view></view>
         <view class="tb-mag tb-fr"><view class="tb-track"><view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}"><image class="tb-ic" src="/images/tab/{{item.n}}{{selected === index ? '-on' : ''}}{{dk ? '-d' : ''}}.png" mode="aspectFit" /><text class="tb-t">{{item.t}}</text></view></view></view>
         <view class="tb-rim" />
-      </view>
+      </view></view>
     </view>
   </view>
 </view>
