@@ -52,8 +52,9 @@
 .selector-foot text{font-size:calc(22.7 * var(--fr));color:var(--muted)}
 .selector-done{min-width:calc(200 * var(--r));height:calc(76 * var(--r));border-radius:calc(99 * var(--r));background:var(--accent);color:#fffaf0;font-size: calc(24.8 * var(--fr));font-weight:700;display:flex;align-items:center;justify-content:center}
 
-/* 宽屏（横屏 / 折叠屏内屏 / iPad）：筛选条 6 项排成一行，字号小一档 */
+/* 宽屏（横屏 / 折叠屏内屏 / iPad）：筛选条 6 项排成一行，字号小一档；影片列表两列（与网站 .flist 一致，≥1100px 三列） */
 @media (min-width: 600px) {
+  .flist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(48 * var(--r)); }
   .library-filterbar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .library-filter { padding: calc(18 * var(--r)) calc(20 * var(--r)); }
   .library-filter:nth-child(n+4) { border-top: 0; }
@@ -62,6 +63,7 @@
   .filter-label { font-size: calc(19 * var(--fr)); margin-bottom: calc(6 * var(--r)); }
   .filter-value { font-size: calc(21 * var(--fr)); gap: calc(8 * var(--r)); }
 }
+@media (min-width: 1100px) { .flist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* 想看（2026-11-16） */
 .film-statuses .want{color:#8a6516;border-color:#d9c08a}.film-statuses .want.t1{color:var(--accent);border-color:rgba(142,42,34,.55);background:rgba(142,42,34,.1);font-weight:700}.film-statuses .want.t3{color:var(--teal);border-color:rgba(47,111,108,.45)}.film-statuses .new{color:#fffaf0;background:var(--accent);border-color:var(--accent)}

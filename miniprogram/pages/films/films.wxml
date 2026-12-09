@@ -39,7 +39,7 @@
       <view class="fold {{g.open ? '' : 'shut'}}"><text class="chev">⌄</text></view>
     </view>
     <block wx:if="{{g.open}}">
-      <block wx:for="{{g.live}}" wx:key="id">
+      <view class="flist"><block wx:for="{{g.live}}" wx:key="id">
     <view class="row" data-id="{{item.id}}" bindtap="open">
       <image wx:if="{{item.poster}}" class="pst" src="{{item.poster}}" mode="aspectFill" lazy-load />
       <view wx:else class="pst ph" style="background:{{item.color}}">{{item.cn[0]}}</view>
@@ -54,11 +54,11 @@
       </view>
       <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
     </view>
-      </block>
+      </block></view>
       <template is="catalog-pager" data="{{p:g.livePager,i:i}}" />
       <view wx:if="{{g.goneN}}" class="gone {{g.goneOpen ? 'on' : ''}}" data-id="{{g.id}}" bindtap="toggleGone"><text>{{L.t(i,'本专题已放映')}}</text><text class="gn mono">{{g.goneN}}</text><text class="chev2">{{g.goneOpen ? '⌃' : '›'}}</text></view>
       <view wx:if="{{g.goneOpen}}" class="gone-list">
-        <block wx:for="{{g.gone}}" wx:key="id">
+        <view class="flist"><block wx:for="{{g.gone}}" wx:key="id">
     <view class="row" data-id="{{item.id}}" bindtap="open">
       <image wx:if="{{item.poster}}" class="pst" src="{{item.poster}}" mode="aspectFill" lazy-load />
       <view wx:else class="pst ph" style="background:{{item.color}}">{{item.cn[0]}}</view>
@@ -73,7 +73,7 @@
       </view>
       <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
     </view>
-        </block>
+        </block></view>
         <template is="catalog-pager" data="{{p:g.gonePager,i:i}}" />
       </view>
     </block>
@@ -88,7 +88,7 @@
         <view class="stk"><block wx:for="{{g.stack}}" wx:for-item="s" wx:key="id"><image wx:if="{{s.poster}}" class="sp" src="{{s.poster}}" mode="aspectFill" lazy-load /><view wx:else class="sp sph" style="background:{{s.color}}">{{s.ch}}</view></block></view>
       </view>
       <view class="pc-b">
-        <block wx:for="{{g.rows}}" wx:key="id">
+        <view class="flist"><block wx:for="{{g.rows}}" wx:key="id">
           <view class="row" data-id="{{item.id}}" bindtap="open">
             <image wx:if="{{item.poster}}" class="pst" src="{{item.poster}}" mode="aspectFill" lazy-load />
             <view wx:else class="pst ph" style="background:{{item.color}}">{{item.cn[0]}}</view>
@@ -103,7 +103,7 @@
             </view>
             <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
           </view>
-        </block>
+        </block></view>
         <template is="catalog-pager" data="{{p:g.pager,i:i}}" />
       </view>
     </view>
@@ -154,7 +154,7 @@
               <view class="psp-x" bindtap="closePastPanel"><text>×</text></view>
             </view>
             <view class="pc-b">
-              <block wx:for="{{yg.panel.rows}}" wx:key="id">
+              <view class="flist"><block wx:for="{{yg.panel.rows}}" wx:key="id">
                 <view class="row" data-id="{{item.id}}" bindtap="open">
                   <image wx:if="{{item.poster}}" class="pst" src="{{item.poster}}" mode="aspectFill" lazy-load />
                   <view wx:else class="pst ph" style="background:{{item.color}}">{{item.cn[0]}}</view>
@@ -169,7 +169,7 @@
                   </view>
                   <view class="sc"><text class="n mono">{{item.db}}</text><text class="l">{{L.t(i,'豆瓣')}}</text></view>
                 </view>
-              </block>
+              </block></view>
               <template is="catalog-pager" data="{{p:yg.panel.pager,i:i}}" />
             </view>
           </view>
