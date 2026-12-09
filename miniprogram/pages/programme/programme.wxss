@@ -10,6 +10,10 @@
 .blurb { font-size: calc(19.4 * var(--fr)); line-height: 1.85; margin-bottom: calc(28 * var(--r)); white-space: pre-line; }
 .grid { display: flex; flex-wrap: wrap; gap: calc(28 * var(--r)) calc(20 * var(--r)); }
 .gf { width: calc((100% - calc(40 * var(--r))) / 3); display: flex; flex-direction: column; gap: calc(6 * var(--r)); }
+/* 横屏手机 / 折叠屏 / iPad（宽 ≥600px）：多放几列，海报不再按 1/3 屏宽撑大；竖屏手机（<600px）仍是 3 列，不受影响 */
+@media (min-width: 600px) { .gf { width: calc((100% - calc(80 * var(--r))) / 5); } }
+@media (min-width: 760px) { .gf { width: calc((100% - calc(100 * var(--r))) / 6); } }
+@media (min-width: 1000px) { .gf { width: calc((100% - calc(120 * var(--r))) / 7); } }
 /* 海报框固定 2:3（标准电影海报比例），按列宽等比计算高度，不再固定 300 高而裁掉上下 */
 .pw { position: relative; width: 100%; padding-top: 150%; border-radius: calc(10 * var(--r)); overflow: hidden; box-shadow: 0 calc(4 * var(--r)) calc(14 * var(--r)) rgba(0,0,0,.12); }
 .pw image, .pw .ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
