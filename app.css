@@ -2166,6 +2166,7 @@ body .ticket-month-h{background:var(--glass);-webkit-backdrop-filter:blur(20px) 
   .tc-qrow,.tc-row{flex-wrap:wrap}
   .tc-right,.tc-qact{width:100%;justify-content:flex-end}
   .tc-qr-wrap{flex-direction:column;text-align:center}
+}
 /* ===== 液态玻璃 2.0（网站）：同步小程序第三、四批的交互层，不改变影片、排片、护照纸页。 =====
    玻璃实底优先；支持毛玻璃时才透出内容。分段控件的透镜由 js/glass.js 按真实按钮尺寸定位，
    保留 aria/原有事件与布局；没有 JS 增强时各选中项仍有自己的可读底色。 */
