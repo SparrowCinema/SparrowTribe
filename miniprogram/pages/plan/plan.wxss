@@ -186,7 +186,7 @@
   .pl-body.two { display: grid; grid-template-columns: calc(600 * var(--r)) minmax(0, 1fr); column-gap: calc(48 * var(--r)); align-items: start; }
   .pl-side, .pl-main { min-width: 0; }
   .pl-body.two .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pl-body.two .pl-main > :first-child { margin-top: calc(24 * var(--r)); }
+  .pl-body.two .pl-main { padding-top: calc(24 * var(--r)); }
 }
 @media (min-width: 1000px) {
   .pl-body.two { grid-template-columns: calc(680 * var(--r)) minmax(0, 1fr); column-gap: calc(64 * var(--r)); }
