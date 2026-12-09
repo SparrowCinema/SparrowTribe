@@ -61,16 +61,16 @@
 .tb-ic-programmes.ic-a2 { animation: mpReel2 .62s cubic-bezier(.22, 1.18, .36, 1) both; }
 .tb-ic-films.ic-a1 { animation: mpStrip1 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
 .tb-ic-films.ic-a2 { animation: mpStrip2 .52s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-my.ic-a1 { animation: mpPass1 .56s cubic-bezier(.32, 1.45, .5, 1) both; }
-.tb-ic-my.ic-a2 { animation: mpPass2 .56s cubic-bezier(.32, 1.45, .5, 1) both; }
+.tb-ic-my.ic-a1 { animation: mpPass1 .72s cubic-bezier(.28, 1.25, .45, 1) both; }
+.tb-ic-my.ic-a2 { animation: mpPass2 .72s cubic-bezier(.28, 1.25, .45, 1) both; }
 @keyframes mpClap1 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
 @keyframes mpClap2 { 0% { transform: rotate(0) scale(.92); } 34% { transform: rotate(-18deg) translateY(calc(-4 * var(--r))) scale(1.1); } 70% { transform: rotate(5deg) translateY(calc(1 * var(--r))) scale(.98); } 100% { transform: rotate(0) scale(1); } }
 @keyframes mpReel1 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
 @keyframes mpReel2 { 0% { transform: rotate(0) scale(.9); } 58% { transform: rotate(232deg) scale(1.16); } 100% { transform: rotate(216deg) scale(1); } }
 @keyframes mpStrip1 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
 @keyframes mpStrip2 { 0% { transform: translateX(0) rotate(0) scale(.92); } 32% { transform: translateX(calc(-10 * var(--r))) rotate(-12deg) scale(1.14); } 66% { transform: translateX(calc(7 * var(--r))) rotate(7deg) scale(1.05); } 100% { transform: translateX(0) rotate(0) scale(1); } }
-@keyframes mpPass1 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
-@keyframes mpPass2 { 0% { transform: perspective(90px) rotateY(0) translateY(0) scale(.92); } 40% { transform: perspective(90px) rotateY(-62deg) translateY(calc(-5 * var(--r))) scale(1.16); } 74% { transform: perspective(90px) rotateY(18deg) translateY(calc(1 * var(--r))) scale(1.03); } 100% { transform: perspective(90px) rotateY(0) translateY(0) scale(1); } }
+@keyframes mpPass1 { 0% { transform: perspective(90px) rotateY(-170deg) scale(.9); } 45% { transform: perspective(90px) rotateY(0deg) scale(1.04); } 68% { transform: perspective(90px) rotateY(0deg) scale(1.16); } 85% { transform: perspective(90px) rotateY(0deg) scale(.96); } 100% { transform: perspective(90px) rotateY(0deg) scale(1); } }
+@keyframes mpPass2 { 0% { transform: perspective(90px) rotateY(-170deg) scale(.9); } 45% { transform: perspective(90px) rotateY(0deg) scale(1.04); } 68% { transform: perspective(90px) rotateY(0deg) scale(1.16); } 85% { transform: perspective(90px) rotateY(0deg) scale(.96); } 100% { transform: perspective(90px) rotateY(0deg) scale(1); } }
 /* 重复点当前标签：轻微回弹动作 */
 .tb-ic-schedule.ic-n1 { animation: mpClapN1 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
 .tb-ic-schedule.ic-n2 { animation: mpClapN2 .34s cubic-bezier(.32, 1.4, .5, 1) both; }
