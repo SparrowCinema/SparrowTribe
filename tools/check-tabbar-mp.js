@@ -27,7 +27,14 @@ TB.select(page(c),1);a.equal(c.view.selected,1,'lens rendered on own tab');a.equ
 // 回弹反馈：每次页面显示，渲染层收到轮换的 pop（1/2），透镜在原地淡入回弹；点击不被吞（go 照常切页）
 {const b=mk();a.equal(b.view.pop,0);TB.select(page(b),2);a.equal(b.view.pop,1,'lens pops on show (rendered)');TB.select(page(b),2);a.equal(b.view.pop,2,'pop alternates so the animation replays');TB.select(page(b),2);a.equal(b.view.pop,1);a.equal(b.view.selected,2);a.equal(b.view.snap,true);
  const wm=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8'),ws=fs.readFileSync(root+'/custom-tab-bar/index.wxss','utf8');
- a.ok(/class="tb-lens[^"]*"[^>]*translateX\(\{\{selected \* 100\}\}%\)"><view class="tb-lg \{\{pop \? 'pop' \+ pop : ''\}\}" \/><\/view>/.test(wm),'lens glass is an inner view so it can scale without fighting translateX');
+ a.ok(/class="tb-in" style="--k:\{\{selected < 0 \? 0 : selected\}\}"/.test(wm),'lens position comes from --k (selected)');
+ a.ok(/class="tb-lens[^"]*" aria-hidden="true">\s*<view class="tb-lg \{\{pop \? 'pop' \+ pop : ''\}\}">/.test(wm),'lens glass is an inner view so it can scale without fighting translateX');
+ // 放大镜：透镜里是同一排标签的副本（放大层 + 边缘折射层），副本不接收点击
+ a.equal((wm.match(/<view class="tb-track">/g)||[]).length,2,'magnified copy + edge copy');a.equal((wm.match(/bindtap=/g)||[]).length,1,'only the real tabs take taps');
+ a.ok(/\.tb-lens \{[^}]*pointer-events: none/.test(ws)&&/\.tb-lens \{[^}]*translateX\(calc\(var\(--k\) \* 100%\)\)/.test(ws)&&/\.tb-track \{[^}]*translateX\(calc\(var\(--k\) \* -25%\)\)/.test(ws),'lens and copy move in opposite directions');
+ const tr=x=>(ws.match(new RegExp('\\'+x+' \\{[^}]*transition: transform ([^;,]+)'))||[])[1];a.ok(tr('.tb-lens')&&tr('.tb-lens')===tr('.tb-track'),'lens and copy share the same transition so the magnified content stays aligned');
+ a.ok(/\.tb-lens\.snap, \.tb-lens\.snap \.tb-track \{ transition: none; \}/.test(ws),'snap stops both');
+ a.ok(/\.tb-fr, \.tb-rim \{ display: none; \}/.test(ws)&&/@supports \(\(-webkit-mask-image/.test(ws),'edge refraction only where masks work');
  a.ok(/@keyframes tbPop1 \{ from \{ opacity: 0; transform: scale\(\.9\)/.test(ws)&&/@keyframes tbPop2/.test(ws),'pop keyframes 0.9 -> 1');
  a.ok(/\.tb-hv \.tb-ic \{ transform: scale\(\.88\)/.test(ws),'press shrinks icon to 0.88');
  const rm=ws.slice(ws.indexOf('prefers-reduced-motion'));a.ok(/\.tb-lg\.pop1, \.tb-lg\.pop2 \{ animation: none; \}/.test(rm)&&/\.tb-hv \.tb-ic \{ transform: none; \}/.test(rm),'reduced motion drops the bounce');
