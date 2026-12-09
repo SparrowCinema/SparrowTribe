@@ -7,6 +7,9 @@
     <view class="btn" bindtap="home">{{L.t(i,'进入首页看排片')}}</view>
   </view>
   <block wx:elif="{{mode === 'group' && grp}}">
+   <!-- 宽屏（≥600px）：左栏成员与加入，右栏合并结果；竖屏这两层没有样式 -->
+   <view class="sh-body">
+   <view class="sh-side">
     <view class="grp-members">
       <text class="grp-mlab">{{L.t(i,'已加入接龙')}} ({{grp.n}}/{{grp.max}})</text>
       <view class="grp-chips">
@@ -31,6 +34,8 @@
         <view class="btn ghost grp-cp" bindtap="copyWebRelay">{{L.t(i,'复制网页链接')}}</view>
       </view>
     </view>
+   </view>
+   <view class="sh-main">
     <view wx:if="{{grp.n < 2}}" class="ov card">
       <text class="ov-k mono">GROUP RELAY</text>
       <text class="ov-none">{{L.t(i,'把接龙转发给朋友，凑齐 2–8 人自动合并排片')}}</text>
@@ -71,8 +76,13 @@
       </view>
       <text wx:if="{{!grp.secs.length && !grp.wantRows.length}}" class="ov-p">{{L.t(i,'大家暂时没有重叠或可凑场的待映场次，可以先在片目里多标几部「想看」再更新接龙。')}}</text>
     </view>
+   </view>
+   </view>
   </block>
   <block wx:else>
+   <!-- 宽屏（≥600px）：左栏横幅与对排片，右栏 TA 的全部场次 -->
+   <view class="sh-body">
+   <view class="sh-side">
     <view class="banner">
       <text class="bt">{{cnt}}</text>
       <text class="bs">{{L.t(i,'这是朋友分享给你的观影日程，加入后会和你自己的排片合并。')}}</text>
@@ -108,6 +118,8 @@
       </block>
       <text wx:if="{{ov.miss}}" class="ov-p">{{ov.miss}}</text>
     </view>
+   </view>
+   <view class="sh-main">
     <text class="ov-all">{{L.t(i,'TA 的全部场次')}}</text>
     <view wx:for="{{items}}" wx:key="key" class="row" data-id="{{item.id}}" bindtap="open">
       <view class="tm mono"><text class="d">{{item.y}}/{{item.d}} {{item.wk}}</text><text class="b">{{item.t}}</text></view>
@@ -117,6 +129,8 @@
         <text class="v">{{item.venue}} · {{item.hall}} · {{i.__en ? 'ends' : '散场'}} {{item.end}}</text>
       </view>
     </view>
+   </view>
+   </view>
   </block>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>

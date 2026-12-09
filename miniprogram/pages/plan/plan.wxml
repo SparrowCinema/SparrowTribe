@@ -74,6 +74,9 @@
     <view class="blockh">{{L.t(i,'个人排片')}} <text class="en">MY PLAN</text></view>
     <view wx:if="{{!empty}}" class="head-add" hover-class="hv" bindtap="toSchedule">＋ {{L.t(i,'继续选片')}}</view>
   </view>
+  <!-- 宽屏（≥600px，横屏手机、折叠屏内屏、iPad）：左栏统计与工具、右栏按天日程；竖屏这两层没有样式 -->
+  <view class="pl-body {{empty ? '' : 'two'}}">
+  <view class="pl-side">
   <view wx:if="{{moved.length}}" class="plan-gone plan-moved">
     <text class="pg-h">{{movedHead}}</text>
     <text class="pg-p">{{L.t(i,'主办方调整了这些场次，你的排片已经自动换成新时间。')}}</text>
@@ -142,6 +145,9 @@
         </view>
       </view>
     </view>
+  </block>
+  </view>
+  <view wx:if="{{!empty}}" class="pl-main">
     <view wx:if="{{fold}}" class="arc-fold">
       <view class="arc-fh" hover-class="hv" bindtap="togglePast"><text class="b">{{fold.txt}}</text><text>{{fold.open ? '▴' : '▾'}}</text></view>
       <view wx:for="{{fold.groups}}" wx:key="pid" class="arc-fg"><text>{{item.txt}}</text><text class="arc-fa" data-pid="{{item.pid}}" bindtap="foldArchive">{{L.t(i,'收进档案')}}</text></view>
@@ -168,7 +174,8 @@
     </view>
     <canvas type="2d" id="poster" class="poster-cv" />
     <view class="note">{{L.t(i,'散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。')}}</view>
-  </block>
+  </view>
+  </view>
 
   <view class="makers">
     <text class="k2">{{L.t(i, '制作设计 · PRODUCED ' + '&' + ' DESIGNED BY')}}</text>
