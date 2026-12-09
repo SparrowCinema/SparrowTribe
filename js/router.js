@@ -51,8 +51,8 @@ function route(){
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
   const prevTab = lastList;
   const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-") ? null : h;
-  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim");});
-  if(tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el){el.classList.remove("tab-anim");void el.offsetWidth;el.classList.add("tab-anim");}}
+  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
+  if(tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el){el.classList.remove("tab-anim","tab-nudge");void el.offsetWidth;el.classList.add("tab-anim");}}
   if(tab){ lastList = tab; topEl.innerHTML = brandBar(); }
   if(h.startsWith("film-")){ detail(h.slice(5)); wantMarkSeen(h.slice(5)); const lf=F[h.slice(5)]; if(lf&&lf._lite) ensureFull(lf).then(ok=>{ if(!ok) return; const paint=()=>{ if(activeRoute!==h||location.hash.slice(1)!==h) return; if(document.querySelector("dialog[open],.img-sheet,.ts-wrap")){ setTimeout(paint,600); return; } const y=window.scrollY; detail(h.slice(5)); window.scrollTo(0,y); }; paint(); }); }
   else if(h.startsWith("prog-")) progPage(h.slice(5));
@@ -85,7 +85,13 @@ function route(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-film],[data-tab],[data-filt],[data-vf],[data-pf],[data-prog],[data-prog-sched],[data-prog-films],[data-prog-jump],[data-back],[data-jump],[data-day],[data-open-gantt],[data-ppf]"); if(!t) return;
   if(t.dataset.film) go("film-"+t.dataset.film);
-  else if(t.dataset.tab) go(t.dataset.tab);
+  else if(t.dataset.tab){
+    if(t.classList.contains("tab")&&t.getAttribute("aria-current")==="page"){
+      t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-nudge");
+      if(activeRoute===t.dataset.tab){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return;}
+    }
+    go(t.dataset.tab);
+  }
   else if(t.dataset.vf){ vfilt=t.dataset.vf; const y=window.scrollY; schedule(); window.scrollTo(0,y); }
   else if(t.dataset.pf){ if(location.hash==="#films"){ ffilt=t.dataset.pf; films(); } else { pfilt=t.dataset.pf; vfilt="all"; cityFilt="all"; cityManual(); venueQuery=""; sday=null; schedule(); } }
   else if(t.dataset.prog) go("prog-"+t.dataset.prog);
