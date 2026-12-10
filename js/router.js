@@ -55,7 +55,7 @@ function route(){
   document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
   const tbIn=document.querySelector(".tabbar .in");
   if(tbIn&&!tbIn.classList.contains("tb-ready")){void tbIn.offsetWidth;requestAnimationFrame(()=>tbIn.classList.add("tb-ready"));}
-  if(!firstRoute&&tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el){el.classList.remove("tab-anim","tab-nudge");void el.offsetWidth;el.classList.add("tab-anim");}}
+  if(!firstRoute&&tab&&prevTab&&tab!==prevTab){const el=document.querySelector('.tab[data-tab="'+tab+'"]');if(el&&!(el._armed&&Date.now()-el._armed<800)){el.classList.remove("tab-anim","tab-nudge");void el.offsetWidth;el.classList.add("tab-anim");}}
   if(tab){ lastList = tab; topEl.innerHTML = brandBar(); }
   if(h.startsWith("film-")){ detail(h.slice(5)); wantMarkSeen(h.slice(5)); const lf=F[h.slice(5)]; if(lf&&lf._lite) ensureFull(lf).then(ok=>{ if(!ok) return; const paint=()=>{ if(activeRoute!==h||location.hash.slice(1)!==h) return; if(document.querySelector("dialog[open],.img-sheet,.ts-wrap")){ setTimeout(paint,600); return; } const y=window.scrollY; detail(h.slice(5)); window.scrollTo(0,y); }; paint(); }); }
   else if(h.startsWith("prog-")) progPage(h.slice(5));
@@ -92,6 +92,12 @@ document.addEventListener("click",e=>{
     if(t.classList.contains("tab")&&t.getAttribute("aria-current")==="page"){
       t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-nudge");
       if(activeRoute===t.dataset.tab){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return;}
+    }
+    /* 底栏换页：先点亮这一格、开始图标动效，让浏览器画出这一帧，再渲染新页面；否则排片、我的这类重页面渲染完才看到动效 */
+    if(t.classList.contains("tab")&&t.getAttribute("aria-current")!=="page"){
+      document.querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-current",on?"page":"false");if(!on)x.classList.remove("tab-anim","tab-nudge");});
+      t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-anim");t._armed=Date.now();
+      const to=t.dataset.tab;requestAnimationFrame(()=>setTimeout(()=>go(to),0));return;
     }
     go(t.dataset.tab);
   }
