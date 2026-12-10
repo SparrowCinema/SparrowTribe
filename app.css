@@ -2384,6 +2384,8 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tabbar .in.lg-on .tab>svg,.tabbar .in.lg-on .tab{z-index:1}
 /* 底栏各格始终在透镜画布（z-index 30）上面：图标动效按下就播，透镜也不再画自己的图标副本（lg.js 里 data-lg-noglass），避免变形、重影 */
 .tabbar .in.lg-on .tab{z-index:31}
+/* 透镜滑动时其他格沉到透镜下面，由透镜折射放大；停下后透镜只在当前格，当前格在上、透镜不画它的副本，不会重影（2026-12-10） */
+.tabbar .in.lg-on[data-glass-moving] .tab:not([aria-current="page"]):not(.lg-top){z-index:1}
 .tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgb(244,242,239);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(43,33,23,.12);z-index:-1;pointer-events:none}
 .tabbar .in.lg-on[data-glass-moving] .lg-hl{opacity:0}
 /* 透镜用选中底色（只取 RGB、不取透明度）画落地那一下：底色必须是不透明、和静止时看到的一样，否则滑到新标签时会先闪一块纯白（暗色模式更明显） */
