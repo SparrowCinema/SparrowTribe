@@ -10863,7 +10863,7 @@
       "en": "Autumn Sonata",
       "y": 1978,
       "c": "瑞典 / 西德",
-      "min": 93,
+      "min": 99,
       "reg": "eu",
       "dir": "英格玛·伯格曼",
       "dirO": "Ingmar Bergman",
@@ -10954,7 +10954,7 @@
       "en": "The Triplets of Belleville",
       "y": 2003,
       "c": "法国 / 比利时 / 加拿大",
-      "min": 80,
+      "min": 78,
       "reg": "eu",
       "dir": "希尔万·肖默",
       "dirO": "Sylvain Chomet",
@@ -11498,7 +11498,7 @@
       "en": "Inside Llewyn Davis",
       "y": 2013,
       "c": "美国 / 法国",
-      "min": 104,
+      "min": 105,
       "reg": "us",
       "dir": "乔尔·科恩 / 伊桑·科恩",
       "dirO": "Joel Coen / Ethan Coen",
@@ -13410,6 +13410,126 @@
       "hn-zy-shangbang",
       "hall-3",
       "s155prv0m"
+    ],
+    [
+      "12/14",
+      "19:30",
+      "wild-strawberries",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1gvk2oyy"
+    ],
+    [
+      "12/14",
+      "19:30",
+      "wild-strawberries",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s8d1s1nqt"
+    ],
+    [
+      "12/16",
+      "19:30",
+      "hn26-gertrud-1964",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2rhlcgwl"
+    ],
+    [
+      "12/18",
+      "19:30",
+      "hn26-2001-a-space-odyssey",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2e8udjun"
+    ],
+    [
+      "12/18",
+      "19:30",
+      "hn26-peppermint-candy-1999",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s21is307w"
+    ],
+    [
+      "12/19",
+      "14:00",
+      "hn26-autumn-sonata-1978",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s1p4dqkg5"
+    ],
+    [
+      "12/19",
+      "16:30",
+      "hn26-autumn-sonata-1978",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1xld7j6t"
+    ],
+    [
+      "12/19",
+      "16:30",
+      "hn26-gertrud-1964",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "stf6q6dpi"
+    ],
+    [
+      "12/19",
+      "19:30",
+      "hn26-inside-llewyn-davis-2013",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "sdffg9wok"
+    ],
+    [
+      "12/20",
+      "14:00",
+      "hn26-my-brilliant-career-1979",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "shutzu8ht"
+    ],
+    [
+      "12/20",
+      "14:00",
+      "hn26-triplets-of-belleville-2003",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s195huup4"
+    ],
+    [
+      "12/20",
+      "16:30",
+      "hn26-triplets-of-belleville-2003",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2c953spg"
+    ],
+    [
+      "12/20",
+      "16:30",
+      "hn26-my-brilliant-career-1979",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s25c52w6s"
+    ],
+    [
+      "12/20",
+      "19:30",
+      "hn26-peppermint-candy-1999",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "spm5sbb85"
+    ],
+    [
+      "12/20",
+      "19:30",
+      "hn26-incendies-2010",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s28zal3di"
     ]
   ]
 }
