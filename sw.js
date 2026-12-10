@@ -12,7 +12,9 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => caches.open(CACHE)).then(c => c.delete(new Request("./vendor/liquid-glass/lg.js"))).catch(() => {}) /* 旧版不带 ?v 缓存下来的玻璃包，已不会再用到 */
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", e => {
@@ -21,7 +23,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   /* app.css / app.js：部署后带内容哈希 ?v=…（缓存优先，离线时退回任意已缓存的版本）；不带 ?v（本地预览）时和页面一样走网络优先。 */
-  const isApp = /\/app\.(?:css|js)$/.test(url.pathname) || /\/js\/[\w-]+\.js$/.test(url.pathname); /* js/*.js 只在本地预览时逐个加载，按页面处理（网络优先） */
+  const isApp = /\/app\.(?:css|js)$/.test(url.pathname) || /\/js\/[\w-]+\.js$/.test(url.pathname) || /\/vendor\/liquid-glass\/lg\.js$/.test(url.pathname); /* 液态玻璃包同理：部署后带 ?v 缓存优先，不带时网络优先（以前按静态资源永远用第一次下载的旧包） */ /* js/*.js 只在本地预览时逐个加载，按页面处理（网络优先） */
   if (isApp && url.searchParams.has("v")) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
