@@ -349,6 +349,7 @@ insert into sparrow_taste.films(id) values
 ('hn26-whispers-of-a-burning-scent'),
 ('hoppers-2026'),
 ('how-come-its-all-green-out-here-2025'),
+('how-to-train-your-dragon-2-2027'),
 ('hunger-games-sunrise-on-the-reaping'),
 ('i-am-001'),
 ('i-built-a-rocket-imagining-your-arrival-2026'),
