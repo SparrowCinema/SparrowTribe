@@ -59,6 +59,7 @@ require('./check-plan-tidy.js');
 require('./check-plan-poster.js');
 require('./check-plan-archive.js');
 require('./check-recommend.js');
+require('./check-moods.js');
 require('./check-handbook.js');
 require('./check-notes-eco.js');
 require('./check-pipeline.js');

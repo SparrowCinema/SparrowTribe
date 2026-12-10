@@ -25,8 +25,16 @@ function progFilmGroups(pid,films){
   up.sort((a,b)=>(a.at===b.at?0:a.at<b.at?-1:1)||filmOrder(a.f,b.f)); gone.sort((a,b)=>b.at-a.at||a.f.cn.localeCompare(b.f.cn,"zh"));
   return {up:up.map(x=>x.f), gone:gone.map(x=>x.f)};
 }
+/* 按口味选片（2026-12-10）：在映或即将开始、且片单里已打口味标签的影片够多（shared/moods.js eligible）时，在单元选择下方显示口味开关。
+   多选取交集，开关上的数字是再选上它后剩下的部数；标签由 AI 根据简介估算，开关下方写明「仅供参考」，与内容提示的说法一致。 */
+function progMoodsOn(p,films){return typeof SparrowMoods!=="undefined"&&progStatus(p)!=="ended"&&SparrowMoods.eligible(films);}
+function moodChipsHTML(pid,films){
+  const pool=films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)),cs=SparrowMoods.chips(pool,moodFilter);
+  return `<div class="filters mood-chips" role="group" aria-label="${esc(tr("按口味选片"))}">${cs.map(c=>`<button class="fchip" type="button" data-mood="${esc(c.tag)}" aria-pressed="${c.on}"${c.disabled?" disabled":""}>${esc(tr(c.tag))}<small>${c.count}</small></button>`).join("")}</div><p class="src mood-src">${esc(tr("口味标签由 AI 根据影片简介估算，仅供参考；选多个时只显示同时符合的影片"))}</p>`;
+}
 function progFilmsHTML(pid,films){
-  const {up,gone}=progFilmGroups(pid,films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)));
+  const moodOn=moodFilter.length&&typeof SparrowMoods!=="undefined";
+  const {up,gone}=progFilmGroups(pid,films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)&&(!moodOn||SparrowMoods.matches(f,moodFilter))));
   const grid=(list,ended)=>`<div class="pg-grid${ended?" pg-gone":""}">${list.map(f=>progFilmCard(f,pid,ended)).join("")}</div>`;
   const upHTML=up.length?`<h3 class="blockh pg-grp" id="pg-up">即将放映 <small>UPCOMING · ${up.length} 部</small></h3>${grid(up)}`:`<h3 class="blockh pg-grp" id="pg-up">即将放映 <small>UPCOMING · 0 部</small></h3><div class="fd-noshow"><b>暂无待映场次</b><span>新场次公布后会更新到这里。</span></div>`;
   const goneHTML=gone.length?`<details class="pg-ended" id="pg-gone"${up.length?"":" open"}><summary class="blockh pg-grp">已结束 <small>ENDED · ${gone.length} 部</small></summary>${grid(gone,true)}</details>`:"";
@@ -75,6 +83,7 @@ function eventsPage(pid){
   ${eventsBodyHTML(p,evKind)}</section>`;
 }
 let evProg="";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mood]");if(!b||b.disabled)return;const t=b.dataset.mood;moodFilter=moodFilter.includes(t)?moodFilter.filter(x=>x!==t):[...moodFilter,t];const y=window.scrollY;route();window.scrollTo(0,y);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-evkind]");if(!b)return;evKind=b.dataset.evkind;const y=window.scrollY;route();window.scrollTo(0,y);});
 function sectionNoteHTML(p, sec){
   if(!sec||!p||!p.sectionNotes)return "";
@@ -437,7 +446,7 @@ document.addEventListener("click",e=>{
   if(db){vmPick.day=db.dataset.vbday;vmBoardRefresh();}
 });
 function progPage(pid){
-  if(sectionProgramme!==pid){sectionFilter="";sectionProgramme=pid;}
+  if(sectionProgramme!==pid){sectionFilter="";sectionProgramme=pid;moodFilter=[];}
   const p=PG[pid]; if(!p){ notFoundPage("prog"); return; }
   const shows=progShows(pid), fids=new Set(shows.map(x=>x.id)), films=catalogueFilms().filter(f=>f.prog===pid||p.sections?.[f.id]||p.members?.includes(f.id)||fids.has(f.id)).sort(filmOrder);
   topEl.innerHTML = `<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">${esc(p.kind)}</span></div>`;
@@ -456,6 +465,7 @@ function progPage(pid){
       ${p.ticket&&!p.noPageTicket&&progStatus(p)!=="ended"?ticketCardHTML({ticket:p.ticket,ticketPlatform:p.ticketPlatform,ticketHint:p.ticketHint},p.name,"prog:"+p.id,""):""}
       ${p.sections?`<div class="plan-scope sec-scope"><button class="schedule-filter" data-section-sel aria-haspopup="dialog"><span><small>${esc(tr("选择单元"))}</small><b>${esc(tr(secLabel(sectionFilter)))}</b></span><span class="scope-count">${tr(films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)).length+" 部")}</span>${filterChevron}</button></div>`:""}
       ${sectionNoteHTML(p,sectionFilter)}
+      ${progMoodsOn(p,films)?moodChipsHTML(pid,films):""}
       <div class="plan-toolbar"><button class="primary-button" data-prog-jump="up">即将放映</button><button class="secondary-button" data-prog-jump="gone">已结束</button></div>
       <p class="src">场次与排片表自动同步 · 页面打开时每分钟检查更新</p>${films.length?progFilmsHTML(pid,films):`<div class="fd-noshow"><b>片单与场次即将公布</b><span>公布后会第一时间更新到这里。</span></div>`}
     </div></article>`;

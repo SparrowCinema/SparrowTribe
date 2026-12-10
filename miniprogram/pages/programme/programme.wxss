@@ -109,3 +109,9 @@
 .jury-nm{font-size:calc(21.5 * var(--fr));font-weight:700}
 .jury-chair{font-size:calc(16.5 * var(--fr));color:var(--accent);border:calc(1 * var(--r)) solid var(--accent);border-radius:999px;padding:calc(2 * var(--r)) calc(10 * var(--r))}
 .jury-rl,.jury-bio{font-size:calc(18.5 * var(--fr));color:var(--muted);line-height:1.65}
+/* 按口味选片：沿用全局 .chips/.chip，数字略淡；没有影片的开关变灰 */
+.mood-scroll { width: 100%; white-space: nowrap; }
+.mood-chips { margin-bottom: calc(8 * var(--r)); }
+.mood-chips .chip.off { opacity: .38; }
+.mood-n { margin-left: calc(8 * var(--r)); opacity: .6; font-size: calc(15 * var(--fr)); }
+.mood-note { display: block; font-size: calc(17.6 * var(--fr)); color: var(--muted); margin-bottom: calc(16 * var(--r)); }

@@ -355,3 +355,5 @@
   .fd-side, .fd-main { min-width: 0; }
 }
 @media (min-width: 1000px) { .fd-body { grid-template-columns: calc(680 * var(--r)) minmax(0, 1fr); column-gap: calc(64 * var(--r)); } }
+/* 片单里相似的片：列表沿用看完再看，下方一行说明 */
+.sim-note { display: block; font-size: calc(17.6 * var(--fr)); line-height: 1.7; color: var(--muted); margin-top: calc(10 * var(--r)); }

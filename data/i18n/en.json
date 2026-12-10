@@ -1,5 +1,24 @@
 {
   "exact": {
+    "按口味选片与片单里相似的片": "Filter by mood and similar films in the lineup",
+    "口味标签": "Mood tags",
+    "烧脑": "Mind-bending",
+    "轻松": "Easygoing",
+    "紧张刺激": "Gripping",
+    "催泪": "Tearjerker",
+    "慢节奏": "Slow-paced",
+    "适合带孩子": "Family-friendly",
+    "沉重": "Heavy",
+    "浪漫": "Romantic",
+    "黑色幽默": "Dark comedy",
+    "节奏明快": "Brisk",
+    "按口味选片": "Filter by mood",
+    "口味标签由 AI 根据影片简介估算，仅供参考；选多个时只显示同时符合的影片": "Mood tags are AI estimates based on each film's synopsis, for reference only. Pick more than one to see films that match all of them.",
+    "片单里相似的片": "Similar in the lineup",
+    "同为": "Also",
+    "怎么匹配的": "How matching works",
+    "本片口味：": "This film's moods: ",
+    "口味标签由 AI 根据影片简介估算。只在本片所在、仍在进行或即将开始的影展片单里找，至少要有一个相同的口味标签：每个相同标签 3 分，相同类型每个 1.5 分（最多算 2 个），同一单元再加 1 分。仅供参考，不是官方分类。": "Mood tags are AI estimates based on each film's synopsis. Matches come only from the lineups of current or upcoming festivals this film is part of, and must share at least one mood tag: 3 points per shared mood, 1.5 per shared genre (up to 2 genres), plus 1 for the same section. For reference only, not an official classification.",
     "会折射的液态玻璃": "Liquid glass that refracts",
     "网页端液态玻璃升级": "Liquid glass on the web",
     "网页玻璃控件": "Glass controls on the web",
@@ -29918,6 +29937,8 @@
     "散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times use runtime; screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance.",
     "延长展映·经典回归": "Extended Screenings · Classic Revival",
     "延长展映·光影G20": "Extended Screenings · Cinema G20",
-    "海影惊喜": "HIIFF Surprise"
+    "海影惊喜": "HIIFF Surprise",
+    "影展专题页的单元选择下方多了一排口味开关：烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子。可以多选，只显示同时符合的影片，开关上的数字是选上后还剩几部。影片页新增「片单里相似的片」，在同一个影展片单里按口味找相近的片。口味标签由 AI 根据影片简介估算，仅供参考，影片页「怎么匹配的」写明了打分规则。所有专题的影片都已打上标签，开关显示在正在进行和即将开始的专题里。": "Festival pages now have a row of mood toggles under the section picker: Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly. You can pick several to see only films that match all of them, and the number on each toggle shows how many films would remain. Film pages add “Similar in the lineup”, which finds films with similar moods in the same festival lineup. Mood tags are AI estimates based on each film's synopsis, for reference only; “How matching works” on the film page explains the scoring. Every film in every programme is now tagged, and the toggles appear on current and upcoming programmes.",
+    "影展专题页可按烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子筛选影片，影片页列出「片单里相似的片」。标签由 AI 根据简介估算，仅供参考，不是官方分类。": "Festival pages can filter films by Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly, and film pages list “Similar in the lineup”. The tags are AI estimates based on synopses, for reference only, and are not an official classification."
   }
 }

@@ -16,6 +16,7 @@ These instructions apply to GPT/Codex, Claude, and other coding agents across th
 - Preserve film IDs, screening keys, user-provided synopses, runtimes, credits, and screening editions unless a change is explicitly requested.
 - Keep localStorage key style-kaleidoscope-plan-v1 and existing saved selections and share-link compatibility.
 - Wording rule for every agent (GPT, Claude, Gemini, …): never write 处女作 in any film text (synopsis, bio, honors, editorial, guide, UI). Always use 首作 (长片首作, 导演首作, 最佳首作奖), including when copying official festival copy. `tools/check-content.js` blocks it.
+- Every film you add to any programme needs 1–3 mood tags in `moods`, chosen from the 10-word vocabulary in `shared/moods.js` (rules in CONTRIBUTING.md「口味标签」). `tools/check-moods.js` fails on untagged films; only events, `screeningParts`/`parts` composites and blind boxes are exempt.
 - Distinguish awards, nominations, competition selections, and retrospective rankings accurately. Do not invent honors.
 - Keep sources out of the public UI as requested; record research evidence in PR notes when factual changes require it.
 - For UI changes, check desktop and narrow mobile layouts and the affected film, schedule, Gantt, and personal-plan routes.
