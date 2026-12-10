@@ -22,4 +22,7 @@ assert.ok(src.includes(`x.matches('.on,[aria-pressed="true"]')`),'features.tsx: 
 assert.ok(/O=\(0,ur\.createRoot\)\(z\);\(\(\)=>\{let oe=S\.value;if\(!oe\)return;/.test(lg),'lg.js: films search box restores stored query');
 assert.ok(src.includes("GlassSearch has no initial-query prop"),'features.tsx: films search box restores stored query');
 
-console.log('PASS: liquid-glass grafts — input font-size ≥16px, segmented lens follows site state, films search restores stored query.');
+// 4. 片目玻璃搜索框的画布左右伸出约 44px：不裁掉会把页面撑宽，手机浏览器缩小页面，底栏被挤到屏幕外。
+assert.ok(/html\.lg-more \.lg-search-wrap\{[^}]*overflow-x:clip/.test(css),'app.css: .lg-search-wrap clips horizontal overflow (page must not widen on phones)');
+
+console.log('PASS: liquid-glass grafts — input font-size ≥16px, segmented lens follows site state, films search restores stored query, search glass does not widen the page.');

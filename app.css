@@ -2408,7 +2408,7 @@ html.lg-more .lg-pop-body{max-height:52vh;overflow:auto;display:flex;flex-direct
 html.lg-more .lg-pop-chips{display:flex;flex-wrap:wrap;gap:6px}
 html.lg-more .lg-pop-chip{padding:5px 10px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:var(--t-xs);cursor:pointer}
 html.lg-more .lg-pop-chip.on{background:var(--accent);color:#fffaf0;border-color:var(--accent)}
-html.lg-more .lg-search-wrap{margin:0 0 10px;position:relative;z-index:30}
+html.lg-more .lg-search-wrap{margin:0 0 10px;position:relative;z-index:30;overflow-x:clip} /* 玻璃画布左右各伸出约 44px，不裁掉会把页面撑宽，手机浏览器随之缩小页面，底栏被挤出屏幕（2026-12-10） */
 html.lg-more .lg-search-wrap input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important} /* 字号不要小于 16px：iOS / 微信聚焦时会放大整页（见 check-input-zoom） */
 html.lg-more .lg-input-wrap{flex:1 1 200px;min-width:0;max-width:100%}
 html.lg-more .lg-input-wrap>[data-slot="input-group"]{width:100%!important;max-width:100%!important}
