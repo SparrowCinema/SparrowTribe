@@ -3264,7 +3264,14 @@
       "ticket": "tickets/golden-rooster-2026.jpg",
       "ticketPlatform": "淘票票",
       "ticketHint": "购票城市选择厦门",
-      "poster": "posters/golden-horse-gr26-036.jpg",
+      "posterLabel": "戛纳电影市场海报",
+      "poster": "posters/gr26-036-cannes-market.jpg",
+      "stills": [
+        {
+          "url": "posters/golden-horse-gr26-036.jpg",
+          "label": "主海报"
+        }
+      ],
       "screeningEnds": {
         "11/8-19:45-xm-gr26-1-hall-3": "21:39"
       },
