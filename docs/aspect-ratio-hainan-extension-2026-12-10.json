@@ -89,6 +89,29 @@
         "https://www.criterion.com/films/28721-inside-llewyn-davis"
       ],
       "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-gertrud-1964": {
+      "cn": "葛楚",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.carlthdreyer.dk/en/carlthdreyer/about-dreyer/visual-style/chains-dreams-carl-th-dreyer"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-triplets-of-belleville-2003": {
+      "cn": "疯狂约会美丽都",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.blu-ray.com/movies/The-Triplets-of-Belleville-Blu-ray/134703/",
+        "https://lecinemaparadiso.co.uk/review/belleville-rendez---vous-the-triplets-of-belleville"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
     }
   }
 }
