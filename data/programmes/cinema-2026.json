@@ -3572,7 +3572,9 @@
       "version": "重映",
       "screeningNotes": {
         "12/5-13:00-hz-xflh-qibao-imax": "沙丘1-2马拉松",
-        "12/6-13:00-hz-xflh-qibao-imax": "沙丘1-2马拉松"
+        "12/6-13:00-hz-xflh-qibao-imax": "沙丘1-2马拉松",
+        "12/12-13:30-hz-xflh-qibao-imax": "沙丘1-2马拉松",
+        "12/13-13:30-hz-xflh-qibao-imax": "沙丘1-2马拉松"
       },
       "posterLabel": "IMAX海报",
       "poster": "posters/dune-2021-imax.jpg",
@@ -3691,7 +3693,9 @@
       "screeningNotes": {
         "12/6-19:35-hz-zy-xiguang-imax": "激光IMAX 4K",
         "12/5-15:55-hz-xflh-qibao-imax": "沙丘1-2马拉松",
-        "12/6-16:00-hz-xflh-qibao-imax": "沙丘1-2马拉松"
+        "12/6-16:00-hz-xflh-qibao-imax": "沙丘1-2马拉松",
+        "12/12-16:25-hz-xflh-qibao-imax": "沙丘1-2马拉松",
+        "12/13-16:25-hz-xflh-qibao-imax": "沙丘1-2马拉松"
       },
       "poster": "posters/dune-part-two-main.jpg",
       "stills": [
@@ -10048,6 +10052,38 @@
       "hz-wanda-gongshu",
       "imax",
       "sf3djo5wq"
+    ],
+    [
+      "12/12",
+      "13:30",
+      "dune-2021",
+      "hz-xflh-qibao",
+      "imax",
+      "shcnz4mx4"
+    ],
+    [
+      "12/12",
+      "16:25",
+      "dune-part-two",
+      "hz-xflh-qibao",
+      "imax",
+      "sho521ft9"
+    ],
+    [
+      "12/13",
+      "13:30",
+      "dune-2021",
+      "hz-xflh-qibao",
+      "imax",
+      "s24lz78dr"
+    ],
+    [
+      "12/13",
+      "16:25",
+      "dune-part-two",
+      "hz-xflh-qibao",
+      "imax",
+      "s16cucei2"
     ]
   ]
 }
