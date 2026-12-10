@@ -2417,7 +2417,11 @@ html.lg-reel-on #lg-sheet label.mr-li:has(input[data-lg-f="d"]){display:none}
 html.lg-more .lg-reelbox input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
 /* ButtonGroup（地图缩放组、海报分享组） */
 html.lg-more .lg-btngroup{display:inline-flex}
-html.lg-more .lg-fd-acts{display:inline-flex;margin-top:2px}
+html.lg-more .lg-fd-acts{display:inline-flex;margin-top:14px}
+/* 玻璃按钮组接替 .fd-acts，间距照抄原规则（海报区标题里贴底、桌面与标签隔 22px） */
+html.lg-more .fd-title .lg-fd-acts{margin-top:auto;padding-top:8px}
+html.lg-more .fd-tight .lg-fd-acts{padding-top:5px}
+@media (min-width:768px){html.lg-more .fd-title .lg-fd-acts{margin-top:22px;padding-top:0}}
 html.lg-more .lg-fd-acts button{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4);font-size:var(--t-s)}
 html.lg-more .lg-fd-acts svg{width:15px;height:15px;flex-shrink:0}
 html.lg-more .lg-vm-zbtns button{font-size:15px;font-weight:600;min-width:34px}
