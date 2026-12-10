@@ -10678,6 +10678,809 @@
         "status": "pending",
         "ratios": []
       }
+    },
+    {
+      "id": "hn26-gertrud-1964",
+      "cn": "葛楚",
+      "o": "Gertrud",
+      "en": "Gertrud",
+      "y": 1964,
+      "c": "丹麦",
+      "min": 119,
+      "reg": "eu",
+      "dir": "卡尔·西奥多·德莱叶",
+      "dirO": "Carl Theodor Dreyer",
+      "r": [
+        null,
+        7.3,
+        null,
+        null,
+        null
+      ],
+      "syn": "女歌唱家葛楚离开缺少爱情的婚姻，试图在年轻的作曲家和重逢的旧爱之间寻找自己真正期待的关系。几次相遇让她看清，生活的安稳与理想中的爱情并不总能兼得。",
+      "writers": [
+        "卡尔·西奥多·德莱叶",
+        "雅尔马尔·瑟德贝里（原作）"
+      ],
+      "cast": [
+        "尼娜·彭斯·罗德",
+        "本特·罗斯",
+        "埃贝·罗德",
+        "巴尔·奥维",
+        "阿克塞尔·斯特劳比"
+      ],
+      "genre": [
+        "剧情",
+        "爱情"
+      ],
+      "language": "丹麦语",
+      "honors": [
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·经典回归"
+      ],
+      "section": "延长展映·经典回归",
+      "version": "2K",
+      "highlights": [
+        "漫长而克制的镜头让对话里的停顿具有独立意义。",
+        "德莱叶最后一部长片，以形式的极致简约呈现女性对爱情理想的坚持。"
+      ],
+      "st": "影片改编自雅尔马尔·瑟德贝里1906年的同名剧作。德莱叶以极少的剪切、从容的调度、演员刻意错开的视线，将爱情的观念冲突变成空间和时间的具象体验。",
+      "bio": "卡尔·西奥多·德莱叶（1889–1968）是丹麦电影导演，以《圣女贞德蒙难记》《吸血鬼》《词语》等片探索信仰、人的尊严与电影形式。《葛楚》是他的最后一部电影长片。",
+      "warnings": [
+        "婚姻冲突",
+        "情感疏离"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及婚姻冲突、情感疏离。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "留意坐在同一张沙发上的人物往往并不对视，台词里的亲密和构图里的距离在同时发生。",
+      "links": {
+        "imdb": "tt0058138",
+        "douban": "1420116"
+      },
+      "poster": "https://media.senscritique.com/media/000021311977/0/gertrud.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": [],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-2001-a-space-odyssey",
+      "cn": "2001太空漫游",
+      "o": "2001: A Space Odyssey",
+      "en": "2001: A Space Odyssey",
+      "y": 1968,
+      "c": "英国 / 美国",
+      "min": 149,
+      "reg": "us",
+      "dir": "斯坦利·库布里克",
+      "dirO": "Stanley Kubrick",
+      "r": [
+        null,
+        8.3,
+        null,
+        null,
+        null
+      ],
+      "syn": "从史前人猿发现黑色巨石，到月球上出现神秘人工遗物，再到宇航员鲍曼随飞船前往木星，电影以几个相隔遥远的段落追问人类文明与宇宙的关系。飞船的智能计算机HAL 9000开始违背乘员的指令，旅程转向未知。",
+      "writers": [
+        "斯坦利·库布里克",
+        "阿瑟·克拉克"
+      ],
+      "cast": [
+        "凯尔·杜拉",
+        "加里·洛克伍德",
+        "威廉·西尔维斯特",
+        "道格拉斯·雷恩（配音）"
+      ],
+      "genre": [
+        "科幻",
+        "冒险"
+      ],
+      "language": "英语",
+      "honors": [
+        "获奖｜第41届奥斯卡金像奖 · 最佳视觉效果",
+        "入选｜2018 戛纳电影节 · 戛纳经典",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·经典回归"
+      ],
+      "section": "延长展映·经典回归",
+      "version": "4K",
+      "highlights": [
+        "大银幕上的几何构图、模型特效与无重力调度是本片观影重点。",
+        "HAL与人类之间的关系并不只关乎人工智能，也关乎控制信息的权力。"
+      ],
+      "st": "库布里克与科幻作家阿瑟·克拉克共同构思剧本，采用65毫米摄影及大型模型、精密光学特效等技术，将太空技术想象与抽象哲学并置。古典音乐取代了大量传统对白，让宇宙本身成为叙事的一部分。",
+      "bio": "斯坦利·库布里克（1928–1999）是美国导演、摄影师和编剧，作品包括《奇爱博士》《发条橙》《闪灵》等，以精密构图、技术实验和对权力与人性的冷峻观察著称。",
+      "warnings": [
+        "角色死亡",
+        "幽闭紧张场面"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及角色死亡、幽闭紧张场面。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "注意骨头抛向天空的剪辑如何把漫长人类历史压缩成一瞬，也留意圆形空间、机器的声音和人的静默如何反复出现。",
+      "links": {
+        "imdb": "tt0062622",
+        "douban": "1292226"
+      },
+      "poster": "https://filmartgallery.com/cdn/shop/files/2001-A-Space-Odyssey-Vintage-Movie-Poster-Original_ec4ab6bf.jpg?v=1752722247",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "2.20:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-autumn-sonata-1978",
+      "cn": "秋日奏鸣曲",
+      "o": "Höstsonaten",
+      "en": "Autumn Sonata",
+      "y": 1978,
+      "c": "瑞典 / 西德",
+      "min": 93,
+      "reg": "eu",
+      "dir": "英格玛·伯格曼",
+      "dirO": "Ingmar Bergman",
+      "r": [
+        null,
+        8.1,
+        84,
+        null,
+        null
+      ],
+      "syn": "著名钢琴家夏洛特与多年疏远的女儿伊娃重聚，却发现女儿仍无法释怀长期缺席的母爱。一次琴前交流与一场彻夜的谈话，把多年积压的情感、怨恨、愧疚与责任逐一揭开。",
+      "writers": [
+        "英格玛·伯格曼"
+      ],
+      "cast": [
+        "英格丽·褒曼",
+        "丽芙·乌曼",
+        "莱娜·纽曼",
+        "哈尔瓦尔·比约克"
+      ],
+      "genre": [
+        "剧情",
+        "家庭"
+      ],
+      "language": "瑞典语",
+      "honors": [
+        "获奖｜1979 金球奖 · 最佳外语片",
+        "提名｜第51届奥斯卡金像奖 · 最佳女主角、最佳原创剧本",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·经典回归"
+      ],
+      "section": "延长展映·经典回归",
+      "version": "4K",
+      "highlights": [
+        "母女分别演奏同一首肖邦前奏曲，音乐既是交流也是冲突。",
+        "近景中的脸与沉默，是影片最重要的戏剧空间。"
+      ],
+      "st": "本片是导演英格玛·伯格曼与演员英格丽·褒曼唯一一次合作。斯文·尼克维斯特的温暖色彩、面部特写与近乎室内剧的叙事，共同把两代女性的对抗变成一场关于表演和倾听的电影。",
+      "bio": "英格玛·伯格曼（1918–2007）是瑞典电影与戏剧导演，以《野草莓》《第七封印》《假面》等作品探讨死亡、信仰和亲密关系。",
+      "warnings": [
+        "家庭冲突",
+        "情绪虐待与童年创伤"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及家庭冲突、情绪虐待与童年创伤。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "钢琴段落尤其值得反复看：两人弹奏同一首曲子，却在解释乐曲的过程中暴露出完全不同的情感观。",
+      "links": {
+        "imdb": "tt0077711"
+      },
+      "poster": "https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/50a2acb93dff49ae89f642c9eccee4f8.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.66:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-triplets-of-belleville-2003",
+      "cn": "疯狂约会美丽都",
+      "o": "Les Triplettes de Belleville",
+      "en": "The Triplets of Belleville",
+      "y": 2003,
+      "c": "法国 / 比利时 / 加拿大",
+      "min": 80,
+      "reg": "eu",
+      "dir": "希尔万·肖默",
+      "dirO": "Sylvain Chomet",
+      "r": [
+        null,
+        7.7,
+        94,
+        null,
+        null
+      ],
+      "syn": "苏沙婆婆把孙子培养成自行车手，但孙子在环法比赛途中遭到绑架。婆婆与忠诚的小狗追踪到大洋彼岸的美丽都，在三位曾经风光无限的歌舞明星帮助下展开一场奇妙的营救。",
+      "writers": [
+        "希尔万·肖默"
+      ],
+      "cast": [
+        "米歇尔·罗班",
+        "让-克洛德·东达",
+        "莫妮卡·维加斯（配音）"
+      ],
+      "genre": [
+        "动画",
+        "喜剧"
+      ],
+      "language": "法语（少量对白）",
+      "honors": [
+        "入选｜2003 戛纳电影节 · 非竞赛展映",
+        "提名｜第76届奥斯卡金像奖 · 最佳动画长片、最佳原创歌曲",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·经典回归"
+      ],
+      "section": "延长展映·经典回归",
+      "version": "4K",
+      "highlights": [
+        "近乎无对白的声音设计和爵士节奏构成喜剧的骨架。",
+        "手绘动画将自行车比赛、黑帮片与默片式追逐结合起来。"
+      ],
+      "st": "影片借法国旧式自行车文化、歌舞厅和都市消费社会构成荒诞的世界，音乐与拟音承担了对白的叙事功能。原声音乐由伯努瓦·沙雷斯特创作。",
+      "bio": "希尔万·肖默是法国动画导演与漫画创作者，以富于夸张变形的手绘风格、少对白叙事及对默片喜剧的传承见长。《疯狂约会美丽都》是他的动画长片首作，随后执导《魔术师》。",
+      "warnings": [
+        "绑架",
+        "卡通暴力"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及绑架、卡通暴力。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "留意夸张比例：瘦长自行车手、庞大城市居民与几乎不变的婆婆造型，身体本身构成对社会的速写。",
+      "links": {
+        "imdb": "tt0286244"
+      },
+      "poster": "https://www.mauvais-genres.com/30589-thickbox_default/les-triplettes-de-belleville-affiche-de-film-40x60-cm-2003-michele-caucheteux-sylvain-chomet.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "pending",
+        "ratios": [],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-my-brilliant-career-1979",
+      "cn": "我的璀璨生涯",
+      "o": "My Brilliant Career",
+      "en": "My Brilliant Career",
+      "y": 1979,
+      "c": "澳大利亚",
+      "min": 100,
+      "reg": "as",
+      "dir": "吉莉安·阿姆斯特朗",
+      "dirO": "Gillian Armstrong",
+      "r": [
+        null,
+        7.1,
+        null,
+        null,
+        null
+      ],
+      "syn": "十九世纪末的澳大利亚乡野，年轻女孩西比拉渴望成为作家，不愿被家庭与婚姻预先安排人生。当富有而迷人的土地所有者向她求爱，她必须在通常被视为幸福归宿的爱情与自己想要的自由之间作出选择。",
+      "writers": [
+        "埃莉诺·威特科姆",
+        "迈尔斯·弗兰克林（原著）"
+      ],
+      "cast": [
+        "朱迪·戴维斯",
+        "山姆·尼尔",
+        "温迪·休斯"
+      ],
+      "genre": [
+        "剧情",
+        "爱情"
+      ],
+      "language": "英语",
+      "honors": [
+        "获奖｜1979 澳大利亚电影学院奖 · 最佳影片、最佳导演",
+        "入选｜1979 戛纳电影节 · 主竞赛",
+        "提名｜第53届奥斯卡金像奖 · 最佳服装设计",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "2K",
+      "highlights": [
+        "澳大利亚乡野风景与服装都映照着阶级和性别的限制。",
+        "朱迪·戴维斯与山姆·尼尔的表演使传统浪漫片结构获得新的张力。"
+      ],
+      "st": "影片改编自迈尔斯·弗兰克林的同名小说，在澳大利亚新浪潮时期完成。通过朱迪·戴维斯充满生命力的表演，阿姆斯特朗改写了古典浪漫故事中女性必须以婚姻获得圆满的预设。",
+      "bio": "吉莉安·阿姆斯特朗是澳大利亚电影导演，《我的璀璨生涯》让她获得国际关注。她此后执导《小妇人》《奥斯卡与露辛达》等作品，持续呈现女性的主体性与创作欲望。",
+      "warnings": [
+        "性别歧视",
+        "家庭与婚姻压力"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及性别歧视、家庭与婚姻压力。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "观察女主角既渴望爱情又不愿放弃写作的矛盾，不必把她的选择理解成简单的二择一。",
+      "links": {
+        "imdb": "tt0079596"
+      },
+      "poster": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p37877_p_v11_ad.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-peppermint-candy-1999",
+      "cn": "薄荷糖",
+      "o": "박하사탕",
+      "en": "Peppermint Candy",
+      "y": 1999,
+      "c": "韩国 / 日本",
+      "min": 130,
+      "reg": "as",
+      "dir": "李沧东",
+      "dirO": "Lee Chang-dong",
+      "r": [
+        null,
+        7.6,
+        null,
+        null,
+        null
+      ],
+      "syn": "一名陷入绝境的中年男子在铁路上呼喊着想回到过去。叙事从1999年一步步倒行到1979年，经历他作为商人、警察和军人的生命段落，逐渐揭开个人命运与韩国二十年社会历史之间的联系。",
+      "writers": [
+        "李沧东"
+      ],
+      "cast": [
+        "薛景求",
+        "文素丽",
+        "金汝珍"
+      ],
+      "genre": [
+        "剧情"
+      ],
+      "language": "韩语",
+      "honors": [
+        "入选｜1999 釜山国际电影节 · 开幕影片",
+        "入选｜2000 戛纳电影节 · 导演双周",
+        "获奖｜2000 卡罗维发利国际电影节 · 评审团特别奖",
+        "获奖｜2000 韩国电影大钟奖 · 最佳影片、最佳导演、最佳原创剧本",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "4K",
+      "highlights": [
+        "铁路镜头承担章节转换，像时间逆流的标点。",
+        "把前后章节中的相似动作和相遇放在一起看，会发现个体记忆与社会暴力如何交织。"
+      ],
+      "st": "作为李沧东第二部长片，《薄荷糖》以倒序结构连接光州事件、威权体制及经济转型的创伤。片中重复出现的铁路与薄荷糖使历史的回溯具备身体感和私人记忆的重量。",
+      "bio": "李沧东是韩国小说家、编剧和电影导演，作品包括《绿鱼》《绿洲》《密阳》《诗》《燃烧》，尤擅将个体伦理困境置于社会历史的复杂结构中。",
+      "warnings": [
+        "自杀情节",
+        "警察与军事暴力",
+        "创伤"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及自杀情节、警察与军事暴力、创伤。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "倒叙不是解开悬念的技巧，而是让观众一次又一次重估对人物的道德判断：看见过去并不等于为当下开脱。",
+      "links": {
+        "imdb": "tt0247613"
+      },
+      "poster": "https://vbmspic.video.friday.tw/STILL/77719/77719_8231043_L.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "1999",
+        "festival": "釜山国际电影节",
+        "festivalEn": "Busan International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-the-fall-2006",
+      "cn": "坠入",
+      "o": "The Fall",
+      "en": "The Fall",
+      "y": 2006,
+      "c": "美国 / 印度 / 南非",
+      "min": 119,
+      "reg": "us",
+      "dir": "塔西姆·辛",
+      "dirO": "Tarsem Singh",
+      "r": [
+        null,
+        7.8,
+        null,
+        null,
+        null
+      ],
+      "syn": "默片时代洛杉矶的一所医院里，受伤的特技演员罗伊为小女孩亚历山德拉讲述一个色彩斑斓的冒险故事。女孩的想象与男人的绝望共同改变故事走向，幻想和现实的边界不断松动。",
+      "writers": [
+        "塔西姆·辛",
+        "丹·吉尔罗伊",
+        "尼科·索塔"
+      ],
+      "cast": [
+        "李·佩斯",
+        "凯婷卡·安塔鲁",
+        "贾斯蒂恩·瓦戴尔"
+      ],
+      "genre": [
+        "剧情",
+        "奇幻",
+        "冒险"
+      ],
+      "language": "英语",
+      "honors": [
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "4K",
+      "highlights": [
+        "真实地景和具有雕塑感的服装构建出超现实的奇观。",
+        "两层叙事之间的互相影响使讲故事成为角色的生存方式。"
+      ],
+      "st": "影片大量利用世界各地的真实景观，石冈瑛子的服装与地貌、建筑相互呼应。2024年推出的4K修复版本让这部以想象力与电影造梦为核心的作品重回大银幕；MUBI列出的修复版片长为119分钟。",
+      "bio": "塔西姆·辛是印度裔电影导演，早年执导音乐录影带和广告，长片作品包括《入侵脑细胞》《坠入》《惊天战神》。他以高辨识度的色彩、服装与场景调度著称。",
+      "warnings": [
+        "自杀意念",
+        "伤病",
+        "幻想暴力"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及自杀意念、伤病、幻想暴力。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "关注幻想段落的演员面孔怎样对应医院人物，以及小女孩如何在听故事时主动改写它。",
+      "links": {
+        "imdb": "tt0460791",
+        "douban": "1890572"
+      },
+      "poster": "https://b1.filmpro.ru/c/222219.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-incendies-2010",
+      "cn": "焦土之城",
+      "o": "Incendies",
+      "en": "Incendies",
+      "y": 2010,
+      "c": "加拿大 / 法国",
+      "min": 130,
+      "reg": "us",
+      "dir": "丹尼斯·维伦纽瓦",
+      "dirO": "Denis Villeneuve",
+      "r": [
+        null,
+        8.3,
+        null,
+        null,
+        null
+      ],
+      "syn": "母亲去世后，双胞胎珍妮与西蒙收到遗嘱留下的两封信，要寻找本以为已经死去的父亲和从未听说过的哥哥。循着母亲的经历返回中东，他们逐渐触及战争、宗派冲突与家庭沉默掩盖的历史。",
+      "writers": [
+        "丹尼斯·维伦纽瓦",
+        "瓦吉·穆阿瓦德（原作）"
+      ],
+      "cast": [
+        "卢巴娜·阿兹巴尔",
+        "梅丽莎·德索蒙斯-波林",
+        "马克西姆·高德特",
+        "雷米·吉拉德"
+      ],
+      "genre": [
+        "剧情",
+        "悬疑",
+        "战争"
+      ],
+      "language": "法语 / 阿拉伯语",
+      "honors": [
+        "入选｜2010 威尼斯电影节",
+        "入选｜2010 多伦多国际电影节",
+        "提名｜第83届奥斯卡金像奖 · 最佳外语片",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "4K",
+      "highlights": [
+        "两代人的调查叙事与历史闪回逐渐闭合。",
+        "维伦纽瓦用辽阔外景与压抑封闭空间呈现战争和家庭秘密。"
+      ],
+      "st": "影片取材于瓦吉·穆阿瓦德的舞台剧，以两条时间线逐步拼合母亲的过去与子女的现在。它以虚构的中东冲突为背景，避免将故事简化为单一国家的历史说明。",
+      "bio": "丹尼斯·维伦纽瓦是加拿大电影导演，作品包括《囚徒》《边境杀手》《降临》《银翼杀手2049》和《沙丘》系列，以空间、悬念与伦理困境的精密编织著称。",
+      "warnings": [
+        "战争暴力",
+        "性暴力",
+        "酷刑",
+        "角色死亡"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及战争暴力、性暴力、酷刑、角色死亡。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "避免提前阅读剧透；把注意力放在遗嘱、证言、名字和人物沉默的位置上，它们共同构成寻找真相的过程。",
+      "links": {
+        "imdb": "tt1255953",
+        "douban": "4935242"
+      },
+      "poster": "https://i0.wp.com/thecinemafix.com/wp-content/uploads/2021/03/incendies-poster.jpg?fit=1200%2C905&ssl=1",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-the-raid-2011",
+      "cn": "突袭",
+      "o": "Serbuan maut",
+      "en": "The Raid: Redemption",
+      "y": 2011,
+      "c": "印度尼西亚",
+      "min": 101,
+      "reg": "as",
+      "dir": "加雷斯·埃文斯",
+      "dirO": "Gareth Evans",
+      "r": [
+        null,
+        7.6,
+        null,
+        null,
+        null
+      ],
+      "syn": "一支特警小队潜入由毒枭控制的雅加达公寓楼，在行动暴露后被困在大楼内部。队员必须穿越走廊、楼梯与房间，面对来自四面八方的攻击并试图逃生。",
+      "writers": [
+        "加雷斯·埃文斯"
+      ],
+      "cast": [
+        "伊科·乌艾斯",
+        "乔·塔斯利姆",
+        "唐尼·阿兰西亚",
+        "雅彦·鲁伊安"
+      ],
+      "genre": [
+        "动作",
+        "惊悚",
+        "犯罪"
+      ],
+      "language": "印度尼西亚语",
+      "honors": [
+        "获奖｜2011 多伦多国际电影节 · 午夜疯狂单元观众选择奖",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "4K",
+      "highlights": [
+        "狭窄空间中的长短镜头切换保持动作方向和力度。",
+        "武术编排与公寓楼的平面结构形成一种逐层推进的类型片节奏。"
+      ],
+      "st": "以相对封闭的楼体为整个动作叙事骨架，影片将班卡苏拉的近身格斗与地形、道具、声音设计结合。多伦多午夜疯狂单元的成功使它成为2010年代具有国际影响力的印尼动作电影。",
+      "bio": "加雷斯·埃文斯是威尔士电影导演，在印度尼西亚拍摄《精武战士》《突袭》及其续集，以融合印尼武术班卡苏拉与精密动作调度的类型电影闻名。",
+      "warnings": [
+        "大量近身暴力",
+        "血腥伤害",
+        "枪战"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及大量近身暴力、血腥伤害、枪战。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "观察每场动作戏如何先确立空间，再通过身体的移动和剪辑改变空间的危险程度，而非单纯数打斗的招式。",
+      "links": {
+        "imdb": "tt1899353",
+        "douban": "6771529"
+      },
+      "poster": "https://resizing.flixster.com/t6xg1LTbeE9hoq4UhInzdim_O5U%3D/ems.ZW1zLXByZC1hc3NldHMvbW92aWVzLzY2YTc3ZjJlLWFjNTktNGM4ZS05NjkxLTM4YzEyYWNlYTIxOS53ZWJw",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-inside-llewyn-davis-2013",
+      "cn": "醉乡民谣",
+      "o": "Inside Llewyn Davis",
+      "en": "Inside Llewyn Davis",
+      "y": 2013,
+      "c": "美国 / 法国",
+      "min": 104,
+      "reg": "us",
+      "dir": "乔尔·科恩 / 伊桑·科恩",
+      "dirO": "Joel Coen / Ethan Coen",
+      "r": [
+        null,
+        7.4,
+        92,
+        null,
+        null
+      ],
+      "syn": "1961年纽约寒冬，民谣歌手勒维恩在格林尼治村的咖啡馆里演出、寄宿于朋友家，并带着吉他前往芝加哥寻求机会。贫穷、失落与他自己的性格一次次阻挡着他，日常遭遇逐渐构成一段循环往复的旅途。",
+      "writers": [
+        "乔尔·科恩",
+        "伊桑·科恩"
+      ],
+      "cast": [
+        "奥斯卡·伊萨克",
+        "凯瑞·穆里根",
+        "约翰·古德曼",
+        "加内特·赫德兰",
+        "贾斯汀·汀布莱克"
+      ],
+      "genre": [
+        "剧情",
+        "音乐"
+      ],
+      "language": "英语",
+      "honors": [
+        "获奖｜2013 第66届戛纳电影节 · 评审团大奖",
+        "提名｜第86届奥斯卡金像奖 · 最佳摄影、最佳混音",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·光影G20"
+      ],
+      "section": "延长展映·光影G20",
+      "version": "2K",
+      "highlights": [
+        "民谣演唱的现场感与冷色冬景交织成影片的情绪基调。",
+        "循环结构让成功的故事变成对没有成功之人的凝视。"
+      ],
+      "st": "影片受到格林尼治村民谣歌手戴夫·范·龙克的生平启发，但并非传记电影。布鲁诺·德尔邦内尔的灰蓝色摄影和T·本恩·伯内特参与制作的音乐共同勾勒出一位无名艺术家的生活。",
+      "bio": "乔尔·科恩和伊桑·科恩是美国电影导演、编剧，合作作品包括《冰血暴》《老无所依》《谋杀绿脚趾》等，常以黑色幽默、类型传统和荒诞偶然探讨人在命运中的处境。",
+      "warnings": [
+        "丧亲与悲伤",
+        "粗口",
+        "肢体冲突"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-10",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及丧亲与悲伤、粗口、肢体冲突。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "留意几次完整演唱的歌曲如何直接替代人物的独白；再把电影首尾的演出和街巷遭遇相互对照。",
+      "links": {
+        "imdb": "tt2042568"
+      },
+      "poster": "https://m.media-amazon.com/images/S/pv-target-images/275a8669cad3564604b7521c43b52b402e06d78e77a6acac1c0429e4aa1655d2.jpg",
+      "metadataChecked": "2026-12-10",
+      "ratingChecked": "2026-12-10",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown",
+        "checked": "2026-12-10"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-10"
+      }
     }
   ],
   "shows": [
