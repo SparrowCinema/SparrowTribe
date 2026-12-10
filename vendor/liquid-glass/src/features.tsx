@@ -209,7 +209,9 @@ export function features(K: Kit) {
   }
   rules.push({ sel: SEG.join(','), mount: (seg) => {
     const opts = () => [...seg.children].filter((c) => c.matches(seg.matches('.lang-btn') ? 'b' : 'button')) as HTMLElement[]
-    const sel = () => opts().findIndex((o) => o.matches(SEL_MATCH))
+    // The site's own state (.on / aria-pressed) wins: mark() writes aria-checked on every option, and a
+    // switch that only toggles .on in place (地图「街道 / 手绘」) would otherwise keep a stale aria-checked.
+    const sel = () => { const o = opts(); const i = o.findIndex((x) => x.matches('.on,[aria-pressed="true"]')); return i >= 0 ? i : o.findIndex((x) => x.matches(SEL_MATCH)) }
     if (opts().length < 2 || sel() < 0) return null
     const key = segKey(seg)
     seg.classList.add('lg-seg')
@@ -568,6 +570,24 @@ export function features(K: Kit) {
     labelEl.after(box)
     labelEl.classList.add('lg-replaced')
     const root = createRoot(box)
+    // GlassSearch has no initial-query prop. When the films page comes back with a stored search (#fq
+    // keeps it), type it into the glass box once it renders so the box matches the filtered list.
+    ;(() => {
+      const q = input.value
+      if (!q) return
+      let n = 0
+      const fill = () => {
+        const el = box.querySelector('input')
+        if (!el) {
+          if (n++ < 90) requestAnimationFrame(fill)
+          else { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })) }
+          return
+        }
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, q)
+        el.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      requestAnimationFrame(fill)
+    })()
     const iconSvg = (d: string) => (
       <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="size-4">
         <path d={d} />
