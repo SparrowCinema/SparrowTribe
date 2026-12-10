@@ -233,6 +233,6 @@ setTimeout(function(){show(false);},12000);})();
 <script src="js/glass.js"></script>
 <script src="js/router.js"></script>
 <!-- app-js:end -->
-<script>/* 试验：?lg=1 时底栏改用开源 Liquid Glass UI（MIT）的 WebGL 玻璃，见 vendor/liquid-glass */try{if(/[?&]lg=1/.test(location.search)){var lgs=document.createElement("script");lgs.src="vendor/liquid-glass/lg.js";document.body.appendChild(lgs)}}catch(e){}</script>
+<script>/* 液态玻璃（开源 Liquid Glass UI，MIT，见 vendor/liquid-glass）：默认开启，页面显示后空闲时再加载；?lg=0 关闭，省流量 / 减少动态效果 / 降低透明度时不加载，不支持 WebGL2 时库自己不启用 */try{(function(){var q=location.search,m=function(x){return window.matchMedia&&matchMedia(x).matches},c=navigator.connection;if(/[?&]lg=0/.test(q))return;if(!/[?&]lg=1/.test(q)&&((c&&c.saveData)||m("(prefers-reduced-motion: reduce)")||m("(prefers-reduced-transparency: reduce)")))return;var go=function(){var s=document.createElement("script");s.src="vendor/liquid-glass/lg.js";document.body.appendChild(s)},idle=function(){(window.requestIdleCallback||function(f){setTimeout(f,600)})(go,{timeout:3000})};if(document.readyState==="complete")idle();else addEventListener("load",idle,{once:true})})()}catch(e){}</script>
 
 </body></html>

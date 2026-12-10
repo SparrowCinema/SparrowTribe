@@ -1,5 +1,6 @@
 {
   "exact": {
+    "会折射的液态玻璃": "Liquid glass that refracts",
     "网页端液态玻璃升级": "Liquid glass on the web",
     "网页玻璃控件": "Glass controls on the web",
     "继续显示": "Show more",
@@ -27248,6 +27249,7 @@
     }
   },
   "ui": {
+    "网站底栏、影片页分享按钮、分段切换、整理排片与签到的拖动确认、生成结算的进度按钮、新场次标签和观影日期卷轴换成会真实折射背后页面的液态玻璃（开源 Liquid Glass UI）。页面显示后才加载，不影响打开速度；设备不支持或开了省流量、减少动态效果时保持原样，网址加 ?lg=0 可关闭。": "The website's tab bar, film-page share buttons, segmented switches, the slide-to-confirm for tidying plans and check-in, the progress button for recaps, new-screening badges and the viewing-date reel now use liquid glass that really refracts the page behind it (open-source Liquid Glass UI). It loads after the page appears, so opening stays fast; unsupported devices, or data saver and reduced motion, keep the old look. Add ?lg=0 to the URL to turn it off.",
     "小程序片目支持按页浏览大量影片；搜索、筛选仍覆盖已同步的全部专题，上一页和下一页切换当前列表。": "Browse large film lists page by page in the mini-program. Search and filters still cover all synced programmes; use Previous page and Next page to switch the current list.",
     "列表较长时点上一页、下一页，搜索和筛选覆盖已同步的全部影片。": "For long lists, use Previous page and Next page. Search and filters cover all synced films.",
     "长按识别小程序码，整理你的影展排片": "Long-press the code to plan your festivals",
