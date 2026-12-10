@@ -21,3 +21,6 @@
 第二批（2026-12-10，`src/features.tsx` 末尾）：影片页「加入排片」、趣味图谱「生成」、「生成 AI 观影评语」是酒红玻璃胶囊（GlassLayer tinted），「在排片中查看」「提醒我」是透明玻璃胶囊；「只看我的排片」的圆点换成玻璃勾选框（Checkbox 的 `useGlassCap`）；票根裁切换成玻璃滑块（RangeSlider，值写回原滑杆并触发 input）；AI 观影画像卡片垫一层 GlassCard 光学参数的玻璃。
 
 重新打包时 glass-lens.tsx 有一处本站补丁：`paintOptions` 的 walk 开头跳过 `data-lg-noglass`（底栏各格在透镜上面，透镜不画副本）。克隆库源码后先打上这处补丁再打包。
+
+
+第 4 条（2026-12-10）：个人排片按天卡片 `.pday` 与排片首页「今日我的排片」`.my-today` 做成透明玻璃卡片（`.lg-daycard`，tint 0.5）。卡片靠近屏幕 700px 内才挂玻璃、离远卸掉；每张卡片带 `data-lg-card` 编号并作为 GlassLayer 的 `except`，卡片自己的字不进快照，边缘不出叠影（`#ai-portrait` 同样处理）。导出预览 `.share-paper` 里的不挂。

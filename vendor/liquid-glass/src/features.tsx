@@ -853,9 +853,49 @@ export function features(K: Kit) {
     card.prepend(host)
     card.classList.add('lg-card')
     const root = createRoot(host)
-    root.render(<GlassLayer material="clear" tint={0.85} blur={3} swell={false} pull={false} optics={CARD_OPTICS} />)
+    root.render(<GlassLayer material="clear" tint={0.85} blur={3} swell={false} pull={false} except="#ai-portrait" optics={CARD_OPTICS} />)
     return { el: card, root, off: () => { host.remove(); card.classList.remove('lg-card') } }
   } })
+
+  // 个人排片按天卡片 + 排片首页「今日我的排片」：透明玻璃卡片（第 4 条）。
+  // 一页可能有几十天，玻璃只在卡片靠近屏幕时挂上，离远了卸掉，避免整页重拍快照。
+  const lazyIO = new IntersectionObserver((ents) => {
+    for (const e of ents) (e.target as any).__lgVis?.(e.isIntersecting)
+  }, { rootMargin: '700px 0px' })
+  let cardSeq = 0
+  const dayCard = (card: HTMLElement) => {
+    if (card.closest('.share-paper')) return null
+    if (card.classList.contains('pday') && card.closest('.my-today')) return null
+    card.classList.add('lg-daycard')
+    // 玻璃只折射卡片后面的页面，卡片自己的字不进快照，不然边缘会有叠影。
+    if (!card.dataset.lgCard) card.dataset.lgCard = String(++cardSeq)
+    const except = '[data-lg-card="' + card.dataset.lgCard + '"]'
+    let host: HTMLElement | null = null
+    let root: any = null
+    const on = () => {
+      if (root) return
+      host = document.createElement('span')
+      host.className = 'lg-tw lg-cardhost'
+      host.setAttribute('data-glass-host', '')
+      card.prepend(host)
+      root = createRoot(host)
+      root.render(<GlassLayer material="clear" tint={0.5} blur={3} swell={false} pull={false} except={except} optics={CARD_OPTICS} />)
+    }
+    const offGlass = () => {
+      if (!root) return
+      try { root.unmount() } catch {}
+      host?.remove(); host = null; root = null
+    }
+    ;(card as any).__lgVis = (v: boolean) => (v ? on() : offGlass())
+    lazyIO.observe(card)
+    return {
+      el: card,
+      root: { unmount: () => offGlass() },
+      off: () => { lazyIO.unobserve(card); delete (card as any).__lgVis; card.classList.remove('lg-daycard') },
+    }
+  }
+  rules.push({ sel: '.pday', mount: dayCard })
+  rules.push({ sel: '.my-today', mount: dayCard })
 
   // =========================================================================
   // Mutation scanner (cleans up unmounted grafts and mounts newly rendered ones)
