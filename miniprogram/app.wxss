@@ -73,6 +73,11 @@ input, textarea { color: var(--fg); }
 .home-tip-s{font-size:calc(20 * var(--fr));opacity:.75;line-height:1.35}
 .home-tip-x{flex:none;font-size:calc(34 * var(--r));line-height:1;padding:calc(4 * var(--r)) calc(10 * var(--r));opacity:.6}
 @keyframes homeTipIn{from{opacity:0;transform:translateY(calc(-10 * var(--r)))}to{opacity:1;transform:none}}
+/* 「添加到我的小程序」轻提示（utils/addtip.js，排片首页）：和「主页」提示同款深色气泡，靠右，箭头用 px 对准微信胶囊的「···」；right 由脚本按胶囊位置写入 */
+.add-tip{position:fixed;z-index:999;top:calc(14 * var(--r));right:7px;display:flex;align-items:center;gap:calc(14 * var(--r));max-width:calc(560 * var(--r));padding:calc(16 * var(--r)) calc(14 * var(--r)) calc(16 * var(--r)) calc(20 * var(--r));border-radius:calc(20 * var(--r));background:rgba(28,24,20,.94);color:#fff;box-shadow:0 calc(12 * var(--r)) calc(36 * var(--r)) rgba(0,0,0,.28);animation:homeTipIn .28s ease-out}
+.add-tip-arrow{position:absolute;top:-7px;right:58px;width:14px;height:14px;background:rgba(28,24,20,.94);transform:rotate(45deg);border-radius:3px}
+.add-tip-cap{flex:none;display:flex;align-items:center;justify-content:center;width:calc(58 * var(--r));height:calc(34 * var(--r));border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+.add-tip-dot{width:calc(6 * var(--r));height:calc(6 * var(--r));margin:0 calc(3 * var(--r));border-radius:50%;background:#fff}
 
 /* 加入排片之前的冲突预警（2026-11-30，与网站 .pre-warn 一致） */
 .prewarn{display:block;margin-top:calc(6 * var(--r));font-size:calc(17 * var(--fr));line-height:1.45;font-weight:600}
@@ -95,11 +100,11 @@ page {
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(16 * var(--r)) calc(40 * var(--r)) calc(-14 * var(--r)) var(--glass-shade);
 }
-.home-tip, .home-tip-arrow { background: var(--glass-ink); }
-.home-tip { -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.home-tip, .home-tip-arrow, .add-tip, .add-tip-arrow { background: var(--glass-ink); }
+.home-tip, .add-tip { -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
 /* 箭头不单独模糊，只留露在气泡外的上半个三角，避免和气泡重叠处颜色加深、iOS 上出现重影 */
-.home-tip-arrow { -webkit-clip-path: polygon(0 0, 100% 0, 0 100%); clip-path: polygon(0 0, 100% 0, 0 100%); }
-.home-tip { border: 1px solid var(--glass-ink-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 calc(12 * var(--r)) calc(36 * var(--r)) rgba(0, 0, 0, .28); }
+.home-tip-arrow, .add-tip-arrow { -webkit-clip-path: polygon(0 0, 100% 0, 0 100%); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.home-tip, .add-tip { border: 1px solid var(--glass-ink-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 calc(12 * var(--r)) calc(36 * var(--r)) rgba(0, 0, 0, .28); }
 
 /* ===== 液态玻璃第三批（2026-12-07）：弹层面板、遮罩、分段切换、图上小标签。
    弹层要读字，用更实的「厚玻璃」--glass-thick（浅 88% / 暗 90%），只透出一点模糊的底色；遮罩加一层轻模糊。
@@ -203,7 +208,7 @@ page .pr.far .pr-zoom {
 /* 不支持毛玻璃时（部分安卓 / 旧版微信）：浮在内容上的玻璃改成实底，字照样看得清 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   page .to-top, page .tk-pickbar, page .al-pickbar, page .tk-mh, page .glass-seg { background: var(--surface); }
-  page .undo-bar, page .home-tip, page .home-tip-arrow, page .pp-badge, page .wall-tix { background: rgba(36, 28, 21, .96); }
+  page .undo-bar, page .home-tip, page .home-tip-arrow, page .add-tip, page .add-tip-arrow, page .pp-badge, page .wall-tix { background: rgba(36, 28, 21, .96); }
 }
 /* 系统开了「减少动态效果」（iOS 辅助功能）：透镜直接跳到选中项，不回弹 */
 @media (prefers-reduced-motion: reduce) {

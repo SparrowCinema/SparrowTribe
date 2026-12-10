@@ -31,6 +31,7 @@ require('./check-autograph-trace.js');
 require('./check-ticket-find.js');
 require('./check-ticket-find-mp.js');
 require('./check-tabbar-mp.js');
+require('./check-addtip-mp.js');
 require('./check-glass-web.js');
 require('./check-lg-grafts.js');
 require('./check-poster-ring.js');

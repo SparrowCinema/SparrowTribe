@@ -11,6 +11,7 @@ const TixCheck = require('../../utils/tickets.js');
 const TC = require('../../utils/taste-compare.js');
 const W = require('../../utils/watched.js');
 const Growth = require('../../utils/growth.js');
+const AT = require('../../utils/addtip.js');
 const POST_DISMISS_KEY = 'sk-post-dismiss-v1';
 const t = I.tr;
 // 多选：pf / city / vf 是 'all' 或逗号连接的多个 id（同一筛选内为「或」）
@@ -72,8 +73,11 @@ Page({
     this.off3 = W.onChange(() => this.build());
     this.build();
   },
-  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.stopTick(); },
-  onHide() { this.stopTick(); },
+  onUnload() { this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.stopTick(); AT.visible(this, false); AT.hide(this); },
+  onHide() { this.stopTick(); AT.visible(this, false); AT.hide(this); },
+  // 「添加到我的小程序」轻提示（utils/addtip.js）：点气泡收起这一次，点 × 以后不再出现
+  addTipTap() { AT.hide(this); },
+  addTipClose() { AT.close(this); },
   // 当前时间线：每 30 秒移动一次（跨天时整页重建）
   startTick() { this.stopTick(); this.timer = setInterval(() => this.tick(), 30000); },
   stopTick() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
@@ -88,7 +92,7 @@ Page({
     const p = U.TZ.nowParts(Date.now(), c.tz || U.TZ.DEFAULT_TZ), m = p.min;
     return m >= c.S && m <= c.E ? { top: PAD + Math.round((m - c.S) * c.K), label: U.fmt(m) } : null;
   },
-  onShow() { TB.select(this, 0); Stats.stat('pv', 'schedule'); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } if (j || jp || TB.stale(this)) this.build(); /* 刚建过就不重建，见 utils/tabbar.js 的 stale */ },
+  onShow() { TB.select(this, 0); AT.visible(this, true); AT.show(this); Stats.stat('pv', 'schedule'); app.chrome(); try { require('../../utils/locate.js').locate(app.globalData.data, () => this.build()); } catch (e) { } this.startTick(); const j = app.globalData.jumpDay, jp = app.globalData.jumpProg; if (j) { app.globalData.jumpDay = ''; this.cityManual(); this.setData({ pf: 'all', vf: 'all', city: 'all', venueQuery: '', day: j }); } if (jp) { app.globalData.jumpProg = ''; this.cityManual(); this.setData({ pf: jp, vf: 'all', city: 'all', venueQuery: '', day: '' }); } if (j || jp || TB.stale(this)) this.build(); /* 刚建过就不重建，见 utils/tabbar.js 的 stale */ },
   onPullDownRefresh() { app.loadRemote(); setTimeout(() => { this.build(); wx.stopPullDownRefresh(); }, 600); },
 
   // 排片页城市（2026-12-01 起，与网站一致）：默认显示全部城市，不再自动只看所在城市；定位后所在城市的影院排最前（utils/util.js 的 index）。
