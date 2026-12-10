@@ -8,6 +8,10 @@
     "催泪": "Tearjerker",
     "慢节奏": "Slow-paced",
     "适合带孩子": "Family-friendly",
+    "沉重": "Heavy",
+    "浪漫": "Romantic",
+    "黑色幽默": "Dark comedy",
+    "节奏明快": "Brisk",
     "按口味选片": "Filter by mood",
     "口味标签由 AI 根据影片简介估算，仅供参考；选多个时只显示同时符合的影片": "Mood tags are AI estimates based on each film's synopsis, for reference only. Pick more than one to see films that match all of them.",
     "片单里相似的片": "Similar in the lineup",
@@ -29934,7 +29938,7 @@
     "延长展映·经典回归": "Extended Screenings · Classic Revival",
     "延长展映·光影G20": "Extended Screenings · Cinema G20",
     "海影惊喜": "HIIFF Surprise",
-    "影展专题页的单元选择下方多了一排口味开关：烧脑、轻松、紧张刺激、催泪、慢节奏、适合带孩子。可以多选，只显示同时符合的影片，开关上的数字是选上后还剩几部。影片页新增「片单里相似的片」，在同一个影展片单里按口味找相近的片。口味标签由 AI 根据影片简介估算，仅供参考，影片页「怎么匹配的」写明了打分规则。目前覆盖海南岛、棕榈泉影展和风格万相等在映片单。": "Festival pages now have a row of mood toggles under the section picker: Mind-bending, Easygoing, Gripping, Tearjerker, Slow-paced and Family-friendly. You can pick several to see only films that match all of them, and the number on each toggle shows how many films would remain. Film pages add “Similar in the lineup”, which finds films with similar moods in the same festival lineup. Mood tags are AI estimates based on each film's synopsis, for reference only; “How matching works” on the film page explains the scoring. It covers current lineups such as Hainan Island, Palm Springs and Style Kaleidoscope.",
-    "影展专题页可按烧脑、轻松、紧张刺激、催泪、慢节奏、适合带孩子筛选影片，影片页列出「片单里相似的片」。标签由 AI 根据简介估算，仅供参考，不是官方分类。": "Festival pages can filter films by Mind-bending, Easygoing, Gripping, Tearjerker, Slow-paced and Family-friendly, and film pages list “Similar in the lineup”. The tags are AI estimates based on synopses, for reference only, and are not an official classification."
+    "影展专题页的单元选择下方多了一排口味开关：烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子。可以多选，只显示同时符合的影片，开关上的数字是选上后还剩几部。影片页新增「片单里相似的片」，在同一个影展片单里按口味找相近的片。口味标签由 AI 根据影片简介估算，仅供参考，影片页「怎么匹配的」写明了打分规则。所有专题的影片都已打上标签，开关显示在正在进行和即将开始的专题里。": "Festival pages now have a row of mood toggles under the section picker: Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly. You can pick several to see only films that match all of them, and the number on each toggle shows how many films would remain. Film pages add “Similar in the lineup”, which finds films with similar moods in the same festival lineup. Mood tags are AI estimates based on each film's synopsis, for reference only; “How matching works” on the film page explains the scoring. Every film in every programme is now tagged, and the toggles appear on current and upcoming programmes.",
+    "影展专题页可按烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子筛选影片，影片页列出「片单里相似的片」。标签由 AI 根据简介估算，仅供参考，不是官方分类。": "Festival pages can filter films by Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly, and film pages list “Similar in the lineup”. The tags are AI estimates based on synopses, for reference only, and are not an official classification."
   }
 }

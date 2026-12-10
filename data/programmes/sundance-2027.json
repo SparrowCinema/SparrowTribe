@@ -256,6 +256,10 @@
     "暴力与复仇",
     "虐待与羞辱"
    ],
+   "moods": [
+    "黑色幽默",
+    "紧张刺激"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -541,6 +545,10 @@
     "绑架与谋杀",
     "真实罪案题材"
    ],
+   "moods": [
+    "烧脑",
+    "紧张刺激"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -637,6 +645,10 @@
    "warnings": [
     "直白成人亲密画面",
     "疾病与死亡议题"
+   ],
+   "moods": [
+    "轻松",
+    "催泪"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",

@@ -1,4 +1,5 @@
-/* 口味标签（moods）与「片单里相似的片」检查：shared/moods.js 与小程序副本一致；标签只用固定词表，不重复；
+/* 口味标签（moods）与「片单里相似的片」检查：shared/moods.js 与小程序副本一致；每部影片都必须有 1–3 个标签（活动、合辑、盲盒除外），
+   新增影片不打标签就过不了这项检查；标签只用固定词表，不重复；
    内容提示含暴力、性等字样的影片不能标「适合带孩子」；同一部片在不同专题文件里的标签必须一致；相似影片的打分与筛选规则按 CONTRIBUTING.md「口味标签」。 */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const M = require('../shared/moods.js');
@@ -7,21 +8,26 @@ assert.equal(fs.readFileSync(path.join(root, 'shared/moods.js'), 'utf8'), fs.rea
 
 const cat = read('data/catalog.json'), en = read('data/i18n/en.json'), seen = new Map();
 const NOT_FOR_KIDS = /暴力|血|性|杀|枪|谋|毒|自伤|自杀|死|虐|恐怖|惊悚|战争|爆炸/;
+// 不需要口味标签的条目：活动、拼场放映（screeningParts）、短片合辑（parts）、片名保密的盲盒
+const exempt = f => !!(f.ev || (f.screeningParts || []).length || (f.parts || []).length || /^blind-box-/.test(f.id));
 let tagged = 0;
+const missing = [];
 for (const p of cat.programmes) {
   if (!p.file) continue;
   for (const f of read(p.file).films) {
-    if (f.moods === undefined) continue;
     const label = f.id + ' ' + f.cn;
-    assert(Array.isArray(f.moods) && f.moods.length >= 1 && f.moods.length <= 3, label + ' moods must be a list of 1–3 tags (leave the field out when unsure)');
+    if (f.moods === undefined) { if (!exempt(f) && !missing.includes(label)) missing.push(label); continue; }
+    assert(Array.isArray(f.moods) && f.moods.length >= 1 && f.moods.length <= 3, label + ' moods must be a list of 1–3 tags');
     assert(f.moods.every(t => M.TAGS.includes(t)), label + ' moods may only use ' + M.TAGS.join(' / ') + ' (got ' + f.moods.join(',') + ')');
     assert.equal(new Set(f.moods).size, f.moods.length, label + ' has a repeated mood');
-    assert(!f.ev && !(f.screeningParts || []).length, label + ': composite screenings and events take no moods');
+    for (const [x, y] of [['轻松', '沉重'], ['慢节奏', '节奏明快']]) assert(!(f.moods.includes(x) && f.moods.includes(y)), label + ' cannot be both ' + x + ' and ' + y);
+    assert(!f.ev && !(f.screeningParts || []).length && !/^blind-box-/.test(f.id), label + ': events, composite screenings and blind boxes take no moods');
     if (f.moods.includes('适合带孩子')) assert(!(f.warnings || []).some(w => NOT_FOR_KIDS.test(w)), label + ' is marked 适合带孩子 but its content notes mention ' + (f.warnings || []).join('、'));
     if (seen.has(f.id)) assert.deepStrictEqual(f.moods, seen.get(f.id), label + ' moods differ between programmes');
     else { seen.set(f.id, f.moods); tagged++; }
   }
 }
+assert(!missing.length, missing.length + ' film(s) have no mood tags. Every film needs 1–3 tags from ' + M.TAGS.join(' / ') + ' (see CONTRIBUTING.md「口味标签」):\n  ' + missing.join('\n  '));
 for (const t of M.TAGS) assert(en.exact[t] || en.ui[t], 'English name missing for mood ' + t);
 
 // 筛选：交集、计数、0 部的开关不可点
