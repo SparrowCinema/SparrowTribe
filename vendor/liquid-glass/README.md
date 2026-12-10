@@ -1,7 +1,11 @@
-# Liquid Glass UI 试验（不上线）
+# Liquid Glass UI 试验（只在 ?lg=1 时加载）
 
-`tabbar.js` 是开源 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，版权见同目录 LICENSE）的 `GlassLayer`（底栏胶囊，clear 玻璃）与 `GlassLens`（滑动透镜）连同 React 19 用 esbuild 打成的单文件（约 330KB，gzip 约 110KB）。源码未修改，只加了一段把它接到现有 `.tabbar .in` 的胶水代码。
+`lg.js` 是开源 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，版权见同目录 LICENSE）的组件连同 React 19、UI SDK 和组件用到的 Tailwind 样式打成的单文件（约 580KB，gzip 约 190KB）。库的源码未修改；`src/` 是接到网站上的胶水代码。
 
 只有网址带 `?lg=1` 才加载；平时页面不受影响。原理：库把玻璃后面的页面 DOM 重新画进画布（`dom-snapshot.ts`），再用 WebGL2 折射。
 
-`tabbar.src.tsx` 是胶水代码源文件（esbuild 打包：`--bundle --minify --format=iife --jsx=automatic`，需 react@19、react-dom@19 和库源码）。透镜画布（z-index 30）滑动时会盖住图标并画静态副本，所以图标原有的切换动效（`tab-anim` / `tab-nudge`）会等透镜落定（`data-glass-moving` 消失）后再播放。
+嫁接位置（`src/lg.tsx` 底栏，`src/features.tsx` 其余）：底栏胶囊与透镜；影片页「分享影片 / 分享海报」；「时间轴 / 清单」、中 / EN、外观三处分段切换的透镜（网站重绘时记住上一项，从旧位置滑过去）；现场签到与整理排片「直接删除这个范围的全部」改成拖动确认；「生成结算长图」与海报墙导出改成带进度的按钮；「新」「新场次」流光标签；观影日记弹层的日期卷轴（今天 / 昨天 / 上周末）。被替换的原按钮只是隐藏，嫁接件最后都是点原按钮或写原输入框，网站逻辑不变。
+
+透镜画布（z-index 30）滑动时会盖住底栏图标并画静态副本，所以图标切换动效（`tab-anim` / `tab-nudge`）等透镜落定后再播放。
+
+重新打包：库源码 + `npm i react@19 react-dom@19 @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13 tailwindcss@4 @tailwindcss/cli@4 esbuild`；`npx @tailwindcss/cli -i src/tailwind.in.css -o out.css`，`python3 src/wrap.py`（把工具类包进 `@scope (.lg-tw)`，不碰网站其他元素），esbuild 压缩后以文本导入；`esbuild src/lg.tsx --bundle --minify --format=iife --jsx=automatic --loader:.css=text`。

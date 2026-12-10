@@ -4,6 +4,13 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { GlassLens } from '../../lg/src/src/components/liquid-glass/glass-lens'
 import { GlassLayer } from '../../lg/src/src/components/liquid-glass/glass-layer'
 import { getGlassEngine } from '../../lg/src/src/components/liquid-glass/engine'
+import { GlassSlideToConfirm } from '../../lg/src/src/components/liquid-glass/glass-slide-to-confirm'
+import { GlassActionButton } from '../../lg/src/src/components/liquid-glass/glass-action-button'
+import { GlassBadge } from '../../lg/src/src/components/liquid-glass/glass-badge'
+import { GlassDateReel } from '../../lg/src/src/components/liquid-glass/glass-date-reel'
+import { createDateInputController } from '@ui-sdk/react/date-input'
+import twCss from '../css/lg.min.css'
+import { features } from './features'
 
 const bar = document.querySelector('.tabbar .in') as HTMLElement | null
 const tabs = () => [...(bar?.querySelectorAll<HTMLElement>('.tab') ?? [])]
@@ -82,3 +89,5 @@ if (bar && getGlassEngine()) {
     </>,
   )
 }
+
+if (getGlassEngine()) features({ GlassLayer, GlassLens, GlassSlideToConfirm, GlassActionButton, GlassBadge, GlassDateReel, createDateInputController, Mover, css: twCss })

@@ -2354,3 +2354,22 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.7);z-index:-1;pointer-events:none}
 .tabbar .in.lg-on[data-glass-moving] .lg-hl{opacity:0}
 html.lg-on,html.lg-on body{height:auto;min-height:100%} /* 截图库按 body 的盒子裁剪，body 固定为一屏高时滚动后的内容会被漏掉 */
+/* ?lg=1 试验第二批（vendor/liquid-glass/src/features.tsx）：只在 html.lg-more 时生效 */
+html.lg-more .lg-replaced{display:none!important}
+html.lg-more .lg-glass-btn{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html.lg-more .lg-btnhost{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
+html.lg-more .lg-seg::before{display:none!important}
+html.lg-more .lg-seg{position:relative;isolation:isolate}
+html.lg-more .lg-segopt{position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
+html.lg-more .lg-seghl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(43,33,23,.14);z-index:-1;pointer-events:none}
+html.lg-more .lg-seg[data-glass-moving] .lg-seghl{opacity:0}
+@media (prefers-color-scheme:dark){html.lg-more:not([data-theme="light"]) .lg-seghl{background:rgba(255,255,255,.16)}}
+html.lg-more[data-theme="dark"] .lg-seghl{background:rgba(255,255,255,.16)}
+html.lg-more .lg-slide,html.lg-more .lg-action{margin:8px 0}
+html.lg-more .lg-badge{display:inline-flex;vertical-align:middle;margin-left:4px}
+html.lg-more .lg-reelbox{padding:6px 16px 2px}
+html.lg-more .lg-reel{display:flex;flex-direction:column;align-items:center;gap:8px}
+html.lg-more .lg-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+html.lg-more .lg-chip{padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:var(--t-s)}
+html.lg-reel-on #lg-sheet label.mr-li:has(input[data-lg-f="d"]){display:none}
+html.lg-more .lg-reelbox input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
