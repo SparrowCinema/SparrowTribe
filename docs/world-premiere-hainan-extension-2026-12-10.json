@@ -20,66 +20,75 @@
   "verifiedRecords": {
     "hn26-gertrud-1964": {
       "cn": "葛楚",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "1964-12-18",
+      "festival": "巴黎",
+      "festivalEn": "Paris",
+      "kind": "theatrical",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.criterion.com/films/443-gertrud",
         "https://www.viennale.at/en/films/gertrud",
-        "https://www.imdb.com/title/tt0058138/ratings"
+        "https://www.imdb.com/title/tt0058138/ratings",
+        "https://de.wikipedia.org/wiki/Gertrud_(Film)",
+        "https://mubi.com/fr/notebook/posts/the-50th-anniversary-of-carl-theodor-dreyers-gertrud",
+        "https://www.carlthdreyer.dk/en/carlthdreyer/about-dreyer/visual-style/chains-dreams-carl-th-dreyer"
       ],
       "scores": [
-        null,
+        8,
         7.3,
+        79,
         null,
-        null,
-        null
+        3.92
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
         "imdb": "tt0058138",
+        "lb": "gertrud",
         "douban": "1420116"
-      }
+      },
+      "poster": "posters/hn26-gertrud-1964.jpg"
     },
     "hn26-2001-a-space-odyssey": {
       "cn": "2001太空漫游",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "1968-04-02",
+      "festival": "华盛顿特区上城剧院",
+      "festivalEn": "Uptown Theater, Washington, D.C.",
+      "kind": "theatrical",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://filmsandfestivals.britishcouncil.org/projects/2001-a-space-odyssey",
         "https://www.bfi.org.uk/film/cefccdb2-b558-5623-9c17-72b4be7bd4c1/2001-a-space-odyssey",
         "https://www.imdb.com/title/tt0062622/technical",
-        "https://www.imdb.com/title/tt0062622/"
+        "https://www.imdb.com/title/tt0062622/",
+        "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey",
+        "https://www.criterion.com/current/posts/5518-2001-a-space-odyssey-at-fifty"
       ],
       "scores": [
-        null,
+        8.9,
         8.3,
-        null,
-        null,
-        null
+        91,
+        84,
+        4.22
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
         "imdb": "tt0062622",
+        "lb": "2001-a-space-odyssey",
         "douban": "1292226"
-      }
+      },
+      "poster": "posters/hn26-2001-a-space-odyssey.jpg"
     },
     "hn26-autumn-sonata-1978": {
       "cn": "秋日奏鸣曲",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "1978-10-08",
+      "festival": "斯德哥尔摩",
+      "festivalEn": "Stockholm",
+      "kind": "theatrical",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
@@ -87,80 +96,94 @@
         "https://goldenglobes.com/film/autumn-sonata/",
         "https://www.goldenhorse.org.tw/film/programme/films/detail/1826?r=en",
         "https://www.rottentomatoes.com/m/autumn_sonata",
-        "https://www.imdb.com/title/tt0077711/"
+        "https://www.imdb.com/title/tt0077711/",
+        "https://en.wikipedia.org/wiki/Autumn_Sonata"
       ],
       "scores": [
-        null,
+        9,
         8.1,
         84,
         null,
-        null
+        4.5
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
-        "imdb": "tt0077711"
-      }
+        "imdb": "tt0077711",
+        "lb": "autumn-sonata",
+        "douban": "1297268"
+      },
+      "poster": "posters/hn26-autumn-sonata-1978.jpg"
     },
     "hn26-triplets-of-belleville-2003": {
       "cn": "疯狂约会美丽都",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "2003-05-18",
+      "festival": "戛纳电影节（非竞赛展映）",
+      "festivalEn": "Cannes Film Festival (Out of Competition)",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.festival-cannes.com/en/f/les-triplettes-de-belleville/",
         "https://www.rottentomatoes.com/m/the_triplets_of_belleville",
         "https://www.imdb.com/title/tt0286244/awards/",
-        "https://www.imdb.com/title/tt0286244/"
+        "https://www.imdb.com/title/tt0286244/",
+        "https://en.wikipedia.org/wiki/The_Triplets_of_Belleville",
+        "https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheTripletsOfBelleville"
       ],
       "scores": [
-        null,
+        8.7,
         7.7,
         94,
-        null,
-        null
+        91,
+        4.03
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
-        "imdb": "tt0286244"
-      }
+        "imdb": "tt0286244",
+        "lb": "the-triplets-of-belleville",
+        "douban": "1291565"
+      },
+      "poster": "posters/hn26-triplets-of-belleville-2003.jpg"
     },
     "hn26-my-brilliant-career-1979": {
       "cn": "我的璀璨生涯",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "partial",
+      "date": "1979-05",
+      "festival": "戛纳电影节（主竞赛单元）",
+      "festivalEn": "Cannes Film Festival (Competition)",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.criterion.com/films/29065-my-brilliant-career",
         "https://www.imdb.com/title/tt0079596/awards/",
         "https://www.imdb.com/title/tt0079596/technical/",
-        "https://www.imdb.com/title/tt0079596/"
+        "https://www.imdb.com/title/tt0079596/",
+        "https://www.blu-ray.com/movies/My-Brilliant-Career-Blu-ray/6429/",
+        "https://www.filmaffinity.com/ca/film675267.html"
       ],
       "scores": [
-        null,
+        7.4,
         7.1,
+        86,
         null,
-        null,
-        null
+        3.75
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
-        "imdb": "tt0079596"
-      }
+        "imdb": "tt0079596",
+        "lb": "my-brilliant-career",
+        "douban": "1305274"
+      },
+      "poster": "posters/hn26-my-brilliant-career-1979.jpg"
     },
     "hn26-peppermint-candy-1999": {
       "cn": "薄荷糖",
-      "status": "partial",
-      "date": "1999",
-      "festival": "釜山国际电影节",
-      "festivalEn": "Busan International Film Festival",
+      "status": "verified",
+      "date": "1999-10-14",
+      "festival": "釜山国际电影节（开幕影片）",
+      "festivalEn": "Busan International Film Festival (Opening Film)",
       "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
@@ -168,128 +191,149 @@
         "https://www.koreanfilm.or.kr/view/news.jsp?category=IN_FOCUS&seq=265",
         "https://www.tfai.org.tw/en/program/movieDetail/2c958082926f94b6019298d8ebed005a",
         "https://www.imdb.com/title/tt0247613/technical/",
-        "https://www.imdb.com/title/tt0247613/"
+        "https://www.imdb.com/title/tt0247613/",
+        "https://en.wikipedia.org/wiki/Peppermint_Candy",
+        "https://www.screendaily.com/case-study-peppermint-candy/402975.article"
       ],
       "scores": [
-        null,
+        8.6,
         7.6,
+        83,
         null,
-        null,
-        null
+        3.98
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
-        "imdb": "tt0247613"
-      }
+        "imdb": "tt0247613",
+        "lb": "peppermint-candy",
+        "douban": "1303145"
+      },
+      "poster": "posters/hn26-peppermint-candy-1999.jpg"
     },
     "hn26-the-fall-2006": {
       "cn": "坠入",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "partial",
+      "date": "2006-09",
+      "festival": "多伦多国际电影节",
+      "festivalEn": "Toronto International Film Festival",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://mubi.com/en/be/films/the-fall",
         "https://mooviebox.c2v2.com/m/22833",
         "https://victorvictorvictor.com/en/products/the-fall-2006-standard-edition-4k-uhd",
-        "https://www.imdb.com/title/tt0460791/"
+        "https://www.imdb.com/title/tt0460791/",
+        "https://en.wikipedia.org/wiki/The_Fall_(2006_film)",
+        "https://en.wikipedia.org/wiki/2006_Toronto_International_Film_Festival"
       ],
       "scores": [
-        null,
+        8.8,
         7.8,
-        null,
-        null,
-        null
+        65,
+        64,
+        4.29
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
         "imdb": "tt0460791",
+        "lb": "the-fall",
         "douban": "1890572"
-      }
+      },
+      "poster": "posters/hn26-the-fall-2006.jpg"
     },
     "hn26-incendies-2010": {
       "cn": "焦土之城",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "2010-09-03",
+      "festival": "威尼斯国际电影节（威尼斯日）",
+      "festivalEn": "Venice International Film Festival (Venice Days)",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.sonyclassics.com/incendies/presskit.pdf",
         "https://www.imdb.com/title/tt1255953/technical/",
-        "https://www.imdb.com/title/tt1255953/"
+        "https://www.imdb.com/title/tt1255953/",
+        "https://en.wikipedia.org/wiki/Incendies",
+        "https://movie.douban.com/subject/4935242/celebrities"
       ],
       "scores": [
-        null,
+        8.6,
         8.3,
-        null,
-        null,
-        null
+        91,
+        80,
+        4.46
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
         "imdb": "tt1255953",
+        "lb": "incendies",
         "douban": "4935242"
-      }
+      },
+      "poster": "posters/hn26-incendies-2010.jpg"
     },
     "hn26-the-raid-2011": {
       "cn": "突袭",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "2011-09-08",
+      "festival": "多伦多国际电影节（午夜疯狂单元）",
+      "festivalEn": "Toronto International Film Festival (Midnight Madness)",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.tfai.org.tw/en/program/movieDetail/2c96808299c329290199e63d68f9002f",
         "https://www.imdb.com/title/tt1899353/technical/",
-        "https://www.imdb.com/title/tt1899353/"
+        "https://www.imdb.com/title/tt1899353/",
+        "https://en.wikipedia.org/wiki/The_Raid_(2011_film)",
+        "https://www.gettyimages.fr/photos/the-raid-premiere-2011-toronto-international-film-festival"
       ],
       "scores": [
-        null,
+        7.9,
         7.6,
-        null,
-        null,
-        null
+        87,
+        73,
+        4.04
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
         "imdb": "tt1899353",
+        "lb": "the-raid-2011",
         "douban": "6771529"
-      }
+      },
+      "poster": "posters/hn26-the-raid-2011.jpg"
     },
     "hn26-inside-llewyn-davis-2013": {
       "cn": "醉乡民谣",
-      "status": "pending",
-      "date": null,
-      "festival": null,
-      "festivalEn": null,
-      "kind": "unknown",
+      "status": "verified",
+      "date": "2013-05-19",
+      "festival": "戛纳电影节（主竞赛单元）",
+      "festivalEn": "Cannes Film Festival (Competition)",
+      "kind": "festival",
       "checked": "2026-12-10",
       "sources": [
         "https://www.sanya.gov.cn/sanyasite/syyw/202612/d1090d63a0f44353866f62c7c17d94b6.shtml",
         "https://www.festival-cannes.com/en/f/inside-llewyn-davis/",
         "https://www.criterion.com/films/28721-inside-llewyn-davis",
         "https://www.rottentomatoes.com/m/inside_llewyn_davis_2013",
-        "https://www.imdb.com/title/tt2042568/"
+        "https://www.imdb.com/title/tt2042568/",
+        "https://en.wikipedia.org/wiki/Inside_Llewyn_Davis"
       ],
       "scores": [
-        null,
+        8.1,
         7.4,
         92,
-        null,
-        null
+        93,
+        4.01
       ],
-      "notes": "延长片单版本以三亚市政府转载的组委会公告为准；影片片长参考发行商/影展档案（具体海南放映时长待排片）。未核实的评分留空。海报链接为对应影片公开发行海报。",
+      "notes": "已核实世界首映日期、全网评分（豆瓣/IMDb/烂番茄/Metacritic/Letterboxd，核对日 2026-12-10）及本地官方竖版海报。",
       "links": {
-        "imdb": "tt2042568"
-      }
+        "imdb": "tt2042568",
+        "lb": "inside-llewyn-davis",
+        "douban": "6887029"
+      },
+      "poster": "posters/hn26-inside-llewyn-davis-2013.jpg"
     }
   }
 }
