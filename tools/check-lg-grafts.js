@@ -15,11 +15,12 @@ for(const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
 
 // 2. 分段切换：网站自己的选中状态（.on / aria-pressed）优先，嫁接写进去的 aria-checked 只作兜底
 //    （地图「街道 / 手绘」只在原地切换 .on，曾因旧的 aria-checked 让高亮卡在「街道」）。
-assert.ok(lg.includes(`findIndex(Ie=>Ie.matches('.on,[aria-pressed="true"]'))`),'lg.js: segmented lens prefers .on / aria-pressed');
+assert.ok(/findIndex\(([\w$]+)=>\1\.matches\('\.on,\[aria-pressed="true"\]'\)\)/.test(lg),'lg.js: segmented lens prefers .on / aria-pressed');
 assert.ok(src.includes(`x.matches('.on,[aria-pressed="true"]')`),'features.tsx: segmented lens prefers .on / aria-pressed');
 
 // 3. 片目搜索：返回片目时把保存的搜索词写进玻璃搜索框，和下方已筛选的列表一致。
-assert.ok(/O=\(0,ur\.createRoot\)\(z\);\(\(\)=>\{let oe=S\.value;if\(!oe\)return;/.test(lg),'lg.js: films search box restores stored query');
+/* 压缩变量名随每次打包变化，只认结构 */
+assert.ok(/[\w$]+=\(0,[\w$]+\.createRoot\)\([\w$]+\);\(\(\)=>\{let ([\w$]+)=[\w$]+\.value;if\(!\1\)return;/.test(lg),'lg.js: films search box restores stored query');
 assert.ok(src.includes("GlassSearch has no initial-query prop"),'features.tsx: films search box restores stored query');
 
 // 4. 片目玻璃搜索框的画布左右伸出约 44px：不裁掉会把页面撑宽，手机浏览器缩小页面，底栏被挤到屏幕外。

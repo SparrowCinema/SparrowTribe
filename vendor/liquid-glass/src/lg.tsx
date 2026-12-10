@@ -18,6 +18,8 @@ import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionT
 import { GlassInput } from '../../lg/src/src/components/liquid-glass/glass-input'
 import { sweepPage, sweepFrom, SWEEP_CSS } from '../../lg/src/src/components/liquid-glass/glass-sweep'
 import { createDateInputController } from '@ui-sdk/react/date-input'
+import { RangeSlider } from '../../lg/src/src/components/liquid-glass/controls/RangeSlider'
+import { useGlassCap } from '../../lg/src/src/components/liquid-glass/controls/Checkbox'
 import twCss from '../css/lg.min.css'
 import { features } from './features'
 
@@ -166,6 +168,8 @@ if (getGlassEngine()) {
     createDateInputController,
     Mover,
     bumpGlass,
+    RangeSlider,
+    useGlassCap,
     css: twCss,
   })
 }
