@@ -142,30 +142,83 @@ function noteRowHTML(f){
   const badges=n&&!n.locked?[n.tb?ppV('票根背面','Ticket back'):'',n.rc?ppV('年度总结','Recap'):''].filter(Boolean).map(x=>'<em class="nt-tag">'+esc(x)+'</em>').join(''):'';
   return '<button type="button" class="ts-row nt-row" data-note-open="'+esc(f.id)+'" aria-haspopup="dialog"><span class="ts-row-k">'+ppV('私密笔记','Private note')+'</span><span class="nt-val">'+val+badges+'</span><span class="ts-go" aria-hidden="true">›</span></button>';
 }
-let noteOpenId='';
-function noteClose(now){const w=document.getElementById('note-sheet');noteOpenId='';if(!document.getElementById('ts-sheet')&&!document.getElementById('lg-sheet')&&!document.getElementById('st-sheet'))document.documentElement.classList.remove('ts-lock');if(!w)return;if(now||matchMedia('(prefers-reduced-motion: reduce)').matches){w.remove();return;}w.classList.add('out');setTimeout(()=>w.remove(),180);}
+let noteOpenId='',noteVvOff=null;
+function noteClose(now){
+  const w=document.getElementById('note-sheet');noteOpenId='';
+  if(noteVvOff){noteVvOff();noteVvOff=null;}
+  if(!document.getElementById('ts-sheet')&&!document.getElementById('lg-sheet')&&!document.getElementById('st-sheet'))document.documentElement.classList.remove('ts-lock');
+  if(!w)return;
+  if(now||matchMedia('(prefers-reduced-motion: reduce)').matches){w.remove();return;}
+  w.classList.add('out');setTimeout(()=>w.remove(),180);
+}
+function noteSyncViewport(w){
+  const vv=window.visualViewport;
+  if(!vv)return;
+  const top=Math.max(0,Math.round(vv.offsetTop));
+  const h=Math.max(240,Math.round(vv.height));
+  w.style.setProperty('--nt-vv-top',top+'px');
+  w.style.setProperty('--nt-vv-h',h+'px');
+  const kb=(window.innerHeight-vv.height)>110;
+  w.classList.toggle('nt-kb',kb);
+}
 function noteOpen(id){
   const f=F[id]; if(!f||typeof privateNoteOf!=='function')return;
   const n=privateNoteOf(id);
   if(n&&n.locked){toast(tr('笔记已加密，请先在「我的 → 云端同步」输入口令解锁'));return;}
   noteClose(true); noteOpenId=id;
   const hasPass=typeof notePass==='function'&&!!notePass();
-  const kicker=hasPass?ppV('端到端加密同步 · 云端仅存密文','E2E encrypted sync'):ppV('纯本机私密 · 绝不上传云端','Local-only · never uploaded');
+  const title=LANG==='en'&&f.en?f.en:f.cn;
+  const priv=hasPass?ppV('端到端加密 · 仅你可见','E2E encrypted · private'):ppV('纯本机私密 · 绝不上传云端','Local-only · never uploaded');
+  const text=n?n.text:'';
   document.body.insertAdjacentHTML('beforeend',
-    '<div class="ts-wrap" id="note-sheet"><div class="ts-backdrop" data-note="close"></div><section class="ts-sheet nt-sheet" role="dialog" aria-modal="true" aria-labelledby="nt-title"><span class="ts-grab" aria-hidden="true"></span>'+
-    '<header class="ts-head"><div><small>PRIVATE NOTE · '+esc(f.cn)+'</small><h3 id="nt-title">'+ppV('私密观影笔记','Private Film Note')+'</h3></div><button type="button" class="ts-x" data-note="close" aria-label="'+ppV('关闭','Close')+'">×</button></header>'+
-    '<div class="ts-body nt-body"><p class="nt-scope">'+esc(kicker)+'</p><textarea id="nt-input" class="nt-area" rows="5" maxlength="1000" placeholder="'+esc(ppV('记录那一刻银幕上的光影、情绪、邻座或散场后的路…','Jot down a thought, a scene, or how you felt leaving the theatre…'))+'">'+esc(n?n.text:'')+'</textarea>'+
-    '<div class="nt-opts"><label class="nt-chk"><input type="checkbox" id="nt-tb"'+(n&&n.tb?' checked':'')+'><span><b>'+ppV('印在典藏票根背面','Print on ticket back')+'</b><small>'+ppV('默认关闭；开启后将节选印在本片典藏票根背面','Off by default · prints a short quote on the back of this ticket')+'</small></span></label>'+
-    '<label class="nt-chk"><input type="checkbox" id="nt-rc"'+(n&&n.rc?' checked':'')+'><span><b>'+ppV('收进年度观影总结','Include in annual recap')+'</b><small>'+ppV('默认关闭；开启后可在生成观影结算长图时附带','Off by default · available as an opt-in when generating your recap')+'</small></span></label></div></div>'+
-    '<footer class="ts-foot">'+(n?'<button type="button" class="text-button dy-del" data-note="del">'+ppV('删除笔记','Delete')+'</button>':'<span></span>')+'<button type="button" class="primary-button" data-note="save">'+ppV('保存笔记','Save note')+'</button></footer></section></div>');
+    '<div class="ts-wrap nt-wrap" id="note-sheet"><div class="ts-backdrop" data-note="close"></div><section class="ts-sheet nt-sheet" role="dialog" aria-modal="true" aria-labelledby="nt-title"><span class="ts-grab" aria-hidden="true"></span>'+
+    '<header class="nt-head">'+
+      '<button type="button" class="nt-hbtn nt-cancel" data-note="close">'+ppV('取消','Cancel')+'</button>'+
+      '<div class="nt-head-mid"><h3 id="nt-title">'+esc(title)+'</h3><span class="nt-privacy" title="'+esc(priv)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'+esc(priv)+'</span></div>'+
+      '<button type="button" class="nt-hbtn nt-save" data-note="save">'+ppV('保存','Save')+'</button>'+
+    '</header>'+
+    '<div class="nt-body">'+
+      '<div class="nt-editor-box"><textarea id="nt-input" class="nt-area" maxlength="1000" placeholder="'+esc(ppV('记录那一刻银幕上的光影、情绪、邻座或散场后的路…','Jot down a thought, a scene, or how you felt leaving the theatre…'))+'">'+esc(text)+'</textarea>'+
+      '<div class="nt-meta-bar"><span class="nt-count" id="nt-count">'+text.length+' / 1000</span><div class="nt-meta-acts">'+
+        '<button type="button" class="nt-kb-done" data-note="blur">'+ppV('收起键盘','Done')+'</button>'+
+        (n?'<button type="button" class="nt-del" data-note="del">'+ppV('删除笔记','Delete')+'</button>':'')+
+      '</div></div></div>'+
+      '<div class="nt-opts" role="group" aria-label="'+esc(ppV('笔记用途','Note options'))+'">'+
+        '<label class="nt-chk"><input type="checkbox" id="nt-tb"'+(n&&n.tb?' checked':'')+'><span><b>'+ppV('印在典藏票根背面','Print on ticket back')+'</b><small>'+ppV('节选印在本片票根背面','Short quote on ticket back')+'</small></span></label>'+
+        '<label class="nt-chk"><input type="checkbox" id="nt-rc"'+(n&&n.rc?' checked':'')+'><span><b>'+ppV('收进年度观影总结','Include in annual recap')+'</b><small>'+ppV('生成观影结算长图时可选附带','Optional quote in recap poster')+'</small></span></label>'+
+      '</div>'+
+    '</div>'+
+    '</section></div>');
   document.documentElement.classList.add('ts-lock');
-  document.getElementById('nt-input')?.focus({preventScroll:true});
+  const w=document.getElementById('note-sheet');
+  const ta=document.getElementById('nt-input');
+  const cnt=document.getElementById('nt-count');
+  if(ta&&cnt){
+    const upd=()=>{cnt.textContent=ta.value.length+' / 1000';cnt.classList.toggle('near',ta.value.length>=900);};
+    ta.addEventListener('input',upd);
+    ta.addEventListener('focus',()=>{if(w){noteSyncViewport(w);setTimeout(()=>noteSyncViewport(w),180);setTimeout(()=>noteSyncViewport(w),420);}});
+    ta.addEventListener('blur',()=>{if(w)setTimeout(()=>noteSyncViewport(w),80);});
+  }
+  if(w&&window.visualViewport){
+    const vv=window.visualViewport;
+    const onVv=()=>noteSyncViewport(w);
+    vv.addEventListener('resize',onVv);
+    vv.addEventListener('scroll',onVv);
+    window.addEventListener('resize',onVv);
+    noteVvOff=()=>{vv.removeEventListener('resize',onVv);vv.removeEventListener('scroll',onVv);window.removeEventListener('resize',onVv);};
+    noteSyncViewport(w);
+  }
+  if(ta&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+    ta.focus({preventScroll:true});
+    ta.setSelectionRange(ta.value.length,ta.value.length);
+  }
 }
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-note-open]'); if(o){noteOpen(o.dataset.noteOpen);return;}
   const b=e.target.closest('[data-note]'); if(!b||!noteOpenId)return;
   const a=b.dataset.note, id=noteOpenId;
   if(a==='close'){noteClose();return;}
+  if(a==='blur'){document.getElementById('nt-input')?.blur();return;}
   if(a==='del'){if(!confirm(tr('删除这部电影的私密笔记？')))return;savePrivateNote(id,'',{});noteClose(true);refreshMyRate(id);toast(tr('笔记已删除'));if(syncSt?.code&&notePass())syncQuiet();return;}
   if(a==='save'){
     const text=document.getElementById('nt-input')?.value||'';
@@ -175,7 +228,11 @@ document.addEventListener('click',e=>{
     if(syncSt?.code&&notePass())syncQuiet();
   }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&noteOpenId)noteClose();});
+document.addEventListener('keydown',e=>{
+  if(!noteOpenId)return;
+  if(e.key==='Escape'){noteClose();return;}
+  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();document.querySelector('#note-sheet [data-note="save"]')?.click();}
+});
 window.addEventListener('hashchange',()=>{if(noteOpenId)noteClose(true);});
 function refreshMyRate(id){const b=document.getElementById('my-rate');if(b&&F[id])b.outerHTML=myRateHTML(F[id]);if(tsOpen===id)tsPaint();}
 
