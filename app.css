@@ -2382,15 +2382,16 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tabbar .in.lg-on .lg-pill{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
 .tabbar .in.lg-on .tab{position:relative;text-shadow:0 1px 2px rgba(248,242,230,.55)}
 .tabbar .in.lg-on .tab>svg,.tabbar .in.lg-on .tab{z-index:1}
-/* 图标切换动效播放期间（透镜滑动中）把这一格提到透镜画布（z-index 30）上面，按下立刻看到动效 */
-.tabbar .in.lg-on .tab.lg-top{z-index:31}
-.tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(43,33,23,.12);z-index:-1;pointer-events:none}
+/* 底栏各格始终在透镜画布（z-index 30）上面：图标动效按下就播，透镜也不再画自己的图标副本（lg.js 里 data-lg-noglass），避免变形、重影 */
+.tabbar .in.lg-on .tab{z-index:31}
+.tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgb(244,242,239);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(43,33,23,.12);z-index:-1;pointer-events:none}
 .tabbar .in.lg-on[data-glass-moving] .lg-hl{opacity:0}
+/* 透镜用选中底色（只取 RGB、不取透明度）画落地那一下：底色必须是不透明、和静止时看到的一样，否则滑到新标签时会先闪一块纯白（暗色模式更明显） */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .tabbar .in.lg-on .lg-hl{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
+  :root:not([data-theme="light"]) .tabbar .in.lg-on .lg-hl{background:rgb(48,46,43);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
   :root:not([data-theme="light"]) .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 }
-:root[data-theme="dark"] .tabbar .in.lg-on .lg-hl{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .tabbar .in.lg-on .lg-hl{background:rgb(48,46,43);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
 :root[data-theme="dark"] .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 html.lg-on,html.lg-on body{height:auto;min-height:100%} /* 截图库按 body 的盒子裁剪，body 固定为一屏高时滚动后的内容会被漏掉 */
 @media (min-width:900px){html.lg-on main{padding-bottom:124px}}
@@ -2401,14 +2402,17 @@ html.lg-more .lg-glass-btn{position:relative;isolation:isolate;background:transp
 html.lg-more .lg-btnhost{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
 html.lg-more .lg-seg::before{display:none!important}
 html.lg-more .lg-seg{position:relative;isolation:isolate}
+/* 库给玻璃宿主加 data-glass-ready 时会清掉底色、边框和阴影（它以为里面有一层 GlassLayer）；分段控件只有透镜，没有那一层，所以把原来的玻璃胶囊外框加回来 */
+html.lg-more .lg-seg[data-glass-ready]{background:var(--web-glass-float)!important;border-color:var(--web-glass-rim)!important;box-shadow:inset 0 1px 0 var(--web-glass-hi),0 4px 14px -7px var(--glass-shade)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;backdrop-filter:blur(18px) saturate(180%)!important}
 html.lg-more .lg-segopt{position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
-html.lg-more .lg-seghl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(43,33,23,.14);z-index:-1;pointer-events:none}
+html.lg-more .lg-seghl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgb(253,251,247);box-shadow:0 1px 4px rgba(43,33,23,.14);z-index:-1;pointer-events:none}
 html.lg-more .lg-seg.gt .lg-seghl,html.lg-more .lg-seg.mr-tier-seg .lg-seghl{border-radius:10px}
 html.lg-more .lg-seg.taste-tabs .lg-seghl{background:var(--web-glass-teal)}
 html.lg-more .lg-seg.mr-tier-seg .lg-seghl{background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%),var(--web-glass-tier,var(--accent))}
 html.lg-more .lg-seg[data-glass-moving] .lg-seghl{opacity:0}
-@media (prefers-color-scheme:dark){html.lg-more:not([data-theme="light"]) .lg-seghl{background:rgba(255,255,255,.16)}}
-html.lg-more[data-theme="dark"] .lg-seghl{background:rgba(255,255,255,.16)}
+/* 选中底色要不透明：透镜落定时只取它的 RGB，半透明白在暗色模式会闪一块纯白 */
+@media (prefers-color-scheme:dark){html.lg-more:not([data-theme="light"]) .lg-seghl{background:rgb(58,54,49)}}
+html.lg-more[data-theme="dark"] .lg-seghl{background:rgb(58,54,49)}
 html.lg-more .lg-slide,html.lg-more .lg-action{margin:8px 0}
 html.lg-more .lg-badge{display:inline-flex;vertical-align:middle;margin-left:4px}
 html.lg-more .lg-reelbox{padding:6px 16px 2px}
