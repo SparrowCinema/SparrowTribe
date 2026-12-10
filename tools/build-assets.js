@@ -15,6 +15,10 @@ let n = 0;
 html = html.replace(/(<link rel="stylesheet" href="app\.css)(?:\?[^"]*)?(">)/, (m, a, b) => { n++; return a + '?v=' + hash('app.css') + b; })
            .replace(/<!-- app-js:start -->[\s\S]*?<!-- app-js:end -->/, () => { n++; return '<script src="app.js?v=' + hash('app.js') + '"></script>'; });
 if (n !== 2) throw new Error('index.html 里没找到 app.css / app-js 段落');
+// 液态玻璃 vendor/liquid-glass/lg.js 也加内容哈希（2026-12-10）：以前不带 ?v，service worker 按静态资源缓存优先、缓存名又不变，
+// 装过一次的手机永远用第一次下载的旧玻璃包（#894/#895 修好的重影在真机上又出现）。
+{ const before = html; html = html.replace(/(s\.src="vendor\/liquid-glass\/lg\.js)(?:\?[^"]*)?(")/, (m, a, b) => a + '?v=' + hash('vendor/liquid-glass/lg.js') + b);
+  if (html === before) throw new Error('index.html 里没找到 vendor/liquid-glass/lg.js 的加载代码'); }
 fs.writeFileSync(file, html);
 // 3. 把网站代码版本写进 sw.js：sw.js 内容一变，浏览器就会装新的 service worker，已装到桌面的 App（iOS 常从后台恢复、不重新打开页面）
 //    切回前台时由 js/install.js 的 controllerchange 自动刷新到新版本。只改 BUILD 不改缓存名，海报等运行时缓存不会被清空。
