@@ -227,21 +227,24 @@ Page({
       wx.showModal({ title: t('云端加密笔记'), content: t('这条笔记由你的独立口令加密。请先在「我的 → 个人档案云端同步」输入笔记口令解锁。'), confirmText: t('去解锁'), success: r => { if (r.confirm) wx.switchTab({ url: '/pages/my/my' }); } });
       return;
     }
-    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!(n && n.text), encrypted: !!Notes.pass() } });
+    const text = (n && n.text) || '';
+    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text, len: text.length, near: text.length >= 900, tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!text, encrypted: !!Notes.pass(), kb: 0, kbOn: false } });
   },
-  ntInput(e){ this.setData({ 'nt.text': e.detail.value }); },
-  ntTogTb(e){ this.setData({ 'nt.tb': !!e.detail.value }); },
-  ntTogRc(e){ this.setData({ 'nt.rc': !!e.detail.value }); },
+  ntInput(e){ const v = (e.detail && e.detail.value) || ''; this.setData({ 'nt.text': v, 'nt.len': v.length, 'nt.near': v.length >= 900 }); },
+  ntKb(e){ const h = Math.max(0, Math.round((e.detail && e.detail.height) || 0)); if (h !== (this.data.nt && this.data.nt.kb)) this.setData({ 'nt.kb': h, 'nt.kbOn': h > 0 }); },
+  ntBlur(){ if (this.data.nt && this.data.nt.kbOn) this.setData({ 'nt.kb': 0, 'nt.kbOn': false }); },
+  ntTogTb(){ this.setData({ 'nt.tb': !(this.data.nt && this.data.nt.tb) }); },
+  ntTogRc(){ this.setData({ 'nt.rc': !(this.data.nt && this.data.nt.rc) }); },
   ntSave(){
     const o = this.data.nt || {};
     Notes.save(this.id, o.text || '', { tb: !!o.tb, rc: !!o.rc });
-    this.setData({ ntShow: false });
+    this.setData({ ntShow: false, 'nt.kb': 0, 'nt.kbOn': false });
     wx.showToast({ title: (o.text || '').trim() ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
   },
   ntDel(){
-    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
+    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false, 'nt.kb': 0, 'nt.kbOn': false }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
   },
-  ntClose(){ if (this.data.ntShow) this.setData({ ntShow: false }); },
+  ntClose(){ if (this.data.ntShow) this.setData({ ntShow: false, 'nt.kb': 0, 'nt.kbOn': false }); },
   sheetLeave(){this.closeTaste();this.lgClose();this.ntClose();},
   closeTaste(){if(this.data.tsShow)this.setData({tsShow:false});},
   toTasteMap(){this.setData({tsShow:false});wx.navigateTo({url:'/packages/collect/taste-map/taste-map'});},
