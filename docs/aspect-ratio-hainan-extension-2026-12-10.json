@@ -1,0 +1,94 @@
+{
+  "checked": "2026-12-10",
+  "scope": "HIIFF extended screenings",
+  "verifiedRecords": {
+    "hn26-2001-a-space-odyssey": {
+      "cn": "2001太空漫游",
+      "ratios": [
+        "2.20:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.imdb.com/title/tt0062622/technical"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-autumn-sonata-1978": {
+      "cn": "秋日奏鸣曲",
+      "ratios": [
+        "1.66:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.criterion.com/films/605-autumn-sonata"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-my-brilliant-career-1979": {
+      "cn": "我的璀璨生涯",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.imdb.com/title/tt0079596/technical/"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-peppermint-candy-1999": {
+      "cn": "薄荷糖",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.imdb.com/title/tt0247613/technical/"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-the-fall-2006": {
+      "cn": "坠入",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://victorvictorvictor.com/en/products/the-fall-2006-standard-edition-4k-uhd"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-incendies-2010": {
+      "cn": "焦土之城",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.imdb.com/title/tt1255953/technical/"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-the-raid-2011": {
+      "cn": "突袭",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.imdb.com/title/tt1899353/technical/"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-inside-llewyn-davis-2013": {
+      "cn": "醉乡民谣",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-10",
+      "sources": [
+        "https://www.criterion.com/films/28721-inside-llewyn-davis"
+      ],
+      "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    }
+  }
+}

@@ -1432,13 +1432,13 @@
       "sub": "第八届海南岛国际电影节",
       "en": "HAINAN ISLAND INTERNATIONAL FILM FESTIVAL 2026",
       "kind": "影展专题",
-      "period": "2026.12.06 – 12.12",
+      "period": "2026.12.06 – 2027.01.03",
       "start": "2026-12-06",
-      "end": "2026-12-12",
+      "end": "2027-01-03",
       "city": "三亚",
       "cover": "programmes/hainan-2026.jpg",
       "file": "data/programmes/hainan-2026.json",
-      "blurb": "12月6日至12日，三亚。第八届海南岛国际电影节由中央广播电视总台与海南省人民政府联合主办，主题为“海生万象·影领未来”。“金椰奖”设剧情长片、纪录片、短片三大竞赛，今年收到来自133个国家和地区的4632部报名影片，评委会主席由两度获得金棕榈的瑞典导演鲁本·奥斯特伦德担任，法国演员奥黛丽·塔图出任形象大使。展映走进三亚、海口、陵水等地的影院，全岛另设露天放映点；闭幕后，三亚、海口还将在周末延长展映。展映影片将于12月3日12:00在猫眼独家线上开售，购票后可在线下观影影院「海南岛国际电影节专用取票机」取票。",
+      "blurb": "12月6日至12日，三亚。第八届海南岛国际电影节由中央广播电视总台与海南省人民政府联合主办，主题为“海生万象·影领未来”。“金椰奖”设剧情长片、纪录片、短片三大竞赛，今年收到来自133个国家和地区的4632部报名影片，评委会主席由两度获得金棕榈的瑞典导演鲁本·奥斯特伦德担任，法国演员奥黛丽·塔图出任形象大使。展映走进三亚、海口、陵水等地的影院，全岛另设露天放映点；闭幕后将于12月14日—2027年1月3日在海口万达影城（海口日月广场IMAX店）和三亚Online星悦电影汇（夏日站）开展延长展映，分为「经典回归」「光影G20」「海影惊喜」三大单元。11部已公布影片纳入专题片单，惊喜放映及金椰奖获奖片待公布；具体排片与售票安排以组委会通知为准。展映影片将于12月3日12:00在猫眼独家线上开售，购票后可在线下观影影院「海南岛国际电影节专用取票机」取票。",
       "ticket": "tickets/hainan-2026.png",
       "ticketUrl": "https://m.maoyan.com/mtrade/filmfest/homeLand?theatreId=HIIFF8",
       "ticketShortLink": "#小程序://猫眼电影演出玩乐I电影票演唱会/yKxIoMgUgC4J41A",
@@ -1586,7 +1586,18 @@
         "hn26-exclusion-beyond-the-silence": "嗨放·露天放映",
         "hn26-gohan": "嗨放·露天放映",
         "hn26-gy-shorts-1": "金椰奖竞赛：短片",
-        "hn26-gy-shorts-2": "金椰奖竞赛：短片"
+        "hn26-gy-shorts-2": "金椰奖竞赛：短片",
+        "hn26-gertrud-1964": "延长展映·经典回归",
+        "hn26-2001-a-space-odyssey": "延长展映·经典回归",
+        "hn26-autumn-sonata-1978": "延长展映·经典回归",
+        "hn26-triplets-of-belleville-2003": "延长展映·经典回归",
+        "hn26-my-brilliant-career-1979": "延长展映·光影G20",
+        "hn26-peppermint-candy-1999": "延长展映·光影G20",
+        "hn26-the-fall-2006": "延长展映·光影G20",
+        "hn26-incendies-2010": "延长展映·光影G20",
+        "hn26-the-raid-2011": "延长展映·光影G20",
+        "hn26-inside-llewyn-davis-2013": "延长展映·光影G20",
+        "wild-strawberries": "延长展映·经典回归"
       },
       "sectionNotes": {
         "金椰奖竞赛：剧情长片": {
@@ -1659,6 +1670,14 @@
         "嗨放·露天放映": {
           "intro": "第八届海南岛国际电影节「嗨放·露天放映」（Have Fun · HIIFF Open-Air Screenings）如约归来。作为HIIFF独具辨识度的户外观影品牌，把银幕安放在海岛夜色与自然风景之间。精选国内外优质影片，于日落时分启幕，在三亚马岭社区天涯小镇、鹿回头风景区、三亚夏日站与中央广播电视总台三亚基地四处场地呈现，让观众在光影流转中感受电影艺术的温度，发现海南岛的文化气质与生活之美。",
           "en": "The 8th HIIFF Have Fun · Open-Air Screenings bring cinema out of theatres and into Sanya’s seaside evenings and natural landscapes. Launching at dusk across four venues—Tianya Town (Maling Community), Luhuitou Scenic Area, Sanya Summer Mall, and CMG Sanya Base (invite-only)—the strand pairs Chinese and international titles with ocean breezes and starlit nights."
+        },
+        "延长展映·经典回归": {
+          "intro": "延长展映（2026年12月14日—2027年1月3日）精选影史经典：伯格曼《野草莓》（4K）、德莱叶《葛楚》（2K）、库布里克《2001太空漫游》（4K）、伯格曼《秋日奏鸣曲》（4K）、肖默《疯狂约会美丽都》（4K），另有一部4K惊喜影片待揭晓。现场具体场次、片长及拷贝规格以电影节公布为准。",
+          "en": "Extended Screenings (14 December 2026–3 January 2027): Wild Strawberries (4K), Gertrud (2K), 2001: A Space Odyssey (4K), Autumn Sonata (4K), The Triplets of Belleville (4K), plus a surprise 4K screening to be announced. Screening times and print specifications are subject to the festival's announcement."
+        },
+        "延长展映·光影G20": {
+          "intro": "延长展映汇聚G20国家的电影代表作：《我的璀璨生涯》（2K）、《薄荷糖》（4K）、《坠入》（4K）、《焦土之城》（4K）、《突袭》（4K）、《醉乡民谣》（2K）。从澳大利亚乡野、韩国历史创伤与印度尼西亚动作电影，到幻想、战争记忆和美国民谣文化。现场具体场次、片长及拷贝规格以电影节公布为准。",
+          "en": "Extended screenings bring together milestones from G20 countries: My Brilliant Career (2K), Peppermint Candy (4K), The Fall (4K), Incendies (4K), The Raid (4K), and Inside Llewyn Davis (2K), ranging from historical memory and folk music to fantasy and martial arts. Screening times and print specifications are subject to the festival's announcement."
         }
       },
       "filmTitles": {
