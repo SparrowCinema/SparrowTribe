@@ -2463,3 +2463,18 @@ html.lg-more .lg-guide-acc .gd-n{grid-row:1/span 2;width:20px;height:20px;border
 html.lg-more .lg-guide-acc b{font-size:var(--t-m);color:var(--fg)}
 html.lg-more .lg-guide-acc p{margin:0;font-size:var(--t-s);color:var(--muted);line-height:1.55}
 
+/* 液态玻璃第二批（2026-12-10）：主按钮酒红玻璃胶囊、次按钮透明玻璃胶囊、只看我的排片玻璃勾选框、票根裁切玻璃滑块、AI 评语玻璃卡片 */
+html.lg-more .lg-pillbtn{position:relative;isolation:isolate;border-radius:var(--r-pill)!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lg-more .lg-pill-tint{color:#fff!important}
+html.lg-more .lg-pill-clear{color:var(--fg)!important}
+html.lg-more .lg-pillbtn:disabled{opacity:.5}
+html.lg-more .lg-btnhost.lg-tint{background:#7d241d}
+@media (prefers-color-scheme:dark){html.lg-more:not([data-theme="light"]) .lg-btnhost.lg-tint{background:#9b3328}}
+html.lg-more[data-theme="dark"] .lg-btnhost.lg-tint{background:#9b3328}
+html.lg-more .lg-checkbox{display:inline-flex;flex:none}
+html.lg-more .mine-chip.lg-mine.on{background:var(--surface);border-color:var(--line);color:var(--fg)}
+html.lg-more .mine-chip.lg-mine.on small{color:var(--muted);opacity:1}
+html.lg-more .lg-range{flex:1;min-width:0;display:flex;align-items:center}
+html.lg-more .lg-range>*{max-width:none}
+html.lg-more .lg-card{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08)!important}
+html.lg-more .lg-cardhost{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}

@@ -30,6 +30,7 @@ export function features(K: Kit) {
     GlassInput,
     sweepPage, sweepFrom, SWEEP_CSS,
     createDateInputController, Mover, bumpGlass,
+    RangeSlider, useGlassCap,
   } = K
 
   const style = document.createElement('style')
@@ -748,6 +749,112 @@ export function features(K: Kit) {
     }
     root.render(<InputMirror />)
     return { el: input, root, off: () => { box.remove(); input.classList.remove('lg-replaced') } }
+  } })
+
+  // =========================================================================
+  // 第二批（2026-12-10，用户选定）：玻璃按钮、只看我的排片勾选框、票根裁切滑块、AI 评语卡片
+  // =========================================================================
+  const WINE = '#7d241d'
+  // 按钮：在原按钮里垫一层玻璃（原按钮、事件、文字都不变）。主按钮是酒红色玻璃（图二），次按钮是透明玻璃（图三）。
+  const PRIMARY = '.fd-add:not(.on),.tr-make,.aip-btn-primary'
+  rules.push({ sel: '.fd-add,.fd-see,.tr-make,.aip-btn-primary', mount: (btn) => {
+    const tinted = btn.matches(PRIMARY)
+    const host = document.createElement('span')
+    host.className = 'lg-tw lg-btnhost' + (tinted ? ' lg-tint' : '')
+    host.setAttribute('data-glass-host', '')
+    btn.prepend(host)
+    btn.classList.add('lg-pillbtn', tinted ? 'lg-pill-tint' : 'lg-pill-clear')
+    const root = createRoot(host)
+    root.render(tinted
+      ? <GlassLayer material="tinted" pull={false} />
+      : <GlassLayer material="clear" tint={0.5} blur={2} pull={false} />)
+    return { el: btn, root, off: () => { host.remove(); btn.classList.remove('lg-pillbtn', 'lg-pill-tint', 'lg-pill-clear') } }
+  } })
+
+  // 只看我的排片：圆点换成玻璃勾选框（图四），勾选状态跟随按钮的 aria-pressed，点击仍由原按钮处理。
+  const CHECK = [[-0.27, 0.02], [-0.08, 0.2], [0.29, -0.2]]
+  rules.push({ sel: '.mine-chip > i', mount: (dot) => {
+    const chip = dot.parentElement as HTMLElement
+    const box = document.createElement('span')
+    box.className = 'lg-tw lg-checkbox'
+    dot.after(box)
+    dot.classList.add('lg-replaced')
+    chip.classList.add('lg-mine')
+    const size = chip.classList.contains('fd-mine-chip') ? 14 : 16
+    function Cap() {
+      const read = () => chip.getAttribute('aria-pressed') === 'true' || chip.classList.contains('on')
+      const [on, setOn] = useState(read)
+      const pressed = useRef(false)
+      useEffect(() => {
+        const mo = new MutationObserver(() => setOn(read()))
+        mo.observe(chip, { attributes: true, attributeFilter: ['aria-pressed', 'class'] })
+        const dn = () => { pressed.current = true }, up = () => { pressed.current = false }
+        chip.addEventListener('pointerdown', dn); chip.addEventListener('pointerup', up)
+        chip.addEventListener('pointerleave', up); chip.addEventListener('pointercancel', up)
+        return () => { mo.disconnect(); chip.removeEventListener('pointerdown', dn); chip.removeEventListener('pointerup', up); chip.removeEventListener('pointerleave', up); chip.removeEventListener('pointercancel', up) }
+      }, [])
+      const canvas = useGlassCap({
+        box: size, radius: 50, on, pressed: () => pressed.current, swell: 1.18, color: WINE,
+        drawMark(ctx: CanvasRenderingContext2D, p: number, cx: number, cy: number, b: number) {
+          if (p <= 0.02) return
+          const pts = CHECK.map(([x, y]) => [cx + x * b, cy + y * b])
+          const l = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) + Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1])
+          ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = b * 0.13; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+          ctx.setLineDash([l, l]); ctx.lineDashOffset = l * (1 - p)
+          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke(); ctx.restore()
+        },
+      })
+      return <span className="relative block" style={{ width: size, height: size, borderRadius: size / 2 }}>{canvas}</span>
+    }
+    const root = createRoot(box)
+    root.render(<Cap />)
+    return { el: dot, root, off: () => { box.remove(); dot.classList.remove('lg-replaced'); chip.classList.remove('lg-mine') } }
+  } })
+
+  // 票根裁切：玻璃滑块（图一）。拖动时把值写回原滑杆并触发 input，保存、撤销照旧；原滑杆被脚本改值时滑块跟着变。
+  rules.push({ sel: '.te-crop .te-range', mount: (el) => {
+    const input = el as HTMLInputElement
+    const box = document.createElement('div')
+    box.className = 'lg-tw lg-range'
+    input.after(box)
+    input.classList.add('lg-replaced')
+    const min = Number(input.min || 0), max = Number(input.max || 100)
+    function Range() {
+      const [v, setV] = useState(Number(input.value))
+      useEffect(() => {
+        const t = setInterval(() => { const n = Number(input.value); setV((o) => (o === n ? o : n)) }, 250)
+        return () => clearInterval(t)
+      }, [])
+      return (
+        <RangeSlider value={v} min={min} max={max} label="" showValue={false} size="sm" color={WINE}
+          onChange={(n: number) => {
+            const r = Math.round(n)
+            setV(r)
+            if (String(r) !== input.value) { input.value = String(r); input.dispatchEvent(new Event('input', { bubbles: true })) }
+          }} />
+      )
+    }
+    const root = createRoot(box)
+    root.render(<Range />)
+    return { el: input, root, off: () => { box.remove(); input.classList.remove('lg-replaced') } }
+  } })
+
+  // AI 观影评语卡片：整张卡片垫一层玻璃（图五，GlassCard 的光学参数），内容不动。
+  const CARD_OPTICS = {
+    bendMode: 'radial', borderColor: '#000000', borderAlpha: 0, borderWidth: 0.95, outlineColor: '#000000', outlineAlpha: 0,
+    outlineWidth: 0.1, frostMix: 1, frostEdge: 1, saturation: 1.5, refraction: 1, bendDepth: 0.7, bendCurve: 12, dispersion: 0,
+    magnify: 0, light: 0, cursorLight: false, shadow: 0,
+    dark: { tintColor: '#282828', tint: 0.62, borderColor: '#ffffff', borderAlpha: 0.45, outlineColor: '#000000', outlineAlpha: 0.17 },
+  }
+  rules.push({ sel: '#ai-portrait', mount: (card) => {
+    const host = document.createElement('span')
+    host.className = 'lg-tw lg-cardhost'
+    host.setAttribute('data-glass-host', '')
+    card.prepend(host)
+    card.classList.add('lg-card')
+    const root = createRoot(host)
+    root.render(<GlassLayer material="clear" tint={0.85} blur={3} swell={false} pull={false} optics={CARD_OPTICS} />)
+    return { el: card, root, off: () => { host.remove(); card.classList.remove('lg-card') } }
   } })
 
   // =========================================================================

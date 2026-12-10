@@ -17,3 +17,7 @@
 底栏各格（`.tab`）始终在透镜画布（z-index 30）上面，透镜不再画它们的副本（`lg.js` 的 glass-lens paintOptions 里跳过带 `data-lg-noglass` 的元素，lg.tsx 给每格加上），所以按下即播图标动效、没有变形和重影；手指按下（pointerdown）时 `js/router.js` 的 `tabSwitch` 就点亮这一格、开始动效，下一帧再渲染新页面，松手的 click 不再算重复点击；每格还带 `data-glass-skip`，透镜边缘也不倒映图标文字（之前的重影）。底栏和分段控件的选中底色（`.lg-hl` / `.lg-seghl`）必须是不透明色：透镜落定那一下只取它的 RGB，半透明白会闪成纯白。库给 `[data-glass-host][data-glass-ready]` 清掉底色和边框，分段控件没有 GlassLayer，app.css 用 `.lg-seg[data-glass-ready]` 把胶囊外框加回来。`lg.js` 里这些是直接按源码改的压缩代码，没有整包重打。
 
 重新打包：库源码 + `npm i react@19 react-dom@19 @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13 tailwindcss@4 @tailwindcss/cli@4 esbuild`；`npx @tailwindcss/cli -i src/tailwind.in.css -o out.css`，`python3 src/wrap.py`（把工具类包进 `@scope (.lg-tw)`，不碰网站其他元素），esbuild 压缩后以文本导入；`esbuild src/lg.tsx --bundle --minify --format=iife --jsx=automatic --loader:.css=text`。
+
+第二批（2026-12-10，`src/features.tsx` 末尾）：影片页「加入排片」、趣味图谱「生成」、「生成 AI 观影评语」是酒红玻璃胶囊（GlassLayer tinted），「在排片中查看」「提醒我」是透明玻璃胶囊；「只看我的排片」的圆点换成玻璃勾选框（Checkbox 的 `useGlassCap`）；票根裁切换成玻璃滑块（RangeSlider，值写回原滑杆并触发 input）；AI 观影画像卡片垫一层 GlassCard 光学参数的玻璃。
+
+重新打包时 glass-lens.tsx 有一处本站补丁：`paintOptions` 的 walk 开头跳过 `data-lg-noglass`（底栏各格在透镜上面，透镜不画副本）。克隆库源码后先打上这处补丁再打包。
