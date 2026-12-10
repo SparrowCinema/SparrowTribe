@@ -2345,16 +2345,24 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 @keyframes tiPassN{0%{transform:perspective(110px) rotateY(0) scale(.96)}45%{transform:perspective(110px) rotateY(-22deg) scale(1.06)}100%{transform:perspective(110px) rotateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.tab.tab-anim svg,.tab.tab-anim g,.tab.tab-anim path,.tab.tab-anim circle,.tab.tab-nudge svg,.tab.tab-nudge g,.tab.tab-nudge path,.tab.tab-nudge circle{animation:none!important}}
 
-/* ===== 试验：?lg=1 开源 Liquid Glass UI 底栏（vendor/liquid-glass，MIT）。只在加 lg-on 时生效，平时不影响 ===== */
+/* ===== 开源 Liquid Glass UI（vendor/liquid-glass，MIT）。只在加 lg-on / lg-more 时生效，?lg=0 时不影响 ===== */
 .tabbar .in.lg-on{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .tabbar .in.lg-on::before,.tabbar .in.lg-on::after{display:none}
 .tabbar .in.lg-on .lg-pill{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
-.tabbar .in.lg-on .tab{position:relative}
+.tabbar .in.lg-on .tab{position:relative;text-shadow:0 1px 2px rgba(248,242,230,.55)}
 .tabbar .in.lg-on .tab>svg,.tabbar .in.lg-on .tab{z-index:1}
-.tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.7);z-index:-1;pointer-events:none}
+.tabbar .in.lg-on .lg-hl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(43,33,23,.12);z-index:-1;pointer-events:none}
 .tabbar .in.lg-on[data-glass-moving] .lg-hl{opacity:0}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tabbar .in.lg-on .lg-hl{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
+  :root:not([data-theme="light"]) .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+}
+:root[data-theme="dark"] .tabbar .in.lg-on .lg-hl{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 html.lg-on,html.lg-on body{height:auto;min-height:100%} /* 截图库按 body 的盒子裁剪，body 固定为一屏高时滚动后的内容会被漏掉 */
-/* ?lg=1 试验第二批（vendor/liquid-glass/src/features.tsx）：只在 html.lg-more 时生效 */
+@media (min-width:900px){html.lg-on main{padding-bottom:124px}}
+/* Liquid Glass 嫁接件样式（vendor/liquid-glass/src/features.tsx）：只在 html.lg-more 时生效 */
+html.lg-more .lg-tw,html.lg-more .lg-tw *,html.lg-more .lg-tw *::before,html.lg-more .lg-tw *::after{box-sizing:border-box}
 html.lg-more .lg-replaced{display:none!important}
 html.lg-more .lg-glass-btn{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 html.lg-more .lg-btnhost{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
@@ -2362,6 +2370,9 @@ html.lg-more .lg-seg::before{display:none!important}
 html.lg-more .lg-seg{position:relative;isolation:isolate}
 html.lg-more .lg-segopt{position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
 html.lg-more .lg-seghl{position:absolute;inset:0;border-radius:var(--r-pill);background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(43,33,23,.14);z-index:-1;pointer-events:none}
+html.lg-more .lg-seg.gt .lg-seghl,html.lg-more .lg-seg.mr-tier-seg .lg-seghl{border-radius:10px}
+html.lg-more .lg-seg.taste-tabs .lg-seghl{background:var(--web-glass-teal)}
+html.lg-more .lg-seg.mr-tier-seg .lg-seghl{background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%),var(--web-glass-tier,var(--accent))}
 html.lg-more .lg-seg[data-glass-moving] .lg-seghl{opacity:0}
 @media (prefers-color-scheme:dark){html.lg-more:not([data-theme="light"]) .lg-seghl{background:rgba(255,255,255,.16)}}
 html.lg-more[data-theme="dark"] .lg-seghl{background:rgba(255,255,255,.16)}
@@ -2373,3 +2384,41 @@ html.lg-more .lg-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:cente
 html.lg-more .lg-chip{padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:var(--t-s)}
 html.lg-reel-on #lg-sheet label.mr-li:has(input[data-lg-f="d"]){display:none}
 html.lg-more .lg-reelbox input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
+/* ButtonGroup（地图缩放组、海报分享组） */
+html.lg-more .lg-btngroup{display:inline-flex}
+html.lg-more .lg-fd-acts{display:inline-flex;margin-top:2px}
+html.lg-more .lg-fd-acts button{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4);font-size:var(--t-s)}
+html.lg-more .lg-fd-acts svg{width:15px;height:15px;flex-shrink:0}
+html.lg-more .lg-vm-zbtns button{font-size:15px;font-weight:600;min-width:34px}
+/* Toast 接管 */
+html.lg-more #toast{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+html.lg-more .lg-toaster-root{position:fixed;inset:0;pointer-events:none;z-index:960}
+html.lg-more .lg-toaster-root [data-glass-host],html.lg-more .lg-toaster-root button{pointer-events:auto}
+/* Safe-nudge 接管为 GlassDialog */
+html.lg-more #safe-nudge{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+html.lg-more .lg-dialog-root{position:relative;z-index:950}
+/* 弹层与筛选框统一液态玻璃质感 */
+html.lg-more .schedule-selector,html.lg-more #lg-sheet .sheet{position:relative;isolation:isolate;background:color-mix(in srgb,var(--surface) 78%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),0 24px 60px -16px rgba(0,0,0,.32)}
+/* GlassSelect / GlassPopover / GlassInput / GlassSearch */
+html.lg-more .lg-select-wrap{display:inline-flex;max-width:100%;vertical-align:middle}
+html.lg-more .lg-select-wrap>div{width:100%;min-width:160px;gap:4px}
+html.lg-more .lg-select-wrap button[data-glass-host]{height:38px;font-size:var(--t-s);padding-inline:14px 12px}
+html.lg-more .lg-pop-wrap{margin:6px 0}
+html.lg-more .lg-pop-body{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px;min-width:240px;max-width:320px}
+html.lg-more .lg-pop-chips{display:flex;flex-wrap:wrap;gap:6px}
+html.lg-more .lg-pop-chip{padding:5px 10px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:var(--t-xs);cursor:pointer}
+html.lg-more .lg-pop-chip.on{background:var(--accent);color:#fffaf0;border-color:var(--accent)}
+html.lg-more .lg-search-wrap{margin:0 0 10px;position:relative;z-index:30}
+html.lg-more .lg-search-wrap input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;font-size:var(--t-m)!important}
+html.lg-more .lg-input-wrap{flex:1 1 200px;min-width:0;max-width:100%}
+html.lg-more .lg-input-wrap>[data-slot="input-group"]{width:100%!important;max-width:100%!important}
+html.lg-more .lg-input-wrap input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
+/* Guide 使用指南 GlassAccordion */
+html.lg-more .lg-guide-acc{margin-top:12px;width:100%}
+html.lg-more .lg-guide-acc [data-slot="accordion-root"],html.lg-more .lg-guide-acc [data-slot="accordion-item"]{width:100%!important}
+html.lg-more .lg-guide-acc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+html.lg-more .lg-guide-acc li{display:grid;grid-template-columns:22px 1fr;column-gap:8px;row-gap:2px}
+html.lg-more .lg-guide-acc .gd-n{grid-row:1/span 2;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:var(--t-xs);font-weight:700;display:grid;place-items:center;margin-top:2px}
+html.lg-more .lg-guide-acc b{font-size:var(--t-m);color:var(--fg)}
+html.lg-more .lg-guide-acc p{margin:0;font-size:var(--t-s);color:var(--muted);line-height:1.55}
+
