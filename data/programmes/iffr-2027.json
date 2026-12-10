@@ -48,6 +48,9 @@
     "家庭经济困境",
     "欺骗与照护"
    ],
+   "moods": [
+    "轻松"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -458,6 +461,9 @@
    "warnings": [
     "政治冲突与殖民历史议题"
    ],
+   "moods": [
+    "烧脑"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -532,6 +538,9 @@
    ],
    "warnings": [
     "政治事件与历史创伤议题"
+   ],
+   "moods": [
+    "烧脑"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",

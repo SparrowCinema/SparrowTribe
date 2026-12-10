@@ -57,6 +57,9 @@
     "暴力与犯罪",
     "青少年涉毒"
    ],
+   "moods": [
+    "紧张刺激"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -153,6 +156,9 @@
    "warnings": [
     "粗口及毒品提及",
     "滑板运动摔倒"
+   ],
+   "moods": [
+    "轻松"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -338,6 +344,9 @@
    "warnings": [
     "成人亲密画面"
    ],
+   "moods": [
+    "烧脑"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -431,6 +440,9 @@
    "warnings": [
     "家庭冲突与身材羞辱",
     "性话题"
+   ],
+   "moods": [
+    "轻松"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",

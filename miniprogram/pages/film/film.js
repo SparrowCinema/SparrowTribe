@@ -7,6 +7,7 @@ const Premiere = require('../../utils/premiere.js');
 const AspectRatio = require('../../utils/aspect-ratio.js');
 const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
+const Moods = require('../../utils/moods.js'); // 口味标签与「片单里相似的片」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
 const plan = require('../../utils/plan.js');
 const W = require('../../utils/watched.js');
@@ -180,10 +181,19 @@ Page({
   },
   buildRecs() {
     const data = app.globalData.data, idx = U.index(data), f = idx.F[this.id];
-    if (!f || f.ev) { this.setData({ recs: [] }); return; }
+    if (!f || f.ev) { this.setData({ recs: [], sims: [], simMine: '' }); return; }
+    // 片单里相似的片：只在本片所在、未结束的影展片单里按口味标签找，列出的片不再进「看完再看」（同网站 js/film-detail.js similarHTML）
+    const simItems = Moods.similar(f, { films: data.films.filter(Library.catalogueFilm), programmes: data.programmes, live: p => U.progInfo(p, data, idx).status !== 'ended', shows: data.shows, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx) }, 4);
+    const simIds = simItems.map(it => it.film.id), watched = W.all();
+    const sims = simItems.map(it => ({
+      id: it.film.id, cn: it.film.cn, poster: U.thumb(it.film), color: (data.reg[it.film.reg] || {}).c,
+      why: t('同为') + (I.isEn() ? ' ' : '') + it.moods.map(t).join(' · '),
+      slot: it.nextShow ? it.nextShow.d + ' ' + it.nextShow.t : t('场次待公布'),
+      lastChance: it.lastChance, seen: !!(watched[it.film.id] && !watched[it.film.id].del && watched[it.film.id].d), wanted: Want.isOn(it.film.id)
+    }));
     const overlaps = (a, b) => { const sa = U.showDate(a, idx), sb = U.showDate(b, idx), da = (idx.F[a.id] && idx.F[a.id].min) || 120, db = (idx.F[b.id] && idx.F[b.id].min) || 120; return sa < sb + db * 60000 - 120000 && sb < sa + da * 60000 - 120000; };
     const items = Recommend.forFilm(f, {
-      films: data.films.filter(Library.catalogueFilm), shows: data.shows, programmes: data.programmes, watched: W.all(), want: Want.all(), picked: plan.get(),
+      films: data.films.filter(x => Library.catalogueFilm(x) && simIds.indexOf(x.id) < 0), shows: data.shows, programmes: data.programmes, watched, want: Want.all(), picked: plan.get(),
       keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id)
     }, 4);
     const recs = items.map(it => ({
@@ -192,7 +202,7 @@ Page({
       slot: it.nextShow ? it.nextShow.d + ' ' + it.nextShow.t + (it.fitsPlan ? ' ✓' : '') : '',
       lastChance: it.lastChance, seen: it.seen, wanted: Want.isOn(it.film.id)
     }));
-    this.setData({ recs });
+    this.setData({ recs, sims, simMine: sims.length ? Moods.of(f).map(t).join(' · ') : '' });
   },
   dyToggle() { this.dyOpen = !this.dyOpen; this.buildMine(); },
   buildMine() {

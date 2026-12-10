@@ -5403,6 +5403,9 @@
       "subtitles": "原文发音，中文字幕",
       "section": "影坛新势力",
       "warnings": [],
+      "moods": [
+        "轻松"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6004,6 +6007,9 @@
         "潜藏暴力威胁与心理压迫",
         "历史创伤与边缘生存压力"
       ],
+      "moods": [
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -6181,6 +6187,9 @@
       "subtitles": "原文发音，中文字幕",
       "section": "不设防地带",
       "warnings": [],
+      "moods": [
+        "轻松"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6272,6 +6281,9 @@
         "11/18-15:50-tp-vieshow-xinyi-hall-13": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6354,6 +6366,10 @@
         "国家暴力、拘禁与族群驱逐题材",
         "神秘疫病与身体灼伤意象",
         "人物失踪与压抑幽暗的惊悚氛围"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9178,6 +9194,9 @@
       "subtitles": "原文发音，中文字幕",
       "section": "摇滚再放送",
       "warnings": [],
+      "moods": [
+        "轻松"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9860,6 +9879,10 @@
         "12/10-19:45-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12129,6 +12152,9 @@
       "subtitles": "原文发音，中文字幕",
       "section": "神秘影片",
       "warnings": [],
+      "moods": [
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12225,6 +12251,9 @@
         "11/14-21:00-tp-vieshow-xinyi-hall-10": "影片页列有本场，场次总表未列出，请以金马官网及现场公布为准"
       },
       "warnings": [],
+      "moods": [
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
