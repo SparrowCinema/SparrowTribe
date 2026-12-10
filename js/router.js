@@ -85,20 +85,30 @@ function route(){
   if(h.startsWith('film-')||h==='my')loadCommunity();
   if(returning)restoreView(h);else if(!pendingFlash)window.scrollTo(0,0);
 }
+/* 底栏换页：手指一按下就点亮这一格、开始图标动效，让浏览器先画出这一帧，再渲染新页面（排片、我的这类重页面渲染要时间）；
+   键盘或没有 pointerdown 的点击走 click 里同一个函数 */
+function tabSwitch(t){
+  document.querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-current",on?"page":"false");if(!on)x.classList.remove("tab-anim","tab-nudge");});
+  t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-anim");t._armed=Date.now();
+  const to=t.dataset.tab;requestAnimationFrame(()=>setTimeout(()=>go(to),0));
+}
+document.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button>0)return;
+  const t=e.target.closest&&e.target.closest(".tabbar .tab[data-tab]");
+  if(!t||t.getAttribute("aria-current")==="page")return;
+  t._pd=Date.now();tabSwitch(t);
+},true);
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-film],[data-tab],[data-filt],[data-vf],[data-pf],[data-prog],[data-prog-sched],[data-prog-films],[data-prog-jump],[data-back],[data-jump],[data-day],[data-open-gantt],[data-ppf]"); if(!t) return;
   if(t.dataset.film) go("film-"+t.dataset.film);
   else if(t.dataset.tab){
+    /* 手指按下时已经切过（tabSwitch），松手这次 click 不再算「再点当前格」 */
+    if(t.classList.contains("tab")&&t._pd&&Date.now()-t._pd<4000){t._pd=0;return;}
     if(t.classList.contains("tab")&&t.getAttribute("aria-current")==="page"){
       t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-nudge");
       if(activeRoute===t.dataset.tab){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return;}
     }
-    /* 底栏换页：先点亮这一格、开始图标动效，让浏览器画出这一帧，再渲染新页面；否则排片、我的这类重页面渲染完才看到动效 */
-    if(t.classList.contains("tab")&&t.getAttribute("aria-current")!=="page"){
-      document.querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-current",on?"page":"false");if(!on)x.classList.remove("tab-anim","tab-nudge");});
-      t.classList.remove("tab-anim","tab-nudge");void t.offsetWidth;t.classList.add("tab-anim");t._armed=Date.now();
-      const to=t.dataset.tab;requestAnimationFrame(()=>setTimeout(()=>go(to),0));return;
-    }
+    if(t.classList.contains("tab")&&t.getAttribute("aria-current")!=="page"){tabSwitch(t);return;}
     go(t.dataset.tab);
   }
   else if(t.dataset.vf){ vfilt=t.dataset.vf; const y=window.scrollY; schedule(); window.scrollTo(0,y); }

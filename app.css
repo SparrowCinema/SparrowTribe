@@ -2380,7 +2380,7 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 .tabbar .in.lg-on{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .tabbar .in.lg-on::before,.tabbar .in.lg-on::after{display:none}
 .tabbar .in.lg-on .lg-pill{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
-.tabbar .in.lg-on .tab{position:relative;text-shadow:0 1px 2px rgba(248,242,230,.55)}
+.tabbar .in.lg-on .tab{position:relative;text-shadow:none}
 .tabbar .in.lg-on .tab>svg,.tabbar .in.lg-on .tab{z-index:1}
 /* 底栏各格始终在透镜画布（z-index 30）上面：图标动效按下就播，透镜也不再画自己的图标副本（lg.js 里 data-lg-noglass），避免变形、重影 */
 .tabbar .in.lg-on .tab{z-index:31}
@@ -2389,10 +2389,10 @@ body :is(.fd-unit,.fd-chips>span:not(.fd-ed)){-webkit-backdrop-filter:blur(10px)
 /* 透镜用选中底色（只取 RGB、不取透明度）画落地那一下：底色必须是不透明、和静止时看到的一样，否则滑到新标签时会先闪一块纯白（暗色模式更明显） */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .tabbar .in.lg-on .lg-hl{background:rgb(48,46,43);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
-  :root:not([data-theme="light"]) .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+  :root:not([data-theme="light"]) .tabbar .in.lg-on .tab{text-shadow:none}
 }
 :root[data-theme="dark"] .tabbar .in.lg-on .lg-hl{background:rgb(48,46,43);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 4px rgba(0,0,0,.35)}
-:root[data-theme="dark"] .tabbar .in.lg-on .tab{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+:root[data-theme="dark"] .tabbar .in.lg-on .tab{text-shadow:none}
 html.lg-on,html.lg-on body{height:auto;min-height:100%} /* 截图库按 body 的盒子裁剪，body 固定为一屏高时滚动后的内容会被漏掉 */
 @media (min-width:900px){html.lg-on main{padding-bottom:124px}}
 /* Liquid Glass 嫁接件样式（vendor/liquid-glass/src/features.tsx）：只在 html.lg-more 时生效 */
