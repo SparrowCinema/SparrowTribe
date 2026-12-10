@@ -91,25 +91,26 @@ if (bar && getGlassEngine()) {
   bar.insertBefore(pill, bar.firstChild)
   createRoot(pill).render(<GlassLayer material="clear" tint={0.56} blur={3.2} except=".tabbar" swell={false} pull={false} />)
   // The lens canvas (z-index 30) covers the tabs and paints still copies of the icons while it
-  // travels, which hid the icons' own switch animation. Hold the animation until the lens lands.
-  let held: string | null = null
-  new MutationObserver(() => {
-    const moving = bar.hasAttribute('data-glass-moving')
-    const t = tabs().find((x) => x.classList.contains('tab-anim') || x.classList.contains('tab-nudge'))
-    if (moving && t) {
-      held = t.classList.contains('tab-anim') ? 'tab-anim' : 'tab-nudge'
-      t.classList.remove('tab-anim', 'tab-nudge')
-    } else if (!moving && held) {
-      const cur = tabs()[current()]
-      if (cur) { void cur.offsetWidth; cur.classList.add(held) }
-      held = null
+  // travels. Play the icon's switch animation at once and lift that tab above the lens
+  // (.lg-top) while the animation runs or the lens is still moving; at rest the lens is on top again.
+  const LIFT_MS = 800
+  const lift = (t: HTMLElement) => {
+    t.classList.add('lg-top')
+    clearTimeout((t as any)._lgT)
+    const drop = () => {
+      if (bar.hasAttribute('data-glass-moving')) { (t as any)._lgT = setTimeout(drop, 80); return }
+      t.classList.remove('lg-top')
     }
-  }).observe(bar, { attributes: true, attributeFilter: ['data-glass-moving'] })
-  // A class added while the lens is already moving is held too.
-  tabs().forEach((t) => new MutationObserver(() => {
-    if (!bar.hasAttribute('data-glass-moving')) return
-    for (const c of ['tab-anim', 'tab-nudge']) if (t.classList.contains(c)) { held = c; t.classList.remove(c) }
-  }).observe(t, { attributes: true, attributeFilter: ['class'] }))
+    ;(t as any)._lgT = setTimeout(drop, LIFT_MS)
+  }
+  tabs().forEach((t) => {
+    let had = false
+    new MutationObserver(() => {
+      const has = t.classList.contains('tab-anim') || t.classList.contains('tab-nudge')
+      if (has && !had) lift(t)
+      had = has
+    }).observe(t, { attributes: true, attributeFilter: ['class'] })
+  })
   const mount = document.createElement('div')
   document.body.appendChild(mount)
   createRoot(mount).render(

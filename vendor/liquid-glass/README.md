@@ -14,6 +14,6 @@
 
 被替换的原控件只是隐藏，所有嫁接件最终都转发到原控件或原输入框，网站业务逻辑（保存、撤销、同步、导出、多语言）完全不变。
 
-透镜画布（z-index 30）滑动时会盖住底栏图标并画静态副本，所以图标切换动效（`tab-anim` / `tab-nudge`）等透镜落定后再播放。
+透镜画布（z-index 30）滑动时会盖住底栏图标并画静态副本，所以按下时立刻播放图标切换动效（`tab-anim` / `tab-nudge`），并在动效播放和透镜滑动期间把这一格提到透镜上面（`.lg-top`，z-index 31），停稳后透镜回到上面。`lg.js` 里这段是直接按 `src/lg.tsx` 改的压缩代码，没有整包重打。
 
 重新打包：库源码 + `npm i react@19 react-dom@19 @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13 tailwindcss@4 @tailwindcss/cli@4 esbuild`；`npx @tailwindcss/cli -i src/tailwind.in.css -o out.css`，`python3 src/wrap.py`（把工具类包进 `@scope (.lg-tw)`，不碰网站其他元素），esbuild 压缩后以文本导入；`esbuild src/lg.tsx --bundle --minify --format=iife --jsx=automatic --loader:.css=text`。
