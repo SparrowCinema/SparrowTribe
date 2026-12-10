@@ -64,6 +64,8 @@ function Lens() {
         // Tabs sit above the lens (z-index 31): the lens must not paint its own copies of them
         // (patched into glass-lens paintOptions: elements with data-lg-noglass are skipped).
         t.setAttribute('data-lg-noglass', '')
+        // …and its rim must not mirror them either (drawAround skips data-glass-skip).
+        t.setAttribute('data-glass-skip', '')
         t.setAttribute('aria-selected', String(i === current()))
         let hl = t.querySelector<HTMLElement>('[data-glass-highlight]')
         if (i === current() && !hl) {

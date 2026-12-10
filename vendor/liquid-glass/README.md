@@ -14,6 +14,6 @@
 
 被替换的原控件只是隐藏，所有嫁接件最终都转发到原控件或原输入框，网站业务逻辑（保存、撤销、同步、导出、多语言）完全不变。
 
-底栏各格（`.tab`）始终在透镜画布（z-index 30）上面，透镜不再画它们的副本（`lg.js` 的 glass-lens paintOptions 里跳过带 `data-lg-noglass` 的元素，lg.tsx 给每格加上），所以按下即播图标动效、没有变形和重影；点底栏时 `js/router.js` 先点亮这一格、开始动效，下一帧再渲染新页面。底栏和分段控件的选中底色（`.lg-hl` / `.lg-seghl`）必须是不透明色：透镜落定那一下只取它的 RGB，半透明白会闪成纯白。库给 `[data-glass-host][data-glass-ready]` 清掉底色和边框，分段控件没有 GlassLayer，app.css 用 `.lg-seg[data-glass-ready]` 把胶囊外框加回来。`lg.js` 里这些是直接按源码改的压缩代码，没有整包重打。
+底栏各格（`.tab`）始终在透镜画布（z-index 30）上面，透镜不再画它们的副本（`lg.js` 的 glass-lens paintOptions 里跳过带 `data-lg-noglass` 的元素，lg.tsx 给每格加上），所以按下即播图标动效、没有变形和重影；手指按下（pointerdown）时 `js/router.js` 的 `tabSwitch` 就点亮这一格、开始动效，下一帧再渲染新页面，松手的 click 不再算重复点击；每格还带 `data-glass-skip`，透镜边缘也不倒映图标文字（之前的重影）。底栏和分段控件的选中底色（`.lg-hl` / `.lg-seghl`）必须是不透明色：透镜落定那一下只取它的 RGB，半透明白会闪成纯白。库给 `[data-glass-host][data-glass-ready]` 清掉底色和边框，分段控件没有 GlassLayer，app.css 用 `.lg-seg[data-glass-ready]` 把胶囊外框加回来。`lg.js` 里这些是直接按源码改的压缩代码，没有整包重打。
 
 重新打包：库源码 + `npm i react@19 react-dom@19 @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13 tailwindcss@4 @tailwindcss/cli@4 esbuild`；`npx @tailwindcss/cli -i src/tailwind.in.css -o out.css`，`python3 src/wrap.py`（把工具类包进 `@scope (.lg-tw)`，不碰网站其他元素），esbuild 压缩后以文本导入；`esbuild src/lg.tsx --bundle --minify --format=iife --jsx=automatic --loader:.css=text`。
