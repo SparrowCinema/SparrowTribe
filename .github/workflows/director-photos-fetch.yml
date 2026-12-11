@@ -3,6 +3,11 @@ name: Fetch director photos
 # 然后提交回运行它的分支（不会直接改 main；在 main 上手动运行时会新开一个 bot/director-photos-<编号> 分支，需要再开 PR 合并）。
 # 只取按影片 IMDb 编号对上的导演，规则见 tools/fetch-director-photos.js。
 on:
+  # One-time collection of missing portraits for the director profile task branch.
+  push:
+    branches: [gpt/director-profiles-photos]
+    paths:
+      - .github/workflows/director-photos-fetch.yml
   workflow_dispatch:
     inputs:
       refresh:
