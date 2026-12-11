@@ -95,7 +95,8 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "北京世代数字科技有限公司"
     },
     {
       "id": "the-square-2017",
@@ -185,7 +186,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "数梦 DDDream",
+      "printSourceEn": "DDDream"
     },
     {
       "id": "force-majeure-2014",
@@ -278,7 +281,9 @@
           "2.35:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "play-2011",
@@ -368,7 +373,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "incident-by-a-bank",
@@ -451,7 +458,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "involuntary-2008",
@@ -542,7 +551,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "hn26-ostlund-bank-involuntary",
@@ -611,7 +622,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "autobiographical-scene-6882",
@@ -695,7 +708,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "the-guitar-mongoloid",
@@ -781,7 +796,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-04"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "hn26-ostlund-6882-guitar",
@@ -849,7 +866,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "faith-lacking-deed-lies-dead",
@@ -937,7 +956,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Andergraun Films",
+      "printSourceEn": "Andergraun Films"
     },
     {
       "id": "from-dawn-to-dawn-2026",
@@ -1021,7 +1042,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Parallax Films",
+      "printSourceEn": "Parallax Films"
     },
     {
       "id": "let-us-through-dear-ancestors",
@@ -1110,7 +1133,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "lover-not-a-fighter-2026",
@@ -1200,7 +1225,9 @@
         "checked": "2026-12-01",
         "note": "DCP宽银幕2.39:1；片中穿插竖屏手机视频片段",
         "noteEn": "2.39:1 Scope DCP; incorporates vertical phone-video segments"
-      }
+      },
+      "printSource": "Low Light Films",
+      "printSourceEn": "Low Light Films"
     },
     {
       "id": "gh63-054",
@@ -1510,7 +1537,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Les Films du Losange",
+      "printSourceEn": "Les Films du Losange"
     },
     {
       "id": "the-spiral-2026",
@@ -1598,7 +1627,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Le Pacte",
+      "printSourceEn": "Le Pacte"
     },
     {
       "id": "time-and-water-2026",
@@ -1692,7 +1723,9 @@
         "usesEn": [
           "Theatrical projection"
         ]
-      }
+      },
+      "printSource": "Dogwoof",
+      "printSourceEn": "Dogwoof"
     },
     {
       "id": "woman-unknown-2026",
@@ -1783,7 +1816,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "新芒文化 Neo Glow Culture",
+      "printSourceEn": "Neo Glow Culture"
     },
     {
       "id": "bleda-y-rosa-a-place-an-image",
@@ -1859,7 +1894,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Dacsa Produccions",
+      "printSourceEn": "Dacsa Produccions"
     },
     {
       "id": "foreign-travel-2026",
@@ -1941,7 +1978,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Superzoom Film",
+      "printSourceEn": "Superzoom Film"
     },
     {
       "id": "otium-2026",
@@ -2021,7 +2060,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "无形记忆（杭州）文化科技有限公司"
     },
     {
       "id": "september-afternoon-2026",
@@ -2104,7 +2144,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Kino Rebelde",
+      "printSourceEn": "Kino Rebelde"
     },
     {
       "id": "the-birds-tell-me-all-there-is-to-know",
@@ -2192,7 +2234,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Aidan Cronin",
+      "printSourceEn": "Aidan Cronin"
     },
     {
       "id": "the-mirage-bingham-bryant-2026",
@@ -2278,7 +2322,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Terratreme Filmes",
+      "printSourceEn": "Terratreme Filmes"
     },
     {
       "id": "gr26-011",
@@ -2383,7 +2429,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "高先电影有限公司 Golden Scene Company Limited",
+      "printSourceEn": "Golden Scene Company Limited"
     },
     {
       "id": "another-green-world-2026",
@@ -2474,7 +2522,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "方坛"
     },
     {
       "id": "cassowary-2026",
@@ -2561,7 +2610,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "可贵影业（上海）有限公司"
     },
     {
       "id": "four-seasons-in-java-2026",
@@ -2657,7 +2707,9 @@
         ],
         "note": "印尼影视资料库列2.39:1，IMDb列2.35:1。海南展映拷贝的精确比例待确认。",
         "noteEn": "The Indonesian database lists 2.39:1 and IMDb lists 2.35:1. The exact Hainan screening specification remains unconfirmed."
-      }
+      },
+      "printSource": "Goodfellas",
+      "printSourceEn": "Goodfellas"
     },
     {
       "id": "head-to-head-2026",
@@ -2746,7 +2798,9 @@
         "usesEn": [
           "Scope · copy unverified"
         ]
-      }
+      },
+      "printSource": "DreamLab Films",
+      "printSourceEn": "DreamLab Films"
     },
     {
       "id": "master-rezwan-shahriar-sumit-2026",
@@ -2829,7 +2883,9 @@
       },
       "screeningNotes": {
         "12/10-19:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Rezwan Shahriar Sumit",
+      "printSourceEn": "Rezwan Shahriar Sumit"
     },
     {
       "id": "the-remotes-2026",
@@ -2906,7 +2962,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Diversion",
+      "printSourceEn": "Diversion"
     },
     {
       "id": "water-of-the-sea-2026",
@@ -2981,7 +3039,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "视幻文化 Parallax Films",
+      "printSourceEn": "Parallax Films"
     },
     {
       "id": "whispers-in-may-2026",
@@ -3073,7 +3133,8 @@
         ],
         "note": "南特三大洲电影节将DCP列为1.85:1，IMDb另列1.78:1。海南放映的画面有效区域待确认。",
         "noteEn": "Festival des 3 Continents lists a 1.85:1 DCP and IMDb lists 1.78:1. The active image in the Hainan screening remains unconfirmed."
-      }
+      },
+      "printSource": "尾巴咬尾巴影像 / 木裔影视"
     },
     {
       "id": "gr26-013",
@@ -3160,7 +3221,8 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "做事（上海）文化有限公司"
     },
     {
       "id": "9-temples-to-heaven-2026",
@@ -3256,7 +3318,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-06"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "gr26-038",
@@ -3353,7 +3417,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "gh63-102",
@@ -3442,7 +3508,9 @@
           "1.43:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Charades",
+      "printSourceEn": "Charades"
     },
     {
       "id": "gr26-015",
@@ -3529,7 +3597,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "良多电影有限公司 Light Films Limited",
+      "printSourceEn": "Light Films Limited"
     },
     {
       "id": "gr26-045",
@@ -3614,7 +3684,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "gr26-006",
@@ -3710,7 +3782,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "数梦 DDDream",
+      "printSourceEn": "DDDream"
     },
     {
       "id": "gh63-116",
@@ -3800,7 +3874,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Be For Films",
+      "printSourceEn": "Be For Films"
     },
     {
       "id": "gr26-064",
@@ -3897,7 +3973,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "赤角 Radiance",
+      "printSourceEn": "Radiance"
     },
     {
       "id": "a-good-little-soldier-2026",
@@ -3984,7 +4062,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "back-to-buenos-aires-2026",
@@ -4074,7 +4154,9 @@
           "2.00:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Fandango",
+      "printSourceEn": "Fandango"
     },
     {
       "id": "one-minute-to-midnight-2026",
@@ -4161,7 +4243,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Pyramide",
+      "printSourceEn": "Pyramide"
     },
     {
       "id": "variations-on-a-theme-2026",
@@ -4248,7 +4332,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Kraal",
+      "printSourceEn": "Kraal"
     },
     {
       "id": "july-rhapsody-2002",
@@ -4342,7 +4428,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "FILMKO FILMS' LIBRARY",
+      "printSourceEn": "FILMKO FILMS' LIBRARY"
     },
     {
       "id": "echoes-of-the-rainbow-2010",
@@ -4429,7 +4517,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "my-heart-is-that-eternal-rose-1989",
@@ -4520,7 +4609,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "full-alert-1997",
@@ -4612,7 +4702,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "shanghai-blues-1984",
@@ -4704,7 +4795,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "66cc Company Limited",
+      "printSourceEn": "66cc Company Limited"
     },
     {
       "id": "days-of-being-wild-1990",
@@ -4795,7 +4888,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "寰亚电影发行（北京）有限公司"
     },
     {
       "id": "love-at-sea-1963",
@@ -4887,7 +4981,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "wall-engravings-1968",
@@ -4976,7 +5072,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "earth-light-1970",
@@ -5064,7 +5162,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "land-and-freedom-1995",
@@ -5162,7 +5262,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Goodfellas",
+      "printSourceEn": "Goodfellas"
     },
     {
       "id": "alexandria-new-york-2004",
@@ -5249,7 +5351,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "cairo-station-1958",
@@ -5342,7 +5446,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "destiny-1997",
@@ -5436,7 +5542,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "hand-of-justice-2026",
@@ -5528,7 +5636,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Andergraun Films",
+      "printSourceEn": "Andergraun Films"
     },
     {
       "id": "how-come-its-all-green-out-here-2025",
@@ -5619,7 +5729,9 @@
       },
       "screeningNotes": {
         "12/9-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "QČE",
+      "printSourceEn": "QČE"
     },
     {
       "id": "the-home-resort-2026",
@@ -5707,7 +5819,9 @@
       },
       "screeningNotes": {
         "12/7-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映 · 微博电影特别专场（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Uros Tomic",
+      "printSourceEn": "Uros Tomic"
     },
     {
       "id": "wind-talk-to-me-2025",
@@ -5800,7 +5914,9 @@
       },
       "screeningNotes": {
         "12/8-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "exile-s-tales-from-an-island-2026",
@@ -5879,7 +5995,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Yorgos Iliopoulos",
+      "printSourceEn": "Yorgos Iliopoulos"
     },
     {
       "id": "kyuka-before-summers-end-2024",
@@ -5969,7 +6087,9 @@
       },
       "screeningNotes": {
         "12/9-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "the-way-elsewhere-2026",
@@ -6051,7 +6171,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Long Run Productions",
+      "printSourceEn": "Long Run Productions"
     },
     {
       "id": "north-an-epic-journey-of-friendship-2025",
@@ -6138,7 +6260,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "titina-2022",
@@ -6233,7 +6357,9 @@
       },
       "screeningNotes": {
         "12/8-19:00-hn-outdoor-luhuitou-outdoor": "嗨放·露天放映 · 景区免门票（具体时间以现场为准）"
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "hn26-norway-animated-shorts",
@@ -6246,7 +6372,7 @@
       "reg": "eu",
       "dir": "安德烈·斯坎德森 / 恩德雷·伦德·埃里克森 / 伊萨克·耶特森 / 托里尔·科夫",
       "dirO": "Endre Skandfer / Endre Lund Eriksen / Isak Gjertsen / Torill Kove",
-      "syn": "合辑放映，共 4 部短片，总片长 61 分钟。依序为：《峻达岭的小怪物》、《诺亚方舟》、《丹麦诗人》、《也许是大象》。",
+      "syn": "合辑放映，共 4 部短片，总片长 61 分钟。依序为：《峻达岭的小怪物》、《诺拉方舟》、《丹麦诗人》、《也许是大象》。",
       "writers": [],
       "cast": [],
       "genre": [
@@ -6279,10 +6405,12 @@
           "links": {
             "imdb": "tt6180062",
             "lb": "dunder"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
-          "cn": "诺亚方舟",
+          "cn": "诺拉方舟",
           "en": "Nora's Ark",
           "y": 2026,
           "c": "挪威 / 克罗地亚",
@@ -6299,11 +6427,13 @@
             "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映（中国首映）"
           ],
           "poster": "posters/noras-ark-2026.jpg",
-          "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺亚方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺亚方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
+          "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺拉方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺拉方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
           "bioEn": "Endre Lund Eriksen (born 1977) is an acclaimed Norwegian children's author, screenwriter and co-founder of Tromsø studio Fabelfjord, known for beloved books including Pitbull-Terje and the Dunderly series. Co-director Isak Gjertsen is a rising Norwegian animator; together they bring Eriksen's illustrated story Noras Ark to the screen.",
           "links": {
             "lb": "noras-ark"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
           "cn": "丹麦诗人",
@@ -6335,7 +6465,9 @@
               "1.85:1"
             ],
             "checked": "2026-12-02"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
           "cn": "也许是大象",
@@ -6360,7 +6492,9 @@
             "imdb": "tt32601294",
             "lb": "maybe-elephants",
             "douban": "36847474"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         }
       ],
       "section": "挪威电影特别展映",
@@ -6377,10 +6511,10 @@
         "checked": "2026-11-30",
         "sensory": "unverified"
       },
-      "contentNote": "合辑整体面向家庭观众。《诺亚方舟》有洪水灾害与轻度冒险紧张场面，《也许是大象》涉及家庭情绪困扰与婚姻裂痕。依据各片简介与公开资料整理，具体画面与声光强度尚未核实。",
+      "contentNote": "合辑整体面向家庭观众。《诺拉方舟》有洪水灾害与轻度冒险紧张场面，《也许是大象》涉及家庭情绪困扰与婚姻裂痕。依据各片简介与公开资料整理，具体画面与声光强度尚未核实。",
       "editorial": "四部挪威动画短片从孩子的友情一路看到大人的家族往事。前两部讲小伙伴间的嫉妒和一场护虫冒险，后两部出自托里尔·科夫，一部讲父母如何相识，一部讲少女时代随家人搬到内罗毕。可以对照科夫相隔十八年的这两部作品，看旁白式的家族叙述如何延续下来。",
       "poster": "posters/noras-ark-2026.jpg",
-      "posterNote": "短片合辑封面选用收录作品《诺亚方舟》的海报。",
+      "posterNote": "短片合辑封面选用收录作品《诺拉方舟》的海报。",
       "r": [
         null,
         null,
@@ -6405,7 +6539,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "the-fox-king-2025",
@@ -6492,7 +6628,9 @@
           "2.00:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Greenlight Pictures / Da Huang Pictures",
+      "printSourceEn": "Greenlight Pictures / Da Huang Pictures"
     },
     {
       "id": "white-building-2021",
@@ -6582,7 +6720,8 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "北京西河星汇影业有限公司"
     },
     {
       "id": "extra-geography-2026",
@@ -6674,7 +6813,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "The Festival Agency",
+      "printSourceEn": "The Festival Agency"
     },
     {
       "id": "forever-your-maternal-animal-2026",
@@ -6761,7 +6902,9 @@
           "1.50:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "i-built-a-rocket-imagining-your-arrival-2026",
@@ -6853,7 +6996,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Patra Spanou Film",
+      "printSourceEn": "Patra Spanou Film"
     },
     {
       "id": "shana-2026",
@@ -6940,7 +7085,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Les Films du Losange",
+      "printSourceEn": "Les Films du Losange"
     },
     {
       "id": "small-talk-2026",
@@ -7022,7 +7169,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Urban Sales",
+      "printSourceEn": "Urban Sales"
     },
     {
       "id": "everybody-digs-bill-evans-2026",
@@ -7115,7 +7264,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Mister Smith Entertainment",
+      "printSourceEn": "Mister Smith Entertainment"
     },
     {
       "id": "providence-and-the-guitar-2026",
@@ -7200,7 +7351,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Shellac Films",
+      "printSourceEn": "Shellac Films"
     },
     {
       "id": "rider-2026",
@@ -7285,7 +7438,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Movimenti Production / Red Joint / Emotion Network / Rai Cinema",
+      "printSourceEn": "Movimenti Production / Red Joint / Emotion Network / Rai Cinema"
     },
     {
       "id": "rock-weed-and-wheels-2025",
@@ -7374,7 +7529,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Pirexia Films / Cinépolis Distribución",
+      "printSourceEn": "Pirexia Films / Cinépolis Distribución"
     },
     {
       "id": "the-moment-2026",
@@ -7466,7 +7623,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "A24",
+      "printSourceEn": "A24"
     },
     {
       "id": "still-standing-still-stuffed-2026",
@@ -7551,7 +7710,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Admiral Films / STVR",
+      "printSourceEn": "Admiral Films / STVR"
     },
     {
       "id": "american-dollhouse-2026",
@@ -7637,7 +7798,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Blue Finch Films",
+      "printSourceEn": "Blue Finch Films"
     },
     {
       "id": "imposters-2026",
@@ -7723,7 +7886,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Blue Finch Films",
+      "printSourceEn": "Blue Finch Films"
     },
     {
       "id": "silenced-nights-2026",
@@ -7810,7 +7975,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Quantum Films",
+      "printSourceEn": "Quantum Films"
     },
     {
       "id": "snapshot-2026",
@@ -7900,7 +8067,9 @@
         "checked": "2026-12-01",
         "note": "全片采用1:1圆形针孔相机构图",
         "noteEn": "Shot entirely in a 1:1 circular pinhole-camera framing"
-      }
+      },
+      "printSource": "Alief",
+      "printSourceEn": "Alief"
     },
     {
       "id": "crocodile-2026",
@@ -7985,7 +8154,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Crocodile Film Ltd.",
+      "printSourceEn": "Crocodile Film Ltd."
     },
     {
       "id": "the-peril-at-pincer-point-2026",
@@ -8075,7 +8246,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Gittes-Cross Pictures",
+      "printSourceEn": "Gittes-Cross Pictures"
     },
     {
       "id": "this-is-not-a-french-film-2026",
@@ -8156,7 +8329,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Odd Slice Films",
+      "printSourceEn": "Odd Slice Films"
     },
     {
       "id": "hn26-god-skin",
@@ -8231,7 +8406,9 @@
         "12/8-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       },
       "bio": "巴域·普瑞克潘也是泰国导演，早年在 GTH 公司执导恐怖片《Body》，并参与恐怖集锦片《4Bia》的创作；2024 年为 Jungka Studio 执导 Netflix 科幻剧集《Tomorrow and I》，2025 年担任影片《The Stone》的监制。他说自己的作品不拘泥于某一类型，习惯用略带超现实的视角处理社会议题：《Body》写一个人如何用无瑕的假面逃避内疚，《4Bia》触及对异类的霸凌，《Tomorrow and I》则涉及佛教社群、性工作者、性别流动与气候负担。他认为恐怖片的经验，尤其是节奏和声音设计，也帮他拍好了动作场面。",
-      "st": "《神拳赌约》由 Jungka Studio 制作，并获得 Workpoint 与 Major Group 合资的 Karman Line Studio 支持。故事把泰国的刺符（Sak Yant）信仰和纳米科技接在一起：导演提到，许多泰国人把动物刺符视为精神寄托；合作编剧 Pat Pataranutaporn 当时在麻省理工学院做研究，向他介绍了植入肌肉、用来治疗瘫痪的纳米机器人，两人由此设想：如果这种技术能反过来控制身体，会发生什么。\n\n导演从小喜欢格斗游戏，片中的对战机制、终结技和画面界面都借鉴了格斗游戏，希望观众有身在擂台里的感觉。动作由已故动作导演 Panna Rittikrai 创立的 Panna 动作团队设计，招式混合泰拳和孔剧（Khon）舞蹈的身段，动物之力从一开始就写进了编舞。打斗按场次逐步升级：前四场偏向奇幻，第五、六场开始加入粗粝的写实感，最后一场则直接、残酷。\n\n影片由 Sutthirak Subvijitra、Phantira Pipityakorn、Itkron Pungkiatrussamee、Tanawat Cheawaram 和 Arak Amornsupasiri 主演，在加拿大蒙特利尔的 Fantasia 国际电影节首映，2026 年 8 月 27 日由 M Studio 在泰国上映，Well Go USA 购得北美发行权。"
+      "st": "《神拳赌约》由 Jungka Studio 制作，并获得 Workpoint 与 Major Group 合资的 Karman Line Studio 支持。故事把泰国的刺符（Sak Yant）信仰和纳米科技接在一起：导演提到，许多泰国人把动物刺符视为精神寄托；合作编剧 Pat Pataranutaporn 当时在麻省理工学院做研究，向他介绍了植入肌肉、用来治疗瘫痪的纳米机器人，两人由此设想：如果这种技术能反过来控制身体，会发生什么。\n\n导演从小喜欢格斗游戏，片中的对战机制、终结技和画面界面都借鉴了格斗游戏，希望观众有身在擂台里的感觉。动作由已故动作导演 Panna Rittikrai 创立的 Panna 动作团队设计，招式混合泰拳和孔剧（Khon）舞蹈的身段，动物之力从一开始就写进了编舞。打斗按场次逐步升级：前四场偏向奇幻，第五、六场开始加入粗粝的写实感，最后一场则直接、残酷。\n\n影片由 Sutthirak Subvijitra、Phantira Pipityakorn、Itkron Pungkiatrussamee、Tanawat Cheawaram 和 Arak Amornsupasiri 主演，在加拿大蒙特利尔的 Fantasia 国际电影节首映，2026 年 8 月 27 日由 M Studio 在泰国上映，Well Go USA 购得北美发行权。",
+      "printSource": "Jungka Studio / Karman Line Studio",
+      "printSourceEn": "Jungka Studio / Karman Line Studio"
     },
     {
       "id": "hn26-slow-road-to-hainan",
@@ -8791,7 +8968,9 @@
         "跨越泰、日、缅三语境与三组孤寂人群，先后亮相乌迪内远东、富川、纽约亚洲电影节并担任爱沙尼亚塔尔图爱情电影节开幕片。"
       ],
       "st": "《心犬相随》（Gohan / โกฮัง..หัวใจโกโฮม）是泰国王牌制片公司 GDH 559 与《天才枪手》导演纳塔吾·彭皮里亚个人厂牌 BASK 的首次合作，由《姥姥的外孙》制片人万莉迪·蓬西提萨与纳塔吾共同监制。企划缘起于两人对狗的喜爱：最初纳塔吾仅任制片，随后邀来志趣相投的查亚诺普·布恩帕拉科布与阿塔·汉瓦迪共同编剧并敲定三段式结构，自己也下场执导中间章节。三章分别以流浪犬在不同人生阶段被赋予的三个名字——“小饭”（Gohan）、“布朗尼”（Brownie）与“雪儿”（Hima）——串起十年光阴，并赴春武里府是拉差（泰国著名的日企聚集地）与华达科火车站实景拍摄。\n\n为了呈现真实的生命流逝，剧组起用三只对应年龄段的真狗共同饰演主角：幼犬“科里”在筹备初期甚至尚未出生，原主人因移居海外正为它寻找新家；成年篇“米乔克”原本是泰国网络小有名气的网红犬，纳塔吾反复沟通才让狗主人相信并非诈骗；老年篇“希玛”则是纳塔吾在清迈市集偶遇的被弃流浪犬，被带回曼谷治疗后成为银幕主角，导演阿塔·汉瓦迪也融入了自己早年在拉卡邦先皇理工大学求学时校园流浪犬“希玛”的真实记忆。整个拍摄期间，兽医与动物照护专家全程驻组保障犬只福利。\n\n影片于2026年4月1日在曼谷暹罗百丽宫举办首映礼，4月2日泰国公映，首周末力压《超级马力欧银河大电影》夺得票房冠军，本土票房突破300万美元并在越南登顶票房榜，国际发行覆盖40余个国家和地区。随后影片开启密集影展巡礼，先后入选第28届乌迪内远东国际电影节、第30届富川国际奇幻电影节、第25届纽约亚洲电影节“泰国视野”单元，并获选第21届爱沙尼亚塔尔图爱情电影节露天开幕片。",
-      "metadataChecked": "2026-12-03"
+      "metadataChecked": "2026-12-03",
+      "printSource": "GDH",
+      "printSourceEn": "GDH"
     },
     {
       "id": "hn26-outdoor-tianya-1206",
@@ -9039,7 +9218,9 @@
       },
       "screeningNotes": {
         "12/10-16:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Lucky Number",
+      "printSourceEn": "Lucky Number"
     },
     {
       "id": "hn26-arrows",
@@ -9058,39 +9239,46 @@
         null,
         null
       ],
-      "syn": "中国内地导演元栩执导的剧情长片《箭》，入围2026年第8届海南岛国际电影节金椰奖剧情长片竞赛单元，并在本届影展举行世界首映。\n\n影片官方详细剧情简介、完整演职员表与准确片长尚未对外全面公开，将于三亚影展首映期间首次与观众见面，带来华语新生代竞赛新作的未知锋芒。",
+      "syn": "一天，三组人沿着三条线路爬野长城。他们汇聚在山顶的烽火台上，当他们凝视沧桑壮美的长城时，现实烦恼的云也在山间飘起。夜幕降临，他们各怀心事下山，当山上摔死人的消息传来，愧疚也如黑夜般袭来……",
       "writers": [],
-      "cast": [],
+      "cast": [
+        "郑静茹",
+        "柳天齐",
+        "许逗逗"
+      ],
       "genre": [
         "剧情"
       ],
       "language": "汉语普通话",
       "section": "金椰奖竞赛：剧情长片",
       "honors": [
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片（世界首映）",
+        "入选｜2024 中国电影金鸡奖创投大会 · 制作中项目（WIP）单元特别关注项目"
       ],
       "highlights": [
-        "2026年第8届海南岛国际电影节金椰奖主竞赛剧情长片单元两部“世界首映”华语新作之一，此前未在任何国际影展曝光。",
-        "与多部已在戛纳、威尼斯、柏林、釜山载誉归来的国际名作同场角逐金椰奖，呈现华语新锐作者的神秘一面。",
-        "官方资料保持高度神秘，适合喜爱在影展“盲盒开箱”、第一时间见证全球首映惊喜的影迷重点关注。"
+        "三组人沿三条线路爬上同一段野长城，在山顶烽火台交汇，又各怀心事下山，看一段路程怎样把几组陌生人的心事并到一处。",
+        "留意“山上摔死人”的消息传来之后，每个人的愧疚如何像夜色一样落下。",
+        "2024 年入选金鸡创投制作中项目特别关注，在海南金椰奖竞赛单元世界首映。"
       ],
-      "st": "《箭》（英文名 Arrows）由中国内地导演元栩执导，是2026年第8届海南岛国际电影节金椰奖剧情长片竞赛单元中备受好奇的一部“世界首映”华语竞赛片。在2026年12月初影展正式公布金椰奖入围名单之前，本片并未提前释放公开剧情介绍或国际影展履历，保持了十足的神秘感。\n\n作为本届主竞赛单元里与威尼斯、戛纳、柏林获奖佳作同台竞技的中国本土首映新片，《箭》的入选本身即代表了选片团队对其作者表达与成片质地的认可。影片将于2026年12月海南岛国际电影节期间在三亚完成全球首映，届时完整主创阵容、片长与影像风貌也将正式揭晓。",
-      "bio": "元栩（Yuan Xu），中国内地电影导演。2026年，其执导的剧情长片《箭》入围第8届海南岛国际电影节金椰奖剧情长片竞赛单元并举行世界首映，为影展发掘的华语新锐创作力量。",
-      "warnings": [],
+      "st": "《箭》是编剧、导演、制片人元栩的长片作品，2024 年入选中国电影金鸡奖创投大会制作中项目（WIP）单元特别关注项目，2026 年入围第八届海南岛国际电影节金椰奖剧情长片竞赛并在三亚世界首映。\n\n影片把故事放在一天之内、一段野长城上：三组人从三条线路出发，在山顶的烽火台汇合，又在夜幕中各自下山。山上有人坠亡的消息，让原本只是出游的一天变成每个人都要面对的良心拷问。",
+      "bio": "元栩（Yuan Xu），编剧、导演及制片人。长片《箭》入选 2024 年金鸡创投 WIP 特别关注项目，另一部长片《月光，荡漾！》正在后期制作中。由其担任制片人的《小白快跑》曾获 2019 年海南岛国际电影节 H!Action 创投会“三亚关注”奖，编剧作品《马赛的炮仗》入选 2018 年 FIRST 创投。",
+      "warnings": [
+        "角色死亡"
+      ],
       "moods": [
-        "烧脑",
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
-        "checked": "2026-12-03",
+        "checked": "2026-12-11",
         "sensory": "unverified"
       },
-      "contentNote": "本片为第8届海南岛国际电影节世界首映竞赛新片，官方剧情简介、内容提示及画面声光强度均尚未公开，待首映后补充核实。",
-      "editorial": "每一届电影节主竞赛单元里，总有那么一两部在首映前几乎零剧透、零影评的“盲盒”新片——今年海南金椰奖里，《箭》正是这样一份留给现场观众的未知悬念。没有先入为主的影评标签，也没有既定的风格预期，如果你享受在影厅灯灭那一刻与一部全新华语作品素面相见的纯粹体验，这场世界首映值得留出一个席位。",
+      "contentNote": "剧情涉及登山途中有人坠亡，以及随之而来的愧疚与心理压力。依据官方简介整理，具体画面与声光强度尚未核实，请结合个人情况选择。",
+      "editorial": "一段野长城、三条上山的路、一个关于坠亡的消息——《箭》把群像放进一天的登山行程里，看现实的烦恼怎样在山顶短暂散开，又在下山时随愧疚一起压回来。喜欢在封闭时空里观察人物关系与道德余波的观众，可以留意这部金椰奖竞赛的世界首映华语新片。",
       "poster": "posters/hn26-arrows.jpg",
       "ratingChecked": "2026-12-03",
-      "metadataChecked": "2026-12-03",
+      "metadataChecked": "2026-12-11",
       "aspectRatio": {
         "status": "pending",
         "ratios": []
@@ -9103,11 +9291,12 @@
         "kind": "festival",
         "checked": "2026-12-03"
       },
-      "min": 100,
+      "min": 98,
       "screeningNotes": {
         "12/8-13:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/11-10:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "厦门直觉映画影业有限公司"
     },
     {
       "id": "hn26-goodbye-cruel-world",
@@ -9189,7 +9378,9 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "hn26-heysel-85",
@@ -9284,7 +9475,9 @@
       },
       "screeningNotes": {
         "12/10-14:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Salaud Morisset",
+      "printSourceEn": "Salaud Morisset"
     },
     {
       "id": "hn26-house-of-the-wind",
@@ -9367,7 +9560,9 @@
       },
       "screeningNotes": {
         "12/11-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Celluloid Dreams",
+      "printSourceEn": "Celluloid Dreams"
     },
     {
       "id": "hn26-poems-of-the-rainy-season",
@@ -9392,14 +9587,14 @@
       ],
       "cast": [
         "沈诗雨",
-        "李晓功",
+        "李晓玏",
         "胡伊一",
         "向进"
       ],
       "genre": [
         "剧情"
       ],
-      "language": "汉语普通话",
+      "language": "汉语普通话 / 台州方言",
       "section": "金椰奖竞赛：剧情长片",
       "honors": [
         "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
@@ -9447,7 +9642,8 @@
       "screeningNotes": {
         "12/9-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/11-13:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "杭州吉曼星空影视文化有限公司"
     },
     {
       "id": "hn26-sometimes-sadness",
@@ -9532,7 +9728,9 @@
       "screeningNotes": {
         "12/7-16:00-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/10-14:00-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "LAS FLORES",
+      "printSourceEn": "LAS FLORES"
     },
     {
       "id": "hn26-the-phantom",
@@ -9618,7 +9816,9 @@
       },
       "screeningNotes": {
         "12/7-13:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "El Pampero Cine",
+      "printSourceEn": "El Pampero Cine"
     },
     {
       "id": "hn26-there-will-be-snow",
@@ -9703,7 +9903,9 @@
       "screeningNotes": {
         "12/7-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/9-10:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "北京天浩盛世娱乐文化有限公司 T.H. Entertainment",
+      "printSourceEn": "T.H. Entertainment"
     },
     {
       "id": "hn26-too-many-beasts",
@@ -9796,7 +9998,9 @@
       },
       "screeningNotes": {
         "12/11-13:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "hn26-agaar",
@@ -9877,7 +10081,8 @@
       },
       "screeningNotes": {
         "12/8-20:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "上海晴时语文化传媒有限公司"
     },
     {
       "id": "hn26-gabin",
@@ -9955,7 +10160,9 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "LIGHTDOX",
+      "printSourceEn": "LIGHTDOX"
     },
     {
       "id": "hn26-hazara-town",
@@ -10035,7 +10242,9 @@
       },
       "screeningNotes": {
         "12/10-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Filmotor",
+      "printSourceEn": "Filmotor"
     },
     {
       "id": "hn26-like-any-other-mortal",
@@ -10115,7 +10324,9 @@
       },
       "screeningNotes": {
         "12/9-13:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Gargantua Film Distribution",
+      "printSourceEn": "Gargantua Film Distribution"
     },
     {
       "id": "hn26-the-clearing",
@@ -10196,7 +10407,9 @@
       },
       "screeningNotes": {
         "12/9-10:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Kino Rebelde",
+      "printSourceEn": "Kino Rebelde"
     },
     {
       "id": "hn26-amma-do-giraffes-cry",
@@ -10278,7 +10491,9 @@
         "festivalEn": "Visions du Réel",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "Raina",
+      "printSourceEn": "Raina"
     },
     {
       "id": "hn26-gy-shorts-2",
@@ -10333,7 +10548,9 @@
           "c": "索马里 / 奥地利 / 德国",
           "min": 27,
           "dir": "莫·哈拉韦",
-          "dirO": "Mo Harawe"
+          "dirO": "Mo Harawe",
+          "printSource": "Square Eyes",
+          "printSourceEn": "Square Eyes"
         },
         {
           "cn": "月宫",
@@ -10342,7 +10559,9 @@
           "c": "中国大陆 / 美国",
           "min": 19,
           "dir": "余佳麒",
-          "dirO": "Jiaqi Yu"
+          "dirO": "Jiaqi Yu",
+          "printSource": "余佳麒",
+          "printSourceEn": "Jiaqi Yu"
         },
         {
           "cn": "何日再相逢",
@@ -10351,7 +10570,8 @@
           "c": "中国大陆",
           "min": 25,
           "dir": "杨圆圆",
-          "dirO": "Luka Yuanyuan Yang"
+          "dirO": "Luka Yuanyuan Yang",
+          "printSource": "北京圆场影视文化有限公司"
         },
         {
           "cn": "雷霆排",
@@ -10360,7 +10580,9 @@
           "c": "哥伦比亚 / 法国",
           "min": 15,
           "dir": "泰奥·蒙托亚",
-          "dirO": "Theo Montoya"
+          "dirO": "Theo Montoya",
+          "printSource": "Gargantua Film Distribution",
+          "printSourceEn": "Gargantua Film Distribution"
         },
         {
           "cn": "妈妈，长颈鹿会哭吗？",
@@ -10369,7 +10591,9 @@
           "c": "捷克 / 印度",
           "min": 27,
           "dir": "卡蒂凯亚·萨克塞纳",
-          "dirO": "Kartikeya Saxena"
+          "dirO": "Kartikeya Saxena",
+          "printSource": "Raina",
+          "printSourceEn": "Raina"
         }
       ],
       "aspectRatio": {
@@ -10459,7 +10683,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "蒋子重",
+      "printSourceEn": "Jiang Zizhong"
     },
     {
       "id": "hn26-language-of-heart",
@@ -10531,7 +10757,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Re:Anima",
+      "printSourceEn": "Re:Anima"
     },
     {
       "id": "hn26-moon-palace",
@@ -10555,7 +10783,11 @@
       "writers": [
         "余佳麒"
       ],
-      "cast": [],
+      "cast": [
+        "陆燕",
+        "余建华",
+        "余佳麒"
+      ],
       "genre": [
         "实验",
         "纪录片"
@@ -10604,7 +10836,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "余佳麒",
+      "printSourceEn": "Jiaqi Yu"
     },
     {
       "id": "hn26-multo",
@@ -10686,7 +10920,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Lights On",
+      "printSourceEn": "Lights On"
     },
     {
       "id": "hn26-normal-planet",
@@ -10767,7 +11003,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Square Eyes",
+      "printSourceEn": "Square Eyes"
     },
     {
       "id": "hn26-gy-shorts-1",
@@ -10819,7 +11057,9 @@
           "c": "德国",
           "min": 29,
           "dir": "丹尼尔·胡斯",
-          "dirO": "Daniel Huss"
+          "dirO": "Daniel Huss",
+          "printSource": "Filmakademie Baden-Württemberg",
+          "printSourceEn": "Filmakademie Baden-Württemberg"
         },
         {
           "cn": "穆尔托",
@@ -10828,7 +11068,9 @@
           "c": "美国 / 菲律宾",
           "min": 17,
           "dir": "科尔曼·韦默",
-          "dirO": "Coleman Weimer"
+          "dirO": "Coleman Weimer",
+          "printSource": "Lights On",
+          "printSourceEn": "Lights On"
         },
         {
           "cn": "皑皑星辉",
@@ -10837,7 +11079,9 @@
           "c": "美国",
           "min": 27,
           "dir": "蒋子重",
-          "dirO": "Jiang Zizhong"
+          "dirO": "Jiang Zizhong",
+          "printSource": "蒋子重",
+          "printSourceEn": "Jiang Zizhong"
         },
         {
           "cn": "语言的尽头",
@@ -10846,7 +11090,9 @@
           "c": "比利时 / 芬兰 / 伊朗 / 葡萄牙",
           "min": 10,
           "dir": "卡斯拉·亚兹达尼",
-          "dirO": "Kasra Yazdani"
+          "dirO": "Kasra Yazdani",
+          "printSource": "Re:Anima",
+          "printSourceEn": "Re:Anima"
         },
         {
           "cn": "普通星球",
@@ -10855,7 +11101,9 @@
           "c": "法国",
           "min": 30,
           "dir": "埃吉姆·巴比尔 / 古尔赫姆·考西 / 昆汀·海格亚克",
-          "dirO": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h"
+          "dirO": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h",
+          "printSource": "Square Eyes",
+          "printSourceEn": "Square Eyes"
         }
       ],
       "aspectRatio": {
@@ -10941,7 +11189,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Filmakademie Baden-Württemberg",
+      "printSourceEn": "Filmakademie Baden-Württemberg"
     },
     {
       "id": "hn26-see-you-someday",
@@ -10960,11 +11210,15 @@
         null,
         null
       ],
-      "syn": "在时间流转与聚散离合的缝隙里，影片以细腻温润的视角回望一段尚未画上句号的羁绊与思念。当往昔的记忆、离别的余温与对重逢的期许交织在同一帧画面中，“何日再相逢”既是一声轻轻的追问，也是留给时光与远方故人的温柔注脚。\n\n作为导演杨圆圆的最新短片力作，本片延续她一贯游走于档案记忆、跨文化叙事与女性生命经验之间的诗意笔法，将于第8届海南岛国际电影节金椰奖短片竞赛单元迎来世界首映。",
+      "syn": "外婆走后，女儿一家回到海南“印尼村”，一代归侨在印尼老歌与中文红歌之间，唱着没说完的告别。\n\n作为导演杨圆圆的最新短片力作，本片延续她一贯游走于档案记忆、跨文化叙事与女性生命经验之间的诗意笔法，将于第8届海南岛国际电影节金椰奖短片竞赛单元迎来世界首映。",
       "writers": [
         "杨圆圆"
       ],
-      "cast": [],
+      "cast": [
+        "庄芳娇",
+        "钟艳苑",
+        "钟庆敏"
+      ],
       "genre": [
         "剧情"
       ],
@@ -11008,7 +11262,8 @@
         "status": "pending",
         "ratios": []
       },
-      "min": 25
+      "min": 25,
+      "printSource": "北京圆场影视文化有限公司"
     },
     {
       "id": "hn26-thunder-platoon",
@@ -11032,7 +11287,11 @@
       "writers": [
         "泰奥·蒙托亚"
       ],
-      "cast": [],
+      "cast": [
+        "胡安·卡米洛·哈拉米略·皮德拉伊塔",
+        "妮可·达亚娜·格里萨莱斯",
+        "亚历山大·托罗·帕尼亚瓜"
+      ],
       "genre": [
         "剧情",
         "战争"
@@ -11084,7 +11343,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Gargantua Film Distribution",
+      "printSourceEn": "Gargantua Film Distribution"
     },
     {
       "id": "hn26-whispers-of-a-burning-scent",
@@ -11161,7 +11422,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Square Eyes",
+      "printSourceEn": "Square Eyes"
     },
     {
       "id": "hn26-gertrud-1964",
