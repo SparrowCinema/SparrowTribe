@@ -2,12 +2,14 @@
    人物编号与各种译名在 data/people.json，按名字对编号的规则在 shared/people.js（网站、检查脚本共用）。影片数据里不存编号：
    打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
    英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
-let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",personReturn="";
+let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",personReturn="",PEOPLE_PHOTOS={};
 function loadPeople(){
   if(PEOPLE_IDX)return Promise.resolve(PEOPLE_IDX);
   if(typeof SparrowPeople==="undefined")return Promise.resolve(null);
-  if(!PEOPLE_LOAD)PEOPLE_LOAD=fetch("data/people.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();})
-    .then(j=>{PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
+  /* 导演头像署名（data/people-photos.json，2026-12-12）和人物表一起取；头像没取到不影响导演页 */
+  if(!PEOPLE_LOAD)PEOPLE_LOAD=Promise.all([fetch("data/people.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();}),
+    fetch("data/people-photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+    .then(([j,ph])=>{PEOPLE_PHOTOS={};((ph&&ph.photos)||[]).forEach(x=>{if(x&&x.id&&x.f)PEOPLE_PHOTOS[x.id]=x;});PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
     .catch(e=>{console.warn("导演资料未加载",e);PEOPLE_LOAD=null;return null;});
   return PEOPLE_LOAD;
 }
@@ -78,11 +80,14 @@ function personPage(id){
   const cols=window.SparrowLibrary.posterColumns(innerWidth,innerHeight);
   const card=f=>{const ns=nextShow(f),s=personSeen(f.id);
     return `<div class="pw-cell"><a class="pw-card pp-card" href="#film-${esc(f.id)}" aria-label="${esc(f.cn+(f.y?" ("+f.y+")":""))}"><div class="pw-poster"><span class="pw-placeholder">${esc(f.cn)}</span>${pst(f.id)?pimg(f.id,360,'loading="lazy" class="pw-image" alt=""'):""}${s?`<span class="pp-seen">${esc(tr("已看"))}</span>`:""}</div><span class="pp-cap"><b>${esc(f.cn)}</b>${f.y?`<small>${esc(f.y)}</small>`:""}${ns?`<small class="pp-next"><em>${esc(tr("下一场"))} ${esc(ns.d)} ${esc(tr(wk(ns.d)))}</em></small>`:""}</span></a></div>`;};
-  main.innerHTML=`<section class="view gut person-page" data-person="${esc(id)}"><div class="page-heading"><div><small>DIRECTOR</small><h1 class="sec">${esc(name)}</h1>${other||life?`<p class="pp-meta">${[other,life].filter(Boolean).map(esc).join(" · ")}</p>`:""}${alts.length?`<p class="pp-meta pp-alt">${esc(tr("也译作"))} ${alts.map(esc).join(en?", ":"、")}</p>`:""}</div></div>
+  /* 头像：有照片用照片（维基共享资源，下方注明作者和授权），没有就显示名字的第一个字 */
+  const ph=PEOPLE_PHOTOS[id],credit=ph?SparrowPeople.photoCredit(ph,en):"";
+  const avatar=`<div class="pp-avatar" aria-hidden="true"><span>${esc(SparrowPeople.initial(p,en))}</span>${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</div>`;
+  main.innerHTML=`<section class="view gut person-page" data-person="${esc(id)}"><div class="page-heading pp-head">${avatar}<div class="pp-headt"><small>DIRECTOR</small><h1 class="sec">${esc(name)}</h1>${other||life?`<p class="pp-meta">${[other,life].filter(Boolean).map(esc).join(" · ")}</p>`:""}${alts.length?`<p class="pp-meta pp-alt">${esc(tr("也译作"))} ${alts.map(esc).join(en?", ":"、")}</p>`:""}${credit?`<p class="pp-credit">${ph.src?`<a href="${esc(ph.src)}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)}</p>`:""}</div></div>
   <p class="pw-hint pp-count">${esc(count)}</p>
   ${films.length?`<div class="pw-grid" style="--cols:${cols}">${films.map(card).join("")}</div>`:`<div class="empty-plan"><h3>${esc(tr("片库里暂时没有这位导演的影片"))}</h3></div>`}
   <section class="fd-sec pp-bio" id="pp-bio" hidden><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"></div></section></section>`;
-  main.querySelectorAll(".pw-image").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;}));
+  main.querySelectorAll(".pw-image,.pp-avatar img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const c=main.querySelector(".pp-credit");if(img.closest(".pp-avatar")&&c)c.hidden=true;}));
   personBio(id,solo);
 }
 /* 导演介绍取自这位导演单独执导的影片里最新一部写了导演介绍的（几部影片的介绍是同一位导演，内容相近）；精简数据下先补全影片详情 */

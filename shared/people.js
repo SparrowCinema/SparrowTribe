@@ -103,7 +103,23 @@
     return out;
   }
 
-  var api = { directorsOf: directorsOf, index: index, idOf: idOf, idsOf: idsOf, newId: newId, cnKey: cnKey, enKey: enKey, enTokens: enTokens };
+  // 导演头像（2026-12-12）：没有照片时显示的那个字。中文版取中文名第一个字，英文版取外文名第一个字母
+  function initial(p, en) {
+    var s = String((en && p && p.o) || (p && p.cn) || (p && p.o) || '').replace(/^[\s·・•"'“‘(（]+/, '');
+    var ch = Array.from ? Array.from(s)[0] : s.charAt(0);
+    return ch ? ch.toUpperCase() : '';
+  }
+
+  // 头像署名一行：「照片：作者 · CC BY-SA 4.0 · 维基共享资源」。ph 是 data/people-photos.json 里的一条
+  function photoCredit(ph, en) {
+    if (!ph) return '';
+    var lic = String(ph.lic || '').trim();
+    if (/^(public domain|pdm?)\b/i.test(lic)) lic = en ? 'Public domain' : '公有领域';
+    var parts = [ph.by, lic, en ? 'Wikimedia Commons' : '维基共享资源'].filter(function (x) { return x; });
+    return (en ? 'Photo: ' : '照片：') + parts.join(' · ');
+  }
+
+  var api = { directorsOf: directorsOf, index: index, idOf: idOf, idsOf: idsOf, newId: newId, cnKey: cnKey, enKey: enKey, enTokens: enTokens, initial: initial, photoCredit: photoCredit };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SparrowPeople = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -6,6 +6,7 @@ const I = require('../../utils/i18n.js');
 const Lib = require('../../utils/library.js');
 const MyP = require('../../utils/myposter.js');
 const Dirs = require('../../utils/directors.js');
+const People = require('../../utils/people.js');
 const Stats = require('../../utils/stats.js');
 const t = I.tr;
 const app = getApp();
@@ -26,6 +27,8 @@ Page({
   },
   onUnload() { clearTimeout(this._waitT); this._resize && wx.offWindowResize && wx.offWindowResize(this._resize); this.offData && this.offData(); this.offWatch && this.offWatch(); },
   measure(size) { let v = size; try { if (!v) v = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync(); } catch (e) { } this.setData({ cols: Lib.posterColumns(v && v.windowWidth, v && v.windowHeight) }); },
+  // 头像取不到时退回名字第一个字，署名一起去掉
+  photoError() { this._photoFail = this.data.photo; this.setData({ photo: '' }); },
   build() {
     const data = app.globalData.data, id = this.id;
     if (!data) return;
@@ -49,7 +52,9 @@ Page({
       : '片库里有 ' + n + ' 部' + (seen ? '，你看过 ' + seen + ' 部' : '') + (upcoming ? '，' + upcoming + ' 部有排片' : '');
     clearTimeout(this._waitT);
     wx.setNavigationBarTitle({ title: name });
-    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, bio: this._bio || [] });
+    const ph = p.ph && p.ph.u ? p.ph : null;
+    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, bio: this._bio || [],
+      initial: People.initial(p, en), photo: ph && this._photoFail !== ph.u ? ph.u : '', credit: ph ? People.photoCredit(ph, en) : '' });
     if (this._statted !== id) { this._statted = id; Stats.stat('pv', 'person'); }
     this.loadBio(id, solo);
   },

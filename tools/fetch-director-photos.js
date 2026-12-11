@@ -49,7 +49,7 @@ async function commonsMeta(files) {
 
 // 只收公开授权：公有领域、CC0、CC BY、CC BY-SA（维基共享资源本身只收这些，再确认一遍）
 function freeLicense(lic) {
-  return /public domain|^pd\b|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(lic || '').trim());
+  return /public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(lic || '').trim());
 }
 
 async function download(url, to) {
