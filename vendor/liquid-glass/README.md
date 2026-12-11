@@ -24,3 +24,5 @@
 
 
 第 4 条（2026-12-10）：个人排片按天卡片 `.pday` 与排片首页「今日我的排片」`.my-today` 做成透明玻璃卡片（`.lg-daycard`，tint 0.5）。卡片靠近屏幕 700px 内才挂玻璃、离远卸掉；每张卡片带 `data-lg-card` 编号并作为 GlassLayer 的 `except`，卡片自己的字不进快照，边缘不出叠影（`#ai-portrait` 同样处理）。导出预览 `.share-paper` 里的不挂。
+
+底栏折射（2026-12-10，用户选「滑动时折射，停下变干净」）：只有当前格带 `data-lg-noglass` 且在透镜上面；透镜滑动时（`.in[data-glass-moving]`）其他格沉到透镜下，由透镜折射放大，停下后透镜只在当前格，不重影。重打 lg.js 时库还要打 `src/dom-snapshot.patch`：快照克隆 SVG 时把 opacity / display / 描边 / transform 等计算样式写进克隆，透镜里的图标才不会变形。

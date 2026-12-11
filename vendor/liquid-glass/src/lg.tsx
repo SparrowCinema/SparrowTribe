@@ -63,9 +63,12 @@ function Lens() {
     const sync = () => {
       tabs().forEach((t, i) => {
         t.setAttribute('role', 'tab')
-        // Tabs sit above the lens (z-index 31): the lens must not paint its own copies of them
+        // The current tab sits above the lens (z-index 31): the lens must not paint its own copy of it
         // (patched into glass-lens paintOptions: elements with data-lg-noglass are skipped).
-        t.setAttribute('data-lg-noglass', '')
+        // The other tabs drop under the lens while it moves (app.css), so the lens bends them: refraction
+        // only while sliding, a clean icon at rest, never two copies on top of each other.
+        if (i === current() || t.classList.contains('lg-top')) t.setAttribute('data-lg-noglass', '')
+        else t.removeAttribute('data-lg-noglass')
         // …and its rim must not mirror them either (drawAround skips data-glass-skip).
         t.setAttribute('data-glass-skip', '')
         t.setAttribute('aria-selected', String(i === current()))
@@ -81,7 +84,7 @@ function Lens() {
     }
     sync()
     const mo = new MutationObserver(sync)
-    tabs().forEach((t) => mo.observe(t, { attributes: true, attributeFilter: ['aria-current'] }))
+    tabs().forEach((t) => mo.observe(t, { attributes: true, attributeFilter: ['aria-current', 'class'] }))
     return () => mo.disconnect()
   }, [])
   return <GlassLens value={v < 0 ? null : v} orientation="horizontal" />
