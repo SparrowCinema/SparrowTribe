@@ -5,7 +5,8 @@
    照片来自维基共享资源，都是公开授权；页面上照片下方注明作者和授权（公有领域也注明来源）。
 
    需要联网和 ImageMagick（convert），在 GitHub Actions 里跑（.github/workflows/director-photos-fetch.yml）。
-   已经有的头像不重取；--refresh 全部重取。data/people-photos.json 的 hide 里列的编号永远不放头像（认错人、照片不合适时手动加）。
+   已经有的头像不重下照片，但署名和授权每次按维基共享资源现在写的重新整理（授权变成不公开的就去掉头像）；--refresh 全部重取。
+   data/people-photos.json 的 hide 里列的编号永远不放头像（认错人、照片不合适时手动加）。
 
    用法：node tools/fetch-director-photos.js [--refresh] [--limit N]
 */
@@ -22,12 +23,22 @@ const WIDTH = 320; // 导演页头像最大显示约 112px，按 3 倍屏留够
 function arg(name) { return process.argv.includes(name); }
 function argv(name, d) { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : d; }
 
-// 作者：维基共享资源给的是一段 HTML，去掉标签和多余空白；太长的截短
+// 作者：维基共享资源给的是一段 HTML，常带来源说明（Flickr 的「某某 from 城市」、「User:某某」、截图来源等）。
+// 这里只留作者名字：去掉标签和多余空白，按常见写法裁掉说明；认不出作者时留空（页面上只写授权和维基共享资源，点开有完整信息）
 function cleanArtist(html) {
   let s = String(html || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   s = s.replace(/\s+/g, ' ').trim();
-  if (/^(unknown|unknown author|anonymous)$/i.test(s)) s = '';
-  return s.length > 60 ? s.slice(0, 58).trim() + '…' : s;
+  const credit = s.match(/photo credit:\s*([^,\]\[;]+)/i);
+  if (credit) s = credit[1];
+  s = s.replace(/^no machine-readable author provided\.\s*/i, '').replace(/~commonswiki\b.*$/i, '');
+  s = s.replace(/^[^:]*\.(jpe?g|png|tiff?):\s*/i, '');               // 「原图.jpg: 作者 derivative work: …」
+  s = s.replace(/\s*derivative work:.*$/i, '').replace(/:\s*автор.*$/i, '');
+  s = s.replace(/^(foto|photo|photograph|photographer)\s*:\s*/i, '').replace(/\s*\/\s*ausschnitt:.*$/i, '');
+  s = s.replace(/\s*\[[^\]]*\]?.*$/, '');                          // 方括号里的说明
+  s = s.replace(/^user:/i, '').replace(/\s+from\s+[A-Z][^,]*(,\s*[^,]+)*$/, ''); // Flickr：「名字 from 城市, 国家」
+  s = s.replace(/,\s+(an?|the)\s.*$/i, '').replace(/;.*$/, '').replace(/([a-z]{2})\.\s+[A-Z].*$/, "$1").replace(/…$/, '').trim();
+  if (/unknown|anonymous|^first published|work-for-hire/i.test(s)) s = '';
+  return s.length > 40 ? s.slice(0, 38).trim() + '…' : s;
 }
 
 async function commonsMeta(files) {
@@ -86,7 +97,9 @@ async function main() {
 
   const want = [...result.entries()].filter(([id, r]) => r.image && !hide.has(id) && (refresh || !have.has(id) || !fs.existsSync(path.join(ROOT, have.get(id).f))));
   console.log(`按影片对上且有照片 ${[...result.values()].filter(r => r.image).length} 位，这次要取 ${want.length} 位`);
-  const meta = await commonsMeta([...new Set(want.map(([, r]) => r.image))]);
+  // 署名每次都按维基共享资源现在写的重新整理（只查信息，不重下照片）
+  const keep = [...result.entries()].filter(([id, r]) => r.image && !hide.has(id));
+  const meta = await commonsMeta([...new Set(keep.map(([, r]) => r.image))]);
 
   fs.mkdirSync(path.join(ROOT, DIR), { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dirphoto-'));
@@ -106,6 +119,14 @@ async function main() {
       have.set(id, { id, f: rel, w: dim[0], h: dim[1], by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page, qid: r.qid });
     } catch (e) { skipped.push(id + '：下载或转换失败 ' + (e.message || e)); }
     await A.sleep(250);
+  }
+
+  const wanted = new Set(want.map(([id]) => id));
+  for (const [id, r] of keep) {
+    const p = have.get(id), m = meta.get(r.image);
+    if (!p || wanted.has(id) || !m) continue;
+    if (m.nonFree || !freeLicense(m.lic)) { skipped.push(id + '：授权变了（' + (m.lic || '空') + '），去掉头像'); have.delete(id); const f = path.join(ROOT, p.f); if (fs.existsSync(f)) fs.unlinkSync(f); continue; }
+    Object.assign(p, { by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page });
   }
 
   // 已经不在人物表、或后来加进 hide 的，连同照片文件一起去掉
