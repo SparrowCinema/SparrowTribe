@@ -66,6 +66,79 @@
       "image": "Peter Ho-sun Chan at TIFF 2025 01.jpg",
       "src": "https://commons.wikimedia.org/wiki/File:Peter_Ho-sun_Chan_at_TIFF_2025_01.jpg",
       "checked": "2026-12-12"
+    },
+    {
+      "id": "fernanda-tovar",
+      "image": "Fernanda Tovar at the 2026 Busan International Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Fernanda_Tovar_at_the_2026_Busan_International_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://cineuropa.org/en/interview/489305/",
+      "identityNote": "Sad Girlz：Cineuropa 导演专访；釜山电影节现场单人照"
+    },
+    {
+      "id": "grzegorz-debowski",
+      "image": "Grzegorz Dębowski at the 2026 Busan International Film Festival. 02.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Grzegorz_D%C4%99bowski_at_the_2026_Busan_International_Film_Festival._02.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.labiennale.org/en/cinema/2026/orizzonti/cudze-rzeczy-what-belongs-others",
+      "identityNote": "What Belongs to Others：威尼斯电影节片目导演署名；釜山电影节现场单人照"
+    },
+    {
+      "id": "hirose-nanako",
+      "image": "Nanako Hirose at the 2026 Busan International Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Nanako_Hirose_at_the_2026_Busan_International_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://biff.kr/pop/20260918/2026_BIFF_Ticket_Catalogue.pdf?ver=3#page=24",
+      "identityNote": "Between Two Lovers：釜山电影节场刊导演介绍；原图说明同片"
+    },
+    {
+      "id": "helene-rosselet-ruiz",
+      "image": "Hélène Rosselet-Ruiz at the 2026 Cannes Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:H%C3%A9l%C3%A8ne_Rosselet-Ruiz_at_the_2026_Cannes_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.festival-cannes.com/en/f/le-triangle-d-or/",
+      "identityNote": "Le Triangle d’Or：戛纳官方片目导演；摄影师明示单人肖像",
+      "credit": "Gabriel Hutchinson / WikiPortraits"
+    },
+    {
+      "id": "le-bao",
+      "image": "Director Lê Bâo at 2026 Locarno Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_B%C3%A2o_at_2026_Locarno_Film_Festival_01.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://biff.kr/eng/html/program/prog_view.asp?QueryStep=2&c_idx=432&idx=90097",
+      "identityNote": "Hearing：釜山电影节资料导演署名；洛迦诺导演单人照"
+    },
+    {
+      "id": "marysia-nikitiuk",
+      "image": "Marysia Nikitiuk Toronto.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Marysia_Nikitiuk_Toronto.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.berlinale.de/en/2026/programme/202601639.html",
+      "identityNote": "Traces：柏林电影节联合导演署名；多伦多乌克兰电影活动明确人物"
+    },
+    {
+      "id": "michelle-zhou",
+      "image": "Michelle Zhou at 2026 Busan International Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Michelle_Zhou_at_2026_Busan_International_Film_Festival_01.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.labiennale.org/en/cinema/2026/orizzonti/huangyan-shenghuo-big-little-things",
+      "identityNote": "Big Little Things：威尼斯官方导演署名；釜山电影节女性导演对谈单人照"
+    },
+    {
+      "id": "rebeca-huntt",
+      "image": "Rebeca Huntt at the 2026 Toronto International Film Festival 2.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Rebeca_Huntt_at_the_2026_Toronto_International_Film_Festival_2.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://qdocfilmfest.org/rapinoe",
+      "identityNote": "Rapinoe：QDoc电影节导演署名；TIFF导演单人照"
+    },
+    {
+      "id": "sam-mcconnell",
+      "image": "Sam McConnell for \"The Test\" at the Deauville American Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Sam_McConnell_for_%22The_Test%22_at_the_Deauville_American_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.frameline.org/films/frameline50/test",
+      "identityNote": "Test：Frameline 电影节导演署名；多维尔电影节同片单人照"
     }
   ]
 }
