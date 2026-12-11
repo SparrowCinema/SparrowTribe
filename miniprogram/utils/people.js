@@ -110,12 +110,13 @@
     return ch ? ch.toUpperCase() : '';
   }
 
-  // 头像署名一行：「照片：作者 · CC BY-SA 4.0 · 维基共享资源」。ph 是 data/people-photos.json 里的一条
+  // 头像署名一行：「照片：作者 · CC BY-SA 4.0 · 维基共享资源」；其他公开来源用 ph.site。ph 是 data/people-photos.json 里的一条
   function photoCredit(ph, en) {
     if (!ph) return '';
     var lic = String(ph.lic || '').trim();
     if (/^(public domain|pdm?)\b/i.test(lic)) lic = en ? 'Public domain' : '公有领域';
-    var parts = [ph.by, lic, en ? 'Wikimedia Commons' : '维基共享资源'].filter(function (x) { return x; });
+    var site = ph.site ? String(ph.site).trim() : (en ? 'Wikimedia Commons' : '维基共享资源');
+    var parts = [ph.by, lic, site].filter(function (x) { return x; });
     return (en ? 'Photo: ' : '照片：') + parts.join(' · ');
   }
 

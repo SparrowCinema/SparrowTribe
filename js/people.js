@@ -3,14 +3,15 @@
    打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
    编剧、主演、出镜里的名字是人物表里已有的人时也可以点（2026-12-12），这一页另列这些影片。
    英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
-let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",PEOPLE_PHOTOS={};
+let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",PEOPLE_PHOTOS={},PEOPLE_PROFILES={};
 function loadPeople(){
   if(PEOPLE_IDX)return Promise.resolve(PEOPLE_IDX);
   if(typeof SparrowPeople==="undefined")return Promise.resolve(null);
   /* 导演头像署名（data/people-photos.json，2026-12-12）和人物表一起取；头像没取到不影响导演页 */
   if(!PEOPLE_LOAD)PEOPLE_LOAD=Promise.all([fetch("data/people.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();}),
-    fetch("data/people-photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
-    .then(([j,ph])=>{PEOPLE_PHOTOS={};((ph&&ph.photos)||[]).forEach(x=>{if(x&&x.id&&x.f)PEOPLE_PHOTOS[x.id]=x;});PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
+    fetch("data/people-photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch("data/people-profiles.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+    .then(([j,ph,profiles])=>{PEOPLE_PROFILES=profiles.profiles||{};PEOPLE_PHOTOS={};((ph&&ph.photos)||[]).forEach(x=>{if(x&&x.id&&x.f)PEOPLE_PHOTOS[x.id]=x;});PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
     .catch(e=>{console.warn("导演资料未加载",e);PEOPLE_LOAD=null;return null;});
   return PEOPLE_LOAD;
 }
@@ -120,7 +121,7 @@ function personPage(id){
   try{routeMeta(activeRoute);}catch(e){}
   const en=LANG==="en",films=(personFilmMap().get(id)||[]).slice().sort((a,b)=>(b.y||0)-(a.y||0)||String(a.cn).localeCompare(String(b.cn),en?"en":"zh"));
   const solo=films.filter(f=>dirEntries(f,false).length===1&&!f.coDirector);
-  const life=(solo.find(f=>f.dirLife)||{}).dirLife||"";
+  const profile=PEOPLE_PROFILES[id]||{},life=(en?profile.lifeEn:profile.life)||(solo.find(f=>f.dirLife)||{}).dirLife||"";
   const name=en?(p.o||p.cn):p.cn, other=en?(p.o?p.cn:""):(p.o||"");
   /* 也译作：只列真正不同的写法（只差间隔号、空格、大小写的不算） */
   const alts=(p.alt||[]).filter(a=>en?/[A-Za-z]/.test(a)&&SparrowPeople.enKey(a)!==SparrowPeople.enKey(p.o||""):/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(a)&&SparrowPeople.cnKey(a)!==SparrowPeople.cnKey(p.cn));
@@ -138,18 +139,36 @@ function personPage(id){
   const avatar=`<div class="pp-avatar" aria-hidden="true"><span>${esc(SparrowPeople.initial(p,en))}</span>${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</div>`;
   main.innerHTML=`<section class="view gut person-page" data-person="${esc(id)}"><div class="page-heading pp-head">${avatar}<div class="pp-headt"><small>DIRECTOR</small><h1 class="sec">${esc(name)}</h1>${other||life?`<p class="pp-meta">${[other,life].filter(Boolean).map(esc).join(" · ")}</p>`:""}${alts.length?`<p class="pp-meta pp-alt">${esc(tr("也译作"))} ${alts.map(esc).join(en?", ":"、")}</p>`:""}${credit?`<p class="pp-credit">${ph.src?`<a href="${esc(ph.src)}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)}</p>`:""}</div></div>
   <p class="pw-hint pp-count">${esc(count)}</p>
-  ${films.length?`<div class="pw-grid" style="--cols:${cols}">${films.map(f=>card(f)).join("")}</div>`:`<div class="empty-plan"><h3>${esc(tr("片库里暂时没有这位导演的影片"))}</h3></div>`}
+  ${films.length?`<div class="pw-grid" style="--cols:${cols}">${films.map(f=>card(f)).join("")}</div>`:`<div class="empty-plan"><h3>${esc(profile.shorts&&profile.shorts.length?(en?"Short films included in the library":"片库收录于短片合辑"):tr("片库里暂时没有这位导演的影片"))}</h3></div>`}
   ${also.length?`<section class="pp-also"><h2 class="fd-st"><span>${esc(en?"Other credits":alsoRoles.join("、")+"作品")}</span><small>${also.length} ${en?(also.length===1?"FILM":"FILMS"):"部"}</small></h2><div class="pw-grid" style="--cols:${cols}">${also.map(x=>card(x.f,x.roles)).join("")}</div></section>`:""}
   <section class="fd-sec pp-bio" id="pp-bio" hidden><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"></div></section></section>`;
   main.querySelectorAll(".pw-image,.pp-avatar img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const c=main.querySelector(".pp-credit");if(img.closest(".pp-avatar")&&c)c.hidden=true;}));
-  personBio(id,solo);
+  personBio(id,solo,profile);
 }
-/* 导演介绍取自这位导演单独执导的影片里最新一部写了导演介绍的（几部影片的介绍是同一位导演，内容相近）；精简数据下先补全影片详情 */
-async function personBio(id,solo){
-  for(const f of solo.slice(0,4)){
-    if(f._lite){try{await ensureFull(f);}catch(e){}}
-    if(activeRoute!=="person-"+id)return;
-    if(f.bio){const sec=main.querySelector("#pp-bio");if(!sec)return;sec.querySelector(".fd-dcard").innerHTML=paragraphsHTML(f.bio);sec.hidden=false;return;}
+/* Director profiles: editorial biographies first, then the best individual source across full films and shorts.
+   Joint film biographies are explicitly labelled; unavailable details never invent a personal career. */
+async function personBio(id,solo,profile){
+  const en=LANG==="en", entry=profile[en?"en":"zh"];
+  let bio=entry&&entry.text||"";
+  if(!bio&&entry&&entry.film){
+    const f=F[entry.film];
+    if(f){if(f._lite){try{await ensureFull(f);}catch(e){}}
+      bio=(F[entry.film]||f).bio||"";
+    }
   }
+  if(activeRoute!=="person-"+id)return;
+  if(bio&&entry&&entry.joint)bio=(en?"Joint filmmaking background (not an individual biography):":"合作影片的创作背景（并非个人独立履历）：")+"\n\n"+bio;
+  if(!bio){
+    for(const f of solo.slice(0,4)){
+      if(f._lite){try{await ensureFull(f);}catch(e){}}
+      if(activeRoute!=="person-"+id)return;
+      if((F[f.id]||f).bio){bio=(F[f.id]||f).bio;break;}
+    }
+  }
+  const shortList=(profile.shorts||[]).map(x=>(en?x.titleEn:"《"+x.title+"》")+(x.y?" ("+x.y+")":""));
+  if(shortList.length)bio=[bio,(en?"Short films included in the library: ":"片库收录短片：")+shortList.join(en?", ":"、")].filter(Boolean).join("\n\n");
+  if(!bio&&id!=="to-be-revealed")bio=en?"An individual biography is being researched. The catalogue credits shown here are available in the meantime.":"个人独立履历仍在核实，现阶段可先查看片库中已收录的作品与演职员记录。";
+  const sec=main.querySelector("#pp-bio");if(!sec||!bio)return;
+  sec.querySelector(".fd-dcard").innerHTML=paragraphsHTML(bio);sec.hidden=false;
 }
 function personTitle(id){const p=PEOPLE_IDX&&PEOPLE_IDX.byId[id];return p?(LANG==="en"?(p.o||p.cn):p.cn):"";}
