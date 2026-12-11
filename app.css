@@ -503,6 +503,19 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .fd-av{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--fc);color:var(--on-block);font:900 22px var(--f-display)}
 .fd-dhead b{display:block;font-size:var(--t-m)}
 .fd-dhead small{display:block;font-size:var(--t-xs);color:var(--muted)}
+/* 导演名字链到导演个人页（js/people.js）：样子和原来的文字一样，只加一条浅下划线提示可以点 */
+.dir-link{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+.dir-link:hover{color:var(--accent);text-decoration-color:currentColor}
+.dir-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:2px}
+/* 导演个人页：标题照「我的影院观影海报墙」，作品用同一种海报格子，导演介绍用影片页的同款卡片 */
+.person-page .pp-meta{margin:6px 0 0;color:var(--muted);font-size:var(--t-s);line-height:1.6}
+.person-page .pp-count{margin:0 0 18px}
+.pp-cap{display:block;margin-top:7px;min-width:0}
+.pp-cap b{display:block;font-size:var(--t-xs);font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-cap small{display:block;margin-top:2px;font:var(--t-xs) var(--f-mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-cap em{font-style:normal;color:var(--accent)}
+.pp-seen{position:absolute;top:5px;right:5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 10px/1.5 var(--f-mono)}
+.pp-bio{margin-top:30px}
 .fd-ctx{margin:0;padding:6px 0 0 22px;border-left:3px solid var(--fc);position:relative}
 .fd-ctx::before{content:"“";position:absolute;left:12px;top:-18px;font:900 54px/1 var(--f-display);color:var(--fc);opacity:.35}
 .fd-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:34px}

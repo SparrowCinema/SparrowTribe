@@ -83,7 +83,8 @@ function recommendItems(f,skip,limit){
   return SparrowRecommend.forFilm(f,{
     films:FILMS.filter(x=>SparrowLibrary.catalogueFilm(x)&&!(skip&&skip.has(x.id))),shows:SH,programmes:PROGRAMMES,watched,want,picked,keyOf,isPast,showDate,
     overlaps:typeof showsOverlap==="function"?showsOverlap:null,
-    tasteGet:typeof TC!=="undefined"&&TC&&typeof TC.get==="function"?id=>TC.get(id):null
+    tasteGet:typeof TC!=="undefined"&&TC&&typeof TC.get==="function"?id=>TC.get(id):null,
+    directorIds:typeof filmDirIds==="function"&&PEOPLE_IDX?filmDirIds:null
   },limit);
 }
 function likeRowHTML(x,why,slot,lastChance,seen){
@@ -106,7 +107,7 @@ function likeHTML(f,sims){
 }
 function detail(id){
   const f=F[id]; if(!f){ notFoundPage("film"); return; }
-  id=f.id;
+  id=f.id; if(typeof filmDirLinks==="function") filmDirLinks(); /* 导演名字链到导演页（js/people.js）：人物资料第一次要加载，到了再把名字换成链接 */
   const col = REG[f.reg].c, P = pst(id);
   const allShows = SH.filter(x=>x.id===id), shows = allShows.filter(x=>!isPast(x));
   const screeningGroups = window.SparrowLibrary.screeningGroups(f.id,FILMS);
@@ -157,7 +158,7 @@ function detail(id){
       ${f._lite?`<p class="fd-empty" role="status">影片介绍加载中…</p>`:!secs.length?`<p class="fd-empty">影片介绍整理中，排片与场次信息已可查看。</p>`:""}${!has.syn?"":`<section class="fd-sec" id="fd-syn"><h2 class="fd-st"><span>剧情简介</span><small>SYNOPSIS</small></h2><div class="fd-syn${long?" clamp":""}">${paragraphsHTML(syn)}</div>${long?`<button class="fd-more" data-expand>展开全文</button>`:""}</section>`}
       ${!has.watch?"":`<section class="fd-sec" id="fd-watch"><h2 class="fd-st"><span>荐片笔记</span><small>CURATOR'S NOTES</small></h2><ol class="fd-watch">${[f.editorial,...f.highlights].filter(Boolean).map((x,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span><p>${esc(x)}</p></li>`).join("")}</ol></section>`}
       ${f.honors.length?`<section class="fd-sec" id="fd-hon"><h2 class="fd-st"><span>影展与荣誉</span><small>FESTIVALS & AWARDS</small></h2><ul class="fd-honors">${f.honors.map(honorHTML).join("")}</ul></section>`:""}
-      ${!has.dir?"":`<section class="fd-sec" id="fd-dir"><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"><div class="fd-dhead"><span class="fd-av">${esc(f.dir[0])}</span><span><b>${esc(f.dir)}</b>${f.dirO&&f.dirO!==f.dir?`<small>${esc(f.dirO)}</small>`:""}${f.dirLife?`<small>${esc(f.dirLife)}</small>`:""}</span></div>${paragraphsHTML(f.bio)}</div></section>`}
+      ${!has.dir?"":`<section class="fd-sec" id="fd-dir"><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"><div class="fd-dhead"><span class="fd-av">${esc(f.dir[0])}</span><span><b>${typeof dirNamesHTML==="function"?dirNamesHTML(f):esc(f.dir)}</b>${f.dirO&&f.dirO!==f.dir?`<small>${esc(f.dirO)}</small>`:""}${f.dirLife?`<small>${esc(f.dirLife)}</small>`:""}</span></div>${paragraphsHTML(f.bio)}</div></section>`}
       ${!has.ctx?"":`<section class="fd-sec" id="fd-ctx"><h2 class="fd-st"><span>创作背景</span><small>CONTEXT</small></h2><blockquote class="fd-ctx">${paragraphsHTML(f.st)}</blockquote></section>`}
       ${typeof likeHTML==="function"?likeHTML(f,sims):""}
       ${f.ev?"":`<nav class="fd-nav">${navBtn(prev,"上一部")}${navBtn(next,"下一部")}</nav>`}
