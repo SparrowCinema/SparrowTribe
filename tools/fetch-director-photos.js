@@ -82,7 +82,7 @@ function readStore() {
 }
 
 function writeStore(store) {
-  const note = '导演头像署名（tools/fetch-director-photos.js 生成，照片在 people/<编号>.jpg）。只用按影片 IMDb 编号在维基数据对上的照片；hide 里的编号不放头像（手动维护）。';
+  const note = '导演头像署名（tools/fetch-director-photos.js 生成，照片在 people/<编号>.jpg）。按影片 IMDb、严格片名年份与导演身份交叉核对，或经人工核对的维基共享资源照片；hide 里的编号不放头像（手动维护）。';
   const photos = store.photos.slice().sort((a, b) => a.id < b.id ? -1 : 1);
   const text = '{"note": ' + JSON.stringify(note) + ',\n"hide": ' + JSON.stringify(store.hide) + ',\n"photos": [\n' + photos.map(p => JSON.stringify(p)).join(',\n') + '\n]}\n';
   fs.writeFileSync(path.join(ROOT, FILE), text);
@@ -92,7 +92,7 @@ async function main() {
   const refresh = arg('--refresh');
   const store = readStore(), hide = new Set(store.hide);
   const have = new Map(store.photos.map(p => [p.id, p]));
-  const { people, result } = await A.matchByFilms(+argv('--limit', 0));
+  const { people, targets, byPerson, result } = await A.matchByFilms(+argv('--limit', 0));
   const ids = new Set(people.map(p => p.id));
 
   const byId = new Map(people.map(p => [p.id, p]));
@@ -105,17 +105,42 @@ async function main() {
     if (!other && A.looseName(byId.get(id), r)) return true;
     skipped.push(id + '：影片上的导演写作「' + (r.zh || r.en) + '」，' + (other ? '是另一位导演 ' + other.id : '名字对不上') + '，不放头像'); drop.add(id); return false;
   });
+  // Manually reviewed Commons files are eligible even when the Wikidata work is not linked.
+  // Identity has been checked against the description; authorization is always checked live below.
+  const reviewedPath = path.join(ROOT, 'data/people-photo-reviewed.json');
+  const reviewed = fs.existsSync(reviewedPath) ? JSON.parse(fs.readFileSync(reviewedPath, 'utf8')).photos || [] : [];
+  const chosen = new Map(keep);
+  for (const r of reviewed) {
+    if (!ids.has(r.id) || hide.has(r.id) || have.has(r.id) || !r.image || !r.src || !r.checked) continue;
+    chosen.set(r.id, {via:'reviewed', image:r.image, sole:false});
+    drop.delete(r.id);
+  }
+  // Confirm exact-name candidates through a directing credit with matching film title and year
+  // (or IMDb number); name-only candidates are never downloaded.
+  const already = new Set([...have.keys(), ...chosen.keys()]);
+  const supplemental = await A.matchByTitles(targets, byPerson, already, hide);
+  for (const [id, r] of supplemental) {
+    chosen.set(id,r); drop.delete(id);
+  }
+  keep = [...chosen].filter(([id,r]) => {
+    const collision = r.qid && [...have.values()].find(x=>x.qid===r.qid && x.id!==id);
+    if (!collision) return true;
+    skipped.push(id+'：已有另一位导演 '+collision.id+' 使用该人物编号，不放头像');
+    return false;
+  });
   // 同一个维基数据条目只给一个人：优先名字对上的；还分不出就都不放
   const byQid = new Map();
-  keep.forEach(([id, r]) => byQid.set(r.qid, (byQid.get(r.qid) || []).concat([[id, r]])));
+  const matchKey = r => r.qid || 'image:' + r.image;
+  keep.forEach(([id, r]) => byQid.set(matchKey(r), (byQid.get(matchKey(r)) || []).concat([[id, r]])));
   keep = keep.filter(([id, r]) => {
-    const same = byQid.get(r.qid); if (same.length === 1) return true;
+    const same = byQid.get(matchKey(r)); if (same.length === 1) return true;
     const named = same.filter(([, x]) => !x.sole);
     if (named.length === 1 && named[0][0] === id) return true;
-    skipped.push(id + '：和 ' + same.filter(([o]) => o !== id).map(([o]) => o).join('、') + ' 对上了同一个人，不放头像'); drop.add(id); return false;
+    if (have.has(id)) return true; // never discard an existing reviewed photo because of a new candidate
+    skipped.push(id + '：和 ' + same.filter(([o]) => o !== id).map(([o]) => o).join('、') + ' 对上了同一个人，不放头像'); return false;
   });
   const want = keep.filter(([id]) => refresh || !have.has(id) || !fs.existsSync(path.join(ROOT, have.get(id).f)));
-  console.log(`按影片对上且有照片 ${keep.length} 位，这次要取 ${want.length} 位`);
+  console.log(`经核对且有照片 ${keep.length} 位，这次要取 ${want.length} 位`);
   // 署名每次都按维基共享资源现在写的重新整理（只查信息，不重下照片）
   const meta = await commonsMeta([...new Set(keep.map(([, r]) => r.image))]);
 
@@ -133,7 +158,7 @@ async function main() {
       // 统一成 JPEG，最长边按宽度缩到 320，去掉相机信息，渐进式加载
       execFileSync('convert', [src + '[0]', '-auto-orient', '-resize', WIDTH + 'x' + Math.round(WIDTH * 1.6) + '>', '-strip', '-background', 'white', '-flatten', '-quality', '82', '-interlace', 'JPEG', path.join(ROOT, rel)]);
       const dim = execFileSync('identify', ['-format', '%w %h', path.join(ROOT, rel)]).toString().trim().split(' ').map(Number);
-      have.set(id, { id, f: rel, w: dim[0], h: dim[1], by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page, qid: r.qid });
+      have.set(id, { id, f: rel, w: dim[0], h: dim[1], by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page, ...(r.qid ? {qid:r.qid} : {}), ...(r.via !== 'film' ? {via:r.via} : {}) });
     } catch (e) { skipped.push(id + '：下载或转换失败 ' + (e.message || e)); }
     await A.sleep(250);
   }
@@ -141,7 +166,7 @@ async function main() {
   const wanted = new Set(want.map(([id]) => id));
   for (const [id, r] of keep) {
     const p = have.get(id), m = meta.get(r.image);
-    if (!p || wanted.has(id) || !m) continue;
+    if (!p || wanted.has(id) || !m || p.src !== m.page) continue; // do not attach a new file's attribution to an old image
     if (m.nonFree || !freeLicense(m.lic)) { skipped.push(id + '：授权变了（' + (m.lic || '空') + '），去掉头像'); have.delete(id); const f = path.join(ROOT, p.f); if (fs.existsSync(f)) fs.unlinkSync(f); continue; }
     Object.assign(p, { by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page });
   }

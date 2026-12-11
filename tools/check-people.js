@@ -163,4 +163,46 @@ let photoCount = 0;
   creditCount = linked;
 }
 
+
+// 7. Personal profiles: individual and short-film sources, bilingual editorial text, joint attribution,
+// and no invented profile for blind boxes or unknown directors.
+{
+  const Profiles = require('./build-people-profiles.js');
+  const { corroborates } = require('./audit-director-photos.js');
+  const people = [{id:'one',cn:'甲',o:'Director One'},{id:'two',cn:'乙',o:'Director Two'},{id:'three',cn:'丙',o:'Director Three'},{id:'to-be-revealed',cn:'开场揭晓'}];
+  const films = [
+    {id:'solo-new',dir:'甲',bio:'短介绍',y:2026},
+    {id:'solo-old',dir:'甲',bio:'独立创作履历。'.repeat(15),y:2018},
+    {id:'joint',dir:'甲 / 乙',bio:'二人的合作经历。'.repeat(10),y:2025},
+    {id:'shorts',dir:'甲 / 丙',bio:'合辑介绍，不应变成导演履历。',parts:[{cn:'短片',en:'Short',y:2025,dir:'丙',bio:'短片导演的独立履历。',bioEn:'Individual biography of the short-film director.'}]},
+    {id:'blind',dir:'开场揭晓',bio:'保密'}
+  ];
+  const en = {'solo-old':{bio:'Independent biography.'},joint:{bio:'Joint film production.'}};
+  const profiles = Profiles.build(people, films, en, {});
+  assert.equal(profiles.one.zh.film,'solo-old');
+  assert.equal(profiles.one.en.film,'solo-old');
+  assert.equal(profiles.two.zh.joint,true);
+  assert.equal(profiles.three.zh.text,'短片导演的独立履历。');
+  assert.equal(profiles.three.en.text,'Individual biography of the short-film director.');
+  assert.equal(profiles.three.shorts[0].film,'shorts');
+  assert.deepStrictEqual(profiles['to-be-revealed'],{});
+  assert.equal(Profiles.build(people, films, en, {one:{zh:'独立编审',en:'Edited profile'}}).one.zh.text,'独立编审');
+  assert(corroborates({en:'The Example',y:2025},{title:'The Example',year:'2025'}));
+  assert(!corroborates({en:'The Example',y:2025},{title:'The Example',year:'2020'}));
+  assert(corroborates({links:{imdb:'tt1234567'},en:'Different label'},{imdb:'tt1234567'}));
+  const curated = read('data/people-bios.json').profiles;
+  for (const [id,p] of Object.entries(curated)) {
+    assert(ids.has(id), 'unknown editorial profile '+id);
+    assert(typeof p.zh==='string' && p.zh.length>=100 && typeof p.en==='string' && p.en.length>=100, 'bilingual profile '+id);
+    assert(Array.isArray(p.sources) && p.sources.length && p.sources.every(x=>/^https:\/\//.test(x)), 'sources for '+id);
+  }
+  const reviewed = read('data/people-photo-reviewed.json').photos;
+  const hide = new Set(read('data/people-photos.json').hide||[]), seen = new Set();
+  for (const x of reviewed) {
+    assert(ids.has(x.id) && !hide.has(x.id) && !seen.has(x.id), 'invalid reviewed photo '+x.id);
+    seen.add(x.id);
+    assert(x.image && x.src && x.src.startsWith('https://commons.wikimedia.org/wiki/File:') && x.checked, 'review evidence '+x.id);
+  }
+}
+
 console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '; ' + creditCount + ' writer/cast names and ' + partDirCount + ' short-film directors link to a person page.');
