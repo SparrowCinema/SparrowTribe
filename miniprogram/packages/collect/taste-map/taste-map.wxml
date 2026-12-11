@@ -12,7 +12,7 @@
     <view class="ai-portrait {{aipPortrait && aipFold ? 'folded' : ''}}">
       <view class="aip-head">
         <view class="aip-title-box">
-          <text class="aip-title">✦ {{L.t(i,'AI 观影画像')}}</text>
+          <text class="aip-title">✦ {{L.t(i,'我的影展人格解读')}}</text>
           <text class="aip-meta">{{aipMeta}}</text>
         </view>
         <view wx:if="{{aipPortrait}}" class="aip-head-r">
@@ -36,6 +36,7 @@
             <text class="aip-next-k">{{L.t(i,'下一步建议')}}</text>
             <text class="aip-next-v" user-select="true">{{aipPortrait.nextHint}}</text>
           </view>
+          <text wx:if="{{!prog}}" class="aip-desc">{{L.t(i,'想看某一个影展的解读，可以在上方「专题」里选那个影展专题。')}}</text>
           <view class="aip-foot">
             <button class="aip-btn aip-btn-share" hover-class="tr-hv" disabled="{{aipShareBusy}}" bindtap="shareAiPortrait">{{aipShareBusy ? L.t(i,'正在生成分享图片…') : L.t(i,'生成分享图片')}}</button>
             <button class="aip-btn aip-btn-ghost" hover-class="tr-hv" disabled="{{aipBusy || aipLocked}}" data-force="1" bindtap="makeAiPortrait">{{aipRefreshLabel}}</button>
@@ -43,7 +44,8 @@
         </block>
       </block>
       <block wx:else>
-        <text class="aip-desc">{{L.t(i,'结合当前范围看过的片单、星级评分与趣味四象限摘要，由 AI 生成 200–300 字专属观影评语。结果缓存在本机，观影记录未变动时不重复请求。')}}</text>
+        <text class="aip-desc">{{L.t(i,'结合当前范围看过的片单、星级评分与趣味四象限，写一段 200–300 字的影展人格解读。结果保存在本机，观影记录没变时不会重新生成。')}}</text>
+        <text wx:if="{{!prog}}" class="aip-desc">{{L.t(i,'想看某一个影展的解读，可以在上方「专题」里选那个影展专题。')}}</text>
         <view class="aip-cta">
           <button class="aip-btn aip-btn-primary" hover-class="tr-hv" disabled="{{!aipOk || aipBusy || aipLocked}}" bindtap="makeAiPortrait">{{aipGenLabel}}</button>
           <text wx:if="{{!aipOk}}" class="tr-sub">{{L.t(i,'当前范围至少标记 3 部看过影片后即可生成')}}</text>
