@@ -91,7 +91,7 @@ const docPage = ({ L, kind, id, ttl, desc, img, body, ld, hash }) => {
 <title>${esc(ttl)} | ${name}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hans" href="${zh}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="x-default" href="${zh}">
 <meta property="og:site_name" content="${name}"><meta property="og:type" content="${kind === 'film' ? 'video.movie' : 'website'}"><meta property="og:title" content="${esc(ttl)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${img ? `<meta property="og:image" content="${esc(img)}">` : ''}
-<link rel="icon" type="image/png" sizes="32x32" href="${SITE}icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="${SITE}icons/favicon-32.png?v=4">
 ${ld ? `<script type="application/ld+json">${ldJSON(ld)}</script>` : ''}
 <style>:root{color-scheme:light dark}body{font:16px/1.75 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 60px;color:#2b2117;background:#f8f2e6}
 @media(prefers-color-scheme:dark){body{color:#eadfcd;background:#211b15}a{color:#e0a07a!important}.meta,.note{color:#b9aa95!important}li,.card{border-color:#4a3e33!important}}

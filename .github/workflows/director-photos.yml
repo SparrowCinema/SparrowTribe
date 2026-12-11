@@ -1,0 +1,29 @@
+name: Director photo audit
+# 只读统计（2026-12-12）：data/people.json 里的导演有多少位在维基数据 / 维基共享资源上有可用照片。
+# 不下载照片、不改仓库。结果在这次运行的摘要（Summary）里，明细在附件 director-photos.json。
+# 合并本文件或改统计脚本时自动跑一次，也可以在 Actions 页面手动运行。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/audit-director-photos.js
+      - .github/workflows/director-photos.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Count director photos
+        run: node tools/audit-director-photos.js --out director-photos.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: director-photos
+          path: director-photos.json
+          retention-days: 30
