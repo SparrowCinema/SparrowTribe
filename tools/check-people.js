@@ -1,0 +1,82 @@
+/* 人物编号（导演）检查：data/people.json 的编号唯一、格式正确；片单里每一位导演都能对上一个编号；
+   同一人的不同译法（间隔号、大小写、台湾 / 大陆译名）对到同一个编号。
+   新导入影片后运行 node tools/assign-people.js 补上新导演，再跑本检查。
+   PR 检查里找不到编号会报错；发布工作流设了 PEOPLE_WARN_ONLY=1，只提示不拦发布。规则见 CONTRIBUTING.md「人物编号（导演）」。 */
+'use strict';
+const assert = require('assert'), fs = require('fs'), path = require('path');
+const P = require('../shared/people.js');
+const root = path.resolve(__dirname, '..'), read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
+
+// 1. 拆名字与比对规则
+assert.deepStrictEqual(P.directorsOf({ dir: '袁和平', dirO: 'Yuen Woo-ping' }).map(d => d.cn), ['袁和平'], '「和」不是分隔符');
+assert.deepStrictEqual(P.directorsOf({ dir: '西川美和', dirO: 'NISHIKAWA Miwa' }).map(d => d.cn), ['西川美和']);
+assert.deepStrictEqual(P.directorsOf({ dir: '郭家禧 / 李振杰', dirO: 'KWOK Ka-hei / Jack LEE Chun-kit' }), [{ cn: '郭家禧', o: 'KWOK Ka-hei' }, { cn: '李振杰', o: 'Jack LEE Chun-kit' }]);
+assert.deepStrictEqual(P.directorsOf({ dir: '甲、乙', dirO: 'A' }).map(d => d.o), ['', ''], '中外文人数对不上时外文留空');
+assert.deepStrictEqual(P.directorsOf({ dir: '乔尔·科恩', dirO: 'Joel Coen（与伊桑·科恩合作）' })[0].o, 'Joel Coen', '括号里的说明不算名字');
+assert.equal(P.cnKey('阿巴斯·基亚罗斯塔米'), P.cnKey('阿巴斯基亚罗斯塔米'));
+assert.equal(P.enKey('Quentin DUPIEUX'), P.enKey('Quentin Dupieux'));
+assert.equal(P.enKey('Ruben Östlund'), P.enKey('Ostlund Ruben'));
+assert.equal(P.enKey('许鞍华'), '', '中文写法不当外文名比');
+const demo = P.index([{ id: 'wang-jing', cn: '王晶', o: 'Wong Jing' }, { id: 'wang-jing-2', cn: '王京', o: 'Wong Jing' }, { id: 'agnes-varda', cn: '阿涅斯·瓦尔达', o: 'Agnès Varda', alt: ['安妮华达'] }]);
+assert.equal(P.idOf({ cn: '王京', o: 'WONG Jing' }, demo), 'wang-jing-2', '外文同名的两个人按中文名分开');
+assert.equal(P.idOf({ cn: '安妮华达', o: 'Agnès VARDA' }, demo), 'agnes-varda', '其他译法对到同一人');
+assert.equal(P.idOf({ cn: '阿涅斯瓦尔达', o: '' }, demo), 'agnes-varda');
+assert.equal(P.idOf({ cn: '新人', o: 'Somebody New' }, demo), '');
+assert.equal(P.newId('鲁本·奥斯特伦德', 'Ruben Östlund'), 'ruben-ostlund');
+assert(/^p-[a-z2-9]{7}$/.test(P.newId('蔡明亮', '')), '没有外文名时用短码');
+assert.equal(P.newId('蔡明亮', ''), P.newId('蔡明·亮', ''), '短码只看中文名本身');
+assert.equal(P.newId('x', 'Ang Lee', { 'ang-lee': 1 }), 'ang-lee-2');
+
+// 2. 人物资料
+const reg = read('data/people.json'), people = reg.people;
+assert(Array.isArray(people) && people.length, 'data/people.json needs a people list');
+const ids = new Set();
+for (const p of people) {
+  assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id), 'bad person id: ' + p.id);
+  assert(!ids.has(p.id), 'duplicate person id: ' + p.id); ids.add(p.id);
+  assert(typeof p.cn === 'string' && p.cn.trim(), p.id + ' needs cn');
+  assert(!p.alt || (Array.isArray(p.alt) && p.alt.every(n => typeof n === 'string' && n.trim())), p.id + ' alt must be a list of names');
+  assert.deepStrictEqual(Object.keys(p).filter(k => !['id', 'cn', 'o', 'alt'].includes(k)), [], p.id + ' has unknown fields');
+}
+// 两个人物不能中文名和外文名都相同（那就是同一个人）
+const sig = new Map();
+for (const p of people) {
+  const cs = new Set([p.cn].concat(p.alt || []).filter(n => !P.enKey(n)).map(P.cnKey));
+  const es = new Set([p.o].concat(p.alt || []).map(P.enKey).filter(Boolean));
+  for (const c of cs) for (const e of (es.size ? es : [''])) {
+    const k = c + '|' + e;
+    assert(!sig.has(k) || sig.get(k) === p.id, p.id + ' and ' + sig.get(k) + ' share both a Chinese and a foreign name — merge them (put the other spellings in alt)');
+    sig.set(k, p.id);
+  }
+}
+
+// 3. 片单里的每位导演都有编号
+const idx = P.index(people), cat = read('data/catalog.json'), en = read('data/i18n/en.json').films || {};
+const missing = [], used = new Set(); let n = 0;
+for (const prog of cat.programmes || []) {
+  if (!prog.file) continue;
+  for (const f of read(prog.file).films || []) {
+    if (f.ev) continue;
+    P.directorsOf(f, en[f.id]).forEach(d => {
+      n++;
+      const id = P.idOf(d, idx), p = id && idx.byId[id];
+      // 中文名和外文名都要记在这位人物下（标准名或 alt），只靠其中一个对上的写法要先跑 assign-people 认一遍
+      const has = (n, key) => !n || [p.cn, p.o].concat(p.alt || []).some(x => x && key(x) === key(n));
+      const ok = p && has(d.cn, P.cnKey) && (!d.o || has(d.o, P.enKey));
+      if (ok) used.add(id); else missing.push(f.id + ' ' + f.cn + '：' + d.cn + (d.o ? ' / ' + d.o : '') + (p ? '（写法未登记，接近 ' + id + '）' : ''));
+    });
+  }
+}
+const unused = people.filter(p => !used.has(p.id)).map(p => p.id);
+if (unused.length) console.log('note: ' + unused.length + ' person id(s) not used by any current film (kept so ids stay stable): ' + unused.slice(0, 10).join(', '));
+if (missing.length) {
+  const msg = missing.length + ' director credit(s) have no person id or use an unregistered spelling. Run node tools/assign-people.js and commit data/people.json:\n  ' + [...new Set(missing)].slice(0, 30).join('\n  ');
+  if (process.env.PEOPLE_WARN_ONLY === '1') console.log('WARNING: ' + msg);
+  else assert.fail(msg);
+}
+// 已知的几位译名不同的导演对到同一人
+const same = [['阿巴斯·基亚罗斯塔米', '阿巴斯基亚罗斯塔米'], ['阿涅斯·瓦尔达', '安妮华达'], ['昆汀·杜皮约', '昆汀杜皮尔'], ['安德烈·萨金塞夫', '安德烈·兹维亚金采夫']];
+for (const [a, b] of same) if (idx.byCn[P.cnKey(a)]) assert.equal(P.idOf({ cn: a, o: '' }, idx), P.idOf({ cn: b, o: '' }, idx), a + ' and ' + b + ' should be one person');
+assert.equal(P.idOf({ cn: '许鞍华', o: 'Ann Hui' }, idx), P.idOf({ cn: '许鞍华', o: 'HUI On Wah Ann' }, idx), '许鞍华 is one person');
+
+console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge.');

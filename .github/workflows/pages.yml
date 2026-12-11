@@ -25,6 +25,8 @@ jobs:
         with:
           enablement: true
       - name: Validate film guidance and personal archive compatibility
+        env:
+          PEOPLE_WARN_ONLY: '1' # 新导演还没编号时只提示，不拦发布；PR 检查里会报错
         run: |
           node tools/check-content.js
           node tools/check-library.js
