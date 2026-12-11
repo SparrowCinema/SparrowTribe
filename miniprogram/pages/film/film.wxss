@@ -93,6 +93,12 @@
 .av { width: calc(100 * var(--r)); height: calc(100 * var(--r)); position: relative; overflow: hidden; border-radius: 50%; background: var(--fc); color: #fffaf0; display: flex; align-items: center; justify-content: center; font-size: var(--t-l); font-weight: 900; }
 .av-ph { background: var(--surface); }
 .av-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* 几位导演合拍：每位一个小圆叠在一起（film.js dirAvatars） */
+.avs { display: flex; flex: none; align-items: center; }
+.avs .av { width: calc(84 * var(--r)); height: calc(84 * var(--r)); font-size: var(--t-m); box-shadow: 0 0 0 calc(4 * var(--r)) var(--surface); }
+.avs.n3 .av { width: calc(72 * var(--r)); height: calc(72 * var(--r)); }
+.avs .av + .av { margin-left: calc(-22 * var(--r)); }
+.avs .av-more { background: var(--chip); color: var(--fg); font-size: var(--t-s); }
 .dn { font-size: var(--t-m); font-weight: 700; }
 .ds { font-size: var(--t-xs); color: var(--muted); }
 .ctx { padding-left: calc(36 * var(--r)); border-left: calc(6 * var(--r)) solid var(--fc); }
