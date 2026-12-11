@@ -556,8 +556,8 @@
       "contentNote": "剧情涉及儿童间的敌意与排斥。具体画面与表现强度尚未核实，请结合个人情况选择。",
       "ageRating": "普遍级（0+）",
       "subtitles": "原文发音，中文字幕",
-      "printSource": "Luxbox",
-      "printSourceEn": "Luxbox",
+      "printSource": "Luxbox；中国大陆：数梦 DDDream",
+      "printSourceEn": "Luxbox; Chinese mainland: DDDream",
       "links": {
         "imdb": "tt31383175",
         "lb": "red-rocks-2026",
@@ -874,7 +874,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "良多电影有限公司 Light Films Limited",
+      "printSourceEn": "Light Films Limited"
     },
     {
       "id": "gr26-010",
@@ -1276,7 +1278,8 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "做事（上海）文化有限公司"
     },
     {
       "id": "gr26-014",
@@ -1464,7 +1467,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "良多电影有限公司 Light Films Limited",
+      "printSourceEn": "Light Films Limited"
     },
     {
       "id": "gr26-016",
@@ -3646,8 +3651,8 @@
       "contentNote": "剧情涉及纳粹与维希政权、政治迫害议题。具体画面与表现强度尚未核实，请结合个人情况选择。",
       "ageRating": "辅12级（12+）",
       "subtitles": "原文发音，中文字幕；无英文字幕",
-      "printSource": "可乐艺术文创股份有限公司 Cola Films Co., Ltd.",
-      "printSourceEn": "Cola Films Co., Ltd.",
+      "printSource": "可乐艺术文创股份有限公司 Cola Films Co., Ltd.；中国大陆：和观映像 Hugoeast",
+      "printSourceEn": "Cola Films Co., Ltd.; Chinese mainland: Hugoeast",
       "links": {
         "imdb": "tt41593304",
         "lb": "a-man-of-his-time",
@@ -4341,7 +4346,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "gr26-046",
@@ -6129,8 +6136,8 @@
       "screeningNotes": {
         "11/20-20:30-tp-muvie-titan-titan": "映后活动 · 影人出席（嘉宾待公布）"
       },
-      "printSource": "长景路电影工作室 Giraffe Pictures Pte. Ltd.",
-      "printSourceEn": "Giraffe Pictures Pte. Ltd.",
+      "printSource": "长景路电影工作室 Giraffe Pictures Pte. Ltd.；中国大陆：赤角 Radiance",
+      "printSourceEn": "Giraffe Pictures Pte. Ltd.; Chinese mainland: Radiance",
       "links": {
         "imdb": "tt13848364",
         "lb": "we-are-all-strangers",
@@ -6441,7 +6448,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Barunson E&A / Come and See Pictures",
+      "printSourceEn": "Barunson E&A / Come and See Pictures"
     },
     {
       "id": "gr26-068",
@@ -7650,7 +7659,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "数梦 DDDream",
+      "printSourceEn": "DDDream"
     },
     {
       "id": "gr26-081",
