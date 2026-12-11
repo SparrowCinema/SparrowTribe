@@ -498,6 +498,9 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .fd-dcard{padding:16px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line-soft)}
 .fd-dhead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .fd-av{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--fc);color:var(--on-block);font:900 22px var(--f-display)}
+.fd-av{position:relative;overflow:hidden}
+.fd-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.fd-av.has-ph{background:var(--surface)}
 .fd-dhead b{display:block;font-size:var(--t-m)}
 .fd-dhead small{display:block;font-size:var(--t-xs);color:var(--muted)}
 /* 导演名字链到导演个人页（js/people.js）：样子和原来的文字一样，只加一条浅下划线提示可以点 */

@@ -3,7 +3,7 @@
    打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
    编剧、主演、出镜里的名字是人物表里已有的人时也可以点（2026-12-12），这一页另列这些影片。
    英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
-let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",personReturn="",PEOPLE_PHOTOS={};
+let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",PEOPLE_PHOTOS={};
 function loadPeople(){
   if(PEOPLE_IDX)return Promise.resolve(PEOPLE_IDX);
   if(typeof SparrowPeople==="undefined")return Promise.resolve(null);
@@ -41,7 +41,16 @@ function creditNamesHTML(f,kind){
   const inner=es.some(e=>e.id)?es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / "):esc(list.join(" / "));
   return `<span class="dir-names" data-credits="${esc(f.id)}" data-kind="${kind}">${inner}</span>`;
 }
+/* 影片页导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片（悬停看署名，点进导演页有完整署名），
+   几位导演合拍或没有照片时照旧显示名字的第一个字 */
+function dirAvatarHTML(f){
+  const es=PEOPLE_IDX?dirEntries(f,false):[],one=es.length===1&&es[0].id&&!f.coDirector?es[0].id:"",ph=one?PEOPLE_PHOTOS[one]:null;
+  const credit=ph?SparrowPeople.photoCredit(ph,LANG==="en"):"";
+  return `<span class="fd-av${ph?" has-ph":""}" data-dir-av="${esc(f.id)}"${credit?` title="${esc(credit)}"`:""}>${esc(String(f.dir||"").charAt(0))}${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</span>`;
+}
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("fd-av")){t.parentNode.classList.remove("has-ph");t.parentNode.removeAttribute("title");t.remove();}},true);
 function refreshDirLinks(){
+  document.querySelectorAll("[data-dir-av]").forEach(el=>{const f=F[el.dataset.dirAv];if(f)el.outerHTML=dirAvatarHTML(f);});
   document.querySelectorAll("[data-dirs]").forEach(el=>{const f=F[el.dataset.dirs];if(f)el.outerHTML=dirNamesHTML(f,!!el.dataset.co);});
   document.querySelectorAll("[data-credits]").forEach(el=>{const f=F[el.dataset.credits];if(f)el.outerHTML=creditNamesHTML(f,el.dataset.kind);});
 }

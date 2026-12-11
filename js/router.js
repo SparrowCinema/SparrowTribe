@@ -2,12 +2,33 @@
    网站脚本按功能拆成 js/*.js，按 index.html 里的顺序加载；部署时 tools/build-assets.js 按同样顺序合并成一个 app.js。 */
 
 let pendingFlash=null, lastList="schedule";
-let activeRoute="", filmReturn="schedule", capturedRoute="";
+let activeRoute="", capturedRoute="";
+/* 影片页、导演页的返回（2026-12-12）：记一串「从哪里点进来」。从列表点进影片页，再点导演、再点另一部影片……返回键一层层退回去，
+   最后回到列表；不再只记上一页（只记上一页时，影片页和导演页互为上一页，返回会在两页之间来回跳）。
+   同类之间换页（影片页上一部 / 下一部）不加一层；点到这一串里已有的页面，就从那一层接着往回退。 */
+let detailTrail=[];
+const isDetailRoute=h=>!!h&&(h.startsWith("film-")||h.startsWith("person-"));
+function trailEnter(h,from,back){
+  if(!isDetailRoute(h)){detailTrail=[];return;}
+  const at=detailTrail.indexOf(h);
+  if(at>=0){detailTrail.length=at;return;}
+  if(back)return;
+  if(!from)return;
+  if(!isDetailRoute(from))detailTrail=[from];
+  else if(from.split("-")[0]!==h.split("-")[0])detailTrail.push(from);
+  if(detailTrail.length>40)detailTrail.splice(1,detailTrail.length-40);
+}
+function detailBack(){
+  const h=activeRoute;
+  let to=detailTrail.pop();
+  while(to===h)to=detailTrail.pop();
+  goBack(to||(h.startsWith("person-")?"films":lastList));
+}
 const viewPositions=new Map();
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 function rememberView(h){if(!h)return;viewPositions.set(h,{x:window.scrollX,y:window.scrollY,gantt:document.getElementById("gantt")?.scrollLeft||0,filters:[...document.querySelectorAll(".filters")].map(el=>el.scrollLeft)});}
 function restoreView(h){const p=viewPositions.get(h);if(!p)return;const apply=()=>{if(activeRoute!==h)return;window.scrollTo(p.x,p.y);const g=document.getElementById("gantt");if(g)g.scrollLeft=p.gantt;document.querySelectorAll(".filters").forEach((el,i)=>{el.scrollLeft=p.filters[i]||0;});};apply();requestAnimationFrame(apply);}
-function exitFilm(){goBack(filmReturn||lastList);}
+function exitFilm(){detailBack();}
 function filmDismissDirection(dx,dy,atTop){if(Math.abs(dx)>=84&&Math.abs(dx)>Math.abs(dy)*1.4)return dx<0?"left":"right";if(atTop&&dy>=110&&dy>Math.abs(dx)*1.5)return "down";return "";}
 let filmSwipe=null,suppressFilmClickUntil=0;
 function resetFilmSwipe(){const el=filmSwipe?.el;if(el){el.style.transform="";el.style.opacity="";el.style.willChange="";}filmSwipe=null;}
@@ -45,9 +66,9 @@ function route(){
   try{ routeMeta(h); }catch(e){}
   const changing=activeRoute!==h;
   if(changing){ stat('pv',statRouteKind(h)); if(h.startsWith('film-')) stat('film',h.slice(5)); else if(h.startsWith('prog-')) stat('prog',h.slice(5)); }
-  if(changing){if(capturedRoute!==activeRoute)rememberView(activeRoute);capturedRoute="";resetFilmSwipe();if(h.startsWith("film-")&&activeRoute&&!activeRoute.startsWith("film-"))filmReturn=activeRoute;if(h.startsWith("person-")&&activeRoute&&!activeRoute.startsWith("person-"))personReturn=activeRoute;}
+  if(changing){if(capturedRoute!==activeRoute)rememberView(activeRoute);capturedRoute="";resetFilmSwipe();trailEnter(h,activeRoute,navBack);}
   const fwd=navFwd,bk=navBack;navFwd=false;navBack=false;
-  const returning=changing&&viewPositions.has(h)&&(bk||!fwd||(activeRoute.startsWith("film-")&&h===filmReturn));
+  const returning=changing&&viewPositions.has(h)&&(bk||!fwd);
   const firstRoute=!activeRoute;
   activeRoute=h;
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
@@ -119,7 +140,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.progSched){ pfilt=t.dataset.progSched; vfilt="all"; cityFilt="all"; cityManual(); venueQuery=""; sday=null; go("schedule"); }
   else if(t.dataset.progJump){ const el=document.getElementById(t.dataset.progJump==="gone"?"pg-gone":"pg-up"); if(el){ if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView({behavior:"smooth",block:"start"}); } else toast("暂无已结束的影片"); }
   else if(t.dataset.progFilms){ ffilt=t.dataset.progFilms; fcity="all"; fyear="all"; freg="all"; flen="all"; fmine="all"; ftrait="all"; fq=""; go("films"); }
-  else if(t.hasAttribute("data-back")){if(activeRoute.startsWith("film-"))exitFilm();else if(activeRoute.startsWith("person-"))goBack(personReturn&&!personReturn.startsWith("person-")?personReturn:"films");else if(activeRoute.startsWith("events-")||activeRoute.startsWith("venues-"))goBack("prog-"+activeRoute.slice(7));else goBack(lastList);}
+  else if(t.hasAttribute("data-back")){if(isDetailRoute(activeRoute))detailBack();else if(activeRoute.startsWith("events-")||activeRoute.startsWith("venues-"))goBack("prog-"+activeRoute.slice(7));else goBack(lastList);}
   else if(t.dataset.jump){ const js=SH.find(x=>keyOf(x)===t.dataset.jump); pfilt=js?js.p:"all"; vfilt="all"; cityFilt="all"; cityManual(); venueQuery=""; scheduleView="gantt";pendingFlash=t.dataset.jump; sday=t.dataset.jump.split("-")[0]; if(location.hash==="#schedule"||location.hash===""){schedule();}else go("schedule"); }
   else if(t.dataset.ppf){ planFilt=t.dataset.ppf; const y=window.scrollY; route(); window.scrollTo(0,y); }
   else if(t.dataset.day){ sday=t.dataset.day; const y=window.scrollY; schedule(); window.scrollTo(0,y); }
