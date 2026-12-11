@@ -1,7 +1,7 @@
 name: Director pages auto update
 # 导演页自动更新（2026-12-12）：片库更新合并进 main 后自动跑，每周一凌晨再补跑一次，也可以在 Actions 页面手动运行。
 # 1. 给新导演分配人物编号（tools/assign-people.js，已有编号不动），跑 check-people，通不过就不提交编号；
-# 2. 给还没有头像的导演从维基共享资源取照片（tools/fetch-director-photos.js，默认不重取），跑 check-people，
+# 2. 给还没有头像的导演从维基共享资源取照片（tools/fetch-director-photos.js，默认不重取），按脸的位置裁成正方形（tools/crop-director-photos.py），跑 check-people，
 #    通不过就丢掉这次的照片改动，只提交编号；取照片出错（断网、维基接口报错）同样只提交编号；
 # 3. 有改动就以 github-actions[bot] 直接提交到 main，再触发「Publish website」重新发布（机器人的提交不会自己触发发布）。
 # 认错人或不合适的照片：把编号加进 data/people-photos.json 的 hide，合并后本工作流会自动去掉那张照片。
@@ -46,7 +46,10 @@ jobs:
       - name: Fetch photos for directors without one
         id: photos
         continue-on-error: true
-        run: node tools/fetch-director-photos.js
+        run: |
+          node tools/fetch-director-photos.js
+          python3 -m pip install -q opencv-python-headless==5.1.0.95
+          python3 tools/crop-director-photos.py
       - name: Keep photos only if checks pass
         run: |
           if [ "${{ steps.photos.outcome }}" = "success" ] && node tools/check-people.js; then
