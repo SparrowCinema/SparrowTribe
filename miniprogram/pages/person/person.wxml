@@ -4,10 +4,18 @@
 <view class="wrap pp-page">
   <block wx:if="{{state === 'ok'}}">
     <view class="pp-head">
-      <text class="pp-k mono">DIRECTOR</text>
-      <view class="pp-name">{{name}}</view>
-      <view wx:if="{{meta}}" class="pp-meta">{{meta}}</view>
-      <view wx:if="{{alts}}" class="pp-meta">{{L.t(i,'也译作')}} {{alts}}</view>
+      <!-- 头像（2026-12-12）：维基共享资源的照片，下方注明作者和授权；没有照片时显示名字第一个字 -->
+      <view class="pp-avatar" aria-hidden="true">
+        <text class="pp-init">{{initial}}</text>
+        <image wx:if="{{photo}}" class="pp-photo" src="{{photo}}" mode="aspectFill" binderror="photoError" />
+      </view>
+      <view class="pp-headt">
+        <text class="pp-k mono">DIRECTOR</text>
+        <view class="pp-name">{{name}}</view>
+        <view wx:if="{{meta}}" class="pp-meta">{{meta}}</view>
+        <view wx:if="{{alts}}" class="pp-meta">{{L.t(i,'也译作')}} {{alts}}</view>
+        <view wx:if="{{photo && credit}}" class="pp-credit">{{credit}}</view>
+      </view>
     </view>
     <view class="pp-count">{{count}}</view>
     <view wx:if="{{items.length}}" class="pp-grid" style="--cols:{{cols}}">

@@ -104,4 +104,30 @@ assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8
   assert.equal(Dirs.links({ id: 'x', dir: '没有这个人', dirO: 'Nobody Here' }, false, data).length, 0, 'unknown directors stay plain text');
 }
 
-console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge.');
+// 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、公开授权且有来源；hide 里的人没有头像；署名和首字的写法
+let photoCount = 0;
+{
+  const pf = path.join(root, 'data/people-photos.json');
+  if (fs.existsSync(pf)) {
+    const store = JSON.parse(fs.readFileSync(pf, 'utf8')), ids = new Set(people.map(p => p.id)), hide = new Set(store.hide || []), seenIds = new Set();
+    for (const x of store.photos || []) {
+      assert(ids.has(x.id), 'people-photos.json: unknown person id ' + x.id);
+      assert(!seenIds.has(x.id), 'people-photos.json: duplicate ' + x.id); seenIds.add(x.id);
+      assert(!hide.has(x.id), 'people-photos.json: ' + x.id + ' is hidden but still has a photo');
+      assert.equal(x.f, 'people/' + x.id + '.jpg', 'people-photos.json: photo path for ' + x.id);
+      assert(fs.existsSync(path.join(root, x.f)), 'missing photo file ' + x.f);
+      assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
+      assert(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs its Wikimedia Commons file page');
+      photoCount++;
+    }
+    const files = fs.existsSync(path.join(root, 'people')) ? fs.readdirSync(path.join(root, 'people')).filter(f => !f.startsWith('.')) : [];
+    for (const f of files) assert(seenIds.has(f.replace(/\.jpg$/, '')), 'people/' + f + ' has no credit in data/people-photos.json');
+  }
+  assert.equal(P.photoCredit({ by: 'Jane Doe', lic: 'CC BY-SA 4.0' }, false), '照片：Jane Doe · CC BY-SA 4.0 · 维基共享资源');
+  assert.equal(P.photoCredit({ by: '', lic: 'Public domain' }, true), 'Photo: Public domain · Wikimedia Commons');
+  assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, false), '阿');
+  assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, true), 'A');
+  assert.equal(P.initial({ cn: '许鞍华' }, true), '许', 'no foreign name: use the Chinese name in English too');
+}
+
+console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '.');

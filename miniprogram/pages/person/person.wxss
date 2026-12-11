@@ -1,6 +1,12 @@
 /* 导演页（2026-12-12）：标题与网格沿用「我的影院观影海报墙」（packages/collect/poster-wall）的字号和间距，导演介绍沿用影片页的卡片 */
 .pp-page { padding-bottom: calc(150 * var(--r)); }
-.pp-head { margin: calc(30 * var(--r)) 0 calc(6 * var(--r)); }
+.pp-head { margin: calc(30 * var(--r)) 0 calc(6 * var(--r)); display: flex; align-items: center; }
+/* 头像（2026-12-12）：与网站一样，标题左边的圆形照片，没有照片时显示名字第一个字 */
+.pp-avatar { position: relative; flex: none; width: calc(150 * var(--r)); height: calc(150 * var(--r)); margin-right: calc(28 * var(--r)); border-radius: 50%; overflow: hidden; background: var(--surface); border: calc(1 * var(--r)) solid var(--line); display: flex; align-items: center; justify-content: center; }
+.pp-init { font-size: calc(56 * var(--fr)); font-family: "Songti SC", serif; font-weight: 700; line-height: 1; color: var(--muted); }
+.pp-photo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pp-headt { flex: 1; min-width: 0; }
+.pp-credit { margin-top: calc(8 * var(--r)); font-size: var(--t-xs); line-height: 1.5; color: var(--muted); opacity: .85; }
 .pp-k { display: block; font-size: var(--t-xs); letter-spacing: calc(6 * var(--r)); color: var(--muted); }
 .pp-name { font-size: var(--t-xl); font-family: "Songti SC", serif; font-weight: 700; line-height: 1.35; margin-top: calc(6 * var(--r)); }
 .pp-meta { margin-top: calc(8 * var(--r)); font-size: var(--t-s); line-height: 1.6; color: var(--muted); }

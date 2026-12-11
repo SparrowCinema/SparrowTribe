@@ -64,6 +64,17 @@ function sameName(person, label) {
   return [person.cn, person.o].concat(person.alt || []).some(n => n && ((e && P.enKey(n) === e) || (c && P.cnKey(n) === c)));
 }
 
+// 名字大致像不像：拉丁字母去掉变音符号后有一个三个字母以上的词相同，或中文名有两个字相同。
+// 只用来复核「两边都只有一位导演、名字写法却对不上」的情况
+function looseName(person, d) {
+  const words = s => new Set(String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(w => w.length >= 3));
+  const han = s => new Set((String(s || '').match(/[\u3400-\u9fff]/g) || []));
+  const mine = [person.cn, person.o].concat(person.alt || []);
+  const w = new Set(mine.flatMap(n => [...words(n)])), h = new Set(mine.flatMap(n => [...han(n)]));
+  if ([...words(d.en)].some(x => w.has(x))) return true;
+  return [...han(d.zh)].filter(x => h.has(x)).length >= 2;
+}
+
 async function sparqlFilms(imdbIds) {
   const out = new Map(); // imdb -> [{qid, en, zh, image}]
   for (let i = 0; i < imdbIds.length; i += 150) {
@@ -140,9 +151,9 @@ function licenseGroup(l) {
   return '其他：' + l;
 }
 
-async function main() {
+// 按影片 IMDb 编号在维基数据对上导演（fetch-director-photos.js 也用这一步，只用这样对上的照片）
+async function matchByFilms(limit) {
   const people = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/people.json'), 'utf8')).people;
-  const limit = +arg('--limit', 0) || people.length;
   const idx = P.index(people);
   const films = loadFilms();
 
@@ -152,7 +163,7 @@ async function main() {
     const ids = P.idsOf(f, idx);
     ids.forEach(id => { if (id && byPerson.has(id)) byPerson.get(id).push({ f, n: ids.length }); });
   }
-  const targets = people.slice(0, limit).filter(p => byPerson.get(p.id).length);
+  const targets = people.slice(0, limit || people.length).filter(p => byPerson.get(p.id).length);
 
   // 1. 按影片 IMDb 编号
   const imdbIds = [...new Set(targets.flatMap(p => byPerson.get(p.id).map(x => imdbOf(x.f)).filter(Boolean)))];
@@ -164,10 +175,16 @@ async function main() {
     for (const { f, n } of byPerson.get(p.id)) {
       const list = wdFilms.get(imdbOf(f)); if (!list || !list.length) continue;
       let d = list.find(x => sameName(p, x.en) || sameName(p, x.zh));
-      if (!d && n === 1 && list.length === 1) d = list[0];
-      if (d) { result.set(p.id, Object.assign({ via: 'film', film: f.id }, d)); break; }
+      let sole = false;
+      if (!d && n === 1 && list.length === 1) { d = list[0]; sole = true; } // 名字写法对不上，但两边都只有这一位导演
+      if (d) { result.set(p.id, Object.assign({ via: 'film', film: f.id, sole }, d)); break; }
     }
   }
+  return { people, films, byPerson, targets, result };
+}
+
+async function main() {
+  const { films, byPerson, targets, result } = await matchByFilms(+arg('--limit', 0));
 
   // 2. 按名字兜底
   let i = 0;
@@ -218,4 +235,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { main, sameName, licenseGroup, imdbOf };
+module.exports = { main, matchByFilms, sameName, looseName, licenseGroup, imdbOf, get, sleep, UA };
