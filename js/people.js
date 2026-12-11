@@ -42,12 +42,22 @@ function creditNamesHTML(f,kind){
   const inner=es.some(e=>e.id)?es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / "):esc(list.join(" / "));
   return `<span class="dir-names" data-credits="${esc(f.id)}" data-kind="${kind}">${inner}</span>`;
 }
-/* 影片页导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片（悬停看署名，点进导演页有完整署名），
-   几位导演合拍或没有照片时照旧显示名字的第一个字 */
+/* 影片页导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片（悬停看署名，点进导演页有完整署名），没有照片显示名字的第一个字。
+   几位导演合拍（含联合导演）时每位一个小圆，叠在一起，点哪个进哪位的导演页；超过三位时第三个圆写「+几」 */
 function dirAvatarHTML(f){
-  const es=PEOPLE_IDX?dirEntries(f,false):[],one=es.length===1&&es[0].id&&!f.coDirector?es[0].id:"",ph=one?PEOPLE_PHOTOS[one]:null;
-  const credit=ph?SparrowPeople.photoCredit(ph,LANG==="en"):"";
-  return `<span class="fd-av${ph?" has-ph":""}" data-dir-av="${esc(f.id)}"${credit?` title="${esc(credit)}"`:""}>${esc(String(f.dir||"").charAt(0))}${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</span>`;
+  const es=PEOPLE_IDX?[...dirEntries(f,false),...dirEntries(f,true)]:[];
+  if(es.length<2){
+    const one=es.length===1&&es[0].id?es[0].id:"",ph=one?PEOPLE_PHOTOS[one]:null;
+    const credit=ph?SparrowPeople.photoCredit(ph,LANG==="en"):"";
+    return `<span class="fd-av${ph?" has-ph":""}" data-dir-av="${esc(f.id)}"${credit?` title="${esc(credit)}"`:""}>${esc(String(f.dir||"").charAt(0))}${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</span>`;
+  }
+  const en=LANG==="en",shown=es.length>3?es.slice(0,2):es,more=es.length-shown.length;
+  const circle=e=>{const p=e.id?PEOPLE_IDX.byId[e.id]:null,ph=e.id?PEOPLE_PHOTOS[e.id]:null,credit=ph?SparrowPeople.photoCredit(ph,en):"";
+    const ini=esc(p?SparrowPeople.initial(p,en):String(e.name||"").charAt(0)),img=ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:"";
+    const cls=`fd-av${ph?" has-ph":""}`,tip=` title="${esc(e.name+(credit?" · "+credit:""))}"`;
+    /* 名字已经是链接，圆形头像不再重复进键盘顺序和读屏 */
+    return e.id?`<a class="${cls}" href="#person-${esc(e.id)}" tabindex="-1" aria-hidden="true"${tip}>${ini}${img}</a>`:`<span class="${cls}" aria-hidden="true"${tip}>${ini}</span>`;};
+  return `<span class="fd-avs n${Math.min(es.length,3)}" data-dir-av="${esc(f.id)}">${shown.map(circle).join("")}${more?`<span class="fd-av fd-more" aria-hidden="true">+${more}</span>`:""}</span>`;
 }
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("fd-av")){t.parentNode.classList.remove("has-ph");t.parentNode.removeAttribute("title");t.remove();}},true);
 /* 短片合辑「收录短片」里每部短片的导演（2026-12-12）：对上编号的名字同样可以点；英文版有外文名时显示外文名 */

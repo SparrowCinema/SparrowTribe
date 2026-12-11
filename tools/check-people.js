@@ -147,7 +147,8 @@ let photoCount = 0;
       assert([1, 2].includes(x.sq) && x.w === x.h, 'people-photos.json: ' + x.id + ' is not cropped to a square; run python3 tools/crop-director-photos.py');
       const dim = jpegSize(fs.readFileSync(path.join(root, x.f)));
       assert(dim && dim[0] === x.w && dim[1] === x.h, 'people-photos.json: ' + x.f + ' is ' + (dim ? dim.join('x') : 'not a JPEG') + ', credits say ' + x.w + 'x' + x.h);
-      assert(/^https?:\/\//.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs a source URL');
+      // 影展手册等印刷品没有网址：写 ref（手册名与页码）代替 src
+      assert(/^https?:\/\//.test(x.src || '') || (x.site && String(x.ref || '').trim()), 'people-photos.json: ' + x.id + ' needs a source URL (or site + ref for a printed source)');
       if (/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || '')) {
         assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
       } else {
@@ -161,6 +162,18 @@ let photoCount = 0;
   assert.equal(P.photoCredit({ by: 'Jane Doe', lic: 'CC BY-SA 4.0' }, false), '照片：Jane Doe · CC BY-SA 4.0 · 维基共享资源');
   assert.equal(P.photoCredit({ by: '', lic: 'Public domain' }, true), 'Photo: Public domain · Wikimedia Commons');
   assert.equal(P.photoCredit({ by: '', lic: '', site: 'MUBI' }, false), '照片：MUBI');
+  assert.equal(P.photoCredit({ by: '', lic: '', site: '第八届海南岛国际电影节手册', siteEn: '8th HIIFF Booklet' }, true), 'Photo: 8th HIIFF Booklet');
+  { // 维基共享资源候选头像的文件名筛选（tools/find-commons-portraits.js，联网部分在 GitHub Actions 里跑）
+    const C = require('./find-commons-portraits.js'), tok = C.nameTokens({ o: 'Hélène Rosselet-Ruiz', cn: '海伦娜·罗塞莱-鲁伊斯' });
+    assert(C.candidateFile('Hélène_Rosselet-Ruiz_at_the_2026_Cannes_Film_Festival.jpg', tok), 'commons candidate: single portrait');
+    assert(C.candidateFile('Rosselet-Ruiz Helene, Berlinale 2024, portrait.JPG', tok), 'commons candidate: name order and accents');
+    assert(!C.candidateFile('Hélène Rosselet-Ruiz and cast at Cannes.jpg', tok), 'commons candidate: group photo');
+    assert(!C.candidateFile('Hélène Rosselet-Ruiz signature.svg', tok), 'commons candidate: not a photo');
+    assert(!C.candidateFile('Hélène Dupont at Cannes.jpg', tok), 'commons candidate: other person');
+    assert(!C.candidateFile('Ruiz at Cannes.jpg', C.nameTokens({ o: 'Ruiz' })), 'commons candidate: one-word names are too ambiguous');
+    assert(C.candidateFile('王丽娜_2026.jpg', C.nameTokens({ cn: '王丽娜' })), 'commons candidate: Chinese name');
+    assert.equal(C.birthYear('1934–1987'), '1934'); assert.equal(C.birthYear('监制：徐克'), '');
+  }
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, false), '阿');
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, true), 'A');
   assert.equal(P.initial({ cn: '许鞍华' }, true), '许', 'no foreign name: use the Chinese name in English too');
