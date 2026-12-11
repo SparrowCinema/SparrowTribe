@@ -83,7 +83,7 @@ fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/archive-post
 // Film-library membership and search rules shared with the website.
 fs.writeFileSync(path.join(root, 'miniprogram/utils/library.js'), fs.readFileSync(path.join(root, 'shared/library.js'), 'utf8'));
 fs.copyFileSync(path.join(root,'shared/recommend.js'),path.join(root,'miniprogram/utils/recommend.js'));
-fs.copyFileSync(path.join(root,'shared/moods.js'),path.join(root,'miniprogram/utils/moods.js')); // 口味标签与「片单里相似的片」
+fs.copyFileSync(path.join(root,'shared/moods.js'),path.join(root,'miniprogram/utils/moods.js')); // 口味标签与「你可能还会喜欢」
 fs.copyFileSync(path.join(root,'shared/notes-crypto.js'),path.join(root,'miniprogram/utils/notes-crypto.js'));
 fs.copyFileSync(path.join(root,'shared/ecosystem.js'),path.join(root,'miniprogram/utils/ecosystem.js'));
 

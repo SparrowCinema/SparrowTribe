@@ -2492,5 +2492,5 @@ html.lg-more .lg-daycard .pcard{background:color-mix(in srgb,var(--surface) 82%,
 .mood-chips .fchip small{margin-left:4px;opacity:.6;font-family:var(--f-mono)}
 .mood-chips .fchip:disabled{opacity:.38;cursor:default}
 .mood-src{margin:0 0 10px}
-/* 片单里相似的片（js/film-detail.js similarHTML）：沿用看完再看的列表，下面的说明同内容提示的「提示说明」 */
+/* 你可能还会喜欢（js/film-detail.js likeHTML，原片单里相似的片与看完再看合并）：沿用看完再看的列表，下面的说明同内容提示的「提示说明」 */
 .fd-sim .fd-notice-scope{border-top:0;padding-top:6px;margin-top:8px}
