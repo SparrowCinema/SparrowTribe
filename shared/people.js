@@ -119,7 +119,21 @@
     return (en ? 'Photo: ' : '照片：') + parts.join(' · ');
   }
 
-  var api = { directorsOf: directorsOf, index: index, idOf: idOf, idsOf: idsOf, newId: newId, cnKey: cnKey, enKey: enKey, enTokens: enTokens, initial: initial, photoCredit: photoCredit };
+  // 影片信息里编剧、主演、出镜的名字（2026-12-12）：只认人物表里已有的人（目前都是导演），没有的照常是文字。
+  // shown 是页面上显示的写法（英文版是英文），zh 是中文资料里的写法（中文版就是 shown）；两边人数相同时按位置配对。
+  // 名字后面的括号说明（「芭芭拉·哈默（采访者、声音）」）不算名字；一格里写了几个人的不拆。返回 [{name, id}]，name 原样，找不到时 id 为 ''。
+  function creditIds(shown, zh, idx) {
+    shown = [].concat(shown || []); zh = [].concat(zh || []);
+    var pair = zh.length === shown.length;
+    return shown.map(function (name, i) {
+      var a = bare(pair ? zh[i] : name), b = bare(name), d = { cn: '', o: '' };
+      [a, b].forEach(function (n) { if (!n || /[\/、，,＆&]/.test(n)) return; if (enKey(n)) d.o = d.o || n; else d.cn = d.cn || n; });
+      return { name: String(name == null ? '' : name), id: idx && (d.cn || d.o) ? idOf(d, idx) : '' };
+    });
+  }
+  function bare(n) { return String(n == null ? '' : n).replace(/\s*[（(][^）)]*[）)]\s*/g, ' ').trim(); }
+
+  var api = { directorsOf: directorsOf, index: index, idOf: idOf, idsOf: idsOf, newId: newId, cnKey: cnKey, enKey: enKey, enTokens: enTokens, initial: initial, photoCredit: photoCredit, creditIds: creditIds };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SparrowPeople = api;
 })(typeof window !== 'undefined' ? window : this);

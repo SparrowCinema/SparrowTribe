@@ -73,8 +73,8 @@ function localize(data) {
   const films = data.films.map(f => {
     const o = (EN.films || {})[f.id]; if (!o) return f;
     const { title, ...rest } = o;
-    // 导演名换成英文后，中文原名留在 dirZh / dirOZh / coDirectorZh，导演页按中文名对人物编号（与网站 js/i18n.js 一致）
-    const zh = {}; if (o.dir && f.dir) zh.dirZh = f.dir; if (o.dirO && f.dirO) zh.dirOZh = f.dirO; if (o.coDirector && f.coDirector) zh.coDirectorZh = f.coDirector;
+    // 导演、编剧、主演换成英文后，中文原名留在 dirZh / dirOZh / coDirectorZh / writersZh / castZh，按中文名对人物编号（与网站 js/i18n.js 一致）
+    const zh = {}; if (o.dir && f.dir) zh.dirZh = f.dir; if (o.dirO && f.dirO) zh.dirOZh = f.dirO; if (o.coDirector && f.coDirector) zh.coDirectorZh = f.coDirector; if (o.writers && f.writers) zh.writersZh = f.writers; if (o.cast && f.cast) zh.castZh = f.cast;
     return Object.assign({}, f, { cnZh: f.cn }, zh, (o.release && f.release) ? { releaseZh: f.release } : {}, title ? { cn: title } : {}, rest);
   });
   const programmes = data.programmes.map(p => {

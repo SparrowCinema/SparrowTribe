@@ -522,7 +522,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .pp-cap em{font-style:normal;color:var(--accent)}
 .pp-cap .pp-next{white-space:normal;line-height:1.45} /* 下一场单独一行，窄屏放不下时换行，日期不被省略号截掉 */
 .pp-seen{position:absolute;top:5px;right:5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 10px/1.5 var(--f-mono)}
-.pp-bio{margin-top:30px}
+.pp-bio,.pp-also{margin-top:30px}
 .fd-ctx{margin:0;padding:6px 0 0 22px;border-left:3px solid var(--fc);position:relative}
 .fd-ctx::before{content:"“";position:absolute;left:12px;top:-18px;font:900 54px/1 var(--f-display);color:var(--fc);opacity:.35}
 .fd-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:34px}

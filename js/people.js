@@ -1,6 +1,7 @@
 /* 导演个人页（2026-12-11，第二步）：#person-<人物编号>。
    人物编号与各种译名在 data/people.json，按名字对编号的规则在 shared/people.js（网站、检查脚本共用）。影片数据里不存编号：
    打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
+   编剧、主演、出镜里的名字是人物表里已有的人时也可以点（2026-12-12），这一页另列这些影片。
    英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
 let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",personReturn="",PEOPLE_PHOTOS={};
 function loadPeople(){
@@ -31,8 +32,35 @@ function dirNamesHTML(f,co){
   const inner=es.some(e=>e.id)?es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / "):esc(raw);
   return `<span class="dir-names" data-dirs="${esc(f.id)}"${co?' data-co="1"':""}>${inner}</span>`;
 }
+/* 影片信息里的编剧、主演、出镜（2026-12-12）：名字是人物表里已有的人（目前都是导演）就链到这一页，其余照常是文字；
+   英文版显示英文写法，按中文资料（writersZh / castZh，js/i18n.js）对编号 */
+const creditRole=(f,kind)=>kind==="cast"?((f.genre||[]).includes("纪录片")?"出镜":"主演"):(f.writerLabel||"编剧");
+function creditNamesHTML(f,kind){
+  const list=f[kind]||[];if(!list.length)return "";
+  const es=PEOPLE_IDX?SparrowPeople.creditIds(list,f[kind+"Zh"],PEOPLE_IDX):[];
+  const inner=es.some(e=>e.id)?es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / "):esc(list.join(" / "));
+  return `<span class="dir-names" data-credits="${esc(f.id)}" data-kind="${kind}">${inner}</span>`;
+}
 function refreshDirLinks(){
   document.querySelectorAll("[data-dirs]").forEach(el=>{const f=F[el.dataset.dirs];if(f)el.outerHTML=dirNamesHTML(f,!!el.dataset.co);});
+  document.querySelectorAll("[data-credits]").forEach(el=>{const f=F[el.dataset.credits];if(f)el.outerHTML=creditNamesHTML(f,el.dataset.kind);});
+}
+/* 人物编号 → 这个人在片库里做编剧、主演或出镜的影片：[{f, roles}]，同一部片只算一次 */
+let PEOPLE_CREDITS=null,PEOPLE_CREDITS_KEY="";
+function personCreditMap(){
+  const key=dataSignature+":"+FILMS.length+":"+LANG;
+  if(PEOPLE_CREDITS&&PEOPLE_CREDITS_KEY===key)return PEOPLE_CREDITS;
+  const m=new Map(),done=new Set();
+  for(const x of FILMS){
+    const f=F[x.id]||x;
+    if(done.has(f.id)||!window.SparrowLibrary.catalogueFilm(f))continue;
+    done.add(f.id);
+    ["writers","cast"].forEach(kind=>SparrowPeople.creditIds(f[kind],f[kind+"Zh"],PEOPLE_IDX).forEach(e=>{
+      if(!e.id)return;let a=m.get(e.id);if(!a)m.set(e.id,a=[]);
+      let r=a.find(y=>y.f===f);if(!r)a.push(r={f,roles:[]});const role=creditRole(f,kind);if(!r.roles.includes(role))r.roles.push(role);
+    }));
+  }
+  PEOPLE_CREDITS=m;PEOPLE_CREDITS_KEY=key;return m;
 }
 function filmDirLinks(){if(!PEOPLE_IDX)loadPeople().then(idx=>{if(idx&&activeRoute.startsWith("film-"))refreshDirLinks();});}
 /* 一部影片所有导演（含联合导演）的编号，按资料版本缓存；推荐「同导演」也用它 */
@@ -78,14 +106,18 @@ function personPage(id){
   const count=en?`${films.length} ${films.length===1?"film":"films"} in the library${seen?`, ${seen} seen`:""}${upcoming?`, ${upcoming} screening soon`:""}`
     :`片库里有 ${films.length} 部${seen?`，你看过 ${seen} 部`:""}${upcoming?`，${upcoming} 部有排片`:""}`;
   const cols=window.SparrowLibrary.posterColumns(innerWidth,innerHeight);
-  const card=f=>{const ns=nextShow(f),s=personSeen(f.id);
-    return `<div class="pw-cell"><a class="pw-card pp-card" href="#film-${esc(f.id)}" aria-label="${esc(f.cn+(f.y?" ("+f.y+")":""))}"><div class="pw-poster"><span class="pw-placeholder">${esc(f.cn)}</span>${pst(f.id)?pimg(f.id,360,'loading="lazy" class="pw-image" alt=""'):""}${s?`<span class="pp-seen">${esc(tr("已看"))}</span>`:""}</div><span class="pp-cap"><b>${esc(f.cn)}</b>${f.y?`<small>${esc(f.y)}</small>`:""}${ns?`<small class="pp-next"><em>${esc(tr("下一场"))} ${esc(ns.d)} ${esc(tr(wk(ns.d)))}</em></small>`:""}</span></a></div>`;};
+  const card=(f,roles)=>{const ns=nextShow(f),s=personSeen(f.id),sub=[f.y,...(roles||[]).map(r=>tr(r))].filter(Boolean).join(" · ");
+    return `<div class="pw-cell"><a class="pw-card pp-card" href="#film-${esc(f.id)}" aria-label="${esc(f.cn+(f.y?" ("+f.y+")":""))}"><div class="pw-poster"><span class="pw-placeholder">${esc(f.cn)}</span>${pst(f.id)?pimg(f.id,360,'loading="lazy" class="pw-image" alt=""'):""}${s?`<span class="pp-seen">${esc(tr("已看"))}</span>`:""}</div><span class="pp-cap"><b>${esc(f.cn)}</b>${sub?`<small>${esc(sub)}</small>`:""}${ns?`<small class="pp-next"><em>${esc(tr("下一场"))} ${esc(ns.d)} ${esc(tr(wk(ns.d)))}</em></small>`:""}</span></a></div>`;};
+  /* 做编剧、主演、出镜的影片（不含上面已列的执导作品），每部注明担任什么 */
+  const also=(personCreditMap().get(id)||[]).filter(x=>!films.includes(x.f)).sort((a,b)=>(b.f.y||0)-(a.f.y||0)||String(a.f.cn).localeCompare(String(b.f.cn),en?"en":"zh"));
+  const alsoRoles=[...new Set(also.flatMap(x=>x.roles))];
   /* 头像：有照片用照片（维基共享资源，下方注明作者和授权），没有就显示名字的第一个字 */
   const ph=PEOPLE_PHOTOS[id],credit=ph?SparrowPeople.photoCredit(ph,en):"";
   const avatar=`<div class="pp-avatar" aria-hidden="true"><span>${esc(SparrowPeople.initial(p,en))}</span>${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</div>`;
   main.innerHTML=`<section class="view gut person-page" data-person="${esc(id)}"><div class="page-heading pp-head">${avatar}<div class="pp-headt"><small>DIRECTOR</small><h1 class="sec">${esc(name)}</h1>${other||life?`<p class="pp-meta">${[other,life].filter(Boolean).map(esc).join(" · ")}</p>`:""}${alts.length?`<p class="pp-meta pp-alt">${esc(tr("也译作"))} ${alts.map(esc).join(en?", ":"、")}</p>`:""}${credit?`<p class="pp-credit">${ph.src?`<a href="${esc(ph.src)}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)}</p>`:""}</div></div>
   <p class="pw-hint pp-count">${esc(count)}</p>
   ${films.length?`<div class="pw-grid" style="--cols:${cols}">${films.map(card).join("")}</div>`:`<div class="empty-plan"><h3>${esc(tr("片库里暂时没有这位导演的影片"))}</h3></div>`}
+  ${also.length?`<section class="pp-also"><h2 class="fd-st"><span>${esc(en?"Other credits":alsoRoles.join("、")+"作品")}</span><small>${also.length} ${en?(also.length===1?"FILM":"FILMS"):"部"}</small></h2><div class="pw-grid" style="--cols:${cols}">${also.map(x=>card(x.f,x.roles)).join("")}</div></section>`:""}
   <section class="fd-sec pp-bio" id="pp-bio" hidden><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"></div></section></section>`;
   main.querySelectorAll(".pw-image,.pp-avatar img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const c=main.querySelector(".pp-credit");if(img.closest(".pp-avatar")&&c)c.hidden=true;}));
   personBio(id,solo);
