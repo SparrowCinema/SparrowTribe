@@ -2,6 +2,7 @@ name: Fetch director photos
 # 导演头像（2026-12-12）：从维基共享资源取导演照片存成 people/<编号>.jpg，署名写进 data/people-photos.json，
 # 然后提交回运行它的分支（不会直接改 main；在 main 上手动运行时会新开一个 bot/director-photos-<编号> 分支，需要再开 PR 合并）。
 # 只取按影片 IMDb 编号对上的导演，规则见 tools/fetch-director-photos.js。
+# 平时新导演的头像由 director-auto.yml 自动取并直接提交；这里留作手动全部重取（refresh）或在分支上试跑。
 on:
   workflow_dispatch:
     inputs:
