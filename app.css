@@ -501,6 +501,12 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .fd-av{position:relative;overflow:hidden}
 .fd-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .fd-av.has-ph{background:var(--surface)}
+/* 几位导演合拍：每位一个小圆叠在一起（js/people.js dirAvatarHTML） */
+.fd-avs{display:flex;flex:none;align-items:center}
+.fd-avs .fd-av{width:44px;height:44px;font-size:18px;box-shadow:0 0 0 2px var(--surface);text-decoration:none}
+.fd-avs.n3 .fd-av{width:38px;height:38px;font-size:16px}
+.fd-avs .fd-av+.fd-av{margin-left:-12px}
+.fd-avs .fd-more{background:var(--chip);color:var(--fg);font:800 13px var(--f-body)}
 .fd-dhead b{display:block;font-size:var(--t-m)}
 .fd-dhead small{display:block;font-size:var(--t-xs);color:var(--muted)}
 /* 导演名字链到导演个人页（js/people.js）：样子和原来的文字一样，只加一条浅下划线提示可以点 */
