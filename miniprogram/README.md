@@ -13,6 +13,7 @@
 | `miniprogram/pages/schedule` | 首页：专题卡片、甘特图排片、逐日场次（tab「排片」） |
 | `miniprogram/pages/films` | 片目（tab「片目」） |
 | `miniprogram/pages/film` | 影片详情：购票小程序码、评分、场次、加入排片 / 手机日历、简介、荣誉、导演 |
+| `miniprogram/pages/person` | 导演页：片库里这位导演的全部影片（海报墙格子，标看过 / 下一场）和导演介绍，从影片页点导演名进入 |
 | `miniprogram/pages/programme` | 专题页 |
 | `miniprogram/pages/my` | 我的影展：个人排片、冲突检查、分享给朋友（tab「我的」） |
 | `miniprogram/pages/share` | 朋友分享的排片：一键加入或进入首页 |

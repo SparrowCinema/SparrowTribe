@@ -1,0 +1,40 @@
+<page-meta page-style="{{ps}}" />
+<wxs src="../../utils/l.wxs" module="L" />
+<!-- 导演页（2026-12-12，与网站 #person-<编号> 一致）：片库里这位导演的全部影片，海报网格与「我的影院观影海报墙」同一套样子 -->
+<view class="wrap pp-page">
+  <block wx:if="{{state === 'ok'}}">
+    <view class="pp-head">
+      <text class="pp-k mono">DIRECTOR</text>
+      <view class="pp-name">{{name}}</view>
+      <view wx:if="{{meta}}" class="pp-meta">{{meta}}</view>
+      <view wx:if="{{alts}}" class="pp-meta">{{L.t(i,'也译作')}} {{alts}}</view>
+    </view>
+    <view class="pp-count">{{count}}</view>
+    <view wx:if="{{items.length}}" class="pp-grid" style="--cols:{{cols}}">
+      <view wx:for="{{items}}" wx:key="id" class="pp-film" data-id="{{item.id}}" bindtap="openFilm" role="button" aria-label="{{item.label}}">
+        <view class="pp-poster">
+          <view class="pp-ph">{{item.cn}}</view>
+          <image wx:if="{{item.poster}}" class="pp-img" src="{{item.poster}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="posterError" />
+          <text wx:if="{{item.seen}}" class="pp-seen">{{L.t(i,'已看')}}</text>
+        </view>
+        <view class="pp-cap">
+          <text class="pp-t">{{item.cn}}</text>
+          <text wx:if="{{item.y}}" class="pp-y mono">{{item.y}}</text>
+          <text wx:if="{{item.next}}" class="pp-next mono">{{item.next}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="pp-empty">{{L.t(i,'片库里暂时没有这位导演的影片')}}</view>
+    <block wx:if="{{bio.length}}">
+      <view class="st"><text class="stt">{{L.t(i,'导演介绍')}}</text><text class="ste mono">DIRECTOR</text></view>
+      <view class="dc card"><view wx:for="{{bio}}" wx:key="index" class="p">{{item}}</view></view>
+    </block>
+  </block>
+  <view wx:elif="{{state === 'loading'}}" class="pp-wait">{{L.t(i,'加载中…')}}</view>
+  <view wx:elif="{{state === 'fail'}}" class="pp-wait">{{L.t(i,'导演资料没有加载出来，请稍后再试。')}}</view>
+  <view wx:elif="{{state === 'none'}}" class="pp-none">
+    <view class="pp-name">{{L.t(i,'找不到这位导演')}}</view>
+    <view class="pp-meta">{{L.t(i,'链接里的导演编号可能已合并或更改。可以在片目里搜索导演名字。')}}</view>
+    <view class="pp-btns"><view class="btn" bindtap="toFilms">{{L.t(i,'去片目搜索')}}</view><view class="btn ghost" bindtap="toSchedule">{{L.t(i,'回到排片表')}}</view></view>
+  </view>
+</view>

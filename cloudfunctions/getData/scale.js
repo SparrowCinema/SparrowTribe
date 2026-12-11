@@ -37,6 +37,8 @@ function build(data, write, today = new Date(Date.now() + 8 * 3600e3).toISOStrin
   add('alias', data.aliases); add('change', data.changes);
   if (data.config) meta.push(['config', data.config]);
   if (data.guide) meta.push(['guide', data.guide]);
+  // 导演人物表（data/people.json，2026-12-12 小程序导演页）：整张表一行，小程序据此把影片的导演名对上人物编号
+  if (Array.isArray(data.people) && data.people.length) meta.push(['people', data.people]);
   const en = data.en || {};
   for (const k of ['ui','exact','programmes','venues']) add('en.' + k, en[k]);
   const metas = split(meta, rows => ({ rows }));

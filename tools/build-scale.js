@@ -52,7 +52,7 @@ function dataset() {
     return o;
   });
 
-  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en:read('data/i18n/en.json'),config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null)};
+  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en:read('data/i18n/en.json'),config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:(optional('data/people.json',{people:[]}).people||[])};
 }
 function main() {
   const check = process.argv.includes('--check');

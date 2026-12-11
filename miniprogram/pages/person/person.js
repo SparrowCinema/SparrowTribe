@@ -1,0 +1,79 @@
+// 导演页（2026-12-12，第三步）：与网站 #person-<人物编号>（js/people.js 的 personPage）同一套内容。
+// 人物表随片库清单下发（utils/directors.js），影片页「导演介绍」卡片和「影片信息」里的导演名对上编号后可以点进来。
+const U = require('../../utils/util.js');
+const W = require('../../utils/watched.js');
+const I = require('../../utils/i18n.js');
+const Lib = require('../../utils/library.js');
+const MyP = require('../../utils/myposter.js');
+const Dirs = require('../../utils/directors.js');
+const Stats = require('../../utils/stats.js');
+const t = I.tr;
+const app = getApp();
+const para = s => String(s || '').split(/\n{2,}/).filter(Boolean);
+
+Page({
+  data: { i: {}, state: 'loading', cols: 5, name: '', meta: '', alts: '', count: '', items: [], bio: [] },
+  onLoad(q) {
+    this.id = decodeURIComponent((q && q.id) || '');
+    this.setData({ i: I.dict() });
+    this.measure();
+    this._resize = e => this.measure(e.size); wx.onWindowResize && wx.onWindowResize(this._resize);
+    this.offData = app.onData(() => this.build());
+    this.offWatch = W.onChange(() => this.build());
+    this.build();
+    // 人物表随联网数据一起到；旧版云函数或断网时一直等不到，过一会儿改为提示稍后再试
+    this._waitT = setTimeout(() => { if (this.data.state === 'loading') this.setData({ state: 'fail' }); }, 15000);
+  },
+  onUnload() { clearTimeout(this._waitT); this._resize && wx.offWindowResize && wx.offWindowResize(this._resize); this.offData && this.offData(); this.offWatch && this.offWatch(); },
+  measure(size) { let v = size; try { if (!v) v = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync(); } catch (e) { } this.setData({ cols: Lib.posterColumns(v && v.windowWidth, v && v.windowHeight) }); },
+  build() {
+    const data = app.globalData.data, id = this.id;
+    if (!data) return;
+    if (!Dirs.index(data)) { this.setData({ state: app.globalData.source === 'cloud' ? 'fail' : 'loading' }); return; }
+    const p = Dirs.person(id, data);
+    if (!p) { wx.setNavigationBarTitle({ title: t('导演') }); this.setData({ state: 'none' }); return; }
+    const en = I.isEn(), idx = U.index(data), all = W.all();
+    const films = (Dirs.filmMap(data).get(id) || []).slice().sort((a, b) => (+b.y || 0) - (+a.y || 0) || String(a.cn).localeCompare(String(b.cn), en ? 'en' : 'zh'));
+    const solo = films.filter(f => Dirs.entries(f, false, data).length === 1 && !f.coDirector);
+    const life = (solo.find(f => f.dirLife) || {}).dirLife || '';
+    const name = en ? (p.o || p.cn) : p.cn, other = en ? (p.o ? p.cn : '') : (p.o || '');
+    const alts = Dirs.alts(p, en);
+    const seenOf = f => { const w = all[f.id]; return !!(w && !w.del && w.d); };
+    const items = films.map(f => {
+      const ns = U.nextShowOf(f, data.shows, idx);
+      return { id: f.id, cn: f.cn, y: f.y || '', label: f.cn + (f.y ? ' (' + f.y + ')' : ''), poster: MyP.pick(f) || U.thumb(f), seen: seenOf(f),
+        next: ns ? t('下一场') + ' ' + ns.d + ' ' + U.wk(ns.d, ns.year) : '' };
+    });
+    const seen = items.filter(x => x.seen).length, upcoming = items.filter(x => x.next).length, n = films.length;
+    const count = en ? n + ' ' + (n === 1 ? 'film' : 'films') + ' in the library' + (seen ? ', ' + seen + ' seen' : '') + (upcoming ? ', ' + upcoming + ' screening soon' : '')
+      : '片库里有 ' + n + ' 部' + (seen ? '，你看过 ' + seen + ' 部' : '') + (upcoming ? '，' + upcoming + ' 部有排片' : '');
+    clearTimeout(this._waitT);
+    wx.setNavigationBarTitle({ title: name });
+    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, bio: this._bio || [] });
+    if (this._statted !== id) { this._statted = id; Stats.stat('pv', 'person'); }
+    this.loadBio(id, solo);
+  },
+  // 导演介绍取自这位导演单独执导的影片里最新一部写了导演介绍的；影片长文按需取（app.ensureDetail），最多看 4 部
+  loadBio(id, solo) {
+    if (this._bioFor === id || !solo.length) return;
+    this._bioFor = id;
+    (async () => {
+      for (const f0 of solo.slice(0, 4)) {
+        let f = f0;
+        if (!f.bio) {
+          const p = app.ensureDetail && app.ensureDetail(f.id);
+          if (p) { try { await p; } catch (e) { } }
+          const d = app.globalData.data; f = (d && U.index(d).F[f.id]) || f;
+        }
+        if (this.id !== id) return;
+        if (f.bio) { this._bio = para(f.bio); this.setData({ bio: this._bio }); return; }
+      }
+      this._bioFor = ''; // 都没取到（如断网）时，下次数据更新再试
+    })();
+  },
+  openFilm(e) { const fid = e.currentTarget.dataset.id; if (!fid) return; const url = '/pages/film/film?id=' + encodeURIComponent(fid); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
+  posterError(e) { const k = Number(e.currentTarget.dataset.index), it = this.data.items[k]; if (!it) return; const data = app.globalData.data, f = data && U.index(data).F[it.id], full = f ? U.poster(f) : ''; this.setData({ ['items[' + k + '].poster']: /\/w360\//.test(it.poster) && full && full !== it.poster ? full : '' }); },
+  toFilms() { wx.switchTab({ url: '/pages/films/films' }); },
+  toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
+  onShareAppMessage() { Stats.stat('share', 'person'); return { title: (this.data.name ? t('导演') + ' ' + this.data.name + ' · ' : '') + t('麻雀观影护照'), path: '/pages/person/person?id=' + encodeURIComponent(this.id) }; }
+});

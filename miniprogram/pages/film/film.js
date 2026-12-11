@@ -7,6 +7,7 @@ const Premiere = require('../../utils/premiere.js');
 const AspectRatio = require('../../utils/aspect-ratio.js');
 const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
+const Dirs = require('../../utils/directors.js'); // 导演名可点，进导演页（pages/person）；同导演推荐按人物编号
 const Moods = require('../../utils/moods.js'); // 口味标签与「你可能还会喜欢」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
 const NI = require('../../utils/note-imgs.js'); // 私密笔记图片：只存本机
@@ -105,9 +106,9 @@ Page({
       v: v == null ? '—' : i === 2 ? v + '%' : i === 4 ? Number(v).toFixed(1) : i < 2 ? Number(v).toFixed(1) : v,
       pct: v == null ? 0 : Math.min(100, v / RT[i][1] * 100)
     }));
-    const credits = [...Premiere.rows(f,I.isEn()), ['导演', f.dir], ['联合导演', f.coDirector], [f.writerLabel || '编剧', (f.writers || []).join(' / ')], ['原著', t(f.book || '')],
+    const credits = [...Premiere.rows(f,I.isEn()), ['导演', f.dir, 'dir'], ['联合导演', f.coDirector, 'co'], [f.writerLabel || '编剧', (f.writers || []).join(' / ')], ['原著', t(f.book || '')],
       [(f.genre || []).includes('纪录片') ? '出镜' : '主演', (f.cast || []).join(' / ')], ['影片版权', (I.isEn() && f.printSourceEn) || f.printSource], ['类型', (f.genre || []).map(t).join(' / ')], ['原始语言', t(f.language)], ...AspectRatio.rows(f,I.isEn()), ['海报说明', t(f.posterNote || '')]]
-      .filter(x => x[1]).map(x => ({ k: t(x[0]), v: x[1] }));
+      .filter(x => x[1]).map(x => ({ k: t(x[0]), v: x[1], dirs: x[2] ? Dirs.links(f, x[2] === 'co', data) : [] }));
     const all = data.films.filter(Library.catalogueFilm), i = all.indexOf(f);
     const nav = (f.ev ? [null, null] : [all[i - 1], all[i + 1]]).map(x => x ? { id: x.id, cn: x.cn, poster: U.thumb(x) } : null);
     const screeningGroups = Library.screeningGroups(f.id, data.films).map(group => ({
@@ -143,7 +144,7 @@ Page({
       tickets: tks,
       f: {
         id: f.id, ev: !!f.ev, ended: !!f.ended, cn: f.cn, cnDb: (!I.isEn() && f.cnDb && f.cnDb !== f.cn) ? f.cnDb : '',warnings:f.warnings||[],contentNote:f.contentNote||t('具体内容尚待核实，不代表没有敏感内容或适合所有年龄。'),sensory:f.contentReview?.sensory==='flashing', en: f.en || f.o, minText: t(f.min ? f.min + ' 分钟' : '片长待定'), release: t(f.release || ''), o: f.o !== f.cn && f.o !== (f.en || f.o) ? f.o : '', y: f.y, c: t(f.c), min: f.min, lang: t(f.language),
-        version: t(f.version || ''), genre: (f.genre || []).map(t), dir: f.dir, dirO: f.dirO, dirLife: f.dirLife,
+        version: t(f.version || ''), genre: (f.genre || []).map(t), dir: f.dir, dirs: Dirs.links(f, false, data), dirO: f.dirO, dirLife: f.dirLife,
         color: (data.reg[f.reg] || {}).c, reg: t((data.reg[f.reg] || {}).n || ''), poster: MyP.pick(f) || U.poster(f), ppN: MyP.artOf(f).length, ticket: U.ticket(f), ticketHint: t([f.ticketPlatform ? f.ticketPlatform + "扫码" + (f.ticketLabel || "购票") : "", (f.ticketHint || "").replace(/^淘票票扫码购票\s*[·・]?\s*/, "")].filter(Boolean).join(" · ")), section: t(f.section || ""), ticketLabel: t(f.ticketLabel || '购票'),
         prog: { id: p.id, name: p.name, kind: t(p.kind) }, progs: Library.featuredProgrammes(idx.progsOf(f),p=>U.progInfo(p,data,idx)).map(x => ({ id: x.p.id, name: x.p.name, kind: t(x.p.kind), section: t(x.sec || '') })), multi: idx.progsOf(f).length > 1, section: t(f.section || ''),
         syn: para(f.syn), bio: para(f.bio), st: para(f.st), long: String(f.syn || '').length > 220, hasDir: !!(f.dir && (f.bio || f.dirO || f.dirLife)), noIntro: !(f.syn || f.bio || f.st || f.editorial || (f.highlights || []).length || (f.honors || []).length), /* 与网站 has.dir / 「影片介绍整理中」一致：空板块不显示标题 */
@@ -197,7 +198,8 @@ Page({
     const overlaps = (a, b) => { const sa = U.showDate(a, idx), sb = U.showDate(b, idx), da = (idx.F[a.id] && idx.F[a.id].min) || 120, db = (idx.F[b.id] && idx.F[b.id].min) || 120; return sa < sb + db * 60000 - 120000 && sb < sa + da * 60000 - 120000; };
     const items = Recommend.forFilm(f, {
       films: data.films.filter(x => Library.catalogueFilm(x) && simIds.indexOf(x.id) < 0), shows: data.shows, programmes: data.programmes, watched, want: Want.all(), picked: plan.get(),
-      keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id)
+      keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id),
+      directorIds: Dirs.index(data) ? x => Dirs.filmIds(x, data) : null // 同导演按人物编号认（不同译名也算），人物表没到时按名字
     }, Math.max(4, sims.length + 2) - sims.length);
     const recs = items.map(it => ({
       id: it.film.id, cn: it.film.cn, poster: U.thumb(it.film), color: (data.reg[it.film.reg] || {}).c,
@@ -401,6 +403,8 @@ Page({
   },
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
+  // 导演页（2026-12-12）：返回回到本片；在导演页与影片页之间来回点时页面层数接近上限就改为替换当前页
+  openPerson(e) { const id = e.currentTarget.dataset.id; if (!id) return; const url = '/pages/person/person?id=' + encodeURIComponent(id); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
   seeDay(e) { app.globalData.jumpDay = e.currentTarget.dataset.d; wx.switchTab({ url: '/pages/schedule/schedule' }); },

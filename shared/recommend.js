@@ -7,7 +7,7 @@
     return String(s || '').split(/[\/、,，&＆]/).map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return x.length >= 2; });
   }
 
-  // 同导演：按名字比；网站另外传入 ctx.directorIds（人物编号，见 shared/people.js），同一位导演的不同译名也算同导演
+  // 同导演：按名字比；网站和小程序另外传入 ctx.directorIds（人物编号，见 shared/people.js），同一位导演的不同译名也算同导演
   function dirSet(f, ctx) {
     var out = {};
     splitNames(f && f.dir).concat(splitNames(f && f.coDirector)).forEach(function (n) { out[n] = 1; });

@@ -1,0 +1,27 @@
+/* 导演页（2026-12-12）：标题与网格沿用「我的影院观影海报墙」（packages/collect/poster-wall）的字号和间距，导演介绍沿用影片页的卡片 */
+.pp-page { padding-bottom: calc(150 * var(--r)); }
+.pp-head { margin: calc(30 * var(--r)) 0 calc(6 * var(--r)); }
+.pp-k { display: block; font-size: calc(16 * var(--fr)); letter-spacing: calc(6 * var(--r)); color: var(--muted); }
+.pp-name { font-size: calc(29.7 * var(--fr)); font-family: "Songti SC", serif; font-weight: 700; line-height: 1.35; margin-top: calc(6 * var(--r)); }
+.pp-meta { margin-top: calc(8 * var(--r)); font-size: calc(17.6 * var(--fr)); line-height: 1.6; color: var(--muted); }
+.pp-count { font-size: calc(17.6 * var(--fr)); line-height: 1.7; color: var(--muted); margin: calc(24 * var(--r)) 0; }
+.pp-grid { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: calc(32 * var(--r)) calc(16 * var(--r)); padding-bottom: calc(20 * var(--r)); }
+.pp-film { min-width: 0; }
+.pp-poster { position: relative; padding-top: 150%; background: var(--surface); border-radius: calc(5 * var(--r)); overflow: hidden; }
+.pp-ph { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: calc(17.6 * var(--fr)); line-height: 1.6; padding: calc(12 * var(--r)); border: calc(1 * var(--r)) solid var(--line); }
+.pp-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pp-seen { position: absolute; top: calc(8 * var(--r)); right: calc(8 * var(--r)); padding: calc(2 * var(--r)) calc(10 * var(--r)); border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; font-size: calc(15 * var(--fr)); line-height: 1.5; }
+.pp-cap { display: block; margin-top: calc(10 * var(--r)); min-width: 0; }
+.pp-cap text { display: block; }
+.pp-t { font-size: calc(17 * var(--fr)); font-weight: 600; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-y { margin-top: calc(2 * var(--r)); font-size: calc(15 * var(--fr)); line-height: 1.45; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-next { margin-top: calc(2 * var(--r)); font-size: calc(15 * var(--fr)); line-height: 1.45; color: var(--accent); } /* 下一场单独一行，放不下时换行，日期不被截掉 */
+.pp-empty, .pp-wait { padding: calc(80 * var(--r)) 0; text-align: center; font-size: calc(19.8 * var(--fr)); color: var(--muted); }
+.pp-none { padding: calc(40 * var(--r)) 0; }
+.pp-btns { display: flex; flex-wrap: wrap; gap: calc(20 * var(--r)); margin-top: calc(36 * var(--r)); }
+/* 导演介绍：与影片页 .st / .dc / .p 一致 */
+.st { display: flex; align-items: baseline; gap: calc(16 * var(--r)); margin: calc(56 * var(--r)) 0 calc(20 * var(--r)); padding-bottom: calc(14 * var(--r)); border-bottom: calc(4 * var(--r)) solid var(--fg); }
+.stt { font-size: calc(22.9 * var(--fr)); font-weight: 900; }
+.ste { margin-left: auto; font-size: calc(16 * var(--fr)); letter-spacing: calc(6 * var(--r)); color: var(--muted); }
+.dc { padding: calc(32 * var(--r)); }
+.p { font-size: calc(19.3 * var(--fr)); line-height: 1.85; margin-bottom: calc(20 * var(--r)); }

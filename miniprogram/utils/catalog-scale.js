@@ -7,6 +7,7 @@ function addMeta(data, rows) {
     else if (kind === 'alias') data.aliases[key] = value;
     else if (kind === 'change') data.changes[key] = value;
     else if (kind === 'config' || kind === 'guide') data[kind] = key;
+    else if (kind === 'people') data.people = key; // 导演人物表（utils/directors.js）
     else if (kind.startsWith('en.')) {const dict = data.en[kind.slice(3)]; if (dict) dict[key] = value;}
   }
 }
