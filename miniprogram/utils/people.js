@@ -115,7 +115,7 @@
     if (!ph) return '';
     var lic = String(ph.lic || '').trim();
     if (/^(public domain|pdm?)\b/i.test(lic)) lic = en ? 'Public domain' : '公有领域';
-    var site = ph.site ? String(ph.site).trim() : (en ? 'Wikimedia Commons' : '维基共享资源');
+    var site = ph.site ? String((en && ph.siteEn) || ph.site).trim() : (en ? 'Wikimedia Commons' : '维基共享资源'); // siteEn：英文版的来源名（如影展手册）
     var parts = [ph.by, lic, site].filter(function (x) { return x; });
     return (en ? 'Photo: ' : '照片：') + parts.join(' · ');
   }

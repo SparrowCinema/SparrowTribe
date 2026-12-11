@@ -7,6 +7,7 @@ const Premiere = require('../../utils/premiere.js');
 const AspectRatio = require('../../utils/aspect-ratio.js');
 const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
+const P = require('../../utils/people.js');
 const Dirs = require('../../utils/directors.js'); // 导演名可点，进导演页（pages/person）；同导演推荐按人物编号
 const Moods = require('../../utils/moods.js'); // 口味标签与「你可能还会喜欢」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
@@ -148,7 +149,7 @@ Page({
         color: (data.reg[f.reg] || {}).c, reg: t((data.reg[f.reg] || {}).n || ''), poster: MyP.pick(f) || U.poster(f), ppN: MyP.artOf(f).length, ticket: U.ticket(f), ticketHint: t([f.ticketPlatform ? f.ticketPlatform + "扫码" + (f.ticketLabel || "购票") : "", (f.ticketHint || "").replace(/^淘票票扫码购票\s*[·・]?\s*/, "")].filter(Boolean).join(" · ")), section: t(f.section || ""), ticketLabel: t(f.ticketLabel || '购票'),
         prog: { id: p.id, name: p.name, kind: t(p.kind) }, progs: Library.featuredProgrammes(idx.progsOf(f),p=>U.progInfo(p,data,idx)).map(x => ({ id: x.p.id, name: x.p.name, kind: t(x.p.kind), section: t(x.sec || '') })), multi: idx.progsOf(f).length > 1, section: t(f.section || ''),
         syn: para(f.syn), bio: para(f.bio), st: para(f.st), long: String(f.syn || '').length > 220, hasDir: !!(f.dir && (f.bio || f.dirO || f.dirLife)), noIntro: !(f.syn || f.bio || f.st || f.editorial || (f.highlights || []).length || (f.honors || []).length), /* 与网站 has.dir / 「影片介绍整理中」一致：空板块不显示标题 */
-        ini: (f.dir || '').charAt(0), dirPh: this.dirPhoto(f, data), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
+        ini: (f.dir || '').charAt(0), dirPh: this.dirPhoto(f, data), avs: this.dirAvatars(f, data), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
         honors: (f.honors || []).map(honor),
         gifts: (f.gifts || []).map((g, k) => ({ k, label: t(g.label || ''), items: (g.items || []).map(t) }))
       },
@@ -404,7 +405,7 @@ Page({
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
   // 导演页（2026-12-12）：返回回到本片；在导演页与影片页之间来回点时页面层数接近上限就改为替换当前页
-  // 导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片，几位导演合拍或没有照片时照旧显示名字的第一个字
+  // 导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片，没有照片显示名字的第一个字；几位导演合拍见 dirAvatars
   dirPhoto(f, data) {
     const es = Dirs.entries(f, false, data);
     const p = es.length === 1 && es[0].id && !f.coDirector ? Dirs.person(es[0].id, data) : null;
@@ -412,6 +413,17 @@ Page({
     return u && u !== this._dirPhFail ? u : '';
   },
   dirPhotoError() { this._dirPhFail = this.data.f && this.data.f.dirPh; this.setData({ 'f.dirPh': '' }); },
+  // 几位导演合拍（含联合导演，2026-12-12）：每位一个小圆叠在一起，点哪个进哪位的导演页；超过三位时第三个圆写「+几」，和网站影片页一致
+  dirAvatars(f, data) {
+    const es = Dirs.entries(f, false, data).concat(Dirs.entries(f, true, data));
+    if (es.length < 2) return [];
+    const en = I.isEn(), shown = es.length > 3 ? es.slice(0, 2) : es;
+    const out = shown.map(e => { const p = e.id ? Dirs.person(e.id, data) : null;
+      return { id: e.id || '', ini: p ? P.initial(p, en) : String(e.name || '').charAt(0), ph: p && p.ph && p.ph.u ? p.ph.u : '' }; });
+    if (es.length > shown.length) out.push({ id: '', ini: '+' + (es.length - shown.length), ph: '', more: true });
+    return out;
+  },
+  dirAvError(e) { const i = +e.currentTarget.dataset.i; if (this.data.f && this.data.f.avs && this.data.f.avs[i]) this.setData({ ['f.avs[' + i + '].ph']: '' }); },
   openPerson(e) { const id = e.currentTarget.dataset.id; if (!id) return; const url = '/pages/person/person?id=' + encodeURIComponent(id); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },

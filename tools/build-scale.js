@@ -11,7 +11,7 @@ const optional = (p, fallback) => {try{return read(p)}catch(e){if(e.code==='ENOE
 // 导演头像（2026-12-12）：把 data/people-photos.json 的照片和署名并进人物表的 ph，小程序导演页照着显示（照片地址写成站内绝对地址）
 function withPhotos(people, photos) {
   const by = new Map(photos.filter(x => x && x.id && x.f && fs.existsSync(path.join(ROOT, x.f))).map(x => [x.id, x]));
-  return people.map(p => { const x = by.get(p.id); return x ? Object.assign({}, p, { ph: Object.assign({ u: SITE + x.f, by: x.by || '', lic: x.lic || '' }, x.site ? { site: x.site } : {}) }) : p; });
+  return people.map(p => { const x = by.get(p.id); return x ? Object.assign({}, p, { ph: Object.assign({ u: SITE + x.f, by: x.by || '', lic: x.lic || '' }, x.site ? Object.assign({ site: x.site }, x.siteEn ? { siteEn: x.siteEn } : {}) : {}) }) : p; });
 }
 function dataset() {
   const cat = read('data/catalog.json'), progs = cat.programmes || [];
@@ -61,8 +61,8 @@ function dataset() {
   const en = read('data/i18n/en.json');
   const people = optional('data/people.json',{people:[]}).people||[];
   const profiles = Profiles.build(people, films, en.films||{}, optional('data/people-bios.json',{profiles:{}}).profiles||{});
-  const withProfiles = withPhotos(people, optional('data/people-photos.json',{photos:[]}).photos||[]).map(p => Object.assign({}, p, {profile:profiles[p.id]}));
-  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:withProfiles};
+  const peopleWithPhotos = withPhotos(people, optional('data/people-photos.json',{photos:[]}).photos||[]);
+  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:peopleWithPhotos,peopleBios:profiles};
 }
 function main() {
   const check = process.argv.includes('--check');
@@ -76,7 +76,7 @@ function main() {
   };
   const out = Scale.build(d,write);
   // Same profile data consumed by the website on demand and the mini program via v3 metadata.
-  write('data/people-profiles.json', {profiles:Object.fromEntries(d.people.map(p=>[p.id,p.profile]))});
+  write('data/people-profiles.json', {profiles:d.peopleBios||{}});
   const en={...d.en,films:Object.fromEntries(Object.entries(d.en.films||{}).map(([id,f])=>[id,Object.fromEntries(Object.entries(f).filter(([k])=>!Scale.DROP.includes(k)))]))};
   write('data/scale/en-lite.json',en);
   console.log('scale v3:',JSON.stringify(out),'max',Math.round(max/1024)+'KB','total',Math.round(total/1024)+'KB');

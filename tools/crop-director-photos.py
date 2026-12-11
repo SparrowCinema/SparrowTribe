@@ -18,6 +18,7 @@ import cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, 'data', 'people-photos.json')
 MIN_SIDE = 200      # 正方形最小边长（像素），再小在高分屏上会糊
+OUT_SIDE = 320      # 裁好后最大边长：导演页头像最大显示约 112px，按 3 倍屏留够
 FACE_AT = 0.42      # 脸的中心在正方形里从上往下的位置
 FACE_SHARE = 0.30   # 脸高占正方形边长的比例上限：脸比这还小就放大
 TOP_BIAS = 0.12     # 找不到脸时，竖幅照片从上方多余部分的 12% 处开始裁
@@ -82,6 +83,9 @@ def main():
             print(p['id'], img.shape[1], img.shape[0], '->', x, y, side, '按脸' if kind == 1 else '偏上')
             continue
         crop = img[y:y + side, x:x + side]
+        if side > OUT_SIDE:
+            crop = cv2.resize(crop, (OUT_SIDE, OUT_SIDE), interpolation=cv2.INTER_AREA)
+            side = OUT_SIDE
         cv2.imwrite(path, crop, [cv2.IMWRITE_JPEG_QUALITY, 85, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
         p['w'] = p['h'] = side
         p['sq'] = kind
