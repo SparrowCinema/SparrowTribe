@@ -6,7 +6,7 @@ let FILMS=[], VENUES=[], PROGRAMMES=[], SH=[], VN={}, F={}, PG={}, days=[];
 /* 只在个别页面用到的共用脚本（趣味图谱、分享海报、识票、签名描摹）不在首屏加载，进入对应功能时再加载（2026-11-25） */
 const LAZY_LIBS={tasteReport:"shared/taste-report.js",tastePortrait:"shared/taste-portrait.js?v=4",sharePoster:"shared/share-poster.js",ticketOcr:"shared/ticket-ocr.js?v=2",trace:"shared/autograph-trace.js?v=1",archivePoster:"shared/archive-poster.js?v=1",jsqr:"vendor/jsqr.js?v=1"},lazyLibP={};
 /* 链接里的影片 / 专题已不存在（改名、合并、下架）时给出提示，不再悄悄跳到别的页面 */
-function notFoundPage(kind){const film=kind==="film";main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr(film?"找不到这部影片":"找不到这个专题")+'</h1><p class="sub">'+tr(film?"链接里的影片可能已更名、合并或下架。可以在片目里搜索，或回到排片表。":"链接里的专题可能已更名或下架。可以在专题页查看全部专题。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="'+(film?"films":"programmes")+'">'+tr(film?"去片目搜索":"查看全部专题")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);}
+function notFoundPage(kind){if(kind==="person"){main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr("找不到这位导演")+'</h1><p class="sub">'+tr("链接里的导演编号可能已合并或更改。可以在片目里搜索导演名字。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="films">'+tr("去片目搜索")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);return;}const film=kind==="film";main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr(film?"找不到这部影片":"找不到这个专题")+'</h1><p class="sub">'+tr(film?"链接里的影片可能已更名、合并或下架。可以在片目里搜索，或回到排片表。":"链接里的专题可能已更名或下架。可以在专题页查看全部专题。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="'+(film?"films":"programmes")+'">'+tr(film?"去片目搜索":"查看全部专题")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);}
 function loadLib(name){const src=LAZY_LIBS[name]||name;return lazyLibP[src]||(lazyLibP[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=()=>ok();s.onerror=()=>{delete lazyLibP[src];no(new Error(src));};document.head.appendChild(s);}));}
 
 const hallOf = s => VN[s.v].halls.find(x=>x.id===s.h);
@@ -203,8 +203,8 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const paragraphsHTML = value => String(value||"").split(/\n{2,}/).map(p=>`<p>${esc(p)}</p>`).join("");
 const creditsHTML = f => [
   ...SparrowPremiere.rows(f,LANG==="en"),
-  ["导演", f.dir],
-  ["联合导演", f.coDirector],
+  ["导演", f.dir, typeof dirNamesHTML==="function"?dirNamesHTML(f):""],
+  ["联合导演", f.coDirector, typeof dirNamesHTML==="function"?dirNamesHTML(f,true):""],
   [f.writerLabel||"编剧", (f.writers||[]).join(" / ")],
   ["原著", f.book],
   [(f.genre||[]).includes("纪录片")?"出镜":"主演", (f.cast||[]).join(" / ")],
@@ -218,7 +218,7 @@ const creditsHTML = f => [
   ["海报说明", f.posterNote],
   ["年龄提示", f.ageRating],
   ["无障碍", (f.access||[]).join(" / ")]
-].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
+].filter(([,value])=>value).map(([name,value,html])=>`<dt>${esc(name)}</dt><dd>${html||esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
 
 const chevron = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
 const topEl = document.getElementById("topbar"), main = document.getElementById("main");

@@ -1,0 +1,96 @@
+/* 导演个人页（2026-12-11，第二步）：#person-<人物编号>。
+   人物编号与各种译名在 data/people.json，按名字对编号的规则在 shared/people.js（网站、检查脚本共用）。影片数据里不存编号：
+   打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
+   英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
+let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",personReturn="";
+function loadPeople(){
+  if(PEOPLE_IDX)return Promise.resolve(PEOPLE_IDX);
+  if(typeof SparrowPeople==="undefined")return Promise.resolve(null);
+  if(!PEOPLE_LOAD)PEOPLE_LOAD=fetch("data/people.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();})
+    .then(j=>{PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
+    .catch(e=>{console.warn("导演资料未加载",e);PEOPLE_LOAD=null;return null;});
+  return PEOPLE_LOAD;
+}
+const PEOPLE_SPLIT_SHOWN=/\s*(?:\/|、|，|,|＆|&|\s+and\s+)\s*/;
+/* 一部影片的导演（co=true 时是联合导演）：[{id,name}]，name 是本片里的写法（英文版用英文写法） */
+function dirEntries(f,co){
+  const zh=co?(f.coDirectorZh??f.coDirector):(f.dirZh??f.dir);
+  if(!zh||!PEOPLE_IDX)return [];
+  const en=!co&&LANG==="en"&&f.dirZh!=null?{dir:f.dir}:null;
+  const ds=SparrowPeople.directorsOf({dir:zh,dirO:co?"":(f.dirOZh??f.dirO)},en);
+  const shown=LANG==="en"?String((co?f.coDirector:f.dir)||"").replace(/\s*[（(][^）)]*[）)]\s*/g," ").split(PEOPLE_SPLIT_SHOWN).map(s=>s.trim()).filter(Boolean):[];
+  return ds.map((d,i)=>{const id=SparrowPeople.idOf(d,PEOPLE_IDX),p=id?PEOPLE_IDX.byId[id]:null;
+    return {id,name:LANG==="en"?(shown.length===ds.length?shown[i]:(p&&p.o)||d.o||d.cn):d.cn};});
+}
+/* 影片页里的导演名字：对上编号的名字是链接，样子和原来的文字一样；资料没到时先显示原文，到了再换（refreshDirLinks） */
+function dirNamesHTML(f,co){
+  const raw=co?f.coDirector:f.dir;if(!raw)return "";
+  const es=dirEntries(f,co);
+  const inner=es.some(e=>e.id)?es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / "):esc(raw);
+  return `<span class="dir-names" data-dirs="${esc(f.id)}"${co?' data-co="1"':""}>${inner}</span>`;
+}
+function refreshDirLinks(){
+  document.querySelectorAll("[data-dirs]").forEach(el=>{const f=F[el.dataset.dirs];if(f)el.outerHTML=dirNamesHTML(f,!!el.dataset.co);});
+}
+function filmDirLinks(){if(!PEOPLE_IDX)loadPeople().then(idx=>{if(idx&&activeRoute.startsWith("film-"))refreshDirLinks();});}
+/* 一部影片所有导演（含联合导演）的编号，按资料版本缓存；推荐「同导演」也用它 */
+let PEOPLE_IDS=new Map(),PEOPLE_IDS_KEY="";
+function filmDirIds(f){
+  if(!PEOPLE_IDX||!f)return [];
+  const key=dataSignature+":"+LANG;if(PEOPLE_IDS_KEY!==key){PEOPLE_IDS=new Map();PEOPLE_IDS_KEY=key;}
+  let ids=PEOPLE_IDS.get(f.id);
+  if(!ids){ids=[...new Set(dirEntries(f,false).concat(dirEntries(f,true)).map(e=>e.id).filter(Boolean))];PEOPLE_IDS.set(f.id,ids);}
+  return ids;
+}
+/* 人物编号 → 片库里这位导演执导（含联合导演）的影片；活动、联映组合不算，同一部片只算一次 */
+function personFilmMap(){
+  const key=dataSignature+":"+FILMS.length+":"+LANG;
+  if(PEOPLE_FILMS&&PEOPLE_KEY===key)return PEOPLE_FILMS;
+  const m=new Map(),done=new Set();
+  for(const x of FILMS){
+    const f=F[x.id]||x;
+    if(done.has(f.id)||!window.SparrowLibrary.catalogueFilm(f))continue;
+    done.add(f.id);
+    filmDirIds(f).forEach(id=>{let a=m.get(id);if(!a)m.set(id,a=[]);a.push(f);});
+  }
+  PEOPLE_FILMS=m;PEOPLE_KEY=key;return m;
+}
+const personSeen=id=>{const w=watched[id];return !!(w&&!w.del&&w.d);};
+function personPage(id){
+  topEl.innerHTML=`<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">导演</span></div>`;
+  if(!PEOPLE_IDX){
+    main.innerHTML=`<p class="muted" style="padding:40px 0;text-align:center">${esc(tr("加载中…"))}</p>`;
+    loadPeople().then(idx=>{if(activeRoute!=="person-"+id)return;if(idx)personPage(id);else main.innerHTML=`<p class="muted" style="padding:40px 0;text-align:center">${esc(tr("导演资料没有加载出来，请稍后再试。"))}</p>`;});
+    return;
+  }
+  const p=PEOPLE_IDX.byId[id];
+  if(!p){notFoundPage("person");return;}
+  try{routeMeta(activeRoute);}catch(e){}
+  const en=LANG==="en",films=(personFilmMap().get(id)||[]).slice().sort((a,b)=>(b.y||0)-(a.y||0)||String(a.cn).localeCompare(String(b.cn),en?"en":"zh"));
+  const solo=films.filter(f=>dirEntries(f,false).length===1&&!f.coDirector);
+  const life=(solo.find(f=>f.dirLife)||{}).dirLife||"";
+  const name=en?(p.o||p.cn):p.cn, other=en?(p.o?p.cn:""):(p.o||"");
+  /* 也译作：只列真正不同的写法（只差间隔号、空格、大小写的不算） */
+  const alts=(p.alt||[]).filter(a=>en?/[A-Za-z]/.test(a)&&SparrowPeople.enKey(a)!==SparrowPeople.enKey(p.o||""):/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(a)&&SparrowPeople.cnKey(a)!==SparrowPeople.cnKey(p.cn));
+  const seen=films.filter(f=>personSeen(f.id)).length, upcoming=films.filter(f=>nextShow(f)).length;
+  const count=en?`${films.length} ${films.length===1?"film":"films"} in the library${seen?`, ${seen} seen`:""}${upcoming?`, ${upcoming} screening soon`:""}`
+    :`片库里有 ${films.length} 部${seen?`，你看过 ${seen} 部`:""}${upcoming?`，${upcoming} 部有排片`:""}`;
+  const cols=window.SparrowLibrary.posterColumns(innerWidth,innerHeight);
+  const card=f=>{const ns=nextShow(f),s=personSeen(f.id);
+    return `<div class="pw-cell"><a class="pw-card pp-card" href="#film-${esc(f.id)}" aria-label="${esc(f.cn+(f.y?" ("+f.y+")":""))}"><div class="pw-poster"><span class="pw-placeholder">${esc(f.cn)}</span>${pst(f.id)?pimg(f.id,360,'loading="lazy" class="pw-image" alt=""'):""}${s?`<span class="pp-seen">${esc(tr("已看"))}</span>`:""}</div><span class="pp-cap"><b>${esc(f.cn)}</b><small>${[f.y||"",ns?`<em>${esc(tr("下一场"))} ${esc(ns.d)} ${esc(tr(wk(ns.d)))}</em>`:""].filter(Boolean).join(" · ")}</small></span></a></div>`;};
+  main.innerHTML=`<section class="view gut person-page" data-person="${esc(id)}"><div class="page-heading"><div><small>DIRECTOR</small><h1 class="sec">${esc(name)}</h1>${other||life?`<p class="pp-meta">${[other,life].filter(Boolean).map(esc).join(" · ")}</p>`:""}${alts.length?`<p class="pp-meta pp-alt">${esc(tr("也译作"))} ${alts.map(esc).join(en?", ":"、")}</p>`:""}</div></div>
+  <p class="pw-hint pp-count">${esc(count)}</p>
+  ${films.length?`<div class="pw-grid" style="--cols:${cols}">${films.map(card).join("")}</div>`:`<div class="empty-plan"><h3>${esc(tr("片库里暂时没有这位导演的影片"))}</h3></div>`}
+  <section class="fd-sec pp-bio" id="pp-bio" hidden><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"></div></section></section>`;
+  main.querySelectorAll(".pw-image").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;}));
+  personBio(id,solo);
+}
+/* 导演介绍取自这位导演单独执导的影片里最新一部写了导演介绍的（几部影片的介绍是同一位导演，内容相近）；精简数据下先补全影片详情 */
+async function personBio(id,solo){
+  for(const f of solo.slice(0,4)){
+    if(f._lite){try{await ensureFull(f);}catch(e){}}
+    if(activeRoute!=="person-"+id)return;
+    if(f.bio){const sec=main.querySelector("#pp-bio");if(!sec)return;sec.querySelector(".fd-dcard").innerHTML=paragraphsHTML(f.bio);sec.hidden=false;return;}
+  }
+}
+function personTitle(id){const p=PEOPLE_IDX&&PEOPLE_IDX.byId[id];return p?(LANG==="en"?(p.o||p.cn):p.cn):"";}
