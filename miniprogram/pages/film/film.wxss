@@ -357,3 +357,8 @@
 @media (min-width: 1000px) { .fd-body { grid-template-columns: calc(680 * var(--r)) minmax(0, 1fr); column-gap: calc(64 * var(--r)); } }
 /* 你可能还会喜欢（原片单里相似的片与看完再看合并）：列表沿用看完再看，下方说明 */
 .sim-note { display: block; font-size: calc(17.6 * var(--fr)); line-height: 1.7; color: var(--muted); margin-top: calc(10 * var(--r)); }
+
+/* 私密笔记：键盘弹出时（film.js ntKbH 按键盘高度给弹层底部留白）弹层可占满键盘以上的空间，正文区跟着缩，底栏不再留安全区 */
+.ts-sheet.nt-kb{max-height:calc(100vh - 32px)}
+.ts-sheet.nt-kb .ts-body{max-height:none}
+.ts-sheet.nt-kb .ts-foot{padding-bottom:calc(22 * var(--r))}

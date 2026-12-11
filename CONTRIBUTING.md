@@ -720,6 +720,10 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 不做玻璃的：列表、表单、卡片等大段阅读的地方，以及甘特图吸顶表头（透出下面的色块会干扰影院名）。
 - 小程序页面代码改动需在微信开发者工具上传新版本并提交审核；上传前在真机上看一下底栏、切换标签和打开筛选弹层时底栏收起。
 
+## 小程序私密笔记与键盘（2026-12-11）
+
+- 影片页私密笔记弹层在 `page-container` 里，属于固定定位，微信自带的「输入框上推」对它不起作用，iOS 键盘上方的「完成」条也不算在键盘高度里，会压住输入框。所以 `nt-ta` 设 `adjust-position="{{false}}"`、`show-confirm-bar="{{false}}"`，由 `film.js` 的 `ntKbH` 按 `bindkeyboardheightchange` 给的键盘高度给弹层加底部留白（`.ts-sheet.nt-kb`），收起键盘或关闭弹层时归零。网站的同类问题已在 #882（2026-12-10）用 `visualViewport` 修好。
+
 ## 推文链接（2026-11-30，网站工具页）
 
 - 网站 `#links`（不在导航里，直接打开 `https://sparrowcinema.org/#links`）：按专题列出每个专题和每部影片的「小程序路径」（`pages/programme/programme?id=…` / `pages/film/film?id=…`，公众号插入小程序时填页面路径）和「网页链接」（`/?go=prog-…` / `/?go=film-…`，有些 App 会去掉 `#` 后面的部分，`?go=` 由 `index.html` 换回 `#…`），点按钮即复制。可搜片名、导演或专题。代码 `js/programmes.js` 的 `linksPage`，样式 `.plk-*`（注意 `.lk-*` 是顶栏品牌标志在用的类名）。
