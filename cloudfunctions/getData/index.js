@@ -253,10 +253,16 @@ function packOf(data, keep) {
   const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], EN_HEAVY); });
   return { films, shows, e };
 }
+// 评审团简介只带当前语言那份（2026-12-11 加海南评委会后英文首屏超过 960KB）：英文界面把 bioEn 放进 bio、不带中文，中文界面不带 bioEn。小程序 programme 页按 (en && bioEn) || bio 显示；从英文切回中文时不重取首屏，这时简介暂显示英文（不会空白），下次取数据后恢复中文
+function juryLang(p, en) {
+  if (!Array.isArray(p.jury)) return p;
+  return Object.assign({}, p, { jury: p.jury.map(g => Object.assign({}, g, { members: (g.members || []).map(m => { const o = Object.assign({}, m); if (en) { if (o.bioEn) { o.bio = o.bioEn; delete o.bioEn; } } else delete o.bioEn; return o; }) })) });
+}
 function leanV2(data, en) {
   const act = activeIds(data), pk = packOf(data, id => act.has(id));
   const out = Object.assign({}, data, { films: pk.films, shows: pk.shows, lean: true, v2: true, active: [...act], past: (data.programmes || []).map(p => p.id).filter(id => !act.has(id)), detailParts: Math.ceil(data.films.length / PART) });
   if (data.en && en) out.en = Object.assign({}, data.en, { films: pk.e }); else { delete out.en; out.enOmitted = true; }
+  out.programmes = (data.programmes || []).map(p => juryLang(p, en));
   return out;
 }
 // {v:2, film:id}：单部影片的长文（影片页打开时按需取，不用等全部分段取完）
