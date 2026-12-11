@@ -514,6 +514,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .pp-cap b{display:block;font-size:var(--t-xs);font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pp-cap small{display:block;margin-top:2px;font:var(--t-xs) var(--f-mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pp-cap em{font-style:normal;color:var(--accent)}
+.pp-cap .pp-next{white-space:normal;line-height:1.45} /* 下一场单独一行，窄屏放不下时换行，日期不被省略号截掉 */
 .pp-seen{position:absolute;top:5px;right:5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 10px/1.5 var(--f-mono)}
 .pp-bio{margin-top:30px}
 .fd-ctx{margin:0;padding:6px 0 0 22px;border-left:3px solid var(--fc);position:relative}
