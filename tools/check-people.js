@@ -51,6 +51,7 @@ for (const p of people) {
 }
 
 // 3. 片单里的每位导演都有编号
+let creditCount = 0;
 const idx = P.index(people), cat = read('data/catalog.json'), en = read('data/i18n/en.json').films || {};
 const missing = [], used = new Set(); let n = 0;
 for (const prog of cat.programmes || []) {
@@ -130,4 +131,21 @@ let photoCount = 0;
   assert.equal(P.initial({ cn: '许鞍华' }, true), '许', 'no foreign name: use the Chinese name in English too');
 }
 
-console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '.');
+// 6. 编剧、主演、出镜的名字（2026-12-12）：已知的人对上编号，括号说明不算名字，一格几个人的不拆，英文版按中文写法对
+{
+  const c = (shown, zh) => P.creditIds(shown, zh, demo).map(x => x.id);
+  assert.deepStrictEqual(c(['阿涅斯·瓦尔达（本人）', '某演员']), ['agnes-varda', ''], 'writer/cast names match known people; notes in brackets are ignored');
+  assert.deepStrictEqual(c(['Agnès Varda', 'Some Actor'], ['安妮华达', '某演员']), ['agnes-varda', ''], 'English names match via the Chinese list');
+  assert.deepStrictEqual(c(['王晶 / 王京']), [''], 'a cell naming several people is left as text');
+  assert.deepStrictEqual(c(['王京'], null), ['wang-jing-2'], 'Chinese names keep the same-pinyin directors apart');
+  assert.deepStrictEqual(P.creditIds([], null, demo), []);
+  assert.deepStrictEqual(P.creditIds(['王晶'], null, null), [{ name: '王晶', id: '' }], 'no people table yet: plain text');
+  let linked = 0;
+  for (const p of cat.programmes || []) {
+    if (!p.file || !fs.existsSync(path.join(root, p.file))) continue;
+    for (const f of read(p.file).films || []) ['writers', 'cast'].forEach(k => { linked += P.creditIds(f[k], null, idx).filter(x => x.id).length; });
+  }
+  creditCount = linked;
+}
+
+console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '; ' + creditCount + ' writer/cast names link to a person page.');

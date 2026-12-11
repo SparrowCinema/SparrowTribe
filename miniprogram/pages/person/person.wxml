@@ -33,6 +33,24 @@
       </view>
     </view>
     <view wx:else class="pp-empty">{{L.t(i,'片库里暂时没有这位导演的影片')}}</view>
+    <!-- 编剧、主演、出镜的影片（2026-12-12）：不含上面的执导作品，年份后注明担任什么 -->
+    <block wx:if="{{also.length}}">
+      <view class="st"><text class="stt">{{alsoTitle}}</text><text class="ste mono">{{alsoCount}}</text></view>
+      <view class="pp-grid" style="--cols:{{cols}}">
+        <view wx:for="{{also}}" wx:key="id" class="pp-film" data-id="{{item.id}}" bindtap="openFilm" role="button" aria-label="{{item.label}}">
+          <view class="pp-poster">
+            <view class="pp-ph">{{item.cn}}</view>
+            <image wx:if="{{item.poster}}" class="pp-img" src="{{item.poster}}" mode="aspectFill" lazy-load data-index="{{index}}" data-list="also" binderror="posterError" />
+            <text wx:if="{{item.seen}}" class="pp-seen">{{L.t(i,'已看')}}</text>
+          </view>
+          <view class="pp-cap">
+            <text class="pp-t">{{item.cn}}</text>
+            <text wx:if="{{item.y}}" class="pp-y mono">{{item.y}}</text>
+            <text wx:if="{{item.next}}" class="pp-next mono">{{item.next}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
     <block wx:if="{{bio.length}}">
       <view class="st"><text class="stt">{{L.t(i,'导演介绍')}}</text><text class="ste mono">DIRECTOR</text></view>
       <view class="dc card"><view wx:for="{{bio}}" wx:key="index" class="p">{{item}}</view></view>

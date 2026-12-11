@@ -1,5 +1,6 @@
 // 导演页（2026-12-12，第三步）：与网站 #person-<人物编号>（js/people.js 的 personPage）同一套内容。
-// 人物表随片库清单下发（utils/directors.js），影片页「导演介绍」卡片和「影片信息」里的导演名对上编号后可以点进来。
+// 人物表随片库清单下发（utils/directors.js），影片页「导演介绍」卡片和「影片信息」里的导演名对上编号后可以点进来；
+// 编剧、主演、出镜里的名字是人物表里已有的人时也可以点（2026-12-12），这一页另列这些影片。
 const U = require('../../utils/util.js');
 const W = require('../../utils/watched.js');
 const I = require('../../utils/i18n.js');
@@ -13,7 +14,7 @@ const app = getApp();
 const para = s => String(s || '').split(/\n{2,}/).filter(Boolean);
 
 Page({
-  data: { i: {}, state: 'loading', cols: 5, name: '', meta: '', alts: '', count: '', items: [], bio: [] },
+  data: { i: {}, state: 'loading', cols: 5, name: '', meta: '', alts: '', count: '', items: [], also: [], alsoTitle: '', alsoCount: '', bio: [] },
   onLoad(q) {
     this.id = decodeURIComponent((q && q.id) || '');
     this.setData({ i: I.dict() });
@@ -42,18 +43,25 @@ Page({
     const name = en ? (p.o || p.cn) : p.cn, other = en ? (p.o ? p.cn : '') : (p.o || '');
     const alts = Dirs.alts(p, en);
     const seenOf = f => { const w = all[f.id]; return !!(w && !w.del && w.d); };
-    const items = films.map(f => {
+    const card = f => {
       const ns = U.nextShowOf(f, data.shows, idx);
       return { id: f.id, cn: f.cn, y: f.y || '', label: f.cn + (f.y ? ' (' + f.y + ')' : ''), poster: MyP.pick(f) || U.thumb(f), seen: seenOf(f),
         next: ns ? t('下一场') + ' ' + ns.d + ' ' + U.wk(ns.d, ns.year) : '' };
-    });
+    };
+    const items = films.map(card);
+    // 做编剧、主演、出镜的影片（不含上面已列的执导作品），每部注明担任什么
+    const also = (Dirs.creditMap(data).get(id) || []).filter(x => !films.includes(x.f)).sort((a, b) => (+b.f.y || 0) - (+a.f.y || 0) || String(a.f.cn).localeCompare(String(b.f.cn), en ? 'en' : 'zh'));
+    const alsoItems = also.map(x => Object.assign(card(x.f), { y: [x.f.y, ...x.roles.map(t)].filter(Boolean).join(' · ') }));
+    const alsoRoles = [...new Set(also.flatMap(x => x.roles))];
+    const alsoTitle = also.length ? (en ? 'Other credits' : alsoRoles.join('、') + '作品') : '';
+    const alsoCount = also.length ? (en ? also.length + (also.length === 1 ? ' FILM' : ' FILMS') : also.length + ' 部') : '';
     const seen = items.filter(x => x.seen).length, upcoming = items.filter(x => x.next).length, n = films.length;
     const count = en ? n + ' ' + (n === 1 ? 'film' : 'films') + ' in the library' + (seen ? ', ' + seen + ' seen' : '') + (upcoming ? ', ' + upcoming + ' screening soon' : '')
       : '片库里有 ' + n + ' 部' + (seen ? '，你看过 ' + seen + ' 部' : '') + (upcoming ? '，' + upcoming + ' 部有排片' : '');
     clearTimeout(this._waitT);
     wx.setNavigationBarTitle({ title: name });
     const ph = p.ph && p.ph.u ? p.ph : null;
-    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, bio: this._bio || [],
+    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, also: alsoItems, alsoTitle, alsoCount, bio: this._bio || [],
       initial: People.initial(p, en), photo: ph && this._photoFail !== ph.u ? ph.u : '', credit: ph ? People.photoCredit(ph, en) : '' });
     if (this._statted !== id) { this._statted = id; Stats.stat('pv', 'person'); }
     this.loadBio(id, solo);
@@ -77,7 +85,7 @@ Page({
     })();
   },
   openFilm(e) { const fid = e.currentTarget.dataset.id; if (!fid) return; const url = '/pages/film/film?id=' + encodeURIComponent(fid); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
-  posterError(e) { const k = Number(e.currentTarget.dataset.index), it = this.data.items[k]; if (!it) return; const data = app.globalData.data, f = data && U.index(data).F[it.id], full = f ? U.poster(f) : ''; this.setData({ ['items[' + k + '].poster']: /\/w360\//.test(it.poster) && full && full !== it.poster ? full : '' }); },
+  posterError(e) { const list = e.currentTarget.dataset.list === 'also' ? 'also' : 'items', k = Number(e.currentTarget.dataset.index), it = this.data[list][k]; if (!it) return; const data = app.globalData.data, f = data && U.index(data).F[it.id], full = f ? U.poster(f) : ''; this.setData({ [list + '[' + k + '].poster']: /\/w360\//.test(it.poster) && full && full !== it.poster ? full : '' }); },
   toFilms() { wx.switchTab({ url: '/pages/films/films' }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
   onShareAppMessage() { Stats.stat('share', 'person'); return { title: (this.data.name ? t('导演') + ' ' + this.data.name + ' · ' : '') + t('麻雀观影护照'), path: '/pages/person/person?id=' + encodeURIComponent(this.id) }; }
