@@ -39,6 +39,8 @@ function build(data, write, today = new Date(Date.now() + 8 * 3600e3).toISOStrin
   if (data.guide) meta.push(['guide', data.guide]);
   // 导演人物表（data/people.json，2026-12-12 小程序导演页）：整张表一行，小程序据此把影片的导演名对上人物编号
   if (Array.isArray(data.people) && data.people.length) meta.push(['people', data.people]);
+  // 导演深度履历库（data/people-bios.json）：逐条写入 meta，由 split 自动分页，不撑爆单页上限
+  if (data.peopleBios && typeof data.peopleBios === 'object') add('personBio', data.peopleBios);
   const en = data.en || {};
   for (const k of ['ui','exact','programmes','venues']) add('en.' + k, en[k]);
   const metas = split(meta, rows => ({ rows }));
@@ -62,7 +64,7 @@ function build(data, write, today = new Date(Date.now() + 8 * 3600e3).toISOStrin
   return manifest;
 }
 function metaFor(x, en) {
-  return {ok:true, rows:(x.rows || []).filter(r => en || !r[0].startsWith('en.'))};
+  return {ok:true, rows:(x.rows || []).filter(r => en || !r[0].startsWith('en.')).map(r => !en && r[0] === 'personBio' && r[2] && r[2].en ? [r[0], r[1], Object.fromEntries(Object.entries(r[2]).filter(([k]) => k !== 'en'))] : r)};
 }
 function pageFor(x, en) {
   return {ok:true, rows:(x.rows || []).map(r => r[0] === 'film' && !en ? [r[0],r[1]] : r)};

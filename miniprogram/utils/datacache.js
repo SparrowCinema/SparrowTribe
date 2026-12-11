@@ -2,7 +2,7 @@
 // 安装包里的兜底数据只含常设专题（最小兜底），有了本机缓存，各影展的影片在启动瞬间和离线时也不会消失。
 // 只存列表 / 排片 / 护照需要的字段（长文字段联网后再取），文件放在用户目录，不占 storage 的 10MB 限额。
 const FILE = (wx.env && wx.env.USER_DATA_PATH ? wx.env.USER_DATA_PATH : '') + '/sparrow-data-cache.json';
-const KEYS = ['films', 'shows', 'venues', 'programmes', 'aliases', 'scaleVersion', 'scaleLang', 'scaleEN', 'guide', 'config', 'changes', 'people'];
+const KEYS = ['films', 'shows', 'venues', 'programmes', 'aliases', 'scaleVersion', 'scaleLang', 'scaleEN', 'guide', 'config', 'changes', 'people', 'peopleBios'];
 const DROP = ['syn', 'bio', 'st', 'honors', 'parts', 'contentReview', 'contentNote', 'editorial', 'highlights', 'links'];
 
 // 读本机缓存；没有或读不出时返回 null。

@@ -142,14 +142,40 @@ function personPage(id){
   ${also.length?`<section class="pp-also"><h2 class="fd-st"><span>${esc(en?"Other credits":alsoRoles.join("、")+"作品")}</span><small>${also.length} ${en?(also.length===1?"FILM":"FILMS"):"部"}</small></h2><div class="pw-grid" style="--cols:${cols}">${also.map(x=>card(x.f,x.roles)).join("")}</div></section>`:""}
   <section class="fd-sec pp-bio" id="pp-bio" hidden><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"></div></section></section>`;
   main.querySelectorAll(".pw-image,.pp-avatar img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const c=main.querySelector(".pp-credit");if(img.closest(".pp-avatar")&&c)c.hidden=true;}));
-  personBio(id,solo);
+  personBio(id,solo,films);
 }
-/* 导演介绍取自这位导演单独执导的影片里最新一部写了导演介绍的（几部影片的介绍是同一位导演，内容相近）；精简数据下先补全影片详情 */
-async function personBio(id,solo){
-  for(const f of solo.slice(0,4)){
+let PEOPLE_BIOS=null,PEOPLE_BIOS_LOAD=null;
+function loadPeopleBios(){
+  if(PEOPLE_BIOS)return Promise.resolve(PEOPLE_BIOS);
+  if(!PEOPLE_BIOS_LOAD)PEOPLE_BIOS_LOAD=fetch("data/people-bios.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{})
+    .then(j=>{PEOPLE_BIOS=(j&&j.bios)||{};return PEOPLE_BIOS;})
+    .catch(()=>{PEOPLE_BIOS_LOAD=null;return {};});
+  return PEOPLE_BIOS_LOAD;
+}
+const GENERIC_BIO=/多位导演的短片合辑|本场为.*合辑|盲盒放映/;
+/* 导演介绍：优先取独立履历库 data/people-bios.json（解决联合导演与短片导演无介绍、单片简介过短的问题），未收录时再回退到单独执导或联合执导影片的 bio */
+async function personBio(id,solo,films){
+  const bios=await loadPeopleBios();
+  if(activeRoute!=="person-"+id)return;
+  const pb=bios&&bios[id];
+  if(pb&&pb.life){
+    const meta=main.querySelector(".pp-headt .pp-meta:not(.pp-alt)");
+    const p=PEOPLE_IDX&&PEOPLE_IDX.byId[id],en=LANG==="en",other=p?(en?(p.o?p.cn:""):(p.o||"")):"";
+    if(meta){if(!meta.textContent.includes(pb.life))meta.textContent=[other,pb.life].filter(Boolean).join(" · ");}
+    else{const h1=main.querySelector(".pp-headt h1");if(h1)h1.insertAdjacentHTML("afterend",`<p class="pp-meta">${esc([other,pb.life].filter(Boolean).join(" · "))}</p>`);}
+  }
+  const show=text=>{const sec=main.querySelector("#pp-bio");if(!sec||!text)return false;sec.querySelector(".fd-dcard").innerHTML=paragraphsHTML(text);sec.hidden=false;return true;};
+  if(LANG==="en"){
+    if(pb&&pb.en&&show(pb.en))return;
+  }else{
+    if(pb&&pb.zh&&show(pb.zh))return;
+  }
+  const cands=solo.length?solo:(films||[]);
+  for(const f of cands.slice(0,4)){
     if(f._lite){try{await ensureFull(f);}catch(e){}}
     if(activeRoute!=="person-"+id)return;
-    if(f.bio){const sec=main.querySelector("#pp-bio");if(!sec)return;sec.querySelector(".fd-dcard").innerHTML=paragraphsHTML(f.bio);sec.hidden=false;return;}
+    if(f.bio&&!GENERIC_BIO.test(f.bio)&&show(f.bio))return;
   }
+  if(pb&&pb.zh)show(pb.zh);
 }
 function personTitle(id){const p=PEOPLE_IDX&&PEOPLE_IDX.byId[id];return p?(LANG==="en"?(p.o||p.cn):p.cn):"";}

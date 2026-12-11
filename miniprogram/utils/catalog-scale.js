@@ -1,5 +1,5 @@
 // v3 catalogue: immutable versioned pages, bounded concurrency, no eager detail requests.
-const empty = () => ({films:[],shows:[],programmes:[],venues:[],aliases:{},changes:{},en:{ui:{},exact:{},programmes:{},venues:{},films:{}}});
+const empty = () => ({films:[],shows:[],programmes:[],venues:[],aliases:{},changes:{},peopleBios:{},en:{ui:{},exact:{},programmes:{},venues:{},films:{}}});
 function addMeta(data, rows) {
   for (const [kind,key,value] of rows) {
     if (kind === 'programme') data.programmes.push(key);
@@ -8,6 +8,7 @@ function addMeta(data, rows) {
     else if (kind === 'change') data.changes[key] = value;
     else if (kind === 'config' || kind === 'guide') data[kind] = key;
     else if (kind === 'people') data.people = key; // 导演人物表（utils/directors.js）
+    else if (kind === 'personBio') { if (!data.peopleBios) data.peopleBios = {}; data.peopleBios[key] = value; }
     else if (kind.startsWith('en.')) {const dict = data.en[kind.slice(3)]; if (dict) dict[key] = value;}
   }
 }

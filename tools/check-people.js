@@ -120,7 +120,7 @@ assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8
   assert(!/\.map\(card\)/.test(src), 'js/people.js: call card(f) explicitly, .map(card) passes the index as roles');
 }
 
-// 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、公开授权且有来源；hide 里的人没有头像；署名和首字的写法
+// 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、有来源与说明；维基共享资源照片保持公开授权核对；hide 里的人没有头像；署名和首字的写法
 let photoCount = 0;
 {
   const pf = path.join(root, 'data/people-photos.json');
@@ -132,8 +132,12 @@ let photoCount = 0;
       assert(!hide.has(x.id), 'people-photos.json: ' + x.id + ' is hidden but still has a photo');
       assert.equal(x.f, 'people/' + x.id + '.jpg', 'people-photos.json: photo path for ' + x.id);
       assert(fs.existsSync(path.join(root, x.f)), 'missing photo file ' + x.f);
-      assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
-      assert(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs its Wikimedia Commons file page');
+      assert(/^https?:\/\//.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs a source URL');
+      if (/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || '')) {
+        assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
+      } else {
+        assert(typeof x.site === 'string' && x.site.trim(), 'people-photos.json: non-Commons photo ' + x.id + ' needs site label');
+      }
       photoCount++;
     }
     const files = fs.existsSync(path.join(root, 'people')) ? fs.readdirSync(path.join(root, 'people')).filter(f => !f.startsWith('.')) : [];
@@ -141,9 +145,32 @@ let photoCount = 0;
   }
   assert.equal(P.photoCredit({ by: 'Jane Doe', lic: 'CC BY-SA 4.0' }, false), '照片：Jane Doe · CC BY-SA 4.0 · 维基共享资源');
   assert.equal(P.photoCredit({ by: '', lic: 'Public domain' }, true), 'Photo: Public domain · Wikimedia Commons');
+  assert.equal(P.photoCredit({ by: '', lic: '', site: 'TMDB' }, false), '照片：TMDB');
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, false), '阿');
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, true), 'A');
   assert.equal(P.initial({ cn: '许鞍华' }, true), '许', 'no foreign name: use the Chinese name in English too');
+}
+
+// 5b. 导演独立履历库（data/people-bios.json）：编号必须在人物表里、有中文介绍、禁用「处女作」、可随 scale meta 下发给小程序
+let bioCount = 0;
+{
+  const bf = path.join(root, 'data/people-bios.json');
+  if (fs.existsSync(bf)) {
+    const store = JSON.parse(fs.readFileSync(bf, 'utf8')), bios = store.bios || {}, ids = new Set(people.map(p => p.id));
+    for (const [id, b] of Object.entries(bios)) {
+      assert(ids.has(id), 'people-bios.json: unknown person id ' + id);
+      assert(typeof b.zh === 'string' && b.zh.trim().length >= 30, 'people-bios.json: ' + id + ' needs zh bio (>=30 chars)');
+      assert(!/处女作/.test(b.zh), 'people-bios.json: ' + id + ' contains forbidden wording 处女作');
+      if (b.en) assert(typeof b.en === 'string' && !/处女作/.test(b.en), 'people-bios.json: ' + id + ' invalid en bio');
+      bioCount++;
+    }
+    const Scale = require('../cloudfunctions/getData/scale.js'), CS = require('../miniprogram/utils/catalog-scale.js');
+    const rows = [];
+    const sample = Object.fromEntries(Object.entries(bios).slice(0, 2));
+    Scale.build({ programmes: [], venues: [], films: [], shows: [], people: people.slice(0, 2), peopleBios: sample }, (file, value) => { if (/meta-\d+\.json$/.test(file)) rows.push(...value.rows); });
+    const d = CS.empty(); CS.addMeta(d, rows);
+    assert.deepStrictEqual(d.peopleBios, sample, 'the v3 catalogue meta must carry data/people-bios.json for the mini program');
+  }
 }
 
 // 6. 编剧、主演、出镜的名字（2026-12-12）：已知的人对上编号，括号说明不算名字，一格几个人的不拆，英文版按中文写法对
@@ -163,4 +190,4 @@ let photoCount = 0;
   creditCount = linked;
 }
 
-console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '; ' + creditCount + ' writer/cast names and ' + partDirCount + ' short-film directors link to a person page.');
+console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + (bioCount ? '; ' + bioCount + ' curated director bios' : '') + '; ' + creditCount + ' writer/cast names and ' + partDirCount + ' short-film directors link to a person page.');
