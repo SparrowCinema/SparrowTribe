@@ -724,6 +724,13 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 - 影片页私密笔记弹层在 `page-container` 里，属于固定定位，微信自带的「输入框上推」对它不起作用，iOS 键盘上方的「完成」条也不算在键盘高度里，会压住输入框。所以 `nt-ta` 设 `adjust-position="{{false}}"`、`show-confirm-bar="{{false}}"`，由 `film.js` 的 `ntKbH` 按 `bindkeyboardheightchange` 给的键盘高度给弹层加底部留白（`.ts-sheet.nt-kb`），收起键盘或关闭弹层时归零。网站的同类问题已在 #882（2026-12-10）用 `visualViewport` 修好。
 
+## 私密笔记图片（2026-12-12）
+
+- 小程序影片页私密笔记可加最多 6 张图片（`miniprogram/utils/note-imgs.js`）。图片用 `wx.compressImage` 压到宽约 1280、质量 80，点「保存」时才复制到 `USER_DATA_PATH/note-img/`，路径记在 `sk-note-img-v1`（按影片 id）。
+- 图片**只存本机**：不进 `Notes.forCloud()`、不进 psync 档案、不进备份 JSON 和 Letterboxd 导出。不要把图片或路径塞进 `sk-notes-v1` 的笔记条目，否则会被同步和导出带走。
+- 文字为空、只有图片也算一条笔记：影片页那一行显示「N 张图片」，删除笔记会连图片一起删。
+- 网站的私密笔记暂不支持图片。
+
 ## 推文链接（2026-11-30，网站工具页）
 
 - 网站 `#links`（不在导航里，直接打开 `https://sparrowcinema.org/#links`）：按专题列出每个专题和每部影片的「小程序路径」（`pages/programme/programme?id=…` / `pages/film/film?id=…`，公众号插入小程序时填页面路径）和「网页链接」（`/?go=prog-…` / `/?go=film-…`，有些 App 会去掉 `#` 后面的部分，`?go=` 由 `index.html` 换回 `#…`），点按钮即复制。可搜片名、导演或专题。代码 `js/programmes.js` 的 `linksPage`，样式 `.plk-*`（注意 `.lk-*` 是顶栏品牌标志在用的类名）。

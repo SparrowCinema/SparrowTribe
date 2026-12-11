@@ -29650,6 +29650,8 @@
     "「我的 › 添加到手机」，把网页放到手机桌面，像 App 一样打开。": "Go to Me › Add to phone to open the site like an app.",
     "添加到「我的小程序」": "Add to My Mini Programs",
     "点微信右上角「···」，选「添加到我的小程序」，以后在微信首页下拉就能打开。": "Tap ··· at the top right of WeChat and choose “Add to My Mini Programs”, then pull down in Chats to open it next time.",
+    "私密笔记可以加图片": "Photos in private notes",
+    "影片页的私密笔记里可以加最多 6 张图片，比如票根、影院门口的海报或散场时拍的照片。图片压缩后只存在这台手机上，不同步、不上传，换手机不会跟过去；文字笔记的保存和同步方式不变。删除笔记时，里面的图片会一起删除。": "A film's private note can now hold up to 6 photos, such as a ticket stub, the poster outside the cinema or a shot from after the screening. Photos are compressed and kept only on this phone: they are never synced or uploaded, and won’t move to a new phone. Text notes save and sync as before. Deleting a note deletes its photos too.",
     "提醒添加到「我的小程序」": "Reminder to add to My Mini Programs",
     "排片首页右上角会出现一个轻提示，箭头指向微信右上角的「···」，提醒把麻雀观影护照添加到「我的小程序」，以后在微信首页下拉就能打开。已经添加过的不会看到；第一次打开不提示，最多提示 3 次，点 × 以后不再出现。": "A small tip at the top right of the Schedule page points to WeChat’s ··· button and suggests adding Sparrow Film Passport to My Mini Programs, so you can open it by pulling down in Chats. It doesn’t appear if you’ve already added it or on your first visit, shows at most 3 times, and tapping × stops it for good.",
     "微信搜「麻雀观影护照」打开小程序，网页和小程序可以连成同一份档案。": "Search 麻雀观影护照 in WeChat for the mini-program; it can share one profile with the website.",

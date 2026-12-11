@@ -113,7 +113,9 @@
           <text class="ts-row-k">{{i.__en?'Note':'私密笔记'}}</text>
           <text wx:if="{{noteRow.locked}}" class="ts-muted">{{i.__en?'Encrypted · unlock in My → Sync':'云端加密笔记 · 前往「我的 → 同步」输入口令解锁'}}</text>
           <text wx:elif="{{noteRow.text}}" class="nt-preview">{{noteRow.text}}</text>
+          <text wx:elif="{{noteRow.imgTxt}}" class="nt-preview">{{noteRow.imgTxt}}</text>
           <text wx:else class="ts-muted">{{i.__en?'Write a private note (local only by default)':'写一段只留给自己的影评或散场记忆'}}</text>
+          <text wx:if="{{noteRow.text && noteRow.imgTxt}}" class="nt-imgn">{{noteRow.imgTxt}}</text>
           <text wx:if="{{noteRow.badge}}" class="nt-badge">{{noteRow.badge}}</text>
           <text class="ts-go">›</text>
         </view>
@@ -288,6 +290,11 @@
     <scroll-view scroll-y class="ts-body">
       <text class="nt-tip">{{nt.encrypted?(i.__en?'E2E encrypted with your local passphrase before cloud sync.':'已开启端到端加密：离开本机前由独立口令加密，云端仅存密文。'):(i.__en?'Stored only on this device by default, never uploaded to the cloud.':'默认纯本机保存，绝不上传云端；可在「我的 → 同步」设置口令以端到端加密同步。')}}</text>
       <textarea class="nt-ta" value="{{nt.text}}" maxlength="1000" auto-height adjust-position="{{false}}" show-confirm-bar="{{false}}" bindkeyboardheightchange="ntKbH" bindblur="ntBlur" placeholder="{{i.__en?'Write thoughts, quotes, or memories from the screening…':'记下散场瞬间的感受、台词、同场记忆，仅自己可见…'}}" bindinput="ntInput" />
+      <view class="nt-imgs">
+        <view wx:for="{{nt.imgs}}" wx:key="*this" class="nt-img" data-k="{{index}}" bindtap="ntImgView"><image class="nt-img-i" src="{{item}}" mode="aspectFill" /><view class="nt-img-x" data-k="{{index}}" catchtap="ntImgDel" role="button" aria-label="{{i.__en?'Remove photo':'移除这张图片'}}">×</view></view>
+        <view wx:if="{{nt.imgs.length < ntImgMax}}" class="nt-img nt-img-add" hover-class="hv" bindtap="ntAddImg" role="button" aria-label="{{i.__en?'Add photos':'添加图片'}}"><text class="nt-img-plus">＋</text><text class="nt-img-t">{{i.__en?'Photo':'图片'}}</text></view>
+      </view>
+      <text class="nt-img-tip">{{i.__en?'Up to 6 photos. Photos stay on this phone only: they are never synced or uploaded, and won’t move to a new phone.':'最多 6 张。图片只存在这台手机上，不同步、不上传，换手机不会跟过去。'}}</text>
       <view class="nt-opts">
         <view class="nt-opt"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Print on ticket back':'印在典藏票根背面'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · prints a quiet excerpt on the reverse':'默认关闭 · 开启后票根背面会轻印一句摘录'}}</text></view><switch checked="{{nt.tb}}" color="#8e2a22" bindchange="ntTogTb" /></view>
         <view class="nt-opt nt-opt-sep"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Include in yearly recap':'收进年度观影总结'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · optional when generating recap image':'默认关闭 · 生成结算长图时可勾选附带'}}</text></view><switch checked="{{nt.rc}}" color="#8e2a22" bindchange="ntTogRc" /></view>
