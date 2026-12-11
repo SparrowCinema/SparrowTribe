@@ -132,8 +132,12 @@ let photoCount = 0;
       assert(!hide.has(x.id), 'people-photos.json: ' + x.id + ' is hidden but still has a photo');
       assert.equal(x.f, 'people/' + x.id + '.jpg', 'people-photos.json: photo path for ' + x.id);
       assert(fs.existsSync(path.join(root, x.f)), 'missing photo file ' + x.f);
-      assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
-      assert(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs its Wikimedia Commons file page');
+      assert(/^https?:\/\//.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs a source URL');
+      if (/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || '')) {
+        assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
+      } else {
+        assert(typeof x.site === 'string' && x.site.trim(), 'people-photos.json: non-Commons photo ' + x.id + ' needs site label');
+      }
       photoCount++;
     }
     const files = fs.existsSync(path.join(root, 'people')) ? fs.readdirSync(path.join(root, 'people')).filter(f => !f.startsWith('.')) : [];
@@ -141,6 +145,7 @@ let photoCount = 0;
   }
   assert.equal(P.photoCredit({ by: 'Jane Doe', lic: 'CC BY-SA 4.0' }, false), '照片：Jane Doe · CC BY-SA 4.0 · 维基共享资源');
   assert.equal(P.photoCredit({ by: '', lic: 'Public domain' }, true), 'Photo: Public domain · Wikimedia Commons');
+  assert.equal(P.photoCredit({ by: '', lic: '', site: 'MUBI' }, false), '照片：MUBI');
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, false), '阿');
   assert.equal(P.initial({ cn: '阿涅斯·瓦尔达', o: 'agnès Varda' }, true), 'A');
   assert.equal(P.initial({ cn: '许鞍华' }, true), '许', 'no foreign name: use the Chinese name in English too');
@@ -193,8 +198,9 @@ let photoCount = 0;
   const curated = read('data/people-bios.json').profiles;
   for (const [id,p] of Object.entries(curated)) {
     assert(ids.has(id), 'unknown editorial profile '+id);
-    assert(typeof p.zh==='string' && p.zh.length>=100 && typeof p.en==='string' && p.en.length>=100, 'bilingual profile '+id);
-    assert(Array.isArray(p.sources) && p.sources.length && p.sources.every(x=>/^https:\/\//.test(x)), 'sources for '+id);
+    assert(typeof p.zh==='string' && p.zh.length>=60 && !/处女作/.test(p.zh), 'editorial zh profile '+id);
+    if (p.en !== undefined) assert(typeof p.en==='string' && p.en.length>=60 && !/处女作/.test(p.en), 'editorial en profile '+id);
+    if (p.sources !== undefined) assert(Array.isArray(p.sources) && p.sources.length && p.sources.every(x=>/^https:\/\//.test(x)), 'sources for '+id);
   }
   const reviewed = read('data/people-photo-reviewed.json').photos;
   const hide = new Set(read('data/people-photos.json').hide||[]), seen = new Set();

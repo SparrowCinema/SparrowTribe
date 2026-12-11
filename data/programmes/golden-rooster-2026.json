@@ -6272,7 +6272,7 @@
       "c": "美国",
       "min": 79,
       "reg": "us",
-      "dir": "克莱德·布鲁克曼、巴斯特·基顿",
+      "dir": "巴斯特·基顿、克莱德·布鲁克曼",
       "genre": [
         "剧情",
         "喜剧",
@@ -6316,7 +6316,7 @@
         null,
         4.18
       ],
-      "dirO": "Clyde Bruckman / Buster Keaton",
+      "dirO": "Buster Keaton / Clyde Bruckman",
       "warnings": [
         "战争与炮火",
         "危险动作",

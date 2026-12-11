@@ -57,6 +57,7 @@ function build(people, films, enFilms, editorial) {
   for (const p of people) {
     const id = p.id, o = out[id], b = best[id] || {}, ed = editorial[id];
     if (ed) {
+      if (clean(ed.life) && !o.life) o.life = clean(ed.life);
       if (clean(ed.zh)) o.zh = {text: clean(ed.zh)};
       if (clean(ed.en)) o.en = {text: clean(ed.en)};
     }
