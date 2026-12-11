@@ -60,6 +60,7 @@ require('./check-plan-poster.js');
 require('./check-plan-archive.js');
 require('./check-recommend.js');
 require('./check-moods.js');
+require('./check-people.js'); // 导演人物编号（data/people.json）
 require('./check-handbook.js');
 require('./check-notes-eco.js');
 require('./check-pipeline.js');
