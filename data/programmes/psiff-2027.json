@@ -27,6 +27,7 @@
         "空难与哀伤"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -194,7 +195,8 @@
         "丧亲与哀伤"
       ],
       "moods": [
-        "催泪"
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -444,7 +446,8 @@
       "section": "世界电影当下",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -529,6 +532,7 @@
         "衰老与生命议题"
       ],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -614,7 +618,8 @@
       "section": "音乐纪录片",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -692,7 +697,8 @@
         "商业欺诈与法律纠纷"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -772,7 +778,8 @@
         "探险险情与文化冲突"
       ],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -851,6 +858,7 @@
       "section": "西语影院（Tu Cine）",
       "warnings": [],
       "moods": [
+        "轻松",
         "节奏明快"
       ],
       "contentReview": {
@@ -931,7 +939,8 @@
       "section": "特写镜头（Close-Ups）",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1094,7 +1103,8 @@
         "死亡与存在焦虑"
       ],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1177,7 +1187,8 @@
       "section": "酷儿影院当下",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1346,6 +1357,7 @@
       "section": "世界电影当下",
       "warnings": [],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -1429,7 +1441,8 @@
         "家庭与生活困境"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1522,6 +1535,7 @@
         "政治压迫与审查"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -1611,7 +1625,8 @@
         "权力压迫与青少年心理"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1867,6 +1882,7 @@
         "绑架情节与冒险惊险"
       ],
       "moods": [
+        "紧张刺激",
         "适合带孩子"
       ],
       "contentReview": {
@@ -1955,7 +1971,8 @@
         "粗口语言"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2037,7 +2054,8 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2122,7 +2140,8 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2203,7 +2222,8 @@
         "个人创伤与高危运动风险"
       ],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2276,7 +2296,8 @@
         "亲人重病与丧亲主题"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2362,7 +2383,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2442,6 +2464,7 @@
         "战争创伤与阶级冲突"
       ],
       "moods": [
+        "浪漫",
         "慢节奏"
       ],
       "contentReview": {
@@ -2717,6 +2740,7 @@
       "section": "西语影院（Tu Cine）",
       "warnings": [],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -2797,7 +2821,8 @@
       "section": "特写镜头（Close-Ups）",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2881,7 +2906,8 @@
         "酒精危害与健康议题"
       ],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "沉重"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2955,7 +2981,8 @@
         "政治与流亡历史"
       ],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3219,6 +3246,7 @@
         "死亡与哀伤"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -3300,6 +3328,7 @@
       "section": "音乐纪录片",
       "warnings": [],
       "moods": [
+        "轻松",
         "节奏明快"
       ],
       "contentReview": {
@@ -3389,6 +3418,7 @@
         "失智症与衰老"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -3472,7 +3502,8 @@
       "section": "闭幕片",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3656,7 +3687,8 @@
         "非法活动与生态破坏"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3816,6 +3848,7 @@
         "衰老与生命暮年"
       ],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -3897,6 +3930,7 @@
         "生活艰辛与历史苦难"
       ],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -3985,6 +4019,7 @@
         "社会偏见"
       ],
       "moods": [
+        "轻松",
         "催泪"
       ],
       "contentReview": {
@@ -4070,7 +4105,8 @@
         "生活困顿与丧偶背景"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4479,7 +4515,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4572,7 +4609,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4652,6 +4690,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "烧脑",
         "轻松"
       ],
       "contentReview": {
@@ -4811,6 +4850,7 @@
       "section": "西语影院（Tu Cine）",
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -4892,6 +4932,7 @@
         "战争与历史创伤"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -4972,6 +5013,7 @@
       "section": "新声新视野",
       "warnings": [],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -5055,6 +5097,7 @@
       "section": "当代大师",
       "warnings": [],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -5143,6 +5186,7 @@
       "section": "酷儿影院当下",
       "warnings": [],
       "moods": [
+        "紧张刺激",
         "慢节奏"
       ],
       "contentReview": {
@@ -5219,7 +5263,8 @@
       "section": "入门之窗（Gateway Cinema）",
       "warnings": [],
       "moods": [
-        "浪漫"
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5310,6 +5355,7 @@
         "战争与历史创伤"
       ],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -5409,6 +5455,7 @@
       "section": "新声新视野",
       "warnings": [],
       "moods": [
+        "浪漫",
         "慢节奏"
       ],
       "contentReview": {
@@ -5666,7 +5713,8 @@
         "战争与历史创伤"
       ],
       "moods": [
-        "黑色幽默"
+        "黑色幽默",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5841,7 +5889,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6016,7 +6065,8 @@
         "暴力与冲突"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6102,7 +6152,8 @@
         "犯罪与刑罚"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6275,6 +6326,7 @@
       "section": "音乐纪录片",
       "warnings": [],
       "moods": [
+        "轻松",
         "节奏明快"
       ],
       "contentReview": {
@@ -6359,7 +6411,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6435,7 +6488,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "催泪"
+        "催泪",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6516,6 +6570,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -6586,6 +6641,7 @@
       "section": "世界电影当下",
       "warnings": [],
       "moods": [
+        "烧脑",
         "黑色幽默"
       ],
       "contentReview": {
@@ -6668,7 +6724,8 @@
       "section": "酷儿影院当下",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6748,7 +6805,8 @@
       "section": "从书页到银幕",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6830,6 +6888,7 @@
         "社会压迫与冲突"
       ],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -6911,6 +6970,7 @@
       "section": "特写镜头（Close-Ups）",
       "warnings": [],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -7001,7 +7061,8 @@
       "section": "冲奥焦点：最佳国际影片",
       "warnings": [],
       "moods": [
-        "催泪"
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7172,6 +7233,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "轻松",
         "慢节奏"
       ],
       "contentReview": {
@@ -7329,6 +7391,7 @@
         "死亡与哀伤"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -7417,6 +7480,7 @@
       "section": "冲奥焦点：最佳国际影片",
       "warnings": [],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -7672,6 +7736,7 @@
         "惊悚与恐怖"
       ],
       "moods": [
+        "沉重",
         "紧张刺激"
       ],
       "contentReview": {
@@ -7752,6 +7817,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "轻松",
         "慢节奏"
       ],
       "contentReview": {
@@ -7825,7 +7891,8 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7989,6 +8056,7 @@
         "惊悚与恐怖"
       ],
       "moods": [
+        "沉重",
         "紧张刺激"
       ],
       "contentReview": {
@@ -8248,6 +8316,7 @@
         "犯罪与欺诈"
       ],
       "moods": [
+        "沉重",
         "紧张刺激"
       ],
       "contentReview": {
@@ -8328,7 +8397,8 @@
       "section": "特写镜头（Close-Ups）",
       "warnings": [],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8404,7 +8474,8 @@
       "section": "开幕片",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8490,6 +8561,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "浪漫",
         "节奏明快"
       ],
       "contentReview": {
@@ -8560,6 +8632,7 @@
       "section": "音乐纪录片",
       "warnings": [],
       "moods": [
+        "轻松",
         "节奏明快"
       ],
       "contentReview": {
@@ -8640,7 +8713,8 @@
         "心理压力"
       ],
       "moods": [
-        "催泪"
+        "催泪",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8715,7 +8789,8 @@
         "酷刑与监禁"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8886,6 +8961,7 @@
       "section": "特写镜头（Close-Ups）",
       "warnings": [],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -8973,7 +9049,8 @@
         "战争与历史创伤"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9065,6 +9142,7 @@
         "暴力与冲突"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -9149,6 +9227,7 @@
         "暴力与冲突"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -9232,7 +9311,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9389,7 +9469,8 @@
         "政治迫害"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9474,6 +9555,7 @@
       "section": "新声新视野",
       "warnings": [],
       "moods": [
+        "烧脑",
         "浪漫"
       ],
       "contentReview": {
@@ -9652,7 +9734,8 @@
       "section": "冲奥焦点：最佳国际影片",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9828,6 +9911,7 @@
       "section": "冲奥焦点：最佳国际影片",
       "warnings": [],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -9911,7 +9995,8 @@
         "虐待与骚扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9996,6 +10081,7 @@
         "家庭冲突"
       ],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -10074,6 +10160,7 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
+        "紧张刺激",
         "慢节奏"
       ],
       "contentReview": {
@@ -10152,7 +10239,8 @@
       "section": "国家焦点",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10227,6 +10315,7 @@
         "家庭冲突"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -10320,6 +10409,7 @@
         "疾病议题"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -10404,7 +10494,8 @@
       "section": "音乐纪录片",
       "warnings": [],
       "moods": [
-        "催泪"
+        "催泪",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10490,7 +10581,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "催泪"
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10649,6 +10741,7 @@
         "土地抗争"
       ],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -10735,7 +10828,8 @@
         "性暴力与虐待"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10909,6 +11003,7 @@
         "犯罪与欺诈"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -11065,7 +11160,8 @@
         "劳工抗争"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11141,7 +11237,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11306,7 +11403,8 @@
       "section": "真实故事（纪录片）",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11471,6 +11569,7 @@
       "section": "世界电影当下",
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -11640,7 +11739,8 @@
       "section": "国家焦点",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11811,7 +11911,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11983,7 +12084,8 @@
         "法律压迫"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -12067,7 +12169,8 @@
       "section": "世界电影当下",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -12251,6 +12354,7 @@
         "死亡与哀伤"
       ],
       "moods": [
+        "轻松",
         "黑色幽默"
       ],
       "contentReview": {
@@ -12337,6 +12441,7 @@
         "政治迫害"
       ],
       "moods": [
+        "浪漫",
         "慢节奏"
       ],
       "contentReview": {

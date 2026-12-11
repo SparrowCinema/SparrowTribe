@@ -1,4 +1,4 @@
-/* 口味标签（moods）与「片单里相似的片」检查：shared/moods.js 与小程序副本一致；每部影片都必须有 1–3 个标签（活动、合辑、盲盒除外），
+/* 口味标签（moods）与「片单里相似的片」检查：shared/moods.js 与小程序副本一致；每部影片都必须有 2–3 个标签（活动、合辑、盲盒除外），
    新增影片不打标签就过不了这项检查；标签只用固定词表，不重复；
    内容提示含暴力、性等字样的影片不能标「适合带孩子」；同一部片在不同专题文件里的标签必须一致；相似影片的打分与筛选规则按 CONTRIBUTING.md「口味标签」。 */
 const assert = require('assert'), fs = require('fs'), path = require('path');
@@ -17,7 +17,7 @@ for (const p of cat.programmes) {
   for (const f of read(p.file).films) {
     const label = f.id + ' ' + f.cn;
     if (f.moods === undefined) { if (!exempt(f) && !missing.includes(label)) missing.push(label); continue; }
-    assert(Array.isArray(f.moods) && f.moods.length >= 1 && f.moods.length <= 3, label + ' moods must be a list of 1–3 tags');
+    assert(Array.isArray(f.moods) && f.moods.length >= 2 && f.moods.length <= 3, label + ' moods must be a list of 2–3 tags');
     assert(f.moods.every(t => M.TAGS.includes(t)), label + ' moods may only use ' + M.TAGS.join(' / ') + ' (got ' + f.moods.join(',') + ')');
     assert.equal(new Set(f.moods).size, f.moods.length, label + ' has a repeated mood');
     for (const [x, y] of [['轻松', '沉重'], ['慢节奏', '节奏明快']]) assert(!(f.moods.includes(x) && f.moods.includes(y)), label + ' cannot be both ' + x + ' and ' + y);
@@ -27,7 +27,7 @@ for (const p of cat.programmes) {
     else { seen.set(f.id, f.moods); tagged++; }
   }
 }
-assert(!missing.length, missing.length + ' film(s) have no mood tags. Every film needs 1–3 tags from ' + M.TAGS.join(' / ') + ' (see CONTRIBUTING.md「口味标签」):\n  ' + missing.join('\n  '));
+assert(!missing.length, missing.length + ' film(s) have no mood tags. Every film needs 2–3 tags from ' + M.TAGS.join(' / ') + ' (see CONTRIBUTING.md「口味标签」):\n  ' + missing.join('\n  '));
 for (const t of M.TAGS) assert(en.exact[t] || en.ui[t], 'English name missing for mood ' + t);
 
 // 筛选：交集、计数、0 部的开关不可点
