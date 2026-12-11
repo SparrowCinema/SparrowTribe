@@ -282,12 +282,12 @@
   </view>
 </block>
 <block wx:if="{{ntShow}}">
-  <view class="ts-sheet" style="{{ps}}">
+  <view class="ts-sheet {{ntKb?'nt-kb':''}}" style="{{ps}}{{ntKb?';padding-bottom:'+ntKb+'px':''}}">
     <view class="ts-grab" />
     <view class="ts-head"><view><text class="ts-kicker">PRIVATE NOTE · {{f.cn}}</text><text class="ts-title">{{i.__en?'Private Note':'私密个人笔记'}}</text></view><view class="ts-x" bindtap="ntClose" aria-label="{{i.__en?'Close':'关闭'}}" role="button">×</view></view>
     <scroll-view scroll-y class="ts-body">
       <text class="nt-tip">{{nt.encrypted?(i.__en?'E2E encrypted with your local passphrase before cloud sync.':'已开启端到端加密：离开本机前由独立口令加密，云端仅存密文。'):(i.__en?'Stored only on this device by default, never uploaded to the cloud.':'默认纯本机保存，绝不上传云端；可在「我的 → 同步」设置口令以端到端加密同步。')}}</text>
-      <textarea class="nt-ta" value="{{nt.text}}" maxlength="1000" auto-height placeholder="{{i.__en?'Write thoughts, quotes, or memories from the screening…':'记下散场瞬间的感受、台词、同场记忆，仅自己可见…'}}" bindinput="ntInput" />
+      <textarea class="nt-ta" value="{{nt.text}}" maxlength="1000" auto-height adjust-position="{{false}}" show-confirm-bar="{{false}}" bindkeyboardheightchange="ntKbH" bindblur="ntBlur" placeholder="{{i.__en?'Write thoughts, quotes, or memories from the screening…':'记下散场瞬间的感受、台词、同场记忆，仅自己可见…'}}" bindinput="ntInput" />
       <view class="nt-opts">
         <view class="nt-opt"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Print on ticket back':'印在典藏票根背面'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · prints a quiet excerpt on the reverse':'默认关闭 · 开启后票根背面会轻印一句摘录'}}</text></view><switch checked="{{nt.tb}}" color="#8e2a22" bindchange="ntTogTb" /></view>
         <view class="nt-opt nt-opt-sep"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Include in yearly recap':'收进年度观影总结'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · optional when generating recap image':'默认关闭 · 生成结算长图时可勾选附带'}}</text></view><switch checked="{{nt.rc}}" color="#8e2a22" bindchange="ntTogRc" /></view>

@@ -34,7 +34,7 @@ const Remind = require('../../utils/remind.js');
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, nt: { text: '', tb: false, rc: false, has: false, encrypted: false }, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
+  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false }, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
   onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build();this.loadCommunity(); },
   loadCommunity(){C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
   withdrawCommunity(){C.withdraw(this.id);},
@@ -242,18 +242,22 @@ Page({
     this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!(n && n.text), encrypted: !!Notes.pass() } });
   },
   ntInput(e){ this.setData({ 'nt.text': e.detail.value }); },
+  // 键盘弹出时弹层整体抬高（2026-12-11）：输入框关掉微信自带的上推和 iOS「完成」条（它不算在键盘高度里，会压住输入框），
+  // 改为按键盘实际高度给弹层底部留白，标题、输入框和「保存」都停在键盘上方
+  ntKbH(e){ const h = Math.max(0, Math.round((e && e.detail && e.detail.height) || 0)); if (h !== this.data.ntKb) this.setData({ ntKb: h }); },
+  ntBlur(){ if (this.data.ntKb) this.setData({ ntKb: 0 }); },
   ntTogTb(e){ this.setData({ 'nt.tb': !!e.detail.value }); },
   ntTogRc(e){ this.setData({ 'nt.rc': !!e.detail.value }); },
   ntSave(){
     const o = this.data.nt || {};
     Notes.save(this.id, o.text || '', { tb: !!o.tb, rc: !!o.rc });
-    this.setData({ ntShow: false });
+    this.setData({ ntShow: false, ntKb: 0 });
     wx.showToast({ title: (o.text || '').trim() ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
   },
   ntDel(){
-    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
+    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false, ntKb: 0 }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
   },
-  ntClose(){ if (this.data.ntShow) this.setData({ ntShow: false }); },
+  ntClose(){ if (this.data.ntShow || this.data.ntKb) this.setData({ ntShow: false, ntKb: 0 }); },
   sheetLeave(){this.closeTaste();this.lgClose();this.ntClose();},
   closeTaste(){if(this.data.tsShow)this.setData({tsShow:false});},
   toTasteMap(){this.setData({tsShow:false});wx.navigateTo({url:'/packages/collect/taste-map/taste-map'});},
