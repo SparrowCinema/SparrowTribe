@@ -283,7 +283,7 @@ function ticketEmptyHTML(pending){
     <p>${pending.length} ${ticketDict("部电影还没做成票根")}</p>
     <div class="ticket-edit-actions ticket-center"><button type="button" class="primary-button" data-ticket-action="make-all">${ticketDict("一键生成")}</button>
     <button type="button" class="secondary-button" data-ticket-action="pending">${ticketDict("逐张挑选")}</button></div></div>`;
-  return `<div class="ticket-empty"><h3>${ticketDict("还没有收藏票根")}</h3><p>${ticketDict("在影片页点「看过」盖章后，每部电影都可以做成一张票根；也可以直接搜索影片制作（会同时盖章）。")}</p>
+  return `<div class="ticket-empty"><div class="fx-loop" data-fx-loop="reel" aria-hidden="true"></div><h3>${ticketDict("还没有收藏票根")}</h3><p>${ticketDict("在影片页点「看过」盖章后，每部电影都可以做成一张票根；也可以直接搜索影片制作（会同时盖章）。")}</p>
     <label>${ticketDict("搜索护照片库")}<input id="ticket-search" type="search" autocomplete="off"></label><div id="ticket-results" class="ticket-results"></div></div>`;
 }
 const ticketActiveCount=()=>TE.FACETS.reduce((n,k)=>n+ticketQ[k].length,0)+ticketQ.badge.length+(ticketQ.film?1:0);
@@ -584,6 +584,7 @@ function ticketRunReveal(card){
   setTimeout(()=>{
     if(ticketDraft!==draft)return;
     card.classList.add("reveal");ticketFlipTo("front");
+    if(typeof fxPlayAt==="function")fxPlayAt("reveal",card,{k:1.15,min:200,max:420,pal:draft.row.hidden?{ink:getComputedStyle(document.documentElement).getPropertyValue("--gold").trim()}:null});
     if(draft.row.hidden)setTimeout(()=>{if(ticketDraft===draft)toast(tr("开出隐藏款 · 1/1 孤品"));},900);
     setTimeout(()=>{if(ticketDraft===draft){draft.reveal="done";card.classList.remove("reveal");}ticketMarkRevealed(draft.row.key);},2000);
   },750);
@@ -1280,6 +1281,7 @@ async function checkinPage(raw){
     }
     const cur=ticketStore();ticketStorePut({...cur,[plan.key]:TE.applyCheckin(cur[plan.key],plan.key,r)});
     checkinDone(box,top.replace('<h3>','<span class="vf-seal">✓ '+tr("已现场认证")+'</span><h3>'),plan.key);
+    if(typeof fxPlayAt==="function")fxPlayAt("stamp",document.querySelector(".vf-card .vf-poster")||document.querySelector(".vf-card .vf-seal"),{k:1.3,max:240});
   });
 }
 function checkinDone(box,top,key){

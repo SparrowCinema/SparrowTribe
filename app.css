@@ -2508,3 +2508,7 @@ html.lg-more .lg-daycard .pcard{background:color-mix(in srgb,var(--surface) 82%,
 .mood-src{margin:0 0 10px}
 /* 你可能还会喜欢（js/film-detail.js likeHTML，原片单里相似的片与看完再看合并）：沿用看完再看的列表，下面的说明同内容提示的「提示说明」 */
 .fd-sim .fd-notice-scope{border-top:0;padding-top:6px;margin-top:8px}
+/* Lottie 小动画（js/fx.js）：一次性动画叠在页面最上层、不挡点击；空状态胶片盘占固定大小，动画加载前不跳动 */
+.fx-pop{position:fixed;z-index:95;pointer-events:none}.fx-pop svg{display:block}
+.fx-loop{width:96px;height:96px;margin:0 auto 4px;pointer-events:none}.ticket-empty .fx-loop{margin:-6px 0 2px -10px}.fx-loop[data-fx-fail]{display:none}
+@media print{.fx-pop,.fx-loop{display:none!important}}

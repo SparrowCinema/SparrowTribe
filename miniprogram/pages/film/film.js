@@ -31,6 +31,7 @@ function honor(x) {
 const SM = require('../../utils/share-make.js');
 const HT = require('../../utils/hometip.js');
 const Stats = require('../../utils/stats.js');
+const Fx = require('../../utils/fx.js'); // 盖章小动画
 const Remind = require('../../utils/remind.js');
 Page({
   onPageScroll(e) { T.scroll(this, e); },
@@ -53,7 +54,7 @@ Page({
   toggleGone() { this.setData({ goneOpen: !this.data.goneOpen }); },
   homeTipGo() { HT.home(); },
   homeTipClose() { HT.close(this); },
-  onUnload() { clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
+  onUnload() { Fx.leave(this); clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   build() {
     const data = app.globalData.data, idx = U.index(data);
     if (this.id && !idx.F[this.id]) { const hit = Object.keys(idx.F).find(k => k.startsWith(this.id)); if (hit) this.id = hit; } // 扫码 scene 只含 id 前 32 字符
@@ -349,14 +350,14 @@ Page({
     if (!W.get(this.id)) Stats.stat('watched', this.id);
     if (W.get(this.id)) {
       wx.showModal({ title: t('移出观影护照？'), content: t('这部电影的印章和评分会一起删除。'), confirmText: t('移出'), confirmColor: '#8e2a22', success: r => { if (r.confirm) { W.remove(this.id); wx.showToast({ title: t('已移出观影护照'), icon: 'none' }); } } });
-    } else { const data = app.globalData.data; W.set(this.id, W.guess(this.id, data, U.index(data), plan.get())); wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); }
+    } else { const data = app.globalData.data; W.set(this.id, W.guess(this.id, data, U.index(data), plan.get())); wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); Fx.play(this, 'stamp', { at: '.mr-stamp' }); }
   },
   rate(e) {
     const v = +e.currentTarget.dataset.v, data = app.globalData.data, old = W.get(this.id), rec = old || W.guess(this.id, data, U.index(data), plan.get());
     const vs = G.views(rec);
     if (old && vs.length > 1) { vs[vs.length - 1].r = vs[vs.length - 1].r === v ? 0 : v; this.saveViews(vs); }
     else W.set(this.id, Object.assign({}, rec, { r: rec.r === v ? 0 : v }));
-    if (!old) wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' });
+    if (!old) { wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); Fx.play(this, 'stamp', { at: '.mr-stamp' }); }
   },
   // 「已盖章」：到「我的」展开护照并翻到这部电影印章所在页（my.js ppJump）
   // 「已盖章」：弹出菜单——在护照中查看 / 取消印章（整部移出），不再直接跳转
