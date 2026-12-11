@@ -132,6 +132,7 @@ async function main() {
   }
   const text = md.join('\n');
   console.log(text.split('\n').slice(0, 3).join('\n'));
+  rows.forEach(r => console.log(`候选 ${r.id} ${r.cn} ${r.o}（${r.via}，${r.from || '维基数据照片'}）\n` + r.options.map(o => `    ${o.src} · ${o.lic} · ${o.size}`).join('\n'))); // 日志里也列一遍，看不了附件时用
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + '\n');
 }
 
