@@ -21,7 +21,7 @@ const A = require('./audit-director-photos.js');
 const ROOT = path.resolve(__dirname, '..');
 const FILE = 'data/people-photos.json', DIR = 'people';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
-const WIDTH = 320; // 导演页头像最大显示约 112px，按 3 倍屏留够
+const WIDTH = 1280; // 先取较大的图，裁脸时才有余地；tools/crop-director-photos.py 按脸裁成正方形后再缩到 320（导演页头像最大显示约 112px，按 3 倍屏留够）
 
 function arg(name) { return process.argv.includes(name); }
 function argv(name, d) { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : d; }
@@ -165,7 +165,7 @@ async function main() {
     try {
       const src = path.join(tmp, id + '.src'), rel = DIR + '/' + id + '.jpg';
       await download(m.thumb, src);
-      // 统一成 JPEG，最长边按宽度缩到 320，去掉相机信息，渐进式加载
+      // 统一成 JPEG，宽度最多 1280，去掉相机信息；裁切那一步再缩到 320、存成渐进式
       execFileSync('convert', [src + '[0]', '-auto-orient', '-resize', WIDTH + 'x' + Math.round(WIDTH * 1.6) + '>', '-strip', '-background', 'white', '-flatten', '-quality', '82', '-interlace', 'JPEG', path.join(ROOT, rel)]);
       const dim = execFileSync('identify', ['-format', '%w %h', path.join(ROOT, rel)]).toString().trim().split(' ').map(Number);
       have.set(id, { id, f: rel, w: dim[0], h: dim[1], by: m.by, lic: m.lic, licUrl: m.licUrl, src: m.page, ...(r.qid ? {qid:r.qid} : {}), ...(r.via !== 'film' ? {via:r.via} : {}) });
