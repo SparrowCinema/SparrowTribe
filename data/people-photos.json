@@ -1,5 +1,5 @@
 {"note": "导演头像署名（tools/fetch-director-photos.js 生成，照片在 people/<编号>.jpg）。按影片 IMDb、严格片名年份与导演身份交叉核对，或经人工核对的维基共享资源照片；hide 里的编号不放头像（手动维护）。",
-"hide": ["alberto-vazquez", "helena-hufnagel", "janos-zsombolyai", "paul-andrew-williams"],
+"hide": ["alberto-vazquez","helena-hufnagel","janos-zsombolyai","paul-andrew-williams"],
 "photos": [
 {"id":"a-da","f":"people/a-da.jpg","w":320,"h":240,"by":"Onlymyself65536","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:%E8%87%AA%E7%94%B1%E7%99%BC%E6%8F%AE.JPG","qid":"Q9146945"},
 {"id":"aaron-horvath","f":"people/aaron-horvath.jpg","w":320,"h":480,"by":"Gage Skidmore","lic":"CC BY-SA 2.0","licUrl":"https://creativecommons.org/licenses/by-sa/2.0","src":"https://commons.wikimedia.org/wiki/File:Aaron_Horvath_by_Gage_Skidmore.jpg","qid":"Q47492998"},
@@ -461,7 +461,6 @@
 {"id":"yoon-dan-bi","f":"people/yoon-dan-bi.jpg","w":320,"h":372,"by":"Vera de Kok","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:Moving_On_-_IFFR_2020_(4).jpg","qid":"Q85428504"},
 {"id":"youssef-chahine","f":"people/youssef-chahine.jpg","w":320,"h":400,"by":"","lic":"Public domain","licUrl":"","src":"https://commons.wikimedia.org/wiki/File:Youssef_Chahine_in_Cairo_1986.jpg","qid":"Q312611"},
 {"id":"yrsa-roca-fannberg","f":"people/yrsa-roca-fannberg.jpg","w":320,"h":480,"by":"Quejaytee","lic":"CC BY 4.0","licUrl":"https://creativecommons.org/licenses/by/4.0","src":"https://commons.wikimedia.org/wiki/File:Yrsa_Roca_Fannberg_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_04.jpg"},
-{"id":"yuan-mei","f":"people/yuan-mei.jpg","w":320,"h":481,"by":"叶衍兰（1823年－1898年）","lic":"Public domain","licUrl":"","src":"https://commons.wikimedia.org/wiki/File:Yuan_Mei.png"},
 {"id":"yuan-xu","f":"people/yuan-xu.jpg","w":320,"h":240,"by":"BaconHeads","lic":"CC BY 4.0","licUrl":"https://creativecommons.org/licenses/by/4.0","src":"https://commons.wikimedia.org/wiki/File:X%C3%BA_y%C4%AB_yu%C3%A0n_(Xu_Hospital).jpg"},
 {"id":"yuen-woo-ping","f":"people/yuen-woo-ping.jpg","w":320,"h":224,"by":"Debbie Cerda","lic":"CC BY-SA 2.0","licUrl":"https://creativecommons.org/licenses/by-sa/2.0","src":"https://commons.wikimedia.org/wiki/File:Yuen_Woo_Ping.jpg","qid":"Q460297"},
 {"id":"yuval-abraham","f":"people/yuval-abraham.jpg","w":320,"h":427,"by":"LucaFazPhoto","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:Yuval_Abraham_at_the_83rd_Venice_International_Film_Festival_(cropped_3x4).jpg","qid":"Q124641586"},
