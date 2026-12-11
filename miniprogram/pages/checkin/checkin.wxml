@@ -87,3 +87,4 @@
     </view>
   </view>
 </view>
+<canvas wx:if="{{lfx.on}}" type="2d" id="fx-cv" class="fx-cv" style="left:{{lfx.x}}px;top:{{lfx.y}}px;width:{{lfx.s}}px;height:{{lfx.s}}px"></canvas>

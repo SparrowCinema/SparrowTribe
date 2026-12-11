@@ -760,3 +760,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
   - 小程序端放在独立轻量分包 `packages/share`（不占主包配额、冷启动仅十余 KB），接上 `CFG.bind`/`CFG.chrome` 深色模式与 `--fr`/`--r` 字号缩放，海报统一走 `U.thumb(f)`，且 `onShareAppMessage` 在对比页保持标题与分享数据归属一致。
 - **排片首页刚散场提醒**：`SparrowTasteCompare.recentEnded` 筛选个人排片中过去 4 小时内刚散场且尚未盖章、未忽略（`sparrow-post-dismiss-v1` / `sk-post-dismiss-v1`）的场次，点「盖章打分」幂等盖章并立即收起提示；小程序首页通过 `W.onChange` 实时刷新。
 - **验证脚本**：`node tools/check-taste-compare.js`。
+
+## Lottie 小动画（2026-12-11）
+
+- **三段动画，网站与小程序共用**：`data/lottie/stamp.json`（盖章：印章落下压实、墨点四溅）、`reveal.json`（揭晓票根：金色光环与星芒散开）、`reel.json`（空状态：胶片盘慢转，可循环）。由 `tools/make-lottie.js` 自绘生成（纯矢量，无图片、文字和表达式，三个合计约 27KB），麻雀观影护照自有，没有第三方授权问题。改动画就改这个脚本后运行 `node tools/make-lottie.js`，再运行 `node tools/build-fallback.js`。
+- **颜色**：动画里用占位色写死（纯红 = 墨色 `--accent`，纯绿 = 金色 `--gold`，纯蓝 = 灰字色 `--muted`），播放前由 `shared/lottie-fx.js` 的 `tint` 换成当前浅色 / 暗色主题的颜色；不是占位色的颜色原样保留。所以也可以直接换成别处做的 Lottie（如 LottieFiles 上**可免费商用**的动画）：同名替换 JSON 即可，但必须是纯矢量（带图片素材的小程序画布播不了，`tools/build-lottie.js` 会拒收）。缩到看不见时用 1% 而不是 0（缩放为 0 的矩阵不可逆，有的画布会整帧画不出来）。
+- **在哪里播**：影片页「看过 · 盖章」和第一次打分自动盖章（网站 `js/passport.js`，小程序 `pages/film`）、现场签到成功（网站 `checkinPage`，小程序 `pages/checkin`，重复签到不播）、新票根第一次翻面揭晓（网站 `ticketRunReveal`，小程序 `ticket-edit`，隐藏款整段用金色）、票根册和海报墙空状态（海报墙只在没按专题筛选时）。
+- **网站**：`js/fx.js`。播放库 `vendor/lottie/lottie_light.min.js`（lottie-web 5.13 的 SVG 精简版，MIT）和动画 JSON 都是第一次要播时才加载。`fxPlayAt(名, 元素, {k, min, max, pal})` 在元素中心叠一层播一次（不挡点击、播完移除，元素不在屏幕上就不播）；空状态写 `<div class="fx-loop" data-fx-loop="reel" aria-hidden="true">`，出现在页面上自动播、划出屏幕暂停、被移除时销毁，换主题时按新颜色重画。系统开了「减少动态效果」：一次性动画不播，空状态只显示静止的一帧。
+- **小程序**：`utils/fx.js`（主包）。播放库 `packages/collect/utils/lottie.js`（lottie-miniprogram 1.0.12，MIT）和内置动画 `fx-data.js`（build-fallback 从 `data/lottie` 生成）都在 collect 分包，经 `fx-pack.js` 用 `require.async` 按需加载，不占主包。页面要放 `<canvas wx:if="{{lfx.on}}" type="2d" id="fx-cv" class="fx-cv" …>`（一次性）或 `<canvas type="2d" id="fx-loop" class="fx-loop">`（循环），调 `Fx.play(this, 名, {at: 选择器})` / `Fx.loop(this, 'reel')`；页面 `onHide` 调 `Fx.stop(this)`、`onUnload` 调 `Fx.leave(this)`。播放库的 `lottie.setup` 是全局的，同一时间只能播一段，新动画开始前会停掉旧的。
+- **换动画不用重新上传小程序**：部署时 `tools/build-scale.js` 经 `tools/build-lottie.js` 的 `withLottie` 把 `data/lottie/*.json` 放进 v3 目录元数据里的云端配置（`config.lottie`），小程序 `utils/cfg.js` 的 `fxData` 读到完整动画就用它，否则用分包内置版本。只放进 v3 数据，网站上的 `data/config.json` 不变：旧版小程序走的老接口首屏已接近云函数 1MB 返回上限。`node tools/build-lottie.js` 单独检查动画文件（完整、无图片、合计 ≤120KB）。

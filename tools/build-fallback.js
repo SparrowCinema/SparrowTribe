@@ -111,3 +111,8 @@ fs.writeFileSync(path.join(root,'backend/taste-films.sql'),"-- Allow only real c
 
 // 定位：城市中心坐标 data/cities.json 复制给小程序（utils/cities.js），由 utils/locate.js 使用
 fs.writeFileSync(path.join(root, 'miniprogram/utils/cities.js'), '/* 由 tools/build-fallback.js 从 data/cities.json 生成，请勿直接修改。 */\nmodule.exports = ' + JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8')).cities) || {}) + ';\n');
+
+// Lottie 小动画（2026-12-11）：换色工具复制给小程序；data/lottie/*.json 打进 collect 分包当内置版本（云端配置没带动画时用）
+fs.writeFileSync(path.join(root,'miniprogram/utils/lottie-fx.js'),'/* 由 tools/build-fallback.js 从 shared/lottie-fx.js 复制，请改 shared/lottie-fx.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/lottie-fx.js'),'utf8'));
+{const fx={};for(const n of require(path.join(root,'shared/lottie-fx.js')).NAMES)fx[n]=JSON.parse(fs.readFileSync(path.join(root,'data/lottie',n+'.json'),'utf8'));
+fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/fx-data.js'),'/* 由 tools/build-fallback.js 从 data/lottie/*.json 生成，请改那些文件（或 tools/make-lottie.js）后重新运行。 */\nmodule.exports = '+JSON.stringify(fx)+';\n');}

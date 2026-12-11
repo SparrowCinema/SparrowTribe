@@ -21,6 +21,7 @@ const U=require('../../../utils/util.js');
 const MyP=require('../../../utils/myposter.js');
 const I=require('../../../utils/i18n.js');
 const CFG=require('../../../utils/cfg.js');
+const Fx=require('../../../utils/fx.js'); // 拆盲盒开票的光点小动画
 const app=getApp();
 const SITE='https://sparrowcinema.org/';
 const FACE_W=600,FAST_W=360,FACE_H=Math.round(FACE_W*R.H/R.W);
@@ -87,7 +88,7 @@ Page({
   },
   onShow(){CFG.chrome();this.startTilt();},
   onHide(){this.stopTilt();},
-  onUnload(){this.stopTilt();this._ready=false;this._turn++;this._lastOcrImg=null;this.__cfgOff&&this.__cfgOff();this._agOff&&this._agOff();},
+  onUnload(){Fx.leave(this);this.stopTilt();this._ready=false;this._turn++;this._lastOcrImg=null;this.__cfgOff&&this.__cfgOff();this._agOff&&this._agOff();},
   startTilt(){
     if(!wx.startAccelerometer||!wx.onAccelerometerChange||this._tiltOn)return;
     this._tiltOn=true;this._tiltN=0;this._tiltBx=null;this._tiltBy=null;this._tiltAt=0;
@@ -208,6 +209,7 @@ Page({
       setTimeout(()=>{
         if(!this._ready)return;
         this.setData({revealing:true});this.turnTo('front');
+        Fx.play(this,'reveal',{at:'#te-card',k:1.15,min:200,max:420,pal:this._draft&&this._draft.hidden?{ink:CFG.isDark()?'#d8b46a':'#b8892f'}:null});
         setTimeout(()=>{if(this._ready){this._reveal='done';this.setData({revealing:false});}markRevealed(key);},2000);
         if(this._draft&&this._draft.hidden)setTimeout(()=>{if(this._ready)wx.showToast({title:I.tr('开出隐藏款 · 1/1 孤品'),icon:'none'});},900);
       },750);

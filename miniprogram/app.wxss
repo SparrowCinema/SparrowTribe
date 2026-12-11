@@ -214,3 +214,6 @@ page .pr.far .pr-zoom {
 @media (prefers-reduced-motion: reduce) {
   page .glass-seg > .seg-lens, page .glass-seg > view, page .glass-seg > text, page .glass-seg > button { transition: none; }
 }
+/* Lottie 小动画（utils/fx.js）：一次性动画的画布盖在页面最上层、不挡点击；空状态胶片盘固定大小 */
+.fx-cv{position:fixed;z-index:900;pointer-events:none}
+.fx-loop{display:block;width:calc(176 * var(--r));height:calc(176 * var(--r));margin:0 auto calc(-12 * var(--r));pointer-events:none}

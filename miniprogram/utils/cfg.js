@@ -57,4 +57,6 @@ const setTheme = p => {
 // 系统外观变了（只有选「跟随系统」时才有影响）：刷新所有页面并重设原生栏
 try { wx.onThemeChange && wx.onThemeChange(() => { if (T === 'auto') { subs.slice().forEach(fn => fn(view())); chrome(); } }); } catch (e) { }
 const tip = (key, dflt) => { const a = C.tips && C.tips[key]; return Array.isArray(a) && a.length ? a.map(String) : dflt; };
-module.exports = { set, bind, tip, view, setTheme, chrome };
+// Lottie 小动画（utils/fx.js）：部署时 tools/build-lottie.js 把 data/lottie/*.json 放进 data/config.json 的 lottie，换动画不用重新上传
+const fxData = name => { const L = C.lottie; return L && typeof L === 'object' && L[name] && typeof L[name] === 'object' ? L[name] : null; };
+module.exports = { set, bind, tip, view, setTheme, chrome, fxData, isDark };
