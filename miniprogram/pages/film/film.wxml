@@ -201,6 +201,28 @@
     <view class="ctx"><view wx:for="{{f.st}}" wx:key="index" class="p">{{item}}</view></view>
     </block>
 
+    <block wx:if="{{!f.ev && sims.length}}">
+      <view class="st"><text class="stt">{{L.t(i,'片单里相似的片')}}</text><text class="ste mono">SIMILAR IN THE LINEUP</text></view>
+      <view class="rec-list card">
+        <view wx:for="{{sims}}" wx:key="id" class="rec-row {{index ? 'rec-sep-top' : ''}}">
+          <view class="rec-go" hover-class="hv" data-id="{{item.id}}" bindtap="openFilm">
+            <view class="rec-thumb">
+              <image wx:if="{{item.poster}}" class="rec-img" src="{{item.poster}}" mode="aspectFill" lazy-load />
+              <view wx:else class="rec-ph" style="background:{{item.color}}">{{item.cn[0]}}</view>
+            </view>
+            <view class="rec-copy">
+              <view class="rec-head"><text class="rec-title">{{item.cn}}</text><text wx:if="{{item.lastChance}}" class="rec-last">{{L.t(i,'最后一场')}}</text></view>
+              <view class="rec-sub"><text class="rec-why">{{item.why}}</text><text class="rec-dot">·</text><text class="rec-slot mono">{{item.slot}}</text></view>
+            </view>
+          </view>
+          <text wx:if="{{item.seen}}" class="rec-seen">{{L.t(i,'已看')}}</text>
+          <view wx:else class="rec-star {{item.wanted?'on':''}}" data-id="{{item.id}}" catchtap="recWant">{{item.wanted ? '★' : '☆'}}</view>
+        </view>
+      </view>
+      <text class="sim-note">{{L.t(i,'本片口味：')}}{{simMine}}</text>
+      <text class="sim-note">{{L.t(i,'只从本片所在、仍在进行或即将开始的影展片单里挑，至少有一个口味相同。相同的口味越多越靠前，类型相近、同一单元的再往前排。口味标签根据影片简介整理，仅供参考，不是官方分类。')}}</text>
+    </block>
+
     <block wx:if="{{!f.ev && recs.length}}">
       <view class="st"><text class="stt">{{L.t(i,'看完再看')}}</text><text class="ste mono">NEXT UP</text></view>
       <view class="rec-list card">

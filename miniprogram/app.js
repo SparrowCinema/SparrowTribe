@@ -32,7 +32,7 @@ try { Page = function (o) {
 }; } catch (e) { }
 
 App({
-  onShow() { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } },
+  onShow(o) { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } try { require('./utils/addtip.js').scene(o && o.scene); } catch (e) { } }, // 从「我的小程序」打开说明已添加（utils/addtip.js）
   onHide() { try { require('./utils/stats.js').flush(); } catch (e) { } },
   // full：片库是否完整（本机缓存是往期专题补齐后才写的；往期专题补齐后置为 true）。典藏票根的封版与满贯只在完整时判断
   globalData: { data: LOCAL, source: 'local', raw: LOCAL, full: CACHED, guide: null },
@@ -44,6 +44,7 @@ App({
   onLaunch() {
     try { const g = wx.getStorageSync('sk-guide-v1'); if (g && g.chapters) this.globalData.guide = g; } catch (e) { }
     I.init(); if (I.isEn() && LOCAL.scaleEN) I.setEN(LOCAL.scaleEN); this.globalData.data = withEnded(I.localize(LOCAL)); this.chrome();
+    try { require('./utils/addtip.js').launch(); } catch (e) { } // 记启动次数，第 2 次启动起才提示「添加到我的小程序」
     try { require('./utils/update.js').check(wx, I.tr); } catch (e) { } // 新版本下载好后提示重启（utils/update.js）
     // 场次变更：个人排片一变就记下各场次的影片与时间（utils/planchange.js），之后数据里找不到时才能提示
     try { const PC = require('./utils/planchange.js'), P = require('./utils/plan.js'); P.onChange(() => PC.track(this.globalData.data)); PC.track(this.globalData.data); } catch (e) { } try { watched.migrate(LOCAL.aliases); } catch (e) { }

@@ -11,6 +11,7 @@
 </view>
 
 <view wx:if="{{notice}}" class="cfg-notice">{{notice}}</view>
+<view wx:if="{{addTip}}" class="add-tip" style="right:{{addTip.r}}px" catchtap="addTipTap"><view class="add-tip-arrow" style="right:{{addTip.a}}px" /><view class="add-tip-cap" aria-hidden="true"><view class="add-tip-dot" /><view class="add-tip-dot" /><view class="add-tip-dot" /></view><view class="home-tip-copy"><text class="home-tip-t">{{addTip.t}}</text><text class="home-tip-s">{{addTip.s}}</text></view><text class="home-tip-x" catchtap="addTipClose" aria-label="{{i.__en?'Close':'关闭'}}">×</text></view>
 <view class="wrap">
   <view wx:if="{{justEnded.length}}" class="je-wrap">
     <view wx:for="{{justEnded}}" wx:key="key" class="je-card">

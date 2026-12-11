@@ -2487,3 +2487,10 @@ html.lg-more .plan-days:has(.lg-daycard){gap:14px}
 html.lg-more .pday.lg-daycard .pday-h{border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
 html.lg-more .my-today.lg-daycard{border-width:1px!important}
 html.lg-more .lg-daycard .pcard{background:color-mix(in srgb,var(--surface) 82%,transparent)}
+/* 按口味选片（js/programmes.js moodChipsHTML）：沿用 .fchip，数字略淡；没有影片的开关变灰不可点 */
+.mood-chips{margin-top:12px}
+.mood-chips .fchip small{margin-left:4px;opacity:.6;font-family:var(--f-mono)}
+.mood-chips .fchip:disabled{opacity:.38;cursor:default}
+.mood-src{margin:0 0 10px}
+/* 片单里相似的片（js/film-detail.js similarHTML）：沿用看完再看的列表，下面的说明同内容提示的「提示说明」 */
+.fd-sim .fd-notice-scope{border-top:0;padding-top:6px;margin-top:8px}

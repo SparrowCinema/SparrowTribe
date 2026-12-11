@@ -48,6 +48,10 @@
     "家庭经济困境",
     "欺骗与照护"
    ],
+   "moods": [
+    "轻松",
+    "黑色幽默"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -127,6 +131,10 @@
    "warnings": [
     "家庭与关系冲突",
     "伤痛回忆"
+   ],
+   "moods": [
+    "催泪",
+    "慢节奏"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -210,6 +218,10 @@
     "酗酒",
     "恐怖奇幻元素"
    ],
+   "moods": [
+    "烧脑",
+    "紧张刺激"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -292,6 +304,10 @@
     "谋杀与犯罪议题",
     "性剥削与心理压迫议题"
    ],
+   "moods": [
+    "烧脑",
+    "沉重"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -372,6 +388,10 @@
    "warnings": [
     "食人与恐怖喜剧元素",
     "犯罪与毒品背景"
+   ],
+   "moods": [
+    "黑色幽默",
+    "紧张刺激"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -458,6 +478,10 @@
    "warnings": [
     "政治冲突与殖民历史议题"
    ],
+   "moods": [
+    "烧脑",
+    "黑色幽默"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -532,6 +556,10 @@
    ],
    "warnings": [
     "政治事件与历史创伤议题"
+   ],
+   "moods": [
+    "烧脑",
+    "慢节奏"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -611,6 +639,10 @@
    "warnings": [
     "战争威胁背景"
    ],
+   "moods": [
+    "烧脑",
+    "慢节奏"
+   ],
    "contentReview": {
     "status": "synopsis-reviewed",
     "checked": "2026-12-06",
@@ -685,6 +717,10 @@
    "warnings": [
     "流亡与战争创伤背景",
     "家庭分离"
+   ],
+   "moods": [
+    "沉重",
+    "催泪"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -762,6 +798,10 @@
    "warnings": [
     "亲人离世议题",
     "遗体失踪"
+   ],
+   "moods": [
+    "黑色幽默",
+    "慢节奏"
    ],
    "contentReview": {
     "status": "synopsis-reviewed",

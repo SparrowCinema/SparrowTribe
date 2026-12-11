@@ -70,10 +70,31 @@ function ticketCardHTML(t,cn,key,tag){TK[key]=Object.assign({cn},t);const w=t.ti
 function ticketHTML(f){const ts=ticketsOf(f),multi=ts.length>1||(typeof filmProgsOf==="function"&&filmProgsOf(f).length>1);return ts.map((t,i)=>ticketCardHTML(t,f.cn,f.id+"#"+i,multi&&t.p?t.p.name:"")).join("");} // 跨影展影片只剩一张购票码时也标出是哪个影展
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ticket]');if(!b)return;const f=TK[b.dataset.ticket],src=f&&f.ticket;if(!f||!src)return;const w=f.ticketLabel||'购票';document.getElementById('ticket-modal')?.remove();const d=document.createElement('dialog');d.id='ticket-modal';d.className='ticket-modal';d.setAttribute('aria-label',f.cn+w);d.innerHTML=`<header><h2>${esc(f.cn)} · ${w}</h2><button class="ticket-close" aria-label="关闭${w}码">×</button></header><img src="${src}" alt="${esc(f.cn)}${w}码"><p>${esc(f.ticketHint||"微信内可长按图片识别。其他浏览器请先保存图片，再用微信「扫一扫」从相册选择。")}</p><a class="primary-button ticket-save" href="${src}" download="${esc(f.cn)}-${w}码.${src.endsWith(".jpg")?"jpg":"png"}">保存${w}码</a>`;document.body.append(d);d.querySelector('.ticket-close').onclick=()=>d.close();d.onclick=ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close();}};d.addEventListener('close',()=>{d.remove();if(b.isConnected)b.focus({preventScroll:true});});d.showModal();});
 
-function recommendHTML(f){
+/* 片单里相似的片（2026-12-10）：只在本片所在、仍在进行或即将开始的影展片单里，按口味标签找相近的影片（shared/moods.js similar）。
+   标签根据影片简介整理，「怎么匹配的」里写明本片口味与排序方法、仅供参考，做法同内容提示的「提示说明」。
+   这里列出的影片不再出现在下面的「看完再看」里，免得重复。 */
+function similarItems(f){
+  if(!f||f.ev||typeof SparrowMoods==="undefined"||typeof FILMS==="undefined")return [];
+  return SparrowMoods.similar(f,{films:FILMS.filter(SparrowLibrary.catalogueFilm),programmes:PROGRAMMES,live:p=>progStatus(p)!=="ended",shows:SH,isPast,showDate},4);
+}
+function similarHTML(f,items){
+  if(!items.length)return "";
+  const mine=SparrowMoods.of(f).map(t=>tr(t)).join(" · ");
+  return `<section class="fd-sec fd-rec fd-sim" id="fd-sim"><h2 class="fd-st"><span>片单里相似的片</span><small>SIMILAR IN THE LINEUP</small></h2><div class="rec-list">${items.map(it=>{
+    const x=it.film,on=typeof isWant==="function"?isWant(x.id):false,seen=!!(watched[x.id]&&!watched[x.id].del&&watched[x.id].d);
+    const why=tr("同为")+(LANG==="en"?" ":"")+it.moods.map(t=>tr(t)).join(" · ");
+    const slot=it.nextShow?`${it.nextShow.d} ${it.nextShow.t}`:tr("场次待公布");
+    const subParts=[esc(why),`<span class="rec-slot mono">${esc(slot)}</span>`].join(`<span class="rec-sep">·</span>`);
+    const act=seen
+      ? `<span class="rec-seen">${esc(tr("已看"))}</span>`
+      : `<button type="button" class="rec-star${on?" on":""}" data-rec-want="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on?tr("已想看"):tr("想看"))}" title="${esc(on?tr("已想看"):tr("想看"))}">${on?"★":"☆"}</button>`;
+    return `<div class="rec-row"><button type="button" class="rec-go" data-film="${esc(x.id)}"><span class="rec-thumb">${pst(x.id)?pimg(x.id,360,`alt="" loading="lazy"`):`<span class="rec-ph" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}</span><span class="rec-copy"><span class="rec-head"><b class="rec-title">${esc(x.cn)}</b>${it.lastChance?`<em class="rec-last">${esc(tr("最后一场"))}</em>`:""}</span><span class="rec-sub">${subParts}</span></span></button>${act}</div>`;
+  }).join("")}</div><details class="fd-notice-scope"><summary>${esc(tr("怎么匹配的"))}</summary><p>${esc(tr("本片口味："))}${esc(mine)}</p><p>${esc(tr("只从本片所在、仍在进行或即将开始的影展片单里挑，至少有一个口味相同。相同的口味越多越靠前，类型相近、同一单元的再往前排。口味标签根据影片简介整理，仅供参考，不是官方分类。"))}</p></details></section>`;
+}
+function recommendHTML(f,skip){
   if(!f||f.ev||typeof SparrowRecommend==="undefined"||typeof FILMS==="undefined")return "";
   const items=SparrowRecommend.forFilm(f,{
-    films:FILMS.filter(SparrowLibrary.catalogueFilm),shows:SH,programmes:PROGRAMMES,watched,want,picked,keyOf,isPast,showDate,
+    films:FILMS.filter(x=>SparrowLibrary.catalogueFilm(x)&&!(skip&&skip.has(x.id))),shows:SH,programmes:PROGRAMMES,watched,want,picked,keyOf,isPast,showDate,
     overlaps:typeof showsOverlap==="function"?showsOverlap:null,
     tasteGet:typeof TC!=="undefined"&&TC&&typeof TC.get==="function"?id=>TC.get(id):null
   },4);
@@ -107,6 +128,7 @@ function detail(id){
   topEl.innerHTML = `<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">${f.ev?esc(tr("活动场次")):String(idx+1).padStart(2,"0")+" / "+sib.length}</span></div>`;
   const syn = String(f.syn||""), long = syn.length > 220;
   const has = {syn:!!syn, watch:!!f.editorial||f.highlights.length>0, hon:f.honors.length>0, dir:!!(f.dir&&(f.bio||f.dirO||f.dirLife)), ctx:!!f.st};
+  const sims = typeof similarItems==="function"?similarItems(f):[];
   const secs = [["fd-syn","剧情",has.syn],["fd-watch","荐片",has.watch],["fd-hon","荣誉",has.hon],["fd-dir","导演",has.dir],["fd-ctx","背景",has.ctx]].filter(x=>x[2]);
   const navBtn = (x,lab) => x?`<button class="fd-nb" data-film="${x.id}">${pst(x.id)?pimg(x.id,360,'alt=""'):`<span class="fd-nbs" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}<span><small>${lab}</small><b>${esc(x.cn)}</b></span></button>`:"<span></span>";
   main.innerHTML = `<article class="fd" style="--fc:${col}">
@@ -143,7 +165,8 @@ function detail(id){
       ${f.honors.length?`<section class="fd-sec" id="fd-hon"><h2 class="fd-st"><span>影展与荣誉</span><small>FESTIVALS & AWARDS</small></h2><ul class="fd-honors">${f.honors.map(honorHTML).join("")}</ul></section>`:""}
       ${!has.dir?"":`<section class="fd-sec" id="fd-dir"><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"><div class="fd-dhead"><span class="fd-av">${esc(f.dir[0])}</span><span><b>${esc(f.dir)}</b>${f.dirO&&f.dirO!==f.dir?`<small>${esc(f.dirO)}</small>`:""}${f.dirLife?`<small>${esc(f.dirLife)}</small>`:""}</span></div>${paragraphsHTML(f.bio)}</div></section>`}
       ${!has.ctx?"":`<section class="fd-sec" id="fd-ctx"><h2 class="fd-st"><span>创作背景</span><small>CONTEXT</small></h2><blockquote class="fd-ctx">${paragraphsHTML(f.st)}</blockquote></section>`}
-      ${typeof recommendHTML==="function"?recommendHTML(f):""}
+      ${typeof similarHTML==="function"?similarHTML(f,sims):""}
+      ${typeof recommendHTML==="function"?recommendHTML(f,new Set(sims.map(x=>x.film.id))):""}
       ${f.ev?"":`<nav class="fd-nav">${navBtn(prev,"上一部")}${navBtn(next,"下一部")}</nav>`}
     </div>
   </div>

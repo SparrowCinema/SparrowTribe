@@ -1,5 +1,24 @@
 {
   "exact": {
+    "按口味选片与片单里相似的片": "Filter by mood and similar films in the lineup",
+    "口味标签": "Mood tags",
+    "烧脑": "Mind-bending",
+    "轻松": "Easygoing",
+    "紧张刺激": "Gripping",
+    "催泪": "Tearjerker",
+    "慢节奏": "Slow-paced",
+    "适合带孩子": "Family-friendly",
+    "沉重": "Heavy",
+    "浪漫": "Romantic",
+    "黑色幽默": "Dark comedy",
+    "节奏明快": "Brisk",
+    "按口味选片": "Filter by mood",
+    "口味标签根据影片简介整理，仅供参考；选多个时只显示同时符合的影片": "Mood tags are drawn from each film's synopsis, for reference only. Pick more than one to see films that match all of them.",
+    "片单里相似的片": "Similar in the lineup",
+    "同为": "Also",
+    "怎么匹配的": "How matching works",
+    "本片口味：": "This film's moods: ",
+    "只从本片所在、仍在进行或即将开始的影展片单里挑，至少有一个口味相同。相同的口味越多越靠前，类型相近、同一单元的再往前排。口味标签根据影片简介整理，仅供参考，不是官方分类。": "Picks come only from current or upcoming lineups this film is in, and share at least one mood with it. The more moods in common, the higher a film ranks; a similar genre or the same section moves it up further. Mood tags are drawn from each film's synopsis, for reference only, and are not an official classification.",
     "会折射的液态玻璃": "Liquid glass that refracts",
     "网页端液态玻璃升级": "Liquid glass on the web",
     "网页玻璃控件": "Glass controls on the web",
@@ -29583,6 +29602,10 @@
     "打开就能用，记录先存在本机；想在几台设备间同步，见「数据与同步」。": "No sign-up needed: records are saved on this device. To sync across devices, see Data & sync.",
     "右上角「中 / EN」切换语言。": "Use 中 / EN at the top right to switch language.",
     "「我的 › 添加到手机」，把网页放到手机桌面，像 App 一样打开。": "Go to Me › Add to phone to open the site like an app.",
+    "添加到「我的小程序」": "Add to My Mini Programs",
+    "点微信右上角「···」，选「添加到我的小程序」，以后在微信首页下拉就能打开。": "Tap ··· at the top right of WeChat and choose “Add to My Mini Programs”, then pull down in Chats to open it next time.",
+    "提醒添加到「我的小程序」": "Reminder to add to My Mini Programs",
+    "排片首页右上角会出现一个轻提示，箭头指向微信右上角的「···」，提醒把麻雀观影护照添加到「我的小程序」，以后在微信首页下拉就能打开。已经添加过的不会看到；第一次打开不提示，最多提示 3 次，点 × 以后不再出现。": "A small tip at the top right of the Schedule page points to WeChat’s ··· button and suggests adding Sparrow Film Passport to My Mini Programs, so you can open it by pulling down in Chats. It doesn’t appear if you’ve already added it or on your first visit, shows at most 3 times, and tapping × stops it for good.",
     "微信搜「麻雀观影护照」打开小程序，网页和小程序可以连成同一份档案。": "Search 麻雀观影护照 in WeChat for the mini-program; it can share one profile with the website.",
     "一个色块是一场放映，红线是当前时间。": "Each block is one screening; the red line marks the current time.",
     "右上角可以切换时间轴和清单。": "Switch between timeline and list at the top right.",
@@ -29914,6 +29937,8 @@
     "散场时间按片长计算；含映后活动的场次已按约 40 分钟纳入转场提醒，跨影院用时按距离估算。": "End times use runtime; screenings with post-screening events factor in ~40 min for transfer reminders; cross-venue travel is estimated by distance.",
     "延长展映·经典回归": "Extended Screenings · Classic Revival",
     "延长展映·光影G20": "Extended Screenings · Cinema G20",
-    "海影惊喜": "HIIFF Surprise"
+    "海影惊喜": "HIIFF Surprise",
+    "影展专题页的单元选择下方多了一排口味开关：烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子。可以多选，只显示同时符合的影片，开关上的数字是选上后还剩几部。影片页新增「片单里相似的片」，在同一个影展片单里按口味找相近的片。口味标签根据影片简介整理，仅供参考，影片页「怎么匹配的」写明了排序方法。所有专题的影片都已打上 2–3 个标签，开关显示在正在进行和即将开始的专题里。": "Festival pages now have a row of mood toggles under the section picker: Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly. You can pick several to see only films that match all of them, and the number on each toggle shows how many films would remain. Film pages add “Similar in the lineup”, which finds films with similar moods in the same festival lineup. Mood tags are drawn from each film's synopsis, for reference only; “How matching works” on the film page explains the ranking. Every film in every programme now has 2–3 tags, and the toggles appear on current and upcoming programmes.",
+    "影展专题页可按烧脑、轻松、沉重、催泪、浪漫、黑色幽默、紧张刺激、节奏明快、慢节奏、适合带孩子筛选影片，影片页列出「片单里相似的片」。标签根据影片简介整理，仅供参考，不是官方分类。": "Festival pages can filter films by Mind-bending, Easygoing, Heavy, Tearjerker, Romantic, Dark comedy, Gripping, Brisk, Slow-paced and Family-friendly, and film pages list “Similar in the lineup”. The tags are drawn from each film's synopsis, for reference only, and are not an official classification."
   }
 }

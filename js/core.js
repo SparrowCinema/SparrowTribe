@@ -41,7 +41,7 @@ const filmProgsOf = f => { const main=progOf(f), out=[{p:main,sec:f.section||mai
 let shByProg=null,shByProgSrc=null,shByProgN=-1;
 const progShows = pid => { if(shByProgSrc!==SH||shByProgN!==SH.length){shByProg=new Map();for(const x of SH){let a=shByProg.get(x.p);if(!a)shByProg.set(x.p,a=[]);a.push(x);}shByProgSrc=SH;shByProgN=SH.length;} return (shByProg.get(pid)||[]).slice(); };
 let pfilt = "all";
-let sectionFilter="", sectionProgramme="";
+let sectionFilter="", sectionProgramme="", moodFilter=[]; // moodFilter：专题页选中的口味标签（shared/moods.js），换专题时清空
 const durationOf=s=>{const e=F[s.id].screeningEnds?.[keyOf(s)];return e?toMin(e)-toMin(s.t):F[s.id].min;};
 const inProg = x => selHas(pfilt,x.p);
 /* 时间：?now=2026-11-07T15:00 可模拟当前时间，便于检查“已放映 / 已结束”的显示 */
