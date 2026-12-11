@@ -95,15 +95,32 @@ async function main() {
   const { people, result } = await A.matchByFilms(+argv('--limit', 0));
   const ids = new Set(people.map(p => p.id));
 
-  const want = [...result.entries()].filter(([id, r]) => r.image && !hide.has(id) && (refresh || !have.has(id) || !fs.existsSync(path.join(ROOT, have.get(id).f))));
-  console.log(`按影片对上且有照片 ${[...result.values()].filter(r => r.image).length} 位，这次要取 ${want.length} 位`);
+  const byId = new Map(people.map(p => [p.id, p]));
+  const skipped = [], drop = new Set();
+  // 复核：名字写法对不上、只因两边都只有一位导演才对上的，名字要大致像，且这个人不能是人物表里的另一位导演
+  let keep = [...result.entries()].filter(([id, r]) => r.via === 'film' && r.image && !hide.has(id) && byId.has(id));
+  keep = keep.filter(([id, r]) => {
+    if (!r.sole) return true;
+    const other = people.find(o => o.id !== id && (A.sameName(o, r.en) || A.sameName(o, r.zh)));
+    if (!other && A.looseName(byId.get(id), r)) return true;
+    skipped.push(id + '：影片上的导演写作「' + (r.zh || r.en) + '」，' + (other ? '是另一位导演 ' + other.id : '名字对不上') + '，不放头像'); drop.add(id); return false;
+  });
+  // 同一个维基数据条目只给一个人：优先名字对上的；还分不出就都不放
+  const byQid = new Map();
+  keep.forEach(([id, r]) => byQid.set(r.qid, (byQid.get(r.qid) || []).concat([[id, r]])));
+  keep = keep.filter(([id, r]) => {
+    const same = byQid.get(r.qid); if (same.length === 1) return true;
+    const named = same.filter(([, x]) => !x.sole);
+    if (named.length === 1 && named[0][0] === id) return true;
+    skipped.push(id + '：和 ' + same.filter(([o]) => o !== id).map(([o]) => o).join('、') + ' 对上了同一个人，不放头像'); drop.add(id); return false;
+  });
+  const want = keep.filter(([id]) => refresh || !have.has(id) || !fs.existsSync(path.join(ROOT, have.get(id).f)));
+  console.log(`按影片对上且有照片 ${keep.length} 位，这次要取 ${want.length} 位`);
   // 署名每次都按维基共享资源现在写的重新整理（只查信息，不重下照片）
-  const keep = [...result.entries()].filter(([id, r]) => r.image && !hide.has(id));
   const meta = await commonsMeta([...new Set(keep.map(([, r]) => r.image))]);
 
   fs.mkdirSync(path.join(ROOT, DIR), { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dirphoto-'));
-  const skipped = [];
   for (const [id, r] of want) {
     const m = meta.get(r.image);
     if (!m) { skipped.push(id + '：维基共享资源没有返回照片信息'); continue; }
@@ -131,7 +148,7 @@ async function main() {
 
   // 已经不在人物表、或后来加进 hide 的，连同照片文件一起去掉
   for (const [id, p] of have) {
-    if (!ids.has(id) || hide.has(id)) { have.delete(id); const f = path.join(ROOT, p.f); if (fs.existsSync(f)) fs.unlinkSync(f); }
+    if (!ids.has(id) || hide.has(id) || drop.has(id)) { have.delete(id); const f = path.join(ROOT, p.f); if (fs.existsSync(f)) fs.unlinkSync(f); }
   }
   store.photos = [...have.values()];
   writeStore(store);
