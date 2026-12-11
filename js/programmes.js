@@ -26,11 +26,11 @@ function progFilmGroups(pid,films){
   return {up:up.map(x=>x.f), gone:gone.map(x=>x.f)};
 }
 /* 按口味选片（2026-12-10）：在映或即将开始、且片单里已打口味标签的影片够多（shared/moods.js eligible）时，在单元选择下方显示口味开关。
-   多选取交集，开关上的数字是再选上它后剩下的部数；标签由 AI 根据简介估算，开关下方写明「仅供参考」，与内容提示的说法一致。 */
+   多选取交集，开关上的数字是再选上它后剩下的部数；标签根据影片简介整理，开关下方写明「仅供参考」，与内容提示的说法一致。 */
 function progMoodsOn(p,films){return typeof SparrowMoods!=="undefined"&&progStatus(p)!=="ended"&&SparrowMoods.eligible(films);}
 function moodChipsHTML(pid,films){
   const pool=films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)),cs=SparrowMoods.chips(pool,moodFilter);
-  return `<div class="filters mood-chips" role="group" aria-label="${esc(tr("按口味选片"))}">${cs.map(c=>`<button class="fchip" type="button" data-mood="${esc(c.tag)}" aria-pressed="${c.on}"${c.disabled?" disabled":""}>${esc(tr(c.tag))}<small>${c.count}</small></button>`).join("")}</div><p class="src mood-src">${esc(tr("口味标签由 AI 根据影片简介估算，仅供参考；选多个时只显示同时符合的影片"))}</p>`;
+  return `<div class="filters mood-chips" role="group" aria-label="${esc(tr("按口味选片"))}">${cs.map(c=>`<button class="fchip" type="button" data-mood="${esc(c.tag)}" aria-pressed="${c.on}"${c.disabled?" disabled":""}>${esc(tr(c.tag))}<small>${c.count}</small></button>`).join("")}</div><p class="src mood-src">${esc(tr("口味标签根据影片简介整理，仅供参考；选多个时只显示同时符合的影片"))}</p>`;
 }
 function progFilmsHTML(pid,films){
   const moodOn=moodFilter.length&&typeof SparrowMoods!=="undefined";

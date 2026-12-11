@@ -45,7 +45,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -212,7 +213,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentNote": "官方剧情资料涉及人命赌局、死亡威胁与家庭冲突。尚未完整审片，具体画面强度及光敏信息未核实。",
       "contentReview": {
@@ -306,7 +308,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -744,6 +747,7 @@
         "家庭冲突"
       ],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -829,6 +833,7 @@
         "死亡与哀伤"
       ],
       "moods": [
+        "烧脑",
         "紧张刺激"
       ],
       "contentReview": {
@@ -926,7 +931,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "轻松"
+        "轻松",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1268,6 +1274,7 @@
         "动物伤害"
       ],
       "moods": [
+        "沉重",
         "紧张刺激"
       ],
       "contentReview": {
@@ -1346,6 +1353,7 @@
         "家庭冲突"
       ],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -1512,7 +1520,8 @@
         "死亡与哀伤"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1737,6 +1746,7 @@
       },
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -2820,6 +2830,7 @@
         "失踪与亲人分离"
       ],
       "moods": [
+        "沉重",
         "催泪"
       ],
       "contentReview": {
@@ -2913,7 +2924,8 @@
         "歧视与排斥"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3080,6 +3092,7 @@
       },
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -3247,7 +3260,8 @@
         "谋杀与暴力"
       ],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3322,6 +3336,7 @@
       },
       "warnings": [],
       "moods": [
+        "轻松",
         "慢节奏"
       ],
       "contentReview": {
@@ -3396,7 +3411,8 @@
         "心理创伤与精神困扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4139,7 +4155,8 @@
         "监禁与司法压力"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4326,6 +4343,7 @@
         "监禁与司法压力"
       ],
       "moods": [
+        "浪漫",
         "黑色幽默"
       ],
       "contentReview": {
@@ -4685,7 +4703,8 @@
         "心理创伤与精神困扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4774,7 +4793,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5143,7 +5163,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5228,7 +5249,8 @@
         "谋杀与暴力"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5328,7 +5350,8 @@
         "政治压迫"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5501,7 +5524,8 @@
         "性暴力与性骚扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5752,7 +5776,8 @@
         "歧视与排斥"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5839,7 +5864,8 @@
         "持续性的心理压迫与言语对抗"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6023,6 +6049,7 @@
       },
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -6207,6 +6234,7 @@
         "历史创伤与边缘生存压力"
       ],
       "moods": [
+        "浪漫",
         "慢节奏"
       ],
       "contentReview": {
@@ -6486,7 +6514,8 @@
       },
       "warnings": [],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "pending",
@@ -6670,6 +6699,7 @@
         "恐怖与惊悚元素"
       ],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -6758,6 +6788,7 @@
         "经济压力"
       ],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -6941,6 +6972,7 @@
       },
       "warnings": [],
       "moods": [
+        "烧脑",
         "慢节奏"
       ],
       "contentReview": {
@@ -7027,6 +7059,7 @@
       },
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -7199,6 +7232,7 @@
       },
       "warnings": [],
       "moods": [
+        "轻松",
         "慢节奏"
       ],
       "contentReview": {
@@ -7286,7 +7320,8 @@
         "谋杀与暴力"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7458,7 +7493,8 @@
       },
       "warnings": [],
       "moods": [
-        "浪漫"
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "pending",
@@ -7625,6 +7661,7 @@
         "家庭冲突"
       ],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -7711,7 +7748,8 @@
         "经济压力"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7879,7 +7917,8 @@
       },
       "warnings": [],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "pending",
@@ -7971,7 +8010,8 @@
         "谋杀与暴力"
       ],
       "moods": [
-        "紧张刺激"
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8059,6 +8099,7 @@
       },
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -8148,7 +8189,8 @@
         "心理创伤与精神困扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8321,6 +8363,7 @@
       "section": "金马×柏林新世代",
       "warnings": [],
       "moods": [
+        "催泪",
         "慢节奏"
       ],
       "contentReview": {
@@ -8414,7 +8457,8 @@
         "家庭冲突"
       ],
       "moods": [
-        "催泪"
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8733,6 +8777,7 @@
         "歧视与排斥"
       ],
       "moods": [
+        "沉重",
         "浪漫"
       ],
       "contentReview": {
@@ -8910,6 +8955,7 @@
       "section": "日常酷儿",
       "warnings": [],
       "moods": [
+        "催泪",
         "浪漫"
       ],
       "contentReview": {
@@ -8996,6 +9042,7 @@
         "性与裸露内容"
       ],
       "moods": [
+        "沉重",
         "慢节奏"
       ],
       "contentReview": {
@@ -9247,7 +9294,8 @@
         "性与裸露内容"
       ],
       "moods": [
-        "浪漫"
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9328,6 +9376,7 @@
       "section": "摇滚再放送",
       "warnings": [],
       "moods": [
+        "轻松",
         "节奏明快"
       ],
       "contentReview": {
@@ -9499,7 +9548,8 @@
       "section": "摇滚再放送",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "pending",
@@ -9863,6 +9913,7 @@
         "心理创伤与精神困扰"
       ],
       "moods": [
+        "沉重",
         "紧张刺激"
       ],
       "contentReview": {
@@ -10567,7 +10618,8 @@
       "section": "经典影事",
       "warnings": [],
       "moods": [
-        "浪漫"
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "pending",
@@ -10645,7 +10697,8 @@
       "section": "经典影事",
       "warnings": [],
       "moods": [
-        "轻松"
+        "轻松",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "pending",
@@ -11338,7 +11391,8 @@
         "经济压力"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11425,7 +11479,8 @@
         "性暴力与性骚扰"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11510,6 +11565,7 @@
         "性与裸露内容"
       ],
       "moods": [
+        "浪漫",
         "黑色幽默"
       ],
       "contentReview": {
@@ -11687,7 +11743,8 @@
         "疾病与照护"
       ],
       "moods": [
-        "沉重"
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11775,6 +11832,7 @@
         "监禁与司法压力"
       ],
       "moods": [
+        "浪漫",
         "慢节奏"
       ],
       "contentReview": {
@@ -12850,7 +12908,8 @@
       "section": "神秘影片",
       "warnings": [],
       "moods": [
-        "烧脑"
+        "烧脑",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "pending",

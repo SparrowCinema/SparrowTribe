@@ -71,7 +71,7 @@ function ticketHTML(f){const ts=ticketsOf(f),multi=ts.length>1||(typeof filmProg
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ticket]');if(!b)return;const f=TK[b.dataset.ticket],src=f&&f.ticket;if(!f||!src)return;const w=f.ticketLabel||'购票';document.getElementById('ticket-modal')?.remove();const d=document.createElement('dialog');d.id='ticket-modal';d.className='ticket-modal';d.setAttribute('aria-label',f.cn+w);d.innerHTML=`<header><h2>${esc(f.cn)} · ${w}</h2><button class="ticket-close" aria-label="关闭${w}码">×</button></header><img src="${src}" alt="${esc(f.cn)}${w}码"><p>${esc(f.ticketHint||"微信内可长按图片识别。其他浏览器请先保存图片，再用微信「扫一扫」从相册选择。")}</p><a class="primary-button ticket-save" href="${src}" download="${esc(f.cn)}-${w}码.${src.endsWith(".jpg")?"jpg":"png"}">保存${w}码</a>`;document.body.append(d);d.querySelector('.ticket-close').onclick=()=>d.close();d.onclick=ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close();}};d.addEventListener('close',()=>{d.remove();if(b.isConnected)b.focus({preventScroll:true});});d.showModal();});
 
 /* 片单里相似的片（2026-12-10）：只在本片所在、仍在进行或即将开始的影展片单里，按口味标签找相近的影片（shared/moods.js similar）。
-   标签由 AI 根据简介估算，「怎么匹配的」里写明本片口味与打分规则、仅供参考，做法同内容提示的「提示说明」。
+   标签根据影片简介整理，「怎么匹配的」里写明本片口味与排序方法、仅供参考，做法同内容提示的「提示说明」。
    这里列出的影片不再出现在下面的「看完再看」里，免得重复。 */
 function similarItems(f){
   if(!f||f.ev||typeof SparrowMoods==="undefined"||typeof FILMS==="undefined")return [];
@@ -89,7 +89,7 @@ function similarHTML(f,items){
       ? `<span class="rec-seen">${esc(tr("已看"))}</span>`
       : `<button type="button" class="rec-star${on?" on":""}" data-rec-want="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on?tr("已想看"):tr("想看"))}" title="${esc(on?tr("已想看"):tr("想看"))}">${on?"★":"☆"}</button>`;
     return `<div class="rec-row"><button type="button" class="rec-go" data-film="${esc(x.id)}"><span class="rec-thumb">${pst(x.id)?pimg(x.id,360,`alt="" loading="lazy"`):`<span class="rec-ph" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}</span><span class="rec-copy"><span class="rec-head"><b class="rec-title">${esc(x.cn)}</b>${it.lastChance?`<em class="rec-last">${esc(tr("最后一场"))}</em>`:""}</span><span class="rec-sub">${subParts}</span></span></button>${act}</div>`;
-  }).join("")}</div><details class="fd-notice-scope"><summary>${esc(tr("怎么匹配的"))}</summary><p>${esc(tr("本片口味："))}${esc(mine)}</p><p>${esc(tr("口味标签由 AI 根据影片简介估算。只在本片所在、仍在进行或即将开始的影展片单里找，至少要有一个相同的口味标签：每个相同标签 3 分，相同类型每个 1.5 分（最多算 2 个），同一单元再加 1 分。仅供参考，不是官方分类。"))}</p></details></section>`;
+  }).join("")}</div><details class="fd-notice-scope"><summary>${esc(tr("怎么匹配的"))}</summary><p>${esc(tr("本片口味："))}${esc(mine)}</p><p>${esc(tr("只从本片所在、仍在进行或即将开始的影展片单里挑，至少有一个口味相同。相同的口味越多越靠前，类型相近、同一单元的再往前排。口味标签根据影片简介整理，仅供参考，不是官方分类。"))}</p></details></section>`;
 }
 function recommendHTML(f,skip){
   if(!f||f.ev||typeof SparrowRecommend==="undefined"||typeof FILMS==="undefined")return "";
