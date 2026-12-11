@@ -362,3 +362,15 @@
 .ts-sheet.nt-kb{max-height:calc(100vh - 32px)}
 .ts-sheet.nt-kb .ts-body{max-height:none}
 .ts-sheet.nt-kb .ts-foot{padding-bottom:calc(22 * var(--r))}
+
+/* 私密笔记图片（2026-12-12）：三列方格，沿用笔记输入框的描边和底色 */
+.nt-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(16 * var(--r));margin-top:calc(20 * var(--r))}
+.nt-img{position:relative;padding-top:100%;border-radius:calc(20 * var(--r));overflow:hidden;background:var(--surface);border:calc(2 * var(--r)) solid var(--line);box-sizing:border-box}
+.nt-img-i{position:absolute;left:0;top:0;width:100%;height:100%}
+.nt-img-x{position:absolute;top:calc(8 * var(--r));right:calc(8 * var(--r));width:calc(48 * var(--r));height:calc(48 * var(--r));border-radius:50%;background:rgba(24,16,8,.6);color:#fffaf0;font-size:calc(32 * var(--r));line-height:calc(46 * var(--r));text-align:center}
+.nt-img-add{border-style:dashed}
+.nt-img-add .nt-img-plus,.nt-img-add .nt-img-t{position:absolute;left:0;right:0;text-align:center;color:var(--muted)}
+.nt-img-add .nt-img-plus{top:30%;font-size:calc(44 * var(--r));line-height:1}
+.nt-img-add .nt-img-t{top:58%;font-size:calc(20 * var(--fr))}
+.nt-img-tip{display:block;margin-top:calc(14 * var(--r));font-size:calc(19 * var(--fr));line-height:1.5;color:var(--muted)}
+.nt-imgn{flex:none;font-size:calc(19 * var(--fr));color:var(--muted);white-space:nowrap}

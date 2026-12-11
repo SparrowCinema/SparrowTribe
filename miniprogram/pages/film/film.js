@@ -9,6 +9,7 @@ const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
 const Moods = require('../../utils/moods.js'); // 口味标签与「你可能还会喜欢」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
+const NI = require('../../utils/note-imgs.js'); // 私密笔记图片：只存本机
 const plan = require('../../utils/plan.js');
 const W = require('../../utils/watched.js');
 const Want = require('../../utils/want.js');
@@ -34,7 +35,7 @@ const Remind = require('../../utils/remind.js');
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false }, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
+  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false, imgs: [] }, ntImgMax: NI.MAX, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
   onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build();this.loadCommunity(); },
   loadCommunity(){C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
   withdrawCommunity(){C.withdraw(this.id);},
@@ -216,10 +217,11 @@ Page({
         tag: n > 1 ? (i === n - 1 ? (en ? 'Latest' : '最近') : i === 0 ? (en ? 'First' : '首刷') : '') : '' }; }).reverse();
     const fold = n > 3, open = !!this.dyOpen, hid = n - 3, shown = fold && !open ? diary.slice(0, 3) : diary;
     const taste = rec ? ['fun','bore'].map(k => ({ key:k, value: Taste.valid(rec[k]) ? rec[k] : null, stars: [1,2,3,4,5].map(n => ({ n, fill: Taste.valid(rec[k]) ? (rec[k] >= n ? 100 : rec[k] >= n - 0.5 ? 50 : 0) : 0 })) })) : ['fun','bore'].map(k => ({ key:k, value:null, stars:[1,2,3,4,5].map(n=>({n,fill:0})) }));
-    const note = Notes.get(this.id);
-    const noteRow = !note ? { text: '', locked: false, badge: '' }
-      : note.locked ? { text: '', locked: true, badge: en ? 'Encrypted' : '已加密' }
-      : { text: note.text.replace(/\s+/g, ' '), locked: false, badge: note.tb || note.rc ? [note.tb ? (en ? 'Ticket' : '票根') : '', note.rc ? (en ? 'Recap' : '总结') : ''].filter(Boolean).join('·') : (note.encrypted ? (en ? 'E2E' : '加密同步') : (en ? 'Local' : '仅本机')) };
+    const note = Notes.get(this.id), imgN = NI.count(this.id);
+    const imgTxt = imgN ? (en ? imgN + (imgN > 1 ? ' photos' : ' photo') : imgN + ' 张图片') : '';
+    const noteRow = !note ? { text: '', locked: false, badge: imgN ? (en ? 'Local' : '仅本机') : '', imgTxt }
+      : note.locked ? { text: '', locked: true, badge: en ? 'Encrypted' : '已加密', imgTxt: '' }
+      : { text: note.text.replace(/\s+/g, ' '), locked: false, imgTxt, badge: note.tb || note.rc ? [note.tb ? (en ? 'Ticket' : '票根') : '', note.rc ? (en ? 'Recap' : '总结') : ''].filter(Boolean).join('·') : (note.encrypted ? (en ? 'E2E' : '加密同步') : (en ? 'Local' : '仅本机')) };
     const wantOn = Want.isOn(this.id), wTier = Want.tierOf(this.id);
     this.setData({ community:C.model(this.id,I.isEn()), tsRow:this.tsRowModel(), noteRow, taste, mine: { seen: !!rec, n, r, diary: shown, dyFold: fold, dyOpen: open, dyMoreTxt: open ? (en ? 'Show fewer' : '收起较早的观影') : (en ? 'Show ' + hid + ' earlier' : '展开其余 ' + hid + ' 次'), nTxt: en ? '×' + n : n + ' 次', stars: [1, 2, 3, 4, 5].map(i => Math.max(0, Math.min(2, r - (i - 1) * 2)) * 50),
       want: wantOn, wantTier: wTier, wantK: wTier >= 1 && wTier <= 3 ? wTier - 1 : -1, wantTiers: [1, 2, 3].map(p => ({ p, label: Want.tierLabel(p, en), on: wTier === p })),
@@ -239,8 +241,30 @@ Page({
       wx.showModal({ title: t('云端加密笔记'), content: t('这条笔记由你的独立口令加密。请先在「我的 → 个人档案云端同步」输入笔记口令解锁。'), confirmText: t('去解锁'), success: r => { if (r.confirm) wx.switchTab({ url: '/pages/my/my' }); } });
       return;
     }
-    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!(n && n.text), encrypted: !!Notes.pass() } });
+    const imgs = NI.list(this.id);
+    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!((n && n.text) || imgs.length), encrypted: !!Notes.pass(), imgs } });
   },
+  // 私密笔记加图片（2026-12-12）：先压缩成长边约 1280 的图放在弹层里，点「保存」才写进本机；不保存直接关掉就不留下
+  ntAddImg(){
+    const left = NI.MAX - ((this.data.nt && this.data.nt.imgs) || []).length;
+    if (left <= 0 || this._ntPicking) return;
+    this._ntPicking = true;
+    wx.chooseMedia({ count: left, mediaType: ['image'], sizeType: ['compressed'], sourceType: ['album', 'camera'],
+      success: r => {
+        const files = ((r && r.tempFiles) || []).map(f => f && f.tempFilePath).filter(Boolean).slice(0, left);
+        const squeeze = f => new Promise(ok => wx.compressImage({ src: f, quality: 80, compressedWidth: 1280, success: c => ok(c.tempFilePath || f), fail: () => ok(f) }));
+        Promise.all(files.map(squeeze)).then(out => {
+          this._ntPicking = false;
+          if (!this.data.ntShow) return;
+          const cur = (this.data.nt && this.data.nt.imgs) || [];
+          this.setData({ 'nt.imgs': cur.concat(out).slice(0, NI.MAX) });
+        });
+      },
+      fail: () => { this._ntPicking = false; }
+    });
+  },
+  ntImgView(e){ const imgs = (this.data.nt && this.data.nt.imgs) || [], u = imgs[+e.currentTarget.dataset.k]; if (u) wx.previewImage({ urls: imgs, current: u }); },
+  ntImgDel(e){ const imgs = ((this.data.nt && this.data.nt.imgs) || []).slice(); imgs.splice(+e.currentTarget.dataset.k, 1); this.setData({ 'nt.imgs': imgs }); },
   ntInput(e){ this.setData({ 'nt.text': e.detail.value }); },
   // 键盘弹出时弹层整体抬高（2026-12-11）：输入框关掉微信自带的上推和 iOS「完成」条（它不算在键盘高度里，会压住输入框），
   // 改为按键盘实际高度给弹层底部留白，标题、输入框和「保存」都停在键盘上方
@@ -249,13 +273,16 @@ Page({
   ntTogTb(e){ this.setData({ 'nt.tb': !!e.detail.value }); },
   ntTogRc(e){ this.setData({ 'nt.rc': !!e.detail.value }); },
   ntSave(){
-    const o = this.data.nt || {};
+    const o = this.data.nt || {}, en = I.isEn();
+    const im = NI.commit(this.id, o.imgs || []);
     Notes.save(this.id, o.text || '', { tb: !!o.tb, rc: !!o.rc });
     this.setData({ ntShow: false, ntKb: 0 });
-    wx.showToast({ title: (o.text || '').trim() ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
+    if (im.failed) { wx.showToast({ title: en ? im.failed + ' photo(s) not saved. Phone storage may be full.' : im.failed + ' 张图片没存上，手机空间可能不够了', icon: 'none', duration: 3000 }); return; }
+    wx.showToast({ title: (o.text || '').trim() || im.saved ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
   },
   ntDel(){
-    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false, ntKb: 0 }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
+    const nImg = ((this.data.nt && this.data.nt.imgs) || []).length;
+    wx.showModal({ title: t('删除这条私密笔记？'), content: nImg ? (I.isEn() ? 'Its photos will be deleted too.' : '笔记里的 ' + nImg + ' 张图片也会一起删除。') : '', confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; NI.clear(this.id); Notes.save(this.id, '', {}); this.setData({ ntShow: false, ntKb: 0 }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
   },
   ntClose(){ if (this.data.ntShow || this.data.ntKb) this.setData({ ntShow: false, ntKb: 0 }); },
   sheetLeave(){this.closeTaste();this.lgClose();this.ntClose();},
