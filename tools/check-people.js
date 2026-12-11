@@ -113,6 +113,13 @@ assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8
   assert.equal(Dirs.partLinks({ dir: '没有这个人' }, data).length, 0, 'unknown short-film directors stay plain text');
 }
 
+// 网站导演页：影片卡片 card(f, roles) 的第二个参数是担任什么；不能写 films.map(card)，map 会把序号当成 roles 传进去，
+// 两部以上影片的导演页会报错打不开（2026-12-12 出过一次）
+{
+  const src = fs.readFileSync(path.join(root, 'js/people.js'), 'utf8');
+  assert(!/\.map\(card\)/.test(src), 'js/people.js: call card(f) explicitly, .map(card) passes the index as roles');
+}
+
 // 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、公开授权且有来源；hide 里的人没有头像；署名和首字的写法
 let photoCount = 0;
 {
