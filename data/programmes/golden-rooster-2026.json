@@ -3409,6 +3409,14 @@
       "ticket": "tickets/golden-rooster-2026.jpg",
       "ticketPlatform": "淘票票",
       "ticketHint": "购票城市选择厦门",
+      "tickets": [
+        {
+          "prog": "cinema-2026",
+          "ticket": "tickets/the-violinist-2026.png",
+          "ticketPlatform": "微信",
+          "ticketLabel": "报名"
+        }
+      ],
       "posterLabel": "戛纳电影市场海报",
       "poster": "posters/gr26-036-cannes-market.jpg",
       "stills": [
