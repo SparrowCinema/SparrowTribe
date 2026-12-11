@@ -109,11 +109,25 @@
 .jury-nm{font-size:calc(21.5 * var(--fr));font-weight:700}
 .jury-chair{font-size:calc(16.5 * var(--fr));color:var(--accent);border:calc(1 * var(--r)) solid var(--accent);border-radius:999px;padding:calc(2 * var(--r)) calc(10 * var(--r))}
 .jury-rl,.jury-bio{font-size:calc(18.5 * var(--fr));color:var(--muted);line-height:1.65}
-/* 按口味选片：沿用全局 .chips/.chip，数字略淡；没有影片的开关变灰。
-   这一行比全局小标签大一号（字号同正文，高约 67 单位，接近同页 72 单位的按钮），方便手指点；只改这里，不动全局 .chip */
+/* 按口味选片（2026-12-11 改为液态玻璃，只这一行）：
+   未选是浅玻璃胶囊，同「时间轴 / 清单」切换条：--glass 半透明底 + 白色细描边 + 上缘高光 + 柔和投影；
+   选中是酒红玻璃，同「我的评价」必看透镜：--tier1 底 + 上缘高光，白字对比度 ≥ 5.4:1（浅色 / 暗色都是）；没有影片的开关变灰。
+   这里不加 backdrop-filter：按钮下面只有平的页面底色，模糊了看不出区别，十个按钮在横向滚动里各自模糊反而会让安卓滑动变卡，也就不需要降级实底。
+   尺寸沿用 #906：字号同正文，高约 67 单位，接近同页 72 单位的按钮；下方留白给投影，免得被滚动区裁掉。不动全局 .chip。 */
 .mood-scroll { width: 100%; white-space: nowrap; }
-.mood-chips { gap: calc(16 * var(--r)); margin-bottom: calc(8 * var(--r)); }
-.mood-chips .chip { font-size: calc(19.3 * var(--fr)); line-height: 1.6; padding: calc(18 * var(--r)) calc(28 * var(--r)); }
+.mood-chips { gap: calc(16 * var(--r)); padding: calc(4 * var(--r)) calc(2 * var(--r)) calc(18 * var(--r)); margin-bottom: 0; }
+page .mood-chips .chip {
+  font-size: calc(19.3 * var(--fr)); line-height: 1.6; padding: calc(18 * var(--r)) calc(28 * var(--r));
+  background: var(--glass); color: var(--fg); border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(8 * var(--r)) calc(22 * var(--r)) calc(-12 * var(--r)) var(--glass-shade);
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
+}
+page .mood-chips .chip.on {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 45%), var(--tier1);
+  color: #fffaf0; border-color: rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 calc(10 * var(--r)) calc(24 * var(--r)) calc(-12 * var(--r)) rgba(142, 42, 34, .45);
+}
+page .mood-chips .chip.hv { transform: scale(.96); }
 .mood-chips .chip.off { opacity: .38; }
 .mood-n { margin-left: calc(8 * var(--r)); opacity: .6; font-size: calc(16.5 * var(--fr)); }
 .mood-note { display: block; font-size: calc(17.6 * var(--fr)); color: var(--muted); margin-bottom: calc(16 * var(--r)); }
