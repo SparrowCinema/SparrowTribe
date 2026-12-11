@@ -11,7 +11,7 @@ const optional = (p, fallback) => {try{return read(p)}catch(e){if(e.code==='ENOE
 // 导演头像（2026-12-12）：把 data/people-photos.json 的照片和署名并进人物表的 ph，小程序导演页照着显示（照片地址写成站内绝对地址）
 function withPhotos(people, photos) {
   const by = new Map(photos.filter(x => x && x.id && x.f && fs.existsSync(path.join(ROOT, x.f))).map(x => [x.id, x]));
-  return people.map(p => { const x = by.get(p.id); return x ? Object.assign({}, p, { ph: Object.assign({ u: SITE + x.f, by: x.by || '', lic: x.lic || '' }, x.site ? { site: x.site } : {}) }) : p; });
+  return people.map(p => { const x = by.get(p.id); return x ? Object.assign({}, p, { ph: Object.assign({ u: SITE + x.f, by: x.by || '', lic: x.lic || '' }, x.site ? Object.assign({ site: x.site }, x.siteEn ? { siteEn: x.siteEn } : {}) : {}) }) : p; });
 }
 function dataset() {
   const cat = read('data/catalog.json'), progs = cat.programmes || [];

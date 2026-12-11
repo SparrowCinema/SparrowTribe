@@ -1,0 +1,29 @@
+name: Director photo candidates
+# 维基共享资源候选头像（2026-12-12，只读）：给还没有头像的导演，按维基数据条目的维基共享资源分类和文件名找公开授权的照片。
+# 不下载照片、不改仓库；候选和缩略图在这次运行的摘要（Summary）里，明细在附件 director-portrait-candidates.json。
+# 逐张核对是本人、是单人照之后加进 data/people-photo-reviewed.json，再运行 Fetch director photos（规则见 tools/find-commons-portraits.js）。
+# 改候选脚本时自动跑一次（任何分支），也可以在 Actions 页面手动运行。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/find-commons-portraits.js
+      - .github/workflows/director-photos-candidates.yml
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Find candidate portraits on Wikimedia Commons
+        run: node tools/find-commons-portraits.js --out director-portrait-candidates.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: director-portrait-candidates
+          path: director-portrait-candidates.json
+          retention-days: 30
