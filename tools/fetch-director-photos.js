@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /* 导演头像（2026-12-12）：给导演页取头像照片，存成站内文件 people/<编号>.jpg，署名写进 data/people-photos.json。
-   只用「按影片对上」的照片：影片的 IMDb 编号 → 维基数据里这部片的导演 → 这位导演条目的照片（P18），
-   对人的办法与 tools/audit-director-photos.js 第 1 步相同。按名字找到的人不用，免得放错人。
+   优先用「按影片对上」的照片：影片的 IMDb 编号 → 维基数据里这部片的导演 → 这位导演条目的照片（P18），
+   对人的办法与 tools/audit-director-photos.js 第 1 步相同。人工确认的 Commons 文件和 --extended 严格片名年份交叉核对也是允许的；纯姓名匹配不发布。
    照片来自维基共享资源，都是公开授权；页面上照片下方注明作者和授权（公有领域也注明来源）。
 
    需要联网和 ImageMagick（convert），在 GitHub Actions 里跑（.github/workflows/director-photos-fetch.yml）。
    已经有的头像不重下照片，但署名和授权每次按维基共享资源现在写的重新整理（授权变成不公开的就去掉头像）；--refresh 全部重取。
    data/people-photos.json 的 hide 里列的编号永远不放头像（认错人、照片不合适时手动加）。
 
-   用法：node tools/fetch-director-photos.js [--refresh] [--limit N]
+   用法：node tools/fetch-director-photos.js [--refresh] [--limit N] [--extended] [--reviewed-only]
+   --extended 按姓名候选与片名/年份/导演署名交叉核对（耗时数分钟）；--reviewed-only 只下载人工确认且尚无的头像。
 */
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -122,7 +123,7 @@ async function main() {
   // Confirm exact-name candidates through a directing credit with matching film title and year
   // (or IMDb number); name-only candidates are never downloaded.
   const already = new Set([...have.keys(), ...chosen.keys()]);
-  const supplemental = await A.matchByTitles(targets, byPerson, already, hide);
+  const supplemental = arg('--extended') ? await A.matchByTitles(targets, byPerson, already, hide) : new Map();
   for (const [id, r] of supplemental) {
     chosen.set(id,r); drop.delete(id);
   }

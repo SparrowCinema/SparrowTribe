@@ -1,19 +1,19 @@
 name: Fetch director photos
 # 导演头像（2026-12-12）：从维基共享资源取导演照片存成 people/<编号>.jpg，署名写进 data/people-photos.json，
 # 然后提交回运行它的分支（不会直接改 main；在 main 上手动运行时会新开一个 bot/director-photos-<编号> 分支，需要再开 PR 合并）。
-# 只取按影片 IMDb 编号对上的导演，规则见 tools/fetch-director-photos.js。
+# 优先按 IMDb 对上导演，亦接受人工核对的头像；可选扩展模式严格按片名、年份与署名复核，规则见 tools/fetch-director-photos.js。
+# 平时新导演的头像由 director-auto.yml 自动取并直接提交；这里留作手动全部重取（refresh）或在分支上试跑。
 on:
-  # One-time collection of missing portraits for the director profile task branch.
-  push:
-    branches: [gpt/director-profiles-photos]
-    paths:
-      - .github/workflows/director-photos-fetch.yml
   workflow_dispatch:
     inputs:
       refresh:
         description: '全部重取（默认只取还没有头像的导演）'
         type: boolean
         default: false
+      extended:
+        description: '扩展身份核对（片名及年份交叉确认，耗时数分钟）'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -31,7 +31,7 @@ jobs:
       - name: Install ImageMagick
         run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
       - name: Fetch photos
-        run: node tools/fetch-director-photos.js --reviewed-only
+        run: node tools/fetch-director-photos.js ${{ inputs.refresh && '--refresh' || '' }} ${{ inputs.extended && '--extended' || '' }}
       - name: Commit photos to a branch
         run: |
           git add people data/people-photos.json
