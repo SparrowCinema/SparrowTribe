@@ -253,10 +253,19 @@ function packOf(data, keep) {
   const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], EN_HEAVY); });
   return { films, shows, e };
 }
+// 评审团简介、单元导读只带当前语言那份（2026-12-11 加海南评委会后英文首屏超过 960KB）：英文界面把英文放进 bio / intro、不带中文，中文界面不带英文。小程序 programme 页按 (en && bioEn) || bio 显示；从英文切回中文时不重取首屏，这时简介与导读暂显示英文（不会空白），下次取数据后恢复中文
+function juryLang(p, en) {
+  const o = Object.assign({}, p);
+  if (Array.isArray(p.jury)) o.jury = p.jury.map(g => Object.assign({}, g, { members: (g.members || []).map(m => { const x = Object.assign({}, m); if (en) { if (x.bioEn) { x.bio = x.bioEn; delete x.bioEn; } } else delete x.bioEn; return x; }) }));
+  // 单元导读同理（programme 页按 (en && (en || introEn)) || intro 显示）：英文界面把 introEn 放进 intro，中文界面不带 introEn
+  if (p.sectionNotes && typeof p.sectionNotes === 'object') { o.sectionNotes = {}; Object.keys(p.sectionNotes).forEach(k => { const n = p.sectionNotes[k]; if (!n || typeof n !== 'object' || Array.isArray(n)) { o.sectionNotes[k] = n; return; } const x = Object.assign({}, n); if (en) { if (x.introEn) { x.intro = x.introEn; delete x.introEn; } } else delete x.introEn; o.sectionNotes[k] = x; }); }
+  return o;
+}
 function leanV2(data, en) {
   const act = activeIds(data), pk = packOf(data, id => act.has(id));
   const out = Object.assign({}, data, { films: pk.films, shows: pk.shows, lean: true, v2: true, active: [...act], past: (data.programmes || []).map(p => p.id).filter(id => !act.has(id)), detailParts: Math.ceil(data.films.length / PART) });
   if (data.en && en) out.en = Object.assign({}, data.en, { films: pk.e }); else { delete out.en; out.enOmitted = true; }
+  out.programmes = (data.programmes || []).map(p => juryLang(p, en));
   return out;
 }
 // {v:2, film:id}：单部影片的长文（影片页打开时按需取，不用等全部分段取完）

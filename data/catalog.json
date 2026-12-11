@@ -1990,6 +1990,137 @@
             "2026-12-08"
           ]
         }
+      ],
+      "jury": [
+        {
+          "unit": "金椰奖评委会主席",
+          "unitEn": "Jury President",
+          "members": [
+            {
+              "name": "鲁本·奥斯特伦德",
+              "nameEn": "Ruben Östlund",
+              "role": "瑞典导演、编剧",
+              "roleEn": "Swedish Director and Screenwriter",
+              "bio": "鲁本·奥斯特伦德，1974 年生于瑞典，导演、编剧。曾就读于哥德堡大学，早年拍摄滑雪影片的经历，逐渐塑造了其标志性的长镜头语言。他擅以冷峻的幽默与荒诞叙事，审视社会秩序、权力关系及人性的复杂面向。2010 年，凭短片《银行事件》获柏林国际电影节最佳短片金熊奖。2014 年，长片《游客》获戛纳国际电影节“一种关注”单元评审团奖。2017 年，《方形》以对当代艺术体制与社会道德的讽刺，摘得戛纳国际电影节金棕榈奖，并获金球奖及奥斯卡提名。2022 年，《悲情三角》进一步将视角投向阶级差异与权力关系，再度斩获金棕榈奖，并获得三项奥斯卡提名。",
+              "bioEn": "Ruben Östlund, born in Sweden in 1974, is a director and screenwriter. He studied at the University of Gothenburg. An avid skier, he directed three ski films, alluding to his taste for long sequence shots, a taste he structured and developed throughout his film studies and which to this day remains an important trademark of his work. Known for his dry humor and absurdist narratives, he examines social order, power dynamics, and the complexities of human nature. He won the Golden Bear for Best Short Film in Berlin for his short film Incident by a Bank (2010). His feature Force Majeure (2014) premiered in Un Certain Regard and won the Jury Prize. In 2017, The Square, a satire on the contemporary art world and social ethics, won the Palme d'Or at the Cannes Film Festival and received Golden Globe and Academy Award nominations. In 2022, Triangle of Sadness further turned its lens on class divides and power dynamics, winning him a second Palme d'Or and earning three Academy Award nominations.",
+              "president": true
+            }
+          ]
+        },
+        {
+          "unit": "剧情长片评委会",
+          "unitEn": "Feature Film Jury",
+          "members": [
+            {
+              "name": "阿尔伯特·塞拉",
+              "nameEn": "Albert Serra",
+              "role": "西班牙导演、编剧、制片人",
+              "roleEn": "Spanish Director, Screenwriter and Producer",
+              "bio": "代表作：《唐吉诃德》《鸟的歌唱》《我的死亡故事》《自由》《岛屿上的煎熬》等。执导电影《我的死亡故事》获第 66 届洛迦诺国际电影节金豹奖；执导电影《自由》获第 72 届戛纳国际电影节一种关注单元评审团特别奖。",
+              "bioEn": "His notable works include Honour of the Knights, Birdsong, Story of My Death, Liberté and Pacifiction. Story of My Death won the Golden Leopard at the 66th Locarno Film Festival, while Liberté received the Un Certain Regard Special Jury Prize at the 72nd Cannes Film Festival."
+            },
+            {
+              "name": "叶童",
+              "nameEn": "Cecilia Yip",
+              "role": "中国香港演员",
+              "roleEn": "Chinese Hong Kong Actress",
+              "bio": "代表作：《表错七日情》《婚姻勿语》《飞越黄昏》《新白娘子传奇》等。她是香港电影金像奖史上首位同时斩获最佳女主角、最佳女配角的女演员，主演电影《表错七日情》获第 3 届香港电影金像奖最佳女主角；主演电影《婚姻勿语》获第 11 届金像奖最佳女主角。",
+              "bioEn": "Her notable works include Let's Make Laugh, This Thing Called Love, Beyond the Sunset and The Legend of the White Snake. She was the first actress to win both Best Actress and Best Supporting Actress at the Hong Kong Film Awards, winning Best Actress for Let's Make Laugh and This Thing Called Love."
+            },
+            {
+              "name": "董润年",
+              "nameEn": "Dong Runnian",
+              "role": "中国导演、编剧",
+              "roleEn": "Chinese Director and Screenwriter",
+              "bio": "编剧代表作包括《厨子戏子痞子》《心花路放》《疯狂的外星人》；导演代表作《被光抓走的人》《年会不能停！》。凭《老炮儿》获第 31 届中国电影金鸡奖最佳编剧奖，凭《年会不能停！》获第 37 届大众电影百花奖最佳编剧奖、第 20 届中国电影华表奖优秀编剧奖。",
+              "bioEn": "His screenwriting credits include The Chef, the Actor, the Scoundrel, Breakup Buddies and Crazy Alien. His directorial works include Gone with the Light and Johnny Keep Walking!. He won Best Screenplay at the Golden Rooster Awards for Mr. Six, and screenwriting awards at the Hundred Flowers and Huabiao Awards for Johnny Keep Walking!."
+            },
+            {
+              "name": "段奕宏",
+              "nameEn": "Duan Yihong",
+              "role": "中国演员",
+              "roleEn": "Chinese Actor",
+              "bio": "代表作：《暴雪将至》《记忆大师》《烈日灼心》《我的团长我的团》《误杀3》等。2015 年主演《烈日灼心》，获第 18 届上海国际电影节金爵奖最佳男演员奖；2017 年主演《暴雪将至》，获第 32 届中国电影金鸡奖最佳男主角奖。",
+              "bioEn": "His notable works include The Looming Storm, Battle of Memories, The Dead End, My Chief and My Regiment and Octopus with Broken Arms. He won Best Actor at the 18th Shanghai International Film Festival for The Dead End and at the 32nd Golden Rooster Awards for The Looming Storm."
+            },
+            {
+              "name": "吉奥纳·纳扎罗",
+              "nameEn": "Giona A. Nazzaro",
+              "role": "意大利电影策展人、影评人",
+              "roleEn": "Italian Film Curator and Critic",
+              "bio": "现任洛迦诺国际电影节艺术总监，曾任威尼斯国际电影节影评人周负责人，并曾参与鹿特丹国际电影节选片工作；2010 年至 2020 年担任瑞士真实影展策展人。现为欧洲电影学院及意大利大卫奖学院成员。",
+              "bioEn": "He is the Artistic Director of the Locarno Film Festival and former General Delegate of Venice International Film Critics' Week. He served on the artistic team of IFFR and programmed for Visions du Réel from 2010 to 2020. He is a member of the European Film Academy and the David di Donatello Academy."
+            },
+            {
+              "name": "玛丽-海伦·多佐",
+              "nameEn": "Marie-Hélène Dozo",
+              "role": "比利时剪辑指导",
+              "roleEn": "Belgian Editing Director",
+              "bio": "代表作：《罗塞塔》《孩子》《单车少年》《金沙萨的孩子们》等。担任电影《罗塞塔》剪辑，影片获第 52 届戛纳国际电影节金棕榈奖；担任电影《孩子》剪辑，影片获第 58 届戛纳国际电影节金棕榈奖；凭电影《金沙萨的孩子们》获马格利特电影奖最佳剪辑。",
+              "bioEn": "Her editing credits include Rosetta, The Child, The Kid with a Bike and Kinshasa Kids. Both Rosetta and The Child won the Palme d'Or at the Cannes Film Festival. She received the Magritte Award for Best Editing for Kinshasa Kids."
+            }
+          ]
+        },
+        {
+          "unit": "纪录长片评委会",
+          "unitEn": "Feature Documentary Jury",
+          "members": [
+            {
+              "name": "本·拉塞尔",
+              "nameEn": "Ben Russell",
+              "role": "美国艺术家、导演、音乐人、策展人",
+              "roleEn": "American Artist, Director, Musician and Curator",
+              "bio": "代表作：短片系列《坏土地》，长片电影《身至所想》《直接行动》《好彩》。凭电影《身至所想》获第 39 届鹿特丹国际电影节费比西国际影评人奖；凭电影《直接行动》获得第 74 届柏林国际电影节遇见单元最佳影片。",
+              "bioEn": "His notable works include Trypps #7 (Badlands), Let Each One Go Where He May, Direct Action and Good Luck. Let Each One Go Where He May won the FIPRESCI Prize at the 39th International Film Festival Rotterdam, while Direct Action won Best Film in the Encounters section at the 74th Berlinale."
+            },
+            {
+              "name": "杜海滨",
+              "nameEn": "Du Haibin",
+              "role": "中国导演、策展人",
+              "roleEn": "Chinese Director and Curator",
+              "bio": "现任中国美术学院电影学院教师。作品曾入围第 64 届威尼斯国际电影节地平线单元、第 66 届威尼斯国际电影节地平线单元（角逐最佳纪录片）；获第 48 届香港国际电影节纪录片单元评审团大奖。曾担任第 20 届上海国际电影节纪录片单元评委。",
+              "bioEn": "He teaches at the School of Film at the China Academy of Art. His films were selected for the Orizzonti section at the 64th and 66th Venice International Film Festivals and won the Documentary Jury Prize at the 48th Hong Kong International Film Festival. He served on the documentary jury at the 20th Shanghai International Film Festival."
+            },
+            {
+              "name": "冯都",
+              "nameEn": "Violet Du Feng",
+              "role": "中国导演、制片人",
+              "roleEn": "Chinese Director and Producer",
+              "bio": "代表作：《密语者》（联合执导）、《我们在黑夜的海上》（制片）、《恋爱游戏》（执导）。2022 年联合执导《密语者》入围第 95 届奥斯卡最佳纪录长片短名单（未最终提名）、第 45 届新闻与纪录片艾美奖最佳纪录片提名。",
+              "bioEn": "Her notable works include Hidden Letters (co-director), Dear Mother, I Meant to Write About Death (producer) and The Dating Game (director). Hidden Letters was shortlisted for Best Documentary Feature at the 95th Academy Awards and nominated for Best Documentary at the 45th News & Documentary Emmy Awards."
+            }
+          ]
+        },
+        {
+          "unit": "短片评委会",
+          "unitEn": "Short Film Jury",
+          "members": [
+            {
+              "name": "宾厄姆·布莱恩特",
+              "nameEn": "Bingham Bryant",
+              "role": "美国导演、制片人、电影策展人",
+              "roleEn": "American Director, Producer and Film Curator",
+              "bio": "代表作：《为了等离子体》《注定毁灭且声名显赫》等。电影《注定毁灭且声名显赫》曾入围第 63 届纽约影展并首映；短片《无题》入围马赛国际电影节。其导演并联合制片作品《海市流影》于第 37 届马赛国际电影节全球首映。",
+              "bioEn": "His notable works include For the Plasma and Doomed and Famous, the latter premiering at the 63rd New York Film Festival. His short film Untitled was selected for FIDMarseille. Mirage, which he directed and co-produced, had its world premiere at the 37th FIDMarseille."
+            },
+            {
+              "name": "黄璐",
+              "nameEn": "Huang Lu",
+              "role": "中国演员",
+              "roleEn": "Chinese Actress",
+              "bio": "代表作：《盲山》《中国姑娘》《云的模样》《一只黄鸟》《公路》。2009 年主演电影《中国姑娘》获洛迦诺国际电影节金豹奖；2013 年主演电影《云的模样》获第八届 FIRST 青年电影展最佳女演员；2016 年主演电影《一只黄鸟》入选戛纳国际电影节影评人周长片竞赛单元。",
+              "bioEn": "Her notable works include Blind Mountain, She, a Chinese, How to Describe a Cloud, A Yellow Bird and The Highway. She, a Chinese won the Golden Leopard at Locarno. She won Best Actress at the 8th FIRST International Film Festival for How to Describe a Cloud. A Yellow Bird was selected for Cannes Critics' Week."
+            },
+            {
+              "name": "雷磊",
+              "nameEn": "Lei Lei",
+              "role": "中国导演、艺术家",
+              "roleEn": "Chinese Director and Artist",
+              "bio": "代表作：《这个念头是爱》《照片回收》《动物方言》等。动画短片《这个念头是爱》获 2010 年渥太华国际动画节最佳动画短片奖；动画短片《照片回收》获 2013 荷兰国际动画节最佳动画短片奖、塞浦路斯国际动画节评委会特别奖。",
+              "bioEn": "His notable works include This Is Love, Recycled and Breathless Animals. This Is Love won Best Narrative Short at the 2010 Ottawa International Animation Festival. Recycled won the Grand Prix at the 2013 Holland Animation Film Festival and the Special Jury Prize at the Cyprus International Animation Festival."
+            }
+          ]
+        }
       ]
     },
     {
