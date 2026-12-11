@@ -148,13 +148,13 @@ Page({
         color: (data.reg[f.reg] || {}).c, reg: t((data.reg[f.reg] || {}).n || ''), poster: MyP.pick(f) || U.poster(f), ppN: MyP.artOf(f).length, ticket: U.ticket(f), ticketHint: t([f.ticketPlatform ? f.ticketPlatform + "扫码" + (f.ticketLabel || "购票") : "", (f.ticketHint || "").replace(/^淘票票扫码购票\s*[·・]?\s*/, "")].filter(Boolean).join(" · ")), section: t(f.section || ""), ticketLabel: t(f.ticketLabel || '购票'),
         prog: { id: p.id, name: p.name, kind: t(p.kind) }, progs: Library.featuredProgrammes(idx.progsOf(f),p=>U.progInfo(p,data,idx)).map(x => ({ id: x.p.id, name: x.p.name, kind: t(x.p.kind), section: t(x.sec || '') })), multi: idx.progsOf(f).length > 1, section: t(f.section || ''),
         syn: para(f.syn), bio: para(f.bio), st: para(f.st), long: String(f.syn || '').length > 220, hasDir: !!(f.dir && (f.bio || f.dirO || f.dirLife)), noIntro: !(f.syn || f.bio || f.st || f.editorial || (f.highlights || []).length || (f.honors || []).length), /* 与网站 has.dir / 「影片介绍整理中」一致：空板块不显示标题 */
-        ini: (f.dir || '').charAt(0), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
+        ini: (f.dir || '').charAt(0), dirPh: this.dirPhoto(f, data), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
         honors: (f.honors || []).map(honor),
         gifts: (f.gifts || []).map((g, k) => ({ k, label: t(g.label || ''), items: (g.items || []).map(t) }))
       },
       qa: (q => q ? { label: f.qaStart + ' – ' + f.qaEnd, guest: t(f.qaGuest) } : null)(U.qaOf(f)),
       sfAll: showsAllN, cnt: !allShows.length && screeningGroups.length ? t('联映场次') : !showsAllN && f.ended ? t('已下映') : sf.active && shows.length !== showsAllN ? t(shows.length + ' / ' + showsAllN + ' 场') : t(showsAllN + ' 场'), sf,
-      shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
+      shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', dirs: Dirs.partLinks(m, data), src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
     });
     this.buildMine();
     Want.markSeen(this.id, this.wantKeys());
@@ -404,6 +404,14 @@ Page({
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
   // 导演页（2026-12-12）：返回回到本片；在导演页与影片页之间来回点时页面层数接近上限就改为替换当前页
+  // 导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片，几位导演合拍或没有照片时照旧显示名字的第一个字
+  dirPhoto(f, data) {
+    const es = Dirs.entries(f, false, data);
+    const p = es.length === 1 && es[0].id && !f.coDirector ? Dirs.person(es[0].id, data) : null;
+    const u = p && p.ph && p.ph.u ? p.ph.u : '';
+    return u && u !== this._dirPhFail ? u : '';
+  },
+  dirPhotoError() { this._dirPhFail = this.data.f && this.data.f.dirPh; this.setData({ 'f.dirPh': '' }); },
   openPerson(e) { const id = e.currentTarget.dataset.id; if (!id) return; const url = '/pages/person/person?id=' + encodeURIComponent(id); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },

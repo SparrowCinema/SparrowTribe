@@ -101,4 +101,15 @@ function alts(p, en) {
   return (p.alt || []).filter(a => en ? /[A-Za-z]/.test(a) && P.enKey(a) !== P.enKey(p.o || '') : /[㐀-鿿぀-ヿ가-힯]/.test(a) && P.cnKey(a) !== P.cnKey(p.cn));
 }
 
-module.exports = { index, entries, links, creditLinks, creditMap, filmIds, filmMap, person, alts };
+// 短片合辑里一部短片的导演（2026-12-12）：[{id, name, sep}]；没有一个名字对上编号时返回空数组，页面照常显示原文
+function partLinks(m, data) {
+  const idx = index(data), en = I.isEn();
+  if (!m || !m.dir || !idx) return [];
+  const ds = P.directorsOf({ dir: m.dir, dirO: m.dirO || '' });
+  const shown = en && m.dirO ? String(m.dirO).split(SPLIT_SHOWN).map(s => s.trim()).filter(Boolean) : [];
+  const es = ds.map((d, i) => ({ id: P.idOf(d, idx), name: shown.length === ds.length ? shown[i] : (en && d.o) || d.cn }));
+  if (!es.some(e => e.id)) return [];
+  return es.map((e, i) => ({ id: e.id, name: e.name, sep: i ? ' / ' : '' }));
+}
+
+module.exports = { index, entries, links, partLinks, creditLinks, creditMap, filmIds, filmMap, person, alts };
