@@ -1,0 +1,71 @@
+{
+  "note": "经人工核对维基共享资源文件说明中的人物；抓取脚本仍须实时确认公开授权、尺寸、图片类型和署名。不使用来历不明的照片。仅用于没有头像的导演。",
+  "photos": [
+    {
+      "id": "aki-kaurismaki",
+      "image": "Aki Kaurismäki.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Aki_Kaurism%C3%A4ki.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "albert-serra",
+      "image": "Albert Serra at the 79th Locarno Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Albert_Serra_at_the_79th_Locarno_Film_Festival_01.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "jr",
+      "image": "Portrait de l'artiste JR.png",
+      "src": "https://commons.wikimedia.org/wiki/File:Portrait_de_l'artiste_JR.png",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "bela-tarr",
+      "image": "Béla Tarr.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:B%C3%A9la_Tarr.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "barbara-kopple",
+      "image": "Barbara Kopple at the 2026 Sundance Film Festival 02 (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Barbara_Kopple_at_the_2026_Sundance_Film_Festival_02_(cropped).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "chad-stahelski",
+      "image": "Chad Stahelski.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Chad_Stahelski.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "p-25kp779",
+      "image": "Tsai Ming-liang at 82nd Venice International Film Festival-1.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Tsai_Ming-liang_at_82nd_Venice_International_Film_Festival-1.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "mo-harawe",
+      "image": "Österreichischer Filmpreis 2025 - Mo Harawe BHO-5055.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:%C3%96sterreichischer_Filmpreis_2025_-_Mo_Harawe_BHO-5055.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "andrei-tarkovsky",
+      "image": "Andrei Tarkovsky by Boris Baldin (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andrei_Tarkovsky_by_Boris_Baldin_(cropped).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "jia-zhang-ke",
+      "image": "Jia Zhangke cropped.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Jia_Zhangke_cropped.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "peter-chan-ho-sun",
+      "image": "Peter Ho-sun Chan at TIFF 2025 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Peter_Ho-sun_Chan_at_TIFF_2025_01.jpg",
+      "checked": "2026-12-12"
+    }
+  ]
+}
