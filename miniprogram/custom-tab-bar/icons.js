@@ -27,7 +27,7 @@ const LAYERS = {
   ]
 };
 // 与原 PNG 图标、cfg.js 的 PAL 同色：未选中 tab、选中 sel；暗色各一套
-const COLORS = { light: ['#7a6a55', '#8e2a22'], dark: ['#a8977f', '#d9634f'] };
+const COLORS = { light: ['#6b5c48', '#8e2a22'], dark: ['#a8977f', '#e0705e'] };
 const svg = (body, color) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
 const cache = {};
 // 返回 [{c: 层名, u: 图片地址, k: [子层]}]，同一组颜色只生成一次
