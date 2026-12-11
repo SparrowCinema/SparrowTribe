@@ -123,6 +123,17 @@ assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8
 // 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、公开授权且有来源；hide 里的人没有头像；署名和首字的写法
 let photoCount = 0;
 {
+  // JPEG 的宽高：读到第一个 SOF 段
+  const jpegSize = b => {
+    if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
+    for (let i = 2; i + 9 < b.length;) {
+      if (b[i] !== 0xFF) return null;
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + len;
+    }
+    return null;
+  };
   const pf = path.join(root, 'data/people-photos.json');
   if (fs.existsSync(pf)) {
     const store = JSON.parse(fs.readFileSync(pf, 'utf8')), ids = new Set(people.map(p => p.id)), hide = new Set(store.hide || []), seenIds = new Set();
@@ -132,6 +143,10 @@ let photoCount = 0;
       assert(!hide.has(x.id), 'people-photos.json: ' + x.id + ' is hidden but still has a photo');
       assert.equal(x.f, 'people/' + x.id + '.jpg', 'people-photos.json: photo path for ' + x.id);
       assert(fs.existsSync(path.join(root, x.f)), 'missing photo file ' + x.f);
+      // 头像裁成正方形（tools/crop-director-photos.py，按脸的位置），圆形头像不会把头裁掉
+      assert([1, 2].includes(x.sq) && x.w === x.h, 'people-photos.json: ' + x.id + ' is not cropped to a square; run python3 tools/crop-director-photos.py');
+      const dim = jpegSize(fs.readFileSync(path.join(root, x.f)));
+      assert(dim && dim[0] === x.w && dim[1] === x.h, 'people-photos.json: ' + x.f + ' is ' + (dim ? dim.join('x') : 'not a JPEG') + ', credits say ' + x.w + 'x' + x.h);
       assert(/public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(x.lic || '').trim()), 'people-photos.json: ' + x.id + ' needs a free licence, got ' + x.lic);
       assert(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.src || ''), 'people-photos.json: ' + x.id + ' needs its Wikimedia Commons file page');
       photoCount++;

@@ -8,6 +8,8 @@
    已经有的头像不重下照片，但署名和授权每次按维基共享资源现在写的重新整理（授权变成不公开的就去掉头像）；--refresh 全部重取。
    data/people-photos.json 的 hide 里列的编号永远不放头像（认错人、照片不合适时手动加）。
 
+   新取的照片还要用 tools/crop-director-photos.py 按脸的位置裁成正方形（两个工作流里紧接着运行），check-people 会核对。
+
    用法：node tools/fetch-director-photos.js [--refresh] [--limit N]
 */
 'use strict';

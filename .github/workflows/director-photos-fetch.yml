@@ -28,6 +28,10 @@ jobs:
         run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
       - name: Fetch photos
         run: node tools/fetch-director-photos.js ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Crop photos to squares around the face
+        run: |
+          python3 -m pip install -q opencv-python-headless==5.1.0.95
+          python3 tools/crop-director-photos.py
       - name: Commit photos to a branch
         run: |
           git add people data/people-photos.json
