@@ -60,7 +60,8 @@ async function commonsMeta(files) {
 
 // 只收公开授权：公有领域、CC0、CC BY、CC BY-SA（维基共享资源本身只收这些，再确认一遍）
 function freeLicense(lic) {
-  return /public domain|^pd\b|^pdm|cc0|^cc by(-sa)? \d|^cc-by/i.test(String(lic || '').trim());
+  const value=String(lic||'').trim();
+  return !/(?:\bNC\b|\bND\b|noncommercial|no derivatives)/i.test(value) && /public domain|^pd\b|^pdm|cc0|^cc[ -]by(?:[ -]sa)?[ -]+\d/i.test(value);
 }
 
 async function download(url, to) {
@@ -92,7 +93,10 @@ async function main() {
   const refresh = arg('--refresh');
   const store = readStore(), hide = new Set(store.hide);
   const have = new Map(store.photos.map(p => [p.id, p]));
-  const { people, targets, byPerson, result } = await A.matchByFilms(+argv('--limit', 0));
+  const reviewedOnly = arg('--reviewed-only');
+  const { people, targets, byPerson, result } = reviewedOnly
+    ? {people:JSON.parse(fs.readFileSync(path.join(ROOT,'data/people.json'),'utf8')).people,targets:[],byPerson:new Map(),result:new Map()}
+    : await A.matchByFilms(+argv('--limit', 0));
   const ids = new Set(people.map(p => p.id));
 
   const byId = new Map(people.map(p => [p.id, p]));

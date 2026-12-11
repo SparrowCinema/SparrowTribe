@@ -31,7 +31,7 @@ jobs:
       - name: Install ImageMagick
         run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
       - name: Fetch photos
-        run: node tools/fetch-director-photos.js ${{ inputs.refresh && '--refresh' || '' }}
+        run: node tools/fetch-director-photos.js --reviewed-only
       - name: Commit photos to a branch
         run: |
           git add people data/people-photos.json
