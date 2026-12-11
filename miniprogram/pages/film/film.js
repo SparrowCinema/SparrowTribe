@@ -7,7 +7,7 @@ const Premiere = require('../../utils/premiere.js');
 const AspectRatio = require('../../utils/aspect-ratio.js');
 const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
-const Moods = require('../../utils/moods.js'); // 口味标签与「片单里相似的片」（shared/moods.js 复制），与网站影片页一致
+const Moods = require('../../utils/moods.js'); // 口味标签与「你可能还会喜欢」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
 const plan = require('../../utils/plan.js');
 const W = require('../../utils/watched.js');
@@ -181,8 +181,9 @@ Page({
   },
   buildRecs() {
     const data = app.globalData.data, idx = U.index(data), f = idx.F[this.id];
-    if (!f || f.ev) { this.setData({ recs: [], sims: [], simMine: '' }); return; }
-    // 片单里相似的片：只在本片所在、未结束的影展片单里按口味标签找，列出的片不再进「看完再看」（同网站 js/film-detail.js similarHTML）
+    if (!f || f.ev) { this.setData({ likes: [], simMine: '' }); return; }
+    // 你可能还会喜欢（原「片单里相似的片」与「看完再看」合并，同网站 js/film-detail.js likeHTML）：
+    // 先列本片所在、未结束的影展片单里口味相同的片（最多 4 部），再用看完再看的规则补上同导演、同单元、类型或趣味评分相近的片，一共最多 6 部；没有口味相同的片时补满 4 部
     const simItems = Moods.similar(f, { films: data.films.filter(Library.catalogueFilm), programmes: data.programmes, live: p => U.progInfo(p, data, idx).status !== 'ended', shows: data.shows, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx) }, 4);
     const simIds = simItems.map(it => it.film.id), watched = W.all();
     const sims = simItems.map(it => ({
@@ -195,14 +196,15 @@ Page({
     const items = Recommend.forFilm(f, {
       films: data.films.filter(x => Library.catalogueFilm(x) && simIds.indexOf(x.id) < 0), shows: data.shows, programmes: data.programmes, watched, want: Want.all(), picked: plan.get(),
       keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id)
-    }, 4);
+    }, Math.max(4, sims.length + 2) - sims.length);
     const recs = items.map(it => ({
       id: it.film.id, cn: it.film.cn, poster: U.thumb(it.film), color: (data.reg[it.film.reg] || {}).c,
       why: it.reasons.slice(0, 2).map(t).join(' · '),
       slot: it.nextShow ? it.nextShow.d + ' ' + it.nextShow.t + (it.fitsPlan ? ' ✓' : '') : '',
       lastChance: it.lastChance, seen: it.seen, wanted: Want.isOn(it.film.id)
     }));
-    this.setData({ recs, sims, simMine: sims.length ? Moods.of(f).map(t).join(' · ') : '' });
+    const likes = sims.concat(recs);
+    this.setData({ likes, simMine: likes.length ? Moods.of(f).map(t).join(' · ') : '' });
   },
   dyToggle() { this.dyOpen = !this.dyOpen; this.buildMine(); },
   buildMine() {

@@ -70,45 +70,39 @@ function ticketCardHTML(t,cn,key,tag){TK[key]=Object.assign({cn},t);const w=t.ti
 function ticketHTML(f){const ts=ticketsOf(f),multi=ts.length>1||(typeof filmProgsOf==="function"&&filmProgsOf(f).length>1);return ts.map((t,i)=>ticketCardHTML(t,f.cn,f.id+"#"+i,multi&&t.p?t.p.name:"")).join("");} // 跨影展影片只剩一张购票码时也标出是哪个影展
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ticket]');if(!b)return;const f=TK[b.dataset.ticket],src=f&&f.ticket;if(!f||!src)return;const w=f.ticketLabel||'购票';document.getElementById('ticket-modal')?.remove();const d=document.createElement('dialog');d.id='ticket-modal';d.className='ticket-modal';d.setAttribute('aria-label',f.cn+w);d.innerHTML=`<header><h2>${esc(f.cn)} · ${w}</h2><button class="ticket-close" aria-label="关闭${w}码">×</button></header><img src="${src}" alt="${esc(f.cn)}${w}码"><p>${esc(f.ticketHint||"微信内可长按图片识别。其他浏览器请先保存图片，再用微信「扫一扫」从相册选择。")}</p><a class="primary-button ticket-save" href="${src}" download="${esc(f.cn)}-${w}码.${src.endsWith(".jpg")?"jpg":"png"}">保存${w}码</a>`;document.body.append(d);d.querySelector('.ticket-close').onclick=()=>d.close();d.onclick=ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close();}};d.addEventListener('close',()=>{d.remove();if(b.isConnected)b.focus({preventScroll:true});});d.showModal();});
 
-/* 片单里相似的片（2026-12-10）：只在本片所在、仍在进行或即将开始的影展片单里，按口味标签找相近的影片（shared/moods.js similar）。
-   标签根据影片简介整理，「怎么匹配的」里写明本片口味与排序方法、仅供参考，做法同内容提示的「提示说明」。
-   这里列出的影片不再出现在下面的「看完再看」里，免得重复。 */
+/* 你可能还会喜欢（2026-12-11，原「片单里相似的片」与「看完再看」合并成一块，网站与小程序同步）：
+   先列本片所在、仍在进行或即将开始的影展片单里口味相同、还能看到的片（shared/moods.js similar，最多 4 部），
+   再用「看完再看」的规则补上同导演、同单元、类型相近或趣味评分相近的片（shared/recommend.js forFilm，跳过已列出的），一共最多 6 部；没有口味相同的片时补满 4 部。
+   口味标签根据影片简介整理，「怎么匹配的」用大白话写明排序方法、仅供参考，做法同内容提示的「提示说明」。 */
 function similarItems(f){
   if(!f||f.ev||typeof SparrowMoods==="undefined"||typeof FILMS==="undefined")return [];
   return SparrowMoods.similar(f,{films:FILMS.filter(SparrowLibrary.catalogueFilm),programmes:PROGRAMMES,live:p=>progStatus(p)!=="ended",shows:SH,isPast,showDate},4);
 }
-function similarHTML(f,items){
-  if(!items.length)return "";
-  const mine=SparrowMoods.of(f).map(t=>tr(t)).join(" · ");
-  return `<section class="fd-sec fd-rec fd-sim" id="fd-sim"><h2 class="fd-st"><span>片单里相似的片</span><small>SIMILAR IN THE LINEUP</small></h2><div class="rec-list">${items.map(it=>{
-    const x=it.film,on=typeof isWant==="function"?isWant(x.id):false,seen=!!(watched[x.id]&&!watched[x.id].del&&watched[x.id].d);
-    const why=tr("同为")+(LANG==="en"?" ":"")+it.moods.map(t=>tr(t)).join(" · ");
-    const slot=it.nextShow?`${it.nextShow.d} ${it.nextShow.t}`:tr("场次待公布");
-    const subParts=[esc(why),`<span class="rec-slot mono">${esc(slot)}</span>`].join(`<span class="rec-sep">·</span>`);
-    const act=seen
-      ? `<span class="rec-seen">${esc(tr("已看"))}</span>`
-      : `<button type="button" class="rec-star${on?" on":""}" data-rec-want="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on?tr("已想看"):tr("想看"))}" title="${esc(on?tr("已想看"):tr("想看"))}">${on?"★":"☆"}</button>`;
-    return `<div class="rec-row"><button type="button" class="rec-go" data-film="${esc(x.id)}"><span class="rec-thumb">${pst(x.id)?pimg(x.id,360,`alt="" loading="lazy"`):`<span class="rec-ph" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}</span><span class="rec-copy"><span class="rec-head"><b class="rec-title">${esc(x.cn)}</b>${it.lastChance?`<em class="rec-last">${esc(tr("最后一场"))}</em>`:""}</span><span class="rec-sub">${subParts}</span></span></button>${act}</div>`;
-  }).join("")}</div><details class="fd-notice-scope"><summary>${esc(tr("怎么匹配的"))}</summary><p>${esc(tr("本片口味："))}${esc(mine)}</p><p>${esc(tr("只从本片所在、仍在进行或即将开始的影展片单里挑，至少有一个口味相同。相同的口味越多越靠前，类型相近、同一单元的再往前排。口味标签根据影片简介整理，仅供参考，不是官方分类。"))}</p></details></section>`;
-}
-function recommendHTML(f,skip){
-  if(!f||f.ev||typeof SparrowRecommend==="undefined"||typeof FILMS==="undefined")return "";
-  const items=SparrowRecommend.forFilm(f,{
+function recommendItems(f,skip,limit){
+  if(!f||f.ev||limit<1||typeof SparrowRecommend==="undefined"||typeof FILMS==="undefined")return [];
+  return SparrowRecommend.forFilm(f,{
     films:FILMS.filter(x=>SparrowLibrary.catalogueFilm(x)&&!(skip&&skip.has(x.id))),shows:SH,programmes:PROGRAMMES,watched,want,picked,keyOf,isPast,showDate,
     overlaps:typeof showsOverlap==="function"?showsOverlap:null,
     tasteGet:typeof TC!=="undefined"&&TC&&typeof TC.get==="function"?id=>TC.get(id):null
-  },4);
-  if(!items.length)return "";
-  return `<section class="fd-sec fd-rec" id="fd-rec"><h2 class="fd-st"><span>看完再看</span><small>NEXT UP</small></h2><div class="rec-list">${items.map(it=>{
-    const x=it.film,on=typeof isWant==="function"?isWant(x.id):it.wanted;
-    const why=it.reasons.slice(0,2).map(tr).join(" · ");
-    const slot=it.nextShow?`${it.nextShow.d} ${it.nextShow.t}`:"";
-    const subParts=[why,slot?`<span class="rec-slot mono">${esc(slot)}${it.fitsPlan?" ✓":""}</span>`:""].filter(Boolean).join(`<span class="rec-sep">·</span>`);
-    const act=it.seen
-      ? `<span class="rec-seen">${esc(tr("已看"))}</span>`
-      : `<button type="button" class="rec-star${on?" on":""}" data-rec-want="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on?tr("已想看"):tr("想看"))}" title="${esc(on?tr("已想看"):tr("想看"))}">${on?"★":"☆"}</button>`;
-    return `<div class="rec-row"><button type="button" class="rec-go" data-film="${esc(x.id)}"><span class="rec-thumb">${pst(x.id)?pimg(x.id,360,`alt="" loading="lazy"`):`<span class="rec-ph" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}</span><span class="rec-copy"><span class="rec-head"><b class="rec-title">${esc(x.cn)}</b>${it.lastChance?`<em class="rec-last">${esc(tr("最后一场"))}</em>`:""}</span>${subParts?`<span class="rec-sub">${subParts}</span>`:""}</span></button>${act}</div>`;
-  }).join("")}</div></section>`;
+  },limit);
+}
+function likeRowHTML(x,why,slot,lastChance,seen){
+  const on=typeof isWant==="function"?isWant(x.id):false;
+  const subParts=[why?esc(why):"",slot?`<span class="rec-slot mono">${esc(slot)}</span>`:""].filter(Boolean).join(`<span class="rec-sep">·</span>`);
+  const act=seen
+    ? `<span class="rec-seen">${esc(tr("已看"))}</span>`
+    : `<button type="button" class="rec-star${on?" on":""}" data-rec-want="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on?tr("已想看"):tr("想看"))}" title="${esc(on?tr("已想看"):tr("想看"))}">${on?"★":"☆"}</button>`;
+  return `<div class="rec-row"><button type="button" class="rec-go" data-film="${esc(x.id)}"><span class="rec-thumb">${pst(x.id)?pimg(x.id,360,`alt="" loading="lazy"`):`<span class="rec-ph" style="background:${REG[x.reg].c}">${esc(x.cn[0])}</span>`}</span><span class="rec-copy"><span class="rec-head"><b class="rec-title">${esc(x.cn)}</b>${lastChance?`<em class="rec-last">${esc(tr("最后一场"))}</em>`:""}</span>${subParts?`<span class="rec-sub">${subParts}</span>`:""}</span></button>${act}</div>`;
+}
+function likeHTML(f,sims){
+  if(!f||f.ev)return "";
+  const recs=recommendItems(f,new Set(sims.map(x=>x.film.id)),Math.max(4,sims.length+2)-sims.length);
+  if(!sims.length&&!recs.length)return "";
+  const rows=sims.map(it=>{const x=it.film,seen=!!(watched[x.id]&&!watched[x.id].del&&watched[x.id].d);
+      return likeRowHTML(x,tr("同为")+(LANG==="en"?" ":"")+it.moods.map(t=>tr(t)).join(" · "),it.nextShow?`${it.nextShow.d} ${it.nextShow.t}`:tr("场次待公布"),it.lastChance,seen);})
+    .concat(recs.map(it=>likeRowHTML(it.film,it.reasons.slice(0,2).map(tr).join(" · "),it.nextShow?`${it.nextShow.d} ${it.nextShow.t}${it.fitsPlan?" ✓":""}`:"",it.lastChance,it.seen)));
+  const mine=SparrowMoods.of(f).map(t=>tr(t)).join(" · ");
+  return `<section class="fd-sec fd-rec fd-sim" id="fd-rec"><h2 class="fd-st"><span>${esc(tr("你可能还会喜欢"))}</span><small>YOU MAY ALSO LIKE</small></h2><div class="rec-list">${rows.join("")}</div><details class="fd-notice-scope"><summary>${esc(tr("怎么匹配的"))}</summary>${mine?`<p>${esc(tr("本片口味："))}${esc(mine)}</p>`:""}<p>${esc(tr("先从本片所在、仍在进行或即将开始的影展片单里，挑口味相同、还能看到的片，相同的口味越多越靠前。再补上同导演、同单元、类型相近或趣味评分相近的片，没看过、还有场次的排在前面。口味标签根据影片简介整理，仅供参考，不是官方分类。"))}</p></details></section>`;
 }
 function detail(id){
   const f=F[id]; if(!f){ notFoundPage("film"); return; }
@@ -165,8 +159,7 @@ function detail(id){
       ${f.honors.length?`<section class="fd-sec" id="fd-hon"><h2 class="fd-st"><span>影展与荣誉</span><small>FESTIVALS & AWARDS</small></h2><ul class="fd-honors">${f.honors.map(honorHTML).join("")}</ul></section>`:""}
       ${!has.dir?"":`<section class="fd-sec" id="fd-dir"><h2 class="fd-st"><span>导演介绍</span><small>DIRECTOR</small></h2><div class="fd-dcard"><div class="fd-dhead"><span class="fd-av">${esc(f.dir[0])}</span><span><b>${esc(f.dir)}</b>${f.dirO&&f.dirO!==f.dir?`<small>${esc(f.dirO)}</small>`:""}${f.dirLife?`<small>${esc(f.dirLife)}</small>`:""}</span></div>${paragraphsHTML(f.bio)}</div></section>`}
       ${!has.ctx?"":`<section class="fd-sec" id="fd-ctx"><h2 class="fd-st"><span>创作背景</span><small>CONTEXT</small></h2><blockquote class="fd-ctx">${paragraphsHTML(f.st)}</blockquote></section>`}
-      ${typeof similarHTML==="function"?similarHTML(f,sims):""}
-      ${typeof recommendHTML==="function"?recommendHTML(f,new Set(sims.map(x=>x.film.id))):""}
+      ${typeof likeHTML==="function"?likeHTML(f,sims):""}
       ${f.ev?"":`<nav class="fd-nav">${navBtn(prev,"上一部")}${navBtn(next,"下一部")}</nav>`}
     </div>
   </div>
