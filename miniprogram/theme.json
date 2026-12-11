@@ -4,7 +4,7 @@
     "navText": "black",
     "pageBg": "#efe6d4",
     "bgText": "dark",
-    "tabColor": "#7a6a55",
+    "tabColor": "#6b5c48",
     "tabSel": "#8e2a22",
     "tabBg": "#f8f2e6",
     "tabBorder": "white"
@@ -15,7 +15,7 @@
     "pageBg": "#17130f",
     "bgText": "light",
     "tabColor": "#a8977f",
-    "tabSel": "#d9634f",
+    "tabSel": "#e0705e",
     "tabBg": "#211b15",
     "tabBorder": "black"
   }

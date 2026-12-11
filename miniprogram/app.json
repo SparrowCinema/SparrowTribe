@@ -5,6 +5,7 @@
     "pages/films/films",
     "pages/my/my",
     "pages/film/film",
+    "pages/person/person",
     "pages/programme/programme",
     "pages/events/events",
     "pages/venues/venues",

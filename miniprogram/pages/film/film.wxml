@@ -46,7 +46,7 @@
       <view class="td" style="background:{{s.tone.bg}};color:{{s.tone.ink}};border-right:calc(2 * var(--r)) solid {{s.tone.line}}"><text class="tm">{{s.mon}}</text><text class="tdd mono">{{s.dd}}</text><text class="tw">{{s.wk}}</text></view>
       <view class="tb">
         <view class="ttime mono"><text class="b">{{s.t}}</text> – {{s.end}}</view>
-        <view class="tvrow"><text class="tv">{{s.venue}}</text><text wx:if="{{s.geo}}" class="tmap" data-v="{{s.vid}}" bindtap="openMap">📍 {{L.t(i,'地图')}}</text></view>
+        <view class="tvrow"><text class="tv">{{s.venue}}</text><view wx:if="{{s.geo}}" class="tmap" data-v="{{s.vid}}" bindtap="openMap"><image class="tmap-ic" src="/images/menu/pin.svg" mode="aspectFit" /><text>{{L.t(i,'地图')}}</text></view></view>
         <text class="thall">{{s.hall}}</text><text wx:if="{{s.sub}}" class="evtag subtag">{{L.t(i,'字幕机')}}</text>
         <view wx:if="{{s.ev || s.noteRest}}" class="muted"><text wx:if="{{s.ev}}" class="evtag">{{L.t(i,'映后活动')}}</text>{{s.noteRest}}</view><view wx:if="{{s.warn}}" class="prewarn {{s.warnLv}}">{{s.warn}}</view><view class="tact">
           <view class="ta {{s.picked?'on':''}}" data-key="{{s.key}}" data-film="{{group.id}}" bindtap="toggle">{{s.picked ? L.t(i,'✓ 已加入排片') : L.t(i,'+ 加入排片')}}</view>
@@ -60,7 +60,7 @@
       <view class="td" style="background:{{item.tone.bg}};color:{{item.tone.ink}};border-right:calc(2 * var(--r)) solid {{item.tone.line}}"><text class="tm">{{item.mon}}</text><text class="tdd mono">{{item.dd}}</text><text class="tw">{{item.wk}}</text></view>
       <view class="tb">
         <view class="ttime mono"><text class="b">{{item.t}}</text> – {{item.end}}</view>
-        <view class="tvrow"><text class="tv">{{item.venue}}</text><text wx:if="{{item.geo}}" class="tmap" data-v="{{item.vid}}" bindtap="openMap">📍 {{L.t(i,'地图')}}</text></view>
+        <view class="tvrow"><text class="tv">{{item.venue}}</text><view wx:if="{{item.geo}}" class="tmap" data-v="{{item.vid}}" bindtap="openMap"><image class="tmap-ic" src="/images/menu/pin.svg" mode="aspectFit" /><text>{{L.t(i,'地图')}}</text></view></view>
         <text class="thall">{{item.hall}}</text><text wx:if="{{item.progTag}}" class="thall">{{item.progTag}}</text><text wx:if="{{item.sub}}" class="evtag subtag">{{L.t(i,'字幕机')}}</text>
         <view wx:if="{{item.ev || item.noteRest}}" class="muted"><text wx:if="{{item.ev}}" class="evtag">{{L.t(i,'映后活动')}}</text>{{item.noteRest}}</view><view wx:if="{{item.warn}}" class="prewarn {{item.warnLv}}">{{item.warn}}</view><view class="tact">
           <view class="ta {{item.picked?'on':''}}" data-key="{{item.key}}" bindtap="toggle">{{item.picked ? L.t(i,'✓ 已加入排片') : L.t(i,'+ 加入排片')}}</view>
@@ -113,7 +113,9 @@
           <text class="ts-row-k">{{i.__en?'Note':'私密笔记'}}</text>
           <text wx:if="{{noteRow.locked}}" class="ts-muted">{{i.__en?'Encrypted · unlock in My → Sync':'云端加密笔记 · 前往「我的 → 同步」输入口令解锁'}}</text>
           <text wx:elif="{{noteRow.text}}" class="nt-preview">{{noteRow.text}}</text>
+          <text wx:elif="{{noteRow.imgTxt}}" class="nt-preview">{{noteRow.imgTxt}}</text>
           <text wx:else class="ts-muted">{{i.__en?'Write a private note (local only by default)':'写一段只留给自己的影评或散场记忆'}}</text>
+          <text wx:if="{{noteRow.text && noteRow.imgTxt}}" class="nt-imgn">{{noteRow.imgTxt}}</text>
           <text wx:if="{{noteRow.badge}}" class="nt-badge">{{noteRow.badge}}</text>
           <text class="ts-go">›</text>
         </view>
@@ -156,12 +158,12 @@
 
     <view class="sec-h">{{L.t(i,'影片信息')}}</view>
     <view class="credits">
-      <view wx:for="{{credits}}" wx:key="k" class="cr"><text class="ck">{{item.k}}</text><text class="cv">{{item.v}}</text></view>
+      <view wx:for="{{credits}}" wx:key="k" class="cr"><text class="ck">{{item.k}}</text><view wx:if="{{item.dirs.length}}" class="cv"><block wx:for="{{item.dirs}}" wx:for-item="d" wx:key="index"><text>{{d.sep}}</text><text wx:if="{{d.id}}" class="dir-link" data-id="{{d.id}}" bindtap="openPerson">{{d.name}}</text><text wx:else>{{d.name}}</text></block></view><text wx:else class="cv">{{item.v}}</text></view>
     </view>
 
     <block wx:if="{{parts.length}}">
       <view class="sec-h">{{L.t(i,splitScreening ? '联映影片' : '收录短片')}}</view>
-      <view wx:for="{{parts}}" wx:key="n" class="part"><text class="pn">{{item.n}}</text><navigator wx:if="{{item.id}}" class="sf-clear" url="/pages/film/film?id={{item.id}}">{{L.t(i,'查看单片详情')}}</navigator><text class="ps">{{item.sub}}</text><text wx:if="{{item.dir}}" class="ps">{{L.t(i,'导演')}}：{{item.dir}}</text><text wx:if="{{item.src}}" class="ps">{{L.t(i,'影片版权')}}：{{item.src}}</text><text wx:if="{{item.aspect}}" class="ps">{{i.__en ? 'Aspect ratio' : '画幅'}}：{{item.aspect}}</text><text wx:if="{{item.syn}}" class="pd">{{item.syn}}</text><text wx:if="{{item.bio}}" class="pd">{{L.t(i,'导演介绍')}}：{{item.bio}}</text><view wx:for="{{item.honors}}" wx:for-item="h" wx:key="a" class="ps">{{h.t}} {{h.yr}} {{h.a}} {{h.b}}</view></view>
+      <view wx:for="{{parts}}" wx:key="n" class="part"><text class="pn">{{item.n}}</text><navigator wx:if="{{item.id}}" class="sf-clear" url="/pages/film/film?id={{item.id}}">{{L.t(i,'查看单片详情')}}</navigator><text class="ps">{{item.sub}}</text><view wx:if="{{item.dir}}" class="ps">{{L.t(i,'导演')}}：<block wx:if="{{item.dirs.length}}"><block wx:for="{{item.dirs}}" wx:for-item="d" wx:key="index"><text>{{d.sep}}</text><text wx:if="{{d.id}}" class="dir-link" data-id="{{d.id}}" bindtap="openPerson">{{d.name}}</text><text wx:else>{{d.name}}</text></block></block><block wx:else>{{item.dir}}</block></view><text wx:if="{{item.src}}" class="ps">{{L.t(i,'影片版权')}}：{{item.src}}</text><text wx:if="{{item.aspect}}" class="ps">{{i.__en ? 'Aspect ratio' : '画幅'}}：{{item.aspect}}</text><text wx:if="{{item.syn}}" class="pd">{{item.syn}}</text><text wx:if="{{item.bio}}" class="pd">{{L.t(i,'导演介绍')}}：{{item.bio}}</text><view wx:for="{{item.honors}}" wx:for-item="h" wx:key="a" class="ps">{{h.t}} {{h.yr}} {{h.a}} {{h.b}}</view></view>
     </block>
     </view>
     <view class="fd-main">
@@ -191,7 +193,7 @@
     <block wx:if="{{f.hasDir}}">
     <view class="st"><text class="stt">{{L.t(i,'导演介绍')}}</text><text class="ste mono">DIRECTOR</text></view>
     <view class="dc card">
-      <view class="dh"><view class="av">{{f.ini}}</view><view><view class="dn">{{f.dir}}</view><view wx:if="{{f.dirO && f.dirO !== f.dir}}" class="ds">{{f.dirO}}</view><view class="ds">{{f.dirLife}}</view></view></view>
+      <view class="dh"><view class="av{{f.dirPh ? ' av-ph' : ''}}">{{f.ini}}<image wx:if="{{f.dirPh}}" class="av-img" src="{{f.dirPh}}" mode="aspectFill" lazy-load binderror="dirPhotoError" /></view><view><view class="dn"><block wx:if="{{f.dirs.length}}"><block wx:for="{{f.dirs}}" wx:for-item="d" wx:key="index"><text>{{d.sep}}</text><text wx:if="{{d.id}}" class="dir-link" data-id="{{d.id}}" bindtap="openPerson">{{d.name}}</text><text wx:else>{{d.name}}</text></block></block><block wx:else>{{f.dir}}</block></view><view wx:if="{{f.dirO && f.dirO !== f.dir}}" class="ds">{{f.dirO}}</view><view class="ds">{{f.dirLife}}</view></view></view>
       <view wx:for="{{f.bio}}" wx:key="index" class="p">{{item}}</view>
     </view>
     </block>
@@ -288,6 +290,11 @@
     <scroll-view scroll-y class="ts-body">
       <text class="nt-tip">{{nt.encrypted?(i.__en?'E2E encrypted with your local passphrase before cloud sync.':'已开启端到端加密：离开本机前由独立口令加密，云端仅存密文。'):(i.__en?'Stored only on this device by default, never uploaded to the cloud.':'默认纯本机保存，绝不上传云端；可在「我的 → 同步」设置口令以端到端加密同步。')}}</text>
       <textarea class="nt-ta" value="{{nt.text}}" maxlength="1000" auto-height adjust-position="{{false}}" show-confirm-bar="{{false}}" bindkeyboardheightchange="ntKbH" bindblur="ntBlur" placeholder="{{i.__en?'Write thoughts, quotes, or memories from the screening…':'记下散场瞬间的感受、台词、同场记忆，仅自己可见…'}}" bindinput="ntInput" />
+      <view class="nt-imgs">
+        <view wx:for="{{nt.imgs}}" wx:key="*this" class="nt-img" data-k="{{index}}" bindtap="ntImgView"><image class="nt-img-i" src="{{item}}" mode="aspectFill" /><view class="nt-img-x" data-k="{{index}}" catchtap="ntImgDel" role="button" aria-label="{{i.__en?'Remove photo':'移除这张图片'}}">×</view></view>
+        <view wx:if="{{nt.imgs.length < ntImgMax}}" class="nt-img nt-img-add" hover-class="hv" bindtap="ntAddImg" role="button" aria-label="{{i.__en?'Add photos':'添加图片'}}"><text class="nt-img-plus">＋</text><text class="nt-img-t">{{i.__en?'Photo':'图片'}}</text></view>
+      </view>
+      <text class="nt-img-tip">{{i.__en?'Up to 6 photos. Photos stay on this phone only: they are never synced or uploaded, and won’t move to a new phone.':'最多 6 张。图片只存在这台手机上，不同步、不上传，换手机不会跟过去。'}}</text>
       <view class="nt-opts">
         <view class="nt-opt"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Print on ticket back':'印在典藏票根背面'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · prints a quiet excerpt on the reverse':'默认关闭 · 开启后票根背面会轻印一句摘录'}}</text></view><switch checked="{{nt.tb}}" color="#8e2a22" bindchange="ntTogTb" /></view>
         <view class="nt-opt nt-opt-sep"><view class="nt-opt-copy"><text class="nt-opt-t">{{i.__en?'Include in yearly recap':'收进年度观影总结'}}</text><text class="nt-opt-s">{{i.__en?'Off by default · optional when generating recap image':'默认关闭 · 生成结算长图时可勾选附带'}}</text></view><switch checked="{{nt.rc}}" color="#8e2a22" bindchange="ntTogRc" /></view>
@@ -307,3 +314,4 @@
     <view class="sel-foot"><text>{{L.t(i,'可多选')}}</text><view class="sel-done" bindtap="sfClose">{{L.t(i,'完成')}}</view></view>
   </view>
 </view>
+<canvas wx:if="{{lfx.on}}" type="2d" id="fx-cv" class="fx-cv" style="left:{{lfx.x}}px;top:{{lfx.y}}px;width:{{lfx.s}}px;height:{{lfx.s}}px"></canvas>

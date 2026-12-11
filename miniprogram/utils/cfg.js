@@ -21,12 +21,11 @@ let T = 'auto';
 try { const v = wx.getStorageSync(TKEY); if (v === 'light' || v === 'dark') T = v; } catch (e) { }
 const sysTheme = () => { try { const b = wx.getAppBaseInfo ? wx.getAppBaseInfo() : wx.getSystemInfoSync(); return b && b.theme === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
 const isDark = () => T === 'dark' || (T === 'auto' && sysTheme() === 'dark');
-const DARK = '--bg:#17130f;--surface:#211b15;--line:#3b3128;--line-soft:#2c241d;--fg:#f1e6d3;--muted:#a8977f;--accent:#d9634f;--teal:#4aa39d;--tier1:#a83a2a;--tier2:#7d5a12;--tier3:#2c6f6a;--ochre:#d9953a;--chip:#2e261e;--float:rgba(33,27,21,.94);--glass:rgba(33,27,21,.7);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shade:rgba(0,0,0,.55);--glass-ink:rgba(58,48,39,.82);--glass-ink-rim:rgba(255,255,255,.14);--glass-thick:rgba(33,27,21,.9);--glass-lens:rgba(255,255,255,.14);--glass-lens-hi:rgba(255,255,255,.22);--glass-lens-lo:rgba(255,255,255,.05);--glass-lens-acc:rgba(217,99,79,.16);--glass-lens-teal:rgba(74,163,157,.18);--bad-bg:#3b1f1b;--bad-fg:#ff8f80;--ic-filter:brightness(0) invert(.88);--ic-bg:transparent;--barS:22%;--barL:26%;--lineL:40%;--inkL:90%;';
+const TOK = require('./tokens.js');
+// 颜色变量来自 shared/tokens.js（tools/build-tokens.js 生成 utils/tokens.js），这里只补玻璃、图标滤镜等小程序独有的暗色值
+const DARK = TOK.DARK + '--tier1:#a83a2a;--tier2:#7d5a12;--tier3:#2c6f6a;--float:rgba(33,27,21,.94);--glass:rgba(33,27,21,.7);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shade:rgba(0,0,0,.55);--glass-ink:rgba(58,48,39,.82);--glass-ink-rim:rgba(255,255,255,.14);--glass-thick:rgba(33,27,21,.9);--glass-lens:rgba(255,255,255,.14);--glass-lens-hi:rgba(255,255,255,.22);--glass-lens-lo:rgba(255,255,255,.05);--glass-lens-acc:rgba(217,99,79,.16);--glass-lens-teal:rgba(74,163,157,.18);--ic-filter:brightness(0) invert(.88);--ic-bg:transparent;--barS:22%;--barL:26%;--lineL:40%;--inkL:90%;';
 // 微信原生的导航栏、底部标签栏、页面底色不吃 CSS，只能用接口按当前外观改；非标签页调用标签栏接口会失败，已吞掉
-const PAL = {
-  light: { front: '#000000', nav: '#f8f2e6', page: '#efe6d4', tab: '#7a6a55', sel: '#8e2a22', border: 'white', bgt: 'dark', ic: '' },
-  dark: { front: '#ffffff', nav: '#211b15', page: '#17130f', tab: '#a8977f', sel: '#d9634f', border: 'black', bgt: 'light', ic: '-d' }
-};
+const PAL = TOK.PAL;
 const chrome = () => {
   const p = PAL[isDark() ? 'dark' : 'light'], nop = { fail() { } };
   try { wx.setNavigationBarColor(Object.assign({ frontColor: p.front, backgroundColor: p.nav }, nop)); } catch (e) { }
@@ -57,4 +56,6 @@ const setTheme = p => {
 // 系统外观变了（只有选「跟随系统」时才有影响）：刷新所有页面并重设原生栏
 try { wx.onThemeChange && wx.onThemeChange(() => { if (T === 'auto') { subs.slice().forEach(fn => fn(view())); chrome(); } }); } catch (e) { }
 const tip = (key, dflt) => { const a = C.tips && C.tips[key]; return Array.isArray(a) && a.length ? a.map(String) : dflt; };
-module.exports = { set, bind, tip, view, setTheme, chrome };
+// Lottie 小动画（utils/fx.js）：部署时 tools/build-lottie.js 把 data/lottie/*.json 放进 data/config.json 的 lottie，换动画不用重新上传
+const fxData = name => { const L = C.lottie; return L && typeof L === 'object' && L[name] && typeof L[name] === 'object' ? L[name] : null; };
+module.exports = { set, bind, tip, view, setTheme, chrome, fxData, isDark };

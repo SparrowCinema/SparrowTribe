@@ -31,6 +31,7 @@ require('./check-autograph-trace.js');
 require('./check-ticket-find.js');
 require('./check-ticket-find-mp.js');
 require('./check-tabbar-mp.js');
+require('./check-tokens.js');
 require('./check-addtip-mp.js');
 require('./check-glass-web.js');
 require('./check-lg-grafts.js');
@@ -60,6 +61,7 @@ require('./check-plan-poster.js');
 require('./check-plan-archive.js');
 require('./check-recommend.js');
 require('./check-moods.js');
+require('./check-people.js'); // 导演人物编号（data/people.json）
 require('./check-handbook.js');
 require('./check-notes-eco.js');
 require('./check-pipeline.js');

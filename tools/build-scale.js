@@ -7,6 +7,11 @@ const SITE = 'https://sparrowcinema.org/', OLD_SITE = 'https://sparrowcinema.git
 const BUNDLED = require('../cloudfunctions/getData/bundled.json');
 const read = p => JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
 const optional = (p, fallback) => {try{return read(p)}catch(e){if(e.code==='ENOENT')return fallback;throw e}};
+// 导演头像（2026-12-12）：把 data/people-photos.json 的照片和署名并进人物表的 ph，小程序导演页照着显示（照片地址写成站内绝对地址）
+function withPhotos(people, photos) {
+  const by = new Map(photos.filter(x => x && x.id && x.f && fs.existsSync(path.join(ROOT, x.f))).map(x => [x.id, x]));
+  return people.map(p => { const x = by.get(p.id); return x ? Object.assign({}, p, { ph: { u: SITE + x.f, by: x.by || '', lic: x.lic || '' } }) : p; });
+}
 function dataset() {
   const cat = read('data/catalog.json'), progs = cat.programmes || [];
   const packs = progs.map(p => p.file ? read(p.file) : null);
@@ -52,7 +57,7 @@ function dataset() {
     return o;
   });
 
-  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en:read('data/i18n/en.json'),config:optional('data/config.json',null),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null)};
+  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en:read('data/i18n/en.json'),config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:withPhotos(optional('data/people.json',{people:[]}).people||[],optional('data/people-photos.json',{photos:[]}).photos||[])};
 }
 function main() {
   const check = process.argv.includes('--check');

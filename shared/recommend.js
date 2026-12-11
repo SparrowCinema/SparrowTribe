@@ -7,9 +7,12 @@
     return String(s || '').split(/[\/、,，&＆]/).map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return x.length >= 2; });
   }
 
-  function dirSet(f) {
+  // 同导演：按名字比；网站和小程序另外传入 ctx.directorIds（人物编号，见 shared/people.js），同一位导演的不同译名也算同导演
+  function dirSet(f, ctx) {
     var out = {};
     splitNames(f && f.dir).concat(splitNames(f && f.coDirector)).forEach(function (n) { out[n] = 1; });
+    var ids = ctx && typeof ctx.directorIds === 'function' ? ctx.directorIds(f) : null;
+    (ids || []).forEach(function (id) { if (id) out['#' + id] = 1; });
     return out;
   }
 
@@ -39,7 +42,7 @@
     var overlaps = ctx.overlaps || null;
 
     // Index sections and programmes for current film
-    var srcDirs = dirSet(film);
+    var srcDirs = dirSet(film, ctx);
     var srcGenres = {};
     (film.genre || []).forEach(function (g) { srcGenres[g] = 1; });
     var srcProgs = {}, srcSecs = {};
@@ -74,7 +77,7 @@
       var reasons = [];
 
       // 1. Same director
-      var cDirs = dirSet(cand);
+      var cDirs = dirSet(cand, ctx);
       var sameDir = Object.keys(srcDirs).some(function (n) { return !!cDirs[n]; });
       if (sameDir) { affinity += 42; reasons.push('同导演'); }
 
