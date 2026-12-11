@@ -44,12 +44,28 @@ async function get(url, tries = 4) {
 function loadFilms() {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
   const seen = new Map();
+  const add = (f, id) => {
+    if (!f || f.ev || !f.dir) return;
+    // Repeated appearances of a short in multiple compilation screenings are one work.
+    const key = imdbOf(f) || (refKey(f) || id);
+    if (!seen.has(key)) seen.set(key, Object.assign({}, f, {id}));
+  };
   for (const p of cat.programmes || []) {
+    if (!p.file) continue;
     const fp = path.join(ROOT, p.file);
     if (!fs.existsSync(fp)) continue;
-    for (const f of JSON.parse(fs.readFileSync(fp, 'utf8')).films || []) if (f && !f.ev && !seen.has(f.id)) seen.set(f.id, f);
+    for (const f of JSON.parse(fs.readFileSync(fp, 'utf8')).films || []) {
+      if (!f || f.ev) continue;
+      if (Array.isArray(f.parts) && f.parts.length) f.parts.forEach((m,i) => add(m, f.id + '/part-' + i));
+      else add(f, f.id);
+    }
   }
   return [...seen.values()];
+}
+const titleKey = s => String(s || '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function refKey(f) {
+  const t = titleKey(f.en || f.cn), d = String(f.dir || '');
+  return t && f.y && d ? t + '|' + f.y + '|' + d : '';
 }
 
 function imdbOf(f) {
@@ -177,10 +193,62 @@ async function matchByFilms(limit) {
       let d = list.find(x => sameName(p, x.en) || sameName(p, x.zh));
       let sole = false;
       if (!d && n === 1 && list.length === 1) { d = list[0]; sole = true; } // 名字写法对不上，但两边都只有这一位导演
-      if (d) { result.set(p.id, Object.assign({ via: 'film', film: f.id, sole }, d)); break; }
+      if (d) {
+        const old = result.get(p.id);
+        if (!old || (old.sole && !sole) || (old.sole === sole && old.qid === d.qid && !old.image && d.image)) result.set(p.id, Object.assign({ via: 'film', film: f.id, sole }, d));
+      }
     }
   }
   return { people, films, byPerson, targets, result };
+}
+
+// Name matching alone is never enough. Confirm a candidate using a directing credit on
+// a work with the same title and release year, or the same IMDb ID, in the existing catalogue.
+async function matchByTitles(targets, byPerson, have, hide) {
+  const candidates = new Map(), failed = [];
+  for (const p of targets) {
+    if (have.has(p.id) || hide.has(p.id) || p.id === 'to-be-revealed') continue;
+    try {
+      const found = await searchPerson(p);
+      if (found && found.qid && found.image && /^Q\d+$/.test(found.qid)) candidates.set(p.id, found);
+    } catch(e) { failed.push(p.id + ': ' + e.message); }
+    await sleep(300);
+  }
+  const out = new Map(), rows = [...candidates];
+  for (let i=0;i<rows.length;i+=20) {
+    const group = rows.slice(i,i+20), ids = [...new Set(group.map(([,c])=>c.qid))];
+    const q = `SELECT ?dir ?imdb ?label ?date WHERE {
+      VALUES ?dir { ${ids.map(id=>'wd:'+id).join(' ')} }
+      ?film wdt:P57 ?dir.
+      OPTIONAL { ?film wdt:P345 ?imdb. }
+      OPTIONAL { ?film wdt:P577 ?date. }
+      { ?film rdfs:label ?label. } UNION { ?film wdt:P1476 ?label. }
+      FILTER(LANG(?label) IN ("en","zh","zh-hans","zh-hant","ja","ko") || LANG(?label)="")
+    }`;
+    try {
+      const j = await get(WD_SPARQL+'?format=json&query='+encodeURIComponent(q));
+      const byQ = new Map();
+      for (const b of j.results.bindings) {
+        const id=b.dir.value.split('/').pop();
+        const a=byQ.get(id)||[]; a.push({imdb:b.imdb&&b.imdb.value, title:b.label&&b.label.value, year:b.date&&b.date.value.slice(0,4)}); byQ.set(id,a);
+      }
+      for (const [id,c] of group) {
+        const hits=byQ.get(c.qid)||[];
+        const film=(byPerson.get(id)||[]).find(({f})=>hits.some(h=>corroborates(f,h)));
+        if(film)out.set(id,Object.assign({},c,{via:'title',film:film.f.id,sole:false}));
+      }
+    } catch(e){failed.push('title query: '+e.message);}
+    await sleep(1000);
+  }
+  console.log('严格片名/年份交叉核对新增 '+out.size+' 位；查询失败 '+failed.length+' 次');
+  failed.forEach(x=>console.log('  '+x));
+  return out;
+}
+function corroborates(f,h) {
+  if (imdbOf(f) && h.imdb === imdbOf(f)) return true;
+  const key=titleKey(h.title), year=String(f.y||'');
+  return key.length>=3 && /^\d{4}$/.test(year) && year===h.year &&
+    [f.cn,f.en,f.orig,f.originalTitle].map(titleKey).includes(key);
 }
 
 async function main() {
@@ -235,4 +303,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { main, matchByFilms, sameName, looseName, licenseGroup, imdbOf, get, sleep, UA };
+module.exports = { main, matchByFilms, sameName, looseName, licenseGroup, imdbOf, get, sleep, UA, matchByTitles, corroborates };

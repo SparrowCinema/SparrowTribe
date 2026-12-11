@@ -1,6 +1,6 @@
 {
-  "note": "导演深度个人介绍与履历（按人物编号索引，网站 js/people.js 与小程序 pages/person 优先读取；未收录时回退到影片 bio）。",
-  "bios": {
+  "note": "导演人物档案的独立编审资料；以人物固定编号为键，中英双语。sources 仅供资料核对，不在个人页显示。",
+  "profiles": {
     "a-da": {
       "life": "1934–1987",
       "zh": "阿达（原名徐景达，1934–1987）生于江苏昆山，毕业于北京电影学院动画专业，是上海美术电影制片厂“中国动画学派”极具现代意识与幽默才华的核心导演、美术设计师与漫画家。\n\n他曾参与《大闹天宫》《小蝌蚪找妈妈》等经典美术设计，1979年与王树忱、严定宪联合执导宽银幕动画长片《哪吒闹海》，以悲壮唯美的民族画风载入影史；1980年自编自导短片《三个和尚》凭借无对白默片喜剧构思斩获第32届柏林国际电影节银熊奖与首届金鸡奖最佳美术片；此后推出《蝴蝶泉》《三十六个字》《超级肥皂》与《新装的门铃》等实验佳作，晚年参与创办深圳翡翠动画公司，是中国动画走向现代与国际的重要先驱。"
@@ -10,26 +10,50 @@
       "zh": "亚伦·霍瓦斯（Aaron Horvath，1980–）生于美国加利福尼亚州，动画导演、编剧与制片人，长期与迈克尔·杰勒尼克（Michael Jelenic）搭档创作。二人早年凭借人气动画剧集《少年泰坦出击》及院线动画长片《少年泰坦出击电影版》以高密度元喜剧与流行文化戏仿闻名。\n\n2023年，两人与照明娱乐及任天堂合作执导《超级马力欧兄弟大电影》，以忠实还原游戏美学与明快节奏席卷全球票房，成为影史最具商业影响力的游戏改编动画之一；2026年再度携手执导续作《超级马力欧银河大电影》。"
     },
     "abbas-kiarostami": {
-      "life": "1940–2016",
-      "zh": "阿巴斯·基亚罗斯塔米（Abbas Kiarostami，1940–2016）生于伊朗德黑兰，毕业于德黑兰大学美术学院，早年从事平面设计与插画创作，1969年参与创办伊朗儿童与青少年智力发展中心（Kanoon）电影部，由此开启其横跨近半个世纪的导演生涯。\n\n他以“村庄三部曲”（《何处是我朋友的家》《生生长流》《橄榄树下的情人》）和《特写》确立了在虚构与纪录之间游走的诗意现实主义美学，擅长通过车内长镜头、非职业演员与留白叙事，将日常行旅升华为关于生命与死亡的哲学沉思。1997年凭《樱桃的滋味》荣膺第50届戛纳国际电影节金棕榈奖，1999年《随风而逝》获威尼斯评委会大奖，晚年亦赴海外创作《合法副本》《如沐爱河》等作，是伊朗新电影最具世界影响力的艺术大师。"
+      "zh": "阿巴斯·基亚罗斯塔米（1940–2016）出生于德黑兰，早年学习美术并从事平面设计、片头设计和广告工作。1969年参与建立伊朗儿童与青少年智力发展中心（Kanun）的电影部门，短片《面包与小巷》（1970）及后来的儿童题材作品逐步形成了他对真实与虚构边界的关注。\n\n《何处是我朋友的家》（1987）以日常行动探讨责任，《特写》（1990）以真实人物再演事件，把纪录片与剧情片之间的界线变成影片主题。《樱桃的滋味》（1997）获戛纳金棕榈，《随风而逝》（1999）获威尼斯评审团大奖。其后《合法副本》等跨国作品继续探索观看、身份和真实性。非职业演员、开放的结局、道路与汽车空间以及画外叙事，是进入其电影世界的重要线索。",
+      "en": "Abbas Kiarostami (1940–2016) began in visual art, graphic design and advertising in Tehran. In 1969 he helped establish the film department of Kanun, the institute for children and young adults. The Bread and Alley (1970) and his later childhood films explored the porous boundary between fiction and everyday reality.\n\nWhere Is the Friend’s House? (1987) asks ethical questions through a simple task; Close-Up (1990) uses real people reenacting events. Taste of Cherry won the 1997 Palme d’Or and The Wind Will Carry Us the 1999 Venice Grand Jury Prize. Later works such as Certified Copy continued his investigation of identity and authenticity. Non-professional actors, roads, cars and off-screen space are keys to his cinema.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/abbas-kiarostami/",
+        "https://cdn.festival-cannes.com/media/uploads/2023/03/75754.pdf"
+      ],
+      "checked": "2026-12-12",
+      "life": "1940–2016"
     },
     "abinash-bikram-shah": {
       "zh": "阿比纳什·比克拉姆·夏（Abinash Bikram Shah）是尼泊尔最具国际声望的新生代编剧、导演与制片人。他作为编剧参与的《黑母鸡》（The Black Hen）在威尼斯影评人周斩获大奖，编剧作品《香巴拉》（Shambhala）更成为首部入围柏林国际电影节主竞赛单元的尼泊尔长片。\n\n2022年，他自编自导的短片《摇篮曲》（Lori）荣获第75届戛纳国际电影节短片竞赛单元评审团特别提及奖；2026年推出跨国合拍剧情长片首作《雾中的大象》，进一步将尼泊尔当代社会与诗意影像带向世界影展舞台。"
     },
     "agnes-varda": {
-      "life": "1928–2019",
-      "zh": "阿涅斯·瓦尔达（Agnès Varda，1928–2019）生于比利时伊克塞尔，成长于法国，早年攻读艺术史并担任剧场摄影师。1955年独立自资完成长片首作《短角情事》，以敏锐的文学结构与实景拍摄手法被视为法国新浪潮的先声，后被誉为“新浪潮祖母”。\n\n她的创作横跨剧情片、纪录片与视觉装置艺术，始终在私密记忆、女性经验与社会观察之间自由穿行。代表作包括《五点到七点的克莱欧》《幸福》《天涯沦落女》（1985年威尼斯金狮奖）、致敬丈夫雅克·德米的《南特杰克》，以及开启数字手持影像实验的《拾穗者与我》《阿涅斯的海滩》与与街头艺术家JR联合执导的《脸庞，村庄》。2015年获戛纳荣誉金棕榈，2017年获奥斯卡终身成就荣誉奖。"
+      "zh": "阿涅斯·瓦尔达早年学习艺术史等学科并从事摄影，她的电影首作《短岬村》在法国新浪潮兴起前便尝试结合虚构叙事与地方观察。《五至七时的克莱奥》《幸福》《天涯沦落女》等剧情片不断探索女性主体、观看与自由，也不回避劳动、阶级和社会边缘人的生存。\n\n进入晚期，她从《拾穗者》到《阿涅斯的海滩》把个人记忆、日常遗物与新媒介变成纪录片的材料；2017年与艺术家JR合作《脸庞，村庄》，通过村落中的巨幅人物肖像继续探索人与空间的关系。瓦尔达的镜头总带着对偶然相遇的好奇，她的电影也是摄影、纪录片、私人散文和装置艺术之间持续的对话。",
+      "en": "Agnès Varda came to cinema from photography and an interest in art history. La Pointe Courte anticipated the French New Wave by joining fictional narrative to observation of a fishing community. Cléo from 5 to 7, Le Bonheur and Vagabond explored women’s agency, looking, freedom and social exclusion.\n\nThe Gleaners and I and The Beaches of Agnès used daily objects, new media and personal memory as documentary material. In Faces Places (2017), made with artist JR, monumental portraits reconnected people with their surroundings. Her work moves between photography, essay, fiction, documentary and installation, animated by curiosity about chance encounters.",
+      "sources": [
+        "https://www.criterion.com/current/posts/6276-the-restless-life-and-oeuvre-of-agnes-varda",
+        "https://www.criterion.com/boxsets/3432-the-complete-films-of-agnes-vardas"
+      ],
+      "checked": "2026-12-12",
+      "life": "1928–2019"
     },
     "ajijiya": {
       "zh": "阿吉吉亚（Ajijiya）是西安电影制片厂青年导演与编剧，扎根西北影像创作传统，关注当代语境下个体的迁徙、故土记忆与生命韧性。2026年自编自导剧情长片《迁途》，以质朴凝练的叙事笔触记录人物在远行与归返之间的内心波澜。"
     },
     "aki-kaurismaki": {
-      "life": "1957–",
-      "zh": "阿基·考里斯马基（Aki Kaurismäki，1957–）生于芬兰奥里马蒂拉，曾从事邮差、洗碗工与影评人等工作，1981年与兄长米卡·考里斯马基创立制片公司，1983年以改编自陀思妥耶夫斯基的《罪与罚》迈出长片首作步伐。\n\n他深受罗伯特·布列松、小津安二郎与巴斯特·基顿影响，以“无产阶级三部曲”（《天堂孤影》《阿里尔号》《火柴厂女工》）、“芬兰三部曲”（《浮云世事》《没有过去的男人》《薄暮之光》）及《列宁格勒牛仔征美记》《勒阿弗尔》《希望的另一面》《枯叶》构建出极具辨识度的冷面幽默与复古胶片美学。2002年《没有过去的男人》获戛纳评委会大奖，2017年《希望的另一面》获柏林最佳导演银熊奖，2023年《枯叶》获戛纳评审团奖，始终以节制而炽热的目光守望边缘劳动者的尊严。"
+      "zh": "阿基·考里斯马基是芬兰导演、编剧和剪辑师。他以极简表演、静态构图和冷面幽默塑造底层生活的微型寓言：《天堂孤影》《升空号》《火柴厂女工》组成工人阶级三部曲，其人物往往困于劳动、贫穷与孤独，却仍在微不足道的互助中保有尊严。\n\n《没有过去的男人》（2002）获戛纳评审团大奖，《勒阿弗尔》（2011）继续探讨移民、社区与团结，《枯叶》（2023）获戛纳评审团奖，被视为工人阶级三部曲的第四章。考里斯马基的色彩、音乐和近乎凝固的对白，把社会批判融入朴素的人情，而并不把人物简化为受难的象征。",
+      "en": "Finnish filmmaker Aki Kaurismäki writes, directs and edits films shaped by deadpan performance, spare composition and solidarity among working-class outsiders. Shadows in Paradise, Ariel and The Match Factory Girl form his working-class trilogy; their modest gestures of kindness matter as much as their economic hardships.\n\nThe Man Without a Past (2002) won the Cannes Grand Prix. Le Havre (2011) extended his interest in migration and community, while Fallen Leaves (2023), a fourth chapter to the trilogy, won the Cannes Jury Prize. His distinctive colours, music and laconic dialogue turn social observation into quietly humane comedy.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/aki-kaurismaki/",
+        "https://www.festival-cannes.com/en/f/kuolleet-lehdet/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1957–"
     },
     "albert-serra": {
-      "life": "1975–",
-      "zh": "阿尔伯特·塞拉（Albert Serra，1975–）生于西班牙加泰罗尼亚巴尼奥莱斯，曾研习文学理论与比较文学，2003年成立制片公司Andergraun Films，以拒绝传统剧作工业化的激进作者姿态活跃于欧洲当代艺术电影与美术馆影像领域。\n\n他早期以非职业演员与数字长镜头重塑经典文学与历史人物，《骑士的荣誉》《鸟的歌唱》与《我的死亡纪事》（2013年洛迦诺金豹奖）展现出幽微、缓慢而充满荒诞张力的历史质感；此后《路易十四的死亡纪事》获让·维果奖，《自由》获戛纳“一种关注”评审团特别奖，《太平洋幽灵》入围戛纳主竞赛并获法国电影手册年度十佳榜首，2024年纪录片《孤寂午后》摘得圣塞巴斯蒂安国际电影节金贝壳奖。"
+      "zh": "阿尔伯特·塞拉1975年出生于西班牙巴尼奥莱斯，学习过哲学与文学，创作横跨电影、剧场与影像艺术。《骑士的荣誉》以家乡非职业演员重新想象堂吉诃德，2006年进入戛纳导演双周；《鸟的歌唱》以极简叙事重构圣经故事。《我生命的故事》以卡萨诺瓦为灵感，2013年获洛迦诺金豹奖。\n\n此后他把历史与权力变成身体、空间和时间的实验：《路易十四的死亡》（2016）把帝王的末日压缩为病榻边的持续观察，《自由》（2019）获戛纳一种关注评审团特别奖，《岛屿上的煎熬》（2022）进入戛纳主竞赛。观看塞拉的关键并非追寻戏剧事件，而是体察仪式、重复、等待和画外世界如何让权力与欲望逐渐显形。",
+      "en": "Born in Banyoles in 1975, Catalan filmmaker and artist Albert Serra studied philosophy and literature before working across theatre and moving images. Honor of the Knights, a radically pared-down Don Quixote adaptation with local non-professionals, reached Directors’ Fortnight in 2006. Story of My Death, inspired by Casanova, won Locarno’s Golden Leopard in 2013.\n\nThe Death of Louis XIV (2016) confines sovereignty to a dying body. Liberté won the 2019 Un Certain Regard Special Jury Prize, and Pacifiction competed at Cannes in 2022. His films invite attention to rituals, repetition, off-screen space and duration rather than conventional dramatic payoff.",
+      "sources": [
+        "https://cdn-media.festival-cannes.com/film_film/0002/16/3dc48f091873ed7e8db0292fc1d82b76371695e1.pdf",
+        "https://www.festival-cannes.com/en/p/albert-serra/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1975–"
     },
     "alberto-vazquez": {
       "life": "1980–",
@@ -46,6 +70,16 @@
       "life": "1961–",
       "zh": "阿方索·卡隆（Alfonso Cuarón，1961–）生于墨西哥城，毕业于墨西哥国立自治大学电影研究与制作中心，与吉尔莫·德尔·托罗、亚历杭德罗·冈萨雷斯·伊纳里图并称“墨西哥电影三杰”。1991年凭喜剧长片首作《爱在歇斯底里时》开启导演生涯。\n\n他以惊人的长镜头调度、极富生命力的空间层次与横跨魔幻商业与私人记忆的导演才华闻名全球：代表作包括《你妈妈也一样》（威尼斯最佳剧本）、《哈利·波特与阿兹卡班的囚徒》《人类之子》《地心引力》（2014年奥斯卡最佳导演与最佳剪辑）以及自编自导自摄的黑白半自传史诗《罗马》（2018年威尼斯金狮奖、奥斯卡最佳导演、最佳摄影与最佳外语片）。"
     },
+    "alice-rohrwacher": {
+      "zh": "阿莉切·罗尔瓦赫是意大利电影导演与编剧，曾在都灵学习文学、哲学。她以纪录片和剧情片之间的观察方式建立独特的作者语言，长片首作《天体》（2011）进入戛纳导演双周，通过少女眼睛观察宗教、家庭与成长；《奇迹》（2014）以偏远农场中的家庭生活获得戛纳评审团大奖。\n\n《幸福的拉扎罗》（2018）把乡村劳动与现代经济现实交织成当代寓言，获戛纳最佳编剧奖；《奇美拉》（2023）则从盗墓故事探讨历史遗存、土地与欲望。她常把自然主义表演、胶片质感、童话和民间记忆结合，在现实社会环境中保留梦幻和神话的余地。2025年她担任戛纳金摄影机奖评审团主席，显示其对新电影创作者的关注。",
+      "en": "Alice Rohrwacher studied literature and philosophy in Turin. Her cinema bridges observational documentary and fiction: Heavenly Body (2011), selected for Directors’ Fortnight, follows a young girl’s encounter with religious and family life. The Wonders (2014), set around a rural family, won the Cannes Grand Prix.\n\nHappy as Lazzaro (2018) links rural labour and modern economic exploitation in a fable, winning Cannes Best Screenplay; La Chimera (2023) considers heritage, land and desire through tomb-robbing. Naturalistic performances, film texture and folkloric echoes coexist in her cinema. She chaired the Cannes Caméra d’Or jury in 2025.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/alice-rohrwacher/",
+        "https://www.festival-cannes.com/en/2019/interview-with-alice-rohrwacher-member-of-the-feature-films-jury/",
+        "https://cinemadedemain.festival-cannes.com/en/2025/alice-rohrwacher-president-of-the-camera-d-or-jury/"
+      ],
+      "checked": "2026-12-12"
+    },
     "allen-fong": {
       "life": "1947–",
       "zh": "方育平（Allen Fong，1947–）生于香港，曾赴美国乔治亚大学及南加州大学修读电影，1970年代中期回港加入香港电台电视部，执导《狮子山下》等写实单元剧，是香港电影新浪潮中极具写实精神与形式探索意识的代表导演。\n\n1981年执导长片首作《父子情》即荣获首届香港电影金像奖最佳影片与最佳导演；1983年《半边人》与1986年《美国心》进一步打破虚构与纪录的边界，起用非职业演员并将拍摄过程本身纳入叙事，两度再夺金像奖最佳导演，形成在香港影坛独树一帜的“生活流”作者美学。"
@@ -54,8 +88,14 @@
       "zh": "阿纳斯塔西娅·库齐娜（Anastasia Kuzina）是俄罗斯青年女导演，早年在圣彼得堡研习非虚构影像，后毕业于全俄国立电影学院（VGIK）导演系，兼具纪录片式的写实观察与细腻的心理刻画功底。\n\n此前执导的《让我们拥抱》《尤什卡》等短片为她积累了扎实的叙事经验；2026年推出首部剧情长片《创口》，继续深入人物隐秘的情感裂痕与现实处境。"
     },
     "andrei-tarkovsky": {
-      "life": "1932–1986",
-      "zh": "安德烈·塔可夫斯基（Andrei Tarkovsky，1932–1986）生于苏联扎夫拉日耶，诗人阿尔谢尼·塔可夫斯基之子，毕业于苏联国立电影学院（VGIK）米哈伊尔·罗姆导演班。1962年凭长片首作《伊万的童年》一举夺得威尼斯国际电影节金狮奖。\n\n他毕生仅留下七部长片——《伊万的童年》《安德烈·卢布廖夫》《飞向太空》《镜子》《潜行者》《乡愁》与《牺牲》——并著有电影理论经典《雕刻时光》。他以饱含精神性与时间密度的长镜头，以及水、火、风、梦境与废墟的诗意调度，确立了世界艺术电影的崇高标杆。1980年代客居欧洲期间在意大利与瑞典完成《乡愁》与《牺牲》，后者获1986年戛纳评委会大奖；同年末他因病辞世于巴黎，成为影响几代世界导演的精神坐标。"
+      "zh": "安德烈·塔可夫斯基是苏联电影史上最重要的作者导演之一，一生完成七部长片：《伊万的童年》《安德烈·卢布廖夫》《飞向太空》《镜子》《潜行者》《乡愁》《牺牲》。从战争儿童的经验、历史中的宗教艺术家，到科幻中的记忆与信仰，他不断寻找电影独有的时间组织方式。\n\n他在创作中不把长镜头仅仅当作风格装饰，而使持续的时间、缓慢变化的景物、梦境与现实的不确定边界共同成为叙事。《镜子》的私人记忆与国家历史、《潜行者》的愿望和信念，以及晚期作品关于流亡与精神救赎的主题，体现出一种拒绝简单答案的电影哲学。其影响跨越不同国家和世代的电影创作者。",
+      "en": "Andrei Tarkovsky made seven features: Ivan’s Childhood, Andrei Rublev, Solaris, Mirror, Stalker, Nostalgia and The Sacrifice. Across wartime childhood, historical art and speculative fiction, he explored how cinema could give physical form to time, memory and belief.\n\nLong takes are not mere ornament in Tarkovsky: duration, changing landscapes, dreams and uncertain thresholds between memory and reality shape narrative itself. Mirror entwines private and national history; Stalker tests desire and faith; the later films turn towards exile and spiritual responsibility. His influence extends across generations and national cinemas.",
+      "sources": [
+        "https://www.bfi.org.uk/sight-and-sound/features/tarkovsky-legacy",
+        "https://www.bfi.org.uk/features/where-begin-with-andrei-tarkovsky"
+      ],
+      "checked": "2026-12-12",
+      "life": "1932–1986"
     },
     "ang-lee": {
       "life": "1954–",
@@ -76,8 +116,13 @@
       "zh": "安东尼·马拉斯（Anthony Maras）生于澳大利亚阿德莱德，拥有电影与法律双学位，擅长以高度紧绷的实时调度与冷峻纪实质感处理重大历史危机与人道困境。\n\n早期短片《皇宫》（The Palace）屡获国际短片奖；2018年执导长片首作《孟买酒店》聚焦2008年孟买泰姬陵酒店恐袭事件，在多伦多国际电影节首映并斩获澳大利亚电影电视艺术学院奖最佳剪辑及多项提名；2026年推出二战历史剧情新作《诺曼底72小时》，与剧作家大卫·黑格联合编剧并亲自操刀剪辑。"
     },
     "anthony-russo": {
-      "life": "1970–",
-      "zh": "安东尼·罗素（Anthony Russo，1970–）生于美国俄亥俄州克利夫兰，与弟弟乔·罗素组成“罗素兄弟”导演及制片搭档。兄弟二人早年以独立喜剧《欢迎来到科林伍德》起步，随后转战美剧领域，凭借《发展受阻》赢得黄金时段艾美奖喜剧类最佳导演，并深度参与《废柴联盟》的风格化剧集创作。\n\n2014年起加入漫威电影宇宙，先后执导《美国队长2》《美国队长3》《复仇者联盟3：无限战争》与《复仇者联盟4：终局之战》，以冷峻紧凑的动作调度与多线群像叙事将商业超英片推向全球票房巅峰。此后创立制片公司AGBO，监制了奥斯卡最佳影片《瞬息全宇宙》，并再度回归执导《复仇者联盟5》。"
+      "zh": "安东尼·罗素与弟弟乔·罗素共同成长于美国克利夫兰，从1990年代独立制作逐步进入商业影视工业。《欢迎来到科林伍德》（2002）延续群体喜剧经验，随后在《发展受阻》《废柴联盟》等电视喜剧中积累多人表演、快速剪辑及复杂叙事的经验。\n\n两兄弟从《美国队长2：冬日战士》进入漫威电影体系，继续执导《美国队长3：内战》《复仇者联盟3：无限战争》《复仇者联盟4：终局之战》。安东尼的创作履历应放在这种从独立电影、剧集到大型系列电影的长期导演合作中理解：群像调度、角色冲突与多条叙事的协调构成其共同方法。",
+      "en": "Anthony Russo grew up in Cleveland with his younger brother Joe, progressing from independent films to ensemble comedy in network television. Welcome to Collinwood, Arrested Development and Community developed their collaborative approach to quick comic timing, large casts and interwoven storylines.\n\nTheir Marvel films run from Captain America: The Winter Soldier through Civil War, Avengers: Infinity War and Avengers: Endgame. Anthony’s career spans independent cinema, television and large franchise filmmaking, with ensemble staging and coordination of multiple character arcs central to the partnership.",
+      "sources": [
+        "https://www.dga.org/craft/dgaq/issues/1902-spring-2019/dga-interview-joe-russo-anthony-russo"
+      ],
+      "checked": "2026-12-12",
+      "life": "1970–"
     },
     "apichatpong-weerasethakul": {
       "life": "1970–",
@@ -103,6 +148,15 @@
     "banker-white": {
       "zh": "班克·怀特（Banker White）是美国纪录片导演、视觉艺术家与制片人，长期与安娜·费奇（Anna Fitch）合作创作，亦创立国际社会纪实项目WeOwnTV。他参与执导的《塞拉利昂的难民全明星》《玛丽安的天才》《幸存者》屡获圣丹斯、翠贝卡与艾美奖肯定；2026年与费奇再度联手推出新作《我盖了一座小屋想你》。"
     },
+    "barbara-kopple": {
+      "zh": "芭芭拉·科普尔是美国纪录片导演，其长片导演生涯以《工会之城》（1976，Harlan County, U.S.A.）闻名。影片深入肯塔基州矿工罢工现场，从劳动者与家属的生活和行动观察劳资冲突，不将工会抗争仅仅处理为抽象的政治争议。该片获得奥斯卡最佳纪录长片。\n\n《美国梦》（1990）继续关注劳工、企业与社区之间紧张的利益关系，并再次获得奥斯卡最佳纪录长片。她擅长长期跟拍、保留现场声音和不同立场的交流，使个人的情绪、社会制度和集体行动在纪录影像中互相联系。",
+      "en": "Barbara Kopple became a major American documentarian with Harlan County, U.S.A. (1976), which documented a Kentucky miners’ strike through workers, families and direct observation of the conflict. It received the Academy Award for Documentary Feature.\n\nAmerican Dream (1990) returned to tensions between labour, management and community life and won her a second documentary Oscar. Through sustained observation, location sound and competing perspectives, Kopple links personal experience to institutions and collective action.",
+      "sources": [
+        "https://www.oscars.org/film-archive/collections/barbara-kopple",
+        "https://press.oscars.org/news/academy-motion-picture-arts-and-sciences-announces-new-acquisitions-academy-collection-now"
+      ],
+      "checked": "2026-12-12"
+    },
     "bassam-tariq": {
       "life": "1987–",
       "zh": "巴萨姆·塔里克（Bassam Tariq，1987–）生于巴基斯坦卡拉奇，成长于美国得克萨斯州休斯敦，是活跃于当代美国独立影坛的巴基斯坦裔导演、编剧与制片人，创作横跨纪录片与剧情长片。\n\n早期联合执导的纪录片《这些鸟儿在行走》（2013）与短片《糖城幽灵》（2019年圣丹斯短片评审团奖）以敏锐的人文共情关注穆斯林与南亚离散群体；2020年与里兹·阿迈德共同编剧并执导剧情长片首作《莫卧儿毛克利》，荣获第70届柏林国际电影节全景单元费比西影评人奖。"
@@ -112,8 +166,14 @@
       "zh": "纳塔吾·彭皮里亚（Nattawut \"Baz\" Poonpiriya，1981–）生于泰国，毕业于诗纳卡宁威洛大学戏剧导演专业，曾赴纽约普拉特学院进修平面设计，早年活跃于广告与MV导演领域。2012年凭惊悚长片首作《倒计时》代表泰国角逐奥斯卡最佳外语片。\n\n2017年执导的校园作弊惊悚片《天才枪手》以凌厉剪辑与类型悬疑张力风靡亚洲并横扫泰国电影金天鹅奖十二项大奖；2021年由王家卫监制的公路剧情片《一杯上路》获圣丹斯电影节世界剧情片评审团特别奖。2026年参与联合执导泰国多段式新作《心犬相随》。"
     },
     "bela-tarr": {
-      "life": "1955–2026",
-      "zh": "贝拉·塔尔（Béla Tarr，1955–2026）生于匈牙利佩奇，16岁即开始拍摄业余短片，后就读于布达佩斯戏剧与电影学院。早期作品《家庭巢穴》《局外人》《预制人生》带有鲜明的社会写实与手持纪录风格。\n\n自1988年《诅咒》与作家拉斯洛·克拉斯纳霍尔卡伊开启长期合作后，他与剪辑师兼联合导演阿格妮丝·赫拉尼茨基、作曲家米哈伊·维格共同铸就了冷峻壮阔的黑白长镜头美学。长达七个半小时的《撒旦探戈》与《鲸鱼马戏团》《来自伦敦的男人》成为现代电影史的丰碑；2011年《都灵之马》斩获柏林国际电影节评审团大奖银熊奖与费比西国际影评人奖，此后他宣布息影，并在萨拉热窝创办film.factory电影学院培育新一代作者导演。"
+      "zh": "贝拉·塔尔是匈牙利重要的作者导演，以极具时间感的电影语言闻名。早期创作多关注社会现实与家庭、居住和经济困境，之后与作家拉斯洛·克拉斯诺霍尔卡伊长期合作，以《诅咒》《撒旦探戈》《鲸鱼马戏团》等影片构筑黑白、长镜头和边缘群像结合的电影世界。\n\n七小时以上的《撒旦探戈》（1994）通过重复、视角变换与流动的长镜头呈现一个共同体的崩解。《都灵之马》（2011）则在日常行为的重复中把电影推向更极端的时间经验，塔尔将其视为自己的最后一部长片。观看他的作品，可以关注摄影机如何改变我们对劳动、等待、天气和人类处境的感知，而不是只寻找情节的推进。",
+      "en": "Hungarian auteur Béla Tarr moved from socially grounded early films towards a distinctive black-and-white cinema built around duration. His long collaboration with writer László Krasznahorkai produced works including Damnation, Sátántangó and Werckmeister Harmonies.\n\nThe seven-hour-plus Sátántangó (1994) uses repeated events, shifting perspectives and extended camera movements to depict a community in collapse. The Turin Horse (2011), which Tarr described as his closing film, takes daily repetition to an extreme. His films make work, waiting, weather and the human condition palpable through time itself.",
+      "sources": [
+        "https://www.bfi.org.uk/interviews/bela-tarr-satantango-werckmeister-harmonies",
+        "https://www.bfi.org.uk/sight-and-sound/interviews/this-definitely-closing-movie-because-i-collected-everything-bela-tarr-his-final-film-turin-horse"
+      ],
+      "checked": "2026-12-12",
+      "life": "1955–2026"
     },
     "ben-wheatley": {
       "life": "1972–",
@@ -128,12 +188,24 @@
       "zh": "毕列塔·巴索里（Blerta Basholli，1983–）生于科索沃普里什蒂纳，后赴纽约大学帝势艺术学院攻读电影制作硕士，是巴尔干地区近年来最具国际突破力的女性作者导演与编剧。\n\n2021年她凭根据真实故事改编的长片首作《蜂箱》（又译《红椒酱的滋味》）在圣丹斯国际电影节世界剧情片竞赛单元史无前例地包揽评审团大奖、最佳导演与观众奖三项最高荣誉，并代表科索沃入围奥斯卡最佳国际影片短名单；2026年推出新作《余烬青春》。"
     },
     "bob-persichetti": {
-      "life": "1973–",
-      "zh": "鲍勃·佩尔西凯蒂（Bob Persichetti，1973–）生于美国加利福尼亚州圣地亚哥，动画导演、编剧与资深故事板艺术家。早年曾任职于迪士尼与梦工厂动画，深度参与《大力士》《花木兰》《怪物史瑞克2》《穿靴子的猫》及《小王子》等影片的故事开发。\n\n2018年与彼得·拉姆齐、罗德尼·罗斯曼联合执导《蜘蛛侠：平行宇宙》，开创融合漫画网点、手绘笔触与抽帧美学的动画新纪元，斩获第91届奥斯卡金像奖最佳动画长片奖；此后继续深度参与该系列创作，并联合执导三部曲终章《蜘蛛侠：超越宇宙》。"
+      "zh": "鲍勃·佩尔西凯蒂从动画故事开发与制作进入电影导演领域，长期参与索尼动画《蜘蛛侠：蜘蛛宇宙》系列的创作。2018年他与彼得·拉姆齐、罗德尼·罗斯曼共同执导《蜘蛛侠：平行宇宙》，该片获奥斯卡最佳动画长片，他也凭电影导演工作获得安妮奖。\n\n随后他担任《蜘蛛侠：纵横宇宙》（2023）的执行制片人，并与贾斯汀·K·汤普森合作执导系列后续《蜘蛛侠：超越宇宙》。他的工作横跨故事构建、声音与视觉节奏以及大型动画团队的协作，将漫画的分格、色彩和人物主观经验转化为电影叙事语言。",
+      "en": "Bob Persichetti worked in animated storytelling before joining the team behind Sony’s Spider-Verse films. He co-directed Spider-Man: Into the Spider-Verse (2018) with Peter Ramsey and Rodney Rothman; the film won the animated feature Oscar, and his directing work earned an Annie Award.\n\nHe served as an executive producer on Across the Spider-Verse (2023) and was announced as co-director of Beyond the Spider-Verse with Justin K. Thompson. His career connects story construction, audiovisual rhythm and the collaborative production of animation that translates comic-book form into cinematic storytelling.",
+      "sources": [
+        "https://www.sonypicturesanimation.com/our-team/filmmakers/bob-persichetti",
+        "https://www.imageworks.com/our-craft/feature-animation/movies/spider-man-spider-verse"
+      ],
+      "checked": "2026-12-12",
+      "life": "1973–"
     },
     "bong-joon-ho": {
-      "life": "1969–",
-      "zh": "奉俊昊（Bong Joon-ho，1969–）生于韩国大邱，毕业于延世大学社会学系与韩国电影艺术学院（KAFA）。2000年以黑色喜剧长片首作《绑架门口狗》步入影坛，2003年凭《杀人回忆》将类型悬疑与韩国当代社会创伤紧密熔铸，一举确立大师级叙事掌控力。\n\n他擅长在惊悚、科幻、荒诞喜剧与家庭伦理之间自由切换，精准刺中阶级固化与制度荒谬：《汉江怪物》刷新韩国影史票房纪录，《母亲》《雪国列车》《玉子》持续拓展本土与国际合拍版图。2019年《寄生虫》先夺第72届戛纳国际电影节金棕榈奖，继而在第92届奥斯卡横扫最佳影片、最佳导演、最佳原创剧本与最佳国际影片四项大奖，成为首位赢得奥斯卡最佳影片的非英语电影导演。"
+      "zh": "奉俊昊1969年生于韩国大邱，曾学习社会学并接受电影创作训练。《绑架门口狗》（2000）开启其长片生涯，《杀人回忆》（2003）从连环案件延伸到威权时代的制度困境；《汉江怪物》（2006）把家庭求生与怪兽类型结合，《母亲》（2009）则把悬疑叙事转向亲情与道德的灰区。\n\n《雪国列车》（2013）和《玉子》（2017）将阶级、生态与资本的矛盾放进跨国类型片形式。《寄生虫》（2019）获戛纳金棕榈奖并成为首部获奥斯卡最佳影片的非英语电影。奉俊昊常以喜剧、惊悚与悲剧间突变的节奏，以及楼梯、通道、门窗等空间结构，把抽象社会关系转化为观众可以亲身体察的电影经验。",
+      "en": "Born in Daegu in 1969, Bong Joon-ho studied sociology before training in filmmaking. His debut Barking Dogs Never Bite (2000) was followed by Memories of Murder, The Host and Mother, which transformed crime, monster and mystery conventions into examinations of Korean institutions and family bonds.\n\nSnowpiercer and Okja brought class, ecology and corporate power into international genre cinema. Parasite (2019) won the Palme d’Or and became the first non-English-language film to win the Academy Award for Best Picture. Tonal shifts and meticulously organised spaces let social inequalities emerge through suspense, humour and physical movement.",
+      "sources": [
+        "https://cdn-media.festival-cannes.com/film_film/0002/54/b39cba1a6b84f896148436843dcaea423ff51442.pdf",
+        "https://www.festival-cannes.com/en/p/joon-ho-bong-2/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1969–"
     },
     "brecht-debackere": {
       "zh": "布雷希特·德巴克尔（Brecht Debackere）是比利时视觉艺术家、实验影像创作者与纪录片导演，长期致力于动态影像档案研究与前卫电影史整理。\n\n2016年执导纪录片《Exprmntl》，系统回望比利时克诺克-勒祖特传奇实验电影节的历史遗产，在鹿特丹国际电影节等重要影展收获高度评价；2026年推出聚焦法国电影散文大师的档案纪录长片《克里斯·马克：未来式乡愁》，以迷影般的考据与视觉拼贴向电影记忆致敬。"
@@ -143,8 +215,14 @@
       "zh": "布鲁诺·杜蒙（Bruno Dumont，1958–）生于法国北部巴约勒，早年攻读并教授哲学，直至近四十岁方投身电影创作。1997年长片首作《人之子》获戛纳金摄影机特别提及，1999年《人性》与2006年《弗朗德勒》两度斩获戛纳国际电影节评委会大奖。\n\n他长期在家乡法国北部取景并大量起用非职业演员，早期以冷峻凝视肉身、暴力与神性的“超自然写实主义”闻名；自2014年迷你剧《小孩子》与《玛·鲁特》《圣女贞德》《法兰西》《帝国》（2024年柏林评审团奖银熊奖）起，他将荒诞滑稽戏与科幻、政治讽刺熔为一炉，展现出极具挑衅性的后期作者蜕变。"
     },
     "buster-keaton": {
-      "life": "1895–1966",
-      "zh": "巴斯特·基顿（Buster Keaton，1895–1966）生于美国堪萨斯州皮奎，出身杂耍演艺世家，自幼随父母登台磨练出惊人的肢体控制与特技身手。1917年涉足银幕，1920年代在独立制片期间自导自演了一系列短片与长片杰作，与查理·卓别林、哈罗德·劳埃德并称美国默片喜剧三大师。\n\n因在银幕上无论身处何种险境都保持镇定冷峻的面容，他被誉为“冷面笑匠”。《福尔摩斯二世》《航海家》《七次机会》《将军号》（与克莱德·布鲁克曼联合执导）与《摄影师》将精妙的机械特技、几何构图与元电影想象融为一体，深刻影响了后世动作片与作者喜剧。1960年获奥斯卡终身成就荣誉奖。"
+      "zh": "巴斯特·基顿（1895–1966）从小在杂耍剧团演出，1917年进入罗斯科·阿巴克尔的电影团队学习银幕喜剧的创作方式。1920年代是其独立创作的黄金时期，他在一系列短片和长片中同时承担表演、导演及创意工作，以沉静的面孔与精确的动作节奏塑造喜剧人物。\n\n《福尔摩斯二世》（1924）让放映员走入银幕，直接把剪辑、特技和电影空间变成笑料；《航海家》《将军号》《小比尔号汽船》则通过人与机器、建筑及自然力量的对抗拓展肢体喜剧。进入有声片时代后，他的自主创作受到限制，晚年仍作为演员和喜剧顾问活跃；默片修复和回顾展重新确立了他的电影史地位。",
+      "en": "Buster Keaton (1895–1966) grew up performing vaudeville and learned screen comedy in Roscoe Arbuckle’s film company from 1917. During the 1920s he oversaw and starred in a remarkably productive body of independent shorts and features, using a composed screen persona and precisely timed physical action.\n\nSherlock Jr. (1924) makes editing and the space of cinema into comic material; The Navigator, The General and Steamboat Bill, Jr. stage ingenious struggles between people, machines and architecture. After his creative independence narrowed in the sound era, Keaton continued as a performer and comedy consultant. Restorations and retrospectives consolidated his status in film history.",
+      "sources": [
+        "https://academic.oup.com/reference/62339/reference-article-abstract/554189588",
+        "https://www.bfi.org.uk/film/4f7add12-c2af-5c5c-bb49-1647ce3240df/sherlock-jr"
+      ],
+      "checked": "2026-12-12",
+      "life": "1895–1966"
     },
     "cao-jinling": {
       "zh": "曹金玲生于内蒙古呼伦贝尔，毕业于北京电影学院，集导演、编剧与监制于一身，创作兼具开阔的地域诗意与女性细腻情感。\n\n早期执导纪录片《兴安岭上》展现对故土生态的深情；2020年自编自导剧情长片首作《莫尔道嘎》以大兴安岭伐木工人的命运史诗入围开罗国际电影节主竞赛并获多项摄影与艺术肯定；此后亦执导《温暖的抱抱》等合作项目，2026年推出首次完整记录澳门格兰披治大赛车台前幕后的纪录长片《澳门大赛车》。"
@@ -198,8 +276,14 @@
       "zh": "克里斯托弗·史密斯（Christopher Smith，1970–）生于英国布里斯托尔，毕业于布里斯托尔大学电影系，以结构精巧、极具心理压迫感的悬疑惊悚与恐怖类型片闻名影坛。\n\n2004年执导长片首作《地铁惊魂》步入影坛，2006年凭黑色恐怖喜剧《断头气》建立类型口碑；2009年自编自导的《恐怖游轮》凭借严丝合缝的无限循环时间结构与关于悔恨的悲剧内核，成为全球影迷反复解读的烧脑悬疑经典；此后亦执导《黑死病》《绕道》《圣洁》等风格鲜明之作。"
     },
     "clyde-bruckman": {
-      "life": "1894–1955",
-      "zh": "克莱德·布鲁克曼（Clyde Bruckman，1894–1955）生于美国加利福尼亚州圣贝纳迪诺，早年任报社体育记者，1919年进入好莱坞担任默片字幕撰稿人，很快成长为默片黄金时代最具才华的喜剧编剧与导演之一。\n\n他先后与巴斯特·基顿、哈罗德·劳埃德、劳莱与哈台及三傻（The Three Stooges）等顶级喜剧人合作，参与编剧了《待客之道》《福尔摩斯二世》《航海家》《七次机会》等经典，并与基顿联合执导影史名作《将军号》（1926），亦独立执导过哈罗德·劳埃德主演的《欢迎危险》《脚踏实地》等长片，对美国古典视觉喜剧的叙事结构贡献卓著。"
+      "zh": "克莱德·布鲁克曼是美国默片与早期有声电影时期的编剧、导演，以参与构建银幕动作喜剧而进入电影史。《将军号》（1926）由他与巴斯特·基顿联合执导，两人也参与剧本创作。布鲁克曼的独立履历并不局限于这部经典：美国电影学会目录还记录他在《Welcome Danger》（1929）、《Feet First》（1930）、《Movie Crazy》（1932）等喜剧中的导演工作。\n\n他也为《摄影师》（1928）等影片提供故事素材。其职业轨迹跨越默片到有声片的工业转换，体现了早期好莱坞喜剧中编剧、导演和表演之间紧密协作的生产方式。",
+      "en": "Clyde Bruckman worked as a writer and director in American silent and early sound comedy. He co-directed and co-wrote The General (1926) with Buster Keaton. The American Film Institute catalogue also documents directing work on Welcome Danger (1929), Feet First (1930) and Movie Crazy (1932), among other comedies.\n\nHis writing credits include story work on The Cameraman (1928). His career across the transition from silent to sound filmmaking illustrates the close interdependence of comic writing, direction and performance in early Hollywood.",
+      "sources": [
+        "https://catalog.afi.com/Catalog/PersonDetails/33429",
+        "https://www.festival-cannes.com/en/f/the-general-3/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1894–1955"
     },
     "cristian-mungiu": {
       "life": "1968–",
@@ -217,12 +301,22 @@
       "zh": "达伦·阿伦诺夫斯基（Darren Aronofsky，1969–）生于美国纽约布鲁克林，毕业于哈佛大学社会人类学与电影专业及美国电影学院（AFI）。1998年以超低成本黑白科幻惊悚长片首作《圆周率》赢得圣丹斯电影节最佳导演奖。\n\n他的作品以凌厉的蒙太奇、高密度主观声画与近乎偏执的身体/精神执念著称：《梦之安魂曲》成为世纪之交最具冲击力的成瘾悲剧；《摔角王》摘得2008年威尼斯国际电影节金狮奖；《黑天鹅》入围奥斯卡最佳导演并助娜塔莉·波特曼封后；此后接连推出《诺亚方舟》《母亲！》《鲸》等风格鲜明之作，始终游走于独立作者气度与主流明星体系之间。"
     },
     "dean-deblois": {
-      "life": "1970–",
-      "zh": "迪恩·德布洛斯（Dean DeBlois，1970–）生于加拿大魁北克艾尔默，毕业于谢里丹学院动画专业。早年在迪士尼担任《花木兰》故事主管，2002年与克里斯·桑德斯联合编导《星际宝贝》，以温暖手绘水彩风格与“欧哈纳”家庭主题深受全球观众喜爱。\n\n加入梦工厂动画后，他主导编导了《驯龙高手》动画三部曲（2010、2014、2019），三部作品均入围奥斯卡最佳动画长片，《驯龙高手2》获金球奖最佳动画片与安妮奖最佳动画；其后又亲自执导真人版《驯龙高手》系列，将维京少年与飞龙的成长史诗延展至真人银幕。"
+      "zh": "迪恩·德布洛斯是加拿大导演、编剧和动画电影创作者，早年从事动画故事开发，与克里斯·桑德斯共同执导《星际宝贝》（2002）及《驯龙高手》（2010）。此后他担任《驯龙高手》续集的导演与编剧，将少年与飞龙的友谊逐步拓展为有关成长、领导责任和告别的系列叙事。\n\n德布洛斯的履历并不限于动画，他曾执导音乐纪录片《Heima》，关注真实影像中的音乐、景观与共同体。动画故事结构与真人影像经验的结合，使他尤其擅长以飞行、空间与音乐构筑情感性的视觉段落。",
+      "en": "Canadian writer-director Dean DeBlois worked in animation story development and co-directed Lilo & Stitch (2002) and How to Train Your Dragon (2010) with Chris Sanders. He subsequently wrote and directed sequels, extending the story of a boy and dragon towards growing up, leadership and letting go.\n\nHis directing career also encompasses live-action work, including the music documentary Heima. The interplay of animation storytelling and live-action observation informs his emotionally expressive treatment of flight, space and music.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/dean-deblois/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1970–"
     },
     "denis-villeneuve": {
-      "life": "1967–",
-      "zh": "丹尼斯·维伦纽瓦（Denis Villeneuve，1967–）生于加拿大魁北克，毕业于魁北克大学蒙特利尔分校电影系。早期在法语加拿大影坛凭《8月32日》《迷情漩涡》与《理工学院》崭露头角，2010年《焦土之城》入围奥斯卡最佳外语片，为他叩开国际影坛大门。\n\n进军好莱坞后，他以沉郁凝重的氛围营造、宏大极简的建筑空间感与人本哲思成为当代最具作者气质的大片导演：《囚徒》《边境杀手》展现凌厉类型功力；《降临》获奥斯卡最佳导演提名；《银翼杀手2049》将赛博朋克美学推向新高度；随后以《沙丘》系列三部曲（2021、2024、2026）重塑当代科幻史诗银幕奇观，多次荣获奥斯卡最佳影片提名。"
+      "zh": "丹尼斯·维伦纽瓦从加拿大电影局的创作实践进入影坛，长片首作《8月32日》（1998）入选戛纳一种关注。短片《下一层》（2008）和《理工学院》（2009）表明他早期便关注暴力与制度的关系。《焦土之城》（2010）获奥斯卡最佳外语片提名，《边境杀手》（2015）入围戛纳主竞赛。\n\n他随后从写实悬疑走向大型科幻：《降临》（2016）通过语言与时间探索人类沟通，《银翼杀手2049》（2017）通过建筑、光影与身份主题重新想象未来，《沙丘》系列则把生态、宗教和政治权力放入宏大的宇宙叙事。其作品尤其值得注意的是画幅与尺度、声响和沉默的交替，以及以缓慢积累取代即时揭示的叙事方式。",
+      "en": "Denis Villeneuve began filmmaking at Canada’s National Film Board. August 32nd on Earth (1998) screened in Un Certain Regard; Next Floor and Polytechnique continued his exploration of institutional violence. Incendies received an Oscar nomination for foreign-language film, and Sicario competed at Cannes in 2015.\n\nArrival, Blade Runner 2049 and the Dune films carried his method into large-scale science fiction, foregrounding language, identity, ecology and power. His use of architectural scale, sound and silence, and carefully delayed revelations connects his intimate dramas to his spectacles.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/denis-villeneuve/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1967–"
     },
     "dong-zijian": {
       "life": "1993–",
@@ -246,8 +340,14 @@
       "zh": "潘之然（Elfie Pan）生于台湾台北，毕业于世新大学电影相关专业，创作涵盖剧情短片与独立纪录片，擅长以贴近日常的女性视角呈现当代人际关系中的隐微情绪。\n\n此前执导的短片《请与你自己歌唱》入选台湾国际女性影展；2026年完成个人首部纪录长片《我的意思是》，进一步深化其私密而诚恳的纪实创作脉络。"
     },
     "elizabeth-chai-vasarhelyi": {
-      "life": "1979–",
-      "zh": "伊丽莎白·柴·瓦沙瑞莉（Elizabeth Chai Vasarhelyi，1979–）生于美国纽约，毕业于普林斯顿大学比较文学系，华裔与匈牙利裔纪录片导演、剧情片导演及制片人。早年凭《尤苏·恩多尔：我将带回我的家》与《托巴》等非洲题材纪录片建立口碑。\n\n自2015年《梅鲁峰》起，她与丈夫、极限摄影师金国威（Jimmy Chin）成为享誉国际的纪录片双人导演组合：2018年联合执导的《徒手攀岩》斩获第91届奥斯卡最佳纪录长片奖与英国电影学院奖；此后推出《泰国洞穴救援》《重返太空》及传记剧情片《奈德》，2026年再以《珠穆朗玛：云中彼岸》回望高海拔探险史诗。"
+      "zh": "伊丽莎白·柴·瓦沙瑞莉毕业于普林斯顿大学比较文学专业，创作从国际纪录片与社会议题逐步延伸到冒险、人物与体育。她执导的《A Normal Life》在2003年翠贝卡获得纪录片奖，随后完成关于音乐家及文化认同的《Youssou N’Dour: I Bring What I Love》，以及《Incorruptible》等纪录作品。\n\n与金国威合作执导的《攀登梅鲁峰》获圣丹斯观众奖，《徒手攀岩》获2019年奥斯卡最佳纪录长片，《泰国洞穴救援》继续展现她对极限环境中人、技术和伦理选择的关注。她也进入剧情长片领域，联合执导《奈德》，把个人目标、团队关系和身体经验融入纪实感的人物叙事。",
+      "en": "Elizabeth Chai Vasarhelyi studied comparative literature at Princeton. Her documentary career includes A Normal Life, recognised at Tribeca in 2003; Youssou N’Dour: I Bring What I Love; and Incorruptible, exploring people and cultural or political change.\n\nWith Jimmy Chin, she directed Meru, a Sundance audience-award winner, Free Solo, which won the 2019 documentary-feature Oscar, and The Rescue. She also co-directed the narrative feature Nyad. Her films connect physical ambition, relationships, technology and ethical choices within intense environments.",
+      "sources": [
+        "https://www.aarome.org/people/residents/chai-vasarhelyi",
+        "https://www.detpress.com/natgeo/bios/chai-vasarhelyi/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1979–"
     },
     "elvis-lu-a-liang": {
       "life": "1977–",
@@ -265,8 +365,14 @@
       "zh": "曾志伟（Eric Tsang，1953–）生于香港，早年为职业足球员，1970年代经刘家良引荐以龙虎武师步入香港影坛，很快成长为集演员、导演、编剧与监制于一身的香港电影全才。1979年执导长片首作《踢馆》，1980年代初加入新艺城“七人小组”，执导的《最佳拍档》（1982）创下香港开埠票房奇迹，随后又执导《最佳拍档大显神通》《五福星》系列多部卖座喜剧。\n\n作为演员，他凭《双城故事》《甜蜜蜜》《一念无明》多次赢得香港电影金像奖与金马奖肯定；作为监制与演艺人协会会长，他也扶持了《无间道》等众多港片经典。"
     },
     "ethan-coen": {
-      "life": "1957–",
-      "zh": "伊桑·科恩（Ethan Coen，1957–）生于美国明尼苏达州圣路易斯帕克，毕业于普林斯顿大学哲学系。自1984年长片首作《血迷宫》起，他与兄长乔尔·科恩组成影史最具辨识度的“科恩兄弟”创作组合，长期共同包办编剧、导演、制片与剪辑（常以笔名罗德里克·杰恩斯署名）。\n\n兄弟二人将黑色电影、西部片、神经喜剧与宿命论荒诞熔为一炉，创作了《巴顿·芬克》（戛纳金棕榈）、《冰血暴》（奥斯卡最佳原创剧本）、《谋杀绿脚趾》《缺席的人》《老无所依》（奥斯卡最佳影片、最佳导演、最佳改编剧本）、《严肃的男人》《醉乡民谣》（戛纳评委会大奖）等传世佳作。2020年代起亦与妻子特里西娅·库克合作执导《出走俏娇娃》等独立喜剧。"
+      "zh": "伊桑·科恩是美国编剧、导演与制片人。他与哥哥乔尔从《血迷宫》（1984）开始长期合作，直至《师奶杀手》（2004）以前，伊桑主要以制片人署名，乔尔以导演署名，但共同创作并不能简单地按片头职业分工割裂。此后两人正式共同署名导演。\n\n从《抚养亚利桑纳》《巴顿·芬克》《冰血暴》到《老无所依》《醉乡民谣》，科恩兄弟反复借美国各地的语言、民间文化与类型片惯例探讨偶然、欲望和责任。《巴顿·芬克》获1991年戛纳金棕榈奖，《老无所依》获奥斯卡最佳影片等多项奖，《醉乡民谣》获2013年戛纳评审团大奖。伊桑的个人履历应区分他的编剧、制片和联合执导贡献。",
+      "en": "Ethan Coen is an American writer, director and producer. His collaboration with elder brother Joel began with Blood Simple in 1984. Ethan was conventionally credited as producer and Joel as director until The Ladykillers in 2004, although they made their films together; subsequent joint films shared directing credit.\n\nFrom Raising Arizona, Barton Fink and Fargo to No Country for Old Men and Inside Llewyn Davis, they explored chance, desire and responsibility through American regional speech and genre conventions. Barton Fink won the 1991 Palme d’Or, No Country for Old Men won Best Picture and other Academy Awards, and Inside Llewyn Davis took the 2013 Cannes Grand Prix. His career includes writing, production and co-direction.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/ethan-coen/",
+        "https://www.festival-cannes.com/en/2013/awards-66th-festival-de-cannes-awards/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1957–"
     },
     "faraz-shariat": {
       "life": "1994–",
@@ -292,7 +398,13 @@
       "zh": "弗兰克·德拉邦特（Frank Darabont，1959–）生于法国蒙贝利亚尔难民营，父母为匈牙利移民，幼年赴美定居。早年以编剧起步，1983年改编斯蒂芬·金短篇执导短片《房间里的女人》，由此开启与斯蒂芬·金长达数十年的黄金缘分。\n\n1994年自编自导的院线长片首作《肖申克的救赎》虽最初票房平平，却凭借深沉动人的希望寓言与精妙叙事赢得七项奥斯卡提名并长居全球影迷口碑之巅；此后又执导《绿里奇迹》（获奥斯卡最佳影片与最佳改编剧本提名）、《电影人生》与《迷雾》，并主创开发了现象级美剧《行尸走肉》。"
     },
     "fu-jin": {
-      "zh": "傅进是中国纪录片导演，长期关注当代中国地域文化变迁与普通人的生存韧性。2026年与贺蕾联合执导纪录片《慢慢到达》，镜头深入海南潭门渔村、万宁日月湾冲浪社区等四处海岸线，平实记录渔民转产、青年逐浪与海岛居民在时代浪潮中缓慢而坚定寻找出路的生命图景，作品亮相2026年海南岛国际电影节。"
+      "zh": "傅进是长期从事海南影视制作、纪录片策划与导演工作的创作者，曾任职于珠江电影制片厂相关广告机构及海南广电系统。海南大学国际传播与艺术学院的业界导师资料列有其参与策划、执导的热带雨林、地方文化和公路旅行纪录片，包括《中国海南 雨林秘境》《万物生长》和《开着房车环岛游》。\n\n《慢慢到达》是其海南环岛旅游公路纪录片创作的一部分，2026年海南岛国际电影节特别展映版本由傅进、贺蕾联合执导，关注潭门渔民面对资源变化寻求新生活方式的过程。其履历显示出地方影像制作、自然环境与社区生活的长期关联。",
+      "en": "Fu Jin has worked in Hainan film and television production, documentary planning and directing, with experience at production and broadcasting organisations in southern China. His industry-mentor profile at Hainan University lists documentary work on tropical rainforests, regional culture and road travel.\n\nSlow Road to Hainan, presented in the special screening section of HIIFF in 2026 and co-directed with He Lei, observes fishing communities in Tanmen as they seek new livelihoods amid changes in marine resources. His work connects regional image-making with the environment and local communities.",
+      "sources": [
+        "https://gjcbyys.hainanu.edu.cn/info/1486/2072.htm",
+        "https://www.hiiff.net/films/284/"
+      ],
+      "checked": "2026-12-12"
     },
     "fukada-koji": {
       "life": "1980–",
@@ -360,7 +472,13 @@
       "zh": "原田舞叶（Harada Maha，1962–）生于日本东京都小平市，毕业于关西学院大学文学部及早稻田大学第二文学部美术史专业，曾任森美术馆筹备组成员及纽约现代艺术博物馆（MoMA）客座策展人。\n\n2005年步入文坛后成为日本极具人气的艺术题材畅销小说家，凭借《画布下的恋人》（山本周五郎奖）、《暗幕的格尔尼卡》《常夏》《黑衣新娘》等作品广受读者喜爱，多部小说改编为影视剧；2026年亲自将小说《无用之人》搬上银幕，完成电影导演首作。"
     },
     "he-lei": {
-      "zh": "贺蕾是中国纪录片导演，擅长以沉静贴近的田野观察记录地域生活与个体命运。2026年与傅进联合执导纪录片《慢慢到达》，历时走访海南多处海岸村镇，凝视千年渔港潭门与新兴冲浪胜地田新村里世代岛民与外来青年交织的日常，展现海岛变迁中的生活智慧，影片入选2026年海南岛国际电影节展映。"
+      "zh": "贺蕾是纪录片《慢慢到达》（2026）的联合导演，海南岛国际电影节正式片目注明其与傅进共同执导，该片在特别展映单元举行亚洲首映。作品围绕海南潭门的渔业社区，在资源逐渐稀缺的背景下观察世代以捕鱼为生的居民如何寻找新的生活方式。\n\n目前能够与这部作品明确关联的公开个人履历有限，尚未确认其其他作品、教育经历或获奖记录，暂不将同名电影人的资料并入。",
+      "en": "He Lei is credited as co-director of Slow Road to Hainan (2026) with Fu Jin in the official Hainan Island International Film Festival programme. The film, an Asian premiere in the special screening section, follows a fishing community in Tanmen confronting declining resources and searching for alternative livelihoods.\n\nFurther personal credits, educational details and awards have not been reliably linked to this filmmaker; records of people with the same name are not attributed to this director.",
+      "sources": [
+        "https://www.hiiff.net/films/284/",
+        "https://www.hiiff.net/en/films/284/"
+      ],
+      "checked": "2026-12-12"
     },
     "herman-yau": {
       "life": "1961–",
@@ -397,8 +515,14 @@
       "zh": "池田晓（Ikeda Akira，1974–）生于日本东京，毕业于东京造形大学美术系，擅长以冷面荒诞的构图、近乎寓言式的定格喜剧节奏与超现实黑色幽默，描摹现代社会中被异化的小人物。\n\n2013年凭长片《向着山的方向》（山守クリップ工場の辺り）荣获第43届鹿特丹国际电影节最高荣誉金虎奖，一鸣惊人；此后执导《蓝色时刻的尽头》《奇异的人》等独立佳作，2026年携台日合拍新作《我亲爱的怪孩子》再度展现其古怪温柔的作者世界观。"
     },
     "imamura-shohei": {
-      "life": "1926–2006",
-      "zh": "今村昌平（Imamura Shohei，1926–2006）生于日本东京，毕业于早稻田大学文学部，1951年进入松竹大船摄影所，曾任小津安二郎助理导演，但很快以反叛古典雅致美学的姿态转投日活，1958年执导长片首作《被盗的欲情》，成为日本新浪潮最具野性与人类学视野的代表人物。\n\n他自诩凝视日本社会“下半身”的泥土与本能，在《猪与军舰》《日本昆虫记》《赤色杀意》《神之深欲》《我要复仇》《黑雨》等片中，以生猛犀利的黑色幽默与纪录片式田野质感，剖析战后底层民众顽强的生命力与历史伤痕。他曾凭《楢山节考》（1983）与《鳗鱼》（1997）两度荣膺戛纳国际电影节金棕榈奖，也是日本电影学校（现日本电影大学）创办人。"
+      "zh": "今村昌平是日本新浪潮的重要导演。1950年代进入电影制片体系，1960年代以《猪与军舰》《日本昆虫记》《赤色杀意》确立鲜明的作者风格。他从普通人尤其是社会边缘女性的身体、劳动和求生经验出发，以近乎人类学的观察拆解战后日本的等级、道德与现代化神话。\n\n《人类学入门》把欲望与生存置于讽刺的社会图景之中，《楢山节考》（1983）与《鳗鱼》（1997）先后获戛纳金棕榈奖。他的电影不同于精致的家庭伦理剧，常以粗粝而充满生命力的影像、荒诞幽默和不回避矛盾的叙事，让观众看见所谓文明秩序之下难以驯服的人性。",
+      "en": "Shōhei Imamura emerged as a defining figure of the Japanese New Wave through Pigs and Battleships, The Insect Woman and Intentions of Murder. Rather than idealising modern Japan, he examined survival, desire, class and social hierarchy through ordinary people, especially resilient women at the margins.\n\nThe Pornographers continued his anthropological satire. The Ballad of Narayama (1983) and The Eel (1997) each won the Cannes Palme d’Or. His earthy imagery and unruly humour expose contradictions beneath respectable social institutions.",
+      "sources": [
+        "https://www.criterion.com/boxsets/613-pigs-pimps-prostitutes-3-films-by-shohei-imamura",
+        "https://www.festival-cannes.com/en/p/shohei-imamura/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1926–2006"
     },
     "ingmar-bergman": {
       "life": "1918–2007",
@@ -444,13 +568,33 @@
     "jiang-wenjie": {
       "zh": "姜雯洁（Jiang Wenjie）曾先后在北京与香港修读电影与传播，深耕华语纪录片制作、摄影与剪辑领域。她曾深度参与文念中执导的许鞍华个人纪录片《好好拍电影》（2020）的制片、摄影与剪辑工作，积累了扎实的贴身纪实功底。\n\n2026年，她完成独立执导的首部纪录长片《快要到达家了》，以沉静细腻的镜头注视当代流动与归属议题，开启个人纪录片作者生涯。"
     },
+    "jimmy-chin": {
+      "zh": "金国威是华裔美国登山运动员、摄影师与纪录片导演。长期参与登山与探险摄影，为国家地理等媒体记录从极地到高山的活动；2011年他与队友完成印度梅鲁中央峰鲨鱼鳍线路的首次登顶。极限运动实践使他能够将难以抵达的地形与真实行动转化为影像材料。\n\n他与伊丽莎白·柴·瓦沙瑞莉联合执导《攀登梅鲁峰》《徒手攀岩》《泰国洞穴救援》等作品，其中《徒手攀岩》获2019年奥斯卡最佳纪录长片。其影片不仅展示冒险成就，也涉及拍摄者如何介入风险场景、人物的长期准备过程以及个人目标与团队责任的关系。",
+      "en": "Jimmy Chin is a Chinese American climber, photographer and documentary filmmaker. He has documented expeditions for National Geographic and other outlets; in 2011 he and teammates completed the first ascent of the Shark’s Fin on Meru Central in India. His athletic experience enables him to film action in unusually difficult terrain.\n\nWith Elizabeth Chai Vasarhelyi, he co-directed Meru, Free Solo and The Rescue. Free Solo won the 2019 Academy Award for Documentary Feature. His cinema considers the ethics of filming risk, the long processes behind achievement, and the relationships between individual ambition and collective responsibility.",
+      "sources": [
+        "https://jimmychin.com/about/",
+        "https://www.detpress.com/natgeo/bios/jimmy-chin/"
+      ],
+      "checked": "2026-12-12"
+    },
     "joe-russo": {
-      "life": "1971–",
-      "zh": "乔·罗素（Joe Russo，1971–）生于美国俄亥俄州克利夫兰，与兄长安东尼·罗素组成“罗素兄弟”导演与制片组合。早年涉足独立电影与电视喜剧，凭《发展受阻》荣获艾美奖最佳喜剧导演，并在《废柴联盟》中以高密度类型戏仿赢得口碑。\n\n2014年起执导《美国队长2》《美国队长3》《复仇者联盟3：无限战争》与《复仇者联盟4：终局之战》，成功驾驭多线交织的史诗叙事与紧绷凌厉的现代动作风格，创下全球影史商业纪录。此后创立AGBO影业并监制奥斯卡最佳影片《瞬息全宇宙》，同时执导《灰影人》《电幻国度》并再度掌舵《复仇者联盟5》。"
+      "zh": "乔·罗素是美国导演，在与哥哥安东尼的长期合作中从独立电影发展到电视喜剧和商业系列电影。他们执导《欢迎来到科林伍德》，并参与《发展受阻》《废柴联盟》等剧集，善于在多角色关系中寻找喜剧节奏与冲突。\n\n《美国队长2：冬日战士》（2014）将超级英雄叙事与政治惊悚片结合，《美国队长3：内战》及两部《复仇者联盟》进一步要求在大量角色之间组织情节和情感线索。乔·罗素的导演路径展示了电视工业中的群体叙事经验如何被转化为大银幕系列制作能力。",
+      "en": "Joe Russo developed his directing career in collaboration with his elder brother Anthony, moving from independent films such as Welcome to Collinwood to television comedies Arrested Development and Community. These projects established their approach to ensemble interaction and comic conflict.\n\nCaptain America: The Winter Soldier (2014) combines superhero action with political-thriller conventions, while Civil War, Infinity War and Endgame expand the challenge of coordinating many character arcs. Joe’s career exemplifies how experience in television ensembles can translate into large-scale cinematic franchise storytelling.",
+      "sources": [
+        "https://www.dga.org/craft/dgaq/issues/1902-spring-2019/dga-interview-joe-russo-anthony-russo"
+      ],
+      "checked": "2026-12-12",
+      "life": "1971–"
     },
     "joel-coen": {
-      "life": "1954–",
-      "zh": "乔尔·科恩（Joel Coen，1954–）生于美国明尼苏达州圣路易斯帕克，毕业于纽约大学电影学院。1984年与弟弟伊桑·科恩合作完成黑色惊悚长片首作《血迷宫》，从此开启横跨四十余年的“科恩兄弟”作者传奇。\n\n他以精准冷峻的镜头调度、荒诞辛辣的对白与深谙美国类型传统的解构手法闻名，与伊桑共同执导《巴顿·芬克》（戛纳金棕榈）、《冰血暴》（戛纳最佳导演、奥斯卡最佳原创剧本）、《谋杀绿脚趾》《缺席的人》（戛纳最佳导演）、《老无所依》（奥斯卡最佳影片、最佳导演、最佳改编剧本）与《醉乡民谣》（戛纳评委会大奖）等经典。2021年独自执导黑白莎剧改编《麦克白的悲剧》，展现出凛冽纯粹的舞台影像美学。"
+      "zh": "乔尔·科恩与弟弟伊桑·科恩从《血迷宫》（1984）开始合作，故事常以犯罪、偶然和荒诞的道德选择为核心。早期作品多由乔尔署名导演、伊桑署名制片，实际两人共同进行编剧、导演和制作；《师奶杀手》（2004）起共同署名导演。\n\n《巴顿·芬克》（1991）获戛纳金棕榈，《冰血暴》（1996）获奥斯卡最佳原创剧本，《老无所依》（2007）获奥斯卡最佳影片、导演及改编剧本等荣誉，《醉乡民谣》（2013）获戛纳评审团大奖。乔尔的作品尤其擅长让黑色电影、喜剧和美国地方文化互相碰撞，以严密的形式和意外的叙事转折暴露角色对命运的误判。",
+      "en": "Joel Coen began his filmmaking partnership with younger brother Ethan on Blood Simple (1984). For many years Joel alone received directing credit and Ethan producing credit, despite their shared writing, directing and producing; they have shared directing credit since The Ladykillers (2004).\n\nBarton Fink won the Palme d’Or, Fargo the original screenplay Oscar, and No Country for Old Men the Oscars for Best Picture, Director and Adapted Screenplay. Inside Llewyn Davis won the 2013 Cannes Grand Prix. Their films collide noir, regional American culture and absurd comedy, with precise formal construction and unpredictable moral consequences.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/joel-coen/",
+        "https://www.festival-cannes.com/en/2013/awards-66th-festival-de-cannes-awards/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1954–"
     },
     "john-woo": {
       "life": "1946–",
@@ -472,8 +616,22 @@
       "zh": "许承杰（Joseph Hsu Chen-chieh，1986–）生于台湾，原修读工程专业，后赴纽约大学帝势艺术学院攻读电影制作硕士。学生时代凭短片《龙虾小孩》与改编自外婆真实故事的毕业短片《孤味》崭露头角。\n\n2020年将《孤味》拓展为个人首部剧情长片，以细腻温润的女性群像与台南烟火气席卷台湾年度华语片票房冠军，并助陈淑芳荣获第57届金马奖最佳女主角；2025年执导全新家庭剧情长片《双囍》，延续对华人家族情感与代际和解的深切观察。"
     },
     "jr": {
-      "life": "1983–",
-      "zh": "JR（1983–）生于法国巴黎，是享誉国际的法国视觉艺术家、摄影师与电影导演，因长期以巨幅黑白人像粘贴于城市建筑、贫民窟墙面与边境地带而闻名，自称“摄影涂鸦者”（Photograffeur），2011年获得TED大奖并发起全球公共艺术项目“Inside Out”。\n\n在电影创作领域，他与法国新浪潮大师阿涅斯·瓦尔达共同执导纪录片《脸庞，村庄》（2017），二人驾车穿梭法国乡野为普通劳动者拍摄巨幅肖像，影片赢得戛纳“金眼睛”最佳纪录片奖并获奥斯卡最佳纪录长片提名；此后亦执导《纸与胶水》《德黑兰的日与夜》，并与阿莉切·罗尔瓦赫合作短片《城市寓言》等影像作品。"
+      "zh": "JR是法国视觉艺术家与影像创作者，常把巨幅黑白肖像带入街道、建筑和公共空间。他的实践关心影像如何改变一个地方的社会意义：2007年「Face 2 Face」项目将以色列与巴勒斯坦不同居民的肖像并置，以公共图像重新提出身份、界限与相互理解的问题。\n\n在电影创作中，他执导《Women Are Heroes》，并与阿涅斯·瓦尔达联合执导纪录片《脸庞，村庄》（2017）。两人把旅行、肖像创作与普通居民的相遇变成影片叙事；JR的个人创作可由此与摄影、装置、公共艺术以及纪录电影的交叉关系来理解，而不应只用与瓦尔达的合作概括。",
+      "en": "JR is a French visual artist and filmmaker known for placing monumental black-and-white portraits in public spaces. His Face 2 Face project (2007) paired portraits of Israelis and Palestinians, questioning borders, identity and the possibilities of mutual recognition.\n\nHis film work includes Women Are Heroes and Faces Places (2017), co-directed with Agnès Varda. The latter turns travel, large-scale portrait making and encounters with residents into documentary narrative. JR’s distinct practice lies at the intersection of photography, installation, public art and cinema.",
+      "sources": [
+        "https://www.jr-art.net/about",
+        "https://www.jr-art.net/news/visages-villages-qui-a-remporte-le-prix-loeil-dordu"
+      ],
+      "checked": "2026-12-12",
+      "life": "1983–"
+    },
+    "justin-k-thompson": {
+      "zh": "贾斯汀·K·汤普森从动画美术与制作设计进入导演领域，曾为《天降美食》及其续集担任制作设计师，并在《蜘蛛侠：平行宇宙》（2018）担任制作设计，为该系列建立区别于传统电脑动画的漫画式视觉系统。\n\n他与乔伊姆·多斯·桑托斯、凯普·鲍尔斯共同执导《蜘蛛侠：纵横宇宙》（2023），其设计与导演工作分别获安妮奖认可；随后又与鲍勃·佩尔西凯蒂共同执导《蜘蛛侠：超越宇宙》。从色彩、线条和材质设计到导演工作，他的履历体现了动画美术如何参与叙事、人物塑造和不同世界的建构。",
+      "en": "Justin K. Thompson developed his career in animation production design, including Cloudy with a Chance of Meatballs and its sequel. As production designer of Spider-Man: Into the Spider-Verse (2018), he helped define its distinctive comic-book visual system.\n\nHe co-directed Across the Spider-Verse (2023) with Joaquim Dos Santos and Kemp Powers. His work earned Annie Awards in production design and direction, and he was announced as co-director of Beyond the Spider-Verse with Bob Persichetti. His career demonstrates how colour, line, texture and world-building can serve character and narrative.",
+      "sources": [
+        "https://www.sonypicturesanimation.com/our-team/filmmakers/justin-k-thompson"
+      ],
+      "checked": "2026-12-12"
     },
     "kai-stanicke": {
       "zh": "凯·斯坦尼克（Kai Stänicke）是德国导演、编剧与制片人，长期深耕欧洲独立酷儿影像创作，以风格化视觉隐喻与浓烈心理张力探讨身份认同、记忆与情感压抑。\n\n此前执导的《It's Consuming Me》《Golden》《Pace》等短片在国际酷儿影展与短片节屡获肯定；2026年推出首部剧情长片《以你的记忆审判我》，延续其对酷儿内在世界的锐利剖析。"
@@ -532,8 +690,14 @@
       "zh": "黎豹（Lê Bảo，1990–）生于越南胡志明市，未受过正规电影学院训练，通过在贫民区自学电影史与影像剪辑走上导演之路，是东南亚最具先锋视听实验气质的新锐作者之一。\n\n早期凭《潮湿的记忆》等短片获洛迦诺、釜山等影展青睐；2021年长片首作《味》（Taste，又译《失落边境》）以雕塑般的身体构图与催眠感官节拍斩获第71届柏林国际电影节“奇遇”单元评委会特别奖；2026年推出多国合拍新作《失落残响》。"
     },
     "lee-chang-dong": {
-      "life": "1954–",
-      "zh": "李沧东（Lee Chang-dong，1954–）生于韩国大邱，毕业于庆北大学国语教育系，曾任高中语文教师、小说家与剧场导演，并曾于2003至2004年出任韩国文化观光部长官。四十余岁方步入影坛，1997年执导长片首作《绿鱼》。\n\n他的创作始终以文学般的深沉肌理直面韩国当代历史创伤、信仰困境与底层灵魂：《薄荷糖》以倒叙结构剖开二十年韩国现代史；《绿洲》获2002年威尼斯最佳导演银狮奖；《密阳》助全度妍捧得戛纳影后；《诗》获2010年戛纳最佳编剧；改编自村上春树短篇的《燃烧》（2018）获戛纳费比西影评人奖，成为21世纪最具世界影响力的韩国作者导演之一。2026年带来暌违八年的新作《可能的爱》。"
+      "zh": "李沧东先以小说家身份展开创作，随后进入电影行业担任编剧和副导演。《绿鱼》是其长片首作；《薄荷糖》以逆向时间结构追溯一个人的生命如何被韩国现代政治史逐步改写。2002年《绿洲》获威尼斯最佳导演奖，他随后曾任韩国文化观光部长。\n\n卸任后，《密阳》（2007）通过女性面对丧失的过程探究信仰与宽恕，主演全度妍获戛纳最佳女演员；《诗》（2010）获戛纳最佳编剧奖，《燃烧》（2018）由村上春树短篇发展而来，借悬疑的留白触及阶级、青年处境与不可知性。李沧东的文学经验不仅体现在语言中，也体现在叙事结构、沉默和不断被现实推翻的道德确定性。",
+      "en": "Lee Chang-dong began as a novelist, then entered cinema as a screenwriter and assistant director. Green Fish was his feature debut. Peppermint Candy reverses chronology to trace one life through modern Korean history. Oasis won the Venice Best Director award in 2002; Lee subsequently served as South Korea’s culture and tourism minister.\n\nSecret Sunshine brought Jeon Do-yeon the 2007 Cannes Best Actress award; Poetry won Best Screenplay there in 2010. Burning (2018) turns a literary premise into a study of class, uncertainty and young adulthood. His literary sensibility is expressed through structure, silence and the gradual collapse of moral certainties.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/chang-dong-lee/",
+        "https://cdn.festival-cannes.com/media/uploads/2023/03/59296.pdf"
+      ],
+      "checked": "2026-12-12",
+      "life": "1954–"
     },
     "lee-li-shao": {
       "zh": "李立劭（Lee Li-shao）是中国台湾资深纪录片导演，毕业于台南艺术大学音像纪录研究所，长期专注以田野调查与个人生命史交织的手法，打捞台湾与东南亚在二战及冷战大历史中的离散记忆。\n\n代表作“滇缅游击队三部曲”（《边城启示录》《那山人这山事》《南国日落》）及《独舞者的乐章》《溃烂愈合》等作品屡获台湾国际纪录片影展与金穗奖肯定；2026年推出新作《独奏者之舞》，继续在宏大历史缝隙中凝视个体余波。"
@@ -650,8 +814,13 @@
       "zh": "奥塔·埃索里亚尼（Otar Iosseliani，1934–2023）生于格鲁吉亚第比利斯，早年修习音乐与数学，后毕业于苏联国立电影学院（VGIK）亚历山大·多夫жен科导演班。1960至1970年代在格鲁吉亚拍出《落叶》《歌咏画眉》《田园诗》等充满民间诗意与幽默反讽的名作。\n\n1980年代因审查移居法国后，依然保持轻盈散漫的作者步调，以几近默片式的复调群像、葡萄酒与音乐交织的荒诞喜剧闻名欧洲，凭《月神的宠儿》《于是有了光》《强盗第七章》与《礼拜一清晨》（2002年柏林最佳导演银熊奖）多次斩获威尼斯评委会特别奖与柏林大奖，《追逐蝴蝶》（1992）亦是他旅法时期的优雅代表作。"
     },
     "p-25kp779": {
-      "life": "1957–",
-      "zh": "蔡明亮（Tsai Ming-liang，1957–）生于马来西亚古晋，毕业于台湾中国文化大学戏剧系，是台湾电影第二次浪潮及当代世界“慢电影”美学最具代表性的作者导演。1992年凭长片首作《青少年哪吒》开启与演员李康生贯穿三十余年的银幕合作。\n\n1994年《爱情万岁》摘得第51届威尼斯国际电影节金狮奖；此后《河流》（柏林评审团大奖）、《洞》《你那边几点》《不散》《天边一朵云》（柏林艺术贡献银熊奖）、《郊游》（威尼斯评审团大奖与金马奖最佳导演）及《日子》以极简固定长镜头凝视现代都市人的孤寂、身体与空间。2012年起持续创作跨界美术馆的“行者”系列，2025年纪录短片《夜行》提名2026年金马奖最佳纪录短片。"
+      "zh": "蔡明亮是台湾新电影之后的重要作者导演，长期与演员李康生共同探索身体、城市与时间的关系。《青少年哪吒》（1992）开启了两人的长片合作，《爱情万岁》《河流》《洞》《不散》逐渐将都市人的孤独、欲望和空间经验置于电影的中心。\n\n从《郊游》到《日子》，他进一步削弱对白与传统戏剧结构，利用静默、延长的观察以及人与建筑之间的距离，让日常时间成为影像的主要材料；「行者」系列以缓慢行走继续挑战影像观看中的速度预期。2025年《回家》在威尼斯展映，延续他对普通生活与亲密观看的探索。",
+      "en": "Tsai Ming-liang is a major filmmaker associated with post-New Taiwan Cinema. His long collaboration with Lee Kang-sheng began in features with Rebels of the Neon God (1992); Vive L’amour, The River, The Hole and Goodbye, Dragon Inn developed a cinema of urban solitude, desire and embodied space.\n\nStray Dogs and Days increasingly displace conventional dialogue and dramatic plotting with sustained observation, silence and the distances between bodies and architecture. The Walker series challenges habitual speeds of viewing through slow movement. Back Home (2025), presented at Venice, continues his inquiry into everyday life and intimate attention.",
+      "sources": [
+        "https://www.criterion.com/current/posts/8892-tsai-ming-liang-in-north-america"
+      ],
+      "checked": "2026-12-12",
+      "life": "1957–"
     },
     "p-55nf7nm": {
       "zh": "许筱玟是中国台湾新生代电影导演与编剧，擅长以清澈细腻的儿童与校园视角切入道德困境与群体关系。2025年执导的剧情短片《抓耙仔》（The Snitch）聚焦十岁女孩举报同学作弊后陷入孤立与自我怀疑的成长两难，先后入选2025年高雄电影节并荣获2026年金穗奖评审团特别奖，亦入选2026年金马影展“新世代短片集”。"
@@ -817,8 +986,14 @@
       "zh": "罗德里戈·索罗戈延（Rodrigo Sorogoyen，1981–）生于西班牙马德里，毕业于马德里电影学院（ECAM）编剧专业，长期与编剧伊莎贝尔·培尼亚搭档，是当代西班牙影坛最具爆发力与悬疑掌控力的作者导演之一。\n\n他早年以《斯德哥尔摩》赢得关注，2016年凭犯罪惊悚片《愿上帝宽恕我们》斩获圣塞巴斯蒂安最佳编剧；2017年短片《母亲》入围奥斯卡最佳真人短片并衍生同名长片；2018年政治惊悚片《王国》与2022年乡村心理惊悚片《野兽》（戛纳首映、东京国际电影节最佳影片与最佳导演）令他两度荣获西班牙戈雅奖最佳导演，擅长以极具压迫感的长镜头调度撕开社会权力与人性裂缝。"
     },
     "ruben-ostlund": {
-      "life": "1974–",
-      "zh": "鲁本·奥斯特伦德（Ruben Östlund，1974–）生于瑞典斯蒂尔斯厄，早年拍摄滑雪运动影片，后毕业于哥德堡大学电影学院。早期短片《银行事件》获2010年柏林金熊奖，长片《吉他蒙古人》《身不由己》《儿戏》逐渐确立起以固定长镜头冷眼剖析北欧中产心理与群体尴尬的招牌风格。\n\n2014年《游客》获戛纳“一种关注”评审团奖并引发全球讨论；此后他凭借《方形》（2017）与《悲情三角》（2022）两度荣膺戛纳国际电影节金棕榈奖，成为极少数步入“双金棕榈俱乐部”的当代导演，以犀利辛辣的社会实验喜剧持续拷问精英虚伪、消费主义与阶级秩序。"
+      "zh": "鲁本·奥斯特伦德在哥德堡学习电影，早期滑雪影像训练使他尤其关注固定或远距离机位如何揭示群体行为。长片首作《吉他蒙古人》（2004）位于纪录与剧情边界，《身不由己》（2008）中人物受群体压力左右的日常失误逐步放大，《儿戏》（2011）进一步讨论制度、族裔与旁观者的角色。\n\n《游客》（2014）以灾难后的家庭关系解构男性气概，《方形》（2017）讽刺艺术机制与社会表演，《悲情三角》（2022）将阶级冲突置于奢华旅游的封闭空间。后两部均获戛纳金棕榈奖。奥斯特伦德的镜头常停留在尴尬场景之中，不急于提供道德结论，把观众变成社会规范如何运作的旁观者。",
+      "en": "Ruben Östlund studied film in Gothenburg, developing an observational method concerned with group behaviour. His debut The Guitar Mongoloid (2004) blurred fiction and documentary; Involuntary (2008) examined ordinary lapses under social pressure, and Play (2011) probed race, institutions and bystanders.\n\nForce Majeure (2014) interrogates masculinity in a family crisis, The Square (2017) satirises the contemporary-art world, and Triangle of Sadness (2022) explores class within luxury tourism. The latter two won the Palme d’Or. Östlund lets awkward situations unfold without rushing to moral verdicts, making spectators examine the social norms operating within his frames.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/ruben-ostlund/",
+        "https://www.festival-cannes.com/en/f/triangle-of-sadness/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1974–"
     },
     "sabu": {
       "life": "1964–",
@@ -944,8 +1119,14 @@
       "zh": "王颖（Wayne Wang，1949–）生于香港，毕业于加州艺术学院（CCA）电影专业，是较早在北美独立影坛与好莱坞体系中为亚裔离散群体建立银幕声音的华裔先锋导演。\n\n1982年凭极低成本独立长片《寻人》惊艳美国独立电影界，随后以《点心》《吃一碗茶》与1993年改编自谭恩美小说的《喜福会》在北美主流市场引发巨大共鸣；1995年与保罗·奥斯特合作的《烟》斩获第45届柏林国际电影节评审团大奖银熊奖；此后既执导《曼哈顿女佣》等商业片，又凭《千年敬祈》（2007年圣塞巴斯蒂安金贝壳奖）《雪花秘扇》《灵魂奔跑》与2026年新作《疯癫老人日记》回归东方文学与作者情怀。"
     },
     "wei-shujun": {
-      "life": "1991–",
-      "zh": "魏书钧（Wei Shujun，1991–）生于北京，本科毕业于中国传媒大学录音艺术专业，硕士毕业于该校电影创作专业。2018年凭短片《延边少年》荣获第71届戛纳国际电影节短片竞赛单元特别提及奖，迅速进入国际影展视野。\n\n此后他连续以极高创作密度亮相戛纳：《野马分鬃》（2020）入选戛纳官方评选；《永安镇故事集》（2021）入围戛纳“导演双周”并获平遥国际电影展费穆荣誉最佳导演；改编自余华中篇小说的《河边的错误》（2023）入围戛纳“一种关注”单元并在内地院线取得逾三亿元票房突破，成为将艺术作者表达与大众讨论度成功衔接的新生代导演代表。"
+      "zh": "魏书钧1991年生于北京，是兼具编剧与导演实践的中国独立电影创作者。2018年短片《延边少年》获戛纳短片竞赛评审团特别荣誉；2020年长片《野马分鬃》进入戛纳官方选择，随后以《永安镇故事集》对电影拍摄现场与地方生活之间的关系展开自我反思。\n\n《河边的错误》（2023）入围戛纳一种关注单元。他将余华小说中的犯罪故事转化为不稳定的感知经验，以年代质感、循环结构与不确定的线索挑战侦探片的常规解答。把其短片与长片连起来看，可以观察他如何从青年成长、地方经验走向电影语言本身的元叙事探索。",
+      "en": "Beijing-born writer-director Wei Shujun received a special jury distinction in the Cannes short-film competition for On the Border (2018). Striding into the Wind was part of the 2020 Cannes official selection, while Ripples of Life turned a film shoot into a self-reflexive portrait of a small town.\n\nOnly the River Flows (2023), selected for Un Certain Regard, reshapes Yu Hua’s crime story through period detail and ambiguous clues. Across his shorts and features, everyday youth, provincial spaces and the practice of filmmaking itself become material for experimentation.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/shujun-wei/",
+        "https://cdn.festival-cannes.com/media/uploads/2023/05/159767.pdf"
+      ],
+      "checked": "2026-12-12",
+      "life": "1991–"
     },
     "werner-herzog": {
       "life": "1942–",
@@ -959,8 +1140,13 @@
       "zh": "王晶（Wong Jing，1955–）原名王日祥，生于香港，导演王天林之子，毕业于香港中文大学中文系。早年以编剧身份在无线电视与邵氏公司崭露头角，1981年执导长片首作《千王斗千霸》，自此成为香港影坛最具商业嗅觉与高产纪录的导演、编剧及监制之一。\n\n1980年代末至1990年代，他以《赌神》系列掀起港产赌片热潮，并与周星驰联手打造《鹿鼎记》《鹿鼎记2：神龙教》《九品芝麻官》《赌侠》等家喻户晓的无厘头喜剧，同时涉足《精装追女仔》《城市猎人》《追龙》等多元类型；此外他亦长期出资扶持许鞍华《天水围的日与夜》等文艺佳作，见证并塑造了香港大众商业电影的黄金时代。"
     },
     "wong-kar-wai": {
-      "life": "1958–",
-      "zh": "王家卫（Wong Kar Wai，1958–）生于上海，五岁随家人移居香港，毕业于香港理工学院平面设计系。1980年代初进入无线电视编剧班并担任多部港片编剧，1988年以《旺角卡门》开启导演生涯。\n\n1990年《阿飞正传》以氤氲潮湿的怀旧气息与流动镜头奠定其关于时间、记忆、孤寂与拒绝的作者美学，此后创立泽东电影公司，并与摄影师杜可风、美术指导张叔平组成黄金铁三角，接连推出《重庆森林》《东邪西毒》《堕落天使》《春光乍泄》（1997年戛纳最佳导演）《花样年华》《2046》《一代宗师》及剧集《繁花》。曾出任第59届戛纳国际电影节主竞赛评委会主席，是当代最具国际美学辨识度的华语电影大师。"
+      "zh": "王家卫生于上海，童年移居香港，从电视与电影编剧工作进入电影工业。长片首作《旺角卡门》（1988）以黑帮类型片写都市漂泊；《阿飞正传》（1990）转向1960年代的香港记忆，《东邪西毒》《重庆森林》《堕落天使》进一步发展出碎片化时间、强烈色彩和游离人物的电影语言。\n\n《春光乍泄》（1997）获戛纳最佳导演，《花样年华》（2000）为梁朝伟赢得戛纳最佳男演员，《2046》（2004）继续追索记忆、欲望与不可挽回的时间。王家卫常用画外音、流行音乐、重复动作与非线性剪辑，使城市成为人物的情绪档案；香港既是具体的生活空间，也是不断回望、迁移与想象的地点。",
+      "en": "Born in Shanghai and raised in Hong Kong, Wong Kar Wai moved from screenwriting into direction with As Tears Go By (1988). Days of Being Wild, Ashes of Time, Chungking Express and Fallen Angels developed a distinctive language of fragmented time, saturated colour and urban solitude.\n\nHappy Together earned Cannes Best Director in 1997; Tony Leung won Best Actor there for In the Mood for Love in 2000. 2046 extends his inquiry into memory and desire. Voice-over, popular music, repeated gestures and non-linear editing turn the city into an emotional archive rather than merely a setting.",
+      "sources": [
+        "https://www.festival-cannes.com/en/p/kar-wai-wong/"
+      ],
+      "checked": "2026-12-12",
+      "life": "1958–"
     },
     "wong-siu-pong": {
       "life": "1985–",

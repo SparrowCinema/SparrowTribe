@@ -39,8 +39,7 @@ Page({
     const en = I.isEn(), idx = U.index(data), all = W.all();
     const films = (Dirs.filmMap(data).get(id) || []).slice().sort((a, b) => (+b.y || 0) - (+a.y || 0) || String(a.cn).localeCompare(String(b.cn), en ? 'en' : 'zh'));
     const solo = films.filter(f => Dirs.entries(f, false, data).length === 1 && !f.coDirector);
-    const pb = (data.peopleBios && data.peopleBios[id]) || null;
-    const life = (pb && pb.life) || (solo.find(f => f.dirLife) || {}).dirLife || '';
+    const profile = p.profile || {}, life = (en ? profile.lifeEn : profile.life) || (solo.find(f => f.dirLife) || {}).dirLife || '';
     const name = en ? (p.o || p.cn) : p.cn, other = en ? (p.o ? p.cn : '') : (p.o || '');
     const alts = Dirs.alts(p, en);
     const seenOf = f => { const w = all[f.id]; return !!(w && !w.del && w.d); };
@@ -62,32 +61,48 @@ Page({
     clearTimeout(this._waitT);
     wx.setNavigationBarTitle({ title: name });
     const ph = p.ph && p.ph.u ? p.ph : null;
-    const directBio = pb ? (en ? pb.en : pb.zh) : '';
-    if (directBio) this._bio = para(directBio);
-    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, also: alsoItems, alsoTitle, alsoCount, bio: this._bio || [],
+    this.setData({ state: 'ok', name, meta: [other, life].filter(Boolean).join(' · '), alts: alts.join(en ? ', ' : '、'), count, items, also: alsoItems, alsoTitle, alsoCount, bio: this._bio || [], shortOnly: !items.length && !!(profile.shorts && profile.shorts.length),
       initial: People.initial(p, en), photo: ph && this._photoFail !== ph.u ? ph.u : '', credit: ph ? People.photoCredit(ph, en) : '' });
     if (this._statted !== id) { this._statted = id; Stats.stat('pv', 'person'); }
-    if (!directBio) this.loadBio(id, solo, films, pb);
+    this.loadBio(id, solo, profile, en);
   },
-  // 导演介绍：优先取独立履历库 peopleBios，未收录（或英文版无译文）时回退到单独执导或联合执导影片的 bio，最多看 4 部
-  loadBio(id, solo, films, pb) {
-    if (this._bioFor === id) return;
-    this._bioFor = id;
-    const generic = /多位导演的短片合辑|本场为.*合辑|盲盒放映/;
-    const cands = solo.length ? solo : (films || []);
+  // Prefer independent editorial profiles or the most substantial individual biography, including shorts.
+  // Joint material is explicitly attributed to the collaborative film.
+  loadBio(id, solo, profile, en) {
+    const entry = profile[en ? 'en' : 'zh'];
+    const token = id + ':' + (en ? 'en' : 'zh') + ':' + JSON.stringify(profile);
+    if (this._bioFor === token) return;
+    this._bioFor = token;
     (async () => {
-      for (const f0 of cands.slice(0, 4)) {
-        let f = f0;
+      let bio = entry && entry.text || '';
+      const fetchBio = async f => {
+        if (!f) return '';
         if (!f.bio) {
           const p = app.ensureDetail && app.ensureDetail(f.id);
-          if (p) { try { await p; } catch (e) { } }
-          const d = app.globalData.data; f = (d && U.index(d).F[f.id]) || f;
+          if (p) { try { await p; } catch (e) {} }
         }
-        if (this.id !== id) return;
-        if (f.bio && !generic.test(f.bio)) { this._bio = para(f.bio); this.setData({ bio: this._bio }); return; }
+        const d = app.globalData.data;
+        return ((d && U.index(d).F[f.id]) || f).bio || '';
+      };
+      if (!bio && entry && entry.film) {
+        const d = app.globalData.data;
+        bio = await fetchBio(d && U.index(d).F[entry.film]);
       }
-      if (pb && pb.zh && this.id === id) { this._bio = para(pb.zh); this.setData({ bio: this._bio }); return; }
-      this._bioFor = ''; // 都没取到（如断网）时，下次数据更新再试
+      if (this.id !== id || this._bioFor !== token) return;
+      if (bio && entry && entry.joint) bio = (en ? 'Joint filmmaking background (not an individual biography):' : '合作影片的创作背景（并非个人独立履历）：') + '\n\n' + bio;
+      if (!bio) {
+        for (const f of solo.slice(0,4)) {
+          bio = await fetchBio(f);
+          if (this.id !== id || this._bioFor !== token) return;
+          if (bio) break;
+        }
+      }
+      const hasBiography = !!bio;
+      const shorts = (profile.shorts || []).map(x => (en ? x.titleEn : '《' + x.title + '》') + (x.y ? ' (' + x.y + ')' : ''));
+      if (shorts.length) bio = [bio, (en ? 'Short films included in the library: ' : '片库收录短片：') + shorts.join(en ? ', ' : '、')].filter(Boolean).join('\n\n');
+      if (!bio && id !== 'to-be-revealed') bio = en ? 'An individual biography is being researched. The catalogue credits shown here are available in the meantime.' : '个人独立履历仍在核实，现阶段可先查看片库中已收录的作品与演职员记录。';
+      this._bio = para(bio); this.setData({bio: this._bio});
+      if (!hasBiography && (entry && entry.film || solo.length)) this._bioFor = ''; // networking may recover
     })();
   },
   openFilm(e) { const fid = e.currentTarget.dataset.id; if (!fid) return; const url = '/pages/film/film?id=' + encodeURIComponent(fid); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },

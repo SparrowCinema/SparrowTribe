@@ -32,7 +32,7 @@
         </view>
       </view>
     </view>
-    <view wx:else class="pp-empty">{{L.t(i,'片库里暂时没有这位导演的影片')}}</view>
+    <view wx:elif="{{!shortOnly}}" class="pp-empty">{{L.t(i,'片库里暂时没有这位导演的影片')}}</view>
     <!-- 编剧、主演、出镜的影片（2026-12-12）：不含上面的执导作品，年份后注明担任什么 -->
     <block wx:if="{{also.length}}">
       <view class="st"><text class="stt">{{alsoTitle}}</text><text class="ste mono">{{alsoCount}}</text></view>
