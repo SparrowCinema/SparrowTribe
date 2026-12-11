@@ -79,4 +79,29 @@ const same = [['阿巴斯·基亚罗斯塔米', '阿巴斯基亚罗斯塔米'], 
 for (const [a, b] of same) if (idx.byCn[P.cnKey(a)]) assert.equal(P.idOf({ cn: a, o: '' }, idx), P.idOf({ cn: b, o: '' }, idx), a + ' and ' + b + ' should be one person');
 assert.equal(P.idOf({ cn: '许鞍华', o: 'Ann Hui' }, idx), P.idOf({ cn: '许鞍华', o: 'HUI On Wah Ann' }, idx), '许鞍华 is one person');
 
+// 4. 小程序导演页（第三步）：规则文件原样复制；人物表随片库清单下发；影片的导演名在小程序里也都能对上编号
+assert.equal(fs.readFileSync(path.join(root, 'miniprogram/utils/people.js'), 'utf8'), fs.readFileSync(path.join(root, 'shared/people.js'), 'utf8'), 'miniprogram/utils/people.js must match shared/people.js');
+assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8')).pages.includes('pages/person/person'), 'app.json must register pages/person/person');
+{
+  const Scale = require('../cloudfunctions/getData/scale.js'), CS = require('../miniprogram/utils/catalog-scale.js');
+  const rows = [];
+  Scale.build({ programmes: [], venues: [], films: [], shows: [], people }, (file, value) => { if (/meta-\d+\.json$/.test(file)) rows.push(...value.rows); });
+  const d = CS.empty(); CS.addMeta(d, rows);
+  assert.deepStrictEqual(d.people, people, 'the v3 catalogue meta must carry data/people.json for the mini program');
+  global.wx = global.wx || { getStorageSync: () => 'zh', getSystemInfoSync: () => ({ language: 'zh_CN' }) };
+  const Dirs = require('../miniprogram/utils/directors.js');
+  const films = [];
+  for (const prog of cat.programmes || []) if (prog.file) for (const f of read(prog.file).films || []) films.push(Object.assign({ prog: prog.id }, f));
+  const data = { films, people };
+  let credits = 0, linked = 0;
+  for (const f of films) {
+    if (f.ev) continue;
+    for (const co of [false, true]) { const es = Dirs.entries(f, co, data); credits += es.length; linked += es.filter(e => e.id).length; }
+  }
+  assert.equal(linked, credits - missing.length, 'mini program director links must match the person ids above');
+  const varda = Dirs.filmMap(data).get('agnes-varda') || [];
+  assert(varda.length >= 2, 'Agnès Varda films under both spellings belong to one director page');
+  assert.equal(Dirs.links({ id: 'x', dir: '没有这个人', dirO: 'Nobody Here' }, false, data).length, 0, 'unknown directors stay plain text');
+}
+
 console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge.');

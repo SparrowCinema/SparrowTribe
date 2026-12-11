@@ -105,7 +105,8 @@ App({
     if (!Scale.validManifest(m)) return false;
     if (this._scaleToken !== token) return true;
     const prev = this.globalData.raw || LOCAL;
-    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang) {
+    // 导演人物表（people）是 2026-12-12 起随清单下发的：旧版代码存的本机缓存版本号相同但没有人物表时，照常重新读一遍
+    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang && Array.isArray(prev.people)) {
       this._scaleVersion=m.version; this._enLang=lang;
       if(lang==='en'&&prev.scaleEN){this._en=prev.scaleEN;I.setEN(this._en);}
       if(prev.guide)this.setGuide(prev.guide); if(prev.config)CFG.set(prev.config);
