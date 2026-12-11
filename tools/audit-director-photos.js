@@ -204,13 +204,14 @@ async function matchByFilms(limit) {
 
 // Name matching alone is never enough. Confirm a candidate using a directing credit on
 // a work with the same title and release year, or the same IMDb ID, in the existing catalogue.
-async function matchByTitles(targets, byPerson, have, hide) {
+async function matchByTitles(targets, byPerson, have, hide, opts) {
+  opts = opts || {};
   const candidates = new Map(), failed = [];
   for (const p of targets) {
     if (have.has(p.id) || hide.has(p.id) || p.id === 'to-be-revealed') continue;
     try {
       const found = await searchPerson(p);
-      if (found && found.qid && found.image && /^Q\d+$/.test(found.qid)) candidates.set(p.id, found);
+      if (found && found.qid && (found.image || opts.noImage) && /^Q\d+$/.test(found.qid)) candidates.set(p.id, found); // noImage：维基数据没挂照片的也核对身份（tools/find-commons-portraits.js 再去维基共享资源找）
     } catch(e) { failed.push(p.id + ': ' + e.message); }
     await sleep(300);
   }
@@ -240,6 +241,7 @@ async function matchByTitles(targets, byPerson, have, hide) {
     } catch(e){failed.push('title query: '+e.message);}
     await sleep(1000);
   }
+  if (opts.unconfirmed) for (const [id,c] of candidates) if (!out.has(id)) opts.unconfirmed.set(id,c); // 名字唯一但片名年份没对上的，留给调用方用别的办法（出生年）核对
   console.log('严格片名/年份交叉核对新增 '+out.size+' 位；查询失败 '+failed.length+' 次');
   failed.forEach(x=>console.log('  '+x));
   return out;

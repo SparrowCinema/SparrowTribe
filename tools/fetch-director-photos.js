@@ -103,6 +103,8 @@ async function main() {
   const ids = new Set(people.map(p => p.id));
 
   const byId = new Map(people.map(p => [p.id, p]));
+  // 手工加的非维基共享资源照片（带 site，如影展手册）：这个脚本不替换、不删除，只有人物不在人物表或加进 hide 时才去掉
+  const manual = new Set([...have.values()].filter(p => p.site).map(p => p.id));
   const skipped = [], drop = new Set();
   // 复核：名字写法对不上、只因两边都只有一位导演才对上的，名字要大致像，且这个人不能是人物表里的另一位导演
   let keep = [...result.entries()].filter(([id, r]) => r.via === 'film' && r.image && !hide.has(id) && byId.has(id));
@@ -110,7 +112,7 @@ async function main() {
     if (!r.sole) return true;
     const other = people.find(o => o.id !== id && (A.sameName(o, r.en) || A.sameName(o, r.zh)));
     if (!other && A.looseName(byId.get(id), r)) return true;
-    skipped.push(id + '：影片上的导演写作「' + (r.zh || r.en) + '」，' + (other ? '是另一位导演 ' + other.id : '名字对不上') + '，不放头像'); drop.add(id); return false;
+    skipped.push(id + '：影片上的导演写作「' + (r.zh || r.en) + '」，' + (other ? '是另一位导演 ' + other.id : '名字对不上') + '，不放头像'); if (!manual.has(id)) drop.add(id); return false;
   });
   // Manually reviewed Commons files are eligible even when the Wikidata work is not linked.
   // Identity has been checked against the description; authorization is always checked live below.
@@ -146,6 +148,7 @@ async function main() {
     if (have.has(id)) return true; // never discard an existing reviewed photo because of a new candidate
     skipped.push(id + '：和 ' + same.filter(([o]) => o !== id).map(([o]) => o).join('、') + ' 对上了同一个人，不放头像'); return false;
   });
+  keep = keep.filter(([id]) => !manual.has(id));
   const want = keep.filter(([id]) => refresh || !have.has(id) || !fs.existsSync(path.join(ROOT, have.get(id).f)));
   console.log(`经核对且有照片 ${keep.length} 位，这次要取 ${want.length} 位`);
   // 署名每次都按维基共享资源现在写的重新整理（只查信息，不重下照片）
@@ -190,4 +193,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { cleanArtist, freeLicense };
+module.exports = { cleanArtist, freeLicense, commonsMeta };
