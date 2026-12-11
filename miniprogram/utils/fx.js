@@ -7,8 +7,8 @@
 // 播放库同一时间只能接一块画布（lottie.setup 是全局的），所以新动画开始前会停掉旧的；循环动画在页面 onHide / onUnload 时调 stop。
 const cfg = require('./cfg.js');
 const Fx = require('./lottie-fx.js');
-// 小程序的颜色（与 app.wxss、utils/cfg.js 的 DARK 一致；暗色墨色比网站略深）
-const PAL = { light: { ink: '#8e2a22', gold: '#b8892f', muted: '#7a6a55' }, dark: { ink: '#d9634f', gold: '#d8b46a', muted: '#a8977f' } };
+// 颜色与网站相同，取自 shared/tokens.js 的 accent / gold / muted（tools/check-tokens.js 会比对）
+const PAL = { light: { ink: '#8e2a22', gold: '#b8892f', muted: '#6b5c48' }, dark: { ink: '#e0705e', gold: '#d8b46a', muted: '#a8977f' } };
 let packP = null, cur = null;
 // 基础库太旧（没有 require.async）或在测试里运行时不播放
 const pack = () => packP || (packP = (typeof require.async === 'function' ? require.async('../packages/collect/utils/fx-pack.js') : Promise.reject(new Error('require.async'))).catch(e => { packP = null; throw e; }));

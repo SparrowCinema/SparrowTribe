@@ -46,7 +46,7 @@
       <view class="td" style="background:{{s.tone.bg}};color:{{s.tone.ink}};border-right:calc(2 * var(--r)) solid {{s.tone.line}}"><text class="tm">{{s.mon}}</text><text class="tdd mono">{{s.dd}}</text><text class="tw">{{s.wk}}</text></view>
       <view class="tb">
         <view class="ttime mono"><text class="b">{{s.t}}</text> – {{s.end}}</view>
-        <view class="tvrow"><text class="tv">{{s.venue}}</text><text wx:if="{{s.geo}}" class="tmap" data-v="{{s.vid}}" bindtap="openMap">📍 {{L.t(i,'地图')}}</text></view>
+        <view class="tvrow"><text class="tv">{{s.venue}}</text><view wx:if="{{s.geo}}" class="tmap" data-v="{{s.vid}}" bindtap="openMap"><image class="tmap-ic" src="/images/menu/pin.svg" mode="aspectFit" /><text>{{L.t(i,'地图')}}</text></view></view>
         <text class="thall">{{s.hall}}</text><text wx:if="{{s.sub}}" class="evtag subtag">{{L.t(i,'字幕机')}}</text>
         <view wx:if="{{s.ev || s.noteRest}}" class="muted"><text wx:if="{{s.ev}}" class="evtag">{{L.t(i,'映后活动')}}</text>{{s.noteRest}}</view><view wx:if="{{s.warn}}" class="prewarn {{s.warnLv}}">{{s.warn}}</view><view class="tact">
           <view class="ta {{s.picked?'on':''}}" data-key="{{s.key}}" data-film="{{group.id}}" bindtap="toggle">{{s.picked ? L.t(i,'✓ 已加入排片') : L.t(i,'+ 加入排片')}}</view>
@@ -60,7 +60,7 @@
       <view class="td" style="background:{{item.tone.bg}};color:{{item.tone.ink}};border-right:calc(2 * var(--r)) solid {{item.tone.line}}"><text class="tm">{{item.mon}}</text><text class="tdd mono">{{item.dd}}</text><text class="tw">{{item.wk}}</text></view>
       <view class="tb">
         <view class="ttime mono"><text class="b">{{item.t}}</text> – {{item.end}}</view>
-        <view class="tvrow"><text class="tv">{{item.venue}}</text><text wx:if="{{item.geo}}" class="tmap" data-v="{{item.vid}}" bindtap="openMap">📍 {{L.t(i,'地图')}}</text></view>
+        <view class="tvrow"><text class="tv">{{item.venue}}</text><view wx:if="{{item.geo}}" class="tmap" data-v="{{item.vid}}" bindtap="openMap"><image class="tmap-ic" src="/images/menu/pin.svg" mode="aspectFit" /><text>{{L.t(i,'地图')}}</text></view></view>
         <text class="thall">{{item.hall}}</text><text wx:if="{{item.progTag}}" class="thall">{{item.progTag}}</text><text wx:if="{{item.sub}}" class="evtag subtag">{{L.t(i,'字幕机')}}</text>
         <view wx:if="{{item.ev || item.noteRest}}" class="muted"><text wx:if="{{item.ev}}" class="evtag">{{L.t(i,'映后活动')}}</text>{{item.noteRest}}</view><view wx:if="{{item.warn}}" class="prewarn {{item.warnLv}}">{{item.warn}}</view><view class="tact">
           <view class="ta {{item.picked?'on':''}}" data-key="{{item.key}}" bindtap="toggle">{{item.picked ? L.t(i,'✓ 已加入排片') : L.t(i,'+ 加入排片')}}</view>

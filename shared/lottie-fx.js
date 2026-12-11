@@ -6,9 +6,9 @@
 (function (root) {
   var NAMES = ['stamp', 'reveal', 'reel'];
   var SLOT = { ink: [1, 0, 0], gold: [0, 1, 0], muted: [0, 0, 1] };
-  // 浅色与暗色的默认色值，与网站 app.css 的 --accent / --gold / --muted 一致（小程序用自己的色值，见 miniprogram/utils/fx.js）
+  // 浅色与暗色的默认色值，与 shared/tokens.js 的 --accent / --gold / --muted 一致（网站与小程序同一套）
   var PAL = {
-    light: { ink: '#8e2a22', gold: '#b8892f', muted: '#7a6a55' },
+    light: { ink: '#8e2a22', gold: '#b8892f', muted: '#6b5c48' },
     dark: { ink: '#e0705e', gold: '#d8b46a', muted: '#a8977f' }
   };
   function rgb(c) {

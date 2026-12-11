@@ -9,10 +9,6 @@ on:
         description: '全部重取（默认只取还没有头像的导演）'
         type: boolean
         default: false
-  push:
-    branches: ['claude/director-photos']
-    paths:
-      - tools/fetch-director-photos.js
 permissions:
   contents: write
 concurrency:

@@ -2,7 +2,7 @@
    组件样式隔离，颜色与 --r 都在这里给默认值；cfg.js 的 ps（--r、--fr，暗色时再带一串颜色）经 style 覆盖。 */
 .tb {
   --r: calc(100vw / 750); --fr: calc(100vw / 750);
-  --surface: #f8f2e6; --muted: #7a6a55; --accent: #8e2a22;
+  --surface: #f8f2e6; --muted: #6b5c48; --accent: #8e2a22;
   --g-tint: rgba(248, 242, 230, .7); --g-rim: rgba(255, 255, 255, .62); --g-hi: rgba(255, 255, 255, .85); --g-shade: rgba(43, 33, 23, .2);
   --g-lens: rgba(255, 255, 255, .5); --g-lens-hi: rgba(255, 255, 255, .9);
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; box-sizing: border-box;
