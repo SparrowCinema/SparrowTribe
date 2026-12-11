@@ -140,9 +140,9 @@ function licenseGroup(l) {
   return '其他：' + l;
 }
 
-async function main() {
+// 按影片 IMDb 编号在维基数据对上导演（fetch-director-photos.js 也用这一步，只用这样对上的照片）
+async function matchByFilms(limit) {
   const people = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/people.json'), 'utf8')).people;
-  const limit = +arg('--limit', 0) || people.length;
   const idx = P.index(people);
   const films = loadFilms();
 
@@ -152,7 +152,7 @@ async function main() {
     const ids = P.idsOf(f, idx);
     ids.forEach(id => { if (id && byPerson.has(id)) byPerson.get(id).push({ f, n: ids.length }); });
   }
-  const targets = people.slice(0, limit).filter(p => byPerson.get(p.id).length);
+  const targets = people.slice(0, limit || people.length).filter(p => byPerson.get(p.id).length);
 
   // 1. 按影片 IMDb 编号
   const imdbIds = [...new Set(targets.flatMap(p => byPerson.get(p.id).map(x => imdbOf(x.f)).filter(Boolean)))];
@@ -168,6 +168,11 @@ async function main() {
       if (d) { result.set(p.id, Object.assign({ via: 'film', film: f.id }, d)); break; }
     }
   }
+  return { people, films, byPerson, targets, result };
+}
+
+async function main() {
+  const { films, byPerson, targets, result } = await matchByFilms(+arg('--limit', 0));
 
   // 2. 按名字兜底
   let i = 0;
@@ -218,4 +223,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { main, sameName, licenseGroup, imdbOf };
+module.exports = { main, matchByFilms, sameName, licenseGroup, imdbOf, get, sleep, UA };

@@ -1,0 +1,42 @@
+name: Fetch director photos
+# 导演头像（2026-12-12）：从维基共享资源取导演照片存成 people/<编号>.jpg，署名写进 data/people-photos.json，
+# 然后提交回运行它的分支（不会直接改 main；在 main 上手动运行时会新开一个 bot/director-photos-<编号> 分支，需要再开 PR 合并）。
+# 只取按影片 IMDb 编号对上的导演，规则见 tools/fetch-director-photos.js。
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: '全部重取（默认只取还没有头像的导演）'
+        type: boolean
+        default: false
+  push:
+    branches: ['claude/director-photos']
+    paths:
+      - tools/fetch-director-photos.js
+permissions:
+  contents: write
+concurrency:
+  group: director-photos-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install ImageMagick
+        run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+      - name: Fetch photos
+        run: node tools/fetch-director-photos.js ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Commit photos to a branch
+        run: |
+          git add people data/people-photos.json
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "导演头像：从维基共享资源更新照片与署名"
+          BR="${GITHUB_REF_NAME}"
+          if [ "$BR" = "main" ]; then BR="bot/director-photos-${GITHUB_RUN_ID}"; fi
+          git push origin "HEAD:refs/heads/$BR"
+          echo "已提交到分支 $BR" >> "$GITHUB_STEP_SUMMARY"
