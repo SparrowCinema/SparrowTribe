@@ -61,8 +61,8 @@ function dataset() {
   const en = read('data/i18n/en.json');
   const people = optional('data/people.json',{people:[]}).people||[];
   const profiles = Profiles.build(people, films, en.films||{}, optional('data/people-bios.json',{profiles:{}}).profiles||{});
-  const withProfiles = withPhotos(people, optional('data/people-photos.json',{photos:[]}).photos||[]).map(p => Object.assign({}, p, {profile:profiles[p.id]}));
-  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:withProfiles};
+  const peopleWithPhotos = withPhotos(people, optional('data/people-photos.json',{photos:[]}).photos||[]);
+  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:peopleWithPhotos,peopleBios:profiles};
 }
 function main() {
   const check = process.argv.includes('--check');
@@ -76,7 +76,7 @@ function main() {
   };
   const out = Scale.build(d,write);
   // Same profile data consumed by the website on demand and the mini program via v3 metadata.
-  write('data/people-profiles.json', {profiles:Object.fromEntries(d.people.map(p=>[p.id,p.profile]))});
+  write('data/people-profiles.json', {profiles:d.peopleBios||{}});
   const en={...d.en,films:Object.fromEntries(Object.entries(d.en.films||{}).map(([id,f])=>[id,Object.fromEntries(Object.entries(f).filter(([k])=>!Scale.DROP.includes(k)))]))};
   write('data/scale/en-lite.json',en);
   console.log('scale v3:',JSON.stringify(out),'max',Math.round(max/1024)+'KB','total',Math.round(total/1024)+'KB');

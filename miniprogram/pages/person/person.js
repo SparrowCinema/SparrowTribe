@@ -39,7 +39,7 @@ Page({
     const en = I.isEn(), idx = U.index(data), all = W.all();
     const films = (Dirs.filmMap(data).get(id) || []).slice().sort((a, b) => (+b.y || 0) - (+a.y || 0) || String(a.cn).localeCompare(String(b.cn), en ? 'en' : 'zh'));
     const solo = films.filter(f => Dirs.entries(f, false, data).length === 1 && !f.coDirector);
-    const profile = p.profile || {}, life = (en ? profile.lifeEn : profile.life) || (solo.find(f => f.dirLife) || {}).dirLife || '';
+    const profile = p.profile || (data.peopleBios && data.peopleBios[id]) || {}, life = (en ? profile.lifeEn : profile.life) || (solo.find(f => f.dirLife) || {}).dirLife || '';
     const name = en ? (p.o || p.cn) : p.cn, other = en ? (p.o ? p.cn : '') : (p.o || '');
     const alts = Dirs.alts(p, en);
     const seenOf = f => { const w = all[f.id]; return !!(w && !w.del && w.d); };
