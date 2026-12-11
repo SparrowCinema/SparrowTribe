@@ -35,7 +35,7 @@ function cleanArtist(html) {
   s = s.replace(/\s*derivative work:.*$/i, '').replace(/:\s*автор.*$/i, '');
   s = s.replace(/^(foto|photo|photograph|photographer)\s*:\s*/i, '').replace(/\s*\/\s*ausschnitt:.*$/i, '');
   s = s.replace(/\s*\[[^\]]*\]?.*$/, '');                          // 方括号里的说明
-  s = s.replace(/^user:/i, '').replace(/\s+from\s+[A-Z][^,]*(,\s*[^,]+)*$/, ''); // Flickr：「名字 from 城市, 国家」
+  s = s.replace(/^user:/i, '').replace(/\s*\(uploader:[^)]*\)/i, '').replace(/\.?\s+from\s+.*$/i, ''); // Flickr：「名字 from 城市, 国家」 // Flickr：「名字 from 城市, 国家」
   s = s.replace(/,\s+(an?|the)\s.*$/i, '').replace(/;.*$/, '').replace(/([a-z]{2})\.\s+[A-Z].*$/, "$1").replace(/…$/, '').trim();
   if (/unknown|anonymous|^first published|work-for-hire/i.test(s)) s = '';
   return s.length > 40 ? s.slice(0, 38).trim() + '…' : s;

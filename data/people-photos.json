@@ -1,5 +1,5 @@
 {"note": "导演头像署名（tools/fetch-director-photos.js 生成，照片在 people/<编号>.jpg）。只用按影片 IMDb 编号在维基数据对上的照片；hide 里的编号不放头像（手动维护）。",
-"hide": [],
+"hide": ["alberto-vazquez","helena-hufnagel","janos-zsombolyai","paul-andrew-williams"],
 "photos": [
 {"id":"aaron-horvath","f":"people/aaron-horvath.jpg","w":320,"h":480,"by":"Gage Skidmore","lic":"CC BY-SA 2.0","licUrl":"https://creativecommons.org/licenses/by-sa/2.0","src":"https://commons.wikimedia.org/wiki/File:Aaron_Horvath_by_Gage_Skidmore.jpg","qid":"Q47492998"},
 {"id":"abbas-kiarostami","f":"people/abbas-kiarostami.jpg","w":320,"h":369,"by":"Pedro J Pacheco","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:Abbas_Kiarostami-Murcia_(cropped).jpg","qid":"Q55210"},
