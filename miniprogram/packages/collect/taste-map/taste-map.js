@@ -1,4 +1,4 @@
-// 我的趣味图谱：个人 / 社区四象限 + AI 观影画像评语（从「我的 › 成长」移出，成为「我的」里个人排片与海报墙之间的独立板块）
+// 我的趣味图谱：个人 / 社区四象限 + 影展人格解读（从「我的 › 成长」移出，成为「我的」里个人排片与海报墙之间的独立板块）
 const U=require('../../../utils/util.js'),W=require('../../../utils/watched.js'),I=require('../../../utils/i18n.js'),Taste=require('../../../utils/taste.js'),C=require('../../../utils/community.js'),Lib=require('../../../utils/library.js'),CFG=require('../../../utils/cfg.js');
 const app=getApp();
 const getSt=k=>{try{return wx.getStorageSync(k);}catch(e){return '';}};
@@ -16,7 +16,7 @@ Page({
    aipLocked:!q.ok,
    aipLockedMsg:q.ok?'':TP.formatQuotaMsg(q,en),
    aipRefreshLabel:TP.quotaBtnLabel(q,busy,en),
-   aipGenLabel:busy?I.tr('正在生成观影评语…'):(!q.ok?TP.quotaBtnLabel(q,false,en):I.tr('生成 AI 观影评语'))
+   aipGenLabel:busy?I.tr('正在生成解读…'):(!q.ok?TP.quotaBtnLabel(q,false,en):I.tr('生成我的影展人格解读'))
   };
  },
  build(){const data=app.globalData.data;if(!data)return;const community=this.data.tasteMode==='community',entries=community?data.films.filter(f=>!f.ev&&C.get(f.id)?.pairN>=3).map(f=>{const a=C.get(f.id);return {id:f.id,f,rec:{fun:a.pairFun,bore:a.pairBore},community:true};}):W.entries(data,U.index(data)),low=community?data.films.filter(f=>{const a=C.get(f.id);return !f.ev&&a&&(a.funN||a.boreN)&&a.pairN<3;}).length:0;const TR=require('../utils/taste-report.js'),TP=require('../utils/taste-portrait.js');this.setData({tasteMap:Taste.map(entries,I.isEn()),tasteLow:low});const mine=W.entries(data,U.index(data)),ys=TR.years(mine).map(x=>x.y);let year=this.data.year;if(year&&!ys.includes(year))year='';const vr=TR.validRows(mine),ps=(data.programmes||[]).map(p=>{const t=this.inProg(p.id);return {id:p.id,name:I.isEn()&&p.en||p.name,n:vr.filter(x=>t(x.f)).length};}).filter(x=>x.n);let prog=this.data.prog;if(prog&&!ps.some(x=>x.id===prog))prog='';if(prog)year='';this._progs=ps;const sc=this.scope();const built=TP.buildPayload(mine,{en:I.isEn(),...sc,tasteReport:TR});const fp=TP.fingerprint(built.payload);const hit=built.ok?TP.readCache(getSt,TP.MINI_CACHE_KEY,fp):null;this._aip={built,fp};const meta=built.payload.scope+' · '+(I.isEn()?(built.watchedCount+' watched'+(built.ratedCount?' · '+built.ratedCount+' taste-rated':'')):(built.watchedCount+' 部看过'+(built.ratedCount?' · '+built.ratedCount+' 部已评趣味':'')));this.setData(Object.assign({years:ys,year,yearIndex:year?ys.indexOf(year)+1:0,yearLabels:[I.tr('全部年份'),...ys],prog,progIndex:prog?ps.findIndex(x=>x.id===prog)+1:0,progLabels:[I.tr('全部专题'),...ps.map(x=>x.name)],reportN:TR.analyze(mine,{en:I.isEn(),...sc}).n,aipOk:built.ok,aipMeta:meta,aipCached:!!(hit&&hit.cached),aipPortrait:hit?hit.portrait:null},this.quotaPatch(TP,this.data.aipBusy)));},
@@ -41,8 +41,8 @@ Page({
   if(!force){const hit=TP.readCache(getSt,TP.MINI_CACHE_KEY,fp);if(hit&&hit.portrait){this.setData(Object.assign({aipPortrait:hit.portrait,aipCached:true,aipFold:false,aipMsg:'',aipTone:''},this.quotaPatch(TP,false)));return;}}
   const quota=TP.checkQuota(getSt,TP.MINI_QUOTA_KEY);
   if(!quota.ok){this.setData(Object.assign({aipFold:false,aipMsg:TP.formatQuotaMsg(quota,en),aipTone:'warn'},this.quotaPatch(TP,false)));return;}
-  if(!wx.cloud){this.setData(Object.assign({aipFold:false,aipMsg:I.tr('AI 观影画像暂不可用，请稍后再试；上方离线趣味图谱仍可正常使用。'),aipTone:'warn'},this.quotaPatch(TP,false)));return;}
-  this.setData(Object.assign({aipBusy:true,aipFold:false,aipMsg:I.tr('正在结合你的片单与四象限撰写评语…'),aipTone:''},this.quotaPatch(TP,true)));
+  if(!wx.cloud){this.setData(Object.assign({aipFold:false,aipMsg:I.tr('影展人格解读暂不可用，请稍后再试；上方离线趣味图谱仍可正常使用。'),aipTone:'warn'},this.quotaPatch(TP,false)));return;}
+  this.setData(Object.assign({aipBusy:true,aipFold:false,aipMsg:I.tr('正在结合你的片单与四象限撰写解读…'),aipTone:''},this.quotaPatch(TP,true)));
   wx.cloud.callFunction({name:'taste',data:{action:'portrait',payload:built.payload}}).then(cr=>{
    if(!this._ready)return;
    const out=cr&&cr.result;
@@ -51,7 +51,7 @@ Page({
     if(saved){
      TP.recordQuota(getSt,setSt,TP.MINI_QUOTA_KEY);
      this.setData(Object.assign({aipBusy:false,aipPortrait:saved,aipCached:true,aipMsg:'',aipTone:''},this.quotaPatch(TP,false)));
-     wx.showToast({title:I.tr('AI 观影评语已生成并缓存在本机'),icon:'none'});
+     wx.showToast({title:I.tr('影展人格解读已生成并保存在本机'),icon:'none'});
      return;
     }
    }
@@ -61,12 +61,12 @@ Page({
     const lq=TP.lockQuota(getSt,setSt,TP.MINI_QUOTA_KEY,out&&out.retryAfterSec,out&&out.scope);
     msg=TP.formatQuotaMsg(lq,en);
    }else{
-    msg=I.tr('AI 观影画像暂不可用，请稍后再试；上方离线趣味图谱仍可正常使用。');
+    msg=I.tr('影展人格解读暂不可用，请稍后再试；上方离线趣味图谱仍可正常使用。');
    }
    this.setData(Object.assign({aipBusy:false,aipMsg:msg,aipTone:'warn'},this.quotaPatch(TP,false)));
   }).catch(()=>{
    if(!this._ready)return;
-   this.setData(Object.assign({aipBusy:false,aipMsg:I.tr('AI 观影画像暂不可用，请检查网络后重试；上方离线趣味图谱仍可正常使用。'),aipTone:'warn'},this.quotaPatch(TP,false)));
+   this.setData(Object.assign({aipBusy:false,aipMsg:I.tr('影展人格解读暂不可用，请检查网络后重试；上方离线趣味图谱仍可正常使用。'),aipTone:'warn'},this.quotaPatch(TP,false)));
   });
  },
  shareAiPortrait(){
@@ -82,9 +82,9 @@ Page({
    const marks=await Promise.all(['/images/brand/sparrow-movies-sq.png','/images/brand/sparrow-tribe-sq.png'].map(load)),qrImg=await load('/images/brand/miniprogram-code.jpg'),k=.8;
    const d0=new Date(),dateStr=d0.getFullYear()+'.'+String(d0.getMonth()+1).padStart(2,'0')+'.'+String(d0.getDate()).padStart(2,'0');
    const cardOpts={
-    en,holder:(W.holder&&W.holder())||'',scope:built.payload.scope,watchedCount:built.watchedCount,ratedCount:built.ratedCount,
+    en,plain:true,holder:(W.holder&&W.holder())||'',scope:built.payload.scope,watchedCount:built.watchedCount,ratedCount:built.ratedCount,
     tasteSummary:built.payload.tasteSummary||null,date:dateStr,T:I.tr,
-    footer:(cc,y,HH)=>R.footer(cc,{qrImg,marks,T:I.tr,en,footLine:I.tr('长按识别，生成你的 AI 观影画像')},y,HH)
+    footer:(cc,y,HH)=>R.footer(cc,{qrImg,marks,T:I.tr,en,footLine:I.tr('长按识别，生成你的影展人格解读')},y,HH)
    };
    canvas.width=Math.round(TP.CARD_W*k);canvas.height=10;let c=canvas.getContext('2d');
    const H=TP.cardHeight(c,portrait,cardOpts);
