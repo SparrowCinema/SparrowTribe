@@ -51,7 +51,7 @@ for (const p of people) {
 }
 
 // 3. 片单里的每位导演都有编号
-let creditCount = 0;
+let creditCount = 0, partDirCount = 0;
 const idx = P.index(people), cat = read('data/catalog.json'), en = read('data/i18n/en.json').films || {};
 const missing = [], used = new Set(); let n = 0;
 for (const prog of cat.programmes || []) {
@@ -103,6 +103,14 @@ assert(JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8
   const varda = Dirs.filmMap(data).get('agnes-varda') || [];
   assert(varda.length >= 2, 'Agnès Varda films under both spellings belong to one director page');
   assert.equal(Dirs.links({ id: 'x', dir: '没有这个人', dirO: 'Nobody Here' }, false, data).length, 0, 'unknown directors stay plain text');
+  // 短片合辑里每部短片的导演（2026-12-12）：都要对上编号，网站和小程序才能点
+  for (const f of films) for (const m of f.parts || []) {
+    if (!m.dir) continue;
+    const ls = Dirs.partLinks(m, data);
+    assert(ls.length && ls.every(x => x.id), 'short-film director not in data/people.json: ' + f.id + ' ' + m.dir);
+    partDirCount += ls.length;
+  }
+  assert.equal(Dirs.partLinks({ dir: '没有这个人' }, data).length, 0, 'unknown short-film directors stay plain text');
 }
 
 // 5. 导演头像（2026-12-12）：署名表里每张照片都在、属于人物表里的人、公开授权且有来源；hide 里的人没有头像；署名和首字的写法
@@ -148,4 +156,4 @@ let photoCount = 0;
   creditCount = linked;
 }
 
-console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '; ' + creditCount + ' writer/cast names link to a person page.');
+console.log('PASS: ' + people.length + ' directors have stable person ids; ' + (n - missing.length) + ' of ' + n + ' director credits resolve, spelling variants merge' + (photoCount ? '; ' + photoCount + ' director photos have credits' : '') + '; ' + creditCount + ' writer/cast names and ' + partDirCount + ' short-film directors link to a person page.');

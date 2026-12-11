@@ -49,7 +49,20 @@ function dirAvatarHTML(f){
   return `<span class="fd-av${ph?" has-ph":""}" data-dir-av="${esc(f.id)}"${credit?` title="${esc(credit)}"`:""}>${esc(String(f.dir||"").charAt(0))}${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:""}</span>`;
 }
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("fd-av")){t.parentNode.classList.remove("has-ph");t.parentNode.removeAttribute("title");t.remove();}},true);
+/* 短片合辑「收录短片」里每部短片的导演（2026-12-12）：对上编号的名字同样可以点；英文版有外文名时显示外文名 */
+function partDirNamesHTML(f,i){
+  const m=(f.parts||[])[i];if(!m||!m.dir)return "";
+  const en=LANG==="en";let inner=esc(en&&m.dirO?m.dirO:m.dir);
+  if(PEOPLE_IDX){
+    const ds=SparrowPeople.directorsOf({dir:m.dir,dirO:m.dirO||""});
+    const shown=en&&m.dirO?String(m.dirO).split(PEOPLE_SPLIT_SHOWN).map(s=>s.trim()).filter(Boolean):[];
+    const es=ds.map((d,k)=>({id:SparrowPeople.idOf(d,PEOPLE_IDX),name:shown.length===ds.length?shown[k]:(en&&d.o)||d.cn}));
+    if(es.some(e=>e.id))inner=es.map(e=>e.id?`<a class="dir-link" href="#person-${esc(e.id)}">${esc(e.name)}</a>`:esc(e.name)).join(" / ");
+  }
+  return `<span class="dir-names" data-part-dirs="${esc(f.id)}" data-i="${i}">${inner}</span>`;
+}
 function refreshDirLinks(){
+  document.querySelectorAll("[data-part-dirs]").forEach(el=>{const f=F[el.dataset.partDirs];if(f)el.outerHTML=partDirNamesHTML(f,+el.dataset.i);});
   document.querySelectorAll("[data-dir-av]").forEach(el=>{const f=F[el.dataset.dirAv];if(f)el.outerHTML=dirAvatarHTML(f);});
   document.querySelectorAll("[data-dirs]").forEach(el=>{const f=F[el.dataset.dirs];if(f)el.outerHTML=dirNamesHTML(f,!!el.dataset.co);});
   document.querySelectorAll("[data-credits]").forEach(el=>{const f=F[el.dataset.credits];if(f)el.outerHTML=creditNamesHTML(f,el.dataset.kind);});
