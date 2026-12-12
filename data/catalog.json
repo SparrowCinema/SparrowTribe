@@ -4625,8 +4625,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.019,
-        -105.277
+        40.019166,
+        -105.277468
       ],
       "tz": "America/Denver",
       "transit": "紧邻 Pearl Street 步行街中心，可乘博尔德 HOP 环线巴士直达"
@@ -4649,12 +4649,22 @@
           "id": "gordon-gamm",
           "short": "Gordon Gamm厅",
           "name": "Gordon Gamm Theater"
+        },
+        {
+          "id": "gallery",
+          "short": "画廊空间",
+          "name": "Gallery, The Dairy"
+        },
+        {
+          "id": "vanderveer",
+          "short": "Vanderveer厅",
+          "name": "Vanderveer, The Dairy"
         }
       ],
       "city": "博尔德",
       "geo": [
-        40.0209,
-        -105.2597
+        40.019515,
+        -105.260694
       ],
       "tz": "America/Denver",
       "transit": "位于 Walnut St，可乘 RTD 公交或 HOP 环线巴士前往"
@@ -4676,8 +4686,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0101,
-        -105.2727
+        40.009979,
+        -105.272787
       ],
       "tz": "America/Denver",
       "transit": "位于科罗拉多大学博尔德分校校园内，可乘 HOP / Buff Bus 校车"
@@ -4699,8 +4709,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0086,
-        -105.2683
+        40.008432,
+        -105.268939
       ],
       "tz": "America/Denver",
       "transit": "位于科罗拉多大学博尔德分校校园内，步行可达麦基礼堂"
@@ -4722,8 +4732,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0089,
-        -105.2735
+        40.008142,
+        -105.273548
       ],
       "tz": "America/Denver",
       "transit": "位于科罗拉多大学博尔德分校剧院大楼内，毗邻麦基礼堂"
@@ -4745,8 +4755,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        39.9987,
-        -105.2815
+        39.997613,
+        -105.280338
       ],
       "tz": "America/Denver",
       "transit": "位于 Flatirons 山麓肖托夸公园内，影展期间提供接驳巴士"
@@ -4768,8 +4778,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0201,
-        -105.2747
+        40.020054,
+        -105.275365
       ],
       "tz": "America/Denver",
       "transit": "距 Pearl Street 步行约 3 分钟"
@@ -4791,8 +4801,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0135,
-        -105.2732
+        40.014063,
+        -105.273054
       ],
       "tz": "America/Denver",
       "transit": "位于博尔德溪畔，距市中心与 CU 校园步行均约 10 分钟"
@@ -4804,7 +4814,7 @@
       "brand": "Casey Middle School",
       "store": "礼堂",
       "fmt": [],
-      "addr": "1301 High St, Boulder, CO 80302",
+      "addr": "1301 High St, Boulder, CO 80304",
       "halls": [
         {
           "id": "main",
@@ -4814,8 +4824,8 @@
       ],
       "city": "博尔德",
       "geo": [
-        40.0235,
-        -105.2788
+        40.023195,
+        -105.279271
       ],
       "tz": "America/Denver",
       "transit": "位于 Pearl Street 北侧，步行可达博尔德剧院"
@@ -4830,18 +4840,170 @@
       "addr": "1700 29th St, Boulder, CO 80301",
       "halls": [
         {
-          "id": "main",
-          "short": "主厅",
-          "name": "Main Hall"
+          "id": "c1",
+          "short": "1厅",
+          "name": "Cinemark Century - 1"
+        },
+        {
+          "id": "c3",
+          "short": "3厅",
+          "name": "Cinemark Century - 3"
+        },
+        {
+          "id": "c4",
+          "short": "4厅",
+          "name": "Cinemark Century - 4"
+        },
+        {
+          "id": "c5",
+          "short": "5厅",
+          "name": "Cinemark Century - 5"
+        },
+        {
+          "id": "c6",
+          "short": "6厅",
+          "name": "Cinemark Century - 6"
+        },
+        {
+          "id": "c7",
+          "short": "7厅",
+          "name": "Cinemark Century - 7"
+        },
+        {
+          "id": "c8",
+          "short": "8厅",
+          "name": "Cinemark Century - 8"
+        },
+        {
+          "id": "c9",
+          "short": "9厅",
+          "name": "Cinemark Century - 9"
+        },
+        {
+          "id": "c10",
+          "short": "10厅",
+          "name": "Cinemark Century - 10"
+        },
+        {
+          "id": "c11",
+          "short": "11厅",
+          "name": "Cinemark Century - 11"
+        },
+        {
+          "id": "c12",
+          "short": "12厅",
+          "name": "Cinemark Century - 12"
+        },
+        {
+          "id": "c13",
+          "short": "13厅",
+          "name": "Cinemark Century - 13"
+        },
+        {
+          "id": "c16",
+          "short": "16厅",
+          "name": "Cinemark Century - 16"
         }
       ],
       "city": "博尔德",
       "geo": [
-        40.0169,
-        -105.2557
+        40.017292,
+        -105.254308
       ],
       "tz": "America/Denver",
       "transit": "位于 Twenty Ninth Street 商圈东侧（媒体与业界主放映场地）"
+    },
+    {
+      "id": "bd-canyon-theater",
+      "short": "峡谷剧院",
+      "name": "博尔德公共图书馆峡谷剧院",
+      "brand": "Boulder Public Library",
+      "store": "Canyon Theater",
+      "fmt": [],
+      "addr": "1001 Arapahoe Ave, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "剧院",
+          "name": "Canyon Theater"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.014811,
+        -105.282018
+      ],
+      "tz": "America/Denver",
+      "transit": "位于博尔德溪畔公共图书馆主馆内，距市中心步行约 8 分钟"
+    },
+    {
+      "id": "bd-the-market",
+      "short": "The Market",
+      "name": "The Market（颁奖礼场地）",
+      "brand": "The Market",
+      "store": "博尔德",
+      "fmt": [],
+      "addr": "1651 Broadway St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主厅",
+          "name": "The Market"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.013693,
+        -105.279289
+      ],
+      "tz": "America/Denver",
+      "transit": "位于百老汇大道，2027 圣丹斯评审团与观众奖颁奖典礼场地"
+    },
+    {
+      "id": "bd-hq-rink",
+      "short": "影展总部",
+      "name": "圣丹斯影展总部（The Rink）",
+      "brand": "Sundance HQ",
+      "store": "The Rink",
+      "fmt": [],
+      "addr": "1722 14th St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "主空间",
+          "name": "HQ at The Rink"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.015353,
+        -105.275966
+      ],
+      "tz": "America/Denver",
+      "transit": "距 Pearl Street 步行约 3 分钟，影展官方总部与活动空间"
+    },
+    {
+      "id": "bd-old-main",
+      "short": "老主楼礼堂",
+      "name": "科罗拉多大学老主楼",
+      "brand": "CU Boulder",
+      "store": "Old Main",
+      "fmt": [],
+      "addr": "1600 Pleasant St, Boulder, CO 80302",
+      "halls": [
+        {
+          "id": "main",
+          "short": "礼堂",
+          "name": "Old Main"
+        }
+      ],
+      "city": "博尔德",
+      "geo": [
+        40.009223,
+        -105.273357
+      ],
+      "tz": "America/Denver",
+      "transit": "位于科罗拉多大学博尔德分校校园内，毗邻麦基礼堂与罗伊·格林剧院"
     },
     {
       "id": "rt-de-doelen",

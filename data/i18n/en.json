@@ -353,7 +353,8 @@
     "家庭日场": "Family Matinee",
     "新前沿": "New Frontier",
     "剧集": "Episodic",
-    "剧集试播": "Episodic Pilot Showcase"
+    "剧集试播": "Episodic Pilot Showcase",
+    "官方剧照": "Official Still"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -31267,6 +31268,34 @@
           "short": "WORM"
         }
       }
+    },
+    "bd-canyon-theater": {
+      "name": "Canyon Theater (Boulder Public Library)",
+      "short": "Canyon Theater",
+      "brand": "Boulder Public Library",
+      "store": "Canyon Theater",
+      "transit": "Inside the Main Boulder Public Library along Boulder Creek, ~8 min walk from Downtown"
+    },
+    "bd-the-market": {
+      "name": "The Market",
+      "short": "The Market",
+      "brand": "The Market",
+      "store": "Boulder",
+      "transit": "On Broadway St; venue for the 2027 Sundance Film Festival Awards Ceremony"
+    },
+    "bd-hq-rink": {
+      "name": "HQ at The Rink",
+      "short": "HQ at The Rink",
+      "brand": "Sundance HQ",
+      "store": "The Rink",
+      "transit": "Festival Headquarters and community space, ~3 min walk from Pearl Street"
+    },
+    "bd-old-main": {
+      "name": "Old Main (CU Boulder)",
+      "short": "Old Main",
+      "brand": "CU Boulder",
+      "store": "Old Main",
+      "transit": "On the CU Boulder campus, adjacent to Macky Auditorium and Roe Green Theatre"
     }
   },
   "ui": {
