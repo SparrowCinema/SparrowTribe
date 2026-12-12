@@ -74,9 +74,23 @@ const FestivalPrint=(()=>{
         text((m.top.length?'NO. 01   /   ':'')+title(f),64,908,56,940,accent,serif);
         text([m.p.city,m.p.period].filter(Boolean).join('   /   '),64,975,30);
       }
-      text(m.all?t('已看 '+n+' / '+m.total+' 部　'+(100*n/m.total).toFixed(1)+'%','Seen '+n+' / '+m.total):t('本届看了 '+n+' 部电影',n+' films at the festival'),64,1112,53,940,ink,serif);
+      if(m.qr){
+        const size=m.qr.length,cell=Math.floor(174/(size+8)),side=(size+8)*cell;
+        rect(1016-side,1038,side,side,'#ffffff');
+        m.qr.forEach((row,i)=>row.forEach((v,j)=>{
+          if(v)rect(1016-side+(4+j)*cell,1038+(4+i)*cell,cell,cell,'#171717');
+        }));
+      }
       const unknown=m.films.some(f=>!Number(f.min));
-      text((unknown?t('已知片长合计 ','Known runtimes '):'')+Math.floor(mins/60)+'h '+num(mins%60)+'m'+(m.all?t('   ·   含别处观看','   ·   Includes other screenings'):''),66,1170,32,940,accent);
+      const duration=Math.floor(mins/60)+'h '+num(mins%60)+'m';
+      const headline=m.all?t('已看 '+n+' / '+m.total+' 部　'+(100*n/m.total).toFixed(1)+'%','Seen '+n+' / '+m.total):t('本届看了 '+n+' 部电影',n+' films at the festival');
+      if(dark||m.all){
+        text(headline,64,1112,53,736,ink,serif);
+        text((unknown?t('已知片长合计 ','Known runtimes '):'')+duration+(m.all?t('   ·   含别处观看','   ·   Includes other screenings'):''),66,1170,32,736,accent);
+      }else{
+        text(duration,64,1124,80,736,ink,serif);
+        text(unknown?t('仅统计已知片长','Known runtimes only'):t('片长合计 · 不含映后交流','Total runtime · Excludes Q&As'),66,1176,30,736,accent);
+      }
       const chars=[...m.caption];
       [0,24].forEach((i,j)=>text(chars.slice(i,i+24).join(''),64,1252+47*j,36,940,ink,serif));
     }else{
@@ -90,8 +104,23 @@ const FestivalPrint=(()=>{
         else{image(a[0],64,305,952,506,true);a.slice(1).forEach((im,i)=>image(im,64+i*486,832,466,478,true));}
       }else part.films.forEach((f,i)=>{
         const k=part.offset+i+1;
-        if(top){
-          const y=308+i*204;
+        if(!top&&part.films.length<=3){
+          const y=310+i*337;
+          film(f,64,y,202,303);
+          text(num(k)+'   /   '+(f.year||''),300,y+62,28,698,accent);
+          text(title(f),300,y+140,48,705,ink,serif);
+          text(f.en===f.cn?'':f.en,300,y+198,30,697);
+          text([f.dir,f.min?f.min+' min':''].filter(Boolean).join(' · '),300,y+262,28,697);
+        }else if(top){
+          const roomy=part.films.length<=3;
+          const y=308+i*(roomy?334:204);
+          if(roomy){
+            rect(64,y,952,1,accent);text(num(k),65,y+166,55,105,accent,serif);
+            film(f,180,y+19,190,285);text(title(f),408,y+126,48,606,ink,serif);
+            text(f.en===f.cn?'':f.en,408,y+183,28,600);
+            text([f.dir,f.year].filter(Boolean).join(' · '),408,y+238,28,600);
+            return;
+          }
           rect(64,y,952,1,accent);text(num(k),65,y+112,50,100,accent,serif);
           film(f,180,y+12,118,176);text(title(f),332,y+87,44,680,ink,serif);
           text([f.dir,f.year].filter(Boolean).join(' · '),332,y+142,28,676);

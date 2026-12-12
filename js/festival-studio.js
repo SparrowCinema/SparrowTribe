@@ -73,7 +73,8 @@ const FestivalStudio = (() => {
     const data=clean(saved||{here:[...previous.here],elsewhere:[...previous.seen]},films);
     const here=new Set(data.here), elsewhere=new Set(data.elsewhere);
     let top=data.top, photos=[], page=0, timer, edit=false, disposed=false, busy=false;
-    const cache=new Map();
+    const cache=new Map(),qr=qrMatrix(homeURL()+'#prog-'+p.id);
+    if(!here.size&&elsewhere.size)data.scope='all';
     const d=modal(p.name), $=s=>d.querySelector(s);
     d.classList.add('fs-studio');
     const select=(k,options)=>'<select aria-label="'+esc(k)+'">'+options.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('')+'</select>';
@@ -150,7 +151,7 @@ const FestivalStudio = (() => {
     }
     const model=()=>{
       const ids=selected(),order=[...top,...ids.filter(id=>!top.includes(id))];
-      return {p,films:order.map(id=>byID.get(id)),top:top.map(id=>byID.get(id)),photos,caption:data.caption,style:data.style,
+      return {p,qr,films:order.map(id=>byID.get(id)),top:top.map(id=>byID.get(id)),photos,caption:data.caption,style:data.style,
         total:films.length,count:here.size,coverage:here.size+elsewhere.size,all:data.scope==='all',en:LANG==='en',cache};
     };
     function picture(src,id){
@@ -187,6 +188,9 @@ const FestivalStudio = (() => {
         button('edit',lang('预览与编辑','Preview & edit')+' →','class="fs-primary" '+(here.size+elsewhere.size?'':'disabled'));
       for(const name of ['paper','ticket','poster','here','all'])$('[data-fs='+name+']').setAttribute('aria-pressed',String(name===data.style||name===data.scope));
       if(edit)ranks();else rows();
+      if(!edit&&!here.size&&elsewhere.size&&data.scope==='here'){
+        data.scope='all';$('[data-fs=all]').setAttribute('aria-pressed','true');$('[data-fs=here]').setAttribute('aria-pressed','false');
+      }
       preview();
     }
     async function exportImages(kind){
