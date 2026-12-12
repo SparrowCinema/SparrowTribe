@@ -1,4 +1,4 @@
-/* 麻雀观影护照 · 影院观影结算长图 + 观影印章（画布版）
+/* 麻雀观影护照 · 影展观影结算长图 + 观影印章（画布版）
  * 网站（shared/recap.js，以 window.SparrowRecap 使用）与小程序（miniprogram/utils/recap.js，由 tools/build-fallback.js 复制）共用同一份代码。
  * 只依赖 2d 画布接口，不碰 DOM / wx。
  *
@@ -101,6 +101,21 @@
 
   function posterLayout(o){const cols=Math.max(5,Math.min(10,Math.round(Number(o.posterCols)||5))),gap=16,w=(W-2*P-gap*(cols-1))/cols;return {cols,gap,w,h:w*1.5,row:w*1.5+(o.posterScores===false?20:58)};} /* posterScores:false 时海报下不画评分，行高随之缩短 */
   function posterHeight(o){return Array.isArray(o.sections)&&o.sections.includes('posters')&&(o.items||[]).length?60+Math.ceil(o.items.length/posterLayout(o).cols)*posterLayout(o).row:0;}
+  // Keep all recap sections on the same set of films. Exclusions live only in the open sheet.
+  function selectedFilms(pool, excluded) {
+    return pool.filter(e => !excluded.has(e.id));
+  }
+
+  function festivalStats(items, en) {
+    const days = new Map();
+    for (const {date} of items) {
+      if (date) days.set(date, (days.get(date) || 0) + 1);
+    }
+    const peak = [...days.keys()].sort().sort((a,b) => days.get(b) - days.get(a))[0];
+    return [[days.size, en ? 'Days at the movies' : '观影天数'],
+      [peak ? days.get(peak) : '—', (en ? 'Most in a day' : '单日最多') + (peak ? ' · ' + peak.slice(5).replace('-', '.') : '')]];
+  }
+
   function heightOf(o) {
     const n = (o.items || []).length;
     return (hasSection(o, 'cover') ? L.HEAD : 0) + (hasSection(o, 'stats') ? L.STATS : 0) + (hasSection(o, 'favorite') && o.fav ? L.FAV : 0) + (hasSection(o, 'programmes') && (o.progs || []).length > 1 ? L.PROGH + o.progs.length * L.PROGROW : 0) + (hasSection(o, 'stamps') && n ? L.WALLH + Math.ceil(n / 3) * L.CELL + 20 : 0) + (hasSection(o, 'list') && n ? L.LISTH + n * (L.ROW + (o.includeNotes ? 34 : 0)) : 0) + posterHeight(o) + (hasSection(o, 'footer') ? L.FOOT : 0);
@@ -118,8 +133,8 @@
     c.fillStyle = g; c.fillRect(0, 0, W, L.HEAD);
     c.strokeStyle = C.gold; c.globalAlpha = 0.75; c.lineWidth = 2; c.strokeRect(28, 28, W - 56, L.HEAD - 56); c.lineWidth = 1; c.strokeRect(38, 38, W - 76, L.HEAD - 76); c.globalAlpha = 1;
     c.fillStyle = C.gold; c.font = '600 22px ' + MONO; c.fillText(o.kicker || 'SPARROW FILM PASSPORT', P + 10, 112);
-    c.fillStyle = '#fffaf0'; { const tt = o.title || T('我的影院观影结算'), maxW = W - 2 * P - 300; let fz = o.en ? 58 : 70; c.font = '900 ' + fz + 'px ' + SERIF; while (fz > 36 && c.measureText(tt).width > maxW) { fz -= 2; c.font = '900 ' + fz + 'px ' + SERIF; } c.fillText(tt, P + 10, 210); }
-    c.font = '400 28px ' + SANS; c.globalAlpha = 0.85; c.fillText(o.sub || '', P + 10, 262); c.globalAlpha = 1;
+    c.fillStyle = '#fffaf0'; { const tt = o.title || T('我的影展观影结算'), maxW = W - 2 * P - 300; let fz = o.en ? 58 : 70; c.font = '900 ' + fz + 'px ' + SERIF; while (fz > 36 && c.measureText(tt).width > maxW) { fz -= 2; c.font = '900 ' + fz + 'px ' + SERIF; } c.fillText(tt, P + 10, 210, maxW); }
+    c.font = '400 28px ' + SANS; c.globalAlpha = 0.85; c.fillText(clip1(c, o.sub || '', W - 2 * P - 320), P + 10, 262); c.globalAlpha = 1;
     c.fillStyle = C.gold; c.fillRect(P + 10, 300, 64, 3);
     c.font = '400 22px ' + SANS; c.globalAlpha = 0.75; c.fillStyle = '#fffaf0'; c.fillText(T('麻雀观影护照') + ' · ' + T('麻雀映画 × 麻雀部落'), P + 10, 350); c.globalAlpha = 1;
     // 右上：金色大印
@@ -128,6 +143,10 @@
     c.font = '700 17px ' + MONO; arcText(c, 'SPARROW · FILM · PASSPORT', 0, 0, 104, true); arcText(c, 'ADMIT ONE · ' + (o.yearTag || ''), 0, 0, 104, false);
     c.font = '900 64px ' + MONO; c.fillText(String(items.length), 0, -6); c.font = '600 18px ' + SANS; c.fillText(T('部影片'), 0, 42);
     c.restore();
+    if (o.caption) {
+      c.fillStyle = C.gold; c.font = '600 30px ' + SANS;
+      c.fillText(clip1(c, o.caption, W - 2 * P - 60), P + 10, 400);
+    }
     y += L.HEAD;
     }
 
@@ -349,6 +368,6 @@
       (views > 1 && badge ? '<g class="st-x"><circle cx="172" cy="28" r="19" fill="#8e2a22" stroke="#f8f2e6" stroke-width="3"/><text x="172" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#fff6e4" font-family="ui-monospace,Menlo,monospace">×' + views + '</text></g>' : '') + (inl ? '</g>' : '') + '</svg>';
   }
 
-  const api = { W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
+  const api = { selectedFilms, festivalStats, W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowRecap = api;
 })(typeof window !== 'undefined' ? window : this);
