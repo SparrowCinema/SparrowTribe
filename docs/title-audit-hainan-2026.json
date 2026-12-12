@@ -9,9 +9,8 @@
     "renamed": 9,
     "pending": 0,
     "byStatus": {
-      "domestic-official": 132,
-      "douban-list": 1,
-      "existing-douban-metadata": 1
+      "domestic-official": 133,
+      "douban-list": 1
     }
   },
   "records": [
@@ -1912,8 +1911,8 @@
       "director": "Teodora Ana Mihai",
       "year": 2026,
       "previousTitle": "海瑟尔惨案",
-      "title": "海瑟尔惨案",
-      "status": "existing-douban-metadata",
+      "title": "海瑟尔，1985",
+      "status": "domestic-official",
       "douban": "36846022",
       "sources": [
         "https://movie.douban.com/awards/tiff-jp/39/nominees?k=a",
@@ -1921,7 +1920,7 @@
         "https://www.hiiff.net/films/289/"
       ],
       "festivalTitle": "海瑟尔，1985",
-      "note": "棕榈泉先前审核已采用豆瓣及国内通用名；海南的正式译名不同，保留统一主标题，不重复改回。"
+      "note": "2026-12-13 按用户要求改用海南官方译名《海瑟尔，1985》（金椰奖评委会大奖名单同名）；豆瓣名《海瑟尔惨案》保留为 cnDb。"
     },
     {
       "id": "hn26-house-of-the-wind",
