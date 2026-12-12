@@ -13,4 +13,30 @@ for (const R of [require('../shared/recap.js'), require('../miniprogram/utils/re
   assert.equal(R.selectedFilms(films,new Set(films.map(f=>f.id))).length,0);
   skipped.clear();
   assert.equal(R.selectedFilms(films,skipped).length,4);
+
+  // All combinations must end at the same offset from the bottom of the canvas.
+  const fav = {title:'很长的电影片名'.repeat(8),en:'A very long title '.repeat(8),score:9,shape:1};
+  const items = [fav,{title:'第二部',note:'笔记',shape:2}];
+  const progs = [{name:'甲',n:1},{name:'乙',n:1}];
+  let footerY, depth=0;
+  const ctx = new Proxy({
+    measureText:t=>({width:String(t).length*25}),
+    save(){depth++;},restore(){depth--;},
+    createLinearGradient:()=>({addColorStop(){}}),
+    fillText(t,x,y){if(t==='扫码盖下你的观影印章')footerY=y;}
+  }, {get:(o,k)=>o[k] ?? (()=>{})});
+  for(let mask=0;mask<64;mask++){
+    const sections=R.SECTIONS.filter((_,i)=>mask&(1<<i)).map(([key])=>key);
+    for(const includeNotes of [true,false]){
+      const options={items,fav,sections,progs,includeNotes,qr:[[1]],caption:'片'.repeat(26),
+        stats:R.festivalStats(films,false),sub:'2026 · 2026海南岛国际电影节'};
+      footerY=null;
+      R.draw(ctx,options);
+      assert.equal(depth,0);
+      assert.equal(footerY,R.heightOf(options)-R.FOOT+130);
+    }
+  }
+  const wall={items,qr:[[1]],sections:['cover','posters']};
+  R.draw(ctx,wall);
+  assert.ok(Math.abs(footerY-(R.heightOf(wall)-R.FOOT+130)) < 0.01);
 }

@@ -18,7 +18,7 @@
   const SERIF = '"Noto Serif SC","Songti SC",serif', SANS = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif', MONO = '"IBM Plex Mono",Menlo,monospace';
   const C = { paper: '#efe6d4', card: '#f8f2e6', ink: '#2b2117', muted: '#7a6a55', line: '#d8cbb1', red: '#8e2a22', leather: '#5a1712', gold: '#d9bc80', teal: '#2f6f6c' };
   const W = 1080, P = 64, CJK = /[　-〿㐀-鿿＀-￯]/;
-  const L = { HEAD: 460, STATS: 380, FAV: 400, PROGH: 120, PROGROW: 76, WALLH: 110, CELL: 310, LISTH: 120, ROW: 172, FOOT: 420 };
+  const L = { HEAD: 460, STATS: 380, FAV: 430, TICKET: 510, PROGH: 120, PROGROW: 76, WALLH: 110, CELL: 310, LISTH: 120, ROW: 172, FOOT: 420 };
   const SECTIONS = [['cover', '封面'], ['stats', '观影统计'], ['favorite', '本期最爱'], ['programmes', '专题统计'], ['stamps', '印章墙'], ['list', '观影清单']];
   const hasSection = (o, id) => id === 'footer' || !Array.isArray(o.sections) || o.sections.includes(id);
 
@@ -119,8 +119,97 @@
 
   function heightOf(o) {
     const n = (o.items || []).length;
-    return (hasSection(o, 'cover') ? L.HEAD : 0) + (hasSection(o, 'stats') ? L.STATS : 0) + (hasSection(o, 'favorite') && o.fav ? L.FAV : 0) + (hasSection(o, 'programmes') && (o.progs || []).length > 1 ? L.PROGH + o.progs.length * L.PROGROW : 0) + (hasSection(o, 'stamps') && n ? L.WALLH + Math.ceil(n / 3) * L.CELL + 20 : 0) + (hasSection(o, 'list') && n ? L.LISTH + n * (L.ROW + (o.includeNotes ? 34 : 0)) : 0) + posterHeight(o) + (hasSection(o, 'footer') ? L.FOOT : 0);
+    return (hasSection(o, 'cover') ? coverHeight(o) : 0) + (hasSection(o, 'stats') ? L.STATS : 0) + (hasSection(o, 'favorite') && o.fav ? L.FAV : 0) + (hasSection(o, 'programmes') && (o.progs || []).length > 1 ? L.PROGH + o.progs.length * L.PROGROW : 0) + (hasSection(o, 'stamps') && n ? L.WALLH + Math.ceil(n / 3) * L.CELL + 20 : 0) + (hasSection(o, 'list') && n ? L.LISTH + n * (L.ROW + (o.includeNotes ? 34 : 0)) : 0) + posterHeight(o) + (hasSection(o, 'footer') ? L.FOOT : 0);
   }
+
+  // A two-colour cinema ticket. Keep the poster wall's existing cover separate.
+  function festivalCover(c, o, T, items) {
+    const wine = '#68152a', coral = '#b33836', cream = '#fff1d2', gold = '#f6c477';
+    c.save();
+    c.fillStyle = wine; c.fillRect(0, 0, W, L.TICKET);
+    c.beginPath(); c.rect(0, 0, W, L.TICKET); c.clip();
+    // Projector rays and a film reel in the right-hand ticket stub.
+    const cx = 936, cy = 217;
+    for (let i = 0; i < 36; i++) {
+      c.save(); c.translate(cx, cy); c.rotate(i * Math.PI / 18);
+      c.fillStyle = '#862033'; c.beginPath(); c.moveTo(0,0);
+      c.lineTo(392,-17); c.lineTo(392,17); c.closePath(); c.fill(); c.restore();
+    }
+    const disk = (x, y, r, color) => {
+      c.fillStyle = color; c.beginPath(); c.arc(x,y,r,0,2*Math.PI); c.fill();
+    };
+    disk(cx,cy,163,coral); disk(cx,cy,154,wine); disk(cx,cy,147,gold);
+    for(let i=0;i<5;i++){
+      const a=i*2*Math.PI/5-1.25;
+      disk(cx+Math.cos(a)*89,cy+Math.sin(a)*89,40,wine);
+    }
+    disk(cx,cy,27,wine); disk(cx,cy,13,gold);
+    c.fillStyle = gold; c.font = '600 23px ' + MONO;
+    c.fillText('SPARROW  /  FILM PASSPORT', P, 72);
+    c.fillRect(P, 100, 610, 2);
+    c.fillStyle = cream; c.font = '900 78px ' + SERIF;
+    c.fillText(o.title || T('我的影展观影结算'), P - 3, 209, 670);
+    const sub=(o.sub || '').replace(/^(\d{4}) · \1(?=\D)/,'$1 · ');
+    c.font = '600 36px ' + SANS;
+    if(c.measureText(sub).width>650)c.font='600 29px '+SANS;
+    c.fillText(clip1(c, sub, 640), P, 282, 670);
+    c.fillStyle = gold; c.font = '400 31px ' + SERIF;
+    const caption=o.caption || T('麻雀映画 × 麻雀部落');
+    if(c.measureText(caption).width>704)c.font='400 26px '+SERIF;
+    c.fillText(caption, P, 365, 704);
+    c.fillStyle = cream;
+    for(let x=32;x<W-24;x+=24)c.fillRect(x,406,12,2);
+    disk(0,407,20,C.paper); disk(W,407,20,C.paper);
+    c.fillStyle = gold; c.font = '600 24px ' + MONO;
+    c.fillText('ADMIT ONE   /   ' + (o.yearTag || ''), P, 466);
+    c.textAlign = 'right';
+    c.fillText(String(items.length).padStart(2,'0') + (items.length===1?' FILM':' FILMS'), W-P, 466);
+    c.restore();
+  }
+
+  function festivalStatsPanel(c, o, y) {
+    const cw = (W - 2*P) / 3;
+    c.save(); c.textAlign='center';
+    c.fillStyle=C.line; c.fillRect(P,y+184,W-2*P,2);
+    for(let i=1;i<=2;i++)c.fillRect(P+i*cw,y+48,2,274);
+    (o.stats || []).slice(0,6).forEach(([value,label],i)=>{
+      const x=P+(i%3+.5)*cw, top=y+Math.floor(i/3)*144;
+      c.fillStyle=i===0?'#901f32':C.ink; c.font='700 63px '+MONO;
+      c.fillText(String(value),x,top+104,cw-30);
+      c.fillStyle=C.muted; c.font='500 27px '+SANS;
+      const labels={'部影片':'观影片数','家影院':'到访影院'};
+      c.fillText(labels[label] || label,x,top+148,cw-20);
+    });
+    c.restore();
+  }
+
+  function featuredFilm(c, f, y, T) {
+    const x=P+268, tw=W-P-x-30, gold='#f6ca82';
+    c.save();
+    c.fillStyle='#113f3d'; rr(c,P,y,W-2*P,380,16); c.fill();
+    if(f.img)cover(c,f.img,P+24,y+24,218,332,6);
+    else {
+      c.fillStyle='#20514d'; c.fillRect(P+24,y+24,218,332);
+      c.fillStyle=gold; starPath(c,P+133,y+190,68); c.fill();
+    }
+    c.fillStyle=gold; c.font='700 26px '+SANS;
+    c.fillText(T('本期最爱')+'   /   TOP RATED',x,y+63,tw);
+    c.fillStyle='#fffaec'; c.font='900 50px '+SERIF;
+    const lines=wrapLines(c,f.title,tw);
+    c.fillText(lines[0]||'',x,y+139,tw);
+    if(lines.length>1)c.fillText(lines[1]+(lines.length>2?'…':''),x,y+194,tw);
+    if(f.en && f.en!==f.title){
+      c.font='italic 400 26px '+SERIF;
+      c.fillText(clip1(c,f.en,tw),x,y+(lines.length>1?233:189),tw);
+    }
+    stars(c,x,y+275,19,f.score,gold,'#557471');
+    c.fillStyle=gold; c.font='700 32px '+MONO; c.fillText(f.score+'/10',x+240,y+286);
+    c.fillStyle='#d2e2d9'; c.font='500 25px '+SANS;
+    c.fillText(clip1(c,[f.dstamp,f.venue].filter(Boolean).join(' · '),tw),x,y+341,tw);
+    c.restore();
+  }
+
+  function coverHeight(o) { return hasSection(o, 'posters') && Array.isArray(o.sections) ? L.HEAD : L.TICKET; }
 
   function draw(c, o) {
     const T = o.T || (x => x), H = heightOf(o), items = o.items || [];
@@ -129,7 +218,9 @@
 
     let y = 0;
     // 页眉：护照封皮
-    if (hasSection(o, 'cover')) {
+    if (hasSection(o, 'cover') && coverHeight(o)===L.TICKET) {
+      festivalCover(c,o,T,items); y+=L.TICKET;
+    } else if (hasSection(o, 'cover')) {
     const g = c.createLinearGradient(0, 0, W, L.HEAD); g.addColorStop(0, '#6e1d16'); g.addColorStop(1, '#431009');
     c.fillStyle = g; c.fillRect(0, 0, W, L.HEAD);
     c.strokeStyle = C.gold; c.globalAlpha = 0.75; c.lineWidth = 2; c.strokeRect(28, 28, W - 56, L.HEAD - 56); c.lineWidth = 1; c.strokeRect(38, 38, W - 76, L.HEAD - 76); c.globalAlpha = 1;
@@ -151,33 +242,20 @@
     y += L.HEAD;
     }
 
-    // 统计
     if (hasSection(o, 'stats')) {
-    const sy = y + 40, cw = (W - 2 * P - 2 * 20) / 3, ch = 140;
-    (o.stats || []).slice(0, 6).forEach(([v, l], i) => {
-      const x = P + (i % 3) * (cw + 20), yy = sy + Math.floor(i / 3) * (ch + 20);
-      c.fillStyle = C.card; rr(c, x, yy, cw, ch, 16); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = i === 0 ? C.red : C.ink; c.font = '600 52px ' + MONO; c.fillText(clip1(c, String(v), cw - 48), x + 24, yy + 72);
-      c.fillStyle = C.muted; c.font = '400 22px ' + SANS; c.fillText(clip1(c, l, cw - 48), x + 24, yy + 112);
-    });
-    y += L.STATS;
+      festivalStatsPanel(c,o,y); y+=L.STATS;
     }
 
-    const head = (zh, en, yy) => { c.fillStyle = C.red; c.fillRect(P, yy + 2, 8, 34); c.fillStyle = C.ink; c.font = '900 38px ' + SERIF; c.fillText(T(zh), P + 24, yy + 32); const w = c.measureText(T(zh)).width; c.fillStyle = C.muted; c.font = '500 18px ' + MONO; c.fillText(en, P + 24 + w + 16, yy + 30); };
+    const head = (zh, en, yy) => {
+      c.fillStyle=C.ink; c.font='900 42px '+SERIF;
+      c.fillText(T(zh),P,yy+49,590);
+      c.fillStyle=C.red; c.font='600 23px '+MONO; c.textAlign='right';
+      c.fillText(en,W-P,yy+46); c.textAlign='left';
+      c.fillStyle=C.red; c.fillRect(P,yy+72,W-2*P,2);
+    };
 
-    // 最爱
     if (hasSection(o, 'favorite') && o.fav) {
-      const f = o.fav; head('本期最爱', 'TOP RATED', y);
-      const cy = y + 70; c.fillStyle = C.card; rr(c, P, cy, W - 2 * P, L.FAV - 100, 18); c.fill();
-      const pw = 190, ph = L.FAV - 140;
-      if (f.img) cover(c, f.img, P + 20, cy + 20, pw, ph, 10); else { c.fillStyle = f.color || C.red; rr(c, P + 20, cy + 20, pw, ph, 10); c.fill(); }
-      const tx = P + 20 + pw + 36, tw = W - P - 30 - tx;
-      c.fillStyle = C.ink; c.font = '900 44px ' + SERIF; const tl = wrapLines(c, f.title, tw).slice(0, 2); tl.forEach((l, i) => c.fillText(l, tx, cy + 72 + i * 54));
-      let yy = cy + 72 + (tl.length - 1) * 54 + 40;
-      if (f.en && f.en !== f.title) { c.fillStyle = C.muted; c.font = 'italic 400 24px ' + SERIF; c.fillText(clip1(c, f.en, tw), tx, yy); yy += 46; }
-      stars(c, tx, yy + 4, 18, f.score, C.red, C.line); c.fillStyle = C.red; c.font = '700 34px ' + MONO; c.fillText((f.score / 1).toFixed(0) + '/10', tx + 220, yy + 16);
-      c.fillStyle = C.teal; c.font = '500 24px ' + SANS; c.fillText(clip1(c, [f.dstamp, f.venue].filter(Boolean).join(' · '), tw), tx, yy + 68);
-      y += L.FAV;
+      featuredFilm(c,o.fav,y,T); y+=L.FAV;
     }
 
     // 按专题
@@ -195,23 +273,28 @@
     // 印章墙
     if (hasSection(o, 'stamps') && items.length) {
       head('印章墙', 'STAMPS', y); const cell = (W - 2 * P) / 3;
-      items.forEach((it, i) => { const cx = P + cell * (i % 3) + cell / 2, cy = y + L.WALLH + Math.floor(i / 3) * L.CELL + L.CELL / 2 - 10; drawStamp(c, it, cx, cy, Math.min(cell, L.CELL) - 44, T); });
+      items.forEach((it, i) => {
+        const row = Math.floor(i / 3), count = Math.min(3, items.length - 3 * row);
+        const cx = P + cell * ((3 - count) / 2 + i % 3 + 0.5);
+        const cy = y + L.WALLH + (row + 0.5) * L.CELL - 10;
+        drawStamp(c, it, cx, cy, Math.min(cell, L.CELL) - 44, T);
+      });
       y += L.WALLH + Math.ceil(items.length / 3) * L.CELL + 20;
     }
 
       // 清单
     if (hasSection(o, 'list') && items.length) {
-      head('观影清单', 'FILMS WATCHED', y); y += L.LISTH;
+      head('观影清单', 'FILM LOG  /  '+String(items.length).padStart(2,'0'), y); y += L.LISTH;
       const rowStep = o.includeNotes ? L.ROW + 34 : L.ROW;
       items.forEach((it, i) => {
         const yy = y + i * rowStep;
         if (i) { c.fillStyle = C.line; c.fillRect(P, yy - 14, W - 2 * P, 1.5); }
-        c.fillStyle = C.muted; c.font = '600 24px ' + MONO; c.fillText(String(i + 1).padStart(2, '0'), P, yy + 40);
+        c.fillStyle = C.red; c.font = '600 26px ' + MONO; c.fillText(String(i + 1).padStart(2, '0'), P, yy + 40);
         const px = P + 60; if (it.img) cover(c, it.img, px, yy, 96, 140, 8); else { c.fillStyle = it.color || C.red; rr(c, px, yy, 96, 140, 8); c.fill(); c.fillStyle = '#fffaf0'; c.font = '900 40px ' + SERIF; c.fillText([...String(it.title)][0] || '', px + 28, yy + 84); }
         const tx = px + 124, tw = W - P - 230 - tx;
-        c.fillStyle = C.ink; c.font = '700 34px ' + SANS; c.fillText(clip1(c, it.title, tw), tx, yy + 42);
-        c.fillStyle = C.muted; c.font = '400 22px ' + SANS; c.fillText(clip1(c, [it.en !== it.title ? it.en : '', it.prog].filter(Boolean).join(' · '), tw), tx, yy + 80);
-        c.fillStyle = C.teal; c.font = '500 22px ' + SANS; c.fillText(clip1(c, [it.dstamp, it.venue].filter(Boolean).join(' · '), tw), tx, yy + 116);
+        c.fillStyle = C.ink; c.font = '700 34px ' + SANS; c.fillText(clip1(c, it.title, tw), tx, yy + 42, tw);
+        c.fillStyle = C.muted; c.font = '400 22px ' + SANS; c.fillText(clip1(c, [it.en !== it.title ? it.en : '', it.prog].filter(Boolean).join(' · '), tw), tx, yy + 80, tw);
+        c.fillStyle = C.teal; c.font = '500 22px ' + SANS; c.fillText(clip1(c, [it.dstamp, it.venue].filter(Boolean).join(' · '), W - P - tx), tx, yy + 116, W - P - tx);
         if (o.includeNotes && it.note) {
           c.fillStyle = C.muted; c.font = 'italic 400 21px ' + SERIF;
           c.fillText(clip1(c, '“' + String(it.note).replace(/\s+/g, ' ').trim() + '”', W - P - tx), tx, yy + 150);
