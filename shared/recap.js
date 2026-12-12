@@ -116,9 +116,19 @@
       [peak ? days.get(peak) : '—', (en ? 'Most in a day' : '单日最多') + (peak ? ' · ' + peak.slice(5).replace('-', '.') : '')]];
   }
 
+  // Fit the entire photo, including portrait tickets, inside the paper borders.
+  function photoLayout(o) {
+    const img=o.photo;
+    if(!img || !img.width || !img.height || !hasSection(o,'cover')) return null;
+    const scale=Math.min((W-2*P)/img.width,1000/img.height);
+    const w=Math.round(img.width*scale), h=Math.round(img.height*scale);
+    return {w,h,x:(W-w)/2, total:h+100};
+  }
+
   function heightOf(o) {
     const n = (o.items || []).length;
-    return (hasSection(o, 'cover') ? coverHeight(o) : 0) + (hasSection(o, 'stats') ? L.STATS : 0) + (hasSection(o, 'favorite') && o.fav ? L.FAV : 0) + (hasSection(o, 'programmes') && (o.progs || []).length > 1 ? L.PROGH + o.progs.length * L.PROGROW : 0) + (hasSection(o, 'stamps') && n ? L.WALLH + Math.ceil(n / 3) * L.CELL + 20 : 0) + (hasSection(o, 'list') && n ? L.LISTH + n * (L.ROW + (o.includeNotes ? 34 : 0)) : 0) + posterHeight(o) + (hasSection(o, 'footer') ? L.FOOT : 0);
+    const photo=photoLayout(o);
+    return (photo ? photo.total : 0) + (hasSection(o, 'cover') ? coverHeight(o) : 0) + (hasSection(o, 'stats') ? L.STATS : 0) + (hasSection(o, 'favorite') && o.fav ? L.FAV : 0) + (hasSection(o, 'programmes') && (o.progs || []).length > 1 ? L.PROGH + o.progs.length * L.PROGROW : 0) + (hasSection(o, 'stamps') && n ? L.WALLH + Math.ceil(n / 3) * L.CELL + 20 : 0) + (hasSection(o, 'list') && n ? L.LISTH + n * (L.ROW + (o.includeNotes ? 34 : 0)) : 0) + posterHeight(o) + (hasSection(o, 'footer') ? L.FOOT : 0);
   }
 
   // A two-colour cinema ticket. Keep the poster wall's existing cover separate.
@@ -192,7 +202,9 @@
       c.fillStyle=gold; starPath(c,P+133,y+190,68); c.fill();
     }
     c.fillStyle=gold; c.font='700 26px '+SANS;
-    c.fillText(T('本期最爱')+'   /   TOP RATED',x,y+63,tw);
+    const label = T('本期最爱');
+    c.fillText(label,x,y+63,tw);
+    if(label==='本期最爱') c.fillText('/   TOP RATED',x+c.measureText(label).width+24,y+63);
     c.fillStyle='#fffaec'; c.font='900 50px '+SERIF;
     const lines=wrapLines(c,f.title,tw);
     c.fillText(lines[0]||'',x,y+139,tw);
@@ -241,6 +253,17 @@
     y += L.HEAD;
     }
 
+    const photo=photoLayout(o);
+    if(photo){
+      c.save();
+      c.fillStyle=C.card; c.fillRect(P-10,y+36,W-2*P+20,photo.h+20);
+      c.drawImage(o.photo,photo.x,y+46,photo.w,photo.h);
+      c.fillStyle=C.muted; c.font='500 21px '+MONO;
+      c.fillText(o.en?'FESTIVAL SNAPSHOT':'我的影展瞬间',P,y+photo.total-4);
+      c.textAlign='right'; c.fillText('FRAME  01',W-P,y+photo.total-4);
+      c.restore();
+      y+=photo.total;
+    }
     if (hasSection(o, 'stats')) {
       festivalStatsPanel(c,o,y); y+=L.STATS;
     }

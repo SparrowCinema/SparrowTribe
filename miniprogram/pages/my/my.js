@@ -345,6 +345,13 @@ Page({
   recapScope(pool = this.recapCandidates()) {
     return R.selectedFilms(pool, this._rcExcluded || new Set());
   },
+  pickRecapPhoto() {
+    wx.chooseMedia({count:1,mediaType:['image'],sourceType:['album','camera'],sizeType:['compressed'],
+      success:res=>{const file=res.tempFiles[0];if(file && this.data.rcOpen)this.setData({rcPhoto:file.tempFilePath});},
+      fail:err=>{if(!/cancel/.test(err.errMsg||''))wx.showToast({title:I.isEn()?'Cannot select photo':'无法选择照片，请检查权限',icon:'none'});}
+    });
+  },
+  removeRecapPhoto() { this.setData({rcPhoto:''}); },
   setRcCaption(e) { this.setData({rcCaption:e.detail.value}); },
   toggleRcFilms() {
     this.setData({ rcFilmsOpen: !this.data.rcFilmsOpen, rcProgOpen: false });
@@ -371,6 +378,7 @@ Page({
     const y = (this.data.rcY || []).filter(v => years.includes(v)).slice(0,1), p = (this.data.rcP || []).filter(v => pids.includes(v));
     const m = (this.data.rcM || []).filter(k => all.some(e => e.rec.d.slice(0, 7) === k) && y.includes(k.slice(0, 4)));
     this.setData({ rcY: y, rcP: p, rcM: m });
+    if(!this._rcExcluded)this._rcExcluded=new Set();
     const pool = this.recapCandidates(), list = this.recapScope(pool), rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
     const notesInScope = typeof Notes.get === 'function' ? list.filter(e => { const n = Notes.get(e.id); return n && n.rc && n.text; }).length : 0;
     const ys = y;
@@ -398,10 +406,10 @@ Page({
   openRecap() {
     const data = app.globalData.data; if (!W.entries(data, U.index(data)).length) { wx.showToast({ title: t('先在影片页点「看过」，盖下第一枚印章'), icon: 'none' }); return; }
     this._rcExcluded = new Set();
-    this.setData({ rcOpen: true, rcCaption:'', rcFilmsOpen:false, rcProgOpen:false, rcProgQuery:'', rcIncludeNotes:false });
+    this.setData({ rcOpen: true, rcPhoto:'', rcCaption:'', rcFilmsOpen:false, rcProgOpen:false, rcProgQuery:'', rcIncludeNotes:false });
     this.buildRecap();
   },
-  closeRecap() { this.setData({ rcOpen: false }); },
+  closeRecap() { this.setData({ rcOpen: false, rcPhoto:'' }); },
   setRcM(e) { const d = e.currentTarget.dataset; if (d.v === 'all') this.setData({ rcM: [] }); else if (d.c === 0) return; else { const c = this.data.rcM || []; this.setData({ rcM: c.includes(d.v) ? c.filter(x => x !== d.v) : c.concat(d.v) }); } this.buildRecap(); },
   copyContact(e) { const v = e.currentTarget.dataset.v; wx.setClipboardData({ data: v, success: () => wx.showToast({ title: /^https?:/.test(v) ? t('链接已复制') : t('已复制') + ' ' + v, icon: 'none' }) }); },
   toggleFriend() { this.setData({ friendOpen: !this.data.friendOpen }); },
@@ -429,7 +437,10 @@ Page({
         const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
         const byP = {}; list.forEach(e => { const p = idx.progOf(e.f); const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
         const years = [...new Set(list.map(e => e.rec.d.slice(0, 4)))].sort();
-        const o = { caption:(this.data.rcCaption || '').trim(), title: (I.isEn()?'My Festival Recap':'我的影展观影结算'), sub: this.recapSub(list, idx),
+        const photoPath=sections.includes('cover') && this.data.rcPhoto;
+        const photo=photoPath ? await load(photoPath) : null;
+        if(photoPath && !photo)return fail();
+        const o = { photo, caption:(this.data.rcCaption || '').trim(), title: (I.isEn()?'My Festival Recap':'我的影展观影结算'), sub: this.recapSub(list, idx),
           kicker: 'SPARROW FILM PASSPORT · MY FESTIVAL RECAP', yearTag: years[years.length - 1],
           stats: [[list.length, t('部影片')], [Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), t('银幕时长')], [rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—', t('平均评分')],
             [new Set(list.filter(e => e.s).map(e => e.s.v)).size, t('家影院')], ...R.festivalStats(items, I.isEn())],
@@ -439,7 +450,7 @@ Page({
         if(!R.heightOf(o)){this.busy=false;wx.hideLoading();wx.showToast({title:t('所选项目暂无内容，请选择其他项目'),icon:'none'});return;}
         const k = 0.6; canvas.width = Math.round(R.W * k); canvas.height = Math.round(R.heightOf(o) * k);
         const c = canvas.getContext('2d'); c.scale(k, k); R.draw(c, o);
-        wx.canvasToTempFilePath({ canvas, fileType: 'png', success: r => { this.busy = false; wx.hideLoading(); this.setData({ rcOpen: false }); this.showImage(r.tempFilePath); }, fail: () => fail() });
+        wx.canvasToTempFilePath({ canvas, fileType: 'png', success: r => { this.busy = false; wx.hideLoading(); this.setData({ rcOpen: false, rcPhoto:'' }); this.showImage(r.tempFilePath); }, fail: () => fail() });
       } catch (err) { fail(); }
     });
   },

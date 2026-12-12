@@ -36,6 +36,16 @@ for (const R of [require('../shared/recap.js'), require('../miniprogram/utils/re
       assert.equal(footerY,R.heightOf(options)-R.FOOT+130);
     }
   }
+  for(const photo of [{width:2000,height:800},{width:800,height:2000}]){
+    const opts={items,photo,sections:['cover'],qr:[[1]]};
+    let drawn;
+    ctx.drawImage=(img,x,y,w,h)=>{if(img===photo)drawn={x,y,w,h};};
+    R.draw(ctx,opts);
+    assert(drawn.x>=64 && drawn.h<=1000);
+    assert(Math.abs(drawn.w/drawn.h-photo.width/photo.height)<0.01);
+    assert.equal(footerY,R.heightOf(opts)-R.FOOT+130);
+    drawn=null;R.draw(ctx,{...opts,sections:['stats']});assert.equal(drawn,null);
+  }
   const wall={items,qr:[[1]],sections:['cover','posters']};
   R.draw(ctx,wall);
   assert.ok(Math.abs(footerY-(R.heightOf(wall)-R.FOOT+130)) < 0.01);

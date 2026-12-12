@@ -8,7 +8,21 @@ let recapY=[],recapM=[],recapP=[],recapYearReady=false,recapIncludeNotes=false; 
 function selectRecapYear(v){const y=v==='all'?[]:[v];if(recapY[0]!==y[0])recapM=[];recapY=y;}
 const tgl=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);
 function recapYears(all){return recapY.length?[...recapY].sort():recapM.length?[...new Set(recapM.map(k=>k.slice(0,4)))].sort():[...new Set(all.map(e=>e.rec.d.slice(0,4)))].sort();}
-let recapCaption = '';
+let recapCaption = '', recapPhoto=null;
+function clearRecapPhoto(){
+  if(recapPhoto)URL.revokeObjectURL(recapPhoto.src);
+  recapPhoto=null;
+}
+function recapPhotoHTML(){
+  const en=LANG==='en';
+  return '<div class="rc-photo" '+(recapSections.includes('cover')?'':'hidden')+'>'+
+    '<p class="rc-k">'+(en?'Festival photo · optional':'影展照片 · 选填')+'</p>'+
+    (recapPhoto?'<img style="display:block;width:100%;max-height:200px;object-fit:contain;margin-bottom:8px" alt="" src="'+esc(recapPhoto.src)+'">':'')+
+    '<input hidden type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="rc-file">'+
+    '<button type="button" class="fchip" data-rc="pickPhoto">'+(recapPhoto?(en?'Replace':'换一张'):(en?'Add a photo':'添加照片'))+'</button> '+
+    (recapPhoto?'<button type="button" class="fchip" data-rc="removePhoto">'+(en?'Remove':'移除')+'</button>':'')+
+    '<p class="rc-hint">'+(en?'Shown below the cover. Only used locally for this export.':'完整显示在封面下方，仅本次在本机使用。')+'</p></div>';
+}
 const recapExcluded = new Set();
 function recapScope(pool=recapCandidates()){
   return window.SparrowRecap.selectedFilms(pool,recapExcluded);
@@ -50,6 +64,7 @@ function recapPanelHTML(){const all=watchEntries(),years=[...new Set(all.map(e=>
     (recapY.length?'<div class="rc-kh"><p class="rc-k">'+recapY[0]+' · 月份 / MONTH <small class="rc-hint">可多选</small></p>'+(recapM.length?'<button class="rc-clear" data-rc="mclear"><span>已选 '+recapM.length+' 个月</span><span>清除</span></button>':'')+'</div>'+monthGridHTML(all):'<p class="rc-year-note">'+tr('已汇总全部年份，选择年份可按月筛选。')+'</p>')+
     '<p class="rc-k">专题 / PROGRAMME <small class="rc-hint">可多选</small></p>'+recapProgrammeHTML(pids,chip)+recapFilmsHTML(pool,list.length)+
     '<label class="rc-caption" '+(recapSections.includes('cover')?'':'hidden')+'><span class="rc-k">'+(LANG==='en'?'Cover line · optional':'封面寄语 · 选填')+'</span><input type="text" maxlength="26" class="rc-prog-search" value="'+esc(recapCaption)+'" placeholder="'+(LANG==='en'?'One line to remember this festival':'用一句话记住这次影展，最多 26 字')+'"></label>'+
+    recapPhotoHTML()+
     '<fieldset class="rc-section-picker"><legend>'+tr('长图展示项目')+' <small>'+tr('可多选')+'</small></legend><div class="rc-options">'+window.SparrowRecap.SECTIONS.map(([id,label])=>'<label><input type="checkbox" data-rc="section" data-v="'+id+'" '+(recapSections.includes(id)?'checked':'')+'><span>'+esc(tr(label))+'</span></label>').join('')+'</div>'+(noteOptCnt?'<label class="rc-note-opt"><input type="checkbox" data-rc="notes" '+(recapIncludeNotes?'checked':'')+'><span>'+esc(tr('在观影清单中附带已勾选的私密笔记（'+noteOptCnt+' 条）'))+'</span></label>':'')+'<p>'+tr('品牌与二维码固定保留。')+' '+tr('仅影响生成的长图，不会修改观影记录。')+'</p></fieldset>'+
     '<div class="rc-sum">'+(list.length?'<span><b>'+st.n+'</b>部影片</span><span><b>'+st.hm+'</b>银幕时长</span><span><b>'+(st.avg?st.avg.toFixed(1):'—')+'</b>平均评分</span>':'<span class="rc-none">'+(pool.length?(LANG==='en'?'Select at least one film':'请至少选一部影片'):'这个范围里还没有看过的影片')+'</span>')+'</div>'+
     '<button class="primary-button rc-go" data-rc="go" '+(list.length&&recapSections.length?'':'disabled')+'>生成结算长图</button></div>';}
@@ -57,11 +72,25 @@ function recapSub(list){const all=watchEntries(),ys=recapYears(list.length?list:
   const when=pm.length?(pm.length<=3?pm.map(k=>k.replace('-','.')).join('、'):pm.length+tr(' 个月')):(ys.length>1?ys[0]+'–'+ys[ys.length-1]:ys[0]||'');
   const pn=recapP.length?(recapP.length<=2?recapP.map(id=>PG[id].name).join('、'):recapP.length+tr(' 个专题')):tr('全部专题');return when+' · '+pn;}
 function openRecap(){if(!watchEntries().length){toast('先在影片页点「看过」，盖下第一枚印章');return;}
-  recapExcluded.clear();recapIncludeNotes=false;recapCaption='';
+  clearRecapPhoto();recapExcluded.clear();recapIncludeNotes=false;recapCaption='';
   let el=document.getElementById('recap-sheet');if(el)el.remove();el=document.createElement('div');el.id='recap-sheet';el.className='img-sheet rc-sheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',LANG==='en'?'My Festival Recap':'影展观影结算');
   el.innerHTML='<div class="is-panel rc-panel"><div class="is-head"><b>'+(LANG==='en'?'My Festival Recap':'我的影展观影结算')+'</b><button class="is-close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg><span>关闭</span></button></div><div class="rc-wrap">'+recapPanelHTML()+'</div></div>';
   document.body.appendChild(el);document.documentElement.classList.add('sheet-open');
-  const close=()=>{document.documentElement.classList.remove('sheet-open');el.remove();};
+  let photoRequest=0;
+  const close=()=>{photoRequest++;clearRecapPhoto();document.documentElement.classList.remove('sheet-open');el.remove();};
+  const refreshPhoto=()=>{el.querySelector('.rc-photo').outerHTML=recapPhotoHTML();};
+  el.addEventListener('change',e=>{
+    if(!e.target.matches('.rc-file'))return;
+    const file=e.target.files[0]; if(!file)return;
+    e.target.value='';
+    const request=++photoRequest, img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      if(!el.isConnected || request!==photoRequest){URL.revokeObjectURL(url);return;}
+      clearRecapPhoto();recapPhoto=img;refreshPhoto();
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);if(request===photoRequest)toast(LANG==='en'?'Try a JPEG or PNG':'图片读取失败，请换用 JPG 或 PNG');};
+    img.src=url;
+  });
   el.addEventListener('input',e=>{if(e.target.matches('.rc-caption input'))recapCaption=e.target.value;else if(e.target.matches('.rc-prog-search'))filterRecapProgrammes(el,e.target.value);});
   el.addEventListener('click',async e=>{if(e.target===el||e.target.closest('.is-close'))return close();const b=e.target.closest('[data-rc]');if(!b)return;
     const R2=()=>{
@@ -78,6 +107,8 @@ function openRecap(){if(!watchEntries().length){toast('先在影片页点「看�
       if(b.dataset.rc==='p')wrap.querySelector('.rc-programme-picker:not(.rc-films) summary')?.focus({preventScroll:true});
       if(b.dataset.rc==='y'){const active=wrap.querySelector('.rc-y[aria-pressed=true]');active.focus({preventScroll:true});active.scrollIntoView({block:'nearest',inline:'nearest'});}
     };
+    if(b.dataset.rc==='pickPhoto')return el.querySelector('.rc-file').click();
+    if(b.dataset.rc==='removePhoto'){photoRequest++;clearRecapPhoto();return refreshPhoto();}
     if(b.dataset.rc==='film'){
       const id=b.dataset.v;
       if(recapExcluded.has(id))recapExcluded.delete(id);else recapExcluded.add(id);
@@ -87,7 +118,7 @@ function openRecap(){if(!watchEntries().length){toast('先在影片页点「看�
       recapCandidates().forEach(({id})=>b.dataset.rc==='allFilms'?recapExcluded.delete(id):recapExcluded.add(id));
       return R2();
     }
-    if(b.dataset.rc==='section'){recapSections=tgl(recapSections,b.dataset.v);el.querySelector('.rc-caption').hidden=!recapSections.includes('cover');try{localStorage.setItem(RC_SECTION_KEY,JSON.stringify(recapSections));}catch(e){}el.querySelector('[data-rc=go]').disabled=!recapScope().length||!recapSections.length;}
+    if(b.dataset.rc==='section'){recapSections=tgl(recapSections,b.dataset.v);el.querySelector('.rc-photo').hidden=el.querySelector('.rc-caption').hidden=!recapSections.includes('cover');try{localStorage.setItem(RC_SECTION_KEY,JSON.stringify(recapSections));}catch(e){}el.querySelector('[data-rc=go]').disabled=!recapScope().length||!recapSections.length;}
     else if(b.dataset.rc==='notes'){recapIncludeNotes=!!b.checked;}
     else if(b.dataset.rc==='m'){recapM=tgl(recapM,b.dataset.v);R2();}
     else if(b.dataset.rc==='mclear'){recapM=[];R2();}
@@ -105,7 +136,7 @@ async function makeRecap(wall){const list=wall?wall.list:recapScope();if(!list.l
     const byP=new Map();list.forEach(e=>{const p=progOf(e.f);if(!byP.has(p.id))byP.set(p.id,{name:p.name,n:0,sum:0,k:0});const g=byP.get(p.id);g.n++;if(e.rec.r){g.sum+=e.rec.r;g.k++;}});
     const progs=[...byP.values()].map(g=>({name:g.name,n:g.n,avg:g.k?g.sum/g.k:0})).sort((a,b)=>b.n-a.n);
     const years=[...new Set(list.map(e=>e.rec.d.slice(0,4)))].sort();
-    const o={caption:wall?'':recapCaption.trim(),title:wall?wall.title:(LANG==='en'?'My Festival Recap':'我的影展观影结算'),sub:wall?wall.sub:recapSub(list),posterCols:wall?wall.cols:5,posterScores:wall?wall.scores!==false:true,kicker:wall?'SPARROW FILM PASSPORT · MY CINEMA POSTER WALL':'SPARROW FILM PASSPORT · MY FESTIVAL RECAP',yearTag:years[years.length-1],includeNotes:incNotes&&items.some(x=>x.note),
+    const o={photo:wall?null:recapPhoto,caption:wall?'':recapCaption.trim(),title:wall?wall.title:(LANG==='en'?'My Festival Recap':'我的影展观影结算'),sub:wall?wall.sub:recapSub(list),posterCols:wall?wall.cols:5,posterScores:wall?wall.scores!==false:true,kicker:wall?'SPARROW FILM PASSPORT · MY CINEMA POSTER WALL':'SPARROW FILM PASSPORT · MY FESTIVAL RECAP',yearTag:years[years.length-1],includeNotes:incNotes&&items.some(x=>x.note),
       stats:[[st.n,tr('部影片')],[st.hm,tr('银幕时长')],[st.avg?st.avg.toFixed(1):'—',tr('平均评分')],[st.venues,tr('家影院')],...R.festivalStats(items,LANG==='en')],
       sections,fav,progs,items,qr:qrMatrix(homeURL()),url:location.host+location.pathname,marks,T:tr,en:LANG==='en'};
     if(!R.heightOf(o)){toast('所选项目暂无内容，请选择其他项目');return false;}
