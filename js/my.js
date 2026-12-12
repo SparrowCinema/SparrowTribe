@@ -71,7 +71,7 @@ function recapPanelHTML(){const all=watchEntries(),years=[...new Set(all.map(e=>
 function recapSub(list){const all=watchEntries(),ys=recapYears(list.length?list:all),pm=recapM.length?[...recapM].sort():[];
   const when=pm.length?(pm.length<=3?pm.map(k=>k.replace('-','.')).join('、'):pm.length+tr(' 个月')):(ys.length>1?ys[0]+'–'+ys[ys.length-1]:ys[0]||'');
   const pn=recapP.length?(recapP.length<=2?recapP.map(id=>PG[id].name).join('、'):recapP.length+tr(' 个专题')):tr('全部专题');return when+' · '+pn;}
-function openRecap(){if(!watchEntries().length){toast('先在影片页点「看过」，盖下第一枚印章');return;}
+function openRecap(){if(!watchEntries().length){FestivalStudio.choose();return;}
   clearRecapPhoto();recapExcluded.clear();recapIncludeNotes=false;recapCaption='';
   let el=document.getElementById('recap-sheet');if(el)el.remove();el=document.createElement('div');el.id='recap-sheet';el.className='img-sheet rc-sheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',LANG==='en'?'My Festival Recap':'影展观影结算');
   el.innerHTML='<div class="is-panel rc-panel"><div class="is-head"><b>'+(LANG==='en'?'My Festival Recap':'我的影展观影结算')+'</b><button class="is-close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg><span>关闭</span></button></div><div class="rc-wrap">'+recapPanelHTML()+'</div></div>';
@@ -214,6 +214,7 @@ function myPage(){const list=selectedRows(),st=planStats(list),next=list.find(s=
  '<div class="my-menu my-pass">'+passportCollectionHTML()+'</div><h3 class="my-group">'+tr('我的电影')+(LANG==='en'?'':' <small>MY CINEMA</small>')+'</h3><div class="my-menu">'+
  menuRowHTML('plan','个人排片',(planChangeCount()?tr(planChangeCount()+' 场排片有变动')+' · ':'')+(list.length?st.n+' 场 · '+(next?'下一场 '+next.d+' '+wk(next.d)+' '+next.t:'已全部放映'):'按天查看日程 · 自动检查时间冲突')+(archCount()?' · '+tr('档案 '+archCount()+' 份'):''),'data-tab="plan"')+
  (ws=>menuRowHTML('want','想看清单',ws.n?tr(ws.n+' 部')+(ws.fresh?' · '+tr(ws.fresh+' 部有新场次'):ws.live?' · '+tr(ws.live+' 部有场次'):''):'在影片页点「想看」，有新场次时会标出','data-want-list'))(wantStats())+
+ menuRowHTML('recap',LANG==='en'?'Festival studio':'影展总结与组图',LANG==='en'?'Select from a full programme':'从完整片单勾选 · 排名 · 摄影手册','data-fs="choose"')+
  menuRowHTML('recap',LANG==='en'?'My Festival Recap':'我的影展观影结算','按年份与专题，收藏印章与评分。','data-pp="recap"')+
  menuRowHTML('wall','我的海报墙','看过的影片 · 我的评分','data-tab="poster-wall"')+
  menuRowHTML('ticket','我的典藏票根册','每次观影一张票根 · 年度与专题票根墙','data-tab="ticket-wall"')+

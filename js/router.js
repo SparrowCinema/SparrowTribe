@@ -73,7 +73,7 @@ function route(){
   activeRoute=h;
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
   const prevTab = lastList;
-  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
+  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h==="festivals"||h.startsWith("festival-")||h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
   document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
   const tbIn=document.querySelector(".tabbar .in");
   if(tbIn&&!tbIn.classList.contains("tb-ready")){void tbIn.offsetWidth;requestAnimationFrame(()=>tbIn.classList.add("tb-ready"));}
@@ -85,6 +85,7 @@ function route(){
   else if(h.startsWith("events-")) eventsPage(h.slice(7));
   else if(h.startsWith("venues-")) venuesPage(h.slice(7));
   else if(h==="films") films();
+  else if(h==="festivals"||h.startsWith("festival-")) FestivalStudio.calendar(h);
   else if(h==="programmes") programmesPage();
   else if(h==="my"||h==="about") myPage();
   else if(h==="plan") planPage();

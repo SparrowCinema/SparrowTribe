@@ -21,6 +21,7 @@ assert.equal(fs.readFileSync(path.join(root,'shared/aspect-ratio.js'),'utf8'),fs
 console.log('PASS: backup round trip, no credentials, merge semantics, deletions, malformed imports, city-scoped selection and JavaScript parsing.');
 
 require('./check-recap.js');
+require('./check-festival-studio.js');
 require('./check-tickets.js');
 require('./check-ticket-ocr.js');
 require('./check-ticket-collect.js');
