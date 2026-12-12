@@ -46,6 +46,9 @@ const scenarios = [['today', p => p], ['all-ended', p => (p.end && !p.ongoing ? 
     // 片目搜索影展名：首屏 / 往期包里每部影片的 fx 与网站 shared/library.js 的 festList 一致
     { global.window = global.window || {}; const L = require('../shared/library.js'), byId = new Map(films.map(f => [f.id, f]));
       zh.films.concat(...packs.map(p => p.films)).forEach(f => { const want = L.festList(byId.get(f.id).honors); assert.deepStrictEqual(f.fx || [], want, name + ': fx 与 festList 不一致 (' + f.id + ')'); }); }
+    // 英文首屏不带 cast / fx（随长文分段补齐 cast，见 getData 的 EN_DEFER）；长文分段里每部有演员表的影片都带回 cast
+    enr.films.forEach(f => assert.ok(f.cast === undefined && f.fx === undefined, name + ': 英文首屏不应带 cast / fx (' + f.id + ')'));
+    { const got = {}; parts.forEach(p => Object.assign(got, p.d)); films.forEach(f => { if (f.cast) assert.deepStrictEqual(got[f.id] && got[f.id].cast, f.cast, name + ': 长文分段应带回 cast (' + f.id + ')'); }); }
     const ids = new Set(zh.films.map(f => f.id)); packs.forEach(p => p.films.forEach(f => ids.add(f.id)));
     assert.strictEqual(ids.size, films.length, name + ': 首屏 + 往期专题应覆盖全部影片');
     assert.strictEqual(zh.shows.length + packs.reduce((n, p) => n + p.shows.length, 0), shows.length, name + ': 场次应不重不漏');
@@ -58,7 +61,7 @@ const scenarios = [['today', p => p], ['all-ended', p => (p.end && !p.ongoing ? 
         const zr = await gd.main({ v: 2, film: f.id, lang: 'zh' }, {}), er = await gd.main({ v: 2, film: f.id, lang: 'en' }, {});
         console.log = quiet;
         assert.ok(zr.ok && zr.film === f.id, 'film detail ok: ' + f.id);
-        assert.strictEqual(zr.d.syn, f.syn, 'film detail syn: ' + f.id); assert.strictEqual(zr.d.bio, f.bio, 'film detail bio: ' + f.id);
+        assert.strictEqual(zr.d.syn, f.syn, 'film detail syn: ' + f.id); if (f.cast) assert.deepStrictEqual(er.d.cast, f.cast, 'film detail cast: ' + f.id); assert.strictEqual(zr.d.bio, f.bio, 'film detail bio: ' + f.id);
         assert.ok(!zr.e, '中文单片不带英文: ' + f.id);
         if (en.films && en.films[f.id] && en.films[f.id].syn) assert.strictEqual(er.e.syn, en.films[f.id].syn, 'film detail en syn: ' + f.id);
         assert.ok(size(er) < LIMIT, 'film detail size: ' + f.id);

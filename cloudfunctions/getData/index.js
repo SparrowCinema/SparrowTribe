@@ -228,9 +228,14 @@ function slim(data) {
   if (data.en && data.en.films) { const ef = {}; Object.keys(data.en.films).forEach(id => { ef[id] = drop(data.en.films[id], EN_HEAVY); }); out.en = Object.assign({}, data.en, { films: ef }); }
   return out;
 }
+// 旧版小程序（v2）英文首屏推迟下发的字段（2026-12-12 加圣丹斯 2027 完整片单后英文首屏到 1049KB，超过 960KB）：
+// 演员表 cast 与片目搜索用的影展名 fx 不进英文首屏，cast 改随长文分段 / 单片长文补齐（小程序 mergeDetail 按 id 合并），
+// 分段带回 honors 后片目搜索直接用 honors（library.js 在 honors 缺失时才用 fx）。中文首屏、往期包、v3 不变。
+const EN_DEFER = ['cast', 'fx'];
+const DETAIL = HEAVY.concat(['cast']);
 function detailPart(data, i, en = true) {
   const d = {}, e = {};
-  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, HEAVY); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
+  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, DETAIL); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
   return { ok: true, part: i, d, e };
 }
 // ---- v2（2026-11-18，新版小程序传 {v:2}）：首屏只给进行中 / 即将开始 / 常设专题，且不带任何长文 ----
@@ -264,7 +269,7 @@ function juryLang(p, en) {
 function leanV2(data, en) {
   const act = activeIds(data), pk = packOf(data, id => act.has(id));
   const out = Object.assign({}, data, { films: pk.films, shows: pk.shows, lean: true, v2: true, active: [...act], past: (data.programmes || []).map(p => p.id).filter(id => !act.has(id)), detailParts: Math.ceil(data.films.length / PART) });
-  if (data.en && en) out.en = Object.assign({}, data.en, { films: pk.e }); else { delete out.en; out.enOmitted = true; }
+  if (data.en && en) { out.en = Object.assign({}, data.en, { films: pk.e }); out.films = pk.films.map(f => drop(f, EN_DEFER)); } else { delete out.en; out.enOmitted = true; }
   out.programmes = (data.programmes || []).map(p => juryLang(p, en));
   return out;
 }
@@ -272,7 +277,7 @@ function leanV2(data, en) {
 function filmDetail(data, id, en) {
   const f = (data.films || []).find(x => x.id === id); if (!f) return { ok: false, film: id };
   const x = en && data.en && data.en.films && data.en.films[id];
-  return { ok: true, film: id, d: pick(f, HEAVY), e: x ? pick(x, EN_HEAVY) : null };
+  return { ok: true, film: id, d: pick(f, DETAIL), e: x ? pick(x, EN_HEAVY) : null };
 }
 function progPack(data, id, en) { const pk = packOf(data, p => p === id); return { ok: true, prog: id, films: pk.films, shows: pk.shows, e: en ? pk.e : {} }; }
 const shape = (data, event) => {
