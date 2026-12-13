@@ -190,6 +190,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 ## 小程序包体积（主包上限 2MB）
 
+- **体积检查（2026-12-13）**：`node tools/check-mp-size.js`（随 check-companion 运行）统计主包（`miniprogram` 下除 `packages/` 以外的全部文件），超过 1900KB 提示、超过 1950KB 报错并列出最大的文件。2026-12-13 主包已涨到 1955KB，主要是离线英文层 `data/en.js` 的界面词典 `ui` 随网站长到 2300 多条；现在 `build-fallback.js` 最后只保留在小程序代码、`data.js` 或 `data/config.json` 里出现过的词条（约 1400 条），en.js 245KB → 157KB，主包降到约 1873KB。联网后 getData 会带回完整词典，所以只影响「第一次打开、没网、英文模式」。
 - 微信小程序主包（含 data、images）不能超过 2MB，上传前用 `find miniprogram -type f -printf '%s\n' | awk '{s+=$1}END{print s/1024" KB"}'` 自查，建议 ≤ 1900KB。
 - `node tools/build-fallback.js` 生成的离线兜底数据是精简版（去掉简介、荣誉、内容提示、收录短片等长文字段；英文层同理），完整内容联网后由 getData / 网站数据补全。需要新增离线必备字段时，注意别让包体积再次超限。
 - 包内海报宽 300px、专题封面不超过 930px 宽、小程序码为灰度 JPEG；新增图片请按此压缩。
