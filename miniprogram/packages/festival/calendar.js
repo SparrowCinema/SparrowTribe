@@ -159,7 +159,13 @@ Page({
   paintMap(){
     const fp=M.footprint(this.archiveRecs||[],this.year,null,app.globalData.data);
     const {near,far}=Print.footprintSplit(fp);
-    const route=[...near].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    // 挨得很近的城市（比如杭州、嘉兴）合成一个标点，不然两个城市名气泡会叠在一起
+    const route=[];
+    for(const p of [...near].sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
+      const hit=route.find(d=>Math.hypot(d.lat-p.lat,d.lon-p.lon)<1.2);
+      if(hit){if(!hit.city.split(' · ').includes(p.city))hit.city+=' · '+p.city;hit.current=hit.current||p.current;}
+      else route.push({...p});
+    }
     const pts=route.map(p=>({latitude:p.lat,longitude:p.lon}));
     // 只有一个城市时自动缩放会放到街道级，改用固定缩放看到整个省
     const c=pts.length?{lat:pts.reduce((n,p)=>n+p.latitude,0)/pts.length,lng:pts.reduce((n,p)=>n+p.longitude,0)/pts.length}:{lat:35,lng:110};
