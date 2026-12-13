@@ -160,6 +160,7 @@ Page({
     const all=M.footprint(recs,'',null,data);
     const years=[...new Set(recs.map(r=>M.yearOf(r.p)))].sort().reverse();
     if(this.year===undefined)this.year=years[0]||'';
+    this.yearIds=years.concat(['']);
     const item=r=>({id:r.p.id,name:label(r.p),swatch:swatch(r.p),saved:r.saved,
       sub:[t('本届 ','Here ')+r.here.length+t(' 部',''),r.saved?styleName(r.style):'',r.savedAt?md(r.savedAt):''].filter(Boolean).join(' · ')});
     this.setData({arN:recs.length,arKpi:{festivals:all.festivals,cities:all.cities,films:all.films},
@@ -177,7 +178,7 @@ Page({
     const art=!!(this.fpOffline||this.wantArt||this.mapFailed);
     const active=Math.max(0,fp.points.findIndex(p=>p.city===this.fpCity));
     const first=pts[0]||{};
-    this.setData({year:this.year,fpEmpty:!pts.length,fpArt:art,fpOffline:!!this.fpOffline,
+    this.setData({year:this.year,yearK:(this.yearIds||[]).indexOf(this.year),fpEmpty:!pts.length,fpArt:art,fpOffline:!!this.fpOffline,
       fpCities:fp.points.map(p=>p.city),
       fpMap:{lat:first.latitude||0,lng:first.longitude||0,
         markers:pts.map((p,i)=>({...p,id:i+1,width:16,height:23,

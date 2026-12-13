@@ -3,7 +3,7 @@
    页面重绘时仅同一路由、同一组控件的透镜从旧选项滑入；新路由直接显示正确选项。 */
 (function(){
   "use strict";
-  const specs=[".view-switch",".tt-dens",".lang-btn",".fp-tabs",".theme-seg",".pw-view-seg",".mr-tier-seg",".gt",".taste-tabs",".vm-sort",".vm-seg:not(.vm-sort)"];
+  const specs=[".view-switch",".tt-dens",".lang-btn",".fp-tabs",".theme-seg",".pw-view-seg",".mr-tier-seg",".gt",".taste-tabs",".vm-sort",".vm-seg:not(.vm-sort)",".fs-seg",".fs-toggle"];
   const groups=specs.join(",");
   const selectedSelector='.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]';
   const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -46,7 +46,7 @@
       }
       if(!same||old.index!==active){
         el.removeAttribute("data-glass-replay");
-        if(!same&&old&&old.index!==active&&!reduce?.matches){
+        if(!same&&old&&old.index!==active&&!reduce?.matches&&!el.matches(".fs-toggle")){
           const from=measure(options[old.index]);
           if(from){put(el,"--glass-from-",from);el.setAttribute("data-glass-replay","");}
         }
