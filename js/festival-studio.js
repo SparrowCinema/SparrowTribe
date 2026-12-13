@@ -30,6 +30,37 @@ const FestivalStudio = (() => {
     }
     return {here,seen};
   }
+  const SCREENING_TYPES=[
+    ['official','正式展映','Official'],
+    ['extended','延长展映','Extended'],
+    ['tour','巡回展映','Touring'],
+    ['market','市场放映','Market'],
+    ['press','媒体场','Press'],
+    ['masterclass','大师班','Masterclass'],
+    ['forum','论坛活动','Forum'],
+    ['other','非本届补看','Elsewhere']
+  ];
+  const DEFAULT_TYPES=['official','extended','tour','market','press'];
+  function classifyScreening(show,film,p){
+    if(show&&(show.kind||show.type)){
+      const k=String(show.kind||show.type);
+      if(SCREENING_TYPES.some(x=>x[0]===k))return k;
+    }
+    if(film&&film.ev){
+      const txt=[film.cn,film.en,film.section].join(' ');
+      return /大师班|讲堂|Masterclass/i.test(txt)?'masterclass':'forum';
+    }
+    const k=(show&&typeof keyOf==='function'&&keyOf(show))||show?.k||'';
+    const note=String((film&&film.screeningNotes&&k?film.screeningNotes[k]:'')||'');
+    if(/延长展映|Extended/i.test(note))return 'extended';
+    if(/媒体|记者|Press|P&I/i.test(note))return 'press';
+    if(/市场|Market/i.test(note))return 'market';
+    if(/巡回|巡展|Tour/i.test(note))return 'tour';
+    const d=show&&(show.d||(typeof showIso==='function'?showIso(show):''));
+    const extStart=(DATES.milestones[p?.id]||[]).find(m=>/延长展映开始|Extended/i.test(m[1]||m[2]||''))?.[0];
+    if(d&&extStart&&d>=extStart)return 'extended';
+    return 'official';
+  }
   function cleanPicks(raw){
     const out={};
     if(!raw||typeof raw!=='object')return out;
@@ -45,6 +76,8 @@ const FestivalStudio = (() => {
     const deckValid=new Set(FestivalPrint.DECK_DEFAULT);
     const deckOrder=Array.isArray(raw.deckOrder)?[...new Set(raw.deckOrder.filter(k=>deckValid.has(k)))]:[];
     const deckHidden=Array.isArray(raw.deckHidden)?[...new Set(raw.deckHidden.filter(k=>deckValid.has(k)))]:[];
+    const typeValid=new Set(SCREENING_TYPES.map(x=>x[0]));
+    const includeTypes=Array.isArray(raw.includeTypes)?[...new Set(raw.includeTypes.filter(k=>typeValid.has(k)))]:[];
     return {here,elsewhere,city:typeof raw.city==='string'?raw.city.slice(0,80):'',top:ids(raw.top).filter(id=>here.includes(id)).slice(0,10),
       caption:typeof raw.caption==='string'?raw.caption.slice(0,48):'',
       style:['passport','paper','poster','ticket','review'].includes(raw.style)?raw.style:'paper',
@@ -53,6 +86,7 @@ const FestivalStudio = (() => {
       coverSource:['poster','photo','collage'].includes(raw.coverSource)?raw.coverSource:'poster',
       coverFocus:['top','center','bottom'].includes(raw.coverFocus)?raw.coverFocus:'center',
       autoAccent:raw.autoAccent!==false,
+      includeTypes:includeTypes.length?includeTypes:DEFAULT_TYPES.slice(),
       picks:cleanPicks(raw.picks),
       deckOrder:deckOrder.length?deckOrder:FestivalPrint.DECK_DEFAULT.slice(),
       deckHidden};
@@ -185,6 +219,9 @@ const FestivalStudio = (() => {
           <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><div class="fs-photos"></div></details>
           <details><summary>${lang('组图页面与顺序 · 可删改排序','Pages & order (toggle / reorder)')}</summary>
           <div class="fs-deck"></div></details>
+          <details><summary>${lang('统计范围 · 按放映类型勾选','Screening types in stats')}</summary>
+          <p>${lang('区分三类记录：个人电影档案（我看过）、本届真实观影（在本届现场看）、片单收集进度（含别处补看）。','Separates personal archive, attended screenings, and programme coverage.')}</p>
+          <div class="fs-types">${SCREENING_TYPES.map(([k,zh,en])=>button('stype-'+k,lang(zh,en))).join('')}</div></details>
           <label>${lang('标记亲自到访的城市（可选）','City visited (optional)')}
             ${select('Visited',[['',lang('不标记','No pin')],...cities.map(x=>[x,x])])}</label>
           <label class="fs-check"><input type="checkbox" class="fs-sync-pp"><span>${lang('保存时同时记入「我的观影护照」（只补未盖章影片，不改已有评分和日期）','Also save to My Film Passport (adds unstamped films only)')}</span></label>
@@ -199,7 +236,7 @@ const FestivalStudio = (() => {
         <div class="fs-actions fs-formats">${[['3:4',lang('3:4 组图','3:4 Deck')],['1:1',lang('1:1 方图','1:1 Square')],['9:16',lang('9:16 竖图','9:16 Story')],['long',lang('完整长图','Long poster')]].map(([id,v])=>button('fmt-'+id,v)).join('')}</div>
         <div class="fs-preview"><canvas width="1080" height="1440"></canvas></div>
         <div class="fs-actions fs-pager">${button('prev','‹','aria-label="Previous"')}<span class="fs-counter"></span>${button('next','›','aria-label="Next"')}</div>
-        <div class="fs-actions">${button('single',lang('存本页','Save current'))}${button('long',lang('存完整长图','Long poster'))}${button('zip',lang('小红书组图','All pages ZIP'),'class="fs-primary"')}</div>
+        <div class="fs-actions">${button('single',lang('存本页','Save current'))}${button('long',lang('存完整长图','Long poster'))}${button('zip',lang('小红书组图','All pages ZIP'),'class="fs-primary"')}${button('share-web',lang('分享网页','Share link'))}</div>
       </section><div class="fs-msg" role="status"></div>`;
     const msg=text=>{$('.fs-msg').textContent=text;};
     const search=$('input[type=search]'),[filter,unit]=d.querySelectorAll('.fs-filters select');
@@ -210,8 +247,25 @@ const FestivalStudio = (() => {
       const el=d.querySelector('[data-pick="'+k+'"]');
       if(el)el.value=data.picks[k]||'';
     }
-    const selected=()=>data.scope==='all'?[...here,...elsewhere]:[...here];
-    const snapshot=()=>({...data,here:[...here],elsewhere:[...elsewhere],top:[...top],picks:{...data.picks},deckOrder:[...data.deckOrder],deckHidden:[...data.deckHidden]});
+    const filmTypeOf=new Map();
+    for(const s of shows){
+      const f=F[s.id];if(!f)continue;
+      const t=classifyScreening(s,f,p);
+      for(const fid of [s.id,...(f.screeningParts||[])]){
+        const set=filmTypeOf.get(fid)||new Set();set.add(t);filmTypeOf.set(fid,set);
+      }
+    }
+    const selected=()=>{
+      const allowed=new Set(data.includeTypes);
+      const out=[];
+      for(const id of here){
+        const ts=filmTypeOf.get(id);
+        if(!ts||[...ts].some(t=>allowed.has(t)))out.push(id);
+      }
+      if(data.scope==='all'||allowed.has('other'))for(const id of elsewhere)out.push(id);
+      return out;
+    };
+    const snapshot=()=>({...data,here:[...here],elsewhere:[...elsewhere],top:[...top],picks:{...data.picks},deckOrder:[...data.deckOrder],deckHidden:[...data.deckHidden],includeTypes:[...data.includeTypes]});
     let undo=null, matches=[];
     function remember(){undo=snapshot();$('[data-fs=undo]').disabled=false;}
     function apply(v){
@@ -335,6 +389,7 @@ const FestivalStudio = (() => {
       $('[data-fs=tone-dark]').setAttribute('aria-pressed',String(data.posterTone!=='light'));
       $('[data-fs=tone-light]').setAttribute('aria-pressed',String(data.posterTone==='light'));
       $('[data-fs=auto-accent]').setAttribute('aria-pressed',String(data.autoAccent));
+      for(const [k] of SCREENING_TYPES)$('[data-fs="stype-'+k+'"]')?.setAttribute('aria-pressed',String(data.includeTypes.includes(k)));
       $('[data-fs=single]').textContent=format==='1:1'?lang('存 1:1 方图','Save 1:1'):format==='9:16'?lang('存 9:16 竖图','Save 9:16'):lang('存本页','Save page');
       if(edit){ranks();deckList();}else rows();
       if(!edit&&!here.size&&elsewhere.size&&data.scope==='here'){
@@ -438,6 +493,19 @@ const FestivalStudio = (() => {
       const a=b.dataset.fs,id=b.closest('[data-id]')?.dataset.id,dk=b.closest('[data-deck]')?.dataset.deck;
       msg('');
       if(['single','long','zip'].includes(a))return exportImages(a);
+      if(a==='share-web'){
+        if(!selected().length)return msg(lang('请先选片','Select a film first'));
+        const url=homeURL()+'#recap='+encodeRecap(p,snapshot(),holderName);
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(()=>msg(lang('已复制分享网页链接，发给朋友即可互动查看（不含本地照片）','Share link copied (no local photos).'))).catch(()=>prompt(lang('复制分享链接','Copy link'),url));
+        }else prompt(lang('复制分享链接','Copy link'),url);
+        return;
+      }
+      if(a.startsWith('stype-')){
+        const k=a.slice(6),i=data.includeTypes.indexOf(k);
+        if(i>=0)data.includeTypes.splice(i,1);else data.includeTypes.push(k);
+        page=0;update();return;
+      }
       if(a==='src-lb')return $('.fs-csv').click();
       if(a==='src-passport'){
         const fresh=prior(p,films);
@@ -664,11 +732,73 @@ const FestivalStudio = (() => {
       if(b.dataset.fs==='cal-year'){selYear=b.dataset.val;render();}
     };
   }
+  function encodeRecap(p,snap,holder){
+    const payload={v:1,e:p.id,n:(holder||'').slice(0,20),c:(snap.city||'').slice(0,40),s:snap.style||'paper',q:(snap.caption||'').slice(0,48),
+      h:(snap.here||[]).slice(0,200),x:(snap.elsewhere||[]).slice(0,200),t:(snap.top||[]).slice(0,10),p:snap.picks||{}};
+    const json=JSON.stringify(payload);
+    const bytes=typeof TextEncoder!=='undefined'?new TextEncoder().encode(json):Buffer.from(json,'utf8');
+    let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+    const b64=typeof btoa==='function'?btoa(bin):Buffer.from(bytes).toString('base64');
+    return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decodeRecap(str){
+    try{
+      const b64=String(str||'').replace(/-/g,'+').replace(/_/g,'/');
+      const pad=b64+'='.repeat((4-b64.length%4)%4);
+      const bin=typeof atob==='function'?atob(pad):Buffer.from(pad,'base64').toString('binary');
+      const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      const text=typeof TextDecoder!=='undefined'?new TextDecoder().decode(bytes):Buffer.from(bytes).toString('utf8');
+      const v=JSON.parse(text);
+      if(!v||typeof v!=='object'||typeof v.e!=='string')return null;
+      return v;
+    }catch{return null;}
+  }
+  function viewRecap(encoded){
+    const v=decodeRecap(encoded),p=v&&PG[v.e];
+    if(!p){
+      main.innerHTML='<section class="view gut fs-recap-page"><h1>'+lang('分享链接无效或已过期','Invalid recap link')+'</h1><p><a href="#festivals">← '+lang('去全球影展日历','Go to festival calendar')+'</a></p></section>';
+      return;
+    }
+    const films=filmsFor(p),byID=new Map(films.map(f=>[f.id,f]));
+    const here=(v.h||[]).filter(id=>byID.has(id)),els=(v.x||[]).filter(id=>byID.has(id)&&!here.includes(id));
+    const top=(v.t||[]).filter(id=>here.includes(id)).slice(0,10);
+    const ordered=[...top,...here.filter(id=>!top.includes(id))].map(id=>byID.get(id));
+    const st=FestivalPrint.computeStats({p,films:ordered,allFilms:films,watched:{}});
+    const dur=Math.floor(st.mins/60)+'h '+String(st.mins%60).padStart(2,'0')+'m';
+    const mySeen=id=>!!(typeof watched==='object'&&watched[id]&&!watched[id].del&&watched[id].d);
+    const sharedCount=ordered.filter(f=>mySeen(f.id)).length;
+    const pickCards=FestivalPrint.PICK_FIELDS.filter(([k])=>v.p&&typeof v.p[k]==='string'&&v.p[k].trim()).map(([k,zh,en,type])=>{
+      const raw=v.p[k],f=type==='film'?byID.get(raw):null;
+      return '<div class="fs-recap-card"><small>'+esc(lang(zh,en))+'</small><b>'+(f?'<a href="#film-'+esc(f.id)+'">'+esc(p.filmTitles?.[f.id]||f.cn)+'</a>':esc(raw))+'</b></div>';
+    }).join('');
+    main.innerHTML=`<section class="view gut fs-recap-page">
+      <a href="#prog-${esc(p.id)}">← ${esc(p.name)}</a>
+      <header class="fs-recap-hero">
+        <small>SPARROW FILM PASSPORT · ${esc(v.n||lang('影迷分享','Festival recap'))}</small>
+        <h1 class="sec">${esc(p.name)}</h1>
+        <p>${esc([v.c||p.city,p.period].filter(Boolean).join(' · '))}</p>
+        ${v.q?'<blockquote>“'+esc(v.q)+'”</blockquote>':''}
+        <div class="fs-recap-kpis">
+          <div><b>${ordered.length}</b><small>${lang('本届实看','At festival')}</small></div>
+          <div><b>${dur}</b><small>${lang('累计观影','Runtime')}</small></div>
+          <div><b>${st.countryCount||1}</b><small>${lang('国家/地区','Countries')}</small></div>
+          <div><b>${st.directorCount||1}</b><small>${lang('涉及导演','Directors')}</small></div>
+        </div>
+        ${sharedCount?'<p class="fs-resonance">'+lang('你们有 '+sharedCount+' 部共同看过的本届影片','You share '+sharedCount+' films from this festival')+'</p>':''}
+        <div class="fs-entry">${button('open',lang('生成我的同款影展总结','Make my own recap'),'class="fs-primary" data-id="'+esc(p.id)+'"')}<a href="#prog-${esc(p.id)}">${lang('查看完整片单','Full programme')} ↗</a></div>
+      </header>
+      ${pickCards?'<h2>'+lang('影展之最','Festival highlights')+'</h2><div class="fs-recap-grid">'+pickCards+'</div>':''}
+      ${top.length?'<h2>'+lang('私人最爱 TOP '+top.length,'My Top '+top.length)+'</h2><ol class="fs-recap-top">'+top.map((id,i)=>{const f=byID.get(id);return '<li><a href="#film-'+esc(f.id)+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(p.filmTitles?.[f.id]||f.cn)+'</b><small>'+esc([f.dir,f.year].filter(Boolean).join(' · '))+'</small>'+(mySeen(f.id)?'<em>'+lang('我也看过','Also seen')+'</em>':'')+'</a></li>';}).join('')+'</ol>':''}
+      <h2>${lang('观影片单','Films watched')} (${ordered.length})</h2>
+      <div class="pg-grid">${ordered.map(f=>`<button class="pg-film" data-film="${esc(f.id)}">${pst(f.id)?pimg(f.id,360,'alt="" loading="lazy"'):''}<span class="pg-caption"><b class="pg-name">${esc(p.filmTitles?.[f.id]||f.cn)}</b>${mySeen(f.id)?'<span class="pg-sub1"><span>'+lang('我也看过','Seen')+'</span></span>':''}</span></button>`).join('')}</div>
+      ${els.length?'<p class="src">'+lang('另含 '+els.length+' 部在别处看过的本届片单影片','Plus '+els.length+' programme films seen elsewhere.')+'</p>':''}
+    </section>`;
+  }
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-fs]');if(!b)return;
     if(b.dataset.fs==='choose')choose();
     if(b.dataset.fs==='open'&&PG[b.dataset.id]){b.closest('dialog')?.close();open(PG[b.dataset.id]);}
     if(b.dataset.fs==='plan'&&PG[b.dataset.id]){if(typeof planFilt!=='undefined')planFilt=b.dataset.id;if(typeof go==='function')go('plan');}
   });
-  return {entry,stickyBar,nav,calendar,choose,filmsFor,clean,prior,milestones,loadDates,syncToPassport,importLetterboxd};
+  return {entry,stickyBar,nav,calendar,viewRecap,choose,filmsFor,clean,prior,milestones,loadDates,syncToPassport,importLetterboxd,classifyScreening,encodeRecap,decodeRecap,SCREENING_TYPES};
 })();

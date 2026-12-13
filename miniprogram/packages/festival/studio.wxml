@@ -117,6 +117,14 @@
     </view>
   </view>
 
+  <view class="pill" data-panel="typesOpen" bindtap="togglePanel">{{en?'Screening types in stats':'统计范围（按放映类型勾选）'}} {{typesOpen?'⌄':'›'}}</view>
+  <view wx:if="{{typesOpen}}" class="card">
+    <view class="sub">{{en?'Separates personal archive, attended screenings, and coverage.':'区分个人电影档案、本届真实观影与片单收集进度。'}}</view>
+    <view class="row small">
+      <view wx:for="{{typeRows}}" wx:key="id" class="pill {{item.on?'on':''}}" data-id="{{item.id}}" bindtap="toggleType">{{item.on?'✓ ':''}}{{item.label}}</view>
+    </view>
+  </view>
+
   <picker range="{{cities}}" bindchange="city"><view class="field">{{en?'Visited city':'到访城市'}}　{{city||(en?'Optional':'可选，点此标记到地图')}} ›</view></picker>
   <view class="row photos">
     <view wx:for="{{photos}}" wx:key="src" class="photo-card">
@@ -135,6 +143,7 @@
     <view class="pill grow" bindtap="output" data-value="square">{{en?'Save 1:1':'存 1:1 方图'}}</view>
     <view class="pill grow" bindtap="output" data-value="story">{{en?'Save 9:16':'存 9:16 竖图'}}</view>
   </view>
+  <view wx:if="{{count}}" class="pill" bindtap="copyShareLink">{{en?'Copy shareable web link':'复制可访问的分享网页链接（不含照片）'}}</view>
   <view class="pill {{syncPassport?'on':''}}" bindtap="toggleSync">{{syncPassport?'✓ ':'○ '}}{{en?'Also save unstamped films to passport':'保存时同时记入观影护照（不改已有评分和日期）'}}</view>
   <view class="pill" bindtap="save">{{saved?(en?'Saved locally':'已存本机档案'):(en?'Save local journal':'保存到本机影展档案')}}</view>
   <view class="row small">
