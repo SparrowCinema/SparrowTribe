@@ -22,12 +22,13 @@ const FestivalStudio = (() => {
     const ids=new Set([...progShows(p.id).map(s=>s.id),...(p.members||[])]);
     return catalogueFilms().filter(f=>!f.ev&&(f.prog===p.id||p.sections?.[f.id]||ids.has(f.id))).sort(filmOrder);
   }
+  // 存储（2026-12-13 起随个人档案同步，js/sync.js 的 fjSnap / fjApply）：{届次id:总结（带修改时间 t）| {del:1,t}}
   function read(){
     const saved=JSON.parse(localStorage.getItem(key)||'{}');
     if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error('Invalid journal');
     return saved;
   }
-  function journals(){try{return read();}catch{return {};}}
+  function journals(){try{const all=read(),out={};for(const id in all)if(all[id]&&!all[id].del)out[id]=all[id];return out;}catch{return {};}}
   function prior(p,films){
     const shows=new Set();
     for(const s of progShows(p.id)){
@@ -400,8 +401,8 @@ const FestivalStudio = (() => {
       if(!dirty)return;
       try{
         const all=read();
-        if(!here.size&&!elsewhere.size)delete all[p.id];
-        else all[p.id]={...snapshot(),savedAt:todayISO()};
+        if(!here.size&&!elsewhere.size){if(all[p.id]&&!all[p.id].del)all[p.id]={del:1,t:Date.now()};}
+        else all[p.id]={...snapshot(),savedAt:todayISO(),t:Date.now()};
         localStorage.setItem(key,JSON.stringify(all));
         dirty=false;
       }catch{msg(lang('这台设备存不下，可以在「观影护照与备份」里下载备份','Unable to save here. Download a backup.'));}
@@ -1053,10 +1054,10 @@ const FestivalStudio = (() => {
         if(file.size>5000000)throw Error();
         const v=JSON.parse(await file.text());
         if(!v||typeof v!=='object'||!v.journals||typeof v.journals!=='object')throw Error();
-        const cur=journals();let n=0;
+        const cur=read();let n=0;
         for(const [id,raw] of Object.entries(v.journals)){
           if(!PG[id]||!raw||typeof raw!=='object')continue;
-          cur[id]={...clean(raw,filmsFor(PG[id])),savedAt:typeof raw.savedAt==='string'?raw.savedAt.slice(0,10):todayISO()};n++;
+          cur[id]={...clean(raw,filmsFor(PG[id])),savedAt:typeof raw.savedAt==='string'?raw.savedAt.slice(0,10):todayISO(),t:Date.now()};n++;
         }
         localStorage.setItem(key,JSON.stringify(cur));
         archive();main.querySelector('.fs-archive .fs-msg').textContent=lang('已读取 '+n+' 份总结','Restored '+n+' recaps');

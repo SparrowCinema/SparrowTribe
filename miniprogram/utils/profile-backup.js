@@ -13,6 +13,7 @@
   // Never silently discard part of a purportedly complete backup.
   if(d.tix!==undefined&&(typeof d.tix!=='object'||Array.isArray(d.tix)||Object.keys(out.tix).length!==Object.keys(d.tix).length))throw new Error('Invalid ticket data');
   if(d.arch!==undefined&&(typeof d.arch!=='object'||Array.isArray(d.arch)||Object.keys(out.arch).length!==Object.keys(d.arch).length))throw new Error('Invalid archive data');
+  if(d.fj!==undefined&&(typeof d.fj!=='object'||Array.isArray(d.fj)||Object.keys(out.fj).length!==Object.keys(d.fj).length))throw new Error('Invalid festival recap data');
   if(Object.keys(out.watched).length!==Object.keys(d.watched).length||out.photo.d!==d.photo.d||out.holder.n!==d.holder.n||out.picks.k.length!==d.picks.k.length)throw new Error('Invalid passport data');
   return out;
  }
@@ -25,10 +26,11 @@
   Object.keys(backup.pp).forEach(id=>{backup.pp[id].t=t;});
   Object.keys(backup.notes).forEach(id=>{backup.notes[id].t=t;});
   Object.keys(backup.arch||{}).forEach(id=>{backup.arch[id].t=t;}); // 排片档案馆（2026-12-02）
+  Object.keys(backup.fj||{}).forEach(id=>{backup.fj[id].t=t;}); // 影展总结（2026-12-13）
   // Preserve planned screenings already present on the importing device.
   backup.picks.k=[...new Set(local.picks.k.concat(backup.picks.k))];
   return S.merge(local,backup);
  }
- function empty(remote,at){remote=S.clean(remote);const out=S.clean({}),t=Math.max(at||Date.now(),...Object.values(remote.watched).map(r=>r.t+1),...['holder','photo','picks'].map(k=>remote[k].t+1));Object.keys(remote.watched).forEach(id=>{out.watched[id]={del:1,t};});Object.keys(remote.tix).forEach(k=>{out.tix[k]={del:1,t:Math.max(t,remote.tix[k].t+1)};});out.art.d={s:'',t:Math.max(t,remote.art.d.t+1)};Object.keys(remote.art.f).forEach(id=>{out.art.f[id]={del:1,t:Math.max(t,remote.art.f[id].t+1)};});Object.keys(remote.pp).forEach(id=>{out.pp[id]={del:1,t:Math.max(t,remote.pp[id].t+1)};});Object.keys(remote.notes).forEach(id=>{out.notes[id]={del:1,t:Math.max(t,remote.notes[id].t+1)};});Object.keys(remote.arch||{}).forEach(id=>{out.arch[id]={del:1,t:Math.max(t,remote.arch[id].t+1)};});['holder','photo','picks'].forEach(k=>out[k].t=t);return out;}
+ function empty(remote,at){remote=S.clean(remote);const out=S.clean({}),t=Math.max(at||Date.now(),...Object.values(remote.watched).map(r=>r.t+1),...['holder','photo','picks'].map(k=>remote[k].t+1));Object.keys(remote.watched).forEach(id=>{out.watched[id]={del:1,t};});Object.keys(remote.tix).forEach(k=>{out.tix[k]={del:1,t:Math.max(t,remote.tix[k].t+1)};});out.art.d={s:'',t:Math.max(t,remote.art.d.t+1)};Object.keys(remote.art.f).forEach(id=>{out.art.f[id]={del:1,t:Math.max(t,remote.art.f[id].t+1)};});Object.keys(remote.pp).forEach(id=>{out.pp[id]={del:1,t:Math.max(t,remote.pp[id].t+1)};});Object.keys(remote.notes).forEach(id=>{out.notes[id]={del:1,t:Math.max(t,remote.notes[id].t+1)};});Object.keys(remote.arch||{}).forEach(id=>{out.arch[id]={del:1,t:Math.max(t,remote.arch[id].t+1)};});Object.keys(remote.fj||{}).forEach(id=>{out.fj[id]={del:1,t:Math.max(t,remote.fj[id].t+1)};});['holder','photo','picks'].forEach(k=>out[k].t=t);return out;}
  const api={encode,decode,restore,empty};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowBackup=api;
 })(typeof window!=='undefined'?window:this);
