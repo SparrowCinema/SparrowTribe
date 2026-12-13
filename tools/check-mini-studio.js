@@ -72,6 +72,8 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
  await call('one','backup');assert.equal((await call('two','restore')).ok,false);
  const res=await call('one','restore');
  assert.equal(res.value.photos,undefined);assert.equal(res.value.style,'review');assert.equal(res.value.picks.surprise,'a');
+ assert.equal(M.classifyScreening({k:'x',d:'2026-12-15'},{id:'a',screeningNotes:{x:'延长展映'}},p),'extended');
+ assert(M.encodeRecap(p,s,'麻雀影迷').length>20,'encodeRecap produces payload');
  await call('one','delete');assert.equal(docs.size,0);
- console.log('PASS mini festival studio: routes, attendance, 4 themes, multi-aspect, bespoke long poster and cloud isolation');
+ console.log('PASS mini festival studio: routes, attendance, 5 themes, screening types, shareable recap, multi-aspect, bespoke long poster and cloud isolation');
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -4,7 +4,7 @@ const source=require('./web-source').appJS();
 const extract=name=>source.slice(source.indexOf('const '+name),source.indexOf('\n})();',source.indexOf('const '+name))+6);
 const p={id:'test-2026',name:'影展',members:['other'],start:'2026-01-01',end:'2026-01-04',sections:{a:['主竞赛'],b:['主竞赛'],other:['展映']}};
 const films=['a','b','other','activity','x'].map((id,i)=>({id,cn:'影片'+i,dir:'导演'+i,c:'法国',year:2024+i,min:90+i*15,moods:['浪漫','慢节奏'],ev:i===3,prog:i<2?p.id:'another'}));
-const fake={document:{addEventListener(){}},Blob,LANG:'zh',editionOf:()=>'',catalogueFilms:()=>films,
+const fake={document:{addEventListener(){}},Blob,TextEncoder,TextDecoder,btoa,atob,LANG:'zh',editionOf:()=>'',catalogueFilms:()=>films,
   F:Object.fromEntries(films.map(f=>[f.id,f])),keyOf:s=>s.key,showIso:s=>s.d,resolveKey:k=>k,
   watched:{a:{d:'2026-01-01',r:9,k:'1'},b:{d:'2026-01-01',r:7,k:'2'},other:{d:'2025-12-31',r:8,k:''}},
   saveWatched(){fake._saved=(fake._saved||0)+1;},todayISO:()=>'2026-01-05',
@@ -50,4 +50,10 @@ for(const style of ['passport','paper','poster','ticket','review']){
   assert.equal(print.pages({...m,films:[]}).length,0);
 }
 assert.equal(print.zip([new Uint8Array([1,2,3])]).type,'application/zip');
-console.log('PASS festival studio: attribution, ranks, 5 themes (incl. passport), Letterboxd import, 9-page deck, multi-aspect and bespoke long poster');
+// 第三阶段：放映类型识别与纯前端可访问分享页编码往返
+assert.equal(studio.classifyScreening({d:'2026-01-02',k:'1'},{id:'a',screeningNotes:{'1':'媒体场'}},p),'press');
+assert.equal(studio.classifyScreening({d:'2026-01-02',k:'2'},{id:'ev1',ev:true,cn:'导演大师班'},p),'masterclass');
+const encoded=studio.encodeRecap(p,{here:['a','b'],elsewhere:['other'],top:['a'],caption:'难忘的一届',picks:{surprise:'a'}},'麻雀影迷');
+const decoded=studio.decodeRecap(encoded);
+assert.equal(decoded.e,'test-2026');assert.equal(decoded.n,'麻雀影迷');assert.equal(decoded.q,'难忘的一届');assert.equal(decoded.h.join(','),'a,b');
+console.log('PASS festival studio: attribution, ranks, 5 themes, Letterboxd, screening types, shareable recap URL, 9-page deck & bespoke long poster');

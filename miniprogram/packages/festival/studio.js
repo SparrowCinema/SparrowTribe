@@ -12,7 +12,7 @@ const toast=title=>wx.showToast({title,icon:'none'});
 const ask=content=>new Promise(resolve=>wx.showModal({title:t('我的影展总结','Festival journal'),content,success:r=>resolve(r.confirm),fail:()=>resolve(false)}));
 Page({
   data:{en:false,mode:'pick',format:'3:4',rows:[],photos:[],pos:0,count:0,query:'',filter:'all',top:[],rest:[],cities:[],busy:false,
-    syncPassport:false,picksOpen:false,deckOpen:false,deckRows:[],filmNames:[],filmIds:[],photoTags:[],picks:{},pickLabels:{},
+    syncPassport:false,picksOpen:false,deckOpen:false,typesOpen:false,deckRows:[],typeRows:[],filmNames:[],filmIds:[],photoTags:[],picks:{},pickLabels:{},
     posterTone:'dark',coverSource:'poster',coverFocus:'center'},
   onLoad(q){
     this.id=q.id;this.seq=0;this.cache=new Map();
@@ -34,6 +34,14 @@ Page({
       if([...saved.here,...saved.elsewhere].some(id=>!ids.has(id)))return;
     }
     this.p=p;this.state=info.state;this.shows=info.shows||[];
+    this.filmTypes=new Map();
+    for(const s of this.shows){
+      const f=idx.F[s.id];if(!f)continue;
+      const tp=M.classifyScreening(s,f,p);
+      for(const fid of [s.id,...(f.screeningParts||[])]){
+        const set=this.filmTypes.get(fid)||new Set();set.add(tp);this.filmTypes.set(fid,set);
+      }
+    }
     this.films=info.films;
     this.lookup=new Map(this.films.map(f=>[f.id,f]));
     this.rows=this.films.map(f=>{
@@ -51,7 +59,7 @@ Page({
   onUnload(){this.dead=true;this.seq++;clearTimeout(this.timer);this.off&&this.off();this.cache.clear();},
   onShareAppMessage(){return {title:this.p?this.p.name+' · '+t('生成你的影展总结','Create your recap'):t('麻雀观影护照','Film Passport'),path:'/pages/programme/programme?id='+encodeURIComponent(this.id)};},
   model(){
-    return {...M.printModel(this.state,this.lookup,{watched:W.all(),shows:this.shows||[],holderName:W.holder?W.holder():'',holderPhotoSrc:W.photo?W.photo():''}),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};
+    return {...M.printModel(this.state,this.lookup,{watched:W.all(),shows:this.shows||[],filmTypes:this.filmTypes,holderName:W.holder?W.holder():'',holderPhotoSrc:W.photo?W.photo():''}),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};
   },
   refresh(){
     const s=this.state,all=new Set(s.here),others=new Set(s.elsewhere),rank=new Set(s.top);
@@ -62,6 +70,8 @@ Page({
     const labelMap=new Map(Print.DECK_ITEMS.map(([k,zh,e])=>[k,this.data.en?e:zh]));
     const hid=new Set(s.deckHidden||[]);
     const deckRows=(s.deckOrder||Print.DECK_DEFAULT).map((k,i,arr)=>({id:k,label:labelMap.get(k)||k,on:!hid.has(k),first:i===0,last:i===arr.length-1}));
+    const inc=new Set(s.includeTypes||[]);
+    const typeRows=M.SCREENING_TYPES.map(([k,zh,e])=>({id:k,label:this.data.en?e:zh,on:inc.has(k)}));
     const pickLabels={};
     for(const [k,,,type] of Print.PICK_FIELDS){
       const v=(s.picks||{})[k]||'';
@@ -72,7 +82,7 @@ Page({
       top:s.top.map(id=>this.cards.get(id)),rest:s.here.filter(id=>!rank.has(id)).map(id=>this.cards.get(id)),
       styleId:s.style,posterTone:s.posterTone||'dark',coverSource:s.coverSource||'poster',coverFocus:s.coverFocus||'center',
       city:s.city,caption:s.caption,scope:s.scope,count,pos:Math.max(0,Math.min(count-1,this.data.pos)),
-      deckRows,picks:s.picks||{},pickLabels});
+      deckRows,typeRows,picks:s.picks||{},pickLabels});
     this.preview();
   },
   preview(){
@@ -161,6 +171,17 @@ Page({
     if(i<0||j<0||j>=ord.length)return;
     [ord[i],ord[j]]=[ord[j],ord[i]];
     this.state.deckOrder=ord;this.dirty();this.refresh();
+  },
+  toggleType(e){
+    const id=e.currentTarget.dataset.id,inc=this.state.includeTypes||[];
+    const i=inc.indexOf(id);
+    if(i>=0)inc.splice(i,1);else inc.push(id);
+    this.state.includeTypes=inc;this.dirty();this.refresh();
+  },
+  copyShareLink(){
+    if(!this.p||!this.data.count)return toast(t('请先选片','Select a film first'));
+    const url='https://sparrowcinema.org/#recap='+M.encodeRecap(this.p,M.clean(this.state,this.films),W.holder?W.holder():'');
+    wx.setClipboardData({data:url,success:()=>toast(t('已复制分享网页链接','Share link copied'))});
   },
   select(e){
     const {id,kind}=e.currentTarget.dataset,s=this.state;
