@@ -106,6 +106,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片页「我的观影」：点「看过」盖章，五星十分制打分（每颗星 2 分，可半颗；再点同一分数清除）。默认观影日期取已放映的个人排片场次，其次本片最近一场已放映场次，否则今天；可改日期。
 - 「我的」页顶部是可翻页的观影护照：封面 → 资料页 → 印章页（每页 4 枚）。每部影片一枚印章，形状（圆章 / 方章 / 八角章 / 票根章）、倾角、墨色按影片 id 固定，网站与小程序一致。
 - 「生成我的影院观影结算」按年份、专题筛选，生成长图（统计、本期最爱、按专题、印章墙、观影清单）。
+- **观影总账与影展总结分工（2026-12-13）**：上面这张长图现在叫「我的观影总账」（My Film Ledger，原「我的影展观影结算」「生成我的影院观影结算」），定位是跨影展、院线与艺术影院的年度 / 跨专题总账，「我的」菜单用 iconoir `book-stack` 图标（网站 `menuIcon('ledger')`，小程序 `images/menu/ledger.svg`）。单届影展的总结是「影展总结」（`js/festival-studio.js` / `packages/festival`），入口在影展专题页「做一份影展总结」和「我的影展档案」（仍用 `recap` 图标）。新写面向用户的文字时，年度汇总叫「总账」，一届影展叫「总结」，不要混用。代码里的 `recap` 变量名、`shared/recap.js` 文件名不变。
 - 护照页印章（2026-11-18 起两端一致）：画面是 `shared/recap.js` 的 `stampSVG`（油墨纹理滤镜、片名排版、评分星、×N 角标），姿态是 `stampPose`；网站直接插入 SVG，小程序用 `inline` 模式转成 data URI 图片（`utils/svguri.js`），只为当前页及前后页按需生成（`pages/my` 的 `ensureSvg`），图片显示失败时退回文字印章。小程序的 SVG 不带滤镜（`ink:false`，手机按低分辨率处理 SVG 滤镜会让字发虚），油墨纹理改用 `my.wxss` 里 `.st-img` 的遮罩图（由网站滤镜的斑驳层渲染而来，最淡处保留 62% 墨色），×N 角标用 `.st-x` 单独显示。版式同网站：3 列 × 5 行，印章宽为页宽 21%。`shared/*.js` 被 service worker 缓存优先，改了网站依赖的新函数时要同时改 `index.html` 里该脚本的 `?v=` 并升级 `sw.js` 缓存名。
 - 结算长图与画布印章的代码在 `shared/recap.js`，网站直接加载；小程序用的 `miniprogram/utils/recap.js` 由 `node tools/build-fallback.js` 复制生成，不要直接改小程序那份。
 - 记录保存：网站存在浏览器 localStorage `sparrow-watched-v1`（护照持有人名 `sparrow-holder`）；小程序存在本机 `sk-watched-v1` 并通过 `plan` 云函数（action `setWatched` / `get`）按微信用户同步，`plan` 云函数改动后需重新部署。

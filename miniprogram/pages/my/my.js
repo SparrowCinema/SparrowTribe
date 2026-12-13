@@ -341,7 +341,7 @@ Page({
   toPosterWall(){wx.navigateTo({url:'/packages/collect/poster-wall/poster-wall'});},
   setRcSections(e){const values=e.detail.value||[],sections=R.SECTIONS.map(x=>x[0]).filter(k=>values.includes(k));this.setData({rcSections:sections});try{wx.setStorageSync('sk-recap-sections-v1',sections);}catch(err){}this.buildRecap();},
   setRcIncludeNotes(e){const on=(e.detail.value||[]).includes('1');this.setData({rcIncludeNotes:on});},
-  // ===== 影展观影结算：按年份 / 专题 =====
+  // ===== 我的观影总账（原「影展观影结算」）：按年份 / 专题 =====
   recapScope(pool = this.recapCandidates()) {
     return R.selectedFilms(pool, this._rcExcluded || new Set());
   },
@@ -425,7 +425,7 @@ Page({
   noop() { },
   makeRecap() {
     const list = this.recapScope(); if (!list.length || !this.data.rcSections.length || this.busy) return;
-    const sections=[...this.data.rcSections], includeNotes=!!this.data.rcIncludeNotes;this.busy = true; wx.showLoading({ title: t('正在生成观影结算…'), mask: true });
+    const sections=[...this.data.rcSections], includeNotes=!!this.data.rcIncludeNotes;this.busy = true; wx.showLoading({ title: t('正在生成观影总账…'), mask: true });
     const fail = () => { this.busy = false; wx.hideLoading(); wx.showToast({ title: t('图片生成失败，请稍后再试'), icon: 'none' }); };
     const data = app.globalData.data, idx = U.index(data);
     wx.createSelectorQuery().select('#recap').fields({ node: true, size: true }).exec(async res => {
@@ -442,7 +442,7 @@ Page({
         const photoPath=sections.includes('cover') && this.data.rcPhoto;
         const photo=photoPath ? await load(photoPath) : null;
         if(photoPath && !photo)return fail();
-        const o = { photo, caption:(this.data.rcCaption || '').trim(), title: (I.isEn()?'My Festival Recap':'我的影展观影结算'), sub: this.recapSub(list, idx),
+        const o = { photo, caption:(this.data.rcCaption || '').trim(), title: (I.isEn()?'My Film Ledger':'我的观影总账'), sub: this.recapSub(list, idx),
           kicker: 'SPARROW FILM PASSPORT · MY FESTIVAL RECAP', yearTag: years[years.length - 1],
           stats: [[list.length, t('部影片')], [Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), t('银幕时长')], [rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—', t('平均评分')],
             [new Set(list.filter(e => e.s).map(e => e.s.v)).size, t('家影院')], ...R.festivalStats(items, I.isEn())],
