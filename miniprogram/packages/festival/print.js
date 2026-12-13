@@ -1,6 +1,14 @@
-// Fixed 3:4 pages, 1:1 square, 9:16 story, and bespoke continuous long poster.
+/* 由 tools/build-fallback.js 从 shared/festival-print.js 复制，请改 shared/festival-print.js 后重新运行。 */
+/* 麻雀观影护照 · 影展总结画布引擎（2026-12-13 起网站与小程序共用一份）
+ * 固定 3:4 组图、1:1 方图、9:16 竖图与连续长图。只依赖 2d 画布接口。
+ * 网站：index.html 直接加载，全局 SparrowFestivalPrint；js/festival-print.js 在它上面加网站专用的导出（ZIP / JPEG）。
+ * 小程序：node tools/build-fallback.js 复制成 miniprogram/packages/festival/print.js，不要直接改那份。 */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module) module.exports = api; else root.SparrowFestivalPrint = api;
+})(typeof self !== 'undefined' ? self : this, function () {
 const editionOf=f=>f.version||'';
-module.exports=(()=>{
+return (()=>{
   const W=1080,H=1440,serif='"Noto Serif SC","Songti SC",serif',sans='"PingFang SC","Noto Sans SC",sans-serif',mono='"IBM Plex Mono",Menlo,monospace';
   const THEMES={
     passport:{paper:'#561614',card:'#6a1d1a',ink:'#fff4dc',muted:'#dfb8a0',accent:'#e2c17e',accent2:'#f7dca0',line:'#8b3930',dark:true},
@@ -1172,5 +1180,6 @@ module.exports=(()=>{
     c.restore();
   }
 
-  return {pages,paint,paintPage,frameSize,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,routeArt,routeCard,ROUTE_PAPER,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
+  return {pages,paint,paintPage,frameSize,paintLong,paintSquare,paintStory,longHeight,computeStats,extractAccent,deckOrderOf,routeArt,routeCard,ROUTE_PAPER,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();
+});

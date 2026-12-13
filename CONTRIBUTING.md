@@ -329,6 +329,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片页「放映场次」（筛选后）多于 4 场时只显示时间最近的 3 场，下面一条虚线票边的「展开其余 N 场 · 12/5–12/7」按钮，点开后变成「收起 · 只看最近 3 场」。不足 5 场时不折叠，避免只藏一两场。适用所有影片，院线新片最常见。
 - 网站 `js/film-detail.js` 的 `SH_FOLD` / `SH_SHOW` / `showFoldHTML`（按钮 `aria-expanded` + `aria-controls="fd-showmore"`，折叠部分用 `hidden`；展开状态记在 `FSF.open`，换一部影片清零；收起时按钮若已滚出屏幕就滚回来），样式 `.fd-shfold`（`app.css`）。小程序 `pages/film` 的 `shMore` / `shToggle`（`.sh-fold`）。测试 `tools/check-show-fold.js`（随 check-companion 运行）。小程序页面代码改动需在微信开发者工具上传新版本并提交审核。
 
+## 影展总结画布引擎（2026-12-13 起两端共用）
+
+- 影展总结的 3:4 组图、1:1、9:16 与连续长图全部画在 `shared/festival-print.js`（只依赖 2d 画布接口）。网站由 `index.html` 加载（全局 `SparrowFestivalPrint`），`js/festival-print.js` 只在它上面加网站专用的导出（组图 ZIP、单张 JPEG），对外仍叫 `FestivalPrint`。小程序的 `packages/festival/print.js` 由 `node tools/build-fallback.js` 复制生成，**不要直接改**。
+- 以前两份各 1100 多行手工同步，已经出现过一端改了另一端漏改。`tools/check-festival-studio.js` 会检查小程序那份是不是最新副本、网站 `FestivalPrint` 是否齐全，以及 `js/festival-print.js` 有没有又塞进绘图代码。
+- 改了 `shared/festival-print.js`：把 `index.html` 和 `sw.js` 里它的 `?v=` 一起加 1，运行 `build-fallback.js`，小程序要上传新版本。
+
 ## 影片 / 专题分享海报
 
 - 影片页（网页「分享海报」、小程序「生成分享海报」）和专题页（「分享海报」）生成一张分享图：影片＝海报 + 片名、版本、英文名、导演/年份/地区/片长、所属专题 + 最近 3 场；专题＝头图 + 名称、档期城市、统计（全为 0 时不显示）、简介（最多 5 行）+ 即将放映的 5 张海报。页脚深色通栏放二维码。
