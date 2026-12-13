@@ -136,7 +136,7 @@
 
 /* 我的影展档案 */
 .fs-fp-box{margin:0 -4px}
-.fs-chart{overflow:hidden;border-radius:var(--r-m);width:100%;aspect-ratio:4/3;background:var(--bg)}
+.fs-chart{overflow:hidden;border-radius:var(--r-m);width:100%;aspect-ratio:16/10;background:var(--bg)}
 .fs-chart canvas,.fs-basemap{display:block;width:100%;height:100%}
 .fs-chart [hidden]{display:none}
 .fs-route-pin{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--surface);border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 13px var(--f-mono);box-shadow:0 0 0 1px var(--line)}
@@ -146,6 +146,23 @@
 .fs-route-tools a,.fs-stop-detail a{color:inherit;text-underline-offset:3px}
 .fs-stops button,.fs-route-tools button{font:600 var(--t-s) var(--f-body);padding:8px 12px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .fs-stops [aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.fs-stop-n{font:600 var(--t-xs) var(--f-mono);opacity:.7;margin-right:6px;font-variant-numeric:tabular-nums}
+.fs-stops small{display:none}
+/* 宽屏：左图右列表，整页收进 1040px，图不再撑满整屏 */
+@media (min-width:900px){
+  .fs-archive{max-width:1040px;margin-inline:auto}
+  .fs-route{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:22px;align-items:start}
+  .fs-route .fs-route-tools{margin-bottom:0}
+  .fs-route .fs-stops{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;border-top:1px solid var(--line);max-height:300px;overflow-y:auto}
+  .fs-route .fs-stops button{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--fg)}
+  .fs-route .fs-stops button:hover{background:var(--bg)}
+  .fs-route .fs-stops [aria-pressed=true]{background:var(--bg);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+  .fs-route .fs-stop-n{margin:0;opacity:1;color:var(--muted)}
+  .fs-route [aria-pressed=true] .fs-stop-n{color:var(--accent)}
+  .fs-route .fs-stops b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fs-route .fs-stops small{display:block;color:var(--muted);font:500 var(--t-xs) var(--f-mono)}
+  .fs-route .fs-stop-detail section:first-child{border-top:0;margin-top:14px;padding-top:0}
+}
 .fs-stop-detail section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:var(--t-m);overflow-wrap:anywhere;line-height:1.75}
 .fs-stop-detail .fs-card-head{margin:0}
 .fs-stop-detail small{color:var(--muted);font-size:var(--t-s)}
@@ -371,4 +388,6 @@ html:has(.fs-dialog[open]){overflow:hidden}
 :is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button:not(.fs-link):hover:not(:disabled),.fs-rank :is([data-fs=up],[data-fs=down]):hover:not(:disabled),.fs-deck :is([data-fs=deck-up],[data-fs=deck-down]):hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 8px 18px -8px var(--glass-shade)}
 :is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button:not(.fs-link):active:not(:disabled){transform:scale(.97)}
 :is(.fs-exports,.fs-actions,.fs-ar-row,.fs-empty) button.fs-primary,.fs-stops button[aria-pressed=true]{background:var(--accent-fill,var(--accent));color:var(--on-accent,var(--on-block));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -8px var(--glass-shade)}
+/* 宽屏路线卡右侧是竖排站点列表，保持列表样式，不做玻璃胶囊 */
+@media (min-width:900px){.fs-route .fs-stops button,.fs-route .fs-stops button:hover:not(:disabled),.fs-route .fs-stops button:active:not(:disabled){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transform:none;color:var(--fg)}.fs-route .fs-stops button:hover:not(:disabled){background:var(--bg)}.fs-route .fs-stops button[aria-pressed=true],.fs-route .fs-stops button[aria-pressed=true]:hover:not(:disabled){background:var(--bg);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}}
 @media (prefers-reduced-motion:reduce){.fs-seg::before,.fs-toggle::before,:is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button{transition:none!important;animation:none!important;transform:none!important}}

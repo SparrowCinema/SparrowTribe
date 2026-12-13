@@ -937,18 +937,20 @@ const FestivalStudio = (() => {
     };
     const enabled=!!(cfg.key&&/^https:\/\//.test(cfg.serviceHost||''));
     let active=0,map=null,timer,dead=false,serial=0;
-    box.innerHTML='<div class="fs-chart"><canvas width="960" height="720" role="img" aria-label="'+esc(pts.map(p=>p.city).join(' → '))+'"></canvas><div class="fs-basemap" hidden></div></div>'+
+    // 网页版：16:10 的图放左边，右边是按站排的列表和这一站的影展；窄屏上下排
+    const stopDate=p=>String(p.date||'').slice(fp.year?5:0).replace(/-/g,'.');
+    box.innerHTML='<div class="fs-route"><div class="fs-route-main"><div class="fs-chart"><canvas width="1440" height="900" role="img" aria-label="'+esc(pts.map(p=>p.city).join(' → '))+'"></canvas><div class="fs-basemap" hidden></div></div>'+
       '<div class="fs-route-tools"><span>'+lang('按影展开幕日排序 · 每城一站','By opening date · one stop per city')+'</span>'+
-      (enabled?'<button type="button" class="fs-switch"></button>':'')+mapLinks(pts)+'</div>'+
-      '<div class="fs-stops">'+pts.map((p,i)=>'<button type="button" data-stop="'+i+'">'+(i+1)+' · '+esc(p.city)+'</button>').join('')+'</div>'+
-      '<div class="fs-stop-detail" aria-live="polite"></div>';
+      (enabled?'<button type="button" class="fs-switch"></button>':'')+mapLinks(pts)+'</div></div>'+
+      '<div class="fs-route-side"><div class="fs-stops">'+pts.map((p,i)=>'<button type="button" data-stop="'+i+'"><span class="fs-stop-n">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(p.city)+'</b><small>'+esc(stopDate(p))+'</small></button>').join('')+'</div>'+
+      '<div class="fs-stop-detail" aria-live="polite"></div></div></div>';
     const cv=box.querySelector('canvas'),el=box.querySelector('.fs-basemap'),toggle=box.querySelector('.fs-switch');
     const buttons=[...box.querySelectorAll('[data-stop]')];
     function select(i,focus){
       active=i;
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
       const stop=pts[i];
-      if(!cv.hidden)FestivalPrint.routeCard(cv.getContext('2d'),{...fp,offset:Math.floor(i/12)*12},0,0,960,720,routePal(box));
+      if(!cv.hidden)FestivalPrint.routeCard(cv.getContext('2d'),{...fp,offset:Math.floor(i/12)*12},0,0,1440,900,routePal(box));
       if(focus&&map)map.setCenter([stop.lon,stop.lat]);
       box.querySelector('.fs-stop-detail').innerHTML=records.filter(r=>hostCity(r)===stop.city).map(r=>{
         const stamped=prior(r.p,r.films).here,n=r.here.filter(id=>stamped.has(id)).length;
