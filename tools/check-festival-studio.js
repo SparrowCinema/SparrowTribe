@@ -9,7 +9,7 @@ const fake={document:{addEventListener(){}},Blob,TextEncoder,TextDecoder,btoa,at
   watched:{a:{d:'2026-01-01',r:9,k:'1'},b:{d:'2026-01-01',r:7,k:'2'},other:{d:'2025-12-31',r:8,k:''}},
   saveWatched(){fake._saved=(fake._saved||0)+1;},todayISO:()=>'2026-01-05',
   fetch:async url=>({ok:url==='data/festival-dates.json',json:async()=>JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',url),'utf8'))}),
-  SparrowGrowth:{views:r=>[r]},SparrowEcosystem:require('../shared/ecosystem.js'),filmOrder:()=>0,progShows:()=>[{id:'a',key:'1',d:'2026-01-01'},{id:'activity',key:'2',d:'2026-01-01'}]};
+  SparrowGrowth:{views:r=>[r]},SparrowFestivalPrint:require('../shared/festival-print.js'),SparrowEcosystem:require('../shared/ecosystem.js'),filmOrder:()=>0,progShows:()=>[{id:'a',key:'1',d:'2026-01-01'},{id:'activity',key:'2',d:'2026-01-01'}]};
 const [studio,print]=vm.runInNewContext(extract('FestivalPrint')+'\n'+extract('FestivalStudio')+'\n;[FestivalStudio,FestivalPrint]',fake);
 const pool=studio.filmsFor(p);
 assert.deepEqual(pool.map(f=>f.id),['a','b','other']);
@@ -72,6 +72,11 @@ for(const card of cards)print.paint({getContext:()=>c},journal,card);
 assert.deepEqual(drawn.filter(x=>/^City /.test(x)),points.map(p=>p.city));
 const mini=require('../miniprogram/packages/festival/print.js');
 assert.equal(print.paintPage.toString(),mini.paintPage.toString(),'1:1 / 9:16 组图两端同一套');
+// 两端同一份画布引擎（2026-12-13）：小程序那份由 build-fallback 从 shared/festival-print.js 复制
+{const fs=require('node:fs'),pa=require('node:path'),sh=fs.readFileSync(pa.join(__dirname,'../shared/festival-print.js'),'utf8'),mp=fs.readFileSync(pa.join(__dirname,'../miniprogram/packages/festival/print.js'),'utf8');
+ assert(mp.endsWith(sh),'miniprogram/packages/festival/print.js 不是 shared/festival-print.js 的副本，运行 node tools/build-fallback.js');
+ assert(fs.readFileSync(pa.join(__dirname,'../js/festival-print.js'),'utf8').split('\n').length<120,'js/festival-print.js 只放网站专用的导出，绘图写进 shared/festival-print.js');
+ for(const k of Object.keys(mini))assert.equal(typeof print[k],typeof mini[k],'网站 FestivalPrint 缺 '+k);}
 for(const [fmt,size] of [['1:1',[1080,1080]],['9:16',[1080,1920]],['3:4',[1080,1440]]])assert.equal(print.frameSize(fmt).join('x'),size.join('x'));
 {
   const sj={...journal,films:pool.slice(0,3),top:[],caption:'好电影'},deck=print.pages(sj),seen=[];

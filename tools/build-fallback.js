@@ -115,6 +115,9 @@ fs.writeFileSync(path.join(root,'backend/taste-films.sql'),"-- Allow only real c
 // 定位：城市中心坐标 data/cities.json 复制给小程序（utils/cities.js），由 utils/locate.js 使用
 fs.writeFileSync(path.join(root, 'miniprogram/utils/cities.js'), '/* 由 tools/build-fallback.js 从 data/cities.json 生成，请勿直接修改。 */\nmodule.exports = ' + JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8')).cities) || {}) + ';\n');
 
+// 影展总结画布引擎（2026-12-13）：网站与小程序共用 shared/festival-print.js，复制到影展分包（以前两份各 1100 多行手工同步，已经走偏过）
+fs.writeFileSync(path.join(root,'miniprogram/packages/festival/print.js'),'/* 由 tools/build-fallback.js 从 shared/festival-print.js 复制，请改 shared/festival-print.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/festival-print.js'),'utf8'));
+
 // Lottie 小动画（2026-12-11）：换色工具复制给小程序；data/lottie/*.json 打进 collect 分包当内置版本（云端配置没带动画时用）
 fs.writeFileSync(path.join(root,'miniprogram/utils/lottie-fx.js'),'/* 由 tools/build-fallback.js 从 shared/lottie-fx.js 复制，请改 shared/lottie-fx.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/lottie-fx.js'),'utf8'));
 {const fx={};for(const n of require(path.join(root,'shared/lottie-fx.js')).NAMES)fx[n]=JSON.parse(fs.readFileSync(path.join(root,'data/lottie',n+'.json'),'utf8'));
