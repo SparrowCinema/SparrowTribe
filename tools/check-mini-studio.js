@@ -98,7 +98,7 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
 
 {
   const prevQuery=wx.createSelectorQuery;
-  const page=run('calendar.js',{globalData:{data}});
+  const page=run('calendar.js',{globalData:{data:{...data,programmes:[]}}});
   page.setData=(o,cb)=>{Object.assign(page.data,o);if(cb)cb();};
   const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});
   let paints=0;
@@ -120,3 +120,14 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
   wx.createSelectorQuery=prevQuery;
 }
 {const cal=fs.readFileSync(path.join(root,'calendar.js'),'utf8');assert(/Print\.routeCard\(/.test(cal)&&!/Print\.routeArt\(/.test(cal),'小程序档案页足迹用纸色印页');assert(!/#153f38|#bd985c|#fff4dc/.test(cal+fs.readFileSync(path.join(root,'calendar.wxss'),'utf8')),'小程序足迹不用墨绿金色');}
+{
+  // 影展日历：2026 及更早没有片单的届次（柏林、戛纳、釜山 2026 只有日期）不显示，2027 的照常显示「片单待公布」
+  const page=run('calendar.js',{globalData:{data:{...data,programmes:[]}}});
+  page.setData=(o,cb)=>{Object.assign(page.data,o);if(cb)cb();};
+  deps['./util.js'].index=()=>({PG:{},F:{},VN:{},progOf:()=>null});page.timeline=()=>{};
+  page.data.view='timeline';page.build();
+  delete deps['./util.js'].index;
+  const ids=page.recs.map(r=>r.p.id);
+  assert(!ids.includes('berlin-2026')&&!ids.includes('cannes-2026')&&!ids.includes('busan-2026'),'2026 没片单的影展不进日历');
+  assert(ids.includes('berlin-2027')&&ids.includes('cannes-2027'),'2027 只有日期的届次照常显示');
+}

@@ -120,8 +120,12 @@ const FestivalStudio = (() => {
       button('open',lang('做影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"')+'</div>';
   }
   // 日历里的全部届次：有片单的专题 + data/festival-dates.json 里只有日期的届次（柏林、戛纳…）
+  // 2026 及更早、没有片单的届次不进影展日历（只是不显示，数据还在；以后补上片单会自动出现）
+  const HIDE_NO_LIST_UNTIL='2026';
+  const listed=p=>p.datesOnly?false:filmsFor(p).length>0;
   function allEditions(){
-    return festivals().concat(DATES.editions.filter(a=>!PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:lang(zh,en),en,city,start,end,datesOnly:true})));
+    return festivals().concat(DATES.editions.filter(a=>!PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:lang(zh,en),en,city,start,end,datesOnly:true})))
+      .filter(p=>yearOf(p)>HIDE_NO_LIST_UNTIL||listed(p));
   }
   function upcomingDates(days,limit){
     const today=todayISO(),end=addDays(today,days),out=[];
