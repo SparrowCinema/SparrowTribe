@@ -367,3 +367,27 @@ html:has(.fs-dialog[open]){overflow:hidden}
  .fs-studio .fs-pager{justify-content:center;gap:6px}
  .fs-studio .fs-preview-note,.fs-studio .fs-share{font-size:var(--t-xs)}
 }
+/* ===== 玻璃按钮（2026-12-14）：影展总结、日历和档案的分段、本届/别处、城市胶囊和操作按钮，
+   统一用 app.css 的网页液态玻璃（--web-glass-*）。分段的透镜由 js/glass.js 按选中按钮的真实位置滑动；
+   没有 JS 时选中项自己带透镜底色。不支持模糊或系统开了「降低透明度」时 --web-glass-float 回到实底。 */
+.fs-seg,.fs-toggle{position:relative;isolation:isolate;background:var(--web-glass-float);border:1px solid var(--web-glass-rim);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 4px 14px -7px var(--glass-shade)}
+.fs-toggle{padding:2px;gap:2px;overflow:visible}
+.fs-seg button,.fs-toggle button{position:relative;z-index:1;background:transparent;border:0;border-radius:var(--r-pill);color:var(--muted);box-shadow:none;transition:color .2s,background .2s}
+.fs-toggle button+button{border-left:0}
+.fs-seg button:hover,.fs-toggle button:hover{color:var(--fg)}
+.fs-seg button[aria-pressed=true],.fs-toggle button[aria-pressed=true]{background:var(--web-glass-lens);color:var(--accent);font-weight:600;box-shadow:inset 0 1px 0 var(--web-glass-hi)}
+.fs-toggle button[data-fs=else][aria-pressed=true]{background:var(--web-glass-teal);color:var(--web-glass-teal-fg)}
+.fs-seg[data-glass-ready]::before,.fs-toggle[data-glass-ready]::before{content:"";position:absolute;z-index:0;pointer-events:none;left:0;top:0;width:var(--glass-w,0px);height:var(--glass-h,0px);transform:translate(var(--glass-x,0px),var(--glass-y,0px));border-radius:var(--r-pill);background:var(--web-glass-lens);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 1px 4px rgba(43,33,23,.13);opacity:0;transition:transform .38s cubic-bezier(.22,1.15,.48,1),width .38s cubic-bezier(.22,1.15,.48,1),height .25s,opacity .16s,background .2s}
+.fs-seg[data-glass-ready][data-glass-active]::before,.fs-toggle[data-glass-ready][data-glass-active]::before{opacity:1}
+.fs-toggle[data-glass-ready]:has(>[data-fs=else][aria-pressed=true])::before{background:var(--web-glass-teal)}
+.fs-seg[data-glass-ready]>button[aria-pressed=true],.fs-toggle[data-glass-ready]>button[aria-pressed=true]{background:transparent;box-shadow:none}
+.fs-seg[data-glass-replay]::before,.fs-toggle[data-glass-replay]::before{animation:webGlassReplay .38s cubic-bezier(.22,1.15,.48,1) both}
+.fs-seg>button:focus-visible,.fs-toggle>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 操作按钮和城市胶囊：浅玻璃；主按钮和选中的城市保留实色，只加上缘高光 */
+:is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button:not(.fs-link),.fs-rank :is([data-fs=up],[data-fs=down]),.fs-deck :is([data-fs=deck-up],[data-fs=deck-down]){background:var(--web-glass-float);border:1px solid var(--web-glass-rim);color:var(--fg);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 4px 14px -7px var(--glass-shade);transition:transform .2s cubic-bezier(.22,1.15,.48,1),box-shadow .2s,background .2s,color .2s}
+:is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button:not(.fs-link):hover:not(:disabled),.fs-rank :is([data-fs=up],[data-fs=down]):hover:not(:disabled),.fs-deck :is([data-fs=deck-up],[data-fs=deck-down]):hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--web-glass-hi),0 8px 18px -8px var(--glass-shade)}
+:is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button:not(.fs-link):active:not(:disabled){transform:scale(.97)}
+:is(.fs-exports,.fs-actions,.fs-ar-row,.fs-empty) button.fs-primary,.fs-stops button[aria-pressed=true]{background:var(--accent-fill,var(--accent));color:var(--on-accent,var(--on-block));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -8px var(--glass-shade)}
+/* 宽屏路线卡右侧是竖排站点列表，保持列表样式，不做玻璃胶囊 */
+@media (min-width:900px){.fs-route .fs-stops button,.fs-route .fs-stops button:hover:not(:disabled),.fs-route .fs-stops button:active:not(:disabled){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transform:none;color:var(--fg)}.fs-route .fs-stops button:hover:not(:disabled){background:var(--bg)}.fs-route .fs-stops button[aria-pressed=true],.fs-route .fs-stops button[aria-pressed=true]:hover:not(:disabled){background:var(--bg);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}}
+@media (prefers-reduced-motion:reduce){.fs-seg::before,.fs-toggle::before,:is(.fs-exports,.fs-actions,.fs-pager,.fs-ar-row,.fs-empty,.fs-share,.fs-route-tools,.fs-stops) button{transition:none!important;animation:none!important;transform:none!important}}

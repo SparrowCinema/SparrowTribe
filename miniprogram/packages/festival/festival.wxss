@@ -19,8 +19,14 @@
 .seg-i.on{background:var(--fg);color:var(--bg);font-weight:600}
 .seg.mini{margin:0;flex:none}
 .seg.mini .seg-i{flex:none;padding:8rpx 18rpx;font-size:22rpx}
-.btn{text-align:center;padding:20rpx 18rpx;border-radius:999rpx;border:1rpx solid var(--line);background:var(--bg);font-size:26rpx;font-weight:600;margin-top:18rpx}
-.btn.primary{background:var(--accent-fill,var(--accent));color:var(--on-accent,#fffaf0);border-color:transparent}
+/* 玻璃分段（2026-12-14）：沿用 app.wxss 的 .glass-seg + .seg-lens，整行的分段铺满，小分段按内容宽 */
+page .seg.glass-seg{display:grid}
+page .seg.mini.glass-seg{display:inline-grid}
+.glass-seg .seg-i{padding:12rpx 8rpx}
+.seg.mini.glass-seg .seg-i{padding:8rpx 18rpx}
+.btn{text-align:center;padding:20rpx 18rpx;border-radius:999rpx;border:1px solid var(--glass-rim);background:var(--glass);color:var(--fg);font-size:26rpx;font-weight:600;margin-top:18rpx;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 8rpx 24rpx -12rpx var(--glass-shade)}
+.btn.primary{background:var(--accent-fill,var(--accent));color:var(--on-accent,#fffaf0);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8rpx 24rpx -12rpx var(--glass-shade)}
+.btn-hover{opacity:.82;transform:scale(.97)}
 .btn.sm{padding:12rpx 22rpx;font-size:23rpx;margin:0;flex:none}
 .btn.dis{opacity:.4}
 .chips{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:12rpx}

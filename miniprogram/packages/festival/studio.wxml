@@ -17,7 +17,7 @@
       <input class="field grow" placeholder="{{en?'Search title or director':'搜片名、导演'}}" value="{{query}}" bindinput="search"/>
       <picker wx:if="{{units.length}}" range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="field unit">{{units[unitIdx]}} ▾</view></picker>
     </view>
-    <view class="seg">
+    <view class="seg glass-seg" style="--n:4;--k:{{filter===''?0:filter==='here'?1:filter==='else'?2:3}}"><view class="seg-lens"/>
       <view class="seg-i {{filter===''?'on':''}}" data-value="" bindtap="setFilter">{{en?'All':'全部'}} {{counts.all}}</view>
       <view class="seg-i {{filter==='here'?'on':''}}" data-value="here" bindtap="setFilter">{{en?'Here':'本届看过'}} {{counts.here}}</view>
       <view class="seg-i {{filter==='else'?'on':''}}" data-value="else" bindtap="setFilter">{{en?'Elsewhere':'别处看过'}} {{counts.else}}</view>
@@ -36,7 +36,7 @@
         <view class="sub">{{item.sub}}</view>
         <view wx:if="{{item.stamp}}" class="stamp">{{item.stamp}}</view>
       </view>
-      <view class="toggle">
+      <view class="toggle glass-seg" style="--n:2;--k:{{item.st==='here'?0:item.st==='else'?1:-1}}"><view class="seg-lens {{item.st==='else'?'teal':''}} {{item.st==='here'||item.st==='else'?'':'off'}}"/>
         <text class="{{item.st==='here'?'on':''}}" data-id="{{item.id}}" data-kind="here" bindtap="mark">{{en?'Here':'本届'}}</text>
         <text class="{{item.st==='else'?'on else':''}}" data-id="{{item.id}}" data-kind="elsewhere" bindtap="mark">{{en?'Away':'别处'}}</text>
       </view>
@@ -47,7 +47,7 @@
   <!-- 第 2 步：最爱与寄语 -->
   <block wx:if="{{step===1}}">
     <view class="h2">{{en?'My favourites':'我的最爱'}} <text class="sub">{{top.length}} / 10 · {{en?'No. 1 is the cover':'第 1 部上封面'}}</text></view>
-    <view wx:if="{{!here}}" class="empty"><text class="sub">{{en?'Mark the films you saw here first':'先在第 1 步标出本届看过的片'}}</text><view class="btn" data-step="0" bindtap="go">{{en?'Back to films':'回到选片'}}</view></view>
+    <view wx:if="{{!here}}" class="empty"><text class="sub">{{en?'Mark the films you saw here first':'先在第 1 步标出本届看过的片'}}</text><view hover-class="btn-hover" class="btn" data-step="0" bindtap="go">{{en?'Back to films':'回到选片'}}</view></view>
     <view class="card list" wx:if="{{top.length}}">
       <view class="rk" wx:for="{{top}}" wx:key="id">
         <text class="rk-n">{{item.n}}</text><image class="art sm" src="{{item.src}}" mode="aspectFill"/>
@@ -90,7 +90,7 @@
 
   <!-- 第 3 步：版式与导出 -->
   <view hidden="{{step!==2}}">
-    <view class="seg">
+    <view class="seg glass-seg" style="--n:4;--k:{{format==='3:4'?0:format==='1:1'?1:format==='9:16'?2:3}}"><view class="seg-lens"/>
       <view class="seg-i {{format==='3:4'?'on':''}}" data-value="3:4" bindtap="setFormat">{{en?'3:4 set':'3:4 组图'}}</view>
       <view class="seg-i {{format==='1:1'?'on':''}}" data-value="1:1" bindtap="setFormat">{{en?'1:1 set':'1:1 组图'}}</view>
       <view class="seg-i {{format==='9:16'?'on':''}}" data-value="9:16" bindtap="setFormat">{{en?'9:16 set':'9:16 组图'}}</view>
@@ -120,14 +120,14 @@
   </view>
   <view wx:if="{{styleId==='poster'}}" class="card opts">
     <view class="opt"><text class="ol">{{en?'Cover':'封面'}}</text>
-      <view class="seg mini"><view class="seg-i {{coverSource==='poster'?'on':''}}" data-field="coverSource" data-value="poster" bindtap="option">{{en?'Poster':'片海报'}}</view><view class="seg-i {{coverSource==='photo'?'on':''}}" data-field="coverSource" data-value="photo" bindtap="option">{{en?'Photo':'现场照片'}}</view><view class="seg-i {{coverSource==='collage'?'on':''}}" data-field="coverSource" data-value="collage" bindtap="option">{{en?'Collage':'多图拼贴'}}</view></view></view>
+      <view class="seg mini glass-seg" style="--n:3;--k:{{coverSource==='photo'?1:coverSource==='collage'?2:0}}"><view class="seg-lens"/><view class="seg-i {{coverSource==='poster'?'on':''}}" data-field="coverSource" data-value="poster" bindtap="option">{{en?'Poster':'片海报'}}</view><view class="seg-i {{coverSource==='photo'?'on':''}}" data-field="coverSource" data-value="photo" bindtap="option">{{en?'Photo':'现场照片'}}</view><view class="seg-i {{coverSource==='collage'?'on':''}}" data-field="coverSource" data-value="collage" bindtap="option">{{en?'Collage':'多图拼贴'}}</view></view></view>
     <view class="opt"><text class="ol">{{en?'Crop':'裁切'}}</text>
-      <view class="seg mini"><view class="seg-i {{coverFocus==='top'?'on':''}}" data-field="coverFocus" data-value="top" bindtap="option">{{en?'Top':'偏上'}}</view><view class="seg-i {{coverFocus==='center'?'on':''}}" data-field="coverFocus" data-value="center" bindtap="option">{{en?'Center':'居中'}}</view><view class="seg-i {{coverFocus==='bottom'?'on':''}}" data-field="coverFocus" data-value="bottom" bindtap="option">{{en?'Bottom':'偏下'}}</view></view></view>
+      <view class="seg mini glass-seg" style="--n:3;--k:{{coverFocus==='top'?0:coverFocus==='bottom'?2:1}}"><view class="seg-lens"/><view class="seg-i {{coverFocus==='top'?'on':''}}" data-field="coverFocus" data-value="top" bindtap="option">{{en?'Top':'偏上'}}</view><view class="seg-i {{coverFocus==='center'?'on':''}}" data-field="coverFocus" data-value="center" bindtap="option">{{en?'Center':'居中'}}</view><view class="seg-i {{coverFocus==='bottom'?'on':''}}" data-field="coverFocus" data-value="bottom" bindtap="option">{{en?'Bottom':'偏下'}}</view></view></view>
     <view class="opt"><text class="ol">{{en?'Tone':'底色'}}</text>
-      <view class="seg mini"><view class="seg-i {{posterTone==='dark'?'on':''}}" data-field="posterTone" data-value="dark" bindtap="option">{{en?'Dark':'深色'}}</view><view class="seg-i {{posterTone==='light'?'on':''}}" data-field="posterTone" data-value="light" bindtap="option">{{en?'Light':'浅色'}}</view></view></view>
+      <view class="seg mini glass-seg" style="--n:2;--k:{{posterTone==='light'?1:0}}"><view class="seg-lens"/><view class="seg-i {{posterTone==='dark'?'on':''}}" data-field="posterTone" data-value="dark" bindtap="option">{{en?'Dark':'深色'}}</view><view class="seg-i {{posterTone==='light'?'on':''}}" data-field="posterTone" data-value="light" bindtap="option">{{en?'Light':'浅色'}}</view></view></view>
   </view>
   <view class="h3">{{en?'What counts':'怎么算部数'}}</view>
-  <view class="seg">
+  <view class="seg glass-seg" style="--n:2;--k:{{scope==='all'?1:0}}"><view class="seg-lens"/>
     <view class="seg-i {{scope==='here'?'on':''}}" data-value="here" bindtap="setScope">{{en?'Here only · ':'只算本届 · '}}{{scopeHere}}</view>
     <view class="seg-i {{scope==='all'?'on':''}}" data-value="all" bindtap="setScope">{{en?'Plus elsewhere · ':'含别处看过 · '}}{{scopeAll}}</view>
   </view>
@@ -147,7 +147,7 @@
   </view>
   <view class="fold" data-panel="ppOpen" bindtap="togglePanel">{{en?'Passport & backup':'观影护照与备份'}}<text>{{ppOpen?'⌄':'›'}}</text></view>
   <view wx:if="{{ppOpen}}" class="card">
-    <view class="btn" bindtap="syncPassport">{{en?'Add to my passport':'把本届实看记进观影护照'}}</view>
+    <view hover-class="btn-hover" class="btn" bindtap="syncPassport">{{en?'Add to my passport':'把本届实看记进观影护照'}}</view>
     <view class="sub">{{en?'Adds unstamped films only. Ratings and dates stay.':'只补还没盖章的片，不改已有的评分和日期。'}}</view>
     <view class="acts">
       <text class="act" data-action="backup" bindtap="cloud">{{en?'Cloud backup':'备份到微信云'}}</text>
@@ -155,13 +155,13 @@
       <text class="act" data-action="delete" bindtap="cloud">{{en?'Delete backup':'删除云备份'}}</text>
     </view>
   </view>
-  <view wx:if="{{count && format!=='long'}}" class="btn" data-value="long" bindtap="output">{{en?'Also save as one long image':'另存一张长图'}}</view>
-  <view wx:if="{{count}}" class="center"><text class="link" bindtap="copyShareLink">{{en?'Copy share link (no photos)':'复制分享链接（不含照片）'}}</text></view>
+  <view wx:if="{{count && format!=='long'}}" hover-class="btn-hover" class="btn" data-value="long" bindtap="output">{{en?'Also save as one long image':'另存一张长图'}}</view>
+  <view wx:if="{{count}}" hover-class="btn-hover" class="btn" bindtap="copyShareLink">{{en?'Copy share link (no photos)':'复制分享链接（不含照片）'}}</view>
   <button class="share" open-type="share">{{en?'Share the public programme':'转发公开专题给朋友（不含个人记录）'}}</button>
 </view>
 <view wx:if="{{name}}" class="bottom">
   <view class="sum">{{en?'Here ':'本届 '}}{{here}} · {{en?'Away ':'别处 '}}{{elsewhere}} · {{percent}}%<text wx:if="{{canUndo}}" class="link" bindtap="reverse">　{{en?'Undo':'撤销'}}</text></view>
-  <view wx:if="{{step>0}}" class="btn sm" data-dir="-1" bindtap="go">‹ {{en?'Back':'上一步'}}</view>
-  <view wx:if="{{step<2}}" class="btn sm primary" data-dir="1" bindtap="go">{{en?'Next':'下一步'}} ›</view>
-  <view wx:else class="btn sm primary {{count?'':'dis'}}" data-value="{{format==='long'?'single':'album'}}" bindtap="output">{{format==='long'?(en?'Save image':'保存图片'):(en?'Save set · ':'保存组图 · ')+count}}</view>
+  <view wx:if="{{step>0}}" hover-class="btn-hover" class="btn sm" data-dir="-1" bindtap="go">‹ {{en?'Back':'上一步'}}</view>
+  <view wx:if="{{step<2}}" hover-class="btn-hover" class="btn sm primary" data-dir="1" bindtap="go">{{en?'Next':'下一步'}} ›</view>
+  <view wx:else hover-class="btn-hover" class="btn sm primary {{count?'':'dis'}}" data-value="{{format==='long'?'single':'album'}}" bindtap="output">{{format==='long'?(en?'Save image':'保存图片'):(en?'Save set · ':'保存组图 · ')+count}}</view>
 </view>

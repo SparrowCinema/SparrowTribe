@@ -4,7 +4,7 @@
   <view class="kicker">FESTIVAL CALENDAR</view>
   <view class="title">{{en?'Festival calendar':'影展日历'}}</view>
   <view class="sub">{{en?'Local dates · confirmed milestones only':'按举办地当地日期排列 · 只收官方已公布的节点'}}</view>
-  <view class="seg">
+  <view class="seg glass-seg" style="--n:2;--k:{{tab==='past'?1:0}}"><view class="seg-lens"/>
     <view class="seg-i {{tab==='near'?'on':''}}" data-tab="near" bindtap="setTab">{{en?'Upcoming':'近期'}} {{nearN}}</view>
     <view class="seg-i {{tab==='past'?'on':''}}" data-tab="past" bindtap="setTab">{{en?'Past':'往届'}} {{pastN}}</view>
   </view>
@@ -78,7 +78,7 @@
         <view class="b">{{en?'No record for this edition yet':'还没有这一届的记录'}}</view>
         <view class="sub">{{en?'Pick the films you saw and save a photo set':'勾选看过的片，存成小红书组图'}}</view>
       </block>
-      <view class="btn primary" data-id="{{cur.id}}" bindtap="open">{{cur.saved?(en?'Keep editing':'继续编辑总结'):(en?'Make a recap':'做一份总结')}}</view>
+      <view hover-class="btn-hover" class="btn primary" data-id="{{cur.id}}" bindtap="open">{{cur.saved?(en?'Keep editing':'继续编辑总结'):(en?'Make a recap':'做一份总结')}}</view>
     </view>
     <view wx:if="{{awards.length}}" class="card">
       <view class="b">{{en?'Award winners':'获奖影片'}} · {{awards.length}}</view>
@@ -97,7 +97,7 @@
 <view wx:elif="{{view==='choose'}}" class="wrap">
   <view class="title">{{en?'Which edition?':'为哪一届做总结？'}}</view>
   <input class="field" value="{{query}}" bindinput="search" placeholder="{{en?'Festival, city or year':'影展、城市、年份'}}"/>
-  <view class="seg">
+  <view class="seg glass-seg" style="--n:2;--k:{{chooseTab==='mine'?1:0}}"><view class="seg-lens"/>
     <view class="seg-i {{chooseTab==='all'?'on':''}}" data-tab="all" bindtap="setChoose">{{en?'All':'全部'}}</view>
     <view class="seg-i {{chooseTab==='mine'?'on':''}}" data-tab="mine" bindtap="setChoose">{{en?'Been there':'我去过'}}</view>
   </view>
@@ -108,7 +108,7 @@
   <block wx:if="{{ended.length}}">
     <view class="h3">{{en?'Ended':'已结束'}}</view>
     <view wx:for="{{ended}}" wx:key="id" class="ch" data-id="{{item.id}}" bindtap="open"><view class="sw" style="background:{{item.swatch}}"/><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><text class="go">›</text></view>
-    <view wx:if="{{endedMore}}" class="btn" bindtap="more">{{en?'Show ':'展开其余 '}}{{endedMore}}{{en?' more':' 届'}}</view>
+    <view wx:if="{{endedMore}}" hover-class="btn-hover" class="btn" bindtap="more">{{en?'Show ':'展开其余 '}}{{endedMore}}{{en?' more':' 届'}}</view>
   </block>
   <block wx:if="{{soon.length}}">
     <view class="h3">{{en?'Coming up':'即将开始'}}</view>
@@ -132,7 +132,7 @@
     </view>
     <view class="card">
       <view class="row-b"><text class="b">{{en?'Festival route':'影展足迹'}}</text>
-        <view class="seg mini"><view wx:for="{{years}}" wx:key="id" class="seg-i {{year===item.id?'on':''}}" data-year="{{item.id}}" bindtap="setYear">{{item.label}}</view></view>
+        <view class="seg mini glass-seg" style="--n:{{years.length}};--k:{{yearK}}"><view class="seg-lens {{yearK<0?'off':''}}"/><view wx:for="{{years}}" wx:key="id" class="seg-i {{year===item.id?'on':''}}" data-year="{{item.id}}" bindtap="setYear">{{item.label}}</view></view>
       </view>
       <block wx:if="{{!fpEmpty}}">
         <canvas wx:if="{{fpArt}}" type="2d" id="routeArt" class="fp"/>
@@ -140,7 +140,7 @@
         <view class="row-b">
           <text class="sub">{{en?'By opening date · one stop per city':'按影展开幕日排序 · 每城一站'}}</text>
           <text wx:if="{{fpOffline}}" class="sub">{{en?'Offline':'离线'}}</text>
-          <view wx:else class="btn sm" bindtap="switchRoute">{{fpArt?(en?'Map':'看地图'):(en?'Route card':'看印页')}}</view>
+          <view wx:else hover-class="btn-hover" class="btn sm" bindtap="switchRoute">{{fpArt?(en?'Map':'看地图'):(en?'Route card':'看印页')}}</view>
         </view>
         <view class="stops"><view wx:for="{{fpCities}}" wx:key="*this" class="stop {{index===stopIndex?'chosen':''}}" data-i="{{index}}" bindtap="tapStop">{{index+1}} · {{item}}</view></view>
         <view wx:for="{{stopList}}" wx:key="id" class="stop-row" data-id="{{item.id}}" bindtap="open">
@@ -155,13 +155,13 @@
     <block wx:if="{{saved.length}}">
       <view class="h2">{{en?'Saved recaps · ':'已存的总结 · '}}{{saved.length}}</view>
       <view class="card list">
-        <view wx:for="{{saved}}" wx:key="id" class="ch"><view class="sw" style="background:{{item.swatch}}"/><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><view class="btn sm" data-id="{{item.id}}" bindtap="open">{{en?'Edit':'继续编辑'}}</view></view>
+        <view wx:for="{{saved}}" wx:key="id" class="ch"><view class="sw" style="background:{{item.swatch}}"/><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><view hover-class="btn-hover" class="btn sm" data-id="{{item.id}}" bindtap="open">{{en?'Edit':'继续编辑'}}</view></view>
       </view>
     </block>
     <block wx:if="{{unsaved.length}}">
       <view class="h2">{{en?'Attended, no recap yet':'去过但还没做总结'}}</view>
       <view class="card list">
-        <view wx:for="{{unsaved}}" wx:key="id" class="ch"><view class="sw" style="background:{{item.swatch}}"/><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><view class="btn sm primary" data-id="{{item.id}}" bindtap="open">{{en?'Make one':'做一份'}}</view></view>
+        <view wx:for="{{unsaved}}" wx:key="id" class="ch"><view class="sw" style="background:{{item.swatch}}"/><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><view hover-class="btn-hover" class="btn sm primary" data-id="{{item.id}}" bindtap="open">{{en?'Make one':'做一份'}}</view></view>
       </view>
     </block>
     <view class="note">{{en?'Recaps live on this phone. Back them up to WeChat cloud from each recap, or':'总结存在这台手机上。可以在每份总结里备份到微信云，或者'}} <text class="link" bindtap="backup">{{en?'copy all as text':'把全部总结复制成一段文字'}}</text>{{en?'.':'。'}}</view>
@@ -169,6 +169,6 @@
   <view wx:else class="empty">
     <text class="b">{{en?'No festival records yet':'还没有影展记录'}}</text>
     <text class="sub">{{en?'Stamp festival screenings in your passport, or make a recap, to start your route.':'在观影护照里给影展场次盖章，或者做一份影展总结，这里就会出现你的足迹。'}}</text>
-    <view class="btn primary" data-kind="choose" bindtap="open">{{en?'Make a recap':'做一份影展总结'}}</view>
+    <view hover-class="btn-hover" class="btn primary" data-kind="choose" bindtap="open">{{en?'Make a recap':'做一份影展总结'}}</view>
   </view>
 </view>

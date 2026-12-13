@@ -355,7 +355,7 @@ const FestivalStudio = (() => {
         <div class="fs-pager">${button('prev','‹','aria-label="Previous"')}<span class="fs-counter"></span>${button('next','›','aria-label="Next"')}</div>
         <p class="fs-preview-note">${lang('勾选时，封面上的部数和海报会跟着变','The cover updates as you pick')}</p>
         <div class="fs-exports">${button('single',lang('存这一页','Save page'))}${button('long',lang('存成长图','Long image'))}${button('zip','','class="fs-primary"')}</div>
-        <p class="fs-share">${button('share-web',lang('复制分享链接','Copy share link'),'class="fs-link"')}</p>
+        <p class="fs-share">${button('share-web',lang('复制分享链接','Copy share link'))}</p>
       </section>
       <footer class="fs-foot">
         <span class="fs-foot-sum"></span>
