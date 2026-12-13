@@ -101,7 +101,7 @@
 </view>
 <view wx:else class="wrap sub">{{en?'Programme loading or not announced yet':'正在读取片单，如果还没公布可以稍后再来'}}</view>
 <view class="{{step===2 && count?(format==='1:1'?'stage stage-sq':format==='9:16'?'stage stage-story':format==='long'?'stage stage-long':'stage'):'away'}}">
-  <canvas type="2d" id="preview" class="{{format==='1:1'?'preview preview-sq':format==='9:16'?'preview preview-story':format==='long'?'preview preview-long':'preview'}}"/>
+  <canvas type="2d" id="preview" style="{{format==='long'?longStyle:''}}" class="{{format==='1:1'?'preview preview-sq':format==='9:16'?'preview preview-story':format==='long'?'preview preview-long':'preview'}}"/>
 </view>
 <canvas type="2d" id="output" class="away"/>
 <view class="wrap lower" wx:if="{{name && step===2}}">

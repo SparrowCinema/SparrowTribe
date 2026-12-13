@@ -82,6 +82,11 @@ async function paint(page,node,m,part,preview,format){
     cw=preview?540:1080;ch=Math.round(cw*4/3);scale=cw/1080;
   }
   node.width=cw;node.height=ch;
+  // 长图预览框固定 680rpx 高：按长图真实比例收窄宽度，不然画面会被纵向压扁（导出的图不受影响）
+  if(preview&&page.node===node){
+    const longStyle=fmt==='long'?'width:'+Math.min(420,Math.round(680*cw/ch))+'rpx':'';
+    if(page.data.longStyle!==longStyle)page.setData({longStyle});
+  }
   const c=node.getContext('2d');
   c.save();
   try{
