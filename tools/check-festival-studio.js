@@ -9,16 +9,20 @@ const fake={document:{addEventListener(){}},Blob,LANG:'zh',editionOf:()=>'',cata
   watched:{a:{d:'2026-01-01',r:9,k:'1'},b:{d:'2026-01-01',r:7,k:'2'},other:{d:'2025-12-31',r:8,k:''}},
   saveWatched(){fake._saved=(fake._saved||0)+1;},todayISO:()=>'2026-01-05',
   fetch:async url=>({ok:url==='data/festival-dates.json',json:async()=>JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',url),'utf8'))}),
-  SparrowGrowth:{views:r=>[r]},filmOrder:()=>0,progShows:()=>[{id:'a',key:'1',d:'2026-01-01'},{id:'activity',key:'2',d:'2026-01-01'}]};
+  SparrowGrowth:{views:r=>[r]},SparrowEcosystem:require('../shared/ecosystem.js'),filmOrder:()=>0,progShows:()=>[{id:'a',key:'1',d:'2026-01-01'},{id:'activity',key:'2',d:'2026-01-01'}]};
 const [studio,print]=vm.runInNewContext(extract('FestivalPrint')+'\n'+extract('FestivalStudio')+'\n;[FestivalStudio,FestivalPrint]',fake);
 const pool=studio.filmsFor(p);
 assert.deepEqual(pool.map(f=>f.id),['a','b','other']);
 const prior=studio.prior(p,pool);
 assert.equal(prior.seen.size,3);assert.deepEqual([...prior.here],['a']);
-const clean=studio.clean({here:['b','b','a','activity'],elsewhere:['a','other'],top:['a','other','b','a'],style:'review',picks:{surprise:'a',moment:'散场后看海'},deckHidden:['stamps']},pool);
+const clean=studio.clean({here:['b','b','a','activity'],elsewhere:['a','other'],top:['a','other','b','a'],style:'passport',posterTone:'light',coverSource:'collage',coverFocus:'top',picks:{surprise:'a',moment:'散场后看海'},deckHidden:['stamps']},pool);
 assert.equal(clean.top.join(','),'a,b');assert.equal(clean.elsewhere.join(','),'other');
-assert.equal(clean.style,'review');assert.equal(clean.picks.surprise,'a');assert.equal(clean.deckHidden.join(','),'stamps');
+assert.equal(clean.style,'passport');assert.equal(clean.posterTone,'light');assert.equal(clean.coverSource,'collage');assert.equal(clean.coverFocus,'top');
+assert.equal(clean.picks.surprise,'a');assert.equal(clean.deckHidden.join(','),'stamps');
 assert.equal(studio.milestones(p).length,2);
+// Letterboxd CSV 导入：会期内归入本届观看，会期外归入别处看过
+const lbRes=studio.importLetterboxd('Date,Name,Year,Letterboxd URI,Rating\n2026-01-02,影片0,2024,,4.5\n2025-11-01,影片1,2025,,4\n',p,pool);
+assert.equal(lbRes.here.join(','),'a');assert.equal(lbRes.elsewhere.join(','),'b');
 // 同步到观影护照：只补未盖章影片，不改已有评分和日期
 fake.watched.x={del:1,t:1};
 const added=studio.syncToPassport(p,['a','x']);
@@ -32,8 +36,9 @@ assert.equal(added,1);assert.equal(fake.watched.a.r,9);assert.equal(fake.watched
   assert.equal(studio.milestones(p).length,2);
 })().catch(e=>{console.error(e);process.exit(1);});
 const c=new Proxy({measureText:t=>({width:String(t).length*28}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})});
-for(const style of ['paper','poster','ticket','review']){
+for(const style of ['passport','paper','poster','ticket','review']){
   const m={style,p,films:Array(12).fill(films[0]),allFilms:pool,photos:[{img:{width:640,height:960},tag:'影院门头'}],top:pool,
+    holderName:'麻雀影迷',posterTone:style==='poster'?'light':'dark',coverSource:'collage',coverFocus:'top',accentColor:'#c45c3e',
     cache:new Map(),caption:'影'.repeat(24),watched:fake.watched,picks:{surprise:'a',favDir:'导演0',moment:'海边夜场'}};
   const parts=print.pages(m);
   assert(parts.some(x=>x.type==='cover')&&parts.some(x=>x.type==='stats')&&parts.some(x=>x.type==='analysis')&&parts.some(x=>x.type==='closing'));
@@ -45,4 +50,4 @@ for(const style of ['paper','poster','ticket','review']){
   assert.equal(print.pages({...m,films:[]}).length,0);
 }
 assert.equal(print.zip([new Uint8Array([1,2,3])]).type,'application/zip');
-console.log('PASS festival studio: attribution, ranks, 4 themes, 9-page deck, multi-aspect and bespoke long poster');
+console.log('PASS festival studio: attribution, ranks, 5 themes (incl. passport), Letterboxd import, 9-page deck, multi-aspect and bespoke long poster');

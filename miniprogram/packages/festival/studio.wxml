@@ -9,6 +9,10 @@
     <view class="pill grow {{mode==='edit'?'on':''}}" data-value="edit" bindtap="switchMode">{{en?'3 Design':'3 编辑导出'}}</view>
   </view>
   <block wx:if="{{mode==='pick'}}">
+    <view class="row">
+      <view class="pill grow" bindtap="syncFromPassport">{{en?'From Passport':'从观影护照读取'}}</view>
+      <view class="pill grow" bindtap="importLB">{{en?'Import Letterboxd':'从 Letterboxd 导入'}}</view>
+    </view>
     <view class="sub">{{en?'Only matching stamps count automatically. Edits leave your passport intact.':'仅匹配到本届场次和日期的记录会自动计入实看。可自行调整，默认不改护照。'}}</view>
     <input class="field" placeholder="{{en?'Title, director or section':'搜索片名、导演或单元'}}" value="{{query}}" bindinput="search"/>
     <view class="row">
@@ -71,11 +75,26 @@
     <view class="pill" data-dir="1" bindtap="turn">›</view>
   </view>
   <view wx:if="{{missing}}" class="sub">{{en?'Some posters unavailable':'部分海报暂不可用，已显示片名'}}</view>
-  <view class="row">
-    <view class="pill grow {{styleId==='paper'?'on':''}}" data-field="style" data-value="paper" bindtap="option">{{en?'Magazine':'电影杂志'}}</view>
-    <view class="pill grow {{styleId==='poster'?'on':''}}" data-field="style" data-value="poster" bindtap="option">{{en?'Poster':'电影海报'}}</view>
-    <view class="pill grow {{styleId==='ticket'?'on':''}}" data-field="style" data-value="ticket" bindtap="option">{{en?'Ticket':'复古票根'}}</view>
-    <view class="pill grow {{styleId==='review'?'on':''}}" data-field="style" data-value="review" bindtap="option">{{en?'Data':'影迷数据'}}</view>
+  <view class="row small">
+    <view class="pill {{styleId==='passport'?'on':''}}" data-field="style" data-value="passport" bindtap="option">{{en?'Passport':'护照典藏'}}</view>
+    <view class="pill {{styleId==='paper'?'on':''}}" data-field="style" data-value="paper" bindtap="option">{{en?'Magazine':'电影杂志'}}</view>
+    <view class="pill {{styleId==='poster'?'on':''}}" data-field="style" data-value="poster" bindtap="option">{{en?'Cinematic':'电影海报'}}</view>
+    <view class="pill {{styleId==='ticket'?'on':''}}" data-field="style" data-value="ticket" bindtap="option">{{en?'Ticket':'复古票根'}}</view>
+    <view class="pill {{styleId==='review'?'on':''}}" data-field="style" data-value="review" bindtap="option">{{en?'Data':'影迷数据'}}</view>
+  </view>
+  <view wx:if="{{styleId==='poster'}}" class="card">
+    <view class="row">
+      <view class="pill grow {{coverSource==='poster'?'on':''}}" data-field="coverSource" data-value="poster" bindtap="option">{{en?'Poster':'最爱海报'}}</view>
+      <view class="pill grow {{coverSource==='photo'?'on':''}}" data-field="coverSource" data-value="photo" bindtap="option">{{en?'My photo':'现场照片'}}</view>
+      <view class="pill grow {{coverSource==='collage'?'on':''}}" data-field="coverSource" data-value="collage" bindtap="option">{{en?'Collage':'多图拼贴'}}</view>
+    </view>
+    <view class="row">
+      <view class="pill grow {{coverFocus==='top'?'on':''}}" data-field="coverFocus" data-value="top" bindtap="option">{{en?'Top':'偏上'}}</view>
+      <view class="pill grow {{coverFocus==='center'?'on':''}}" data-field="coverFocus" data-value="center" bindtap="option">{{en?'Center':'居中'}}</view>
+      <view class="pill grow {{coverFocus==='bottom'?'on':''}}" data-field="coverFocus" data-value="bottom" bindtap="option">{{en?'Bottom':'偏下'}}</view>
+      <view class="pill grow {{posterTone==='dark'?'on':''}}" data-field="posterTone" data-value="dark" bindtap="option">{{en?'Dark':'深色'}}</view>
+      <view class="pill grow {{posterTone==='light'?'on':''}}" data-field="posterTone" data-value="light" bindtap="option">{{en?'Light':'浅色'}}</view>
+    </view>
   </view>
   <input class="field" maxlength="48" bindinput="caption" value="{{caption}}" placeholder="{{en?'A line for your cover':'给这届影展留一句话（48字）'}}"/>
 

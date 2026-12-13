@@ -23,8 +23,11 @@ function clean(raw,films){
   const deckHidden=Array.isArray(raw.deckHidden)?[...new Set(raw.deckHidden.filter(k=>deckValid.has(k)))]:[];
   return {here,elsewhere,city:typeof raw.city==='string'?raw.city.slice(0,80):'',top:ids(raw.top).filter(id=>here.includes(id)).slice(0,10),
     caption:typeof raw.caption==='string'?raw.caption.slice(0,48):'',
-    style:['paper','poster','ticket','review'].includes(raw.style)?raw.style:'paper',
+    style:['passport','paper','poster','ticket','review'].includes(raw.style)?raw.style:'paper',
     scope:raw.scope==='all'?'all':'here',
+    posterTone:raw.posterTone==='light'?'light':'dark',
+    coverSource:['poster','photo','collage'].includes(raw.coverSource)?raw.coverSource:'poster',
+    coverFocus:['top','center','bottom'].includes(raw.coverFocus)?raw.coverFocus:'center',
     picks:cleanPicks(raw.picks),
     deckOrder:deckOrder.length?deckOrder:Print.DECK_DEFAULT.slice(),
     deckHidden};
@@ -84,7 +87,8 @@ function printModel(state,lookup,extra){
     films:order.map(id=>lookup.get(id)).filter(Boolean),
     allFilms:[...lookup.values()],
     top:state.top.map(id=>lookup.get(id)).filter(Boolean),
-    total:lookup.size,all,style:state.style,caption:state.caption,
+    total:lookup.size,all,style:state.style,caption:state.caption,city:state.city||'',
+    posterTone:state.posterTone||'dark',coverSource:state.coverSource||'poster',coverFocus:state.coverFocus||'center',
     picks:state.picks||{},deckOrder:state.deckOrder||Print.DECK_DEFAULT.slice(),deckHidden:state.deckHidden||[]
   },extra||{});
 }

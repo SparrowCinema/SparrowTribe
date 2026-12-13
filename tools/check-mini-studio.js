@@ -4,6 +4,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const storage=new Map(),wx={getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,v)};
 const deps={'./util.js':{keyOf:s=>s.k,showIso:s=>s.d,progForShow:s=>({id:s.p}),thumb:f=>f.id,poster:f=>f.id},
   './library.js':{catalogueFilm:f=>!f.ev&&!f.screeningParts},'./growth.js':require('../miniprogram/utils/growth.js'),
+  './ecosystem.js':require('../miniprogram/utils/ecosystem.js'),
   './watched.js':{all:()=>({})},'./dates.js':require('../miniprogram/packages/festival/dates.js'),'./i18n.js':{isEn:()=>false},'./share-make.js':{}};
 function run(name,app={}){
   const mod={};
