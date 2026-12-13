@@ -897,16 +897,58 @@ const FestivalStudio = (() => {
     };
   }
   // 我的影展档案：足迹、已存的总结、去过但还没做总结
-  function footprintSVG(fp){
-    const W=960,H=560,L=FestivalPrint.footprintLayout(fp,40,40,W-80,H-80);
-    const route=[...L.dots].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-    return '<svg class="fs-fp" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lang('影展足迹','Festival route'))+'">'+
-      (L.grid||[]).map(([[ax,ay],[bx,by]])=>'<line class="fs-fp-grid" x1="'+ax.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'"/>').join('')+
-      (route.length>1?'<polyline class="fs-fp-route" points="'+route.map(d=>d.x.toFixed(1)+','+d.y.toFixed(1)).join(' ')+'"/>':'')+
-      route.map(d=>(d.current?'<circle class="fs-fp-ring" cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="22"/>':'')+
-        '<circle class="fs-fp-dot'+(d.current?' is-current':'')+'" cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+(d.current?11:9)+'"><title>'+esc(d.cities.join(' · '))+'</title></circle>'+
-        '<text x="'+d.lx.toFixed(1)+'" y="'+d.ly.toFixed(1)+'" text-anchor="'+(d.align==='left'?'start':d.align==='right'?'end':'middle')+'">'+esc(d.cities.join(' · '))+'</text>').join('')+
-      '</svg>'+(L.far.length?'<p class="fs-fp-far"><span class="fs-kicker">'+lang('远行','Far')+'</span>'+L.far.map(x=>esc(x.city)+' '+mdSlash(x.date)).join('　·　')+'</p>':'');
+  // 足迹地图：图上有国内城市就用高德底图（和影院地图同一套瓦片），只有国外城市才用 ArcGIS；城市点和到访连线画在上层 SVG
+  const mercX=(lon,z)=>(lon+180)/360*256*2**z;
+  const mercY=(lat,z)=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*2**z;};
+  function fpTile(z,x,y,china,fallback){
+    const n=2**z,wx=((x%n)+n)%n;if(y<0||y>=n)return '';
+    if(china&&!fallback)return 'https://webrd0'+((wx+y)%4+1)+'.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x='+wx+'&y='+y+'&z='+z;
+    return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/'+z+'/'+y+'/'+wx;
+  }
+  function footprintMap(fp,W){
+    const {near,far,china}=FestivalPrint.footprintSplit(fp);
+    const H=Math.round(Math.max(240,Math.min(400,W*0.6)));
+    const farHTML=far.length?'<p class="fs-fp-far"><span class="fs-kicker">'+lang('远行','Far')+'</span>'+far.map(x=>esc(x.city)+' '+mdSlash(x.date)).join('　·　')+'</p>':'';
+    if(!near.length)return farHTML;
+    // 缩放：所有点放进画框、四周留出标签的位置；按整数级铺瓦片，再整体放大到合适比例；只有一个点时看到整个省
+    const X0=near.map(p=>mercX(p.lon,0)),Y0=near.map(p=>mercY(p.lat,0));
+    const dx=Math.max(...X0)-Math.min(...X0),dy=Math.max(...Y0)-Math.min(...Y0);
+    const zf=near.length>1?Math.max(2,Math.min(10,Math.log2((W-150)/Math.max(dx,1e-6)),Math.log2((H-70)/Math.max(dy,1e-6)))):6;
+    const z=Math.floor(zf),k=2**(zf-z),T=256*k;
+    const cx=(Math.min(...X0)+Math.max(...X0))/2*2**zf,cy=(Math.min(...Y0)+Math.max(...Y0))/2*2**zf;
+    let tiles='';
+    for(let tx=Math.floor((cx-W/2)/T);tx<=Math.floor((cx+W/2)/T);tx++)for(let ty=Math.floor((cy-H/2)/T);ty<=Math.floor((cy+H/2)/T);ty++){
+      const u=fpTile(z,tx,ty,china);if(!u)continue;
+      const fb=china?fpTile(z,tx,ty,china,true):'';
+      tiles+='<img class="vm-tile" src="'+esc(u)+'" data-fb="'+esc(fb)+'" alt="" draggable="false" style="left:'+(W/2+tx*T-cx).toFixed(1)+'px;top:'+(H/2+ty*T-cy).toFixed(1)+'px;width:'+(T+.5).toFixed(1)+'px;height:'+(T+.5).toFixed(1)+'px" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\'\';}else{this.style.opacity=\'0\';}">';
+    }
+    // 挨得很近的城市（比如杭州、嘉兴）合成一个点
+    const dots=[];
+    for(const p of near){
+      const x=W/2+mercX(p.lon,zf)-cx,y=H/2+mercY(p.lat,zf)-cy;
+      const hit=dots.find(d=>Math.hypot(d.x-x,d.y-y)<24);
+      if(hit){if(!hit.cities.includes(p.city))hit.cities.push(p.city);hit.current=hit.current||p.current;}
+      else dots.push({x,y,cities:[p.city],current:!!p.current,date:p.date||''});
+    }
+    // 标签依次试右、左、上、下，避开已放的标签和圆点
+    const boxes=dots.map(d=>[d.x-8,d.y-8,d.x+8,d.y+8]);
+    const clash=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])||b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4;
+    for(const d of dots){
+      const lw=d.cities.join(' · ').length*14+6;
+      const tries=[[d.x+13,d.y+5,'start',[d.x+11,d.y-9,d.x+13+lw,d.y+9]],[d.x-13,d.y+5,'end',[d.x-13-lw,d.y-9,d.x-11,d.y+9]],
+        [d.x,d.y-14,'middle',[d.x-lw/2,d.y-28,d.x+lw/2,d.y-10]],[d.x,d.y+26,'middle',[d.x-lw/2,d.y+10,d.x+lw/2,d.y+30]]];
+      const pick=tries.find(t=>!clash(t[3]))||tries[d.x<W*0.7?0:1];
+      d.lx=pick[0];d.ly=pick[1];d.anchor=pick[2];boxes.push(pick[3]);
+    }
+    const route=[...dots].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const f1=v=>v.toFixed(1);
+    return '<div class="fs-fpm" style="height:'+H+'px"><div class="vm-tiles">'+tiles+'</div>'+
+      '<svg class="fs-fpm-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lang('影展足迹','Festival route'))+'">'+
+      (route.length>1?'<polyline class="fs-fp-route" points="'+route.map(d=>f1(d.x)+','+f1(d.y)).join(' ')+'"/>':'')+
+      route.map(d=>(d.current?'<circle class="fs-fp-ring" cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="12"/>':'')+
+        '<circle class="fs-fp-dot'+(d.current?' is-current':'')+'" cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="'+(d.current?6.5:5.5)+'"><title>'+esc(d.cities.join(' · '))+'</title></circle>'+
+        '<text x="'+f1(d.lx)+'" y="'+f1(d.ly)+'" text-anchor="'+d.anchor+'">'+esc(d.cities.join(' · '))+'</text>').join('')+
+      '</svg></div>'+farHTML;
   }
   function archive(){
     const recs=festivals().map(recordOf).filter(r=>r.saved||r.here.length).sort((a,b)=>b.p.start.localeCompare(a.p.start));
@@ -935,7 +977,8 @@ const FestivalStudio = (() => {
       host.querySelectorAll('[data-fs=ar-year]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val===year)));
       const box=host.querySelector('.fs-fp-box');if(!box)return;
       const fp=footprintData(recs,year);
-      box.innerHTML=fp.points.length?footprintSVG(fp):'<p class="fs-muted">'+lang('这一年还没有能标在图上的城市','No cities to show for this year')+'</p>';
+      box.innerHTML=fp.points.length?footprintMap(fp,box.clientWidth||640):'<p class="fs-muted">'+lang('这一年还没有能标在图上的城市','No cities to show for this year')+'</p>';
+      box.dataset.w=box.clientWidth;
     }
     host.querySelector('.fs-ar-json').onchange=async e=>{
       const file=e.target.files[0];e.target.value='';if(!file)return;
@@ -959,6 +1002,11 @@ const FestivalStudio = (() => {
       if(b.dataset.fs==='ar-import')host.querySelector('.fs-ar-json').click();
     };
     paint();
+    // 画框宽度变了（转屏、拖窗口）就按新宽度重铺底图
+    if(typeof ResizeObserver==='function'){
+      const box=host.querySelector('.fs-fp-box');
+      if(box)new ResizeObserver(()=>{if(box.isConnected&&Math.abs(box.clientWidth-(+box.dataset.w||0))>8)paint();}).observe(box);
+    }
   }
   function calendar(h){
     if(!datesOk)loadDates().then(()=>{if(datesOk&&activeRoute===h)calendar(h);});

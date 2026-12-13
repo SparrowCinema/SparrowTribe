@@ -60,4 +60,10 @@ assert.equal(encoded.length<200,true);
 const v1=Buffer.from(JSON.stringify({v:1,e:'test-2026',h:['a'],x:[],t:[],p:{}})).toString('base64');
 assert.equal(studio.decodeRecap(v1).h.join(','),'a');
 assert.equal(decoded.e,'test-2026');assert.equal(decoded.n,'麻雀影迷');assert.equal(decoded.q,'难忘的一届');assert.equal(decoded.h.join(','),'a,b');assert.equal(decoded.x.join(','),'other');assert.equal(decoded.t.join(','),'a');assert.equal(decoded.p.surprise,'a');
-console.log('PASS festival studio: attribution, ranks, 5 themes, Letterboxd, screening types, shareable recap URL, 9-page deck & bespoke long poster');
+// 影展足迹：国内城市画在真实地图上（高德瓦片），国外城市列在「远行」里
+{const sp=print.footprintSplit({points:[{city:'平遥',lat:37.2,lon:112.18},{city:'三亚',lat:18.25,lon:109.51},{city:'柏林',lat:52.52,lon:13.4}]});
+assert.deepEqual(sp.near.map(x=>x.city),['平遥','三亚']);assert.deepEqual(sp.far.map(x=>x.city),['柏林']);assert.equal(sp.china,true);
+const one=print.footprintSplit({points:[{city:'柏林',lat:52.52,lon:13.4}]});assert.equal(one.near.length,1);assert.equal(one.china,false);
+assert(/function footprintMap\(/.test(source)&&/is\.autonavi\.com\/appmaptile/.test(source.slice(source.indexOf('function footprintMap')-800)),'footprint card uses the AMap tile map');
+assert(!/footprintSVG/.test(source),'old grid-only footprint SVG removed');}
+console.log('PASS festival studio: attribution, ranks, 5 themes, Letterboxd, screening types, shareable recap URL, 9-page deck & bespoke long poster, footprint on a real map');

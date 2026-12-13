@@ -36,11 +36,16 @@ module.exports=(()=>{
     return out;
   }
   // 足迹：同城合并，按到访先后排；东亚一带画成星图，远处的影展另列
-  function footprintLayout(fp,x0,y0,w,h){
+  // 国内（含港澳台）的点画在图上，国外的列在「远行」里；国内不到 2 个点时全部画在图上
+  function footprintSplit(fp){
     const pts=(fp&&fp.points||[]).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
     const inBox=p=>p.lon>=95&&p.lon<=135&&p.lat>=8&&p.lat<=48;
     let near=pts.filter(inBox),far=pts.filter(p=>!inBox(p));
     if(near.length<2){near=pts;far=[];}
+    return {near,far,china:near.some(inBox)};
+  }
+  function footprintLayout(fp,x0,y0,w,h){
+    const {near,far}=footprintSplit(fp);
     if(!near.length)return {dots:[],far,lines:[]};
     let lo0=Math.min(...near.map(p=>p.lon)),lo1=Math.max(...near.map(p=>p.lon)),la0=Math.min(...near.map(p=>p.lat)),la1=Math.max(...near.map(p=>p.lat));
     const pad=Math.max(1.5,Math.max(lo1-lo0,la1-la0)*0.18);
@@ -1085,5 +1090,5 @@ module.exports=(()=>{
     c.restore();
   }
 
-  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,footprintLayout,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
+  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,footprintLayout,footprintSplit,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();

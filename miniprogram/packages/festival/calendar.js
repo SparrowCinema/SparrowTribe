@@ -155,21 +155,24 @@ Page({
     this.paintMap();
   },
   setYear(e){this.year=e.currentTarget.dataset.year;this.paintMap();},
-  // 足迹图用 view 摆点和连线：画框 688×413rpx（卡片内宽加两侧负边距），对应 footprintLayout 的 1000×600
+  // 足迹图用微信原生地图（和影院页同一个地图组件）：城市标点、按到访先后虚线连起来；国外的城市列在「远行」里
   paintMap(){
     const fp=M.footprint(this.archiveRecs||[],this.year,null,app.globalData.data);
-    const L=Print.footprintLayout(fp,40,40,920,520),k=0.688;
-    const dots=[...(L.dots||[])].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-    const lines=[];
-    for(let i=1;i<dots.length;i++){
-      const a=dots[i-1],b=dots[i],dx=b.x-a.x,dy=b.y-a.y;
-      lines.push({key:'l'+i,x:a.x*k,y:a.y*k,w:Math.hypot(dx,dy)*k,deg:Math.atan2(dy,dx)*180/Math.PI});
-    }
+    const {near,far}=Print.footprintSplit(fp);
+    const route=[...near].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const pts=route.map(p=>({latitude:p.lat,longitude:p.lon}));
+    // 只有一个城市时自动缩放会放到街道级，改用固定缩放看到整个省
+    const c=pts.length?{lat:pts.reduce((n,p)=>n+p.latitude,0)/pts.length,lng:pts.reduce((n,p)=>n+p.longitude,0)/pts.length}:{lat:35,lng:110};
     this.setData({year:this.year,fpEmpty:!fp.points.length,
-      fpGrid:(L.grid||[]).map(([[ax,ay],[bx,by]],i)=>({key:'g'+i,v:Math.abs(ax-bx)<1,x:Math.min(ax,bx)*k,y:Math.min(ay,by)*k,len:(Math.abs(ax-bx)<1?Math.abs(by-ay):Math.abs(bx-ax))*k})),
-      fpLines:lines,
-      fpDots:dots.map((d,i)=>({key:'d'+i,x:d.x*k,y:d.y*k,current:d.current,text:d.cities.join(' · '),lx:d.lx*k,ly:(d.ly-11)*k,align:d.align})),
-      fpFar:(L.far||[]).map(x=>x.city+' '+mdSlash(x.date)).join('　·　')});
+      fpMap:{lat:c.lat,lng:c.lng,scale:6,
+        markers:route.map((p,i)=>({id:i+1,latitude:p.lat,longitude:p.lon,width:22,height:30,
+          callout:{content:p.city,display:'ALWAYS',padding:5,borderRadius:6,fontSize:11,
+            bgColor:p.current?'#a0392d':'#ffffff',color:p.current?'#fffaf0':'#2b2117'}})),
+        polyline:pts.length>1?[{points:pts,color:'#a0392dcc',width:3,dottedLine:true}]:[]},
+      fpFar:far.map(x=>x.city+' '+mdSlash(x.date)).join('　·　')},()=>{
+      // 多个城市时把所有点放进画框，四周留出城市名气泡的位置
+      if(pts.length>1)wx.createMapContext('fp-map',this).includePoints({points:pts,padding:[46,56,18,56]});
+    });
   },
   // 备份：把已存的总结复制成一段文字，换手机前可以发给自己
   backup(){

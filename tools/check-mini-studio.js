@@ -80,5 +80,10 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
  assert.equal(M.classifyScreening({k:'x',d:'2026-12-15'},{id:'a',screeningNotes:{x:'延长展映'}},p),'extended');
  assert(M.encodeRecap(p,s,'麻雀影迷').length>20,'encodeRecap produces payload');
  await call('one','delete');assert.equal(docs.size,0);
- console.log('PASS mini festival studio: routes, attendance, 5 themes, screening types, shareable recap, multi-aspect, bespoke long poster and cloud isolation');
+ // 影展足迹：用微信原生地图，不再画经纬网格
+ {const wxml=read('calendar.wxml'),js=read('calendar.js');
+ assert(/<map [^>]*id="fp-map"[^>]*markers="\{\{fpMap\.markers\}\}"[^>]*polyline="\{\{fpMap\.polyline\}\}"/.test(wxml),'footprint uses native map');
+ assert(!/fpGrid/.test(wxml+js),'grid footprint removed');
+ assert(/Print\.footprintSplit\(fp\)/.test(js)&&/includePoints\(/.test(js),'footprint splits far cities and fits the map');}
+ console.log('PASS mini festival studio: routes, attendance, 5 themes, screening types, shareable recap, multi-aspect, bespoke long poster, cloud isolation and footprint map');
 })().catch(err=>{console.error(err);process.exitCode=1;});
