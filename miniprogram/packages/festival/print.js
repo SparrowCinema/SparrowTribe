@@ -452,7 +452,8 @@ module.exports=(()=>{
     if(st.longest)items.push([st.longest.min+t(' 分','m'),t('最长影片','Longest')]);
     if(st.shortest)items.push([st.shortest.min+t(' 分','m'),t('最短影片','Shortest')]);
     if(st.planTotal)items.push([st.planDone+'/'+st.planTotal,t('排片完成','Plan done')]);
-    return items.slice(0,9);
+    const seen=new Set();
+    return items.filter(([,lbl])=>!seen.has(lbl)&&seen.add(lbl)).slice(0,9);
   }
 
   function paint(cv,m,part){
@@ -848,6 +849,39 @@ module.exports=(()=>{
     c.restore();
   }
 
+  // 1:1 and 9:16 photo sets: the cover keeps its bespoke card, other pages
+  // are the 3:4 page fitted into the frame with a page-number margin.
+  const FRAME={'1:1':[1080,1080],'9:16':[1080,1920],'3:4':[1080,1440]};
+  function frameSize(fmt){return FRAME[fmt]||FRAME['3:4'];}
+  function paintPage(cv,m,part,fmt,index,total){
+    if(fmt==='1:1'&&(!part||part.type==='cover'))return part?paintSquare(cv,m):paint(cv,m,part);
+    if(fmt==='9:16'&&(!part||part.type==='cover'))return part?paintStory(cv,m):paint(cv,m,part);
+    if(fmt!=='1:1'&&fmt!=='9:16')return paint(cv,m,part);
+    const [FW,FH]=FRAME[fmt],c=cv.getContext('2d'),th=themeOf(m.style,m),d=makeDraw(c,th,m);
+    const {t,rect,text}=d,pass=m.style==='passport';
+    const pageNo=num((index||0)+1)+' / '+num(total||1);
+    c.save();rect(0,0,FW,FH,th.paper);
+    if(fmt==='9:16'){
+      // full width, 240px bands above and below
+      text(m.p.name,64,128,40,700,th.ink,serif,900);
+      text(pageNo,1016,128,34,240,th.accent,mono,700,'right');
+      rect(64,170,952,2,pass?th.accent:th.ink);
+      c.save();c.translate(0,240);paint(cv,m,part);c.restore();
+      // page dots, so a swiped story set reads as one series
+      const n=Math.min(total||1,24),gap=34,x0=FW/2-(n-1)*gap/2;
+      for(let i=0;i<n;i++){c.beginPath();c.arc(x0+i*gap,1800,i===Math.min(index||0,n-1)?9:6,0,Math.PI*2);c.fillStyle=i===Math.min(index||0,n-1)?th.accent:th.line;c.fill();}
+    }else{
+      // 3:4 page scaled to 810x1080, centred, margins carry the page number
+      const s=0.75,x=(FW-W*s)/2;
+      c.save();c.translate(x,0);c.scale(s,s);paint(cv,m,part);c.restore();
+      rect(x-1,0,1,FH,th.line);rect(x+W*s,0,1,FH,th.line);
+      const side=(label,cx,rot,color,size,font,weight)=>{c.save();c.translate(cx,FH/2);c.rotate(rot);text(label,0,0,size,900,color,font,weight,'center');c.restore();};
+      side(pageNo,x/2+12,-Math.PI/2,th.accent,34,mono,700);
+      side('SPARROW  /  FILM PASSPORT',FW-x/2-10,Math.PI/2,th.muted,22,mono,600);
+    }
+    c.restore();
+  }
+
   // Bespoke continuous editorial long image (NOT stitched 3:4 pages)
   function longPlan(m){
     const st=computeStats(m);
@@ -1138,5 +1172,5 @@ module.exports=(()=>{
     c.restore();
   }
 
-  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,routeArt,routeCard,ROUTE_PAPER,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
+  return {pages,paint,paintPage,frameSize,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,routeArt,routeCard,ROUTE_PAPER,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();

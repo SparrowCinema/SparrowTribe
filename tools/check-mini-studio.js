@@ -73,6 +73,18 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
  assert.deepEqual(sizes[1],[1080,1080]);
  assert.deepEqual(sizes[2],[1080,1920]);
  assert(sizes[3][1]>1800,'bespoke long poster height');
+ // 1:1 and 9:16 are photo sets too: one image per deck page, in that frame
+ const deckN=deps['./print.js'].pages(page.model()).length;
+ assert(deckN>1,'deck has several pages');
+ for(const [fmt,size] of [['1:1',[1080,1080]],['9:16',[1080,1920]]]){
+   sizes.length=0;
+   const set=await deps['./draw.js'].files(page,'album',fmt);
+   assert.equal(set.urls.length,deckN,fmt+' set');
+   assert(sizes.every(x=>x[0]===size[0]&&x[1]===size[1]),fmt+' frame size');
+   sizes.length=0;page.data.pos=1;
+   assert.equal((await deps['./draw.js'].files(page,'single',fmt)).urls.length,1);
+   assert.deepEqual(sizes[0],size);page.data.pos=0;
+ }
  const call=(id,op)=>journal(db,id,{edition:p.id,op,value:{...s,photos:['private']}});
  await call('one','backup');assert.equal((await call('two','restore')).ok,false);
  const res=await call('one','restore');

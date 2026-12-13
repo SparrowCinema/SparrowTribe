@@ -128,10 +128,10 @@ Page({
     clearTimeout(this.timer);
     const seq=++this.seq;
     this.timer=setTimeout(async()=>{
-      const m=this.model(),fmt=this.data.format,part=Print.pages(m)[this.data.pos];
+      const m=this.model(),fmt=this.data.format,deck=Print.pages(m),part=deck[this.data.pos];
       if(!m.films.length)return;
       try{
-        const missing=await Draw.paint(this,this.node,m,part,true,fmt);
+        const missing=await Draw.paint(this,this.node,m,part,true,fmt,this.data.pos,deck.length);
         if(seq===this.seq)this.setData({missing:missing.length});
       }catch(e){if(seq===this.seq)toast(t('请检查照片后重试','Check your photos'));}
     },90);
@@ -337,13 +337,11 @@ Page({
     let mode=e.currentTarget.dataset.value;
     if(this.data.busy||!this.data.count)return;
     this.persist();
-    if(mode==='single'&&this.data.format==='1:1')mode='square';
-    else if(mode==='single'&&this.data.format==='9:16')mode='story';
-    else if(mode==='single'&&this.data.format==='long')mode='long';
+    if(mode==='single'&&this.data.format==='long')mode='long';
     this.setData({busy:true});let done=0,urls=[];
     try{
       wx.showLoading({title:t('正在排版','Rendering'),mask:true});
-      const result=await Draw.files(this,mode);urls=result.urls;
+      const result=await Draw.files(this,mode,this.data.format);urls=result.urls;
       wx.hideLoading();
       if(result.missing&&!await ask(t(result.missing+' 张海报没加载出来，用片名代替继续？','Use titles for missing posters?')))return;
       if(mode==='single')return wx.previewImage({urls});

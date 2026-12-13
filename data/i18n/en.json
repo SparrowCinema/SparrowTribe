@@ -31365,6 +31365,7 @@
     }
   },
   "ui": {
+    "选 1:1 或 9:16 后可以左右翻页，「保存组图」按顺序存下每一页：第一张是该画幅的专属封面，其余页按画幅排版并标页码。": "In 1:1 or 9:16 you can now page through the set and Save set keeps every page in order: the first is that format's own cover, the rest are laid out for the frame with page numbers.",
     "在「我的影展档案」按城市查看影展、影片和盖章。断网和导出组图时，用墨绿印页串起每一站。": "Select a city in My festival archive for festivals, films and stamps. A green route card connects the stops offline and in exported albums.",
     "网站底栏、全站分段切换、影片页与地图按钮组、轻提示与弹层、片目搜索与输入框、选择器、使用指南手风琴、拖动确认、导出进度按钮、新场次标签、观影日期卷轴以及明暗切换波浪转场都换成会真实折射背后页面的液态玻璃（开源 Liquid Glass UI）。页面显示后才加载，不影响打开速度；设备不支持或开了省流量、减少动态效果时保持原样，网址加 ?lg=0 可关闭。": "The website's tab bar, segmented switches, film and map button groups, toasts and dialogs, film search and inputs, selectors, guide accordion, slide-to-confirm, export progress buttons, new-screening badges, viewing-date reel, and theme-switch wave transition now use liquid glass that really refracts the page behind it (open-source Liquid Glass UI). It loads after the page appears, so opening stays fast; unsupported devices, or data saver and reduced motion, keep the old look. Add ?lg=0 to the URL to turn it off.",
     "小程序片目支持按页浏览大量影片；搜索、筛选仍覆盖已同步的全部专题，上一页和下一页切换当前列表。": "Browse large film lists page by page in the mini-program. Search and filters still cover all synced programmes; use Previous page and Next page to switch the current list.",
@@ -33691,6 +33692,7 @@
     "我的影展档案": "My festival archive",
     "历届与重要日期": "Editions & dates",
     "片单待公布": "Line-up to come",
+    "影展总结 1:1、9:16 也能存组图": "1:1 and 9:16 recaps as photo sets",
     "影展足迹": "Festival route"
   }
 }
