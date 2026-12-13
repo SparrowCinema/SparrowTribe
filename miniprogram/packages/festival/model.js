@@ -170,7 +170,7 @@ const yearOf=p=>String(p.start||'').slice(0,4)||(String(p.id).match(/20\d\d$/)||
 function record(p,data,idx,watched){
   if(!idx.PG[p.id])return {p,films:[],here:[],saved:false,top:[],style:'',city:'',savedAt:''};
   const r=edition(p,data,idx,watched);
-  return {p,films:r.films,here:r.saved?r.state.here:r.preHere,saved:r.saved,top:r.state.top,style:r.state.style,city:r.state.city,savedAt:r.savedAt};
+  return {p,films:r.films,stamped:r.preHere,here:r.saved?r.state.here:r.preHere,saved:r.saved,top:r.state.top,style:r.state.style,city:r.state.city,savedAt:r.savedAt};
 }
 function footprint(records,year,current,data){
   const rs=records.filter(r=>(r.here.length||r.saved)&&(!year||yearOf(r.p)===year)).sort((a,b)=>String(a.p.start).localeCompare(String(b.p.start)));
@@ -203,4 +203,4 @@ function encodeRecap(p,state,holder,films){
   const b64=typeof wx!=='undefined'&&wx.arrayBufferToBase64?wx.arrayBufferToBase64(bytes.buffer):Buffer.from(bytes).toString('base64');
   return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-module.exports={clean,series,editions,milestones,edition,record,footprint,cityGeo,yearOf,today,read,write,remove,change,printModel,classifyScreening,encodeRecap,shortCode,SCREENING_TYPES};
+module.exports={clean,series,editions,milestones,edition,record,footprint,hostCity,cityGeo,yearOf,today,read,write,remove,change,printModel,classifyScreening,encodeRecap,shortCode,SCREENING_TYPES};

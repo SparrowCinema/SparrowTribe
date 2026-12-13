@@ -82,3 +82,27 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
  await call('one','delete');assert.equal(docs.size,0);
  console.log('PASS mini festival studio: routes, attendance, 5 themes, screening types, shareable recap, multi-aspect, bespoke long poster and cloud isolation');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+{
+  const prevQuery=wx.createSelectorQuery;
+  const page=run('calendar.js',{globalData:{data}});
+  page.setData=(o,cb)=>{Object.assign(page.data,o);if(cb)cb();};
+  const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});
+  let paints=0;
+  wx.createSelectorQuery=()=>({in(){return this;},select(){return this;},fields(){return this;},
+    exec(cb){paints++;cb([{node:{getContext:()=>ctx}}]);}});
+  wx.createMapContext=()=>({includePoints({points}){assert.equal(points.length,3);}});
+  page.idx=idx;
+  page.archiveRecs=['杭州','嘉兴','柏林','杭州'].map((city,i)=>({city,here:['a','b'],stamped:['a'],
+    p:{...p,id:String(i),city,name:'Festival',start:'2026-01-0'+(i+1)}}));
+  page.year='2026';page.paintMap();
+  assert.deepEqual(page.data.fpCities,['杭州','嘉兴','柏林']);
+  assert.equal(page.data.fpMap.lines[0].points.length,3);
+  assert.equal(page.data.stopList.length,2);
+  assert.equal(page.data.stopList[0].stamps,1);
+  page.tapStop({detail:{markerId:2}});
+  assert.equal(page.fpCity,'嘉兴');
+  page.fpOffline=true;page.paintMap();assert.equal(paints,1);
+  page.year='2027';page.paintMap();assert.equal(page.data.fpEmpty,true);
+  wx.createSelectorQuery=prevQuery;
+}

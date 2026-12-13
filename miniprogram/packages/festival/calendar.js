@@ -42,10 +42,21 @@ Page({
     const view=this.family?'series':q.mode==='choose'?'choose':(q.mode==='archive'||q.mode==='map')?'archive':'timeline';
     wx.setNavigationBarTitle({title:t(...TITLES[view])});
     this.setData({view,en:I.isEn()});
+    if(view==='archive'){
+      this.fpNetwork=e=>{
+        this.fpOffline=e.isConnected===false||e.networkType==='none';
+        if(this.archiveRecs)this.paintMap();
+      };
+      wx.getNetworkType({success:this.fpNetwork});
+      wx.onNetworkStatusChange(this.fpNetwork);
+    }
     this.off=app.onData(()=>this.build());
   },
   onShow(){this.build();},
-  onUnload(){this.off&&this.off();},
+  onUnload(){
+    this.off&&this.off();this.fpToken=null;
+    if(this.fpNetwork&&wx.offNetworkStatusChange)wx.offNetworkStatusChange(this.fpNetwork);
+  },
   onShareAppMessage(){
     const series=this.data.view==='series';
     return {title:t(...TITLES[series?'series':'timeline']),path:'/packages/festival/calendar'+(series?'?family='+encodeURIComponent(this.family):'')};
@@ -155,21 +166,60 @@ Page({
     this.paintMap();
   },
   setYear(e){this.year=e.currentTarget.dataset.year;this.paintMap();},
-  // 足迹图用 view 摆点和连线：画框 688×413rpx（卡片内宽加两侧负边距），对应 footprintLayout 的 1000×600
+  // 地图只在影展分包里使用，断网或手动选择印页时不挂载地图。
   paintMap(){
-    const fp=M.footprint(this.archiveRecs||[],this.year,null,app.globalData.data);
-    const L=Print.footprintLayout(fp,40,40,920,520),k=0.688;
-    const dots=[...(L.dots||[])].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-    const lines=[];
-    for(let i=1;i<dots.length;i++){
-      const a=dots[i-1],b=dots[i],dx=b.x-a.x,dy=b.y-a.y;
-      lines.push({key:'l'+i,x:a.x*k,y:a.y*k,w:Math.hypot(dx,dy)*k,deg:Math.atan2(dy,dx)*180/Math.PI});
-    }
-    this.setData({year:this.year,fpEmpty:!fp.points.length,
-      fpGrid:(L.grid||[]).map(([[ax,ay],[bx,by]],i)=>({key:'g'+i,v:Math.abs(ax-bx)<1,x:Math.min(ax,bx)*k,y:Math.min(ay,by)*k,len:(Math.abs(ax-bx)<1?Math.abs(by-ay):Math.abs(bx-ax))*k})),
-      fpLines:lines,
-      fpDots:dots.map((d,i)=>({key:'d'+i,x:d.x*k,y:d.y*k,current:d.current,text:d.cities.join(' · '),lx:d.lx*k,ly:(d.ly-11)*k,align:d.align})),
-      fpFar:(L.far||[]).map(x=>x.city+' '+mdSlash(x.date)).join('　·　')});
+    const data=app.globalData.data;
+    const fp=this.fp=M.footprint(this.archiveRecs,this.year,null,data);
+    const token=this.fpToken={};
+    const pts=fp.points.map(p=>({latitude:p.lat,longitude:p.lon}));
+    const art=!!(this.fpOffline||this.wantArt||this.mapFailed);
+    const active=Math.max(0,fp.points.findIndex(p=>p.city===this.fpCity));
+    const first=pts[0]||{};
+    this.setData({year:this.year,fpEmpty:!pts.length,fpArt:art,fpOffline:!!this.fpOffline,
+      fpCities:fp.points.map(p=>p.city),
+      fpMap:{lat:first.latitude||0,lng:first.longitude||0,
+        markers:pts.map((p,i)=>({...p,id:i+1,width:16,height:23,
+          callout:{content:fp.points[i].city,display:'ALWAYS',padding:5,borderRadius:6,
+            fontSize:12,bgColor:'#fff4dc',color:'#76241e',borderWidth:1,borderColor:'#bd985c'}})),
+        lines:pts.length>1?[{points:pts,color:'#91342dee',width:3,dottedLine:true}]:[]}},
+      ()=>{
+        if(this.fpToken!==token||!pts.length)return;
+        this.selectStop(active);
+        if(art||pts.length===1)return;
+        wx.createMapContext('routeMap',this).includePoints({points:pts,padding:[54,42,34,42],
+          fail:()=>{if(this.fpToken===token)this.routeError();}});
+      });
+  },
+  routeError(){
+    if(!this.data.fpArt){this.mapFailed=true;this.paintMap();}
+  },
+  switchRoute(){
+    this.wantArt=!this.data.fpArt;this.mapFailed=false;this.paintMap();
+  },
+  tapStop(e){
+    const id=e.detail&&e.detail.markerId||e.markerId;
+    this.selectStop(id?id-1:Number(e.currentTarget.dataset.i));
+  },
+  selectStop(i){
+    const pt=this.fp.points[i];if(!pt)return;
+    this.fpCity=pt.city;
+    const data=app.globalData.data;
+    const stopList=this.archiveRecs.filter(r=>(!this.year||M.yearOf(r.p)===this.year)&&M.hostCity(r,data)===pt.city)
+      .map(r=>{
+        const stamped=new Set(r.stamped||[]);
+        return {id:r.p.id,name:label(r.p),count:r.here.length,stamps:r.here.filter(id=>stamped.has(id)).length,
+          titles:r.here.map(id=>(r.p.filmTitles||{})[id]||(this.idx.F[id]||{}).cn).filter(Boolean).join(' · ')};
+      });
+    const token=this.fpToken;
+    this.setData({stopIndex:i,stopList},()=>{
+      if(!this.data.fpArt||token!==this.fpToken||i!==this.data.stopIndex)return;
+      wx.createSelectorQuery().in(this).select('#routeArt').fields({node:true}).exec(res=>{
+        const cv=res[0]&&res[0].node;
+        if(!cv||token!==this.fpToken||i!==this.data.stopIndex)return;
+        cv.width=960;cv.height=720;
+        Print.routeArt(cv.getContext('2d'),{...this.fp,offset:Math.floor(i/12)*12},0,0,960,720);
+      });
+    });
   },
   // 备份：把已存的总结复制成一段文字，换手机前可以发给自己
   backup(){
