@@ -155,6 +155,84 @@
       "checked": "2026-12-12",
       "identitySrc": "https://www.frameline.org/films/frameline50/test",
       "identityNote": "Test：Frameline 电影节导演署名；多维尔电影节同片单人照"
+    },
+    {
+      "id": "judd-apatow",
+      "image": "Judd Apatow.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Judd_Apatow.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "abbi-jacobson",
+      "image": "AbbiJacobson-byPhilipRomano.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:AbbiJacobson-byPhilipRomano.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "lin-manuel-miranda",
+      "image": "LinManuelMiranda.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:LinManuelMiranda.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "rachel-sennott",
+      "image": "Rachel Sennott at the 2025 Sundance Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Rachel_Sennott_at_the_2025_Sundance_Film_Festival_01.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "emily-mortimer",
+      "image": "Emily Mortimer.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Emily_Mortimer.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "asif-kapadia",
+      "image": "Asif Kapadia 1.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Asif_Kapadia_1.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "andy-garcia",
+      "image": "Andy Garcia close portrait 2009.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andy_Garcia_close_portrait_2009.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "craig-zobel",
+      "image": "Craig Zobel Deauville 2012.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Craig_Zobel_Deauville_2012.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "sam-green",
+      "image": "Sam Green - San Francisco-based documentary filmmaker.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Sam_Green_-_San_Francisco-based_documentary_filmmaker.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "tom-kalin",
+      "image": "Tom Kalin by David Shankbone.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Tom_Kalin_by_David_Shankbone.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "robert-connolly",
+      "image": "Robert Connolly 2012.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Robert_Connolly_2012.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "andrew-rossi",
+      "image": "Andrew Rossi 2014.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andrew_Rossi_2014.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "bryan-fogel",
+      "image": "Bryan-Fogel-Wiki-Photo.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Bryan-Fogel-Wiki-Photo.jpg",
+      "checked": "2026-12-13"
     }
   ]
 }
