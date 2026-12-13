@@ -28,6 +28,12 @@
 .fs-back{display:inline-block;margin:6px 0 2px;font-size:var(--t-s)!important}
 .fs-noimg{display:flex;align-items:flex-end;padding:6px;box-sizing:border-box;background:linear-gradient(160deg,var(--line),var(--bg));color:var(--muted);font-size:var(--t-xs)}
 
+/* 专题详情页数据下面的入口：描边小胶囊，不和购票、活动与论坛抢眼（小程序同款） */
+.pg .fs-entry{justify-content:flex-start}
+.pg .fs-entry button.fs-primary{background:var(--surface);color:var(--accent);border-color:var(--line)}
+.pg .fs-entry button.fs-primary::after{content:" ›"}
+.pg .fs-entry a{padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);font-size:var(--t-m)}
+
 /* 专题页顶部入口：影展日历 + 影展总结 */
 .fs-hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
 .fs-hub-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--fg);text-align:left;text-decoration:none;cursor:pointer;font:inherit;min-width:0}

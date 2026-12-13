@@ -8,10 +8,6 @@
   <view class="lang glass-seg" style="--n:2;--k:{{en?1:0}}" hover-class="hv" bindtap="switchLang"><!-- 语言在 onLoad 里才写进 i / en：之前一帧不画透镜也不点亮，免得英文版先亮「中」再滑到 EN --><view wx:if="{{i}}" class="seg-lens" aria-hidden="true" /><text class="{{i && !en ? 'on' : ''}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
   <view class="tag"><text>{{L.t(i,'观影')}}\n{{L.t(i,'护照')}}</text></view>
 </view>
-<view class="festival-links">
-  <navigator url="/packages/festival/calendar">{{en?'Festival calendar':'影展日历'}}</navigator>
-  <navigator class="primary" url="/packages/festival/calendar?mode=choose">{{en?'Make a festival recap':'做一份影展总结'}}</navigator>
-</view>
 <template name="pc">
   <view class="prog card pc-{{status}}" data-id="{{id}}" bindtap="open">
     <image wx:if="{{cover}}" class="cover" src="{{cardCover || cover}}" mode="aspectFill" />
@@ -27,7 +23,12 @@
 <view class="wrap">
   <view class="h2">{{L.t(i,'专题')}}</view>
   <view class="sub">{{subline}}</view>
-  <view class="sub-cal" hover-class="hv" bindtap="subAll">{{L.t(i,'订阅全部专题日历')}} <text>›</text></view>
+  <!-- 影展日历、影展总结、订阅日历：标题下一排同款小胶囊，不再在顶部放两块大按钮 -->
+  <view class="pill-row">
+    <navigator class="pill" hover-class="hv" url="/packages/festival/calendar">{{en?'Festival calendar':'影展日历'}} <text>›</text></navigator>
+    <navigator class="pill" hover-class="hv" url="/packages/festival/calendar?mode=choose">{{en?'Make a recap':'做一份影展总结'}} <text>›</text></navigator>
+    <view class="pill sub-cal" hover-class="hv" bindtap="subAll">{{L.t(i,'订阅全部专题日历')}} <text>›</text></view>
+  </view>
 
   <block wx:if="{{live.length}}">
     <view class="blockh">{{L.t(i,'进行中')}} <text class="en">{{live.length}} · NOW ON</text></view>
