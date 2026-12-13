@@ -2,12 +2,11 @@ const U=require('../../utils/util.js');
 const Growth=require('../../utils/growth.js');
 const scope=require('../../utils/festival-scope.js');
 const Print=require('./print.js');
+// 本机存储与同步在主包 utils/festival-journal.js（2026-12-13 起随个人档案同步）
+const FJ=require('../../utils/festival-journal.js');
+const read=FJ.read,write=FJ.write,remove=FJ.remove;
 const series=p=>p.id.replace(/-20\d\d$/,'');
-const key=id=>'sparrow-festival-v1:'+id;
-function read(id){return wx.getStorageSync(key(id))||null;}
 function today(){const n=new Date();return [n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');}
-function write(id,value){wx.setStorageSync(key(id),Object.assign({},value,{savedAt:today()}));}
-function remove(id){wx.removeStorageSync(key(id));}
 const SCREENING_TYPES=[
   ['official','正式展映','Official'],
   ['extended','延长展映','Extended'],

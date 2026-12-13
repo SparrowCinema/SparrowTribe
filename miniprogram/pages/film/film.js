@@ -42,12 +42,12 @@ Page({
   onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build();this.loadCommunity(); },
   loadCommunity(){C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
   withdrawCommunity(){C.withdraw(this.id);},
-  // 我的海报（2026-11-23）：资料里有 2 张以上的图时点大海报选一张，只改本人的影片页、海报墙、观影结算长图和典藏票根默认票面图
+  // 我的海报（2026-11-23）：资料里有 2 张以上的图时点大海报选一张，只改本人的影片页、海报墙、观影总账长图和典藏票根默认票面图
   ppOpen() {
     const f = app.globalData.data && U.index(app.globalData.data).F[this.id]; if (!f) return;
     const arts = MyP.artOf(f); if (arts.length < 2) return;
     const cur = MyP.pick(f) || arts[0], labels = arts.map((a, i) => (a === cur ? '✓ ' : '') + artText(MyP.label(f, a) || '海报 ' + (i + 1))).slice(0, 6);
-    wx.showActionSheet({ alertText: I.tr('只改你自己看到的：影片页、海报墙、观影结算长图和典藏票根默认票面图'), itemList: labels, success: r => {
+    wx.showActionSheet({ alertText: I.tr('只改你自己看到的：影片页、海报墙、观影总账长图和典藏票根默认票面图'), itemList: labels, success: r => {
       const u = arts[r.tapIndex]; if (!u || u === cur) return;
       MyP.set(f, u); this.setData({ 'f.poster': MyP.pick(f) || U.poster(f) });
       wx.showToast({ title: I.tr(r.tapIndex ? '已换成你选的海报' : '已恢复主海报'), icon: 'none' });

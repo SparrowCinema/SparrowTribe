@@ -114,6 +114,39 @@
     Object.keys(a).concat(Object.keys(b)).forEach(function (id) { var x = a[id], y = b[id]; out[id] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
     return out;
   }
+  // 影展总结（2026-12-13）：{届次id:{j:总结,t}|{del:1,t}}，逐届取较新者。总结只有文字与选择（选片、排名、城市、寄语、
+  // 影展之最、页面顺序与隐藏、放映类型、风格），照片只在本机、不同步。页面类型等枚举只查格式，具体取值由客户端按当前版本再过滤，
+  // 以后新增页面类型（如 footprint 影展足迹）不会在同步或备份时被丢掉。
+  var FJ_ID = /^[\w-]{1,100}$/, FJ_WORD = /^[A-Za-z][\w-]{0,30}$/;
+  function cleanFJEntry(r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+    var ids = function (a, n) { return Array.isArray(a) ? a.filter(function (x, i) { return typeof x === 'string' && FJ_ID.test(x) && a.indexOf(x) === i; }).slice(0, n) : []; };
+    var words = function (a) { return Array.isArray(a) ? a.filter(function (x, i) { return typeof x === 'string' && FJ_WORD.test(x) && a.indexOf(x) === i; }).slice(0, 40) : []; };
+    var str = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+    var here = ids(r.here, 3000), o = { here: here, elsewhere: ids(r.elsewhere, 3000).filter(function (x) { return here.indexOf(x) < 0; }), top: ids(r.top, 10).filter(function (x) { return here.indexOf(x) >= 0; }),
+      city: str(r.city, 80), caption: str(r.caption, 48), picks: {} };
+    ['style', 'scope', 'posterTone', 'coverSource', 'coverFocus'].forEach(function (k) { if (typeof r[k] === 'string' && FJ_WORD.test(r[k])) o[k] = r[k]; });
+    if (typeof r.autoAccent === 'boolean') o.autoAccent = r.autoAccent;
+    if (typeof r.accentColor === 'string' && /^#[0-9a-f]{6}$/i.test(r.accentColor)) o.accentColor = r.accentColor;
+    ['deckOrder', 'deckHidden', 'includeTypes'].forEach(function (k) { if (Array.isArray(r[k])) o[k] = words(r[k]); });
+    if (r.picks && typeof r.picks === 'object') Object.keys(r.picks).slice(0, 20).forEach(function (k) { if (FJ_WORD.test(k) && typeof r.picks[k] === 'string' && r.picks[k].trim()) o.picks[k] = r.picks[k].trim().slice(0, 80); });
+    if (typeof r.savedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.savedAt)) o.savedAt = r.savedAt;
+    return o;
+  }
+  function cleanFJ(d) {
+    var out = {}; if (!d || typeof d !== 'object' || Array.isArray(d)) return out;
+    Object.keys(d).slice(0, 300).forEach(function (id) {
+      var r = d[id]; if (!FJ_ID.test(id) || !r || typeof r !== 'object') return;
+      if (r.del) { out[id] = { del: 1, t: num(r.t) }; return; }
+      var j = cleanFJEntry(r.j); if (j) out[id] = { j: j, t: num(r.t) };
+    });
+    return out;
+  }
+  function mergeFJ(a, b) {
+    a = cleanFJ(a); b = cleanFJ(b); var out = {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (id) { var x = a[id], y = b[id]; out[id] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    return out;
+  }
   // 纯私密个人笔记（2026-11-24）：{影片id:{t, s?:明文(仅本机/本地备份), enc?:密文(端到端加密同步), tb?:1(印票根背面), rc?:1(进年度总结)}|{del:1,t}}
   var NOTE_ENC = /^v1\.[A-Za-z0-9+/=]{20,28}\.[A-Za-z0-9+/=]{20,28}\.[A-Za-z0-9+/=]{0,6000}\.[A-Za-z0-9+/=]{40,48}$/;
   function cleanNotes(raw) {
@@ -183,9 +216,10 @@
   }
   function filterPicks(keys, arch) { var o = archOut(arch); return (keys || []).filter(function (k) { return !o[k]; }); }
   function clean(d) {
-    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {}, arch: {} };
+    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {}, arch: {}, fj: {} };
     if (!d || typeof d !== 'object') return out;
     out.pp = cleanPP(d.pp);
+    out.fj = cleanFJ(d.fj);
     out.arch = cleanArch(d.arch);
     out.notes = cleanNotes(d.notes);
     out.tix = cleanTix(d.tix);
@@ -224,7 +258,7 @@
   }
   function merge(a, b) {            // a = 本机，b = 云端；同一项取较新者，时间相同取本机
     a = clean(a); b = clean(b);
-    var out = { v: 1, watched: {}, holder: null, photo: null, picks: null, want: {}, tix: mergeTix(a.tix, b.tix), art: mergeArt(a.art, b.art), pp: mergePP(a.pp, b.pp), notes: mergeNotes(a.notes, b.notes) };
+    var out = { v: 1, watched: {}, holder: null, photo: null, picks: null, want: {}, tix: mergeTix(a.tix, b.tix), art: mergeArt(a.art, b.art), pp: mergePP(a.pp, b.pp), notes: mergeNotes(a.notes, b.notes), fj: mergeFJ(a.fj, b.fj) };
     Object.keys(a.watched).concat(Object.keys(b.watched)).forEach(function (id) {
       var x = a.watched[id], y = b.watched[id]; out.watched[id] = !x ? y : !y ? x : Taste.mergeFields(x,y,y.t>x.t?y:x);
     });
@@ -237,6 +271,6 @@
     return out;
   }
   var same = function (a, b) { return JSON.stringify(clean(a)) === JSON.stringify(clean(b)); };
-  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
+  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowSync = api;
 })(typeof window !== 'undefined' ? window : this);

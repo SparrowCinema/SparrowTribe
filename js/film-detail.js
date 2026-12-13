@@ -183,12 +183,12 @@ document.addEventListener("click",e=>{
   const x=e.target.closest("[data-expand]");if(x){const b=x.previousElementSibling;b.classList.toggle("clamp");x.textContent=b.classList.contains("clamp")?"展开全文":"收起";}
 });
 
-/* 我的海报（2026-11-23）：影片页点大海报（这部片资料里有 2 张以上的图时）选一张，只改本人的影片页、海报墙、观影结算长图和典藏票根默认票面图。 */
+/* 我的海报（2026-11-23）：影片页点大海报（这部片资料里有 2 张以上的图时）选一张，只改本人的影片页、海报墙、观影总账长图和典藏票根默认票面图。 */
 function openMyPoster(id){ const f=F[id];if(!f)return; const arts=filmArtwork(f),cur=myPosterOf(f);
   document.getElementById("pp-sheet")?.remove();
   const d=document.createElement("dialog");d.id="pp-sheet";d.className="schedule-selector ticket-selector";d.setAttribute("aria-labelledby","pp-title");
   d.innerHTML=`<header class="selector-head"><h2 id="pp-title">${tr("我的海报")}</h2><button type="button" class="selector-close" data-pp="close" aria-label="${tr("关闭")}">×</button></header>
-    <p class="pp-note">${tr("只改你自己看到的：影片页、海报墙、观影结算长图和典藏票根默认票面图。片目、排片和分享海报仍用主海报。")}</p>
+    <p class="pp-note">${tr("只改你自己看到的：影片页、海报墙、观影总账长图和典藏票根默认票面图。片目、排片和分享海报仍用主海报。")}</p>
     <div class="selector-results" role="listbox">${arts.map((a,i)=>`<button type="button" class="selector-option te-art-opt" role="option" aria-selected="${a===cur}" data-pp-pick="${esc(a)}"><img src="${esc(i===0?(pthumb(id,360)||a):a)}" alt="" loading="lazy"><span><b>${esc(artLabelText(filmArtLabel(f,a)))}</b></span><span class="selector-check" aria-hidden="true">${a===cur?"✓":""}</span></button>`).join("")}</div>`;
   document.body.appendChild(d);
   d.addEventListener("click",e=>{ if(e.target===d||e.target.closest('[data-pp="close"]')){d.close();return;}

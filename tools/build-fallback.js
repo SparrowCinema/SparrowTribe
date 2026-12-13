@@ -122,3 +122,18 @@ fs.writeFileSync(path.join(root,'miniprogram/packages/festival/print.js'),'/* �
 fs.writeFileSync(path.join(root,'miniprogram/utils/lottie-fx.js'),'/* 由 tools/build-fallback.js 从 shared/lottie-fx.js 复制，请改 shared/lottie-fx.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/lottie-fx.js'),'utf8'));
 {const fx={};for(const n of require(path.join(root,'shared/lottie-fx.js')).NAMES)fx[n]=JSON.parse(fs.readFileSync(path.join(root,'data/lottie',n+'.json'),'utf8'));
 fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/fx-data.js'),'/* 由 tools/build-fallback.js 从 data/lottie/*.json 生成，请改那些文件（或 tools/make-lottie.js）后重新运行。 */\nmodule.exports = '+JSON.stringify(fx)+';\n');}
+
+// 包体积（2026-12-13）：离线英文层的界面词典 ui 只留小程序用得到的词条。ui 是网站和小程序共用的整份词典（约 2300 条），
+// 一大半是网站专用文字；联网时 getData 会带回完整词典并替换这份，这里只在「第一次打开、没网、英文模式」时用。
+// 规则：词条的中文在小程序代码（pages / packages / utils / components / custom-tab-bar 等，含上面复制好的共用代码）、
+// 离线兜底数据 data.js 或云端配置 data/config.json 里出现过才保留。要在小程序里显示新的界面文字，照常写在代码里即可自动保留。
+{
+  const mp = path.join(root, 'miniprogram'), texts = [];
+  const walk = d => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n), st = fs.statSync(p);
+    if (st.isDirectory()) walk(p); else if (/\.(js|wxml|wxs|json)$/.test(n) && p !== path.join(mp, 'data/en.js')) texts.push(fs.readFileSync(p, 'utf8')); } };
+  walk(mp); texts.push(fs.readFileSync(path.join(root, 'data/config.json'), 'utf8'));
+  const src = texts.join('\n'), all = Object.keys(en.ui || {}).length;
+  for (const k of Object.keys(en.ui || {})) if (!src.includes(k)) delete en.ui[k];
+  fs.writeFileSync(path.join(root, 'miniprogram/data/en.js'), '/* 英文层：由 tools/build-fallback.js 从 data/i18n/en.json 生成。 */\nmodule.exports = ' + JSON.stringify(en) + ';\n');
+  console.log('en.js ui', Object.keys(en.ui).length, '/', all, Math.round(fs.statSync(path.join(root, 'miniprogram/data/en.js')).size / 1024) + 'KB');
+}

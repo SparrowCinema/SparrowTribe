@@ -106,6 +106,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片页「我的观影」：点「看过」盖章，五星十分制打分（每颗星 2 分，可半颗；再点同一分数清除）。默认观影日期取已放映的个人排片场次，其次本片最近一场已放映场次，否则今天；可改日期。
 - 「我的」页顶部是可翻页的观影护照：封面 → 资料页 → 印章页（每页 4 枚）。每部影片一枚印章，形状（圆章 / 方章 / 八角章 / 票根章）、倾角、墨色按影片 id 固定，网站与小程序一致。
 - 「生成我的影院观影结算」按年份、专题筛选，生成长图（统计、本期最爱、按专题、印章墙、观影清单）。
+- **观影总账与影展总结分工（2026-12-13）**：上面这张长图现在叫「我的观影总账」（My Film Ledger，原「我的影展观影结算」「生成我的影院观影结算」），定位是跨影展、院线与艺术影院的年度 / 跨专题总账，「我的」菜单用 iconoir `book-stack` 图标（网站 `menuIcon('ledger')`，小程序 `images/menu/ledger.svg`）。单届影展的总结是「影展总结」（`js/festival-studio.js` / `packages/festival`），入口在影展专题页「做一份影展总结」和「我的影展档案」（仍用 `recap` 图标）。新写面向用户的文字时，年度汇总叫「总账」，一届影展叫「总结」，不要混用。代码里的 `recap` 变量名、`shared/recap.js` 文件名不变。
 - 护照页印章（2026-11-18 起两端一致）：画面是 `shared/recap.js` 的 `stampSVG`（油墨纹理滤镜、片名排版、评分星、×N 角标），姿态是 `stampPose`；网站直接插入 SVG，小程序用 `inline` 模式转成 data URI 图片（`utils/svguri.js`），只为当前页及前后页按需生成（`pages/my` 的 `ensureSvg`），图片显示失败时退回文字印章。小程序的 SVG 不带滤镜（`ink:false`，手机按低分辨率处理 SVG 滤镜会让字发虚），油墨纹理改用 `my.wxss` 里 `.st-img` 的遮罩图（由网站滤镜的斑驳层渲染而来，最淡处保留 62% 墨色），×N 角标用 `.st-x` 单独显示。版式同网站：3 列 × 5 行，印章宽为页宽 21%。`shared/*.js` 被 service worker 缓存优先，改了网站依赖的新函数时要同时改 `index.html` 里该脚本的 `?v=` 并升级 `sw.js` 缓存名。
 - 结算长图与画布印章的代码在 `shared/recap.js`，网站直接加载；小程序用的 `miniprogram/utils/recap.js` 由 `node tools/build-fallback.js` 复制生成，不要直接改小程序那份。
 - 记录保存：网站存在浏览器 localStorage `sparrow-watched-v1`（护照持有人名 `sparrow-holder`）；小程序存在本机 `sk-watched-v1` 并通过 `plan` 云函数（action `setWatched` / `get`）按微信用户同步，`plan` 云函数改动后需重新部署。
@@ -120,6 +121,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 本机附加存储：网站 `sparrow-sync`（同步码）、`sparrow-profile-meta`（各项修改时间）、`sparrow-holder-photo`；小程序 `sk-sync`、`sk-profile-meta`。
 - 小程序默认用微信登录自动同步：启动时 `utils/sync.js` 的 `init` 调 `psync` 云函数的 `wx` 动作，按 openid 取得或创建绑定的同步码（集合 `psync_bind`），用户不用操作；用户点过「停止同步」后不再自动开启。
 - 扫码连接（2026-11-16）：网站同步卡片的「用小程序扫码连接」显示同步码二维码（内容 `SPARROW-SYNC:<同步码>`，没有同步码时先生成一串）；小程序「扫码连接网站」（`pages/my` 的 `syScan`，`wx.scanCode`）扫到后确认，再走原有的 `join`：改用网站的同步码、把本微信绑定到这串码、合并两边记录。网站显示二维码期间每 5 秒同步一次（最多 3 分钟），拉到合并结果后自动收起。云函数没有改动。
+- **影展总结（2026-12-13）**：个人档案多了 `fj` 字段 `{届次id:{j:总结,t}|{del:1,t}}`（`shared/psync.js` 的 `cleanFJ` / `mergeFJ`，逐届取较新者），完整备份的导出、恢复和清空云端都带上。总结只有文字和选择（选片、排名、城市、寄语、影展之最、页面顺序与隐藏、放映类型、风格），照片只在本机。页面类型、放映类型等枚举在同步里只查格式，具体取值由客户端按当前版本过滤，以后加新的页面类型不会在同步或备份里被丢掉。网站存在 `sparrow-festival-journals-v1`（`js/sync.js` 的 `fjSnap` / `fjApply`），小程序每届一个键 `sparrow-festival-v1:<id>`（主包 `utils/festival-journal.js`，影展分包 `model.js` 也用它）；保存时记修改时间 `t`，清空本届留删除标记。应用云端档案时合并而不是覆盖，旧版云函数不认识 `fj` 也不会清掉本机总结。**`psync` 与 `plan` 云函数需要重新部署**（带上新的 `psync.js`）才会在小程序与网站之间同步。小程序原有的每届「微信云备份」（`plan` 云函数的 `journal.js`）保留，它以前写死的页面列表漏了 `footprint`（影展足迹），备份后足迹页的隐藏与顺序会丢，现在同样只查格式。测试 `tools/check-festival-journal-sync.js`（随 check-companion 运行）。
 
 ## 影院地图、转场时间、时区与智能排片（网站与小程序同步）
 
@@ -189,6 +191,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 ## 小程序包体积（主包上限 2MB）
 
+- **体积检查（2026-12-13）**：`node tools/check-mp-size.js`（随 check-companion 运行）统计主包（`miniprogram` 下除 `packages/` 以外的全部文件），超过 1900KB 提示、超过 1950KB 报错并列出最大的文件。2026-12-13 主包已涨到 1955KB，主要是离线英文层 `data/en.js` 的界面词典 `ui` 随网站长到 2300 多条；现在 `build-fallback.js` 最后只保留在小程序代码、`data.js` 或 `data/config.json` 里出现过的词条（约 1400 条），en.js 245KB → 157KB，主包降到约 1873KB。联网后 getData 会带回完整词典，所以只影响「第一次打开、没网、英文模式」。
 - 微信小程序主包（含 data、images）不能超过 2MB，上传前用 `find miniprogram -type f -printf '%s\n' | awk '{s+=$1}END{print s/1024" KB"}'` 自查，建议 ≤ 1900KB。
 - `node tools/build-fallback.js` 生成的离线兜底数据是精简版（去掉简介、荣誉、内容提示、收录短片等长文字段；英文层同理），完整内容联网后由 getData / 网站数据补全。需要新增离线必备字段时，注意别让包体积再次超限。
 - 包内海报宽 300px、专题封面不超过 930px 宽、小程序码为灰度 JPEG；新增图片请按此压缩。
