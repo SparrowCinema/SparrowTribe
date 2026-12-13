@@ -172,12 +172,13 @@ Page({
     this.setData({year:this.year,fpEmpty:!fp.points.length,
       fpMap:{lat:c.lat,lng:c.lng,scale:6,
         markers:route.map((p,i)=>({id:i+1,latitude:p.lat,longitude:p.lon,width:22,height:30,
-          callout:{content:p.city,display:'ALWAYS',padding:5,borderRadius:6,fontSize:11,
-            bgColor:p.current?'#8e2a22':'#ffffff',color:p.current?'#fffaf0':'#2b2117'}})),
+          // 城市名放在定位针右边（不放头顶），南北挨着的两个城市名不会压住对方的针
+          label:{content:p.city,anchorX:13,anchorY:-27,padding:4,borderRadius:5,fontSize:11,
+            bgColor:p.current?'#8e2a22':'#ffffffee',color:p.current?'#fffaf0':'#2b2117'}})),
         polyline:pts.length>1?[{points:pts,color:'#8e2a22cc',width:3,dottedLine:true}]:[]},
       fpFar:far.map(x=>x.city+' '+mdSlash(x.date)).join('　·　')},()=>{
-      // 多个城市时把所有点放进画框，四周留出城市名气泡的位置
-      if(pts.length>1)wx.createMapContext('fp-map',this).includePoints({points:pts,padding:[46,56,18,56]});
+      // 多个城市时把所有点放进画框，右边多留城市名的位置
+      if(pts.length>1)wx.createMapContext('fp-map',this).includePoints({points:pts,padding:[40,96,20,40]});
     });
   },
   // 备份：把已存的总结复制成一段文字，换手机前可以发给自己
