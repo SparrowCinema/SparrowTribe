@@ -93,16 +93,18 @@ Page({
 
     const en = I.isEn();
     const shows = data.shows.filter(s => idx.F[s.id] && U.progForShow(s, idx).id === p.id);
-    const vIds = [...new Set(shows.map(s => s.v))];
+    const vIds = [...new Set([...shows.map(s => s.v), ...(Array.isArray(p.venues) ? p.venues : [])])];
     let venueRows = data.venues.filter(v => vIds.includes(v.id)).map((v, i) => {
       const vs = shows.filter(s => s.v === v.id), up = vs.filter(s => !U.ended(s, idx));
       const hIds = [...new Set(vs.map(s => s.h))];
-      const halls = (v.halls || []).filter(h => hIds.includes(h.id)).map(h => ({
+      const halls = (hIds.length ? (v.halls || []).filter(h => hIds.includes(h.id)) : (v.halls || [])).map(h => ({
         name: h.name,
         acc: !!((v.access && v.access.length) || (h.access && h.access.length))
       }));
       const trs = v.transit
-        ? [['地铁', v.transit.metro], ['公交', v.transit.bus], ['停车', v.transit.parking], ['提示', v.transit.note]]
+        ? (typeof v.transit === 'string'
+          ? [['提示', v.transit]]
+          : [['地铁', v.transit.metro], ['公交', v.transit.bus], ['停车', v.transit.parking], ['提示', v.transit.note]])
           .filter(x => x[1])
           .map(x => ({ k: t(x[0]), v: x[1] }))
         : [];

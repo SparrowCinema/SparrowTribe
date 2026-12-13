@@ -33,11 +33,11 @@ Page({
     const juryN = juryGroups.reduce((n, g) => n + g.members.length, 0);
     const jurySub = juryGroups.map(g => g.unit).filter(Boolean).join(' · ');
     // 站内影院与交通入口摘要（完整地图与交通见独立页面 pages/venues/venues）
-    const vIds = [...new Set(shows.map(s => s.v))];
+    const vIds = [...new Set([...shows.map(s => s.v), ...(Array.isArray(p.venues) ? p.venues : [])])];
     const venues = data.venues.filter(v => vIds.includes(v.id));
     const hasAcc = venues.some(v => {
       const hIds = new Set(shows.filter(s => s.v === v.id).map(s => s.h));
-      return !!(v.access && v.access.length) || (v.halls || []).some(h => hIds.has(h.id) && h.access && h.access.length);
+      return !!(v.access && v.access.length) || (v.halls || []).some(h => (!hIds.size || hIds.has(h.id)) && h.access && h.access.length);
     });
     const venueSub = [venues.map(v => v.short || v.name).slice(0, 3).join(' · ') + (venues.length > 3 ? '…' : ''), hasAcc ? t('含无障碍影厅') : ''].filter(Boolean).join(' · ');
     // 单元策展导读

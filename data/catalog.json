@@ -2701,7 +2701,23 @@
         "剧集试播": "Episodic Pilot Showcase，展映尚未上线的剧集试播集。",
         "经典修复": "原「馆藏精选」（From the Collection）单元，与 Letterboxd 联合呈现。放映 2027 年 1 月 27 日至 31 日举行，聚焦圣丹斯历史上具有重要影响的独立电影全新修复版。",
         "经典修复 · 特别活动": "圣丹斯联合科罗拉多大学博尔德分校推出两场式集体影评放映活动「Cinema Interruptus」，放映克里斯托弗·诺兰《记忆碎片》4K 修复版，观众可随时喊停展开现场讨论。"
-      }
+      },
+      "venues": [
+        "bd-boulder-theater",
+        "bd-dairy-arts",
+        "bd-macky",
+        "bd-muenzinger",
+        "bd-roe-green",
+        "bd-chautauqua",
+        "bd-etown",
+        "bd-boulder-high",
+        "bd-casey",
+        "bd-cinemark",
+        "bd-canyon-theater",
+        "bd-the-market",
+        "bd-hq-rink",
+        "bd-old-main"
+      ]
     },
     {
       "id": "iffr-2027",
@@ -2860,6 +2876,17 @@
             }
           ]
         }
+      ],
+      "venues": [
+        "rt-de-doelen",
+        "rt-pathe-schouwburgplein",
+        "rt-lantarenvenster",
+        "rt-kino",
+        "rt-cinerama",
+        "rt-theater-rotterdam",
+        "rt-oude-luxor",
+        "rt-nieuwe-luxor",
+        "rt-worm"
       ]
     }
   ],
