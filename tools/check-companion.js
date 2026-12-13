@@ -22,6 +22,7 @@ console.log('PASS: backup round trip, no credentials, merge semantics, deletions
 
 require('./check-recap.js');
 require('./check-festival-studio.js');
+require('./check-festival-journal-sync.js');
 require('./check-tickets.js');
 require('./check-ticket-ocr.js');
 require('./check-ticket-collect.js');
@@ -35,6 +36,7 @@ require('./check-tabbar-mp.js');
 require('./check-tokens.js');
 require('./check-addtip-mp.js');
 require('./check-glass-web.js');
+require('./check-mp-size.js');
 require('./check-lg-grafts.js');
 require('./check-poster-ring.js');
 require('./check-wxss.js');

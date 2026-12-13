@@ -49,6 +49,8 @@ const scenarios = [['today', p => p], ['all-ended', p => (p.end && !p.ongoing ? 
     // 英文首屏不带 cast / fx（随长文分段补齐 cast，见 getData 的 EN_DEFER）；长文分段里每部有演员表的影片都带回 cast
     enr.films.forEach(f => assert.ok(f.cast === undefined && f.fx === undefined, name + ': 英文首屏不应带 cast / fx (' + f.id + ')'));
     { const got = {}; parts.forEach(p => Object.assign(got, p.d)); films.forEach(f => { if (f.cast) assert.deepStrictEqual(got[f.id] && got[f.id].cast, f.cast, name + ': 长文分段应带回 cast (' + f.id + ')'); }); }
+    // 使用手册：v2 首屏的 news 精简后，小程序看到的最近更新与「新」标记和完整手册一致（getData 的 mpGuide）
+    { const G = require('../shared/guide.js'), now = Date.now(); [zh, enr].forEach(r => { assert.deepStrictEqual(G.newsFor(r.guide, 'mp', { now }), G.newsFor(GUIDE, 'mp', { now }), name + ': 手册最近更新应与完整手册一致'); assert.strictEqual(G.latest(r.guide, 'mp'), G.latest(GUIDE, 'mp'), name + ': 手册最新日期应一致'); assert.deepStrictEqual(r.guide.chapters, GUIDE.chapters, name + ': 手册章节应完整'); }); }
     const ids = new Set(zh.films.map(f => f.id)); packs.forEach(p => p.films.forEach(f => ids.add(f.id)));
     assert.strictEqual(ids.size, films.length, name + ': 首屏 + 往期专题应覆盖全部影片');
     assert.strictEqual(zh.shows.length + packs.reduce((n, p) => n + p.shows.length, 0), shows.length, name + ': 场次应不重不漏');
