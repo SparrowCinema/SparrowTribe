@@ -1,3 +1,4 @@
+const Scope = require('../../utils/festival-scope.js');
 const T = require('../../utils/totop.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
@@ -23,7 +24,7 @@ Page({
     wx.setNavigationBarTitle({ title: p.name });
     this.buildEvents(p);
     const en = I.isEn();
-    const shows = data.shows.filter(s => idx.F[s.id] && U.progForShow(s, idx).id === p.id);
+    const shows = Scope.screenings(p,data,idx);
     // 评审团与竞赛名单
     const juryGroups = Array.isArray(p.jury) ? p.jury.map(g => ({
       unit: (en && g.unitEn) || g.unit || '',
@@ -51,8 +52,7 @@ Page({
       return { id: f.id, cn: title, ini: (title || '')[0], version: t(f.version || ''), poster: U.thumb(f), color: (data.reg[f.reg] || {}).c, first: first ? (first.id === f.id ? U.ymd(first) + ' ' + first.t : t('联映场次')) : '',
         at: next ? U.showDate(next).getTime() : Infinity, lastAt: last ? U.showDate(last).getTime() : (U.endedIn(f, p) ? U.relTime(f) : 0), gone: (!!mine.length || U.endedIn(f, p)) && !next };
     };
-    const membership=new Set(Object.keys(p.sections||{}).concat(p.members||[]));
-    const base = data.films.filter(f => Library.catalogueFilm(f) && (idx.progOf(f).id === p.id || membership.has(f.id)));
+    const base = Scope.catalogue(p,data,idx,shows);
     const secPool = base.filter(f => !this.data.section || [f, ...groups(f)].some(x => Library.inSection(p, x.id, this.data.section)));
     // 按口味选片：未结束、且片单里已打口味标签的影片够多时显示开关；多选取交集，数字是再选上它后剩下的部数（同网站 js/programmes.js）
     const moodOn = U.progInfo(p, data, idx).status !== 'ended' && Moods.eligible(base), sel = moodOn ? this.data.moods : [];
@@ -62,7 +62,7 @@ Page({
     const films = all.filter(f => !f.gone).sort((x, y) => (x.at === y.at ? 0 : x.at < y.at ? -1 : 1) || x.cn.localeCompare(y.cn, I.isEn() ? 'en' : 'zh'));
     const gone = all.filter(f => f.gone).sort((x, y) => y.lastAt - x.lastAt || x.cn.localeCompare(y.cn, I.isEn() ? 'en' : 'zh'));
     const st = U.progInfo(p, data, idx).status;
-    this.setData({ juryGroups, juryN, jurySub, venueN: venues.length, venueSub, secNote: secNote && secNote.intro ? secNote : null, sectionName: this.data.section ? t(this.data.section) : t('全部单元'), sectionN: secPool.length, moodChips, sections: [{name:t("全部单元"),value:""},...Array.from(new Set(Object.values(p.sections||{}))).map(n=>({name:t(n),value:n}))], p: Object.assign({}, p, { cover: /^(https?:|\/|$)/.test(p.cover || '') ? p.cover : 'https://sparrowcinema.org/' + p.cover, periodT: t(p.period), status: st, statusText: t(p.ongoing && st === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[st]) }), upN: t(films.length + ' 部'), goneN: t(gone.length + ' 部'), films, gone, goneOpen: this.data.goneOpen === undefined ? !films.length : this.data.goneOpen, stats: { f: data.films.filter(f=>!f.ev&&(idx.progOf(f).id===p.id||membership.has(f.id))).length, s: shows.filter(s=>!idx.F[s.id].ev).length, d: new Set(shows.map(s => s.d)).size, h: new Set(shows.map(s => s.v + s.h)).size } });
+    this.setData({ studio: Scope.eligible(p), family:p.id.replace(/-20\d\d$/,''), juryGroups, juryN, jurySub, venueN: venues.length, venueSub, secNote: secNote && secNote.intro ? secNote : null, sectionName: this.data.section ? t(this.data.section) : t('全部单元'), sectionN: secPool.length, moodChips, sections: [{name:t("全部单元"),value:""},...Array.from(new Set(Object.values(p.sections||{}))).map(n=>({name:t(n),value:n}))], p: Object.assign({}, p, { cover: /^(https?:|\/|$)/.test(p.cover || '') ? p.cover : 'https://sparrowcinema.org/' + p.cover, periodT: t(p.period), status: st, statusText: t(p.ongoing && st === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[st]) }), upN: t(films.length + ' 部'), goneN: t(gone.length + ' 部'), films, gone, goneOpen: this.data.goneOpen === undefined ? !films.length : this.data.goneOpen, stats: { f: base.length, s: shows.length, d: new Set(shows.map(s => U.showIso(s))).size, h: new Set(shows.map(s => s.v + s.h)).size } });
   },
   toggleJury() { this.setData({ juryOpen: !this.data.juryOpen }); },
   openVenues() { wx.navigateTo({ url: '/pages/venues/venues?id=' + this.id }); },

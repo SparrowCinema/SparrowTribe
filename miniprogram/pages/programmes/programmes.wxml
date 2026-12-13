@@ -8,6 +8,10 @@
   <view class="lang glass-seg" style="--n:2;--k:{{en?1:0}}" hover-class="hv" bindtap="switchLang"><!-- 语言在 onLoad 里才写进 i / en：之前一帧不画透镜也不点亮，免得英文版先亮「中」再滑到 EN --><view wx:if="{{i}}" class="seg-lens" aria-hidden="true" /><text class="{{i && !en ? 'on' : ''}}">中</text><text class="{{en ? 'on' : ''}}">EN</text></view>
   <view class="tag"><text>{{L.t(i,'观影')}}\n{{L.t(i,'护照')}}</text></view>
 </view>
+<view class="festival-links">
+  <navigator class="primary" url="/packages/festival/calendar">{{en?'Festival calendar · Recap':'全球影展日历 · 生成总结'}}</navigator>
+  <navigator url="/packages/festival/calendar?mode=map">{{en?'My festival map':'我的影展地图'}}</navigator>
+</view>
 <template name="pc">
   <view class="prog card pc-{{status}}" data-id="{{id}}" bindtap="open">
     <image wx:if="{{cover}}" class="cover" src="{{cardCover || cover}}" mode="aspectFill" />

@@ -68,3 +68,5 @@
 
 /* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
+
+.festival-links{display:flex;gap:12rpx;margin:20rpx 24rpx;flex-wrap:wrap}.festival-links navigator{flex:auto;text-align:center;padding:20rpx 14rpx;border-radius:22rpx;background:var(--surface);color:var(--fg);border:1rpx solid var(--line);font-size:25rpx}.festival-links .primary{background:var(--fg);color:var(--bg)}

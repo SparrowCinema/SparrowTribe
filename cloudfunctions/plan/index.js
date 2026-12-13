@@ -50,6 +50,7 @@ async function upsert(OPENID, data) {
 exports.main = async (event) => {
   const { OPENID } = cloud.getWXContext();
   if (!OPENID) return { keys: [], watched: {} };
+  if (event.action === 'festivalJournal') return require('./journal.js')(db, OPENID, event);
   if (event.action === 'set') {
     const keys = Array.isArray(event.keys) ? event.keys.filter(k => typeof k === 'string').slice(0, 500) : [];
     await upsert(OPENID, { keys });

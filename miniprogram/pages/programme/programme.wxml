@@ -7,6 +7,10 @@
     <view class="k mono">{{p.en}}</view>
     <view class="h1">{{p.name}}</view>
     <view class="sub"><text class="pst pst-{{p.status}}">{{p.statusText}}</text>{{p.sub}} · {{p.periodT}}</view>
+    <view wx:if="{{studio}}" class="festival-links">
+      <navigator class="primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a recap':'生成影展总结'}}</navigator>
+      <navigator url="/packages/festival/calendar?family={{family}}">{{i.__en?'Editions and dates':'历届与重要日期'}}</navigator>
+    </view>
     <view class="stats card">
       <view><text class="n mono">{{stats.f}}</text><text class="l">{{L.t(i,'部影片')}}</text></view>
       <view><text class="n mono">{{stats.s}}</text><text class="l">{{L.t(i,'场放映')}}</text></view>
