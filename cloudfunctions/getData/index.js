@@ -271,7 +271,16 @@ function leanV2(data, en) {
   const out = Object.assign({}, data, { films: pk.films, shows: pk.shows, lean: true, v2: true, active: [...act], past: (data.programmes || []).map(p => p.id).filter(id => !act.has(id)), detailParts: Math.ceil(data.films.length / PART) });
   if (data.en && en) { out.en = Object.assign({}, data.en, { films: pk.e }); out.films = pk.films.map(f => drop(f, EN_DEFER)); } else { delete out.en; out.enOmitted = true; }
   out.programmes = (data.programmes || []).map(p => juryLang(p, en));
+  if (data.guide) out.guide = mpGuide(data.guide);
   return out;
+}
+// 使用手册的「最近更新」：小程序只显示本端可见的最新 5 条（shared/guide.js 的 newsFor），「新」标记只看最新日期（latest）。
+// v2 首屏只带小程序可见的最新 GUIDE_NEWS 条，网站专属（only:'web'）和更早的不带（2026-12-13 旧版英文首屏超过 960KB 时省下约 15KB）。
+const GUIDE_NEWS = 12;
+function mpGuide(g) {
+  if (!g || !Array.isArray(g.news)) return g;
+  const news = g.news.filter(n => n && n.only !== 'web').sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).slice(0, GUIDE_NEWS);
+  return Object.assign({}, g, { news });
 }
 // {v:2, film:id}：单部影片的长文（影片页打开时按需取，不用等全部分段取完）
 function filmDetail(data, id, en) {
