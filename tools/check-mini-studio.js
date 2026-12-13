@@ -106,3 +106,4 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
   page.year='2027';page.paintMap();assert.equal(page.data.fpEmpty,true);
   wx.createSelectorQuery=prevQuery;
 }
+{const cal=fs.readFileSync(path.join(root,'calendar.js'),'utf8');assert(/Print\.routeCard\(/.test(cal)&&!/Print\.routeArt\(/.test(cal),'小程序档案页足迹用纸色印页');assert(!/#153f38|#bd985c|#fff4dc/.test(cal+fs.readFileSync(path.join(root,'calendar.wxss'),'utf8')),'小程序足迹不用墨绿金色');}
