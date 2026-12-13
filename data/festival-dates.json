@@ -5,6 +5,7 @@
     ["berlin-2027", "柏林国际电影节", "Berlinale", "柏林", "2027-02-10", "2027-02-21"],
     ["cannes-2026", "戛纳电影节", "Festival de Cannes", "戛纳", "2026-05-12", "2026-05-23"],
     ["cannes-2027", "戛纳电影节", "Festival de Cannes", "戛纳", "2027-05-11", "2027-05-22"],
+    ["venice-2027", "威尼斯国际电影节", "Venice International Film Festival", "威尼斯", "2027-09-01", "2027-09-11"],
     ["busan-2026", "釜山国际电影节", "Busan International Film Festival", "釜山", "2026-10-06", "2026-10-15"]
   ],
   "milestones": {
