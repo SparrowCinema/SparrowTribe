@@ -1,138 +1,850 @@
-// Fixed 3:4 pages keep the live preview, JPEG and carousel in sync.
+// Fixed 3:4 pages, 1:1 square, 9:16 story, and bespoke continuous long poster.
 const FestivalPrint=(()=>{
-  const W=1080,H=1440,serif='"Noto Serif SC","Songti SC",serif',sans='"PingFang SC",sans-serif';
-  function pages(m){
-    if(!m.films.length)return [];
-    const pages=[{type:'cover',films:m.films.slice(0,1)}];
-    const batch=(type,rows,n)=>{for(let i=0;i<rows.length;i+=n)pages.push({type,offset:i,films:rows.slice(i,i+n)});};
-    batch('top',m.top,5);
-    batch('list',m.films,9);
-    for(let i=0;i<m.photos.length;i+=3)pages.push({type:'photos',photos:m.photos.slice(i,i+3)});
-    return pages;
+  const W=1080,H=1440,serif='"Noto Serif SC","Songti SC",serif',sans='"PingFang SC","Noto Sans SC",sans-serif',mono='"IBM Plex Mono",Menlo,monospace';
+  const THEMES={
+    paper:{paper:'#f7f1e3',card:'#efe7d4',ink:'#173e35',muted:'#586d65',accent:'#a0392d',accent2:'#2f6f6c',line:'#d5c8ae',dark:false},
+    poster:{paper:'#141918',card:'#1d2422',ink:'#fff5dd',muted:'#a9b3ac',accent:'#d1ed91',accent2:'#f2c97d',line:'#2d3735',dark:true},
+    ticket:{paper:'#611826',card:'#742031',ink:'#fff4db',muted:'#e0b8b0',accent:'#f2c97d',accent2:'#ffdba0',line:'#8e3848',dark:true},
+    review:{paper:'#f2f4f0',card:'#ffffff',ink:'#182220',muted:'#5c6b66',accent:'#1f6e66',accent2:'#b84a39',line:'#d6dcd5',dark:false}
+  };
+  const DECK_ITEMS=[
+    ['cover','封面','Cover'],
+    ['stats','观影数据','Stats'],
+    ['top','私人最爱','Top picks'],
+    ['list','影片海报墙','Film wall'],
+    ['ratings','个人评分榜','Ratings'],
+    ['analysis','国家与单元分析','Insights'],
+    ['photos','影展摄影','Photos'],
+    ['stamps','典藏印章','Stamps'],
+    ['closing','影展之最与尾页','Closing']
+  ];
+  const DECK_DEFAULT=DECK_ITEMS.map(x=>x[0]);
+  const PHOTO_TAGS=[
+    ['电影节证件','Badge'],['导演合影','With director'],['现场照片','On site'],
+    ['影院门头','Cinema facade'],['手写签名','Autograph'],['纸质票根','Paper ticket'],
+    ['场刊','Catalogue'],['城市街景','City street'],['和朋友的合照','With friends']
+  ];
+  const PICK_FIELDS=[
+    ['favDir','最爱导演','Favourite director','dir'],
+    ['surprise','最大惊喜','Biggest surprise','film'],
+    ['recommend','最想推荐','Top recommendation','film'],
+    ['disappoint','最失望的一部','Biggest letdown','film'],
+    ['missed','最遗憾错过','Most missed','film'],
+    ['moment','最难忘的瞬间','Unforgettable moment','text']
+  ];
+  const themeOf=s=>THEMES[s]||THEMES.paper;
+  const num=n=>String(n).padStart(2,'0');
+  const titleOf=(m,f)=>[m.p?.filmTitles?.[f.id]||f.cn,typeof editionOf==='function'?editionOf(f):(f.version||'')].filter(Boolean).join(' · ');
+  const photoImg=p=>p&&typeof p==='object'&&'img' in p?p.img:p;
+  const photoTag=p=>p&&typeof p==='object'&&typeof p.tag==='string'?p.tag:'';
+
+  function splitList(v){
+    return String(v||'').split(/[、,，\/·&]|(?:\s+and\s+)/i).map(s=>s.trim()).filter(Boolean);
   }
-  function paint(cv,m,part){
-    const c=cv.getContext('2d'), dark=m.style==='poster',ticket=m.style==='ticket';
-    const paper=dark?'#141918':ticket?'#671b2a':'#f7f1e3', ink=dark||ticket?'#fff5dd':'#173e35',accent=dark?'#d1ed91':ticket?'#ffd38c':'#a0392d';
+  function filmUnits(p,f){
+    const s=p?.sections?.[f.id];
+    if(Array.isArray(s))return s.filter(Boolean);
+    if(typeof s==='string'&&s)return [s];
+    if(typeof f.section==='string'&&f.section)return [f.section];
+    return [];
+  }
+  function computeStats(m){
+    const films=m.films||[],p=m.p||{},w=m.watched||{};
+    const mins=films.reduce((s,f)=>s+(Number(f.min)||0),0);
+    const knownMins=films.filter(f=>Number(f.min)>0);
+    const longest=knownMins.length?knownMins.reduce((a,b)=>Number(b.min)>Number(a.min)?b:a):null;
+    const shortest=knownMins.length>1?knownMins.reduce((a,b)=>Number(b.min)<Number(a.min)?b:a):null;
+    const countries=new Map(),directors=new Map(),sections=new Map(),decades=new Map(),moods=new Map();
+    const rated=[],stamps=[],dayMap=new Map();
+    let worldPremieres=0,qaCount=0;
+    const allUnits=new Set(Object.values(p.sections||{}).flat().filter(v=>typeof v==='string'&&v));
+    const showByKey=new Map();
+    if(Array.isArray(m.shows)){
+      for(const s of m.shows){
+        const k=s.key||s.k||(typeof keyOf==='function'?keyOf(s):'');
+        if(k)showByKey.set(k,s);
+      }
+    }
+    for(const f of films){
+      for(const c of splitList(f.c||f.country))countries.set(c,(countries.get(c)||0)+1);
+      for(const d of splitList(f.dir))directors.set(d,(directors.get(d)||0)+1);
+      for(const u of filmUnits(p,f)){sections.set(u,(sections.get(u)||0)+1);allUnits.add(u);}
+      const y=parseInt(f.year,10);
+      if(y>=1900&&y<=2099){const dec=Math.floor(y/10)*10+'s';decades.set(dec,(decades.get(dec)||0)+1);}
+      if(Array.isArray(f.moods))for(const mo of f.moods)moods.set(mo,(moods.get(mo)||0)+1);
+      if(f.premiere==='WP'||f.premiere==='世界首映'||(Array.isArray(f.honors)&&f.honors.some(h=>/世界首映|World Premiere/i.test(h))))worldPremieres++;
+      const rec=w[f.id];
+      if(rec&&!rec.del&&rec.d){
+        const views=Array.isArray(rec.v)&&rec.v.length?rec.v:[rec];
+        let matchedDay='';
+        for(const v of views){
+          const sh=v.k&&showByKey.get(v.k);
+          const inRange=p.start&&v.d&&v.d>=p.start&&(!p.end||v.d<=p.end);
+          if(sh||inRange){
+            if(!matchedDay)matchedDay=v.d;
+            dayMap.set(v.d,(dayMap.get(v.d)||0)+1);
+            if(sh&&(sh.qa||sh.qaStart||(f.screeningNotes&&/映后|Q&A/i.test(f.screeningNotes[v.k]||''))))qaCount++;
+          }
+        }
+        const score=Number(rec.r)||0;
+        if(score>0)rated.push({f,score});
+        stamps.push({f,date:matchedDay||rec.d,score});
+      }
+    }
+    rated.sort((a,b)=>b.score-a.score);
+    const avgScore=rated.length?(rated.reduce((s,x)=>s+x.score,0)/rated.length):0;
+    const scoreBuckets=[0,0,0,0,0];
+    for(const r of rated)scoreBuckets[Math.min(4,Math.max(0,Math.ceil(r.score/2)-1))]++;
+    const days=dayMap.size,maxPerDay=days?Math.max(...dayMap.values()):0;
+    const topN=(mp,n)=>[...mp.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n);
+    const planned=Array.isArray(m.planned)?m.planned:(m.planned instanceof Set?[...m.planned]:[]);
+    const filmIdSet=new Set(films.map(f=>f.id));
+    const planTotal=planned.length,planDone=planned.filter(id=>filmIdSet.has(id)).length;
+    const missedCount=Math.max(0,planTotal-planDone);
+    return {
+      count:films.length,mins,unknownMins:films.some(f=>!Number(f.min)),
+      longest,shortest,days,maxPerDay,qaCount,worldPremieres,
+      countryCount:countries.size,topCountries:topN(countries,5),
+      directorCount:directors.size,topDirectors:topN(directors,5),
+      sectionsCovered:sections.size,sectionsTotal:allUnits.size,topSections:topN(sections,5),
+      decades:topN(decades,5).sort((a,b)=>a[0].localeCompare(b[0])),
+      keywords:topN(moods,5).map(x=>x[0]),
+      rated,avgScore,scoreBuckets,stamps,
+      planTotal,planDone,missedCount,
+      daily:[...dayMap.entries()].sort((a,b)=>a[0].localeCompare(b[0]))
+    };
+  }
+
+  function hasPicks(picks){
+    return !!(picks&&PICK_FIELDS.some(([k])=>typeof picks[k]==='string'&&picks[k].trim()));
+  }
+
+  function resolvePick(m,key,val){
+    if(!val)return null;
+    const pool=m.allFilms||m.films||[];
+    const hit=pool.find(f=>f.id===val);
+    if(hit)return {film:hit,text:titleOf(m,hit),sub:[hit.dir,hit.year].filter(Boolean).join(' · ')};
+    return {film:null,text:String(val),sub:''};
+  }
+
+  function pages(m){
+    if(!m.films||!m.films.length)return [];
+    const st=computeStats(m);
+    const hidden=new Set(Array.isArray(m.deckHidden)?m.deckHidden:[]);
+    const order=Array.isArray(m.deckOrder)&&m.deckOrder.length
+      ?[...new Set([...m.deckOrder,...DECK_DEFAULT])].filter(k=>DECK_DEFAULT.includes(k))
+      :DECK_DEFAULT;
+    const out=[];
+    const batch=(type,rows,n)=>{for(let i=0;i<rows.length;i+=n)out.push({type,offset:i,films:rows.slice(i,i+n)});};
+    for(const kind of order){
+      if(hidden.has(kind))continue;
+      if(kind==='cover')out.push({type:'cover',films:m.films.slice(0,1)});
+      else if(kind==='stats')out.push({type:'stats',films:[]});
+      else if(kind==='top'&&m.top&&m.top.length)batch('top',m.top,5);
+      else if(kind==='list')batch('list',m.films,9);
+      else if(kind==='ratings'&&st.rated.length)batch('ratings',st.rated.map(x=>x.f),6);
+      else if(kind==='analysis'&&(st.topCountries.length||st.topSections.length||st.decades.length||st.keywords.length))out.push({type:'analysis',films:[]});
+      else if(kind==='photos'&&m.photos&&m.photos.length){
+        for(let i=0;i<m.photos.length;i+=3)out.push({type:'photos',photos:m.photos.slice(i,i+3)});
+      }else if(kind==='stamps'&&st.stamps.length){
+        for(let i=0;i<st.stamps.length;i+=6)out.push({type:'stamps',offset:i,stamps:st.stamps.slice(i,i+6),films:[]});
+      }else if(kind==='closing'&&(m.caption||hasPicks(m.picks))){
+        const pickFilms=PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>resolvePick(m,k,m.picks?.[k])?.film).filter(Boolean);
+        out.push({type:'closing',films:pickFilms});
+      }
+    }
+    return out.length?out:[{type:'cover',films:m.films.slice(0,1)}];
+  }
+
+  function makeDraw(c,th,m){
     const t=(zh,en)=>m.en?en:zh;
     const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
-    function text(s,x,y,size,max=940,color=ink,font=sans,weight=600){
-      c.fillStyle=color;c.font=weight+' '+size+'px '+font;
+    function rr(x,y,w,h,r){
+      c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+    }
+    function pill(x,y,w,h,r,fill,stroke){
+      rr(x,y,w,h,r);
+      if(fill){c.fillStyle=fill;c.fill();}
+      if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
+    }
+    function text(s,x,y,size,max=940,color=th.ink,font=sans,weight=600,align='left'){
+      c.save();c.fillStyle=color;c.textAlign=align;c.font=weight+' '+size+'px '+font;
       let str=String(s||'');
-      while(size>26&&c.measureText(str).width>max){size-=2;c.font=weight+' '+size+'px '+font;}
+      while(size>22&&c.measureText(str).width>max){size-=2;c.font=weight+' '+size+'px '+font;}
       if(c.measureText(str).width>max){
         const a=[...str];while(a.length&&c.measureText(a.join('')+'…').width>max)a.pop();str=a.join('')+'…';
       }
-      c.fillText(str,x,y,max);
+      c.fillText(str,x,y,max);c.restore();
     }
-    function image(im,x,y,w,h,fit=false){
-      if(!im)return;
+    function wrap(s,x,y,size,max,lh,maxLines,color=th.ink,font=serif,weight=600){
+      c.save();c.fillStyle=color;c.font=weight+' '+size+'px '+font;
+      const chars=[...String(s||'')];const lines=[];let cur='';
+      for(const ch of chars){
+        if(ch==='\n'){lines.push(cur);cur='';continue;}
+        if(c.measureText(cur+ch).width>max&&cur){lines.push(cur);cur=ch;}else cur+=ch;
+      }
+      if(cur)lines.push(cur);
+      const show=lines.slice(0,maxLines);
+      if(lines.length>maxLines&&show.length)show[show.length-1]=show[show.length-1].slice(0,-1)+'…';
+      show.forEach((ln,i)=>c.fillText(ln,x,y+i*lh,max));
+      c.restore();
+      return show.length;
+    }
+    function image(im,x,y,w,h,fit=false,r=0){
+      if(!im||!im.width||!im.height)return;
       const k=(fit?Math.min:Math.max)(w/im.width,h/im.height),iw=im.width*k,ih=im.height*k;
-      c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore();
+      c.save();if(r){rr(x,y,w,h,r);c.clip();}else{c.beginPath();c.rect(x,y,w,h);c.clip();}
+      c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore();
     }
-    function film(f,x,y,w,h){
-      const im=m.cache.get(f.id);
-      if(im)image(im,x,y,w,h);
-      else{rect(x,y,w,h,accent);text(f.cn,x+14,y+h/2,34,w-28,paper,serif);}
+    function film(f,x,y,w,h,r=6){
+      const im=m.cache&&m.cache.get(f.id);
+      if(im)image(im,x,y,w,h,false,r);
+      else{pill(x,y,w,h,r,th.accent);text(f.cn,x+14,y+h/2+10,30,w-28,th.paper,serif,700);}
     }
-    const title=f=>[m.p.filmTitles?.[f.id]||f.cn,editionOf(f)].filter(Boolean).join(' · ');
-    const num=n=>String(n).padStart(2,'0');
-    c.save();rect(0,0,W,H,paper);
+    function drawQR(x,y,size=168){
+      if(m.code){rect(x,y,size,size,'#ffffff');image(m.code,x+6,y+6,size-12,size-12,true);}
+      else if(m.qr){
+        const n=m.qr.length,cell=Math.floor(size/(n+8)),side=(n+8)*cell;
+        rect(x+size-side,y,side,side,'#ffffff');
+        m.qr.forEach((row,i)=>row.forEach((v,j)=>{if(v)rect(x+size-side+(4+j)*cell,y+(4+i)*cell,cell,cell,'#171717');}));
+      }
+    }
+    function stars(score,x,y,size=20){
+      const full=Math.floor(score/2),half=score%2>=1;
+      let str='★'.repeat(full)+(half?'½':'')+'☆'.repeat(Math.max(0,5-full-(half?1:0)));
+      text(str+'  '+score.toFixed(1),x,y,size,260,th.accent,mono,700);
+    }
+    function stamp(item,cx,cy,size){
+      const id=item.f.id;let hash=0;for(let i=0;i<id.length;i++)hash=(hash*31+id.charCodeAt(i))|0;
+      const shape=Math.abs(hash)%3,tilt=((Math.abs(hash>>3)%15)-7)*Math.PI/180;
+      const col=th.dark?th.accent:th.accent;
+      c.save();c.translate(cx,cy);c.rotate(tilt);c.globalAlpha=0.88;
+      c.strokeStyle=col;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
+      const s=size/2;
+      if(shape===0){
+        c.lineWidth=5;c.beginPath();c.arc(0,0,s-4,0,Math.PI*2);c.stroke();
+        c.lineWidth=2;c.beginPath();c.arc(0,0,s*0.8,0,Math.PI*2);c.stroke();
+      }else if(shape===1){
+        c.lineWidth=5;rr(-s+4,-s*0.78,size-8,s*1.56,12);c.stroke();
+        c.lineWidth=2;rr(-s+14,-s*0.78+10,size-28,s*1.56-20,6);c.stroke();
+      }else{
+        const k=s*0.42;
+        const oct=sc=>{c.beginPath();[[-k,-s],[k,-s],[s,-k],[s,k],[k,s],[-k,s],[-s,k],[-s,-k]].forEach(([px,py],i)=>c[i?'lineTo':'moveTo'](px*sc,py*sc));c.closePath();};
+        c.lineWidth=5;oct(0.97);c.stroke();c.lineWidth=2;oct(0.84);c.stroke();
+      }
+      c.font='700 16px '+mono;c.fillText('SPARROW PASSPORT',0,-s*0.52,size*0.74);
+      const name=titleOf(m,item.f);
+      c.font='900 '+(name.length>7?22:28)+'px '+serif;
+      c.fillText(name.length>10?name.slice(0,9)+'…':name,0,-6,size*0.76);
+      c.font='700 18px '+mono;c.fillText(item.date||'',0,s*0.32,size*0.74);
+      if(item.score){c.font='700 18px '+mono;c.fillText('★ '+item.score.toFixed(1),0,s*0.56,size*0.7);}
+      c.restore();
+    }
+    function tagBadge(label,x,y){
+      if(!label)return;
+      c.save();c.font='600 22px '+sans;
+      const tw=Math.min(260,c.measureText(label).width+28);
+      pill(x,y,tw,42,21,'rgba(16,20,19,.78)');
+      c.fillStyle='#fff6e2';c.fillText(label,x+14,y+29,tw-28);
+      c.restore();
+    }
+    return {t,rect,rr,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge};
+  }
+
+  function kpiList(st,m){
+    const t=(zh,en)=>m.en?en:zh;
+    const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
+    const items=[
+      [String(st.count),t('看过电影','Films')],
+      [dur,st.unknownMins?t('已知时长','Known time'):t('累计观影','Runtime')],
+      st.days?[st.days+t(' 天','d'),t('参展天数','Festival days')]:[String(st.countryCount||1),t('国家/地区','Countries')],
+      st.maxPerDay?[st.maxPerDay+t(' 部',''),t('单日最高','Best day')]:[String(st.directorCount||1),t('涉及导演','Directors')],
+      st.sectionsTotal?[st.sectionsCovered+'/'+st.sectionsTotal,t('单元覆盖','Sections')]:[String(st.directorCount||1),t('涉及导演','Directors')],
+      st.avgScore?[st.avgScore.toFixed(1),t('平均评分','Avg rating')]:[String(st.countryCount||1),t('国家/地区','Countries')]
+    ];
+    if(st.days&&st.countryCount)items.push([String(st.countryCount),t('国家/地区','Countries')]);
+    if(st.maxPerDay&&st.directorCount)items.push([String(st.directorCount),t('涉及导演','Directors')]);
+    if(st.qaCount)items.push([st.qaCount+t(' 场',''),t('映后交流','Q&As')]);
+    if(st.worldPremieres)items.push([st.worldPremieres+t(' 部',''),t('世界首映','World prem.')]);
+    if(st.longest)items.push([st.longest.min+t(' 分','m'),t('最长影片','Longest')]);
+    if(st.shortest)items.push([st.shortest.min+t(' 分','m'),t('最短影片','Shortest')]);
+    if(st.planTotal)items.push([st.planDone+'/'+st.planTotal,t('排片完成','Plan done')]);
+    return items.slice(0,9);
+  }
+
+  function paint(cv,m,part){
+    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge}=d;
+    const dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review';
+    c.save();rect(0,0,W,H,th.paper);
     if(!part){
-      text(t('选一部电影，开始排版','Choose a film to begin'),68,680,62,940,ink,serif);
-      text(t('在别处看过？切换到「片单进度」','Seen elsewhere? Choose Coverage.'),68,764,36);
+      text(t('选一部电影，开始排版','Choose a film to begin'),68,680,62,940,th.ink,serif);
+      text(t('在别处看过？切换到「片单进度」','Seen elsewhere? Choose Coverage.'),68,764,36,940,th.muted);
       c.restore();return;
     }
-    const f=part.films?.[0],n=m.films.length;
-    if(part.type==='cover'&&dark){
-      image(m.cache.get(f.id),0,0,W,1090);
+    const st=computeStats(m),f=part.films?.[0],n=m.films.length;
+    if(part.type==='cover'&&dark&&f){
+      image(m.cache&&m.cache.get(f.id),0,0,W,1090);
       const g=c.createLinearGradient(0,0,0,1090);
-      g.addColorStop(0,'rgba(0,0,0,.78)');g.addColorStop(.35,'rgba(0,0,0,.04)');g.addColorStop(1,paper);
+      g.addColorStop(0,'rgba(0,0,0,.78)');g.addColorStop(.35,'rgba(0,0,0,.04)');g.addColorStop(1,th.paper);
       rect(0,0,W,1090,g);
     }
-    text('SPARROW   /   FILM PASSPORT',64,76,26,535,ink,'monospace');
-    text(m.all?t('片单进度','COVERAGE'):t('本届实看','FESTIVAL DIARY'),780,76,26,238,ink);
-    rect(64,107,952,2,ink);
+    text('SPARROW   /   FILM PASSPORT',64,76,26,535,th.ink,mono,600);
+    text(m.all?t('片单进度','COVERAGE'):t('本届实看','FESTIVAL DIARY'),1016,76,26,260,th.accent,sans,700,'right');
+    rect(64,107,952,2,th.ink);
+
     if(part.type==='cover'){
-      const mins=m.films.reduce((s,f)=>s+(Number(f.min)||0),0);
-      if(!dark){
-        text(m.p.name,64,225,78,950,ink,serif,900);
-        text([m.p.city,m.p.period].filter(Boolean).join('   /   '),66,282,29);
+      const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
+      if(review){
+        text(t('影迷数据报告','FESTIVAL DATA REVIEW'),64,174,26,950,th.accent,mono,700);
+        text(m.p.name,64,255,74,950,th.ink,serif,900);
+        text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),66,312,28,940,th.muted);
+        const topKpi=kpiList(st,m).slice(0,6);
+        topKpi.forEach(([val,lbl],i)=>{
+          const col=i%3,row=Math.floor(i/3),x=64+col*326,y=360+row*198;
+          pill(x,y,302,174,18,th.card,th.line);
+          text(val,x+26,y+96,64,250,col===0&&row===0?th.accent2:th.accent,serif,900);
+          text(lbl,x+26,y+144,26,250,th.muted,sans,600);
+        });
+        if(f){
+          pill(64,782,952,218,18,th.card,th.line);
+          film(f,88,806,114,170,8);
+          text(m.top?.length?t('本届首选 · NO.01','MY NO.01'):t('封面影片','FEATURED FILM'),228,846,24,520,th.accent,mono,700);
+          text(titleOf(m,f),228,906,46,540,th.ink,serif,900);
+          text([f.dir,f.year,f.min?f.min+' min':''].filter(Boolean).join(' · '),228,958,26,540,th.muted);
+        }
+        drawQR(848,1038,168);
+        if(st.keywords.length){
+          text(t('本届观影关键词','FESTIVAL KEYWORDS'),64,1076,24,720,th.muted,mono,700);
+          let kx=64;
+          for(const kw of st.keywords.slice(0,4)){
+            const kwW=Math.min(180,kw.length*28+36);
+            pill(kx,1100,kwW,52,26,th.card,th.accent);
+            text(kw,kx+kwW/2,1135,24,kwW-16,th.accent,sans,700,'center');
+            kx+=kwW+14;
+          }
+        }
+        wrap(m.caption,64,1222,34,740,46,2,th.ink,serif,600);
+      }else if(!dark){
+        text(m.p.name,64,225,78,950,th.ink,serif,900);
+        text([m.p.city,m.p.period].filter(Boolean).join('   /   '),66,282,29,940,th.muted);
         if(ticket){
-          for(let i=0;i<W;i+=38){rect(i,315,23,3,accent);rect(i,1010,23,3,accent);}
-          for(let y=358;y<990;y+=45){rect(40,y,18,26,accent);rect(1022,y,18,26,accent);}
+          for(let i=0;i<W;i+=38){rect(i,315,23,3,th.accent);rect(i,1010,23,3,th.accent);}
+          for(let y=358;y<990;y+=45){rect(40,y,18,26,th.accent);rect(1022,y,18,26,th.accent);}
         }
         const left=ticket?90:64;
-        film(f,left,348,418,626);
-        text(m.top.length?t('我的首选','MY NO. 01'):t('封面电影','COVER FILM'),552,421,30,430,accent);
-        text(title(f),552,533,64,438,ink,serif,900);
-        text(f.en!==f.cn?f.en:'',552,598,30,430);
-        text([f.dir,f.year].filter(Boolean).join(' · '),552,665,28,430);
-        text(num(n),542,874,162,436,accent,serif,900);
+        if(f)film(f,left,348,418,626,8);
+        text(m.top?.length?t('我的首选','MY NO. 01'):t('封面电影','COVER FILM'),552,421,30,430,th.accent);
+        if(f){
+          text(titleOf(m,f),552,533,64,438,th.ink,serif,900);
+          text(f.en!==f.cn?f.en:'',552,598,30,430,th.muted);
+          text([f.dir,f.year].filter(Boolean).join(' · '),552,665,28,430,th.muted);
+        }
+        text(num(n),542,874,162,436,th.accent,serif,900);
         text(t('部电影','FILMS'),556,940,32,420);
+        drawQR(848,1038,168);
+        const headline=m.all?t('已看 '+n+' / '+m.total+' 部　'+(100*n/m.total).toFixed(1)+'%','Seen '+n+' / '+m.total):dur;
+        text(headline,64,1118,m.all?52:78,736,th.ink,serif,900);
+        text(m.all?((st.unknownMins?t('已知片长合计 ','Known '):'')+dur+t(' · 含别处观看',' · Incl. elsewhere')):(st.unknownMins?t('仅统计已知片长','Known runtimes only'):t('片长合计 · 不含映后交流','Total runtime · Excludes Q&As')),66,1176,30,736,th.accent);
+        wrap(m.caption,64,1252,36,740,46,2,th.ink,serif,600);
       }else{
-        text(m.p.name,64,804,76,948,ink,serif,900);
-        text((m.top.length?'NO. 01   /   ':'')+title(f),64,908,56,940,accent,serif);
-        text([m.p.city,m.p.period].filter(Boolean).join('   /   '),64,975,30);
+        text(m.p.name,64,804,76,948,th.ink,serif,900);
+        if(f)text((m.top?.length?'NO. 01   /   ':'')+titleOf(m,f),64,908,56,940,th.accent,serif);
+        text([m.p.city,m.p.period].filter(Boolean).join('   /   '),64,975,30,940,th.muted);
+        drawQR(848,1038,168);
+        const headline=m.all?t('已看 '+n+' / '+m.total+' 部　'+(100*n/m.total).toFixed(1)+'%','Seen '+n+' / '+m.total):t('本届看了 '+n+' 部电影',n+' films at the festival');
+        text(headline,64,1112,53,736,th.ink,serif);
+        text((st.unknownMins?t('已知片长合计 ','Known runtimes '):'')+dur+(m.all?t('   ·   含别处观看','   ·   Includes other screenings'):''),66,1170,32,736,th.accent);
+        wrap(m.caption,64,1252,36,740,46,2,th.ink,serif,600);
       }
-      if(m.qr){
-        const size=m.qr.length,cell=Math.floor(174/(size+8)),side=(size+8)*cell;
-        rect(1016-side,1038,side,side,'#ffffff');
-        m.qr.forEach((row,i)=>row.forEach((v,j)=>{
-          if(v)rect(1016-side+(4+j)*cell,1038+(4+i)*cell,cell,cell,'#171717');
-        }));
+    }else if(part.type==='stats'){
+      text(t('本届观影数据','Festival stats'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name,65,270,30,930,th.muted);
+      const kpis=kpiList(st,m);
+      kpis.forEach(([val,lbl],i)=>{
+        const col=i%3,row=Math.floor(i/3),x=64+col*326,y=320+row*226;
+        pill(x,y,302,198,18,th.card,th.line);
+        text(val,x+26,y+108,64,250,i===0?th.accent:th.ink,serif,900);
+        text(lbl,x+26,y+162,26,250,th.muted,sans,600);
+      });
+      const baseY=320+Math.ceil(kpis.length/3)*226+20;
+      if(st.longest&&baseY<1160){
+        pill(64,baseY,464,142,16,th.card,th.line);
+        text(t('最长影片','LONGEST FILM'),88,baseY+44,22,410,th.accent,mono,700);
+        text(titleOf(m,st.longest),88,baseY+90,34,410,th.ink,serif,700);
+        text(st.longest.min+t(' 分钟',' min'),88,baseY+124,24,410,th.muted);
       }
-      const unknown=m.films.some(f=>!Number(f.min));
-      const duration=Math.floor(mins/60)+'h '+num(mins%60)+'m';
-      const headline=m.all?t('已看 '+n+' / '+m.total+' 部　'+(100*n/m.total).toFixed(1)+'%','Seen '+n+' / '+m.total):t('本届看了 '+n+' 部电影',n+' films at the festival');
-      if(dark||m.all){
-        text(headline,64,1112,53,736,ink,serif);
-        text((unknown?t('已知片长合计 ','Known runtimes '):'')+duration+(m.all?t('   ·   含别处观看','   ·   Includes other screenings'):''),66,1170,32,736,accent);
-      }else{
-        text(duration,64,1124,80,736,ink,serif);
-        text(unknown?t('仅统计已知片长','Known runtimes only'):t('片长合计 · 不含映后交流','Total runtime · Excludes Q&As'),66,1176,30,736,accent);
+      if(st.shortest&&baseY<1160){
+        pill(552,baseY,464,142,16,th.card,th.line);
+        text(t('最短影片','SHORTEST FILM'),576,baseY+44,22,410,th.accent,mono,700);
+        text(titleOf(m,st.shortest),576,baseY+90,34,410,th.ink,serif,700);
+        text(st.shortest.min+t(' 分钟',' min'),576,baseY+124,24,410,th.muted);
       }
-      const chars=[...m.caption];
-      [0,24].forEach((i,j)=>text(chars.slice(i,i+24).join(''),64,1252+47*j,36,940,ink,serif));
+    }else if(part.type==='ratings'){
+      text(t('个人评分榜','My ratings'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name+'   ·   '+t('均分 ','Avg ')+st.avgScore.toFixed(1),65,270,30,930,th.muted);
+      part.films.forEach((item,i)=>{
+        const rec=m.watched?.[item.id],sc=Number(rec?.r)||0,y=316+i*166;
+        rect(64,y,952,1,th.line);
+        text(num(part.offset+i+1),64,y+96,42,74,th.accent,serif,900);
+        film(item,146,y+14,92,136,6);
+        text(titleOf(m,item),262,y+72,40,510,th.ink,serif,700);
+        text([item.dir,item.year].filter(Boolean).join(' · '),262,y+118,26,510,th.muted);
+        text(sc.toFixed(1),1016,y+96,52,180,th.accent,serif,900,'right');
+      });
+    }else if(part.type==='analysis'){
+      text(t('国家、导演与单元','Insights & breakdown'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name,65,270,30,930,th.muted);
+      const drawBars=(title,rows,x,y,w)=>{
+        text(title,x,y,26,w,th.accent,mono,700);
+        const mx=Math.max(1,...rows.map(r=>r[1]));
+        rows.forEach(([k,v],i)=>{
+          const ry=y+46+i*74;
+          text(k,x,ry,28,w-84,th.ink,sans,600);
+          text(String(v),x+w,ry,28,74,th.accent,mono,700,'right');
+          pill(x,ry+14,w,16,8,th.card);
+          pill(x,ry+14,Math.max(24,Math.round(w*v/mx)),16,8,th.accent);
+        });
+      };
+      if(st.topCountries.length)drawBars(t('国家及地区 TOP 5','TOP COUNTRIES'),st.topCountries,64,340,446);
+      if(st.topSections.length)drawBars(t('影展单元分布','SECTIONS'),st.topSections,570,340,446);
+      else if(st.topDirectors.length)drawBars(t('涉及导演 TOP 5','TOP DIRECTORS'),st.topDirectors,570,340,446);
+      if(st.decades.length){
+        text(t('影片年代分布','DECADES'),64,812,26,950,th.accent,mono,700);
+        const mx=Math.max(1,...st.decades.map(r=>r[1]));
+        const bw=Math.floor((952-(st.decades.length-1)*18)/st.decades.length);
+        st.decades.forEach(([dec,v],i)=>{
+          const bx=64+i*(bw+18),bh=Math.max(24,Math.round(140*v/mx));
+          pill(bx,850+(140-bh),bw,bh,10,th.accent);
+          text(String(v),bx+bw/2,850+(140-bh)-12,24,bw,th.ink,mono,700,'center');
+          text(dec,bx+bw/2,1026,24,bw,th.muted,mono,600,'center');
+        });
+      }
+      if(st.keywords.length){
+        text(t('本届观影关键词','FESTIVAL MOOD KEYWORDS'),64,1112,26,950,th.accent,mono,700);
+        let kx=64,ky=1146;
+        for(const kw of st.keywords){
+          const kwW=Math.min(220,kw.length*30+44);
+          if(kx+kwW>1016){kx=64;ky+=70;}
+          pill(kx,ky,kwW,54,27,th.card,th.accent);
+          text(kw,kx+kwW/2,ky+36,26,kwW-20,th.accent,sans,700,'center');
+          kx+=kwW+16;
+        }
+      }
+    }else if(part.type==='stamps'){
+      text(t('典藏印章','Passport stamps'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name+'   ·   '+st.stamps.length+t(' 枚',' stamps'),65,270,30,930,th.muted);
+      part.stamps.forEach((it,i)=>{
+        const col=i%2,row=Math.floor(i/2);
+        stamp(it,296+col*488,468+row*306,276);
+      });
+    }else if(part.type==='closing'){
+      text(t('影展之最与总结','Highlights & reflection'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name,65,270,30,930,th.muted);
+      let cy=324;
+      const cards=PICK_FIELDS.filter(([k,,,type])=>type!=='text'&&m.picks?.[k]?.trim());
+      cards.forEach(([k,zh,en],i)=>{
+        const col=i%2,row=Math.floor(i/2),x=64+col*488,y=cy+row*186;
+        const resolved=resolvePick(m,k,m.picks[k]);
+        pill(x,y,464,164,16,th.card,th.line);
+        if(resolved?.film)film(resolved.film,x+18,y+18,86,128,6);
+        const tx=resolved?.film?x+122:x+24,tw=resolved?.film?322:416;
+        text(t(zh,en),tx,y+50,24,tw,th.accent,mono,700);
+        text(resolved?.text||m.picks[k],tx,y+102,36,tw,th.ink,serif,900);
+        if(resolved?.sub)text(resolved.sub,tx,y+140,22,tw,th.muted);
+      });
+      cy+=Math.ceil(cards.length/2)*186+16;
+      if(m.picks?.moment?.trim()&&cy<1020){
+        pill(64,cy,952,160,18,th.card,th.line);
+        text(t('最难忘的一个瞬间','UNFORGETTABLE MOMENT'),92,cy+44,22,890,th.accent,mono,700);
+        wrap(m.picks.moment,92,cy+92,32,890,42,2,th.ink,serif,600);
+        cy+=184;
+      }
+      if(m.caption&&cy<1180){
+        text('“',64,Math.max(cy+54,1090),74,80,th.accent,serif,900);
+        wrap(m.caption,118,Math.max(cy+40,1084),38,680,50,2,th.ink,serif,700);
+      }
+      drawQR(848,1136,168);
     }else{
       const top=part.type==='top';
-      text(part.type==='photos'?t('影展瞬间','Photo journal'):top?t('我的最爱','My favourites'):t('我的片单','Film index'),64,213,67,930,ink,serif,900);
-      text(m.p.name,65,270,31);
+      text(part.type==='photos'?t('影展瞬间','Photo journal'):top?t('我的最爱','My favourites'):t('我的片单','Film index'),64,213,67,930,th.ink,serif,900);
+      text(m.p.name,65,270,31,930,th.muted);
       if(part.type==='photos'){
         const a=part.photos;
-        if(a.length===1)image(a[0],64,310,952,980,true);
-        else if(a.length===2)a.forEach((im,i)=>image(im,64+i*486,310,466,980,true));
-        else{image(a[0],64,305,952,506,true);a.slice(1).forEach((im,i)=>image(im,64+i*486,832,466,478,true));}
-      }else part.films.forEach((f,i)=>{
+        const drawPhoto=(p,x,y,w,h)=>{image(photoImg(p),x,y,w,h,true,12);tagBadge(photoTag(p),x+16,y+16);};
+        if(a.length===1)drawPhoto(a[0],64,310,952,980);
+        else if(a.length===2)a.forEach((im,i)=>drawPhoto(im,64+i*486,310,466,980));
+        else{drawPhoto(a[0],64,305,952,506);a.slice(1).forEach((im,i)=>drawPhoto(im,64+i*486,832,466,478));}
+      }else part.films.forEach((item,i)=>{
         const k=part.offset+i+1;
         if(!top&&part.films.length<=3){
           const y=310+i*337;
-          film(f,64,y,202,303);
-          text(num(k)+'   /   '+(f.year||''),300,y+62,28,698,accent);
-          text(title(f),300,y+140,48,705,ink,serif);
-          text(f.en===f.cn?'':f.en,300,y+198,30,697);
-          text([f.dir,f.min?f.min+' min':''].filter(Boolean).join(' · '),300,y+262,28,697);
+          film(item,64,y,202,303,8);
+          text(num(k)+'   /   '+(item.year||''),300,y+62,28,698,th.accent);
+          text(titleOf(m,item),300,y+140,48,705,th.ink,serif,900);
+          text(item.en===item.cn?'':item.en,300,y+198,30,697,th.muted);
+          text([item.dir,item.min?item.min+' min':''].filter(Boolean).join(' · '),300,y+262,28,697,th.muted);
         }else if(top){
           const roomy=part.films.length<=3;
           const y=308+i*(roomy?334:204);
           if(roomy){
-            rect(64,y,952,1,accent);text(num(k),65,y+166,55,105,accent,serif);
-            film(f,180,y+19,190,285);text(title(f),408,y+126,48,606,ink,serif);
-            text(f.en===f.cn?'':f.en,408,y+183,28,600);
-            text([f.dir,f.year].filter(Boolean).join(' · '),408,y+238,28,600);
+            rect(64,y,952,1,th.accent);text(num(k),65,y+166,55,105,th.accent,serif,900);
+            film(item,180,y+19,190,285,8);text(titleOf(m,item),408,y+126,48,606,th.ink,serif,900);
+            text(item.en===item.cn?'':item.en,408,y+183,28,600,th.muted);
+            text([item.dir,item.year].filter(Boolean).join(' · '),408,y+238,28,600,th.muted);
             return;
           }
-          rect(64,y,952,1,accent);text(num(k),65,y+112,50,100,accent,serif);
-          film(f,180,y+12,118,176);text(title(f),332,y+87,44,680,ink,serif);
-          text([f.dir,f.year].filter(Boolean).join(' · '),332,y+142,28,676);
+          rect(64,y,952,1,th.accent);text(num(k),65,y+112,50,100,th.accent,serif,900);
+          film(item,180,y+12,118,176,6);text(titleOf(m,item),332,y+87,44,680,th.ink,serif,900);
+          text([item.dir,item.year].filter(Boolean).join(' · '),332,y+142,28,676,th.muted);
         }else{
           const x=64+i%3*324,y=303+Math.floor(i/3)*344;
-          film(f,x,y,302,266);text(num(k)+'  '+title(f),x,y+307,28,301);
+          film(item,x,y,302,266,8);text(num(k)+'  '+titleOf(m,item),x,y+307,28,301);
         }
       });
     }
-    rect(64,1340,952,2,ink);
+    rect(64,1340,952,2,th.ink);
     text('麻雀观影护照    /    sparrowcinema.org',64,1396,25,680);
-    text('VOL. '+String(m.p.start||'').slice(0,4),804,1396,25,205,accent,'monospace');
+    text('VOL. '+String(m.p.start||'').slice(0,4),1016,1396,25,205,th.accent,mono,700,'right');
+    c.restore();
+  }
+
+  // Bespoke 1:1 square card (1080x1080) for WeChat Moments 9-grid
+  function paintSquare(cv,m){
+    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,film,drawQR}=d;
+    const st=computeStats(m),f=m.films[0],dark=m.style==='poster';
+    c.save();rect(0,0,W,W,th.paper);
+    if(dark&&f){
+      image(m.cache&&m.cache.get(f.id),0,0,W,W);
+      const g=c.createLinearGradient(0,0,0,W);
+      g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.45,'rgba(12,16,15,.22)');g.addColorStop(1,'rgba(12,16,15,.94)');
+      rect(0,0,W,W,g);
+    }
+    text('SPARROW / FILM PASSPORT',60,68,24,600,th.ink,mono,700);
+    text(m.all?t('片单进度','COVERAGE'):t('影展总结','FESTIVAL'),1020,68,24,260,th.accent,sans,700,'right');
+    rect(60,92,960,2,th.ink);
+    text(m.p.name,60,176,62,960,th.ink,serif,900);
+    text([m.p.city,m.p.period].filter(Boolean).join('  ·  '),60,224,26,960,th.muted);
+    if(!dark&&f){
+      film(f,60,264,348,522,12);
+      const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
+      text(num(st.count),450,400,136,560,th.accent,serif,900);
+      text(t('部电影  ·  ',' FILMS  ·  ')+dur,454,458,30,560,th.ink,sans,700);
+      const topShow=(m.top&&m.top.length?m.top:m.films).slice(0,4);
+      text(m.top?.length?t('我的最爱','MY FAVOURITES'):t('观影精选','HIGHLIGHTS'),454,522,22,560,th.accent,mono,700);
+      topShow.forEach((it,i)=>text(num(i+1)+'  '+titleOf(m,it),454,572+i*54,30,560,th.ink,serif,700));
+    }else{
+      const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
+      text(st.count+t(' 部电影',' FILMS')+'  ·  '+dur,60,720,48,740,th.accent,serif,900);
+      if(f)text((m.top?.length?'NO.01  ':'')+titleOf(m,f),60,784,38,740,th.ink,serif,700);
+    }
+    rect(60,828,960,1,th.line);
+    wrap(m.caption||((m.p.name||'')+' · '+t('麻雀观影护照','Sparrow Film Passport')),60,896,32,740,44,2,th.ink,serif,600);
+    text('sparrowcinema.org',60,1012,24,600,th.muted,mono,600);
+    drawQR(868,856,152);
+    c.restore();
+  }
+
+  // Bespoke 9:16 vertical story (1080x1920) for IG Story / wallpaper
+  function paintStory(cv,m){
+    const SH=1920,c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,film,drawQR}=d;
+    const st=computeStats(m),f=m.films[0],dark=m.style==='poster';
+    c.save();rect(0,0,W,SH,th.paper);
+    if(f){
+      image(m.cache&&m.cache.get(f.id),0,0,W,980);
+      const g=c.createLinearGradient(0,0,0,980);
+      g.addColorStop(0,'rgba(12,16,15,.74)');g.addColorStop(.45,dark?'rgba(12,16,15,.15)':'rgba(12,16,15,.22)');g.addColorStop(1,th.paper);
+      rect(0,0,W,980,g);
+    }
+    text('SPARROW   /   FILM PASSPORT',64,92,26,640,'#fff6e2',mono,700);
+    text(m.all?t('片单进度','COVERAGE'):t('本届实看','DIARY'),1016,92,26,260,th.dark?th.accent:'#ffd685',sans,700,'right');
+    text(m.p.name,64,772,78,950,th.ink,serif,900);
+    text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,838,30,950,th.muted);
+    const k4=kpiList(st,m).slice(0,4);
+    k4.forEach(([val,lbl],i)=>{
+      const x=64+i*244;
+      pill(x,888,226,150,16,th.card,th.line);
+      text(val,x+20,970,48,186,i===0?th.accent:th.ink,serif,900);
+      text(lbl,x+20,1014,22,186,th.muted,sans,600);
+    });
+    const list=(m.top&&m.top.length?m.top:m.films).slice(0,5);
+    text(m.top?.length?t('私人最爱 TOP '+list.length,'MY TOP '+list.length):t('本届观影精选','FESTIVAL PICKS'),64,1104,26,950,th.accent,mono,700);
+    list.forEach((it,i)=>{
+      const y=1136+i*104;
+      rect(64,y,952,1,th.line);
+      text(num(i+1),64,y+66,36,64,th.accent,serif,900);
+      film(it,138,y+12,56,82,5);
+      text(titleOf(m,it),216,y+52,34,790,th.ink,serif,700);
+      text([it.dir,it.year].filter(Boolean).join(' · '),216,y+86,22,790,th.muted);
+    });
+    if(m.caption)wrap('“'+m.caption+'”',64,1712,34,740,46,2,th.ink,serif,600);
+    text('麻雀观影护照  ·  sparrowcinema.org',64,1856,24,680,th.muted,mono,600);
+    drawQR(856,1704,160);
+    c.restore();
+  }
+
+  // Bespoke continuous editorial long image (NOT stitched 3:4 pages)
+  function longPlan(m){
+    const st=computeStats(m);
+    const hidden=new Set(Array.isArray(m.deckHidden)?m.deckHidden:[]);
+    const show=k=>!hidden.has(k);
+    const heroH=m.style==='poster'?920:m.style==='review'?430:680;
+    const kpis=show('stats')?kpiList(st,m):[];
+    const kpiRows=Math.ceil(kpis.length/3);
+    const kpiH=kpiRows?110+kpiRows*182+20:0;
+    const pickCards=show('closing')?PICK_FIELDS.filter(([k,,,type])=>type!=='text'&&m.picks?.[k]?.trim()):[];
+    const hasMoment=show('closing')&&!!m.picks?.moment?.trim();
+    const picksH=(pickCards.length||hasMoment)?(104+Math.ceil(pickCards.length/2)*168+(hasMoment?168:0)+24):0;
+    const topFilms=show('top')&&m.top?m.top.slice(0,10):[];
+    const topH=topFilms.length?(112+250+Math.max(0,topFilms.length-1)*126+24):0;
+    const hasAnalysis=show('analysis')&&(st.topCountries.length||st.topSections.length||st.decades.length||st.keywords.length);
+    const analysisH=hasAnalysis?(110+(st.topCountries.length||st.topSections.length?370:0)+(st.decades.length?230:0)+(st.keywords.length?124:0)+20):0;
+    const wallFilms=show('list')?m.films:[];
+    const wallCols=wallFilms.length<=6?3:wallFilms.length<=12?4:5;
+    const wallGap=18,wallW=(952-(wallCols-1)*wallGap)/wallCols,wallImgH=Math.round(wallW*1.45),wallRowH=wallImgH+66;
+    const wallRows=Math.ceil(wallFilms.length/wallCols);
+    const wallH=wallFilms.length?(112+wallRows*wallRowH+24):0;
+    const photos=show('photos')&&m.photos?m.photos.slice(0,9):[];
+    const photoH=photos.length?(112+(photos.length===1?620:photos.length===2?460:photos.length===3?780:460+Math.ceil((photos.length-1)/2)*320)+24):0;
+    const stamps=show('stamps')?st.stamps.slice(0,12):[];
+    const stampH=stamps.length?(112+Math.ceil(stamps.length/4)*246+20):0;
+    const footH=(m.caption?154:40)+246;
+    const total=heroH+kpiH+picksH+topH+analysisH+wallH+photoH+stampH+footH;
+    return {st,heroH,kpis,kpiH,pickCards,hasMoment,picksH,topFilms,topH,hasAnalysis,analysisH,wallFilms,wallCols,wallGap,wallW,wallImgH,wallRowH,wallH,photos,photoH,stamps,stampH,footH,total};
+  }
+  function longHeight(m){return m.films&&m.films.length?longPlan(m).total:1440;}
+
+  function paintLong(cv,m){
+    const plan=longPlan(m),HLong=plan.total;
+    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge}=d;
+    const {st}=plan,f0=m.films[0],dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review';
+    const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
+    c.save();rect(0,0,W,HLong,th.paper);
+
+    let y=0;
+    // 1. Bespoke Hero Masthead
+    if(dark&&f0){
+      image(m.cache&&m.cache.get(f0.id),0,0,W,820);
+      const g=c.createLinearGradient(0,0,0,820);
+      g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.4,'rgba(12,16,15,.1)');g.addColorStop(1,th.paper);
+      rect(0,0,W,820,g);
+      text('SPARROW   /   FILM PASSPORT',64,74,24,600,'#fff5dd',mono,700);
+      text(m.all?t('片单进度','COVERAGE'):t('影展年度档案','FESTIVAL ARCHIVE'),1016,74,24,300,th.accent,sans,700,'right');
+      rect(64,100,952,2,'rgba(255,245,221,.38)');
+      text(m.p.name,64,650,82,950,th.ink,serif,900);
+      text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,714,30,950,th.muted);
+      text((m.top?.length?'NO. 01   /   ':'')+titleOf(m,f0),64,782,42,950,th.accent,serif,700);
+      text(st.count+t(' 部电影',' FILMS')+'   ·   '+dur+(m.all?t('   ·   含别处观看','   ·   Incl. elsewhere'):''),64,846,30,950,th.ink,sans,600);
+      y=plan.heroH;
+    }else if(review){
+      text('SPARROW   /   FESTIVAL DATA REVIEW',64,74,24,640,th.accent,mono,700);
+      text(m.all?t('片单进度','COVERAGE'):t('本届实看','DIARY'),1016,74,24,260,th.muted,mono,700,'right');
+      rect(64,102,952,3,th.ink);
+      text(m.p.name,64,206,76,950,th.ink,serif,900);
+      text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,262,28,950,th.muted);
+      pill(64,300,952,96,16,th.card,th.line);
+      text(t('本届观影 ','WATCHED ')+st.count+t(' 部',' FILMS'),96,360,36,440,th.accent,serif,900);
+      text(dur+(m.all?t(' · 片单进度 ',' · Coverage ')+(100*st.count/Math.max(1,m.total)).toFixed(1)+'%':''),984,358,28,460,th.ink,mono,700,'right');
+      y=plan.heroH;
+    }else{
+      text('SPARROW   /   FILM PASSPORT',64,74,24,600,th.ink,mono,700);
+      text(m.all?t('片单进度','COVERAGE'):t('本届实看','FESTIVAL DIARY'),1016,74,24,260,th.accent,sans,700,'right');
+      rect(64,100,952,3,th.ink);
+      if(!ticket)rect(64,108,952,1,th.ink);
+      text(m.p.name,64,202,74,950,th.ink,serif,900);
+      text([m.p.city,m.p.period].filter(Boolean).join('   /   '),64,256,28,950,th.muted);
+      if(ticket){
+        for(let i=0;i<W;i+=36){rect(i,288,20,3,th.accent);rect(i,640,20,3,th.accent);}
+        for(let py=320;py<626;py+=40){rect(32,py,16,22,th.accent);rect(1032,py,16,22,th.accent);}
+      }
+      const lx=ticket?84:64;
+      if(f0)film(f0,lx,316,204,306,8);
+      text(m.top?.length?t('我的首选 · NO.01','MY NO.01'):t('封面影片','FEATURED FILM'),lx+236,360,24,420,th.accent,mono,700);
+      if(f0){
+        text(titleOf(m,f0),lx+236,422,48,460,th.ink,serif,900);
+        text([f0.dir,f0.year].filter(Boolean).join(' · '),lx+236,474,26,460,th.muted);
+      }
+      text(num(st.count),lx+236,594,110,200,th.accent,serif,900);
+      text(t('部电影','FILMS'),lx+412,544,28,240,th.ink,sans,700);
+      text(dur,lx+412,590,34,300,th.ink,mono,700);
+      y=plan.heroH;
+    }
+
+    let secNo=0;
+    const secHead=(zh,en)=>{
+      secNo++;
+      rect(64,y,952,1,th.line);
+      text(num(secNo)+'  /  '+en.toUpperCase(),64,y+44,22,480,th.accent,mono,700);
+      text(t(zh,en),64,y+90,42,940,th.ink,serif,900);
+      y+=112;
+    };
+
+    // 2. KPI Dashboard Grid
+    if(plan.kpiH){
+      secHead('本届观影数据','Festival Overview');
+      plan.kpis.forEach(([val,lbl],i)=>{
+        const col=i%3,row=Math.floor(i/3),x=64+col*326,ky=y+row*182;
+        pill(x,ky,302,160,16,th.card,th.line);
+        text(val,x+24,ky+88,54,254,i===0?th.accent:th.ink,serif,900);
+        text(lbl,x+24,ky+134,24,254,th.muted,sans,600);
+      });
+      y+=Math.ceil(plan.kpis.length/3)*182+18;
+    }
+
+    // 3. 6 Free-form Highlights
+    if(plan.picksH){
+      secHead('影展之最','Festival Highlights');
+      plan.pickCards.forEach(([k,zh,en],i)=>{
+        const col=i%2,row=Math.floor(i/2),x=64+col*488,py=y+row*168;
+        const resolved=resolvePick(m,k,m.picks[k]);
+        pill(x,py,464,148,16,th.card,th.line);
+        if(resolved?.film)film(resolved.film,x+16,py+16,78,116,6);
+        const tx=resolved?.film?x+112:x+24,tw=resolved?.film?332:416;
+        text(t(zh,en),tx,py+46,22,tw,th.accent,mono,700);
+        text(resolved?.text||m.picks[k],tx,py+92,32,tw,th.ink,serif,900);
+        if(resolved?.sub)text(resolved.sub,tx,py+126,20,tw,th.muted);
+      });
+      y+=Math.ceil(plan.pickCards.length/2)*168;
+      if(plan.hasMoment){
+        pill(64,y,952,148,16,th.card,th.line);
+        text(t('最难忘的一个瞬间','UNFORGETTABLE MOMENT'),90,y+40,22,890,th.accent,mono,700);
+        wrap(m.picks.moment,90,y+84,30,890,40,2,th.ink,serif,600);
+        y+=168;
+      }
+      y+=16;
+    }
+
+    // 4. Ranked TOP Spotlight
+    if(plan.topH){
+      secHead('私人最爱榜','My Favourites');
+      const first=plan.topFilms[0];
+      pill(64,y,952,232,18,th.card,th.accent);
+      film(first,88,y+20,128,192,8);
+      text('NO. 01   /   '+t('本届最爱','TOP PICK'),244,y+62,24,740,th.accent,mono,700);
+      text(titleOf(m,first),244,y+122,48,740,th.ink,serif,900);
+      text([first.dir,first.year,first.min?first.min+' min':''].filter(Boolean).join(' · '),244,y+168,26,740,th.muted);
+      const r0=Number(m.watched?.[first.id]?.r)||0;
+      if(r0>0)stars(r0,244,y+208,22);
+      y+=250;
+      plan.topFilms.slice(1).forEach((it,i)=>{
+        rect(64,y,952,1,th.line);
+        text(num(i+2),64,y+74,40,66,th.accent,serif,900);
+        film(it,140,y+14,66,98,6);
+        text(titleOf(m,it),228,y+58,34,620,th.ink,serif,700);
+        text([it.dir,it.year].filter(Boolean).join(' · '),228,y+96,24,620,th.muted);
+        const sc=Number(m.watched?.[it.id]?.r)||0;
+        if(sc>0)text('★ '+sc.toFixed(1),1016,y+72,30,140,th.accent,mono,700,'right');
+        y+=126;
+      });
+      y+=24;
+    }
+
+    // 5. Data Insights
+    if(plan.analysisH){
+      secHead('国家、单元与口味','Data Insights');
+      if(st.topCountries.length||st.topSections.length){
+        const drawBars=(title,rows,x,by,w)=>{
+          text(title,x,by,24,w,th.accent,mono,700);
+          const mx=Math.max(1,...rows.map(r=>r[1]));
+          rows.forEach(([k,v],i)=>{
+            const ry=by+42+i*62;
+            text(k,x,ry,24,w-64,th.ink,sans,600);
+            text(String(v),x+w,ry,24,56,th.accent,mono,700,'right');
+            pill(x,ry+12,w,14,7,th.card);
+            pill(x,ry+12,Math.max(20,Math.round(w*v/mx)),14,7,th.accent);
+          });
+        };
+        if(st.topCountries.length)drawBars(t('国家及地区 TOP 5','TOP COUNTRIES'),st.topCountries,64,y+16,446);
+        if(st.topSections.length)drawBars(t('影展单元分布','SECTIONS'),st.topSections,570,y+16,446);
+        else if(st.topDirectors.length)drawBars(t('涉及导演 TOP 5','DIRECTORS'),st.topDirectors,570,y+16,446);
+        y+=370;
+      }
+      if(st.decades.length){
+        text(t('影片年代分布','DECADES'),64,y+16,24,950,th.accent,mono,700);
+        const mx=Math.max(1,...st.decades.map(r=>r[1]));
+        const bw=Math.floor((952-(st.decades.length-1)*16)/st.decades.length);
+        st.decades.forEach(([dec,v],i)=>{
+          const bx=64+i*(bw+16),bh=Math.max(22,Math.round(112*v/mx));
+          pill(bx,y+46+(112-bh),bw,bh,8,th.accent);
+          text(String(v),bx+bw/2,y+46+(112-bh)-10,22,bw,th.ink,mono,700,'center');
+          text(dec,bx+bw/2,y+188,22,bw,th.muted,mono,600,'center');
+        });
+        y+=230;
+      }
+      if(st.keywords.length){
+        text(t('本届观影关键词','FESTIVAL KEYWORDS'),64,y+16,24,950,th.accent,mono,700);
+        let kx=64;
+        for(const kw of st.keywords){
+          const kwW=Math.min(200,kw.length*28+40);
+          if(kx+kwW>1016)break;
+          pill(kx,y+38,kwW,50,25,th.card,th.accent);
+          text(kw,kx+kwW/2,y+71,24,kwW-16,th.accent,sans,700,'center');
+          kx+=kwW+14;
+        }
+        y+=124;
+      }
+      y+=18;
+    }
+
+    // 6. Flowing Film Poster Contact Sheet
+    if(plan.wallH){
+      secHead('全部影片海报墙','Film Index');
+      plan.wallFilms.forEach((it,i)=>{
+        const col=i%plan.wallCols,row=Math.floor(i/plan.wallCols);
+        const x=64+col*(plan.wallW+plan.wallGap),fy=y+row*plan.wallRowH;
+        film(it,x,fy,plan.wallW,plan.wallImgH,8);
+        pill(x+8,fy+8,42,30,8,'rgba(14,18,17,.74)');
+        text(num(i+1),x+29,fy+30,18,38,'#fff5dd',mono,700,'center');
+        text(titleOf(m,it),x,fy+plan.wallImgH+30,plan.wallCols>=5?21:24,plan.wallW,th.ink,sans,600);
+        const sc=Number(m.watched?.[it.id]?.r)||0;
+        if(sc>0)text('★ '+sc.toFixed(1),x,fy+plan.wallImgH+54,19,plan.wallW,th.accent,mono,700);
+      });
+      y+=Math.ceil(plan.wallFilms.length/plan.wallCols)*plan.wallRowH+24;
+    }
+
+    // 7. Editorial Photo Journal Collage
+    if(plan.photoH){
+      secHead('我的影展瞬间','Photo Journal');
+      const a=plan.photos;
+      const drawPhoto=(p,x,y0,w,h)=>{image(photoImg(p),x,y0,w,h,false,12);tagBadge(photoTag(p),x+14,y0+14);};
+      if(a.length===1){drawPhoto(a[0],64,y,952,600);y+=620;}
+      else if(a.length===2){a.forEach((p,i)=>drawPhoto(p,64+i*486,y,466,440));y+=460;}
+      else if(a.length===3){drawPhoto(a[0],64,y,952,440);a.slice(1).forEach((p,i)=>drawPhoto(p,64+i*486,y+460,466,300));y+=780;}
+      else{
+        drawPhoto(a[0],64,y,952,440);y+=460;
+        a.slice(1).forEach((p,i)=>{
+          const col=i%2,row=Math.floor(i/2);
+          drawPhoto(p,64+col*486,y+row*320,466,300);
+        });
+        y+=Math.ceil((a.length-1)/2)*320;
+      }
+      y+=24;
+    }
+
+    // 8. Collector Stamps Ribbon
+    if(plan.stampH){
+      secHead('典藏印章','Passport Stamps');
+      plan.stamps.forEach((it,i)=>{
+        const col=i%4,row=Math.floor(i/4);
+        stamp(it,176+col*242,y+118+row*246,214);
+      });
+      y+=Math.ceil(plan.stamps.length/4)*246+20;
+    }
+
+    // 9. Closing Quote & Brand Footer
+    rect(64,y,952,2,th.ink);y+=36;
+    if(m.caption){
+      text('“',64,y+52,64,70,th.accent,serif,900);
+      wrap(m.caption,116,y+44,36,880,48,2,th.ink,serif,700);
+      y+=118;
+    }
+    text('麻雀观影护照',64,y+64,40,680,th.ink,serif,900);
+    text('SPARROW FILM PASSPORT   ·   sparrowcinema.org',64,y+108,24,720,th.muted,mono,600);
+    text(m.p.name+'   ·   VOL. '+String(m.p.start||'').slice(0,4),64,y+152,24,720,th.accent,sans,600);
+    drawQR(848,y+12,168);
     c.restore();
   }
 
@@ -153,17 +865,31 @@ const FestivalPrint=(()=>{
     return new Blob([...local,...central,new Uint8Array([80,75,5,6,0,0,0,0,...n,...n,...u32(size),...u32(offset),0,0])],{type:'application/zip'});
   }
   async function output(m,parts,kind){
-    const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    const cv=document.createElement('canvas');
     const encode=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Canvas limit')),'image/jpeg',.94));
-    const images=[],strip=kind==='long'?document.createElement('canvas'):null;
-    if(strip){strip.width=W;strip.height=H*parts.length;}
-    for(const [i,part] of parts.entries()){
-      paint(cv,m,part);
-      if(strip)strip.getContext('2d').drawImage(cv,0,i*H);
-      else if(kind==='single')return encode(cv);
-      else images.push(new Uint8Array(await (await encode(cv)).arrayBuffer()));
+    if(kind==='square'){
+      cv.width=W;cv.height=W;paintSquare(cv,m);return encode(cv);
     }
-    return strip?encode(strip):zip(images);
+    if(kind==='story'){
+      cv.width=W;cv.height=1920;paintStory(cv,m);return encode(cv);
+    }
+    if(kind==='long'){
+      const rawH=longHeight(m);
+      const scale=rawH>12000?12000/rawH:1;
+      cv.width=Math.round(W*scale);cv.height=Math.round(rawH*scale);
+      const ctx=cv.getContext('2d');
+      ctx.save();if(scale!==1)ctx.scale(scale,scale);
+      paintLong(cv,m);ctx.restore();
+      return encode(cv);
+    }
+    cv.width=W;cv.height=H;
+    const images=[];
+    for(const part of parts){
+      paint(cv,m,part);
+      if(kind==='single')return encode(cv);
+      images.push(new Uint8Array(await (await encode(cv)).arrayBuffer()));
+    }
+    return zip(images);
   }
-  return {pages,paint,output,zip};
+  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,output,zip,DECK_ITEMS,DECK_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();

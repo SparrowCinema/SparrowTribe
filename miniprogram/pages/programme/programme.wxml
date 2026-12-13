@@ -73,6 +73,11 @@
     </view>
   </view>
 </view>
+<view wx:if="{{studio}}" class="festival-bar">
+  <view class="fb-btn" bindtap="toMyPlan">{{L.t(i,'我的排片')}}</view>
+  <view class="fb-sep" />
+  <navigator class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a recap':'生成影展总结'}}</navigator>
+</view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 
 <canvas type="2d" id="share-canvas" class="share-canvas" />

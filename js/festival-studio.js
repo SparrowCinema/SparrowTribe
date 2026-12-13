@@ -1,5 +1,5 @@
 
-// Festival studio: the selection is independent of dated passport stamps.
+// Festival studio: the selection is independent of dated passport stamps unless user opts to sync.
 const FestivalStudio = (() => {
   const lang=(zh,en)=>LANG==='en'?en:zh;
   const key='sparrow-festival-journals-v1';
@@ -30,20 +30,41 @@ const FestivalStudio = (() => {
     }
     return {here,seen};
   }
+  function cleanPicks(raw){
+    const out={};
+    if(!raw||typeof raw!=='object')return out;
+    for(const [k,,,type] of FestivalPrint.PICK_FIELDS){
+      if(typeof raw[k]==='string'&&raw[k].trim())out[k]=raw[k].trim().slice(0,type==='text'?60:80);
+    }
+    return out;
+  }
   function clean(raw,films){
     const valid=new Set(films.map(f=>f.id));
     const ids=a=>[...new Set(Array.isArray(a)?a:[])].filter(id=>valid.has(id));
     const here=ids(raw.here), elsewhere=ids(raw.elsewhere).filter(id=>!here.includes(id));
+    const deckValid=new Set(FestivalPrint.DECK_DEFAULT);
+    const deckOrder=Array.isArray(raw.deckOrder)?[...new Set(raw.deckOrder.filter(k=>deckValid.has(k)))]:[];
+    const deckHidden=Array.isArray(raw.deckHidden)?[...new Set(raw.deckHidden.filter(k=>deckValid.has(k)))]:[];
     return {here,elsewhere,city:typeof raw.city==='string'?raw.city.slice(0,80):'',top:ids(raw.top).filter(id=>here.includes(id)).slice(0,10),
       caption:typeof raw.caption==='string'?raw.caption.slice(0,48):'',
-      style:['paper','poster','ticket'].includes(raw.style)?raw.style:'paper',
-      scope:raw.scope==='all'?'all':'here'};
+      style:['paper','poster','ticket','review'].includes(raw.style)?raw.style:'paper',
+      scope:raw.scope==='all'?'all':'here',
+      picks:cleanPicks(raw.picks),
+      deckOrder:deckOrder.length?deckOrder:FestivalPrint.DECK_DEFAULT.slice(),
+      deckHidden};
   }
   const button=(act,label,attr='')=>'<button type="button" data-fs="'+act+'" '+attr+'>'+label+'</button>';
   function entry(p){
     if(!festivals().includes(p))return '';
     return '<div class="fs-entry">'+button('open',lang('生成影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"')+
       '<a href="#festival-'+series(p)+'">'+lang('历届与重要日期','Editions & dates')+' ↗</a></div>';
+  }
+  function stickyBar(p){
+    if(!festivals().includes(p))return '';
+    return '<div class="fs-sticky-bar" role="region" aria-label="'+esc(lang('影展快捷操作','Festival actions'))+'">'+
+      button('plan',lang('我的排片','My plan'),'data-id="'+esc(p.id)+'"')+
+      '<span class="fs-sticky-sep" aria-hidden="true"></span>'+
+      button('open',lang('生成影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"')+'</div>';
   }
   function nav(){
     return '<div class="fs-entry"><a href="#festivals">'+lang('全球影展日历','Festival calendar')+' ↗</a><a href="#festival-map">'+lang('我的影展地图','My festival map')+' ↗</a>'+
@@ -65,6 +86,20 @@ const FestivalStudio = (() => {
     d.querySelector('.fs-content').innerHTML='<div class="fs-stack">'+festivals().sort((a,b)=>b.start.localeCompare(a.start)).map(p=>
       button('open',esc(p.name)+' · '+filmsFor(p).length,'data-id="'+p.id+'"')).join('')+'</div>';
   }
+  function syncToPassport(p,filmIds){
+    if(typeof watched!=='object'||typeof saveWatched!=='function')return 0;
+    const today=typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10);
+    const defDay=p.end&&p.end<today?p.end:(p.start&&p.start<=today?today:(p.start||today));
+    let added=0;
+    for(const id of filmIds){
+      const cur=watched[id];
+      if(cur&&!cur.del&&cur.d)continue;
+      watched[id]={d:defDay,r:0,k:'',t:Math.max(Date.now(),(cur?.t||0)+1)};
+      added++;
+    }
+    if(added)saveWatched();
+    return added;
+  }
   function open(p){
     const films=filmsFor(p);
     if(!films.length)return toast(lang('片单待公布','Programme pending'));
@@ -72,14 +107,28 @@ const FestivalStudio = (() => {
     const saved=journals()[p.id];
     const data=clean(saved||{here:[...previous.here],elsewhere:[...previous.seen]},films);
     const here=new Set(data.here), elsewhere=new Set(data.elsewhere);
-    let top=data.top, photos=[], page=0, timer, edit=false, disposed=false, busy=false;
+    let top=data.top, photos=[], page=0, format='3:4', timer, edit=false, disposed=false, busy=false;
     const cache=new Map(),qr=qrMatrix(homeURL()+'#prog-'+p.id);
     if(!here.size&&elsewhere.size)data.scope='all';
     const d=modal(p.name), $=s=>d.querySelector(s);
     d.classList.add('fs-studio');
-    const select=(k,options)=>'<select aria-label="'+esc(k)+'">'+options.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('')+'</select>';
-    const cities=[...new Set([...progShows(p.id).map(s=>VN[s.v]?.city),...(p.city||'').split(' · ')].filter(v=>v&&cityCenter(v)))];
+    const select=(k,options,extra='')=>'<select aria-label="'+esc(k)+'" '+extra+'>'+options.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('')+'</select>';
+    const shows=progShows(p.id);
+    const cities=[...new Set([...shows.map(s=>VN[s.v]?.city),...(p.city||'').split(' · ')].filter(v=>v&&cityCenter(v)))];
     const units=[...new Set(Object.values(p.sections||{}).flat().filter(v=>typeof v==='string'))];
+    const allDirs=[...new Set(films.flatMap(f=>String(f.dir||'').split(/[、,，\/]/).map(s=>s.trim()).filter(Boolean)))];
+    const filmOpts=(preferred)=>{
+      const pref=new Set(preferred||[]);
+      const ordered=[...films.filter(f=>pref.has(f.id)),...films.filter(f=>!pref.has(f.id))];
+      return [['',lang('跳过 / 不填','Skip')],...ordered.map(f=>[f.id,(p.filmTitles?.[f.id]||f.cn)+(f.year?' ('+f.year+')':'')])];
+    };
+    const pickRowsHTML=()=>FestivalPrint.PICK_FIELDS.map(([k,zh,en,type])=>{
+      const val=data.picks[k]||'';
+      if(type==='film')return '<label class="fs-pick-row"><span>'+esc(lang(zh,en))+'</span>'+select(zh,filmOpts(k==='missed'?films.filter(f=>!here.has(f.id)).map(f=>f.id):[...here]),'data-pick="'+k+'"')+'</label>';
+      if(type==='dir')return '<label class="fs-pick-row"><span>'+esc(lang(zh,en))+'</span><input list="fs-dirs-'+esc(p.id)+'" data-pick="'+k+'" maxlength="40" placeholder="'+esc(lang('可选，输入或选择导演','Optional director'))+'" value="'+esc(val)+'"></label>';
+      return '<label class="fs-pick-row"><span>'+esc(lang(zh,en))+'</span><input data-pick="'+k+'" maxlength="60" placeholder="'+esc(lang('写下最难忘的一刻（可选）','Optional moment'))+'" value="'+esc(val)+'"></label>';
+    }).join('')+'<datalist id="fs-dirs-'+esc(p.id)+'">'+allDirs.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>';
+
     $('.fs-content').innerHTML=`
       <section class="fs-left">
         <div class="fs-summary"></div>
@@ -92,41 +141,55 @@ const FestivalStudio = (() => {
           <div class="fs-list"></div>
         </div>
         <div class="fs-edit" hidden>
-          <p>${lang('封面风格','Cover')}</p>
-          <div class="fs-actions">${[['paper',lang('电影杂志','Magazine')],['poster',lang('电影海报','Poster')],['ticket',lang('复古票根','Ticket')]].map(([id,v])=>button(id,v)).join('')}</div>
+          <p>${lang('视觉模板','Theme')}</p>
+          <div class="fs-actions">${[['paper',lang('电影杂志','Magazine')],['poster',lang('电影海报','Poster')],['ticket',lang('复古票根','Ticket')],['review',lang('影迷数据','Data review')]].map(([id,v])=>button(id,v)).join('')}</div>
           <input class="fs-caption" maxlength="48" placeholder="${lang('写一句影展记忆（可选）','Caption (optional)')}" value="${esc(data.caption)}">
           <p>${lang('我的最爱 · 点选排序，最多 10 部，首位做封面','Rank up to 10 favourites. First is the cover.')}</p>
           <div class="fs-top"></div>
-          <details><summary>${lang('摄影手册 · 最多 9 张','Photo journal · up to 9')}</summary>
+          <details><summary>${lang('影展之最 · 自由填写（均可跳过）','Highlights & reflection (optional)')}</summary>
+          <div class="fs-picks-box">${pickRowsHTML()}</div></details>
+          <details><summary>${lang('我的影展瞬间 · 最多 9 张（可标场景）','Photo journal · up to 9 with tags')}</summary>
           <p>${lang('仅在本机处理，照片不随记录保存。','Photos are local and excluded from saved entries.')}</p>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><div class="fs-photos"></div></details>
+          <details><summary>${lang('组图页面与顺序 · 可删改排序','Pages & order (toggle / reorder)')}</summary>
+          <div class="fs-deck"></div></details>
           <label>${lang('标记亲自到访的城市（可选）','City visited (optional)')}
             ${select('Visited',[['',lang('不标记','No pin')],...cities.map(x=>[x,x])])}</label>
+          <label class="fs-check"><input type="checkbox" class="fs-sync-pp"><span>${lang('保存时同时记入「我的观影护照」（只补未盖章影片，不改已有评分和日期）','Also save to My Film Passport (adds unstamped films only)')}</span></label>
           <div class="fs-actions">${button('backup',lang('备份记录','Backup'))}${button('restore',lang('读取备份','Restore'))}</div>
           <input hidden class="fs-json" type="file" accept=".json">
-          <p>${lang('独立保留选片、排名和寄语，不改原有评分或日期。换设备前请备份。','Selection, ranking and caption stay on this device. Back up before switching devices.')}</p>
+          <p>${lang('默认仅用于本次生成与独立档案；勾选上方选项可同步写入观影护照。','Selection stays separate unless you opt in to sync with your passport.')}</p>
         </div>
         <div class="fs-next"></div>
       </section>
       <section class="fs-right">
         <div class="fs-actions">${button('here',lang('本届实看','At festival'))}${button('all',lang('片单进度','Coverage'))}</div>
+        <div class="fs-actions fs-formats">${[['3:4',lang('3:4 组图','3:4 Deck')],['1:1',lang('1:1 方图','1:1 Square')],['9:16',lang('9:16 竖图','9:16 Story')],['long',lang('完整长图','Long poster')]].map(([id,v])=>button('fmt-'+id,v)).join('')}</div>
         <div class="fs-preview"><canvas width="1080" height="1440"></canvas></div>
-        <div class="fs-actions">${button('prev','‹','aria-label="Previous"')}<span class="fs-counter"></span>${button('next','›','aria-label="Next"')}</div>
-        <div class="fs-actions">${button('single',lang('存本页','Save page'))}${button('long',lang('存长图','Long image'))}${button('zip',lang('小红书组图','All pages ZIP'),'class="fs-primary"')}</div>
+        <div class="fs-actions fs-pager">${button('prev','‹','aria-label="Previous"')}<span class="fs-counter"></span>${button('next','›','aria-label="Next"')}</div>
+        <div class="fs-actions">${button('single',lang('存本页','Save current'))}${button('long',lang('存完整长图','Long poster'))}${button('zip',lang('小红书组图','All pages ZIP'),'class="fs-primary"')}</div>
       </section><div class="fs-msg" role="status"></div>`;
     const msg=text=>{$('.fs-msg').textContent=text;};
-    const search=$('input[type=search]'),[filter,unit]=d.querySelectorAll('select');
+    const search=$('input[type=search]'),[filter,unit]=d.querySelectorAll('.fs-filters select');
     const city=$('select[aria-label=Visited]');
     city.value=data.city;
     city.onchange=()=>{data.city=city.value;};
+    for(const [k] of FestivalPrint.PICK_FIELDS){
+      const el=d.querySelector('[data-pick="'+k+'"]');
+      if(el)el.value=data.picks[k]||'';
+    }
     const selected=()=>data.scope==='all'?[...here,...elsewhere]:[...here];
-    const snapshot=()=>({...data,here:[...here],elsewhere:[...elsewhere],top:[...top]});
+    const snapshot=()=>({...data,here:[...here],elsewhere:[...elsewhere],top:[...top],picks:{...data.picks},deckOrder:[...data.deckOrder],deckHidden:[...data.deckHidden]});
     let undo=null, matches=[];
     function remember(){undo=snapshot();$('[data-fs=undo]').disabled=false;}
     function apply(v){
       Object.assign(data,v);top=v.top.slice();here.clear();elsewhere.clear();
       v.here.forEach(id=>here.add(id));v.elsewhere.forEach(id=>elsewhere.add(id));
       $('.fs-caption').value=v.caption;city.value=v.city;
+      for(const [k] of FestivalPrint.PICK_FIELDS){
+        const el=d.querySelector('[data-pick="'+k+'"]');
+        if(el)el.value=data.picks[k]||'';
+      }
     }
     function rows(){
       const q=search.value.trim().toLowerCase(),mode=filter.value;
@@ -149,10 +212,22 @@ const FestivalStudio = (() => {
           (ranked?button('up','↑','aria-label="Up" '+(i?'':'disabled'))+button('down','↓','aria-label="Down" '+(i+1<top.length?'':'disabled')):'')+'</div>';
       }).join('')||lang('暂无本届观看记录','No festival picks');
     }
+    function deckList(){
+      const labelMap=new Map(FestivalPrint.DECK_ITEMS.map(([k,zh,en])=>[k,lang(zh,en)]));
+      const hid=new Set(data.deckHidden);
+      $('.fs-deck').innerHTML=data.deckOrder.map((k,i)=>
+        '<div class="fs-row" data-deck="'+k+'">'+
+        button('deck-toggle',(hid.has(k)?'○ ':'✓ ')+esc(labelMap.get(k)||k),'aria-pressed="'+(!hid.has(k))+'"')+
+        button('deck-up','↑','aria-label="Up" '+(i?'':'disabled'))+
+        button('deck-down','↓','aria-label="Down" '+(i+1<data.deckOrder.length?'':'disabled'))+'</div>'
+      ).join('');
+    }
+    const plannedIds=[...new Set(shows.filter(s=>typeof picked!=='undefined'&&picked.has(keyOf(s))).map(s=>s.id))];
     const model=()=>{
       const ids=selected(),order=[...top,...ids.filter(id=>!top.includes(id))];
-      return {p,qr,films:order.map(id=>byID.get(id)),top:top.map(id=>byID.get(id)),photos,caption:data.caption,style:data.style,
-        total:films.length,count:here.size,coverage:here.size+elsewhere.size,all:data.scope==='all',en:LANG==='en',cache};
+      return {p,qr,films:order.map(id=>byID.get(id)),allFilms:films,top:top.map(id=>byID.get(id)),photos,caption:data.caption,style:data.style,
+        total:films.length,count:here.size,coverage:here.size+elsewhere.size,all:data.scope==='all',en:LANG==='en',cache,
+        watched:typeof watched==='object'?watched:{},shows,planned:plannedIds,picks:data.picks,deckOrder:data.deckOrder,deckHidden:data.deckHidden};
     };
     function picture(src,id){
       if(!src||cache.has(id))return;
@@ -168,15 +243,41 @@ const FestivalStudio = (() => {
       clearTimeout(timer);
       timer=setTimeout(()=>{
         const m=model(), pages=FestivalPrint.pages(m);
-        page=Math.max(0,Math.min(page,pages.length-1));
-        const part=pages[page];
-        if(part)for(const f of part.films||[])picture(myPoster(f.id),f.id);
         const canvas=$('canvas');
-        FestivalPrint.paint(canvas,m,part);
-        $('.fs-counter').textContent=(pages.length?page+1:0)+' / '+pages.length;
-        $('[data-fs=prev]').disabled=!page;
-        $('[data-fs=next]').disabled=page>=pages.length-1;
-        for(const name of ['single','long','zip'])$('[data-fs='+name+']').disabled=!pages.length;
+        const hasFilms=m.films.length>0;
+        $('.fs-pager').hidden=format!=='3:4';
+        if(!hasFilms){
+          canvas.width=1080;canvas.height=1440;
+          FestivalPrint.paint(canvas,m,null);
+          $('.fs-counter').textContent='0 / 0';
+          for(const name of ['single','long','zip'])$('[data-fs='+name+']').disabled=true;
+          return;
+        }
+        if(format==='3:4'){
+          page=Math.max(0,Math.min(page,pages.length-1));
+          const part=pages[page];
+          if(part)for(const f of part.films||[])picture(myPoster(f.id),f.id);
+          canvas.width=1080;canvas.height=1440;
+          FestivalPrint.paint(canvas,m,part);
+          $('.fs-counter').textContent=(page+1)+' / '+pages.length;
+          $('[data-fs=prev]').disabled=!page;
+          $('[data-fs=next]').disabled=page>=pages.length-1;
+        }else if(format==='1:1'){
+          for(const f of m.films.slice(0,5))picture(myPoster(f.id),f.id);
+          canvas.width=1080;canvas.height=1080;
+          FestivalPrint.paintSquare(canvas,m);
+        }else if(format==='9:16'){
+          for(const f of m.films.slice(0,6))picture(myPoster(f.id),f.id);
+          canvas.width=1080;canvas.height=1920;
+          FestivalPrint.paintStory(canvas,m);
+        }else{
+          for(const f of m.films.slice(0,40))picture(myPoster(f.id),f.id);
+          const rawH=FestivalPrint.longHeight(m),scale=Math.min(0.6,6000/rawH);
+          canvas.width=Math.round(1080*scale);canvas.height=Math.round(rawH*scale);
+          const ctx=canvas.getContext('2d');ctx.save();ctx.scale(scale,scale);
+          FestivalPrint.paintLong(canvas,m);ctx.restore();
+        }
+        for(const name of ['single','long','zip'])$('[data-fs='+name+']').disabled=!hasFilms;
       },40);
     }
     function update(){
@@ -186,8 +287,10 @@ const FestivalStudio = (() => {
       d.classList.toggle('fs-editing',edit);
       $('.fs-next').innerHTML=edit?button('back',lang('← 调整片单','← Edit films'))+button('save',lang('保存影展档案','Save journal'),'class="fs-primary"'):
         button('edit',lang('预览与编辑','Preview & edit')+' →','class="fs-primary" '+(here.size+elsewhere.size?'':'disabled'));
-      for(const name of ['paper','ticket','poster','here','all'])$('[data-fs='+name+']').setAttribute('aria-pressed',String(name===data.style||name===data.scope));
-      if(edit)ranks();else rows();
+      for(const name of ['paper','ticket','poster','review','here','all'])$('[data-fs='+name+']').setAttribute('aria-pressed',String(name===data.style||name===data.scope));
+      for(const fmt of ['3:4','1:1','9:16','long'])$('[data-fs="fmt-'+fmt+'"]').setAttribute('aria-pressed',String(fmt===format));
+      $('[data-fs=single]').textContent=format==='1:1'?lang('存 1:1 方图','Save 1:1'):format==='9:16'?lang('存 9:16 竖图','Save 9:16'):lang('存本页','Save page');
+      if(edit){ranks();deckList();}else rows();
       if(!edit&&!here.size&&elsewhere.size&&data.scope==='here'){
         data.scope='all';$('[data-fs=all]').setAttribute('aria-pressed','true');$('[data-fs=here]').setAttribute('aria-pressed','false');
       }
@@ -195,35 +298,53 @@ const FestivalStudio = (() => {
     }
     async function exportImages(kind){
       const m=model(),pages=FestivalPrint.pages(m);
-      if(!pages.length||busy)return;
-      const current=Math.min(page,pages.length-1);
-      const parts=kind==='single'?[pages[current]]:pages;
-      if(kind==='long'&&parts.length>9){msg(lang('超过九页，请用组图导出，避免手机截断。','Use ZIP for over nine pages.'));return;}
+      if(!m.films.length||busy)return;
+      const actualKind=kind==='single'?(format==='1:1'?'square':format==='9:16'?'story':format==='long'?'long':'single'):kind;
+      const current=Math.min(page,Math.max(0,pages.length-1));
+      const parts=actualKind==='single'?[pages[current]]:pages;
       busy=true;clearTimeout(timer);
       const content=$('.fs-content');content.inert=true;
       try{
         msg(lang('正在整理图片…','Preparing images…'));
-        const wanted=new Map(parts.flatMap(s=>s.films||[]).map(f=>[f.id,f]));
+        const filmPool=actualKind==='long'||actualKind==='zip'?m.films:actualKind==='square'||actualKind==='story'?m.films.slice(0,6):(parts[0]?.films||[]);
+        const pickFilms=FestivalPrint.PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>byID.get(data.picks[k])).filter(Boolean);
+        const wanted=new Map([...filmPool,...pickFilms].map(f=>[f.id,f]));
         for(const f of wanted.values())picture(myPoster(f.id),f.id);
         for(let i=0;i<60&&!disposed&&[...wanted.keys()].some(id=>cache.get(id)===null);i++)await new Promise(r=>setTimeout(r,100));
         if(disposed)return;
         const missing=[...wanted.keys()].filter(id=>!cache.get(id)).length;
         if(missing&&!confirm(lang(missing+' 张海报暂时不可用，使用片名替代并继续？',missing+' unavailable posters. Use title cards?')))return;
         m.cache=new Map(cache);
-        const result=await FestivalPrint.output(m,parts,kind);
+        const result=await FestivalPrint.output(m,parts,actualKind);
         if(disposed)return;
-        const file=p.id+'-'+(m.all?'collection':'festival')+'-'+(kind==='single'?current+1:kind);
-        downloadBlob(result,file+(kind==='zip'?'.zip':'.jpg'));
-        msg(lang('已生成。想下次继续编辑？可以保存到本机影展档案。','Ready. Save locally to edit later.'));
+        const suffix=actualKind==='single'?String(current+1):actualKind;
+        const file=p.id+'-'+(m.all?'collection':'festival')+'-'+suffix;
+        downloadBlob(result,file+(actualKind==='zip'?'.zip':'.jpg'));
+        msg(lang('已生成。想留作个人档案？可点「保存影展档案」并选择同步观影护照。','Ready. Save locally or sync to your passport below.'));
       }catch(e){msg(lang('导出失败，请换用单页或减少照片。','Export failed. Try a single page.'));}
       finally{busy=false;content.inert=false;preview();}
     }
     function photoStrip(){
-      $('.fs-photos').innerHTML=photos.map((f,i)=>'<div data-i="'+i+'"><img src="'+f.src+'" alt="">'+button('remove',lang('移除','Remove'))+'</div>').join('');
+      const tagOpts=[['',lang('无场景标签','No tag')],...FestivalPrint.PHOTO_TAGS.map(([zh,en])=>[lang(zh,en),lang(zh,en)])];
+      $('.fs-photos').innerHTML=photos.map((item,i)=>
+        '<div class="fs-photo-item" data-i="'+i+'"><img src="'+item.img.src+'" alt="">'+
+        '<select data-photo-tag="'+i+'" aria-label="Tag">'+tagOpts.map(([v,l])=>'<option value="'+esc(v)+'"'+(item.tag===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'+
+        button('remove',lang('移除','Remove'))+'</div>'
+      ).join('');
       preview();
     }
     search.oninput=filter.onchange=unit.onchange=()=>{rows();$('.fs-list').scrollTop=0;};
-    $('.fs-caption').oninput=e=>{data.caption=e.target.value;page=0;preview();};
+    $('.fs-caption').oninput=e=>{data.caption=e.target.value;preview();};
+    d.addEventListener('change',e=>{
+      const pk=e.target.closest('[data-pick]');
+      if(pk){data.picks[pk.dataset.pick]=pk.value.trim();preview();return;}
+      const pt=e.target.closest('[data-photo-tag]');
+      if(pt){const idx=+pt.dataset.photoTag;if(photos[idx]){photos[idx].tag=pt.value;preview();}}
+    });
+    d.addEventListener('input',e=>{
+      const pk=e.target.closest('input[data-pick]');
+      if(pk){data.picks[pk.dataset.pick]=pk.value;preview();}
+    });
     $('.fs-json').onchange=async e=>{
       const file=e.target.files[0];e.target.value='';if(!file)return;
       try{
@@ -246,30 +367,49 @@ const FestivalStudio = (() => {
           cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
           const small=await loadImg(cv.toDataURL('image/jpeg',.9));
           if(!small)throw Error();
-          if(!disposed&&photos.length<9)photos.push(small);
+          if(!disposed&&photos.length<9)photos.push({img:small,tag:''});
         }catch{msg(lang('有图片读取失败，请尝试 JPG 或 PNG','Try JPEG or PNG.'));}
         finally{URL.revokeObjectURL(url);}
       }
-      if(!disposed){page=FestivalPrint.pages(model()).length-1;photoStrip();}
+      if(!disposed){page=Math.max(0,FestivalPrint.pages(model()).findIndex(x=>x.type==='photos'));photoStrip();}
     };
     d.addEventListener('click',e=>{
       const b=e.target.closest('[data-fs]');if(!b||busy)return;
-      const a=b.dataset.fs,id=b.closest('[data-id]')?.dataset.id;
+      const a=b.dataset.fs,id=b.closest('[data-id]')?.dataset.id,dk=b.closest('[data-deck]')?.dataset.deck;
       msg('');
       if(['single','long','zip'].includes(a))return exportImages(a);
       if(a==='save'){
         if(!here.size&&!elsewhere.size)return msg(lang('请先选片','Select a film first'));
-        try{const all=read();all[p.id]=snapshot();localStorage.setItem(key,JSON.stringify(all));if(activeRoute==='festival-map')calendar(activeRoute);msg(lang('已保存在本机 · 专题 → 我的影展地图可重开','Saved locally. Reopen from your map.'));}
-        catch{msg(lang('本机保存失败，请下载备份','Unable to save. Download a backup.'));}
+        try{
+          const all=read();all[p.id]=snapshot();localStorage.setItem(key,JSON.stringify(all));
+          let ppNote='';
+          if($('.fs-sync-pp')?.checked){
+            const added=syncToPassport(p,selected());
+            ppNote=added?lang(' · 已补记 '+added+' 部到观影护照',' · Added '+added+' to passport'):lang(' · 观影护照均已有记录',' · Already in passport');
+          }
+          if(activeRoute==='festival-map')calendar(activeRoute);
+          msg(lang('已保存影展档案','Saved locally')+ppNote);
+        }catch{msg(lang('本机保存失败，请下载备份','Unable to save. Download a backup.'));}
         return;
       }
       if(a==='backup')return downloadBlob(new Blob([JSON.stringify({edition:p.id,...snapshot()})],{type:'application/json'}),p.id+'-journal.json');
       if(a==='restore')return $('.fs-json').click();
       if(a==='remove'){photos.splice(+b.parentElement.dataset.i,1);return photoStrip();}
       if(a==='prev'||a==='next'){page+=a==='prev'?-1:1;return preview();}
+      if(a.startsWith('fmt-')){format=a.slice(4);update();return;}
+      if(a==='deck-toggle'&&dk){
+        const i=data.deckHidden.indexOf(dk);
+        if(i>=0)data.deckHidden.splice(i,1);else data.deckHidden.push(dk);
+        page=0;update();return;
+      }
+      if((a==='deck-up'||a==='deck-down')&&dk){
+        const i=data.deckOrder.indexOf(dk),j=i+(a==='deck-up'?-1:1);
+        if(i>=0&&j>=0&&j<data.deckOrder.length)[data.deckOrder[i],data.deckOrder[j]]=[data.deckOrder[j],data.deckOrder[i]];
+        page=0;update();return;
+      }
       if(a==='edit'||a==='back'){edit=a==='edit';if(!here.size&&elsewhere.size)data.scope='all';}
       else if(a==='here'||a==='all')data.scope=a;
-      else if(['paper','ticket','poster'].includes(a))data.style=a;
+      else if(['paper','ticket','poster','review'].includes(a))data.style=a;
       else if(a==='undo'&&undo){apply(undo);undo=null;b.disabled=true;}
       else if(a==='film'||a==='else'){
         remember();
@@ -379,6 +519,7 @@ const FestivalStudio = (() => {
     const b=e.target.closest('[data-fs]');if(!b)return;
     if(b.dataset.fs==='choose')choose();
     if(b.dataset.fs==='open'&&PG[b.dataset.id]){b.closest('dialog')?.close();open(PG[b.dataset.id]);}
+    if(b.dataset.fs==='plan'&&PG[b.dataset.id]){if(typeof planFilt!=='undefined')planFilt=b.dataset.id;if(typeof go==='function')go('plan');}
   });
-  return {entry,nav,calendar,choose,filmsFor,clean,prior,milestones,loadDates};
+  return {entry,stickyBar,nav,calendar,choose,filmsFor,clean,prior,milestones,loadDates,syncToPassport};
 })();

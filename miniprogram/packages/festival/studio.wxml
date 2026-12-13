@@ -9,7 +9,7 @@
     <view class="pill grow {{mode==='edit'?'on':''}}" data-value="edit" bindtap="switchMode">{{en?'3 Design':'3 编辑导出'}}</view>
   </view>
   <block wx:if="{{mode==='pick'}}">
-    <view class="sub">{{en?'Only matching stamps count automatically. Edits leave your passport intact.':'仅匹配到本届场次和日期的记录会自动计入实看。可自行调整，不改变护照。'}}</view>
+    <view class="sub">{{en?'Only matching stamps count automatically. Edits leave your passport intact.':'仅匹配到本届场次和日期的记录会自动计入实看。可自行调整，默认不改护照。'}}</view>
     <input class="field" placeholder="{{en?'Title, director or section':'搜索片名、导演或单元'}}" value="{{query}}" bindinput="search"/>
     <view class="row">
       <text class="pill {{filter==='all'?'on':''}}" data-value="all" bindtap="filter">{{en?'All':'全部'}} {{total}}</text>
@@ -50,17 +50,22 @@
       <text class="pill grow {{scope==='here'?'on':''}}" data-field="scope" data-value="here" bindtap="option">{{en?'Festival only':'本届实看'}}</text>
       <text class="pill grow {{scope==='all'?'on':''}}" data-field="scope" data-value="all" bindtap="option">{{en?'Coverage':'片单进度'}}</text>
     </view>
+    <view class="row">
+      <view class="pill grow {{format==='3:4'?'on':''}}" data-value="3:4" bindtap="setFormat">3:4</view>
+      <view class="pill grow {{format==='1:1'?'on':''}}" data-value="1:1" bindtap="setFormat">1:1</view>
+      <view class="pill grow {{format==='9:16'?'on':''}}" data-value="9:16" bindtap="setFormat">9:16</view>
+      <view class="pill grow {{format==='long'?'on':''}}" data-value="long" bindtap="setFormat">{{en?'Long':'完整长图'}}</view>
+    </view>
     <view class="sub" wx:if="{{!count}}">{{en?'Choose films or switch scope':'请先选片，或切换到包含别处看过的片单进度'}}</view>
-
   </view>
 </view>
 <view wx:else class="wrap sub">{{en?'Programme unavailable or loading':'正在读取片单，如尚未公布请稍后再试'}}</view>
-<view class="{{mode==='edit' && count?'stage':'away'}}">
-  <canvas type="2d" id="preview" class="preview"/>
+<view class="{{mode==='edit' && count?(format==='1:1'?'stage stage-sq':format==='9:16'?'stage stage-story':format==='long'?'stage stage-long':'stage'):'away'}}">
+  <canvas type="2d" id="preview" class="{{format==='1:1'?'preview preview-sq':format==='9:16'?'preview preview-story':format==='long'?'preview preview-long':'preview'}}"/>
 </view>
 <canvas type="2d" id="output" class="away"/>
 <view class="wrap lower" wx:if="{{mode==='edit'}}">
-  <view wx:if="{{count}}" class="row">
+  <view wx:if="{{count && format==='3:4'}}" class="row">
     <view class="pill" data-dir="-1" bindtap="turn">‹</view>
     <view class="grow center" data-value="single" bindtap="output">{{pos+1}} / {{count}}　{{en?'Preview':'查看大图'}}</view>
     <view class="pill" data-dir="1" bindtap="turn">›</view>
@@ -70,18 +75,48 @@
     <view class="pill grow {{styleId==='paper'?'on':''}}" data-field="style" data-value="paper" bindtap="option">{{en?'Magazine':'电影杂志'}}</view>
     <view class="pill grow {{styleId==='poster'?'on':''}}" data-field="style" data-value="poster" bindtap="option">{{en?'Poster':'电影海报'}}</view>
     <view class="pill grow {{styleId==='ticket'?'on':''}}" data-field="style" data-value="ticket" bindtap="option">{{en?'Ticket':'复古票根'}}</view>
+    <view class="pill grow {{styleId==='review'?'on':''}}" data-field="style" data-value="review" bindtap="option">{{en?'Data':'影迷数据'}}</view>
   </view>
   <input class="field" maxlength="48" bindinput="caption" value="{{caption}}" placeholder="{{en?'A line for your cover':'给这届影展留一句话（48字）'}}"/>
+
+  <view class="pill" data-panel="picksOpen" bindtap="togglePanel">{{en?'Highlights & reflection (optional)':'影展之最 · 自由填写（均可跳过）'}} {{picksOpen?'⌄':'›'}}</view>
+  <view wx:if="{{picksOpen}}" class="card">
+    <input class="field" maxlength="40" data-field="favDir" bindinput="pickText" value="{{picks.favDir}}" placeholder="{{en?'Favourite director':'最爱导演（可选）'}}"/>
+    <picker range="{{filmNames}}" data-field="surprise" bindchange="pickFilm"><view class="field">{{en?'Biggest surprise':'最大惊喜'}}：{{pickLabels.surprise||(en?'Skip':'跳过')}} ›</view></picker>
+    <picker range="{{filmNames}}" data-field="recommend" bindchange="pickFilm"><view class="field">{{en?'Top recommendation':'最想推荐给朋友'}}：{{pickLabels.recommend||(en?'Skip':'跳过')}} ›</view></picker>
+    <picker range="{{filmNames}}" data-field="disappoint" bindchange="pickFilm"><view class="field">{{en?'Biggest letdown':'最失望的一部'}}：{{pickLabels.disappoint||(en?'Skip':'跳过')}} ›</view></picker>
+    <picker range="{{filmNames}}" data-field="missed" bindchange="pickFilm"><view class="field">{{en?'Most missed':'最遗憾错过'}}：{{pickLabels.missed||(en?'Skip':'跳过')}} ›</view></picker>
+    <input class="field" maxlength="60" data-field="moment" bindinput="pickText" value="{{picks.moment}}" placeholder="{{en?'Unforgettable moment':'最难忘的一个瞬间（可选）'}}"/>
+  </view>
+
+  <view class="pill" data-panel="deckOpen" bindtap="togglePanel">{{en?'Pages & order':'组图页面与顺序（可删改排序）'}} {{deckOpen?'⌄':'›'}}</view>
+  <view wx:if="{{deckOpen}}" class="card">
+    <view wx:for="{{deckRows}}" wx:key="id" class="row film">
+      <view class="pill grow {{item.on?'on':''}}" data-id="{{item.id}}" bindtap="deckToggle">{{item.on?'✓ ':'○ '}}{{item.label}}</view>
+      <view class="pill" wx:if="{{!item.first}}" data-id="{{item.id}}" data-dir="-1" bindtap="deckMove">↑</view>
+      <view class="pill" wx:if="{{!item.last}}" data-id="{{item.id}}" data-dir="1" bindtap="deckMove">↓</view>
+    </view>
+  </view>
+
   <picker range="{{cities}}" bindchange="city"><view class="field">{{en?'Visited city':'到访城市'}}　{{city||(en?'Optional':'可选，点此标记到地图')}} ›</view></picker>
   <view class="row photos">
-    <view wx:for="{{photos}}" data-i="{{index}}" bindtap="remove"><image src="{{item}}" mode="aspectFill" class="photo"/><text>×</text></view>
-    <view class="pill" wx:if="{{photos.length<9}}" bindtap="photos">＋ {{en?'Photo journal':'摄影手册'}} {{photos.length}}/9</view>
+    <view wx:for="{{photos}}" wx:key="src" class="photo-card">
+      <image src="{{item.src}}" mode="aspectFill" class="photo"/>
+      <text class="photo-x" data-i="{{index}}" bindtap="remove">×</text>
+      <picker range="{{photoTags}}" data-i="{{index}}" bindchange="tagPhoto"><view class="photo-tag">{{item.tag||(en?'Tag':'标场景')}}</view></picker>
+    </view>
+    <view class="pill" wx:if="{{photos.length<9}}" bindtap="photos">＋ {{en?'Photo journal':'影展瞬间'}} {{photos.length}}/9</view>
   </view>
-  <view class="sub">{{en?'Photos stay on this page only. Export before leaving.':'照片仅参与本次排版，点照片可移除。离开前请导出。'}}</view>
+  <view class="sub">{{en?'Photos stay on this page only. Export before leaving.':'照片仅参与本次排版，可点下方标场景。离开前请导出。'}}</view>
   <view class="row" wx:if="{{count}}">
-    <view class="pill grow on" bindtap="output" data-value="long">{{en?'Long image':'保存长图'}}</view>
-    <view class="pill grow on" bindtap="output" data-value="album">{{en?'Save pages':'保存组图'}} · {{count}}</view>
+    <view class="pill grow on" bindtap="output" data-value="long">{{en?'Long poster':'保存完整长图'}}</view>
+    <view class="pill grow on" bindtap="output" data-value="album">{{en?'Save 3:4 pages':'保存 3:4 组图'}} · {{count}}</view>
   </view>
+  <view class="row" wx:if="{{count}}">
+    <view class="pill grow" bindtap="output" data-value="square">{{en?'Save 1:1':'存 1:1 方图'}}</view>
+    <view class="pill grow" bindtap="output" data-value="story">{{en?'Save 9:16':'存 9:16 竖图'}}</view>
+  </view>
+  <view class="pill {{syncPassport?'on':''}}" bindtap="toggleSync">{{syncPassport?'✓ ':'○ '}}{{en?'Also save unstamped films to passport':'保存时同时记入观影护照（不改已有评分和日期）'}}</view>
   <view class="pill" bindtap="save">{{saved?(en?'Saved locally':'已存本机档案'):(en?'Save local journal':'保存到本机影展档案')}}</view>
   <view class="row small">
     <text data-action="backup" bindtap="cloud">{{en?'Cloud backup':'微信云备份'}}</text>

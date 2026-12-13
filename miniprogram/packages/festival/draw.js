@@ -25,58 +25,89 @@ function startCode(page){
   page.code=Promise.race([SM.pageCode('pages/programme/programme',page.p.id.slice(0,32)),
     new Promise(resolve=>setTimeout(()=>resolve(null),8000))]).then(src=>src||'/images/brand/miniprogram-code.jpg');
 }
-async function paint(page,node,m,part,row,count,preview){
-  const cache=new Map();
-  const failures=[];
+async function loadCode(page,load,preview){
+  if(!page.code)startCode(page);
+  if(preview){
+    if(!page.waiting){
+      page.waiting=true;
+      page.code.then(path=>{page.path=path;if(!page.dead)page.preview();});
+    }
+    return page.path?load(page.path):null;
+  }
+  return load(await page.code);
+}
+async function paint(page,node,m,part,preview,format){
+  const fmt=format||'3:4';
+  const cache=new Map(),failures=[];
   async function load(src){
     if(!preview)return image(node,src);
     if(!page.cache.has(src)){
-      if(page.cache.size>=24)page.cache.delete(page.cache.keys().next().value);
+      if(page.cache.size>=32)page.cache.delete(page.cache.keys().next().value);
       page.cache.set(src,image(node,src));
     }
     return page.cache.get(src);
   }
-  let code=null;
-  if(part.type==='cover'){
-    if(!page.code)startCode(page);
-    if(preview){
-      if(!page.waiting){
-        page.waiting=true;
-        page.code.then(path=>{page.path=path;if(!page.dead)page.preview();});
-      }
-      if(page.path)code=await load(page.path);
-    }else code=await load(await page.code);
-  }
-  const photos=await Promise.all((part.photos||[]).map(load));
-  if(photos.some(im=>!im))throw Error('photo');
-  await Promise.all((part.films||[]).map(async f=>{
+  const needCode=fmt!=='3:4'||part?.type==='cover'||part?.type==='closing';
+  const code=needCode?await loadCode(page,load,preview):null;
+  const rawPhotos=fmt==='long'?(m.photos||[]):((part&&part.photos)||[]);
+  const photos=await Promise.all(rawPhotos.map(async item=>{
+    const src=typeof item==='string'?item:item.src;
+    const tag=typeof item==='string'?'':(item.tag||'');
+    const img=await load(src);
+    return img?{img,tag}:null;
+  }));
+  if(photos.some(x=>!x))throw Error('photo');
+  const pickPool=Print.PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>(m.allFilms||m.films||[]).find(f=>f.id===m.picks?.[k])).filter(Boolean);
+  const filmList=fmt==='long'?[...(m.films||[]),...pickPool]:fmt==='1:1'||fmt==='9:16'?(m.films||[]).slice(0,6):((part&&part.films)||[]);
+  const unique=new Map(filmList.map(f=>[f.id,f]));
+  await Promise.all([...unique.values()].map(async f=>{
     const im=await load(U.thumb(f))||await load(U.poster(f));
     if(im)cache.set(f.id,im);else failures.push(f.id);
   }));
   if(page.dead||preview&&m.seq!==page.seq)return [];
-  if(!row){
-    node.width=preview?540:count===1?1080:Math.min(1080,Math.floor(8100/count/4)*3);
-    node.height=node.width*4/3*count;
+  let cw=1080,ch=1440,scale=1;
+  if(fmt==='1:1'){
+    cw=preview?540:1080;ch=cw;scale=cw/1080;
+  }else if(fmt==='9:16'){
+    cw=preview?405:1080;ch=Math.round(cw*16/9);scale=cw/1080;
+  }else if(fmt==='long'){
+    const rawH=Print.longHeight(m);
+    const maxH=preview?2400:7800;
+    scale=Math.min(preview?0.45:1,maxH/rawH);
+    cw=Math.round(1080*scale);ch=Math.round(rawH*scale);
+  }else{
+    cw=preview?540:1080;ch=Math.round(cw*4/3);scale=cw/1080;
   }
+  node.width=cw;node.height=ch;
   const c=node.getContext('2d');
   c.save();
   try{
-    c.scale(node.width/1080,node.width/1080);c.translate(0,row*1440);
-    c.beginPath();c.rect(0,0,1080,1440);c.clip();
-    Print.paint(node,{...m,cache,code},{...part,photos});
+    c.scale(scale,scale);
+    const fullM={...m,cache,code,photos};
+    if(fmt==='1:1')Print.paintSquare(node,fullM);
+    else if(fmt==='9:16')Print.paintStory(node,fullM);
+    else if(fmt==='long')Print.paintLong(node,fullM);
+    else Print.paint(node,fullM,{...part,photos});
   }finally{c.restore();}
   return failures;
 }
 async function files(page,mode){
   const node=await canvas(page,'#output');
-  const m=page.model(),parts=Print.pages(m),long=mode==='long',urls=[],missing=new Set();
-  const list=mode==='single'?[parts[page.data.pos]]:parts;
+  const m=page.model(),parts=Print.pages(m),urls=[],missing=new Set();
   try{
+    if(mode==='long'||mode==='square'||mode==='story'){
+      const fmt=mode==='square'?'1:1':mode==='story'?'9:16':'long';
+      const absent=await paint(page,node,m,null,false,fmt);
+      absent.forEach(id=>missing.add(id));
+      urls.push(await temp(node));
+      return {urls,missing:missing.size};
+    }
+    const list=mode==='single'?[parts[Math.max(0,Math.min(page.data.pos,parts.length-1))]]:parts;
     for(let i=0;i<list.length;i++){
       if(page.dead)throw Error('closed');
-      const absent=await paint(page,node,m,list[i],long?i:0,long?list.length:1,false);
+      const absent=await paint(page,node,m,list[i],false,'3:4');
       absent.forEach(id=>missing.add(id));
-      if(!long||i===list.length-1)urls.push(await temp(node));
+      urls.push(await temp(node));
     }
     return {urls,missing:missing.size};
   }finally{node.width=1;node.height=1;}
