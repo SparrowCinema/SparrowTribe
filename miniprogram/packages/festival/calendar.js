@@ -173,8 +173,8 @@ Page({
       fpMap:{lat:c.lat,lng:c.lng,scale:6,
         markers:route.map((p,i)=>({id:i+1,latitude:p.lat,longitude:p.lon,width:22,height:30,
           callout:{content:p.city,display:'ALWAYS',padding:5,borderRadius:6,fontSize:11,
-            bgColor:p.current?'#a0392d':'#ffffff',color:p.current?'#fffaf0':'#2b2117'}})),
-        polyline:pts.length>1?[{points:pts,color:'#a0392dcc',width:3,dottedLine:true}]:[]},
+            bgColor:p.current?'#8e2a22':'#ffffff',color:p.current?'#fffaf0':'#2b2117'}})),
+        polyline:pts.length>1?[{points:pts,color:'#8e2a22cc',width:3,dottedLine:true}]:[]},
       fpFar:far.map(x=>x.city+' '+mdSlash(x.date)).join('　·　')},()=>{
       // 多个城市时把所有点放进画框，四周留出城市名气泡的位置
       if(pts.length>1)wx.createMapContext('fp-map',this).includePoints({points:pts,padding:[46,56,18,56]});
