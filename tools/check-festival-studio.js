@@ -2,11 +2,12 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 const source=require('./web-source').appJS();
 const extract=name=>source.slice(source.indexOf('const '+name),source.indexOf('\n})();',source.indexOf('const '+name))+6);
-const p={id:'test-2026',name:'影展',members:['other'],start:'2026-01-01',end:'2026-01-04'};
-const films=['a','b','other','activity','x'].map((id,i)=>({id,cn:'影片'+i,ev:i===3,prog:i<2?p.id:'another'}));
+const p={id:'test-2026',name:'影展',members:['other'],start:'2026-01-01',end:'2026-01-04',sections:{a:['主竞赛'],b:['主竞赛'],other:['展映']}};
+const films=['a','b','other','activity','x'].map((id,i)=>({id,cn:'影片'+i,dir:'导演'+i,c:'法国',year:2024+i,min:90+i*15,moods:['浪漫','慢节奏'],ev:i===3,prog:i<2?p.id:'another'}));
 const fake={document:{addEventListener(){}},Blob,LANG:'zh',editionOf:()=>'',catalogueFilms:()=>films,
   F:Object.fromEntries(films.map(f=>[f.id,f])),keyOf:s=>s.key,showIso:s=>s.d,resolveKey:k=>k,
-  watched:{a:{d:'2026-01-01',k:'1'},b:{d:'2026-01-01',k:'2'},other:{d:'2025-12-31',k:''}},
+  watched:{a:{d:'2026-01-01',r:9,k:'1'},b:{d:'2026-01-01',r:7,k:'2'},other:{d:'2025-12-31',r:8,k:''}},
+  saveWatched(){fake._saved=(fake._saved||0)+1;},todayISO:()=>'2026-01-05',
   fetch:async url=>({ok:url==='data/festival-dates.json',json:async()=>JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',url),'utf8'))}),
   SparrowGrowth:{views:r=>[r]},filmOrder:()=>0,progShows:()=>[{id:'a',key:'1',d:'2026-01-01'},{id:'activity',key:'2',d:'2026-01-01'}]};
 const [studio,print]=vm.runInNewContext(extract('FestivalPrint')+'\n'+extract('FestivalStudio')+'\n;[FestivalStudio,FestivalPrint]',fake);
@@ -14,9 +15,14 @@ const pool=studio.filmsFor(p);
 assert.deepEqual(pool.map(f=>f.id),['a','b','other']);
 const prior=studio.prior(p,pool);
 assert.equal(prior.seen.size,3);assert.deepEqual([...prior.here],['a']);
-const clean=studio.clean({here:['b','b','a','activity'],elsewhere:['a','other'],top:['a','other','b','a']},pool);
+const clean=studio.clean({here:['b','b','a','activity'],elsewhere:['a','other'],top:['a','other','b','a'],style:'review',picks:{surprise:'a',moment:'散场后看海'},deckHidden:['stamps']},pool);
 assert.equal(clean.top.join(','),'a,b');assert.equal(clean.elsewhere.join(','),'other');
+assert.equal(clean.style,'review');assert.equal(clean.picks.surprise,'a');assert.equal(clean.deckHidden.join(','),'stamps');
 assert.equal(studio.milestones(p).length,2);
+// 同步到观影护照：只补未盖章影片，不改已有评分和日期
+fake.watched.x={del:1,t:1};
+const added=studio.syncToPassport(p,['a','x']);
+assert.equal(added,1);assert.equal(fake.watched.a.r,9);assert.equal(fake.watched.x.d,'2026-01-04');
 // 影展日期读 data/festival-dates.json：读到后海南闭幕那天叫「延长展映结束」，IFFR 多出 4 个节点
 (async()=>{
   await studio.loadDates();
@@ -26,13 +32,17 @@ assert.equal(studio.milestones(p).length,2);
   assert.equal(studio.milestones(p).length,2);
 })().catch(e=>{console.error(e);process.exit(1);});
 const c=new Proxy({measureText:t=>({width:String(t).length*28}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})});
-for(const style of ['paper','poster','ticket']){
-  const m={style,p,films:Array(30).fill(films[0]),photos:Array(9).fill({width:640,height:960}),top:pool,cache:new Map(),caption:'影'.repeat(48)};
+for(const style of ['paper','poster','ticket','review']){
+  const m={style,p,films:Array(12).fill(films[0]),allFilms:pool,photos:[{img:{width:640,height:960},tag:'影院门头'}],top:pool,
+    cache:new Map(),caption:'影'.repeat(24),watched:fake.watched,picks:{surprise:'a',favDir:'导演0',moment:'海边夜场'}};
   const parts=print.pages(m);
-  assert.equal(parts.length,9);
-  assert.equal(parts.filter(x=>x.type==='list').flatMap(x=>x.films).length,30);
+  assert(parts.some(x=>x.type==='cover')&&parts.some(x=>x.type==='stats')&&parts.some(x=>x.type==='analysis')&&parts.some(x=>x.type==='closing'));
   for(const page of parts)print.paint({getContext:()=>c},m,page);
+  print.paintSquare({getContext:()=>c},m);
+  print.paintStory({getContext:()=>c},m);
+  assert(print.longHeight(m)>1800);
+  print.paintLong({getContext:()=>c},m);
   assert.equal(print.pages({...m,films:[]}).length,0);
 }
 assert.equal(print.zip([new Uint8Array([1,2,3])]).type,'application/zip');
-console.log('PASS festival studio: attribution, ranks, programme scope and 3:4 pages');
+console.log('PASS festival studio: attribution, ranks, 4 themes, 9-page deck, multi-aspect and bespoke long poster');

@@ -1,5 +1,7 @@
 // Per-user, per-edition snapshot. No images, watched history or caller-supplied identity.
 const crypto=require('crypto');
+const DECK=['cover','stats','top','list','ratings','analysis','photos','stamps','closing'];
+const PICKS=['favDir','surprise','recommend','disappoint','missed','moment'];
 function sanitize(value){
   if(!value||typeof value!=='object')throw Error('journal');
   const ids=a=>{
@@ -8,11 +10,19 @@ function sanitize(value){
   };
   const here=ids(value.here),selected=new Set(here);
   const string=(k,n)=>typeof value[k]==='string'?value[k].slice(0,n):'';
+  const picks={};
+  if(value.picks&&typeof value.picks==='object'){
+    for(const k of PICKS)if(typeof value.picks[k]==='string'&&value.picks[k].trim())picks[k]=value.picks[k].trim().slice(0,80);
+  }
+  const deckSet=new Set(DECK);
+  const deckOrder=Array.isArray(value.deckOrder)?[...new Set(value.deckOrder.filter(k=>deckSet.has(k)))]:[];
+  const deckHidden=Array.isArray(value.deckHidden)?[...new Set(value.deckHidden.filter(k=>deckSet.has(k)))]:[];
   return {here,elsewhere:ids(value.elsewhere).filter(id=>!selected.has(id)),
     top:ids(value.top).filter(id=>selected.has(id)).slice(0,10),
     city:string('city',80),caption:string('caption',48),
-    style:['paper','poster','ticket'].includes(value.style)?value.style:'paper',
-    scope:value.scope==='all'?'all':'here'};
+    style:['paper','poster','ticket','review'].includes(value.style)?value.style:'paper',
+    scope:value.scope==='all'?'all':'here',
+    picks,deckOrder:deckOrder.length?deckOrder:DECK.slice(),deckHidden};
 }
 module.exports=async function journal(db,openid,event){
   const {edition,op}=event;

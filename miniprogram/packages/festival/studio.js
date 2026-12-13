@@ -10,10 +10,12 @@ const t=(zh,en)=>I.isEn()?en:zh;
 const toast=title=>wx.showToast({title,icon:'none'});
 const ask=content=>new Promise(resolve=>wx.showModal({title:t('我的影展总结','Festival journal'),content,success:r=>resolve(r.confirm),fail:()=>resolve(false)}));
 Page({
-  data:{en:false,mode:'pick',rows:[],photos:[],pos:0,count:0,query:'',filter:'all',top:[],rest:[],cities:[],busy:false},
+  data:{en:false,mode:'pick',format:'3:4',rows:[],photos:[],pos:0,count:0,query:'',filter:'all',top:[],rest:[],cities:[],busy:false,
+    syncPassport:false,picksOpen:false,deckOpen:false,deckRows:[],filmNames:[],filmIds:[],photoTags:[],picks:{},pickLabels:{}},
   onLoad(q){
     this.id=q.id;this.seq=0;this.cache=new Map();
-    this.setData({en:I.isEn()});
+    const en=I.isEn();
+    this.setData({en,photoTags:[t('无标签','No tag'),...Print.PHOTO_TAGS.map(([zh,e])=>en?e:zh)]});
     wx.setNavigationBarTitle({title:t('我的影展总结','Festival journal')});
     this.off=app.onData(()=>{if(!this.p||!this.edited)this.init();});
     this.init();
@@ -29,7 +31,7 @@ Page({
       const saved=M.read(p.id),ids=new Set(info.films.map(f=>f.id));
       if([...saved.here,...saved.elsewhere].some(id=>!ids.has(id)))return;
     }
-    this.p=p;this.state=info.state;
+    this.p=p;this.state=info.state;this.shows=info.shows||[];
     this.films=info.films;
     this.lookup=new Map(this.films.map(f=>[f.id,f]));
     this.rows=this.films.map(f=>{
@@ -38,22 +40,36 @@ Page({
         src:U.thumb(f),hay:[title,f.cn,f.en,f.dir,(p.sections||{})[f.id],f.section].join(' ').toLowerCase()};
     });
     this.cards=new Map(this.rows.map(r=>[r.id,{id:r.id,title:r.title,src:r.src}]));
-    this.setData({name:p.name,total:this.films.length,cities:[t('未指定城市','No city'),...info.cities],saved:info.saved});
+    const filmIds=['',...this.rows.map(r=>r.id)];
+    const filmNames=[t('跳过 / 不填','Skip'),...this.rows.map(r=>r.title)];
+    this.setData({name:p.name,total:this.films.length,cities:[t('未指定城市','No city'),...info.cities],saved:info.saved,filmIds,filmNames});
     this.refresh();
   },
   onReady(){Draw.canvas(this,'#preview').then(n=>{this.node=n;this.preview();}).catch(()=>toast(t('画布不可用','Canvas unavailable')));},
   onUnload(){this.dead=true;this.seq++;clearTimeout(this.timer);this.off&&this.off();this.cache.clear();},
   onShareAppMessage(){return {title:this.p?this.p.name+' · '+t('生成你的影展总结','Create your recap'):t('麻雀观影护照','Film Passport'),path:'/pages/programme/programme?id='+encodeURIComponent(this.id)};},
-  model(){return {...M.printModel(this.state,this.lookup),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};},
+  model(){
+    return {...M.printModel(this.state,this.lookup,{watched:W.all(),shows:this.shows||[]}),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};
+  },
   refresh(){
     const s=this.state,all=new Set(s.here),others=new Set(s.elsewhere),rank=new Set(s.top);
     const q=this.data.query.trim().toLowerCase(),filter=this.data.filter;
     this.visible=this.rows.filter(r=>r.hay.includes(q)&&(filter==='all'||(filter==='here'?all:others).has(r.id)));
     const rows=this.visible.map(r=>({...this.cards.get(r.id),sub:r.sub,here:all.has(r.id),other:others.has(r.id)}));
     const count=Print.pages(this.model()).length;
+    const labelMap=new Map(Print.DECK_ITEMS.map(([k,zh,e])=>[k,this.data.en?e:zh]));
+    const hid=new Set(s.deckHidden||[]);
+    const deckRows=(s.deckOrder||Print.DECK_DEFAULT).map((k,i,arr)=>({id:k,label:labelMap.get(k)||k,on:!hid.has(k),first:i===0,last:i===arr.length-1}));
+    const pickLabels={};
+    for(const [k,,,type] of Print.PICK_FIELDS){
+      const v=(s.picks||{})[k]||'';
+      if(type==='film')pickLabels[k]=v&&this.cards.get(v)?this.cards.get(v).title:v;
+      else pickLabels[k]=v;
+    }
     this.setData({rows,here:all.size,elsewhere:others.size,percent:((all.size+others.size)*100/this.films.length).toFixed(1),
       top:s.top.map(id=>this.cards.get(id)),rest:s.here.filter(id=>!rank.has(id)).map(id=>this.cards.get(id)),
-      styleId:s.style,city:s.city,caption:s.caption,scope:s.scope,count,pos:Math.max(0,Math.min(count-1,this.data.pos))});
+      styleId:s.style,city:s.city,caption:s.caption,scope:s.scope,count,pos:Math.max(0,Math.min(count-1,this.data.pos)),
+      deckRows,picks:s.picks||{},pickLabels});
     this.preview();
   },
   preview(){
@@ -61,12 +77,12 @@ Page({
     clearTimeout(this.timer);
     const seq=++this.seq;
     this.timer=setTimeout(async()=>{
-      const m=this.model(),part=Print.pages(m)[this.data.pos];
-      if(!part)return;
+      const m=this.model(),fmt=this.data.format,part=Print.pages(m)[this.data.pos];
+      if(!m.films.length)return;
       try{
-        const missing=await Draw.paint(this,this.node,m,part,0,1,true);
+        const missing=await Draw.paint(this,this.node,m,part,true,fmt);
         if(seq===this.seq)this.setData({missing:missing.length});
-      }catch(e){if(seq===this.seq)toast(t('请检查照片后重试','Check your photos'));} 
+      }catch(e){if(seq===this.seq)toast(t('请检查照片后重试','Check your photos'));}
     },90);
   },
   dirty(){this.edited=true;this.setData({saved:false});},
@@ -77,6 +93,39 @@ Page({
     const mode=e.currentTarget.dataset.value;
     if(mode==='edit'&&!this.state.here.length&&this.state.elsewhere.length)this.state.scope='all';
     this.seq++;clearTimeout(this.timer);this.setData({mode,pos:0});this.refresh();wx.pageScrollTo({scrollTop:0,duration:0});
+  },
+  setFormat(e){
+    this.setData({format:e.currentTarget.dataset.value,pos:0});this.preview();
+  },
+  togglePanel(e){
+    const k=e.currentTarget.dataset.panel;
+    this.setData({[k]:!this.data[k]});
+  },
+  toggleSync(){this.setData({syncPassport:!this.data.syncPassport});},
+  pickFilm(e){
+    const k=e.currentTarget.dataset.field,idx=+e.detail.value;
+    this.state.picks=this.state.picks||{};
+    this.state.picks[k]=this.data.filmIds[idx]||'';
+    this.dirty();this.refresh();
+  },
+  pickText(e){
+    const k=e.currentTarget.dataset.field;
+    this.state.picks=this.state.picks||{};
+    this.state.picks[k]=e.detail.value;
+    this.dirty();this.preview();
+  },
+  deckToggle(e){
+    const id=e.currentTarget.dataset.id,h=this.state.deckHidden||[];
+    const i=h.indexOf(id);
+    if(i>=0)h.splice(i,1);else h.push(id);
+    this.state.deckHidden=h;this.dirty();this.refresh();
+  },
+  deckMove(e){
+    const id=e.currentTarget.dataset.id,dir=Number(e.currentTarget.dataset.dir),ord=this.state.deckOrder||Print.DECK_DEFAULT.slice();
+    const i=ord.indexOf(id),j=i+dir;
+    if(i<0||j<0||j>=ord.length)return;
+    [ord[i],ord[j]]=[ord[j],ord[i]];
+    this.state.deckOrder=ord;this.dirty();this.refresh();
   },
   select(e){
     const {id,kind}=e.currentTarget.dataset,s=this.state;
@@ -109,13 +158,34 @@ Page({
     const a=this.data.photos;
     if(a.length>=9)return;
     wx.chooseImage({count:9-a.length,sizeType:['compressed'],sourceType:['album','camera'],success:r=>{
-      this.edited=true;this.setData({photos:a.concat(r.tempFilePaths).slice(0,9),pos:999});this.refresh();
+      const added=r.tempFilePaths.map(src=>({src,tag:''}));
+      this.edited=true;this.setData({photos:a.concat(added).slice(0,9),pos:999});this.refresh();
     }});
+  },
+  tagPhoto(e){
+    const i=+e.currentTarget.dataset.i,v=+e.detail.value,list=this.data.photos.slice();
+    if(!list[i])return;
+    list[i]={...list[i],tag:v?this.data.photoTags[v]:''};
+    this.setData({photos:list});this.preview();
   },
   remove(e){this.setData({photos:this.data.photos.filter((_,i)=>i!==+e.currentTarget.dataset.i)});this.refresh();},
   save(){
-    try{M.write(this.id,M.clean(this.state,this.films));this.edited=true;this.setData({saved:true});toast(t('已保存到本机，不含照片','Saved locally without photos'));}
-    catch(e){toast(t('未能保存，请检查本机空间','Storage unavailable'));}
+    try{
+      const cleaned=M.clean(this.state,this.films);
+      M.write(this.id,cleaned);
+      let note=t('已保存到本机，不含照片','Saved locally without photos');
+      if(this.data.syncPassport){
+        const ids=cleaned.scope==='all'?cleaned.here.concat(cleaned.elsewhere):cleaned.here;
+        const today=W.iso(new Date()),defDay=this.p.end&&this.p.end<today?this.p.end:(this.p.start&&this.p.start<=today?today:(this.p.start||today));
+        let added=0;
+        for(const id of ids){
+          if(W.get(id))continue;
+          W.set(id,{d:defDay,r:0,k:''});added++;
+        }
+        note=added?t('已保存并补记 '+added+' 部到护照','Saved & added '+added+' to passport'):t('已保存 · 护照均已有记录','Saved · already in passport');
+      }
+      this.edited=true;this.setData({saved:true});toast(note);
+    }catch(e){toast(t('未能保存，请检查本机空间','Storage unavailable'));}
   },
   async cloud(e){
     const action=e.currentTarget.dataset.action;
@@ -145,9 +215,11 @@ Page({
     finally{this.setData({busy:false});}
   },
   async output(e){
-    const mode=e.currentTarget.dataset.value;
+    let mode=e.currentTarget.dataset.value;
     if(this.data.busy||!this.data.count)return;
-    if(mode==='long'&&this.data.count>9)return toast(t('超过九页，请保存组图','Use carousel for more than 9 pages'));
+    if(mode==='single'&&this.data.format==='1:1')mode='square';
+    else if(mode==='single'&&this.data.format==='9:16')mode='story';
+    else if(mode==='single'&&this.data.format==='long')mode='long';
     this.setData({busy:true});let done=0,urls=[];
     try{
       wx.showLoading({title:t('正在排版','Rendering'),mask:true});

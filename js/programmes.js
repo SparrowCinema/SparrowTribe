@@ -469,7 +469,7 @@ function progPage(pid){
       ${progMoodsOn(p,films)?moodChipsHTML(pid,films):""}
       <div class="plan-toolbar"><button class="primary-button" data-prog-jump="up">即将放映</button><button class="secondary-button" data-prog-jump="gone">已结束</button></div>
       <p class="src">场次与排片表自动同步 · 页面打开时每分钟检查更新</p>${films.length?progFilmsHTML(pid,films):`<div class="fd-noshow"><b>片单与场次即将公布</b><span>公布后会第一时间更新到这里。</span></div>`}
-    </div></article>`;
+    </div>${FestivalStudio.stickyBar(p)}</article>`;
 }
 /* 购票直达（2026-12-05）：院线新片专题（catalog 填了 filmTicketShortLink，即本专题影片购票码所属的麻雀映画小程序）显示「购票直达」。
    网页打不开 #小程序:// 短链，点了弹层说明：复制链接到微信聊天里点开、或微信搜索小程序；专题填了 filmTicketCode（小程序码图片）时一并显示，可长按识别 / 扫码。 */

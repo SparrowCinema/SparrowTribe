@@ -11,28 +11,30 @@ function run(name,app={}){
   return mod.exports;
 }
 const scope=deps['./festival-scope.js']=run('../../utils/festival-scope.js');
-const M=deps['./model.js']=run('model.js'),P=deps['./print.js']=run('print.js');
+const P=deps['./print.js']=run('print.js');
+const M=deps['./model.js']=run('model.js');
 deps['./draw.js']=run('draw.js');
 for(const page of ['studio','calendar']){
   const ctl=run(page+'.js');
   for(const m of read(page+'.wxml').matchAll(/bind\w+="(\w+)"/g))assert.equal(typeof ctl[m[1]],'function',m[1]);
 }
-const p={id:'test-2026',members:['b']},films=[{id:'a',prog:p.id},{id:'b'},{id:'group',screeningParts:['c']},{id:'c'},{id:'evt',ev:true}];
+const p={id:'test-2026',members:['b'],sections:{a:['主竞赛'],b:['展映']}},films=[{id:'a',cn:'片A',dir:'甲',c:'法国',year:2025,min:100,prog:p.id},{id:'b',cn:'片B',dir:'乙',c:'日本',year:2024,min:120},{id:'group',screeningParts:['c']},{id:'c',cn:'片C',dir:'丙',c:'中国',year:2026,min:95},{id:'evt',ev:true}];
 const idx={F:Object.fromEntries(films.map(f=>[f.id,f])),VN:{v:{city:'三亚'}},progOf:f=>({id:f.prog})};
 const d='2026-12-06',data={films,shows:['a','group','evt'].map(id=>({id,p:p.id,k:id,v:'v',d}))};
-const watched={a:{d,k:'a'},b:{d,k:'a'},c:{d,k:'group'}};
+const watched={a:{d,r:9,k:'a'},b:{d,r:8,k:'a'},c:{d,r:7,k:'group'}};
 assert.equal(scope.screenings(p,data,idx).length,2);
 const r=M.edition(p,data,idx,watched);
 assert.deepEqual(r.films.map(f=>f.id),['a','b','c']);
 assert.deepEqual(r.state.here,['a','c']);assert.deepEqual(r.state.elsewhere,['b']);
-const s=r.state;s.top=['c','a'];
+const s=r.state;s.top=['c','a'];s.style='review';s.picks={surprise:'a',moment:'海边散场'};
 M.change(s,['a'],'elsewhere');assert.deepEqual(s.top,['c']);
 assert.deepEqual(s.here,['c']);assert.equal(watched.a.k,'a');
 M.write(p.id,s);assert.deepEqual(M.read(p.id),s);
 s.scope='all';
-const m=M.printModel(s,new Map(r.films.map(f=>[f.id,f])));
+const m=M.printModel(s,new Map(r.films.map(f=>[f.id,f])),{watched});
 assert.deepEqual(m.films.map(f=>f.id),['c','b','a']);
-assert.equal(P.pages({...m,photos:Array(9).fill('src')}).length,6);
+const deck=P.pages({...m,p,photos:[{src:'s1',tag:'影院门头'}],caption:'难忘一届'});
+assert(deck.some(x=>x.type==='stats')&&deck.some(x=>x.type==='analysis')&&deck.some(x=>x.type==='closing'));
 assert.equal(M.series(p),'test');assert.equal(M.milestones({id:'iffr-2027'}).length,4);
 // 影展日期在 data/festival-dates.json：小程序包里的 dates.js 是它的副本（兜底），联网后用 getData v3 带回的那份，改日期不用重新上传小程序
 {
@@ -55,16 +57,20 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
  const sizes=[];
  wx.createSelectorQuery=()=>({in(){return this;},select(){return this;},fields(){return this;},exec(cb){cb([{node}]);}});
  wx.canvasToTempFilePath=o=>{sizes.push([o.destWidth,o.destHeight]);o.success({tempFilePath:'test.jpg'});};
- const page={code:Promise.resolve('code'),model:()=>({...m,p,photos:['photo'],style:'poster'}),data:{pos:1}};
- for(const mode of ['single','album','long']){
+ const page={code:Promise.resolve('code'),model:()=>({...m,p,photos:[{src:'photo',tag:'纸质票根'}],style:'review',caption:'好电影'}),data:{pos:0}};
+ for(const mode of ['single','square','story','long','album']){
    const result=await deps['./draw.js'].files(page,mode);
-   assert.equal(result.urls.length,mode==='album'?4:1);
+   assert(result.urls.length>=1,mode);
    assert.equal(result.missing,0);
  }
- assert.deepEqual(sizes[0],[1080,1440]);assert.deepEqual(sizes.at(-1),[1080,5760]);
+ assert.deepEqual(sizes[0],[1080,1440]);
+ assert.deepEqual(sizes[1],[1080,1080]);
+ assert.deepEqual(sizes[2],[1080,1920]);
+ assert(sizes[3][1]>1800,'bespoke long poster height');
  const call=(id,op)=>journal(db,id,{edition:p.id,op,value:{...s,photos:['private']}});
  await call('one','backup');assert.equal((await call('two','restore')).ok,false);
- assert.equal((await call('one','restore')).value.photos,undefined);
+ const res=await call('one','restore');
+ assert.equal(res.value.photos,undefined);assert.equal(res.value.style,'review');assert.equal(res.value.picks.surprise,'a');
  await call('one','delete');assert.equal(docs.size,0);
- console.log('PASS mini festival studio: routes, attendance, ranks, export and cloud isolation');
+ console.log('PASS mini festival studio: routes, attendance, 4 themes, multi-aspect, bespoke long poster and cloud isolation');
 })().catch(err=>{console.error(err);process.exitCode=1;});

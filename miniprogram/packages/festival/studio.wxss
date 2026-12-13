@@ -14,13 +14,17 @@
 .small{font-size:24rpx;justify-content:space-between;flex-wrap:wrap}
 .small text{padding:14rpx 0;color:var(--accent)}
 .preview,.stage{width:420rpx;height:560rpx;margin:auto}
+.stage-sq,.preview-sq{width:420rpx;height:420rpx}
+.stage-story,.preview-story{width:320rpx;height:568rpx}
+.stage-long,.preview-long{width:420rpx;height:680rpx}
 .away{position:fixed;left:-5000px;top:0;width:1px;height:1px;pointer-events:none}
 .center{text-align:center}
 .lower{padding-top:6rpx}
-.photos{flex-wrap:wrap}
-.photos view{position:relative}
-.photos text{position:absolute;right:0;top:0;background:var(--surface);border-radius:50%;padding:0 10rpx}
-.photo{width:116rpx;height:116rpx}
+.photos{flex-wrap:wrap;align-items:flex-start}
+.photo-card{position:relative;width:136rpx;display:flex;flex-direction:column;gap:6rpx}
+.photo-x{position:absolute;right:4rpx;top:4rpx;background:var(--surface);border-radius:50%;padding:0 10rpx;font-size:22rpx}
+.photo{width:136rpx;height:136rpx;border-radius:10rpx}
+.photo-tag{font-size:20rpx;color:var(--muted);background:var(--surface);border:1rpx solid var(--line);border-radius:10rpx;padding:4rpx 6rpx;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.pill{width:100%;font-weight:400}
 .card{background:var(--surface);border:1rpx solid var(--line);padding:24rpx;margin:22rpx 0;border-radius:24rpx}
 .name{font-size:32rpx;font-weight:600;margin-bottom:10rpx}
