@@ -65,11 +65,11 @@ Page({
     TB.mark(this, 'pp');
     const data = app.globalData.data, idx = U.index(data), list = W.entries(data, idx);
     const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
-    const st = { n: list.length, progs: new Set(list.map(e => idx.progOf(e.f).id)).size, venues: new Set(list.filter(e => e.s).map(e => e.s.v)).size,
+    const st = { n: list.length, progs: new Set([].concat(...list.map(e => W.progsOf(e, data, idx).map(p => p.id)))).size, venues: new Set(list.filter(e => e.s).map(e => e.s.v)).size,
       avg: rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—', hm: Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0') };
     this._stSrc = {};
     const stamps = list.map((e, k) => {
-      const lk = R.look(e.id), p = idx.progOf(e.f), r = e.rec.r || 0;
+      const lk = R.look(e.id), p = W.progsOf(e, data, idx)[0], r = e.rec.r || 0;
       const stt = R.stampTitle(e.f.cn, lk.shape); // 片名排版与网站 / 长图印章同一套（shared/recap.js 的 stampTitle）
       // 印章画面与网站护照同一份 SVG（shared/recap.js 的 stampSVG）。不带 SVG 滤镜，保证文字清晰；油墨纹理由 my.wxss 的 .st 遮罩提供（较网站淡一些）。只在当前页附近按需生成（见 ensureSvg）
       const q = R.stampPose(e.id, k % 15);
@@ -368,12 +368,14 @@ Page({
   recapCandidates() {
     const data = app.globalData.data, idx = U.index(data), Y = this.data.rcY || [], M = this.data.rcM || [], P = this.data.rcP || [];
     const E = Y.length ? Y : M.length ? [...new Set(M.map(k => k.slice(0, 4)))] : null;
-    return W.entries(data, idx).filter(e => { const y = e.rec.d.slice(0, 4), m = e.rec.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return !P.length || P.includes(idx.progOf(e.f).id); });
+    return W.entries(data, idx).filter(e => { const y = e.rec.d.slice(0, 4), m = e.rec.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return !P.length || W.progsOf(e, data, idx).some(p => P.includes(p.id)); });
   },
+  // 结算里这条盖章显示哪个专题：按专题筛选时显示选中的那个，否则显示第一次观影所在的专题
+  recapProgOf(e, data, idx) { const P = this.data.rcP || [], ps = W.progsOf(e, data, idx); return (P.length && ps.find(p => P.includes(p.id))) || ps[0]; },
   // 年份单选；月份 / 专题多选，空 = 全部
   buildRecap() {
     const data = app.globalData.data, idx = U.index(data), all = W.entries(data, idx);
-    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => idx.progOf(e.f).id === id));
+    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => W.progsOf(e, data, idx).some(p => p.id === id)));
     if(!this._recapYearReady){this.setData({rcY:years.slice(0,1)});this._recapYearReady=true;}
     const y = (this.data.rcY || []).filter(v => years.includes(v)).slice(0,1), p = (this.data.rcP || []).filter(v => pids.includes(v));
     const m = (this.data.rcM || []).filter(k => all.some(e => e.rec.d.slice(0, 7) === k) && y.includes(k.slice(0, 4)));
@@ -392,7 +394,7 @@ Page({
     this.setData({ rc: {
       cover:this.data.rcSections.includes('cover'),
       films: pool.map(e => ({id:e.id, title:e.f.cn, on:!this._rcExcluded.has(e.id),
-        meta:[e.rec.d,e.venueFull || e.venue,idx.progOf(e.f).name].filter(Boolean).join(' · ')})),
+        meta:[e.rec.d,e.venueFull || e.venue,this.recapProgOf(e, data, idx).name].filter(Boolean).join(' · ')})),
       sections:R.SECTIONS.map(([id,label])=>({id,label:t(label),on:this.data.rcSections.includes(id)})), sectionCount:this.data.rcSections.length, notesInScope, grids, years: [{ v: 'all', n: t('全部年份'), c: nb(all.length), on: !y.length }].concat(years.map(v => ({ v, n: v, c: nb(ycnt[v]), on: y.includes(v) }))), mSel: m.length ? (I.isEn() ? m.length + ' selected' : '已选 ' + m.length + ' 个月') : '', progSearch:pids.length>4,progLabel:p.length?p.map(v=>idx.PG[v].name).join('、'):t('全部专题'), progs: [{ v: 'all', n: t('全部专题'), on: !p.length }].concat(pids.filter(v=>!this.data.rcProgQuery||idx.PG[v].name.toLocaleLowerCase().includes(this.data.rcProgQuery.toLocaleLowerCase())).map(v => ({ v, n: idx.PG[v].name, on: p.includes(v) }))),
       n: list.length, hm: Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), avg: rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—' } });
   },
@@ -433,9 +435,9 @@ Page({
         const imgs = {}; await Promise.all((sections.includes('favorite')||sections.includes('list')?list:[]).map(async e => { imgs[e.id] = await load(MyP.pick(e.f) || U.poster(e.f)); }));
         const marks = await Promise.all(['/images/brand/sparrow-movies-sq.png', '/images/brand/sparrow-tribe-sq.png'].map(load));
         const qrImg = await load('/images/brand/miniprogram-code.jpg');
-        const items = list.map(e => { const lk = R.look(e.id), p = idx.progOf(e.f), n = includeNotes && typeof Notes.get === 'function' ? Notes.get(e.id) : null; return { id: e.id, title: e.f.cn, en: e.f.en || e.f.o || '', date: e.rec.d, dstamp: R.dstamp(e.rec.d), venue: I.isEn() ? e.venue : e.venueFull, vs: e.venue, score: e.rec.r || 0, color: lk.ink, shape: lk.shape, tilt: lk.tilt, top: (p && p.en) || 'SPARROW FILM PASSPORT', prog: p ? p.name : '', img: imgs[e.id], note: n && n.rc && n.text ? n.text : '' }; });
+        const items = list.map(e => { const lk = R.look(e.id), p = this.recapProgOf(e, data, idx), n = includeNotes && typeof Notes.get === 'function' ? Notes.get(e.id) : null; return { id: e.id, title: e.f.cn, en: e.f.en || e.f.o || '', date: e.rec.d, dstamp: R.dstamp(e.rec.d), venue: I.isEn() ? e.venue : e.venueFull, vs: e.venue, score: e.rec.r || 0, color: lk.ink, shape: lk.shape, tilt: lk.tilt, top: (p && p.en) || 'SPARROW FILM PASSPORT', prog: p ? p.name : '', img: imgs[e.id], note: n && n.rc && n.text ? n.text : '' }; });
         const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
-        const byP = {}; list.forEach(e => { const p = idx.progOf(e.f); const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
+        const byP = {}; list.forEach(e => { const p = this.recapProgOf(e, data, idx); const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
         const years = [...new Set(list.map(e => e.rec.d.slice(0, 4)))].sort();
         const photoPath=sections.includes('cover') && this.data.rcPhoto;
         const photo=photoPath ? await load(photoPath) : null;

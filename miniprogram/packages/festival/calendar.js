@@ -25,7 +25,7 @@ Page({
     if(!data||!data.programmes)return;
     const idx=U.index(data),watched=W.all(),map=this.data.map;
     wx.setNavigationBarTitle({title:map?t('我的影展地图','Festival map'):this.family?t('历届与重要日期','Editions'):t('全球影展日历','Festival calendar')});
-    const all=data.programmes.filter(Scope.eligible).concat(M.extra.filter(a=>!idx.PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:t(zh,en),city,start,end})));
+    const all=data.programmes.filter(Scope.eligible).concat(M.editions().filter(a=>!idx.PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:t(zh,en),city,start,end})));
     const pins=new Map(),now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
     const rows=[];
     for(const p of all){

@@ -29,7 +29,7 @@ console.log('PASS: 64 recap section combinations with mandatory branding/QR foot
 const archive=[['a','2026-11-07','A'],['b','2026-10-01','B'],['c','2025-09-01','A'],['d','2022-11-01','A'],['e','2019-06-01','B']].map(([id,d,prog])=>({id,f:{id,prog,min:90},rec:{d,r:8}}));
 const snapshot=JSON.stringify(archive),web=require('./web-source').read();
 const filters=web.slice(web.indexOf('let recapY='),web.indexOf('function openRecap()'));
-const sandbox=vm.createContext({LANG:'zh',watchEntries:()=>archive,progOf:f=>({id:f.prog}),PROGRAMMES:[{id:'A'},{id:'B'}],PG:{A:{name:'A'},B:{name:'B'}},passportStats:list=>({n:list.length,hm:'1h30',avg:8}),esc:String,tr:x=>x,window:{SparrowRecap:R},recapSections:ids});
+const sandbox=vm.createContext({LANG:'zh',watchEntries:()=>archive,progOf:f=>({id:f.prog}),watchProgs:e=>[{id:e.f.prog,name:e.f.prog}],watchProg:e=>({id:e.f.prog,name:e.f.prog}),PROGRAMMES:[{id:'A'},{id:'B'}],PG:{A:{name:'A'},B:{name:'B'}},passportStats:list=>({n:list.length,hm:'1h30',avg:8}),esc:String,tr:x=>x,window:{SparrowRecap:R},recapSections:ids});
 vm.runInContext(filters,sandbox);const run=s=>vm.runInContext(s,sandbox);
 let panel=run('recapPanelHTML()');assert.equal((panel.match(/class="rc-cal"/g)||[]).length,1);assert.equal((panel.match(/data-rc="m" /g)||[]).length,12);assert(panel.includes('2026 · 月份'));assert.equal(run('recapScope().length'),2);
 run("recapM=['2026-11']");assert.equal(run('recapScope().length'),1);
@@ -38,7 +38,7 @@ run("recapM=['2025-09'];selectRecapYear('2025')");assert.equal(run('recapM.join(
 run("selectRecapYear('all')");panel=run('recapPanelHTML()');assert(!panel.includes('class="rc-cal"'));assert.equal(run('recapScope().length'),5);assert.equal(run('recapM.length'),0);
 run("recapP=['B']");run('recapPanelHTML()');assert.equal(run('recapScope().length'),2);assert.equal(run('recapY.length'),0);assert.equal(run('recapSub(recapScope())'),'2019–2026 · B');
 // Mini-programme executes the same year/month transitions and never builds stacked year calendars.
-let myPage;const miniModules={'../../utils/recap.js':R,'../../utils/i18n.js':{tr:x=>x,isEn:()=>false},'../../utils/util.js':{index:()=>({PG:{A:{name:'A'},B:{name:'B'}},progOf:f=>({id:f.prog})})},'../../utils/watched.js':{entries:()=>archive}};
+let myPage;const miniModules={'../../utils/recap.js':R,'../../utils/i18n.js':{tr:x=>x,isEn:()=>false},'../../utils/util.js':{index:()=>({PG:{A:{name:'A'},B:{name:'B'}},progOf:f=>({id:f.prog})})},'../../utils/watched.js':{entries:()=>archive,progsOf:e=>[{id:e.f.prog,name:e.f.prog}]}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'miniprogram/pages/my/my.js'),'utf8'),{require:n=>miniModules[n]||{},Page:o=>myPage=o,getApp:()=>({globalData:{data:{programmes:[{id:'A'},{id:'B'}]}}}),wx:{}});
 const my={...myPage,data:JSON.parse(JSON.stringify(myPage.data)),setData(v){Object.assign(this.data,v);}};
 my.buildRecap();assert.equal(my.data.rcY.join(), '2026');assert.equal(my.data.rc.grids.length,1);assert.equal(my.data.rc.grids[0].cells.length,12);assert.equal(my.data.rc.n,2);
@@ -91,4 +91,17 @@ for(const cols of [5,10]){const c=context();R.draw(c,{sections:['posters'],poste
     assert2(a.includes('×3'), 'repeat badge');
   }
   const q = R2.stampPose('abc', 4); assert2(typeof q.tilt === 'number' && Math.abs(q.dx) < 5 && Math.abs(q.dy) < 3);
+}
+// 盖章归属专题（watchProgrammes）：同一部片在两个影展放映，按观影场次或日期算进实际看的那个影展，不能只算主专题（2026-12-13：海南《当地最孤单的男人》漏在结算外）
+for (const R3 of [R, require('../miniprogram/utils/recap.js')]) {
+  const gh = { id: 'golden-horse-2026', start: '2026-11-06', end: '2026-11-22' }, hn = { id: 'hainan-2026', start: '2026-12-06', end: '2027-01-03' };
+  const shows = { 'hn-1': { p: 'hainan-2026' }, 'gh-1': { p: 'golden-horse-2026' } }, PG = { 'hainan-2026': hn, 'golden-horse-2026': gh };
+  const o = { main: gh, progs: [gh, hn], showOf: v => shows[v.k] || null, progOfShow: s => PG[s.p] };
+  const ids = vs => R3.watchProgrammes(vs, o).map(p => p.id);
+  assert.deepStrictEqual(ids([{ d: '2026-12-09', k: 'hn-1' }]), ['hainan-2026'], 'stamp bound to a Hainan screening counts for Hainan');
+  assert.deepStrictEqual(ids([{ d: '2026-12-09', k: '' }]), ['hainan-2026'], 'unbound stamp inside the Hainan dates counts for Hainan');
+  assert.deepStrictEqual(ids([{ d: '2026-11-10', k: '' }]), ['golden-horse-2026'], 'main programme wins when its dates match');
+  assert.deepStrictEqual(ids([{ d: '2026-10-01', k: '' }]), ['golden-horse-2026'], 'no date match falls back to the main programme');
+  assert.deepStrictEqual(ids([{ d: '2026-11-10', k: 'gh-1' }, { d: '2026-12-09', k: 'hn-1' }]), ['golden-horse-2026', 'hainan-2026'], 'a rewatch at another festival counts for both');
+  assert.deepStrictEqual(ids([]), ['golden-horse-2026'], 'no views falls back to the main programme');
 }
