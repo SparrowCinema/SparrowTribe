@@ -1,0 +1,30 @@
+<page-meta page-style="{{ps}}"/>
+<view class="wrap">
+  <view class="sub">SPARROW　 /　 FESTIVALS</view>
+  <view class="title">{{map?(en?'My festival map':'我的影展地图'):(family?(en?'Editions':'历届与重要日期'):(en?'Festival calendar':'全球影展日历'))}}</view>
+  <view class="row">
+    <view class="pill grow {{!map&&!family?'on':''}}" data-mode="calendar" bindtap="toggle">{{en?'All festivals':'全部影展'}}</view>
+    <view class="pill grow {{map?'on':''}}" data-mode="map" bindtap="toggle">{{en?'My map':'我的影展地图'}}</view>
+  </view>
+  <block wx:if="{{map}}">
+    <map wx:if="{{markers.length}}" class="map" latitude="{{markers[0].latitude}}" longitude="{{markers[0].longitude}}" scale="9" markers="{{markers}}" include-points="{{points}}"/>
+    <view class="sub">{{en?'Saved journals and verified visits. Only known cities are pinned.':'展示已存档的总结和可核实的观影。地图仅标记绑定场次或手动选择且有坐标的城市。'}}</view>
+  </block>
+  <view wx:else class="sub">{{en?'Selected festivals. Dates local to each festival. Tap a future milestone for a calendar reminder at 9am the day before (device time), or copy if unavailable.':'首批收录部分影展，日期按举办地。点未来节点，可在手机日历添加前一天上午九点的提醒（手机时区），无法添加时可复制。'}}</view>
+  <input class="field" value="{{query}}" bindinput="search" placeholder="{{en?'Festival, city, year':'搜索影展、城市、年份'}}"/>
+  <view wx:for="{{rows}}" wx:key="id" class="card">
+    <view class="sub">{{item.start}} — {{item.end}}　{{item.city}}</view>
+    <view class="name">{{item.name}}</view>
+    <view wx:if="{{!map}}" wx:for="{{item.events}}" wx:for-item="event" wx:key="label" class="row small">
+      <text>{{event.date}}　{{event.label}}</text>
+      <text wx:if="{{event.future}}" bindtap="remind" data-date="{{event.date}}" data-name="{{item.name}}" data-label="{{event.label}}">＋ {{en?'Remind':'提醒'}}</text>
+    </view>
+    <view wx:if="{{item.n||item.saved}}" class="sub">{{en?'At festival':'本届实看'}} {{item.n}}　{{item.saved?(en?'Saved':'已存本机'):''}}</view>
+    <view class="row">
+      <view wx:if="{{item.available}}" class="pill on grow" data-id="{{item.id}}" bindtap="open">{{item.saved?(en?'Edit':'继续编辑'):(en?'Recap':'生成总结')}}</view>
+      <view wx:if="{{item.local}}" class="pill" data-id="{{item.id}}" data-kind="topic" bindtap="open">{{en?'Guide':'专题'}}</view>
+      <view wx:if="{{!family}}" class="pill" data-id="{{item.family}}" data-kind="family" bindtap="open">{{en?'Editions':'历届'}}</view>
+    </view>
+  </view>
+  <view class="sub" wx:if="{{!rows.length}}">{{en?'No entries yet':'暂无记录，可先到影展专题保存一份总结。'}}</view>
+</view>

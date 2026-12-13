@@ -21,6 +21,7 @@ assert.equal(fs.readFileSync(path.join(root,'shared/aspect-ratio.js'),'utf8'),fs
 console.log('PASS: backup round trip, no credentials, merge semantics, deletions, malformed imports, city-scoped selection and JavaScript parsing.');
 
 require('./check-recap.js');
+require('./check-festival-studio.js');
 require('./check-tickets.js');
 require('./check-ticket-ocr.js');
 require('./check-ticket-collect.js');
@@ -72,3 +73,5 @@ require('./check-mp-detail.js');
 require('./check-domain-move.js'); // 换域名搬家（docs/domain-move.md）
 // 场次编号：每场都有、不重复（tools/assign-sids.js）
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'assign-sids.js'), '--check'], { stdio: 'inherit' });
+
+require('./check-mini-studio.js');

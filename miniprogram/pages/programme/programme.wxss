@@ -131,3 +131,5 @@ page .mood-chips .chip.hv { transform: scale(.96); }
 .mood-chips .chip.off { opacity: .38; }
 .mood-n { margin-left: calc(8 * var(--r)); opacity: .6; font-size: var(--t-xs); }
 .mood-note { display: block; font-size: var(--t-s); color: var(--muted); margin-bottom: calc(16 * var(--r)); }
+
+.festival-links{display:flex;gap:12rpx;margin:20rpx 24rpx;flex-wrap:wrap}.festival-links navigator{flex:auto;text-align:center;padding:20rpx 14rpx;border-radius:22rpx;background:var(--surface);color:var(--fg);border:1rpx solid var(--line);font-size:25rpx}.festival-links .primary{background:var(--fg);color:var(--bg)}
