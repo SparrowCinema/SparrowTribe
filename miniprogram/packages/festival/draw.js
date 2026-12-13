@@ -49,7 +49,9 @@ async function paint(page,node,m,part,preview,format){
   }
   const needCode=fmt!=='3:4'||part?.type==='cover'||part?.type==='closing';
   const code=needCode?await loadCode(page,load,preview):null;
-  const rawPhotos=fmt==='long'?(m.photos||[]):((part&&part.photos)||[]);
+  const holderPhoto=m.style==='passport'&&m.holderPhotoSrc?await load(m.holderPhotoSrc):null;
+  const needCoverPhotos=m.style==='poster'&&(m.coverSource==='photo'||m.coverSource==='collage');
+  const rawPhotos=(fmt==='long'||needCoverPhotos)?(m.photos||[]):((part&&part.photos)||[]);
   const photos=await Promise.all(rawPhotos.map(async item=>{
     const src=typeof item==='string'?item:item.src;
     const tag=typeof item==='string'?'':(item.tag||'');
@@ -58,7 +60,8 @@ async function paint(page,node,m,part,preview,format){
   }));
   if(photos.some(x=>!x))throw Error('photo');
   const pickPool=Print.PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>(m.allFilms||m.films||[]).find(f=>f.id===m.picks?.[k])).filter(Boolean);
-  const filmList=fmt==='long'?[...(m.films||[]),...pickPool]:fmt==='1:1'||fmt==='9:16'?(m.films||[]).slice(0,6):((part&&part.films)||[]);
+  const coverExtra=needCoverPhotos?(m.films||[]).slice(0,4):[];
+  const filmList=fmt==='long'?[...(m.films||[]),...pickPool]:fmt==='1:1'||fmt==='9:16'?(m.films||[]).slice(0,6):[...((part&&part.films)||[]),...coverExtra];
   const unique=new Map(filmList.map(f=>[f.id,f]));
   await Promise.all([...unique.values()].map(async f=>{
     const im=await load(U.thumb(f))||await load(U.poster(f));
@@ -83,7 +86,7 @@ async function paint(page,node,m,part,preview,format){
   c.save();
   try{
     c.scale(scale,scale);
-    const fullM={...m,cache,code,photos};
+    const fullM={...m,cache,code,holderPhoto,photos};
     if(fmt==='1:1')Print.paintSquare(node,fullM);
     else if(fmt==='9:16')Print.paintStory(node,fullM);
     else if(fmt==='long')Print.paintLong(node,fullM);

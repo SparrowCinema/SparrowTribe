@@ -3,11 +3,13 @@ const editionOf=f=>f.version||'';
 module.exports=(()=>{
   const W=1080,H=1440,serif='"Noto Serif SC","Songti SC",serif',sans='"PingFang SC","Noto Sans SC",sans-serif',mono='"IBM Plex Mono",Menlo,monospace';
   const THEMES={
+    passport:{paper:'#561614',card:'#6a1d1a',ink:'#fff4dc',muted:'#dfb8a0',accent:'#e2c17e',accent2:'#f7dca0',line:'#8b3930',dark:true},
     paper:{paper:'#f7f1e3',card:'#efe7d4',ink:'#173e35',muted:'#586d65',accent:'#a0392d',accent2:'#2f6f6c',line:'#d5c8ae',dark:false},
     poster:{paper:'#141918',card:'#1d2422',ink:'#fff5dd',muted:'#a9b3ac',accent:'#d1ed91',accent2:'#f2c97d',line:'#2d3735',dark:true},
     ticket:{paper:'#611826',card:'#742031',ink:'#fff4db',muted:'#e0b8b0',accent:'#f2c97d',accent2:'#ffdba0',line:'#8e3848',dark:true},
     review:{paper:'#f2f4f0',card:'#ffffff',ink:'#182220',muted:'#5c6b66',accent:'#1f6e66',accent2:'#b84a39',line:'#d6dcd5',dark:false}
   };
+  const POSTER_LIGHT={paper:'#f5f2ea',card:'#ffffff',ink:'#18201e',muted:'#5d6864',accent:'#8e2a22',accent2:'#2f6f6c',line:'#d8d1c2',dark:false};
   const DECK_ITEMS=[
     ['cover','封面','Cover'],
     ['stats','观影数据','Stats'],
@@ -33,9 +35,34 @@ module.exports=(()=>{
     ['missed','最遗憾错过','Most missed','film'],
     ['moment','最难忘的瞬间','Unforgettable moment','text']
   ];
-  const themeOf=s=>THEMES[s]||THEMES.paper;
+  function themeOf(s,m){
+    const base=s==='poster'&&m?.posterTone==='light'?POSTER_LIGHT:(THEMES[s]||THEMES.paper);
+    if(s==='poster'&&m?.accentColor&&/^#[0-9a-f]{6}$/i.test(m.accentColor))return {...base,accent:m.accentColor};
+    return base;
+  }
+  const focusY=f=>f==='top'?0.15:f==='bottom'?0.85:0.5;
+  function extractAccent(im,dark=true){
+    try{
+      if(!im||!im.width||typeof document==='undefined')return '';
+      const cv=document.createElement('canvas');cv.width=16;cv.height=16;
+      const c=cv.getContext('2d');c.drawImage(im,0,0,16,16);
+      const d=c.getImageData(0,0,16,16).data;
+      let best=null,bestScore=-1;
+      for(let i=0;i<d.length;i+=4){
+        const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,lum=(0.299*r+0.587*g+0.114*b)/255;
+        const okLum=dark?(lum>0.38&&lum<0.88):(lum>0.18&&lum<0.62);
+        const sc=sat*(okLum?2:0.4)+(dark?lum*0.4:(1-lum)*0.4);
+        if(sc>bestScore){bestScore=sc;best=[r,g,b];}
+      }
+      if(!best)return '';
+      const clamp=v=>Math.max(0,Math.min(255,Math.round(v)));
+      const boost=dark?1.15:0.85;
+      const hex=v=>clamp(v*boost).toString(16).padStart(2,'0');
+      return '#'+hex(best[0])+hex(best[1])+hex(best[2]);
+    }catch{return '';}
+  }
   const num=n=>String(n).padStart(2,'0');
-  const titleOf=(m,f)=>[m.p?.filmTitles?.[f.id]||f.cn,editionOf(f)].filter(Boolean).join(' · ');
+  const titleOf=(m,f)=>[m.p?.filmTitles?.[f.id]||f.cn,typeof editionOf==='function'?editionOf(f):(f.version||'')].filter(Boolean).join(' · ');
   const photoImg=p=>p&&typeof p==='object'&&'img' in p?p.img:p;
   const photoTag=p=>p&&typeof p==='object'&&typeof p.tag==='string'?p.tag:'';
 
@@ -62,7 +89,7 @@ module.exports=(()=>{
     const showByKey=new Map();
     if(Array.isArray(m.shows)){
       for(const s of m.shows){
-        const k=s.key||s.k||'';
+        const k=s.key||s.k||(typeof keyOf==='function'?keyOf(s):'');
         if(k)showByKey.set(k,s);
       }
     }
@@ -191,11 +218,42 @@ module.exports=(()=>{
       c.restore();
       return show.length;
     }
-    function image(im,x,y,w,h,fit=false,r=0){
+    function image(im,x,y,w,h,fit=false,r=0,fy=0.5){
       if(!im||!im.width||!im.height)return;
       const k=(fit?Math.min:Math.max)(w/im.width,h/im.height),iw=im.width*k,ih=im.height*k;
       c.save();if(r){rr(x,y,w,h,r);c.clip();}else{c.beginPath();c.rect(x,y,w,h);c.clip();}
-      c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore();
+      c.drawImage(im,x+(w-iw)/2,y+(h-ih)*fy,iw,ih);c.restore();
+    }
+    function drawHeroBg(x,y,w,h){
+      const fy=focusY(m.coverFocus),pList=(m.photos||[]).map(photoImg).filter(im=>im&&im.width);
+      const src=m.coverSource||'poster';
+      if(src==='collage'){
+        const pool=pList.length>=2?pList:(m.films||[]).slice(0,4).map(f=>m.cache&&m.cache.get(f.id)).filter(Boolean);
+        if(pool.length>=2){
+          const halfW=Math.floor(w/2),halfH=Math.floor(h/2);
+          if(pool.length===2){image(pool[0],x,y,halfW,h,false,0,fy);image(pool[1],x+halfW,y,w-halfW,h,false,0,fy);}
+          else if(pool.length===3){image(pool[0],x,y,halfW,h,false,0,fy);image(pool[1],x+halfW,y,w-halfW,halfH,false,0,fy);image(pool[2],x+halfW,y+halfH,w-halfW,h-halfH,false,0,fy);}
+          else{image(pool[0],x,y,halfW,halfH,false,0,fy);image(pool[1],x+halfW,y,w-halfW,halfH,false,0,fy);image(pool[2],x,y+halfH,halfW,h-halfH,false,0,fy);image(pool[3],x+halfW,y+halfH,w-halfW,h-halfH,false,0,fy);}
+          return true;
+        }
+      }
+      if(src==='photo'&&pList.length){
+        image(pList[Math.min(pList.length-1,Math.max(0,Number(m.coverPhotoIdx)||0))],x,y,w,h,false,0,fy);
+        return true;
+      }
+      const f0=m.films?.[0],im=f0&&m.cache&&m.cache.get(f0.id);
+      if(im){image(im,x,y,w,h,false,0,fy);return true;}
+      return false;
+    }
+    function passportSeal(cx,cy,r){
+      c.save();c.translate(cx,cy);c.rotate(-0.18);c.strokeStyle=th.accent;c.fillStyle=th.accent;c.globalAlpha=0.92;
+      c.lineWidth=4;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
+      c.lineWidth=1.5;c.beginPath();c.arc(0,0,r*0.84,0,Math.PI*2);c.stroke();
+      c.textAlign='center';c.textBaseline='middle';
+      c.font='700 16px '+mono;c.fillText('SPARROW PASSPORT',0,-r*0.46,r*1.4);
+      c.font='900 24px '+serif;c.fillText((m.p.city||m.p.name||'').slice(0,8),0,0,r*1.45);
+      c.font='700 17px '+mono;c.fillText(String(m.p.start||'').slice(0,4)+' EDITION',0,r*0.44,r*1.4);
+      c.restore();
     }
     function film(f,x,y,w,h,r=6){
       const im=m.cache&&m.cache.get(f.id);
@@ -218,7 +276,7 @@ module.exports=(()=>{
     function stamp(item,cx,cy,size){
       const id=item.f.id;let hash=0;for(let i=0;i<id.length;i++)hash=(hash*31+id.charCodeAt(i))|0;
       const shape=Math.abs(hash)%3,tilt=((Math.abs(hash>>3)%15)-7)*Math.PI/180;
-      const col=th.accent;
+      const col=th.dark?th.accent:th.accent;
       c.save();c.translate(cx,cy);c.rotate(tilt);c.globalAlpha=0.88;
       c.strokeStyle=col;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
       const s=size/2;
@@ -249,7 +307,7 @@ module.exports=(()=>{
       c.fillStyle='#fff6e2';c.fillText(label,x+14,y+29,tw-28);
       c.restore();
     }
-    return {t,rect,rr,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge};
+    return {t,rect,rr,pill,text,wrap,image,drawHeroBg,passportSeal,film,drawQR,stars,stamp,tagBadge};
   }
 
   function kpiList(st,m){
@@ -274,9 +332,9 @@ module.exports=(()=>{
   }
 
   function paint(cv,m,part){
-    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
-    const {t,rect,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge}=d;
-    const dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review';
+    const c=cv.getContext('2d'),th=themeOf(m.style,m),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,drawHeroBg,passportSeal,film,drawQR,stars,stamp,tagBadge}=d;
+    const dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review',pass=m.style==='passport';
     c.save();rect(0,0,W,H,th.paper);
     if(!part){
       text(t('选一部电影，开始排版','Choose a film to begin'),68,680,62,940,th.ink,serif);
@@ -284,19 +342,59 @@ module.exports=(()=>{
       c.restore();return;
     }
     const st=computeStats(m),f=part.films?.[0],n=m.films.length;
-    if(part.type==='cover'&&dark&&f){
-      image(m.cache&&m.cache.get(f.id),0,0,W,1090);
+    if(part.type==='cover'&&dark){
+      drawHeroBg(0,0,W,1090);
       const g=c.createLinearGradient(0,0,0,1090);
-      g.addColorStop(0,'rgba(0,0,0,.78)');g.addColorStop(.35,'rgba(0,0,0,.04)');g.addColorStop(1,th.paper);
+      if(m.posterTone==='light'){
+        g.addColorStop(0,'rgba(245,242,234,.72)');g.addColorStop(.38,'rgba(245,242,234,.08)');g.addColorStop(1,th.paper);
+      }else{
+        g.addColorStop(0,'rgba(0,0,0,.78)');g.addColorStop(.35,'rgba(0,0,0,.04)');g.addColorStop(1,th.paper);
+      }
       rect(0,0,W,1090,g);
     }
-    text('SPARROW   /   FILM PASSPORT',64,76,26,535,th.ink,mono,600);
+    if(pass){
+      c.strokeStyle=th.accent;c.lineWidth=3;c.strokeRect(28,28,W-56,H-56);
+      c.lineWidth=1;c.strokeRect(40,40,W-80,H-80);
+    }
+    text('SPARROW   /   FILM PASSPORT',64,76,26,535,pass?th.accent:th.ink,mono,600);
     text(m.all?t('片单进度','COVERAGE'):t('本届实看','FESTIVAL DIARY'),1016,76,26,260,th.accent,sans,700,'right');
-    rect(64,107,952,2,th.ink);
+    rect(64,107,952,2,pass?th.accent:th.ink);
 
     if(part.type==='cover'){
       const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
-      if(review){
+      if(pass){
+        const serial='SP-'+String(m.p.start||'2026').slice(0,4)+'-'+String(m.p.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+        text(t('麻雀观影护照 · 典藏版','FILM PASSPORT · COLLECTOR EDITION'),64,170,25,680,th.accent,mono,700);
+        text(m.p.name,64,254,72,720,th.ink,serif,900);
+        text([m.city||m.p.city,m.p.period].filter(Boolean).join('   ·   '),66,312,28,720,th.muted);
+        // Holder avatar + passport metadata card
+        pill(64,352,952,238,18,th.card,th.accent);
+        if(m.holderPhoto){image(m.holderPhoto,94,382,176,176,false,88);}
+        else{
+          pill(94,382,176,176,88,th.paper,th.accent);
+          text((m.holderName||'SP').slice(0,2).toUpperCase(),182,488,56,140,th.accent,serif,900,'center');
+        }
+        text(t('护照持有人','PASSPORT HOLDER'),302,422,22,420,th.muted,mono,700);
+        text(m.holderName||t('麻雀影迷','Cinephile'),302,474,44,420,th.ink,serif,900);
+        text(t('护照编号 ','NO. ')+serial,302,522,24,420,th.accent,mono,700);
+        text((m.city||m.p.city||t('观影足迹','Festival'))+'   ·   '+(st.days?st.days+t(' 天',' days'):st.count+t(' 部',' films')),302,562,24,420,th.muted);
+        passportSeal(884,470,96);
+        // Collector ticket stub preview
+        pill(64,622,952,370,18,th.card,th.line);
+        for(let i=92;i<990;i+=28)rect(i,642,14,2,th.accent);
+        for(let i=92;i<990;i+=28)rect(i,970,14,2,th.accent);
+        if(f)film(f,96,670,184,274,8);
+        text(t('典藏票根 · 本届首选','COLLECTOR STUB · TOP PICK'),312,718,22,660,th.accent,mono,700);
+        if(f){
+          text(titleOf(m,f),312,782,48,660,th.ink,serif,900);
+          text([f.dir,f.year].filter(Boolean).join(' · '),312,834,26,660,th.muted);
+        }
+        text(num(n)+' '+t('部电影','FILMS')+'   ·   '+dur,312,918,36,660,th.accent,serif,900);
+        drawQR(848,1038,168);
+        text(t('观影足迹 · ','FOOTPRINT · ')+(m.city||m.p.city||m.p.name),64,1096,34,740,th.accent,serif,700);
+        text((st.days?st.days+t(' 个观影日 · ', ' days · '):'')+(st.countryCount?st.countryCount+t(' 国/地区 · ',' countries · '):'')+st.directorCount+t(' 位导演',' directors'),64,1152,26,740,th.muted);
+        wrap(m.caption,64,1228,36,740,46,2,th.ink,serif,600);
+      }else if(review){
         text(t('影迷数据报告','FESTIVAL DATA REVIEW'),64,174,26,950,th.accent,mono,700);
         text(m.p.name,64,255,74,950,th.ink,serif,900);
         text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),66,312,28,940,th.muted);
@@ -510,22 +608,28 @@ module.exports=(()=>{
     c.restore();
   }
 
+  // Bespoke 1:1 square card (1080x1080) for WeChat Moments 9-grid
   function paintSquare(cv,m){
-    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
-    const {t,rect,text,wrap,image,film,drawQR}=d;
-    const st=computeStats(m),f=m.films[0],dark=m.style==='poster';
+    const c=cv.getContext('2d'),th=themeOf(m.style,m),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,drawHeroBg,passportSeal,film,drawQR}=d;
+    const st=computeStats(m),f=m.films[0],dark=m.style==='poster',pass=m.style==='passport';
     c.save();rect(0,0,W,W,th.paper);
-    if(dark&&f){
-      image(m.cache&&m.cache.get(f.id),0,0,W,W);
+    if(dark){
+      drawHeroBg(0,0,W,W);
       const g=c.createLinearGradient(0,0,0,W);
-      g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.45,'rgba(12,16,15,.22)');g.addColorStop(1,'rgba(12,16,15,.94)');
+      if(m.posterTone==='light'){
+        g.addColorStop(0,'rgba(245,242,234,.72)');g.addColorStop(.45,'rgba(245,242,234,.22)');g.addColorStop(1,'rgba(245,242,234,.95)');
+      }else{
+        g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.45,'rgba(12,16,15,.22)');g.addColorStop(1,'rgba(12,16,15,.94)');
+      }
       rect(0,0,W,W,g);
     }
-    text('SPARROW / FILM PASSPORT',60,68,24,600,th.ink,mono,700);
+    if(pass){c.strokeStyle=th.accent;c.lineWidth=3;c.strokeRect(24,24,W-48,W-48);}
+    text('SPARROW / FILM PASSPORT',60,68,24,600,pass?th.accent:th.ink,mono,700);
     text(m.all?t('片单进度','COVERAGE'):t('影展总结','FESTIVAL'),1020,68,24,260,th.accent,sans,700,'right');
-    rect(60,92,960,2,th.ink);
+    rect(60,92,960,2,pass?th.accent:th.ink);
     text(m.p.name,60,176,62,960,th.ink,serif,900);
-    text([m.p.city,m.p.period].filter(Boolean).join('  ·  '),60,224,26,960,th.muted);
+    text([m.city||m.p.city,m.p.period].filter(Boolean).join('  ·  '),60,224,26,960,th.muted);
     if(!dark&&f){
       film(f,60,264,348,522,12);
       const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
@@ -534,6 +638,7 @@ module.exports=(()=>{
       const topShow=(m.top&&m.top.length?m.top:m.films).slice(0,4);
       text(m.top?.length?t('我的最爱','MY FAVOURITES'):t('观影精选','HIGHLIGHTS'),454,522,22,560,th.accent,mono,700);
       topShow.forEach((it,i)=>text(num(i+1)+'  '+titleOf(m,it),454,572+i*54,30,560,th.ink,serif,700));
+      if(pass)passportSeal(908,354,76);
     }else{
       const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
       text(st.count+t(' 部电影',' FILMS')+'  ·  '+dur,60,720,48,740,th.accent,serif,900);
@@ -546,21 +651,26 @@ module.exports=(()=>{
     c.restore();
   }
 
+  // Bespoke 9:16 vertical story (1080x1920) for IG Story / wallpaper
   function paintStory(cv,m){
-    const SH=1920,c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
-    const {t,rect,pill,text,wrap,image,film,drawQR}=d;
-    const st=computeStats(m),f=m.films[0],dark=m.style==='poster';
+    const SH=1920,c=cv.getContext('2d'),th=themeOf(m.style,m),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,drawHeroBg,passportSeal,film,drawQR}=d;
+    const st=computeStats(m),f=m.films[0],dark=m.style==='poster',pass=m.style==='passport';
     c.save();rect(0,0,W,SH,th.paper);
-    if(f){
-      image(m.cache&&m.cache.get(f.id),0,0,W,980);
+    if(drawHeroBg(0,0,W,980)){
       const g=c.createLinearGradient(0,0,0,980);
-      g.addColorStop(0,'rgba(12,16,15,.74)');g.addColorStop(.45,dark?'rgba(12,16,15,.15)':'rgba(12,16,15,.22)');g.addColorStop(1,th.paper);
+      if(dark&&m.posterTone==='light'){
+        g.addColorStop(0,'rgba(245,242,234,.7)');g.addColorStop(.45,'rgba(245,242,234,.14)');g.addColorStop(1,th.paper);
+      }else{
+        g.addColorStop(0,'rgba(12,16,15,.74)');g.addColorStop(.45,dark?'rgba(12,16,15,.15)':'rgba(12,16,15,.22)');g.addColorStop(1,th.paper);
+      }
       rect(0,0,W,980,g);
     }
-    text('SPARROW   /   FILM PASSPORT',64,92,26,640,'#fff6e2',mono,700);
+    if(pass){c.strokeStyle=th.accent;c.lineWidth=3;c.strokeRect(24,24,W-48,SH-48);passportSeal(912,236,84);}
+    text('SPARROW   /   FILM PASSPORT',64,92,26,640,dark&&m.posterTone==='light'?th.ink:'#fff6e2',mono,700);
     text(m.all?t('片单进度','COVERAGE'):t('本届实看','DIARY'),1016,92,26,260,th.dark?th.accent:'#ffd685',sans,700,'right');
     text(m.p.name,64,772,78,950,th.ink,serif,900);
-    text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,838,30,950,th.muted);
+    text([m.city||m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,838,30,950,th.muted);
     const k4=kpiList(st,m).slice(0,4);
     k4.forEach(([val,lbl],i)=>{
       const x=64+i*244;
@@ -584,11 +694,12 @@ module.exports=(()=>{
     c.restore();
   }
 
+  // Bespoke continuous editorial long image (NOT stitched 3:4 pages)
   function longPlan(m){
     const st=computeStats(m);
     const hidden=new Set(Array.isArray(m.deckHidden)?m.deckHidden:[]);
     const show=k=>!hidden.has(k);
-    const heroH=m.style==='poster'?920:m.style==='review'?430:680;
+    const heroH=m.style==='poster'?920:m.style==='passport'?760:m.style==='review'?430:680;
     const kpis=show('stats')?kpiList(st,m):[];
     const kpiRows=Math.ceil(kpis.length/3);
     const kpiH=kpiRows?110+kpiRows*182+20:0;
@@ -616,32 +727,60 @@ module.exports=(()=>{
 
   function paintLong(cv,m){
     const plan=longPlan(m),HLong=plan.total;
-    const c=cv.getContext('2d'),th=themeOf(m.style),d=makeDraw(c,th,m);
-    const {t,rect,pill,text,wrap,image,film,drawQR,stars,stamp,tagBadge}=d;
-    const {st}=plan,f0=m.films[0],dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review';
+    const c=cv.getContext('2d'),th=themeOf(m.style,m),d=makeDraw(c,th,m);
+    const {t,rect,pill,text,wrap,image,drawHeroBg,passportSeal,film,drawQR,stars,stamp,tagBadge}=d;
+    const {st}=plan,f0=m.films[0],dark=m.style==='poster',ticket=m.style==='ticket',review=m.style==='review',pass=m.style==='passport';
     const dur=Math.floor(st.mins/60)+'h '+num(st.mins%60)+'m';
     c.save();rect(0,0,W,HLong,th.paper);
+    if(pass){c.strokeStyle=th.accent;c.lineWidth=3;c.strokeRect(24,24,W-48,HLong-48);}
 
     let y=0;
-    if(dark&&f0){
-      image(m.cache&&m.cache.get(f0.id),0,0,W,820);
+    // 1. Bespoke Hero Masthead
+    if(dark){
+      drawHeroBg(0,0,W,820);
       const g=c.createLinearGradient(0,0,0,820);
-      g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.4,'rgba(12,16,15,.1)');g.addColorStop(1,th.paper);
+      if(m.posterTone==='light'){
+        g.addColorStop(0,'rgba(245,242,234,.72)');g.addColorStop(.4,'rgba(245,242,234,.12)');g.addColorStop(1,th.paper);
+      }else{
+        g.addColorStop(0,'rgba(12,16,15,.72)');g.addColorStop(.4,'rgba(12,16,15,.1)');g.addColorStop(1,th.paper);
+      }
       rect(0,0,W,820,g);
-      text('SPARROW   /   FILM PASSPORT',64,74,24,600,'#fff5dd',mono,700);
+      text('SPARROW   /   FILM PASSPORT',64,74,24,600,m.posterTone==='light'?th.ink:'#fff5dd',mono,700);
       text(m.all?t('片单进度','COVERAGE'):t('影展年度档案','FESTIVAL ARCHIVE'),1016,74,24,300,th.accent,sans,700,'right');
-      rect(64,100,952,2,'rgba(255,245,221,.38)');
+      rect(64,100,952,2,m.posterTone==='light'?th.line:'rgba(255,245,221,.38)');
       text(m.p.name,64,650,82,950,th.ink,serif,900);
-      text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,714,30,950,th.muted);
-      text((m.top?.length?'NO. 01   /   ':'')+titleOf(m,f0),64,782,42,950,th.accent,serif,700);
+      text([m.city||m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,714,30,950,th.muted);
+      if(f0)text((m.top?.length?'NO. 01   /   ':'')+titleOf(m,f0),64,782,42,950,th.accent,serif,700);
       text(st.count+t(' 部电影',' FILMS')+'   ·   '+dur+(m.all?t('   ·   含别处观看','   ·   Incl. elsewhere'):''),64,846,30,950,th.ink,sans,600);
+      y=plan.heroH;
+    }else if(pass){
+      const serial='SP-'+String(m.p.start||'2026').slice(0,4)+'-'+String(m.p.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+      text('SPARROW   /   COLLECTOR PASSPORT',64,74,24,640,th.accent,mono,700);
+      text(m.all?t('片单进度','COVERAGE'):t('护照典藏版','COLLECTOR'),1016,74,24,260,th.accent,sans,700,'right');
+      rect(64,102,952,2,th.accent);
+      text(m.p.name,64,196,74,760,th.ink,serif,900);
+      text([m.city||m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,252,28,760,th.muted);
+      pill(64,292,952,216,18,th.card,th.accent);
+      if(m.holderPhoto){image(m.holderPhoto,92,320,160,160,false,80);}
+      else{pill(92,320,160,160,80,th.paper,th.accent);text((m.holderName||'SP').slice(0,2).toUpperCase(),172,418,48,130,th.accent,serif,900,'center');}
+      text(t('护照持有人','HOLDER')+'   ·   '+serial,280,356,22,460,th.accent,mono,700);
+      text(m.holderName||t('麻雀影迷','Cinephile'),280,408,42,460,th.ink,serif,900);
+      text(st.count+t(' 部电影 · ',' films · ')+dur+(st.days?' · '+st.days+t(' 天','d'):''),280,456,26,460,th.muted);
+      passportSeal(888,400,88);
+      if(f0){
+        pill(64,536,952,188,16,th.card,th.line);
+        film(f0,88,556,100,148,6);
+        text(t('典藏票根 · 本届首选','COLLECTOR STUB · TOP PICK'),214,598,22,760,th.accent,mono,700);
+        text(titleOf(m,f0),214,650,42,760,th.ink,serif,900);
+        text([f0.dir,f0.year].filter(Boolean).join(' · '),214,694,24,760,th.muted);
+      }
       y=plan.heroH;
     }else if(review){
       text('SPARROW   /   FESTIVAL DATA REVIEW',64,74,24,640,th.accent,mono,700);
       text(m.all?t('片单进度','COVERAGE'):t('本届实看','DIARY'),1016,74,24,260,th.muted,mono,700,'right');
       rect(64,102,952,3,th.ink);
       text(m.p.name,64,206,76,950,th.ink,serif,900);
-      text([m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,262,28,950,th.muted);
+      text([m.city||m.p.city,m.p.period].filter(Boolean).join('   ·   '),64,262,28,950,th.muted);
       pill(64,300,952,96,16,th.card,th.line);
       text(t('本届观影 ','WATCHED ')+st.count+t(' 部',' FILMS'),96,360,36,440,th.accent,serif,900);
       text(dur+(m.all?t(' · 片单进度 ',' · Coverage ')+(100*st.count/Math.max(1,m.total)).toFixed(1)+'%':''),984,358,28,460,th.ink,mono,700,'right');
@@ -652,7 +791,7 @@ module.exports=(()=>{
       rect(64,100,952,3,th.ink);
       if(!ticket)rect(64,108,952,1,th.ink);
       text(m.p.name,64,202,74,950,th.ink,serif,900);
-      text([m.p.city,m.p.period].filter(Boolean).join('   /   '),64,256,28,950,th.muted);
+      text([m.city||m.p.city,m.p.period].filter(Boolean).join('   /   '),64,256,28,950,th.muted);
       if(ticket){
         for(let i=0;i<W;i+=36){rect(i,288,20,3,th.accent);rect(i,640,20,3,th.accent);}
         for(let py=320;py<626;py+=40){rect(32,py,16,22,th.accent);rect(1032,py,16,22,th.accent);}
@@ -679,6 +818,7 @@ module.exports=(()=>{
       y+=112;
     };
 
+    // 2. KPI Dashboard Grid
     if(plan.kpiH){
       secHead('本届观影数据','Festival Overview');
       plan.kpis.forEach(([val,lbl],i)=>{
@@ -690,6 +830,7 @@ module.exports=(()=>{
       y+=Math.ceil(plan.kpis.length/3)*182+18;
     }
 
+    // 3. 6 Free-form Highlights
     if(plan.picksH){
       secHead('影展之最','Festival Highlights');
       plan.pickCards.forEach(([k,zh,en],i)=>{
@@ -712,6 +853,7 @@ module.exports=(()=>{
       y+=16;
     }
 
+    // 4. Ranked TOP Spotlight
     if(plan.topH){
       secHead('私人最爱榜','My Favourites');
       const first=plan.topFilms[0];
@@ -736,6 +878,7 @@ module.exports=(()=>{
       y+=24;
     }
 
+    // 5. Data Insights
     if(plan.analysisH){
       secHead('国家、单元与口味','Data Insights');
       if(st.topCountries.length||st.topSections.length){
@@ -782,6 +925,7 @@ module.exports=(()=>{
       y+=18;
     }
 
+    // 6. Flowing Film Poster Contact Sheet
     if(plan.wallH){
       secHead('全部影片海报墙','Film Index');
       plan.wallFilms.forEach((it,i)=>{
@@ -797,6 +941,7 @@ module.exports=(()=>{
       y+=Math.ceil(plan.wallFilms.length/plan.wallCols)*plan.wallRowH+24;
     }
 
+    // 7. Editorial Photo Journal Collage
     if(plan.photoH){
       secHead('我的影展瞬间','Photo Journal');
       const a=plan.photos;
@@ -815,6 +960,7 @@ module.exports=(()=>{
       y+=24;
     }
 
+    // 8. Collector Stamps Ribbon
     if(plan.stampH){
       secHead('典藏印章','Passport Stamps');
       plan.stamps.forEach((it,i)=>{
@@ -824,6 +970,7 @@ module.exports=(()=>{
       y+=Math.ceil(plan.stamps.length/4)*246+20;
     }
 
+    // 9. Closing Quote & Brand Footer
     rect(64,y,952,2,th.ink);y+=36;
     if(m.caption){
       text('“',64,y+52,64,70,th.accent,serif,900);

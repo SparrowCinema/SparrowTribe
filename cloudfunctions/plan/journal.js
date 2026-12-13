@@ -20,8 +20,11 @@ function sanitize(value){
   return {here,elsewhere:ids(value.elsewhere).filter(id=>!selected.has(id)),
     top:ids(value.top).filter(id=>selected.has(id)).slice(0,10),
     city:string('city',80),caption:string('caption',48),
-    style:['paper','poster','ticket','review'].includes(value.style)?value.style:'paper',
+    style:['passport','paper','poster','ticket','review'].includes(value.style)?value.style:'paper',
     scope:value.scope==='all'?'all':'here',
+    posterTone:value.posterTone==='light'?'light':'dark',
+    coverSource:['poster','photo','collage'].includes(value.coverSource)?value.coverSource:'poster',
+    coverFocus:['top','center','bottom'].includes(value.coverFocus)?value.coverFocus:'center',
     picks,deckOrder:deckOrder.length?deckOrder:DECK.slice(),deckHidden};
 }
 module.exports=async function journal(db,openid,event){

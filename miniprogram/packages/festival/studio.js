@@ -2,6 +2,7 @@ const app=getApp();
 const U=require('../../utils/util.js');
 const W=require('../../utils/watched.js');
 const I=require('../../utils/i18n.js');
+const Eco=require('../../utils/ecosystem.js');
 const Scope=require('../../utils/festival-scope.js');
 const M=require('./model.js');
 const Print=require('./print.js');
@@ -11,7 +12,8 @@ const toast=title=>wx.showToast({title,icon:'none'});
 const ask=content=>new Promise(resolve=>wx.showModal({title:t('我的影展总结','Festival journal'),content,success:r=>resolve(r.confirm),fail:()=>resolve(false)}));
 Page({
   data:{en:false,mode:'pick',format:'3:4',rows:[],photos:[],pos:0,count:0,query:'',filter:'all',top:[],rest:[],cities:[],busy:false,
-    syncPassport:false,picksOpen:false,deckOpen:false,deckRows:[],filmNames:[],filmIds:[],photoTags:[],picks:{},pickLabels:{}},
+    syncPassport:false,picksOpen:false,deckOpen:false,deckRows:[],filmNames:[],filmIds:[],photoTags:[],picks:{},pickLabels:{},
+    posterTone:'dark',coverSource:'poster',coverFocus:'center'},
   onLoad(q){
     this.id=q.id;this.seq=0;this.cache=new Map();
     const en=I.isEn();
@@ -49,7 +51,7 @@ Page({
   onUnload(){this.dead=true;this.seq++;clearTimeout(this.timer);this.off&&this.off();this.cache.clear();},
   onShareAppMessage(){return {title:this.p?this.p.name+' · '+t('生成你的影展总结','Create your recap'):t('麻雀观影护照','Film Passport'),path:'/pages/programme/programme?id='+encodeURIComponent(this.id)};},
   model(){
-    return {...M.printModel(this.state,this.lookup,{watched:W.all(),shows:this.shows||[]}),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};
+    return {...M.printModel(this.state,this.lookup,{watched:W.all(),shows:this.shows||[],holderName:W.holder?W.holder():'',holderPhotoSrc:W.photo?W.photo():''}),p:this.p,photos:this.data.photos,en:this.data.en,seq:this.seq};
   },
   refresh(){
     const s=this.state,all=new Set(s.here),others=new Set(s.elsewhere),rank=new Set(s.top);
@@ -68,7 +70,8 @@ Page({
     }
     this.setData({rows,here:all.size,elsewhere:others.size,percent:((all.size+others.size)*100/this.films.length).toFixed(1),
       top:s.top.map(id=>this.cards.get(id)),rest:s.here.filter(id=>!rank.has(id)).map(id=>this.cards.get(id)),
-      styleId:s.style,city:s.city,caption:s.caption,scope:s.scope,count,pos:Math.max(0,Math.min(count-1,this.data.pos)),
+      styleId:s.style,posterTone:s.posterTone||'dark',coverSource:s.coverSource||'poster',coverFocus:s.coverFocus||'center',
+      city:s.city,caption:s.caption,scope:s.scope,count,pos:Math.max(0,Math.min(count-1,this.data.pos)),
       deckRows,picks:s.picks||{},pickLabels});
     this.preview();
   },
@@ -102,6 +105,38 @@ Page({
     this.setData({[k]:!this.data[k]});
   },
   toggleSync(){this.setData({syncPassport:!this.data.syncPassport});},
+  syncFromPassport(){
+    const data=app.globalData.data;if(!data||!this.p)return;
+    const idx=U.index(data),fresh=M.edition(this.p,data,idx,W.all());
+    const ids=fresh.state.here.concat(fresh.state.elsewhere);
+    if(!ids.length)return toast(t('护照暂无本届片单记录','No passport records for this edition'));
+    this.undo={here:this.state.here.slice(),elsewhere:this.state.elsewhere.slice(),top:this.state.top.slice()};
+    if(fresh.state.here.length)M.change(this.state,fresh.state.here,'here');
+    if(fresh.state.elsewhere.length)M.change(this.state,fresh.state.elsewhere.filter(id=>!this.state.here.includes(id)),'elsewhere');
+    this.setData({canUndo:true});this.dirty();this.refresh();toast(t('已从护照同步 '+ids.length+' 部','Synced '+ids.length+' from passport'));
+  },
+  importLB(){
+    if(!wx.chooseMessageFile)return toast(t('当前微信版本不支持选择文件','File picker unavailable'));
+    wx.chooseMessageFile({count:1,type:'file',extension:['csv'],success:r=>{
+      const path=r.tempFiles&&r.tempFiles[0]&&r.tempFiles[0].path;if(!path)return;
+      try{
+        const text=wx.getFileSystemManager().readFileSync(path,'utf8');
+        const res=Eco.parseImportCSV(text,this.films,W.all());
+        const here=[],elsewhere=[];
+        for(const item of res.matched||[]){
+          if(item.kind==='want')continue;
+          const d=item.date||'';
+          if(d&&this.p.start&&d>=this.p.start&&(!this.p.end||d<=this.p.end))here.push(item.film.id);else elsewhere.push(item.film.id);
+        }
+        if(!here.length&&!elsewhere.length)return toast(t('未匹配到本届片单影片','No matching films in CSV'));
+        this.undo={here:this.state.here.slice(),elsewhere:this.state.elsewhere.slice(),top:this.state.top.slice()};
+        if(here.length)M.change(this.state,here,'here');
+        if(elsewhere.length)M.change(this.state,elsewhere.filter(id=>!this.state.here.includes(id)),'elsewhere');
+        this.setData({canUndo:true});this.dirty();this.refresh();
+        toast(t('已导入 '+(here.length+elsewhere.length)+' 部','Imported '+(here.length+elsewhere.length)+' films'));
+      }catch(e){toast(t('CSV 读取失败，请选 Letterboxd 导出文件','Could not read CSV'));}
+    }});
+  },
   pickFilm(e){
     const k=e.currentTarget.dataset.field,idx=+e.detail.value;
     this.state.picks=this.state.picks||{};
