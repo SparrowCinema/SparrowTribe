@@ -75,6 +75,7 @@ assert.equal(print.routeArt.toString(),mini.routeArt.toString());
 assert.equal(print.routeCard.toString(),mini.routeCard.toString());
 const rd=f=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),studioSrc=rd('js/festival-studio.js');
 assert(/FestivalPrint\.routeCard\(/.test(studioSrc)&&!/FestivalPrint\.routeArt\(/.test(studioSrc),'档案页足迹用纸色印页 routeCard');
+assert(/HIDE_NO_LIST_UNTIL='2026'/.test(studioSrc)&&/yearOf\(p\)>HIDE_NO_LIST_UNTIL\|\|listed\(p\)/.test(studioSrc),'网页影展日历隐藏 2026 没片单的届次');
 assert(!/#153f38|#bd985c/.test(rd('styles/festival-studio.css')),'档案页不再用墨绿金色');
 assert(!extract('FestivalStudio').includes('fs-fp-grid'));
 const links=vm.runInNewContext(extract('FestivalStudio').replace('return {entry,stickyBar','return {mapLinks,entry,stickyBar')+'\nFestivalStudio.mapLinks',

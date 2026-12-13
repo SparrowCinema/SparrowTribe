@@ -70,7 +70,9 @@ Page({
     const data=app.globalData.data;
     if(!data||!data.programmes)return;
     this.idx=U.index(data);this.watched=W.all();this.today=M.today();
-    this.recs=this.editions(data,this.idx).map(p=>M.record(p,data,this.idx,this.watched));
+    // 2026 及更早、没有片单的届次不进影展日历（只是不显示，补上片单后自动出现），和网页一致
+    this.recs=this.editions(data,this.idx).map(p=>M.record(p,data,this.idx,this.watched))
+      .filter(r=>M.yearOf(r.p)>'2026'||(!r.p.datesOnly&&r.films.length>0));
     const v=this.data.view;
     if(v==='series')this.series();
     else if(v==='choose')this.choose();
