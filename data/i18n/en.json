@@ -354,7 +354,11 @@
     "新前沿": "New Frontier",
     "剧集": "Episodic",
     "剧集试播": "Episodic Pilot Showcase",
-    "官方剧照": "Official Still"
+    "官方剧照": "Official Still",
+    "影展总结、日历和档案全新改版": "Festival recap, calendar and archive redesigned",
+    "影展总结改成三步：选片、排名、出图，自动保存，护照里本届已记的电影会预先勾上，可一键撤销；每部片可单独切换本届或别处，批量勾选不会覆盖。影展日历改为按月时间线，只公布了日期的影展标「片单待公布」，风格万相等策展专题移到各自的专题页。个人地图并入总结的「足迹」页和「我的 › 我的影展档案」。节目页底栏只留一个按钮，分享网页加入海报、重排版面并缩短链接。网页和小程序同步更新。": "The festival recap now takes three steps: pick films, rank them, make the images, and it saves as you go. Films already stamped in your passport for this festival come pre-selected, with an undo. Each film has its own This festival / Elsewhere switch, and select-all never overwrites it. The festival calendar is now a month-by-month timeline; festivals with dates only show “Line-up to come”, and curated series such as Style Kaleidoscope moved to their own pages. Your personal map now lives in the recap’s Route page and in My › My festival archive. The programme page bar has one button, and the shared recap page gains posters, a cleaner layout and a shorter link. Website and mini program both updated.",
+    "从专题点「做一份影展总结」，或在影展日历选一届。三步完成：选片、排名、出图，改动自动保存。到「我的 › 我的影展档案」看已存的总结和影展足迹。云备份每届单独操作，不含照片，恢复后请保存到本机。": "Tap “Make a festival recap” on a programme, or pick an edition in the festival calendar. Three steps: pick films, rank them, make the images; changes save automatically. Open My › My festival archive for saved recaps and your festival route. Cloud backup works one festival at a time and leaves out photos; after restoring, save to this device.",
+    "在专题内点「做一份影展总结」，按选片、排名、出图三步完成。别处看过只算片单进度。记录自动保存在本机，备份不含照片，重新打开请到「我的 › 我的影展档案」。": "On a programme, tap “Make a festival recap” and go through three steps: pick films, rank them, make the images. Films seen elsewhere only count toward line-up progress. Records save automatically on this device; backups leave out photos. To reopen one, go to My › My festival archive."
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -33679,6 +33683,13 @@
     "影片页里的导演名字现在可以点：在「导演介绍」卡片或「影片信息」里点带浅下划线的导演名，就进到这位导演的页面。片库里这位导演的影片按年份排开，标出你看过的和还有排片的，下面附导演介绍。同一位导演在不同影展资料里的不同译名（如阿涅斯·瓦尔达和安妮华达）已归为同一人。导演页也可以转发给朋友。": "Director names on film pages are now links: tap an underlined name in the “About the director” card or in Film info to open that director's page. It lists every film by them in the library by year, marks the ones you've seen and the ones still screening, and ends with the director's bio. Different spellings of the same director across festival listings (such as Agnès Varda) now point to one person. You can also share a director page with friends.",
     "影片页里带浅下划线的导演名可以点，进到导演页：片库里这位导演的全部影片按年份排列，标出看过的和有排片的，下面附导演介绍。有照片的导演会显示头像，影片页的导演介绍卡片也会显示。编剧、主演、出镜里的名字是片库里的导演时也可以点，导演页另列这个人做编剧、主演或出镜的影片。": "Underlined director names on film pages open the director's page: every film by them in the library, by year, with the ones you've seen and the ones still screening marked, followed by the director's bio. Directors with a photo show it at the top, and in the director card on film pages. Names under Writer, Cast or Featuring link too when that person is also a director in the library, and the director page lists those films separately.",
     "影片信息里的编剧、主演和出镜，只要这个人也是片库里的导演，名字就带浅下划线，点进去是这位导演的页面。导演页在执导作品下面另列这个人做编剧、主演或出镜的影片，年份后面注明担任什么。": "In the film details, names under Writer, Cast or Featuring are now underlined when that person is also a director in the library; tap one to open their director page. Below the films they directed, the director page now lists the films they wrote or appeared in, with the role after the year.",
-    "影片页「导演介绍」卡片左边的圆圈，在只有一位导演、导演页有照片时换成照片，摄影者和授权写在导演页上。网站上从影片页进导演页再点返回，现在一层层退回你进来的地方，不再在影片页和导演页之间来回跳。短片合辑「收录短片」里每部短片的导演名字也能点了。": "On film pages, the circle in the “About the director” card now shows the director's photo when the film has one director and their page has a photo; the photographer and licence are on the director page. On the website, Back from a director page now steps back the way you came instead of bouncing between the film page and the director page. Director names for each short in a shorts programme are now links too."
+    "影片页「导演介绍」卡片左边的圆圈，在只有一位导演、导演页有照片时换成照片，摄影者和授权写在导演页上。网站上从影片页进导演页再点返回，现在一层层退回你进来的地方，不再在影片页和导演页之间来回跳。短片合辑「收录短片」里每部短片的导演名字也能点了。": "On film pages, the circle in the “About the director” card now shows the director's photo when the film has one director and their page has a photo; the photographer and licence are on the director page. On the website, Back from a director page now steps back the way you came instead of bouncing between the film page and the director page. Director names for each short in a shorts programme are now links too.",
+    "做一份影展总结": "Make a festival recap",
+    "做影展总结": "Make a festival recap",
+    "影展日历": "Festival calendar",
+    "我的影展档案": "My festival archive",
+    "历届与重要日期": "Editions & dates",
+    "片单待公布": "Line-up to come",
+    "影展足迹": "Festival route"
   }
 }

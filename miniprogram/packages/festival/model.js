@@ -5,7 +5,9 @@ const Print=require('./print.js');
 const series=p=>p.id.replace(/-20\d\d$/,'');
 const key=id=>'sparrow-festival-v1:'+id;
 function read(id){return wx.getStorageSync(key(id))||null;}
-function write(id,value){wx.setStorageSync(key(id),value);}
+function today(){const n=new Date();return [n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');}
+function write(id,value){wx.setStorageSync(key(id),Object.assign({},value,{savedAt:today()}));}
+function remove(id){wx.removeStorageSync(key(id));}
 const SCREENING_TYPES=[
   ['official','正式展映','Official'],
   ['extended','延长展映','Extended'],
@@ -51,7 +53,7 @@ function clean(raw,films){
   const here=ids(raw.here), elsewhere=ids(raw.elsewhere).filter(id=>!here.includes(id));
   const deckValid=new Set(Print.DECK_DEFAULT);
   const deckOrder=Array.isArray(raw.deckOrder)?[...new Set(raw.deckOrder.filter(k=>deckValid.has(k)))]:[];
-  const deckHidden=Array.isArray(raw.deckHidden)?[...new Set(raw.deckHidden.filter(k=>deckValid.has(k)))]:[];
+  const deckHidden=Array.isArray(raw.deckHidden)?[...new Set(raw.deckHidden.filter(k=>deckValid.has(k)))]:Print.DECK_HIDDEN_DEFAULT.slice();
   const typeValid=new Set(SCREENING_TYPES.map(x=>x[0]));
   const includeTypes=Array.isArray(raw.includeTypes)?[...new Set(raw.includeTypes.filter(k=>typeValid.has(k)))]:[];
   return {here,elsewhere,city:typeof raw.city==='string'?raw.city.slice(0,80):'',top:ids(raw.top).filter(id=>here.includes(id)).slice(0,10),
@@ -102,9 +104,10 @@ function edition(p,data,idx,watched){
   }
   const saved=read(p.id);
   const state=clean(saved||{here,elsewhere},films);
+  const savedAt=saved&&typeof saved.savedAt==='string'?saved.savedAt:'';
   if(!state.here.length&&state.elsewhere.length)state.scope='all';
   const cities=Array.from(new Set(shows.map(s=>idx.VN[s.v]?.city).concat((p.city||'').split(' · ')).filter(Boolean)));
-  return {films,shows,state,places,cities,saved:!!saved};
+  return {films,shows,state,places,cities,saved:!!saved,savedAt,preHere:here,preElse:elsewhere};
 }
 function change(state,ids,kind){
   const selected=new Set(ids);
@@ -145,11 +148,59 @@ function utf8Bytes(str){
   }
   return new Uint8Array(out);
 }
-function encodeRecap(p,state,holder){
-  const payload={v:1,e:p.id,n:(holder||'').slice(0,20),c:(state.city||'').slice(0,40),s:state.style||'paper',q:(state.caption||'').slice(0,48),
-    h:(state.here||[]).slice(0,200),x:(state.elsewhere||[]).slice(0,200),t:(state.top||[]).slice(0,10),p:state.picks||{}};
+
+// 城市坐标：先用内置的城市中心，再找有坐标的影院
+const CENTRES={'三亚':[18.25,109.51],'海口':[20.04,110.34],'陵水':[18.5,110.04],'杭州':[30.27,120.16],'上海':[31.23,121.47],'平遥':[37.19,112.18],
+  '厦门':[24.48,118.09],'北京':[39.9,116.4],'宁波':[29.87,121.55],'嘉兴':[30.75,120.76],'棕榈泉':[33.83,-116.55],
+  '鹿特丹':[51.92,4.48],'博尔德':[40.02,-105.27],'釜山':[35.18,129.08],'戛纳':[43.55,7.02],'柏林':[52.52,13.4],
+  '台北':[25.03,121.56],'香港':[22.32,114.17],'威尼斯':[45.44,12.32],'多伦多':[43.65,-79.38],'东京':[35.68,139.65]};
+function cityGeo(city,data){
+  if(!city)return null;
+  if(CENTRES[city])return CENTRES[city];
+  const v=data&&(data.venues||[]).find(v=>v.city===city&&U.geoOf(v));
+  if(v){const g=U.geoOf(v);return [g.lat,g.lng];}
+  return null;
+}
+function hostCity(r,data){
+  if(r.city&&cityGeo(r.city,data))return r.city;
+  return String(r.p.city||'').split(/[ ·、,\/]+/).map(x=>x.trim()).find(c=>c&&cityGeo(c,data))||'';
+}
+const yearOf=p=>String(p.start||'').slice(0,4)||(String(p.id).match(/20\d\d$/)||[''])[0];
+// 一届的概况：日历、历届页、影展档案都用这一份
+function record(p,data,idx,watched){
+  if(!idx.PG[p.id])return {p,films:[],here:[],saved:false,top:[],style:'',city:'',savedAt:''};
+  const r=edition(p,data,idx,watched);
+  return {p,films:r.films,here:r.saved?r.state.here:r.preHere,saved:r.saved,top:r.state.top,style:r.state.style,city:r.state.city,savedAt:r.savedAt};
+}
+function footprint(records,year,current,data){
+  const rs=records.filter(r=>(r.here.length||r.saved)&&(!year||yearOf(r.p)===year)).sort((a,b)=>String(a.p.start).localeCompare(String(b.p.start)));
+  const byCity=new Map();let films=0;
+  for(const r of rs){
+    films+=r.here.length;
+    const city=hostCity(r,data),g=city&&cityGeo(city,data);if(!g)continue;
+    const pt=byCity.get(city)||{city,lat:g[0],lon:g[1],date:r.p.start,count:0,current:false};
+    pt.count++;if(current&&r.p.id===current)pt.current=true;
+    byCity.set(city,pt);
+  }
+  return {year,festivals:rs.length,cities:byCity.size,films,points:[...byCity.values()]};
+}
+// 分享链接 v2：每部片用 4 位短码，和网页 js/festival-studio.js 的 shortCode 一致；短码撞了就退回 v1 的完整 id
+function shortCode(id){let h=2166136261;for(const ch of String(id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}return ('000'+(h%1679616).toString(36)).slice(-4);}
+function encodeRecap(p,state,holder,films){
+  const base={e:p.id,n:(holder||'').slice(0,20),c:(state.city||'').slice(0,40),s:state.style||'paper',q:(state.caption||'').slice(0,48)};
+  const h=(state.here||[]).slice(0,200),x=(state.elsewhere||[]).slice(0,200),t=(state.top||[]).slice(0,10),picks=state.picks||{};
+  const filmPick=k=>Print.PICK_FIELDS.some(([key,,,type])=>key===k&&type==='film');
+  const codes=new Map();let clash=false;
+  for(const f of films||[]){const c=shortCode(f.id);if(codes.has(c)&&codes.get(c)!==f.id)clash=true;codes.set(c,f.id);}
+  const known=id=>codes.get(shortCode(id))===id;
+  let payload;
+  if(films&&!clash&&[...h,...x,...t].every(known)){
+    const pk={};
+    for(const k of Object.keys(picks))pk[k]=filmPick(k)&&known(picks[k])?shortCode(picks[k]):picks[k];
+    payload=Object.assign({v:2},base,{h:h.map(shortCode).join(''),x:x.map(shortCode).join(''),t:t.map(shortCode).join(''),p:pk});
+  }else payload=Object.assign({v:1},base,{h,x,t,p:picks});
   const bytes=utf8Bytes(JSON.stringify(payload));
   const b64=typeof wx!=='undefined'&&wx.arrayBufferToBase64?wx.arrayBufferToBase64(bytes.buffer):Buffer.from(bytes).toString('base64');
   return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-module.exports={clean,series,editions,milestones,edition,read,write,change,printModel,classifyScreening,encodeRecap,SCREENING_TYPES};
+module.exports={clean,series,editions,milestones,edition,record,footprint,cityGeo,yearOf,today,read,write,remove,change,printModel,classifyScreening,encodeRecap,shortCode,SCREENING_TYPES};

@@ -4,122 +4,187 @@ const W=require('../../utils/watched.js');
 const I=require('../../utils/i18n.js');
 const Scope=require('../../utils/festival-scope.js');
 const M=require('./model.js');
+const Print=require('./print.js');
 const t=(zh,en)=>I.isEn()?en:zh;
-// Approximate city centres for visits & global festival pins.
-const centres={'三亚':[18.25,109.51],'海口':[20.04,110.34],'杭州':[30.27,120.16],'上海':[31.23,121.47],'平遥':[37.19,112.18],
-  '厦门':[24.48,118.09],'北京':[39.9,116.4],'宁波':[29.87,121.55],'嘉兴':[30.75,120.76],'棕榈泉':[33.83,-116.55],
-  '鹿特丹':[51.92,4.48],'博尔德':[40.02,-105.27],'釜山':[35.18,129.08],'戛纳':[43.55,7.02],'柏林':[52.52,13.4],
-  '台北':[25.03,121.56],'香港':[22.32,114.17],'威尼斯':[45.44,12.32],'多伦多':[43.65,-79.38],'东京':[35.68,139.65]};
-const CITY_COUNTRY={'三亚':'中国','海口':'中国','杭州':'中国','上海':'中国','平遥':'中国','厦门':'中国','北京':'中国','宁波':'中国','嘉兴':'中国','陵水':'中国','台北':'中国台湾','香港':'中国香港','柏林':'德国','戛纳':'法国','釜山':'韩国','鹿特丹':'荷兰','博尔德':'美国','棕榈泉':'美国','威尼斯':'意大利','多伦多':'加拿大','东京':'日本'};
-function countryOf(p){
-  for(const c of String(p.city||'').split(/[ ·、,\/]/))if(CITY_COUNTRY[c.trim()])return CITY_COUNTRY[c.trim()];
-  return t('其他地区','Other');
-}
+// 一个页面四种视图：影展日历（默认）、一个影展的历届页（family）、选一届做总结（mode=choose）、我的影展档案（mode=archive，旧的 mode=map 也到这里）
+const shortName=p=>String(p.name||'').replace(/^20\d\d\s*年?\s*/,'').trim()||p.name||'';
+const compactName=p=>shortName(p).replace(/(国际)?(电影节|电影展|影展)$/,'')||shortName(p);
+const md=iso=>iso?String(iso).slice(5).replace('-','.'):'';
+const mdSlash=iso=>iso?String(iso).slice(5).replace('-','/'):'';
+const label=p=>shortName(p)+(M.yearOf(p)?' '+M.yearOf(p):'');
+const MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const STYLE_NAMES={passport:['护照典藏','Passport'],paper:['电影杂志','Magazine'],poster:['电影海报','Cinematic'],ticket:['复古票根','Ticket'],review:['影迷数据','Data review']};
+const styleName=s=>t(...(STYLE_NAMES[s]||STYLE_NAMES.paper));
+const SWATCHES=['#8e2a22','#2f6f6c','#b26a1f','#3d4f7a','#6b4a7a','#5a6b3a'];
+const swatch=p=>SWATCHES[[...M.series(p)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%SWATCHES.length];
+const addDays=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 function daysUntil(iso,today){
   if(!iso||!today||iso<=today)return 0;
   return Math.round((Date.parse(iso+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000);
 }
+function status(p,today){
+  if(p.start<=today&&p.end>=today)return ['live',t('进行中','Now on')];
+  const cd=daysUntil(p.start,today);
+  if(cd)return ['soon',cd<=60?t('还有 '+cd+' 天','In '+cd+' days'):t('即将开始','Upcoming')];
+  return ['past',t('已闭幕','Ended')];
+}
+// 节点小标签：过去的划掉，最近一个高亮，开票类用强调色
+function chips(p,today){
+  const list=M.milestones(p),next=list.findIndex(([d])=>d>=today);
+  return list.map(([d,zh,en],i)=>({key:d+i,iso:d,date:mdSlash(d),label:t(zh,en),next:i===next,future:d>=today,
+    cls:d<today?'past':i===next?'next':/开票|票|ticket/i.test(zh+en)?'ticket':''}));
+}
+const TITLES={timeline:['影展日历','Festival calendar'],series:['历届与重要日期','Editions'],choose:['选一届做总结','Choose an edition'],archive:['我的影展档案','My festival archive']};
 Page({
-  data:{rows:[],markers:[],points:[],map:false,tab:'global',query:'',en:false,countries:[],countryIdx:0,months:[],monthIdx:0,years:[],selYear:'',familySeen:0},
+  data:{view:'timeline',en:false,tab:'near',query:'',chooseTab:'all',moreOpen:false,year:''},
   onLoad(q){
-    this.family=q.family||'';
-    const months=[t('全年 1–12 月','All months'),...Array.from({length:12},(_,i)=>String(i+1)+t(' 月',''))];
-    this.setData({map:q.mode==='map',family:this.family,en:I.isEn(),months});
+    this.family=q.family||'';this.pick=q.id||'';
+    const view=this.family?'series':q.mode==='choose'?'choose':(q.mode==='archive'||q.mode==='map')?'archive':'timeline';
+    wx.setNavigationBarTitle({title:t(...TITLES[view])});
+    this.setData({view,en:I.isEn()});
     this.off=app.onData(()=>this.build());
   },
   onShow(){this.build();},
   onUnload(){this.off&&this.off();},
-  onShareAppMessage(){return {title:t('全球影展日历','Festival calendar'),path:'/packages/festival/calendar?family='+encodeURIComponent(this.family)};},
-  toggle(e){this.family='';this.setData({map:e.currentTarget.dataset.mode==='map',query:'',family:'',selYear:''});this.build();},
-  setTab(e){this.setData({tab:e.currentTarget.dataset.tab});this.filter();},
-  setYear(e){this.setData({selYear:e.currentTarget.dataset.year});this.filter();},
-  pickCountry(e){this.setData({countryIdx:+e.detail.value});this.filter();},
-  pickMonth(e){this.setData({monthIdx:+e.detail.value});this.filter();},
+  onShareAppMessage(){
+    const series=this.data.view==='series';
+    return {title:t(...TITLES[series?'series':'timeline']),path:'/packages/festival/calendar'+(series?'?family='+encodeURIComponent(this.family):'')};
+  },
+  editions(data,idx){
+    const progs=data.programmes.filter(Scope.isEdition);
+    const extra=M.editions().filter(a=>!idx.PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:t(zh,en),en,city,start,end,datesOnly:true}));
+    return progs.concat(extra);
+  },
   build(){
     const data=app.globalData.data;
     if(!data||!data.programmes)return;
-    const idx=U.index(data),watched=W.all(),map=this.data.map;
-    wx.setNavigationBarTitle({title:map?t('我的影展地图','Festival map'):this.family?t('历届与重要日期','Editions'):t('全球影展日历','Festival calendar')});
-    const all=data.programmes.filter(Scope.eligible).concat(M.editions().filter(a=>!idx.PG[a[0]]).map(([id,zh,en,city,start,end])=>({id,name:t(zh,en),city,start,end})));
-    const pins=new Map(),now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-    const rows=[],seenSet=new Set();
-    for(const p of all){
-      if(this.family&&this.family!==M.series(p))continue;
-      const local=!!idx.PG[p.id];
-      const r=local?M.edition(p,data,idx,watched):null;
-      if(map&&(!r||(!r.saved&&!r.state.here.length)))continue;
-      const cities=new Set();
-      if(map){
-        for(const {id,venue} of r.places){
-          if(!r.state.here.includes(id)||!venue.city)continue;
-          cities.add(venue.city);
-          const g=U.geoOf(venue);
-          if(g)pins.set(venue.city,g);
-        }
-        if(r.state.city&&r.state.here.length)cities.add(r.state.city);
-        for(const city of cities){
-          if(pins.has(city))continue;
-          const v=data.venues.find(v=>v.city===city&&U.geoOf(v));
-          const coords=centres[city];
-          if(v)pins.set(city,U.geoOf(v));else if(coords)pins.set(city,{lat:coords[0],lng:coords[1]});
-        }
-      }
-      const films=r?r.films:[];
-      for(const f of films){
-        if((r&&r.state.here.includes(f.id))||(watched[f.id]&&!watched[f.id].del&&watched[f.id].d))seenSet.add(f.id);
-      }
-      const awards=films.filter(f=>Array.isArray(f.honors)&&f.honors.some(h=>/^获奖｜|Won/i.test(h))).slice(0,6).map(f=>({
-        id:f.id,name:f.cn,won:f.honors.find(h=>/^获奖｜|Won/i.test(h)).replace(/^获奖｜/,'')
-      }));
-      const live=!!(p.start&&p.start<=today&&(!p.end||p.end>=today));
-      const soon=!!(p.start&&p.start>today);
-      const past=!!p.end&&p.end<today;
-      const cd=daysUntil(p.start,today);
-      rows.push({id:p.id,name:p.name,year:(p.start||'').slice(0,4),month:(p.start||'').slice(5,7),country:countryOf(p),
-        city:map?[...cities].join(' · '):p.city||'',family:M.series(p),
-        start:p.start||'',end:p.end||'',live,soon,past,cd,
-        statusLabel:live?t('正在进行','Live'):cd?t('距开幕还有 '+cd+' 天','In '+cd+'d'):t('已闭幕','Past'),
-        local,available:!!(r&&r.films.length),saved:!!(r&&r.saved),awards,
-        n:r?r.state.here.length:0,events:M.milestones(p).map(([date,zh,en])=>({date,label:t(zh,en),future:date>today}))});
-    }
-    this.all=rows.sort((a,b)=>a.past===b.past?(a.past?-1:1)*a.start.localeCompare(b.start):a.past?1:-1);
-    const countries=[t('全部国家/地区','All countries'),...Array.from(new Set(rows.map(x=>x.country))).sort()];
-    const years=Array.from(new Set(rows.map(x=>x.year).filter(Boolean))).sort().reverse();
-    this.myMarkers=Array.from(pins,([city,g],i)=>({id:i+1,latitude:g.lat,longitude:g.lng,title:city,callout:{content:city,display:'ALWAYS',padding:4,borderRadius:5}}));
-    this.setData({countries,years,familySeen:seenSet.size});
+    this.idx=U.index(data);this.watched=W.all();this.today=M.today();
+    this.recs=this.editions(data,this.idx).map(p=>M.record(p,data,this.idx,this.watched));
+    const v=this.data.view;
+    if(v==='series')this.series();
+    else if(v==='choose')this.choose();
+    else if(v==='archive')this.archive();
+    else this.timeline();
+  },
+  // 影展日历：按月排的时间线，近期 / 往届两档
+  timeline(){
+    const today=this.today,recs=this.recs;
+    this.near=recs.filter(r=>r.p.end>=today).sort((a,b)=>a.p.start.localeCompare(b.p.start));
+    this.past=recs.filter(r=>r.p.end<today).sort((a,b)=>b.p.start.localeCompare(a.p.start));
+    const strip=[],end=addDays(today,30);
+    for(const r of recs)M.milestones(r.p).forEach(([d,zh,en])=>{if(d>=today&&d<=end)strip.push({key:r.p.id+d+zh,iso:d,date:mdSlash(d),name:compactName(r.p),label:t(zh,en),full:shortName(r.p)});});
+    strip.sort((a,b)=>a.iso.localeCompare(b.iso));
+    this.setData({strip:strip.slice(0,6),nearN:this.near.length,pastN:this.past.length});
     this.filter();
   },
-  search(e){this.setData({query:e.detail.value});this.filter();},
+  setTab(e){this.setData({tab:e.currentTarget.dataset.tab});this.filter();},
+  search(e){this.setData({query:e.detail.value});if(this.data.view==='choose')this.choose();else this.filter();},
   filter(){
-    const q=this.data.query.toLowerCase().trim(),tab=this.data.tab,selYear=this.data.selYear;
-    const cVal=this.data.countryIdx?this.data.countries[this.data.countryIdx]:'';
-    const mVal=this.data.monthIdx?String(this.data.monthIdx).padStart(2,'0'):'';
-    let rows=(this.all||[]).filter(x=>
-      (!q||[x.name,x.id,x.city,x.start,x.country].join(' ').toLowerCase().includes(q))&&
-      (!selYear||x.year===selYear)&&
-      (this.data.map||this.family||tab!=='global'||((!cVal||x.country===cVal)&&(!mVal||x.month===mVal)))
-    );
-    if(!this.data.map&&!this.family){
-      if(tab==='live')rows=rows.filter(x=>x.live);
-      else if(tab==='soon')rows=rows.filter(x=>x.soon);
-      else if(tab==='past')rows=rows.filter(x=>x.past);
+    const q=this.data.query.trim().toLowerCase(),today=this.today;
+    const list=(this.data.tab==='near'?this.near:this.past)||[];
+    const groups=[];let cur=null;
+    for(const r of list){
+      const p=r.p;
+      if(q&&![p.name,p.en,p.city,p.start].join(' ').toLowerCase().includes(q))continue;
+      const ym=p.start.slice(0,7);
+      if(!cur||cur.ym!==ym){cur={ym,month:Number(ym.slice(5))+t(' 月',''),label:MONTHS[Number(ym.slice(5))-1]+' '+ym.slice(0,4),rows:[]};groups.push(cur);}
+      const [st,stLabel]=status(p,today);
+      const announced=M.milestones(p).length>2||p.start<today;
+      cur.rows.push({id:p.id,family:M.series(p),name:shortName(p),city:p.city||'',dates:md(p.start)+' – '+md(p.end),st,stLabel,
+        chips:announced?chips(p,today):[],films:r.films.length,saved:r.saved,here:r.here.length,datesOnly:!!p.datesOnly});
     }
-    let markers=this.myMarkers||[];
-    if(!this.data.map&&!this.family&&tab==='global'){
-      const gPins=new Map();
-      for(const r of rows){
-        for(const c of String(r.city||'').split(/[ ·、,\/]/)){
-          const city=c.trim();if(!city||gPins.has(city)||!centres[city])continue;
-          gPins.set(city,centres[city]);
-        }
-      }
-      markers=Array.from(gPins,([city,co],i)=>({id:i+1,latitude:co[0],longitude:co[1],title:city,callout:{content:city,display:'ALWAYS',padding:4,borderRadius:5}}));
+    this.setData({groups});
+  },
+  // 一个影展的主页：当届节点、我的总结、历届
+  series(){
+    const today=this.today,family=this.family;
+    const recs=this.recs.filter(r=>M.series(r.p)===family).sort((a,b)=>b.p.start.localeCompare(a.p.start));
+    if(!recs.length)return this.setData({missing:true});
+    const cur=recs.find(r=>r.p.id===this.pick)||recs.find(r=>r.p.start<=today&&r.p.end>=today)||[...recs].reverse().find(r=>r.p.start>today)||recs[0];
+    const p=cur.p,list=M.milestones(p);
+    const cities=[...new Set(recs.flatMap(r=>String(r.p.city||'').split(/\s*·\s*/)).filter(Boolean))];
+    const month=Number(String(p.start).slice(5,7));
+    const titleOf=f=>(!I.isEn()&&p.filmTitles&&p.filmTitles[f.id])||f.cn;
+    const byID=new Map(cur.films.map(f=>[f.id,f]));
+    const favs=(cur.top||[]).slice(0,3).map(id=>byID.get(id)).filter(Boolean).map(titleOf);
+    const awards=cur.films.filter(f=>Array.isArray(f.honors)&&f.honors.some(h=>/^获奖｜|Won/i.test(h))).slice(0,12).map(f=>({
+      id:f.id,name:titleOf(f),won:f.honors.find(h=>/^获奖｜|Won/i.test(h)).replace(/^获奖｜/,'')}));
+    this.setData({missing:false,
+      head:{kicker:p.en?String(p.en).replace(/^20\d\d\s*/,'').toUpperCase():'',name:shortName(p),
+        meta:[cities.join(' · '),month?t('每年 '+month+' 月','Every '+MONTHS[month-1]):'',t('已收录 '+recs.length+' 届',recs.length+' editions')].filter(Boolean).join(' · ')},
+      kpis:{went:recs.filter(r=>r.saved||r.here.length).length,seen:recs.reduce((n,r)=>n+r.here.length,0)},
+      cur:{id:p.id,name:shortName(p),label:label(p),meta:md(p.start)+' – '+md(p.end)+' · '+(p.city||'')+' · '+status(p,today)[1],
+        films:cur.films.length,saved:cur.saved,here:cur.here.length,favs:favs.join('、'),
+        note:cur.saved?[styleName(cur.style),cur.savedAt?t('保存于 ','Saved ')+md(cur.savedAt):''].filter(Boolean).join(' · '):t('还没做总结，护照里有本届的观影记录','From your passport stamps'),
+        ms:list.map(([d,zh,en],i)=>({key:d+i,iso:d,date:mdSlash(d),label:t(zh,en),past:d<today})),few:list.length<=2},
+      awards,
+      eds:recs.map(r=>({id:r.p.id,year:M.yearOf(r.p),meta:md(r.p.start)+' – '+md(r.p.end)+' · '+(r.p.city||''),on:r===cur,
+        note:r.saved?'✓ '+t('已存总结 · 实看 ','Saved · ')+r.here.length:r.here.length?t('实看 ','Seen ')+r.here.length:r.films.length?r.films.length+t(' 部',' films'):t('片单待公布','Pending')}))});
+  },
+  pickEdition(e){this.pick=e.currentTarget.dataset.id;this.series();wx.pageScrollTo({scrollTop:0,duration:0});},
+  // 选一届：进行中、已结束、即将开始三组；即将开始的只列日期
+  setChoose(e){this.setData({chooseTab:e.currentTarget.dataset.tab});this.choose();},
+  more(){this.setData({moreOpen:true});this.choose();},
+  choose(){
+    const today=this.today,q=this.data.query.trim().toLowerCase(),mine=this.data.chooseTab==='mine';
+    const match=r=>(!q||[r.p.name,r.p.en,r.p.city,r.p.start].join(' ').toLowerCase().includes(q))&&(!mine||r.saved||r.here.length);
+    const row=r=>({id:r.p.id,name:label(r.p),swatch:swatch(r.p),saved:r.saved,
+      sub:[md(r.p.start)+' – '+md(r.p.end),r.p.city||'',r.saved?'✓ '+t('已存总结','Saved'):r.here.length?t('护照记录 ','In passport ')+r.here.length:r.films.length+t(' 部',' films')].filter(Boolean).join(' · ')});
+    const recs=this.recs.filter(match);
+    const live=recs.filter(r=>r.films.length&&r.p.start<=today&&r.p.end>=today);
+    const ended=recs.filter(r=>r.films.length&&r.p.end<today).sort((a,b)=>b.p.start.localeCompare(a.p.start));
+    const soon=mine?[]:recs.filter(r=>r.p.start>today).sort((a,b)=>a.p.start.localeCompare(b.p.start)).slice(0,8);
+    const open=this.data.moreOpen||q||mine;
+    this.setData({live:live.map(row),ended:(open?ended:ended.slice(0,5)).map(row),endedMore:open?0:Math.max(0,ended.length-5),
+      soon:soon.map(r=>({id:r.p.id,family:M.series(r.p),name:compactName(r.p),date:mdSlash(r.p.start),pending:!r.films.length})),
+      empty:!live.length&&!ended.length&&!soon.length});
+  },
+  // 我的影展档案：足迹、已存的总结、去过但还没做总结
+  archive(){
+    const data=app.globalData.data;
+    const recs=this.recs.filter(r=>!r.p.datesOnly&&(r.saved||r.here.length)).sort((a,b)=>b.p.start.localeCompare(a.p.start));
+    this.archiveRecs=recs;
+    const all=M.footprint(recs,'',null,data);
+    const years=[...new Set(recs.map(r=>M.yearOf(r.p)))].sort().reverse();
+    if(this.year===undefined)this.year=years[0]||'';
+    const item=r=>({id:r.p.id,name:label(r.p),swatch:swatch(r.p),saved:r.saved,
+      sub:[t('本届 ','Here ')+r.here.length+t(' 部',''),r.saved?styleName(r.style):'',r.savedAt?md(r.savedAt):''].filter(Boolean).join(' · ')});
+    this.setData({arN:recs.length,arKpi:{festivals:all.festivals,cities:all.cities,films:all.films},
+      years:years.map(y=>({id:y,label:y})).concat([{id:'',label:t('全部','All')}]),
+      saved:recs.filter(r=>r.saved).map(item),unsaved:recs.filter(r=>!r.saved).map(item)});
+    this.paintMap();
+  },
+  setYear(e){this.year=e.currentTarget.dataset.year;this.paintMap();},
+  // 足迹图用 view 摆点和连线：画框 690×414rpx，对应 footprintLayout 的 1000×600
+  paintMap(){
+    const fp=M.footprint(this.archiveRecs||[],this.year,null,app.globalData.data);
+    const L=Print.footprintLayout(fp,40,40,920,520),k=0.69;
+    const dots=[...(L.dots||[])].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const lines=[];
+    for(let i=1;i<dots.length;i++){
+      const a=dots[i-1],b=dots[i],dx=b.x-a.x,dy=b.y-a.y;
+      lines.push({key:'l'+i,x:a.x*k,y:a.y*k,w:Math.hypot(dx,dy)*k,deg:Math.atan2(dy,dx)*180/Math.PI});
     }
-    this.setData({rows,markers,points:markers.map(({latitude,longitude})=>({latitude,longitude}))});
+    this.setData({year:this.year,fpEmpty:!fp.points.length,
+      fpGrid:(L.grid||[]).map(([[ax,ay],[bx,by]],i)=>({key:'g'+i,v:Math.abs(ax-bx)<1,x:Math.min(ax,bx)*k,y:Math.min(ay,by)*k,len:(Math.abs(ax-bx)<1?Math.abs(by-ay):Math.abs(bx-ax))*k})),
+      fpLines:lines,
+      fpDots:dots.map((d,i)=>({key:'d'+i,x:d.x*k,y:d.y*k,current:d.current,text:d.cities.join(' · '),lx:d.lx*k,ly:(d.ly-11)*k,align:d.align})),
+      fpFar:(L.far||[]).map(x=>x.city+' '+mdSlash(x.date)).join('　·　')});
+  },
+  // 备份：把已存的总结复制成一段文字，换手机前可以发给自己
+  backup(){
+    const journals={};
+    for(const r of this.archiveRecs||[])if(r.saved)journals[r.p.id]=M.read(r.p.id);
+    const n=Object.keys(journals).length;
+    if(!n)return wx.showToast({title:t('还没有已存的总结','No saved recaps'),icon:'none'});
+    wx.setClipboardData({data:JSON.stringify({kind:'sparrow-festival-journals',journals}),
+      success:()=>wx.showToast({title:t('已复制 '+n+' 份总结','Copied '+n+' recaps'),icon:'none'})});
   },
   open(e){
     const {kind,id}=e.currentTarget.dataset;
-    const url=kind==='family'?'/packages/festival/calendar?family=':kind==='topic'?'/pages/programme/programme?id=':kind==='film'?'/pages/film/film?id=':'/packages/festival/studio?id=';
+    if(kind==='choose')return wx.navigateTo({url:'/packages/festival/calendar?mode=choose'});
+    if(!id)return;
+    const url={family:'/packages/festival/calendar?family=',topic:'/pages/programme/programme?id=',film:'/pages/film/film?id='}[kind]||'/packages/festival/studio?id=';
     wx.navigateTo({url:url+encodeURIComponent(id)});
   },
   remind(e){

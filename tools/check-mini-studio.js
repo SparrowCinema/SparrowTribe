@@ -30,7 +30,12 @@ assert.deepEqual(r.state.here,['a','c']);assert.deepEqual(r.state.elsewhere,['b'
 const s=r.state;s.top=['c','a'];s.style='review';s.picks={surprise:'a',moment:'海边散场'};
 M.change(s,['a'],'elsewhere');assert.deepEqual(s.top,['c']);
 assert.deepEqual(s.here,['c']);assert.equal(watched.a.k,'a');
-M.write(p.id,s);assert.deepEqual(M.read(p.id),s);
+M.write(p.id,s);{const back=M.read(p.id);assert(/^\d{4}-\d{2}-\d{2}$/.test(back.savedAt));delete back.savedAt;assert.deepEqual(back,s);}
+assert.deepEqual(s.deckHidden,['ratings','stamps']);
+assert(scope.isEdition(p)===/-20\d\d$/.test(p.id));
+// 分享链接 v2：4 位片码，网页和小程序算法一致
+assert.equal(M.shortCode('abc'),'igaz');
+{const code=M.encodeRecap(p,s,'',r.films),o=JSON.parse(Buffer.from(code.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString());assert.equal(o.v,2);assert.equal(o.h.length,4*s.here.length);}
 s.scope='all';
 const m=M.printModel(s,new Map(r.films.map(f=>[f.id,f])),{watched});
 assert.deepEqual(m.films.map(f=>f.id),['c','b','a']);
