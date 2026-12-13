@@ -216,7 +216,7 @@ function myPage(){const list=selectedRows(),st=planStats(list),next=list.find(s=
  '<div class="my-menu my-pass">'+passportCollectionHTML()+'</div><h3 class="my-group">'+tr('我的电影')+(LANG==='en'?'':' <small>MY CINEMA</small>')+'</h3><div class="my-menu">'+
  menuRowHTML('plan','个人排片',(planChangeCount()?tr(planChangeCount()+' 场排片有变动')+' · ':'')+(list.length?st.n+' 场 · '+(next?'下一场 '+next.d+' '+wk(next.d)+' '+next.t:'已全部放映'):'按天查看日程 · 自动检查时间冲突')+(archCount()?' · '+tr('档案 '+archCount()+' 份'):''),'data-tab="plan"')+
  (ws=>menuRowHTML('want','想看清单',ws.n?tr(ws.n+' 部')+(ws.fresh?' · '+tr(ws.fresh+' 部有新场次'):ws.live?' · '+tr(ws.live+' 部有场次'):''):'在影片页点「想看」，有新场次时会标出','data-want-list'))(wantStats())+
- menuRowHTML('recap',LANG==='en'?'Festival studio':'影展总结与组图',LANG==='en'?'No stamps needed · pick, rank, photo book':'不盖章也能选片 · 排名 · 摄影手册','data-fs="choose"')+
+ menuRowHTML('recap',LANG==='en'?'My festival archive':'我的影展档案',LANG==='en'?'Saved recaps · festival route':'已存的影展总结 · 影展足迹','data-tab="festival-map"')+
  menuRowHTML('recap',LANG==='en'?'My Festival Recap':'我的影展观影结算',LANG==='en'?'From passport stamps · by year or programme':'从护照印章汇总 · 按年份、专题筛选','data-pp="recap"')+
  menuRowHTML('wall','我的海报墙','看过的影片 · 我的评分','data-tab="poster-wall"')+
  menuRowHTML('ticket','我的典藏票根册','每次观影一张票根 · 年度与专题票根墙','data-tab="ticket-wall"')+

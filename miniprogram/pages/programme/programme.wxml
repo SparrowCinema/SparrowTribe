@@ -8,8 +8,8 @@
     <view class="h1">{{p.name}}</view>
     <view class="sub"><text class="pst pst-{{p.status}}">{{p.statusText}}</text>{{p.sub}} · {{p.periodT}}</view>
     <view wx:if="{{studio}}" class="festival-links">
-      <navigator class="primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a recap':'生成影展总结'}}</navigator>
-      <navigator url="/packages/festival/calendar?family={{family}}">{{i.__en?'Editions and dates':'历届与重要日期'}}</navigator>
+      <navigator class="primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做一份影展总结'}}</navigator>
+      <navigator wx:if="{{edition}}" url="/packages/festival/calendar?family={{family}}">{{i.__en?'Editions & dates ›':'历届与重要日期 ›'}}</navigator>
     </view>
     <view class="stats card">
       <view><text class="n mono">{{stats.f}}</text><text class="l">{{L.t(i,'部影片')}}</text></view>
@@ -73,10 +73,10 @@
     </view>
   </view>
 </view>
+<!-- 底栏只放一个按钮：影展结束后是做总结，之前是我的排片 -->
 <view wx:if="{{studio}}" class="festival-bar">
-  <view class="fb-btn" bindtap="toMyPlan">{{L.t(i,'我的排片')}}</view>
-  <view class="fb-sep" />
-  <navigator class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a recap':'生成影展总结'}}</navigator>
+  <navigator wx:if="{{p.status==='ended'}}" class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做影展总结'}}</navigator>
+  <view wx:else class="fb-btn primary" bindtap="toMyPlan">{{L.t(i,'我的排片')}}</view>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 

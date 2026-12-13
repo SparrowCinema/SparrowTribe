@@ -73,7 +73,7 @@ function route(){
   activeRoute=h;
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
   const prevTab = lastList;
-  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h==="festivals"||h.startsWith("festival-")||h.startsWith("recap=")||h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
+  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide","festival-map"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h==="festivals"||h.startsWith("festival-")||h.startsWith("recap=")||h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
   document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
   const tbIn=document.querySelector(".tabbar .in");
   if(tbIn&&!tbIn.classList.contains("tb-ready")){void tbIn.offsetWidth;requestAnimationFrame(()=>tbIn.classList.add("tb-ready"));}

@@ -54,6 +54,10 @@ assert.equal(print.zip([new Uint8Array([1,2,3])]).type,'application/zip');
 assert.equal(studio.classifyScreening({d:'2026-01-02',k:'1'},{id:'a',screeningNotes:{'1':'媒体场'}},p),'press');
 assert.equal(studio.classifyScreening({d:'2026-01-02',k:'2'},{id:'ev1',ev:true,cn:'导演大师班'},p),'masterclass');
 const encoded=studio.encodeRecap(p,{here:['a','b'],elsewhere:['other'],top:['a'],caption:'难忘的一届',picks:{surprise:'a'}},'麻雀影迷');
-const decoded=studio.decodeRecap(encoded);
-assert.equal(decoded.e,'test-2026');assert.equal(decoded.n,'麻雀影迷');assert.equal(decoded.q,'难忘的一届');assert.equal(decoded.h.join(','),'a,b');
+const decoded=studio.decodeRecap(encoded,p);
+assert.equal(encoded.length<200,true);
+// 旧版 v1 链接仍能打开
+const v1=Buffer.from(JSON.stringify({v:1,e:'test-2026',h:['a'],x:[],t:[],p:{}})).toString('base64');
+assert.equal(studio.decodeRecap(v1).h.join(','),'a');
+assert.equal(decoded.e,'test-2026');assert.equal(decoded.n,'麻雀影迷');assert.equal(decoded.q,'难忘的一届');assert.equal(decoded.h.join(','),'a,b');assert.equal(decoded.x.join(','),'other');assert.equal(decoded.t.join(','),'a');assert.equal(decoded.p.surprise,'a');
 console.log('PASS festival studio: attribution, ranks, 5 themes, Letterboxd, screening types, shareable recap URL, 9-page deck & bespoke long poster');

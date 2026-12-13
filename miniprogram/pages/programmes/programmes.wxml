@@ -9,8 +9,8 @@
   <view class="tag"><text>{{L.t(i,'观影')}}\n{{L.t(i,'护照')}}</text></view>
 </view>
 <view class="festival-links">
-  <navigator class="primary" url="/packages/festival/calendar">{{en?'Festival calendar · Recap':'全球影展日历 · 生成总结'}}</navigator>
-  <navigator url="/packages/festival/calendar?mode=map">{{en?'My festival map':'我的影展地图'}}</navigator>
+  <navigator url="/packages/festival/calendar">{{en?'Festival calendar':'影展日历'}}</navigator>
+  <navigator class="primary" url="/packages/festival/calendar?mode=choose">{{en?'Make a festival recap':'做一份影展总结'}}</navigator>
 </view>
 <template name="pc">
   <view class="prog card pc-{{status}}" data-id="{{id}}" bindtap="open">
