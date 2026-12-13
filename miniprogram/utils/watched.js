@@ -18,11 +18,14 @@ function save(push = true) {
   if (push && wx.cloud) wx.cloud.callFunction({ name: 'plan', data: { action: 'setWatched', watched: cache } }).catch(() => { });
 }
 const get = id => { const r = all()[id]; return r && !r.del && r.d ? r : null; };
-function set(id, rec) { const o = { d: rec.d, r: rec.r || 0, k: rec.k || '', t: Math.max(Date.now(), Number(rec.t)||0, (Number(all()[id]?.t)||0)+1) }; if (rec.f) o.f = rec.f; Object.assign(o,Taste.cleanFields(rec)); if (Array.isArray(rec.v) && rec.v.length >= 2) o.v = rec.v; all()[id] = o; save(); }
+function build(id, rec) { const o = { d: rec.d, r: rec.r || 0, k: rec.k || '', t: Math.max(Date.now(), Number(rec.t)||0, (Number(all()[id]?.t)||0)+1) }; if (rec.f) o.f = rec.f; Object.assign(o,Taste.cleanFields(rec)); if (Array.isArray(rec.v) && rec.v.length >= 2) o.v = rec.v; return o; }
+function set(id, rec) { all()[id] = build(id, rec); save(); }
+// 一次写入多条记录，只保存和同步一次（避免逐条触发云函数）
+function setMany(map) { const ids = Object.keys(map || {}); if (!ids.length) return; ids.forEach(id => { all()[id] = build(id, map[id]); }); save(); }
 // 影展间重复影片合并后，把旧 id 的观影记录并入新 id（旧记录留删除标记，便于多设备合并）
 function migrate(aliases) {
   const c = all(); let ch = false;
-  Object.keys(aliases || {}).forEach(o => { const n = aliases[o], r = c[o]; if (!r || r.del || !r.d) return; if (!c[n] || c[n].del || !c[n].d) c[n] = Object.assign({}, r, { t: Date.now() }); c[o] = { del: 1, t: Math.max(Date.now(), (Number(all()[id]?.t)||0)+1) }; ch = true; });
+  Object.keys(aliases || {}).forEach(o => { const n = aliases[o], r = c[o]; if (!r || r.del || !r.d) return; if (!c[n] || c[n].del || !c[n].d) c[n] = Object.assign({}, r, { t: Date.now() }); c[o] = { del: 1, t: Math.max(Date.now(), (Number(r.t)||0)+1) }; ch = true; });
   if (ch) save();
 }
 function remove(id) { all()[id] = { del: 1, t: Math.max(Date.now(), (Number(all()[id]?.t)||0)+1) }; save(); }
@@ -74,4 +77,4 @@ function syncFromCloud() {
   }).catch(() => { });
 }
 
-module.exports = { migrate, all, get, set, remove, onChange, guess, showOf, entries, progsOf, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
+module.exports = { migrate, all, get, set, setMany, remove, onChange, guess, showOf, entries, progsOf, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
