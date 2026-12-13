@@ -129,16 +129,21 @@
 .fs-eds small{color:var(--muted);font-size:var(--t-xs);font-weight:400}
 
 /* 我的影展档案 */
-.fs-fp-box{margin:0 -6px}
-.fs-fp{display:block;width:100%;height:auto;border-radius:var(--r-m);background:var(--bg)}
-.fs-fp-grid{stroke:var(--line);stroke-width:1}
-.fs-fp-route{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:10 10}
-.fs-fp-dot{fill:var(--fg)}
-.fs-fp-dot.is-current{fill:var(--accent)}
-.fs-fp-ring{fill:none;stroke:var(--accent);stroke-width:3}
-.fs-fp text{fill:var(--fg);font-size:26px;font-weight:700;font-family:var(--f-body)}
-.fs-fp-far{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;font-size:var(--t-s)}
-.fs-fp-far .fs-kicker{display:inline}
+.fs-fp-box{margin:0 -4px}
+.fs-chart{overflow:hidden;border-radius:var(--r-m);width:100%;aspect-ratio:4/3;background:var(--bg)}
+.fs-chart canvas,.fs-basemap{display:block;width:100%;height:100%}
+.fs-chart [hidden]{display:none}
+.fs-route-pin{display:grid;place-items:center;width:26px;height:26px;border:2px solid #fff3d7;border-radius:50%;background:#852f24;color:#fff5d6;font:700 13px var(--f-mono);box-shadow:0 0 0 1px #b79452}
+.fs-route-tools,.fs-stops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fs-route-tools{font-size:var(--t-s);color:var(--muted)}
+.fs-route-tools span{margin-right:auto}
+.fs-route-tools a,.fs-stop-detail a{color:inherit;text-underline-offset:3px}
+.fs-stops button,.fs-route-tools button{font:600 var(--t-s) var(--f-body);padding:8px 12px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.fs-stops [aria-pressed=true]{background:#153f38;color:#fff1d0;border-color:#bd985c}
+.fs-stop-detail section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:var(--t-m);overflow-wrap:anywhere;line-height:1.75}
+.fs-stop-detail .fs-card-head{margin:0}
+.fs-stop-detail small{color:var(--muted);font-size:var(--t-s)}
+.fs-stop-detail a{text-decoration-color:var(--line)}
 .fs-ar-list{padding:4px 14px}
 .fs-ar-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .fs-ar-row:first-child{border-top:0}

@@ -134,15 +134,23 @@
       <view class="row-b"><text class="b">{{en?'Festival route':'影展足迹'}}</text>
         <view class="seg mini"><view wx:for="{{years}}" wx:key="id" class="seg-i {{year===item.id?'on':''}}" data-year="{{item.id}}" bindtap="setYear">{{item.label}}</view></view>
       </view>
-      <view wx:if="{{!fpEmpty}}" class="fp">
-        <view wx:for="{{fpGrid}}" wx:key="key" class="fp-grid {{item.v?'v':'h'}}" style="left:{{item.x}}rpx;top:{{item.y}}rpx;{{item.v?'height':'width'}}:{{item.len}}rpx"/>
-        <view wx:for="{{fpLines}}" wx:key="key" class="fp-line" style="left:{{item.x}}rpx;top:{{item.y}}rpx;width:{{item.w}}rpx;transform:rotate({{item.deg}}deg)"/>
-        <view wx:for="{{fpDots}}" wx:key="key" class="fp-dot {{item.current?'cur':''}}" style="left:{{item.x}}rpx;top:{{item.y}}rpx"/>
-        <text wx:for="{{fpDots}}" wx:key="key" class="fp-t a-{{item.align}}" style="left:{{item.lx}}rpx;top:{{item.ly}}rpx">{{item.text}}</text>
-      </view>
+      <block wx:if="{{!fpEmpty}}">
+        <canvas wx:if="{{fpArt}}" type="2d" id="routeArt" class="fp"/>
+        <map wx:else id="routeMap" class="fp" latitude="{{fpMap.lat}}" longitude="{{fpMap.lng}}" scale="6" markers="{{fpMap.markers}}" polyline="{{fpMap.lines}}" bindmarkertap="tapStop" bindcallouttap="tapStop" binderror="routeError" enable-rotate="{{false}}"/>
+        <view class="row-b">
+          <text class="sub">{{en?'By opening date · one stop per city':'按影展开幕日排序 · 每城一站'}}</text>
+          <text wx:if="{{fpOffline}}" class="sub">{{en?'Offline':'离线'}}</text>
+          <view wx:else class="btn sm" bindtap="switchRoute">{{fpArt?(en?'Map':'看地图'):(en?'Route card':'看印页')}}</view>
+        </view>
+        <view class="stops"><view wx:for="{{fpCities}}" wx:key="*this" class="stop {{index===stopIndex?'chosen':''}}" data-i="{{index}}" bindtap="tapStop">{{index+1}} · {{item}}</view></view>
+        <view wx:for="{{stopList}}" wx:key="id" class="stop-row" data-id="{{item.id}}" bindtap="open">
+          <view class="b">{{item.name}} ›</view>
+          <view class="sub">{{item.count}}{{en?' films · ':' 部实看 · '}}{{item.stamps}}{{en?' stamped':' 部有本届盖章'}}</view>
+          <view wx:if="{{item.titles}}" class="stop-titles">{{item.titles}}</view>
+        </view>
+      </block>
       <view wx:else class="sub">{{en?'No cities to show for this year':'这一年还没有能标在图上的城市'}}</view>
-      <view wx:if="{{fpFar}}" class="sub">{{en?'Far: ':'远行：'}}{{fpFar}}</view>
-      <view class="sub">{{en?'Lines follow your visits in order. Set the city in step 2 of a recap.':'按到访先后连线。到访城市在总结第 2 步里选，没选就用举办城市。'}}</view>
+      <view class="sub">{{en?'Choose a city in step 2 of the recap. The host city is used by default.':'总结第 2 步可修改到访城市，默认使用举办城市。'}}</view>
     </view>
     <block wx:if="{{saved.length}}">
       <view class="h2">{{en?'Saved recaps · ':'已存的总结 · '}}{{saved.length}}</view>

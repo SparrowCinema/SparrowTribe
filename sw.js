@@ -22,6 +22,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // 地图代理的就绪探测和鉴权请求不得进入应用离线缓存。
+  if (url.pathname.startsWith('/_AMapService/')) return;
   /* app.css / app.js：部署后带内容哈希 ?v=…（缓存优先，离线时退回任意已缓存的版本）；不带 ?v（本地预览）时和页面一样走网络优先。 */
   const isApp = /\/app\.(?:css|js)$/.test(url.pathname) || /\/js\/[\w-]+\.js$/.test(url.pathname) || /\/vendor\/liquid-glass\/lg\.js$/.test(url.pathname); /* 液态玻璃包同理：部署后带 ?v 缓存优先，不带时网络优先（以前按静态资源永远用第一次下载的旧包） */ /* js/*.js 只在本地预览时逐个加载，按页面处理（网络优先） */
   if (isApp && url.searchParams.has("v")) {

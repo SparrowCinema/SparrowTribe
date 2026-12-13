@@ -35,43 +35,71 @@ module.exports=(()=>{
     }
     return out;
   }
-  // 足迹：同城合并，按到访先后排；东亚一带画成星图，远处的影展另列
-  function footprintLayout(fp,x0,y0,w,h){
-    const pts=(fp&&fp.points||[]).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
-    const inBox=p=>p.lon>=95&&p.lon<=135&&p.lat>=8&&p.lat<=48;
-    let near=pts.filter(inBox),far=pts.filter(p=>!inBox(p));
-    if(near.length<2){near=pts;far=[];}
-    if(!near.length)return {dots:[],far,lines:[]};
-    let lo0=Math.min(...near.map(p=>p.lon)),lo1=Math.max(...near.map(p=>p.lon)),la0=Math.min(...near.map(p=>p.lat)),la1=Math.max(...near.map(p=>p.lat));
-    const pad=Math.max(1.5,Math.max(lo1-lo0,la1-la0)*0.18);
-    lo0-=pad;lo1+=pad;la0-=pad;la1+=pad;
-    const k=Math.cos((la0+la1)/2*Math.PI/180);
-    const sw=Math.max(.5,(lo1-lo0)*k),sh=Math.max(.5,la1-la0),sc=Math.min(w/sw,h/sh);
-    // 把经纬范围补到和画框同样的宽高比，网格铺满整个画框
-    const lonMid=(lo0+lo1)/2,latMid=(la0+la1)/2;
-    lo0=lonMid-w/sc/k/2;lo1=lonMid+w/sc/k/2;la0=latMid-h/sc/2;la1=latMid+h/sc/2;
-    const proj=p=>[x0+(p.lon-lo0)*k*sc,y0+(la1-p.lat)*sc];
-    const dots=[];
-    for(const p of near){
-      const [px,py]=proj(p);
-      const hit=dots.find(d=>Math.hypot(d.x-px,d.y-py)<44);
-      if(hit){if(!hit.cities.includes(p.city))hit.cities.push(p.city);hit.count+=p.count||1;hit.current=hit.current||p.current;}
-      else dots.push({x:px,y:py,cities:[p.city],count:p.count||1,current:!!p.current,date:p.date||''});
+  // 旅行印页只表达时间顺序，不使用地理边界或外部图片。每页至多 12 站。
+  function routeArt(c,fp,x,y,w,h){
+    const pts=fp.points.slice(fp.offset||0,(fp.offset||0)+12),n=pts.length;
+    if(!n)return;
+    const W=960,H=h*W/w,gold='#ecc88a',ivory='#fff1d0',ink='#103e38';
+    c.save();c.translate(x,y);c.scale(w/W,w/W);
+    const line=(color,width=1)=>{c.strokeStyle=color;c.lineWidth=width;c.stroke();};
+    const ring=(x,y,r,stroke,width,fill)=>{
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(fill){c.fillStyle=fill;c.fill();}line(stroke,width);
+    };
+    function label(s,x,y,size,color,font,max=700){
+      c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';
+      c.font='600 '+size+'px '+font;c.fillText(s,x,y,max);
     }
-    // 标签依次试右、左、上、下，避开已放的标签和圆点
-    const boxes=dots.map(d=>[d.x-14,d.y-14,d.x+14,d.y+14]);
-    const hit=(b)=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])||b[0]<x0-30||b[2]>x0+w+30||b[1]<y0-20||b[3]>y0+h+20;
-    for(const d of dots){
-      const lw=d.cities.join(' · ').length*30+8;
-      const tries=[[d.x+34,d.y+11,'left',[d.x+30,d.y-20,d.x+34+lw,d.y+18]],[d.x-34,d.y+11,'right',[d.x-34-lw,d.y-20,d.x-30,d.y+18]],
-        [d.x,d.y-34,'center',[d.x-lw/2,d.y-66,d.x+lw/2,d.y-26]],[d.x,d.y+58,'center',[d.x-lw/2,d.y+26,d.x+lw/2,d.y+66]]];
-      const pick=tries.find(t=>!hit(t[3]))||tries[d.x<x0+w*0.7?0:1];
-      d.lx=pick[0];d.ly=pick[1];d.align=pick[2];boxes.push(pick[3]);
+    const g=c.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#123d38');g.addColorStop(.5,'#195047');g.addColorStop(1,'#072e2b');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    // 细线雕刻纹与罗盘
+    for(let i=0;i<37;i++){
+      c.beginPath();c.moveTo(0,H-155+i*4);
+      c.bezierCurveTo(300,H+100-i*7,610,H-265+i*11,W,H-96+i*2);
+      line('rgba(206,205,139,.13)',1);
     }
-    const grid=[];
-    for(let lon=Math.ceil(lo0/5)*5;lon<=lo1;lon+=5)grid.push([proj({lon,lat:la1}),proj({lon,lat:la0})]);
-    for(let lat=Math.ceil(la0/5)*5;lat<=la1;lat+=5)grid.push([proj({lon:lo0,lat}),proj({lon:lo1,lat})]);
-    return {dots,far,grid};
+    c.strokeStyle='#bfab76';c.lineWidth=1.5;c.strokeRect(16,16,W-32,H-32);
+    c.strokeStyle='#778967';c.lineWidth=1;c.strokeRect(23,23,W-46,H-46);
+    label('F E S T I V A L   R O U T E',226,72,23,gold,serif);
+    c.beginPath();c.moveTo(415,72);c.lineTo(689,72);line('#87946e');
+    label(fp.year||'ALL',758,73,26,gold,mono,94);
+    c.save();c.translate(871,87);
+    ring(0,0,36,gold,1.2);
+    for(let i=0;i<8;i++){
+      const r=i%2?28:51;
+      c.beginPath();c.moveTo(0,0);c.lineTo(-8,-9);c.lineTo(0,-r);c.lineTo(8,-9);c.closePath();line(gold,1.3);
+      c.beginPath();c.moveTo(0,0);c.lineTo(-8,-9);c.lineTo(0,-r);c.fillStyle=gold;c.fill();
+      c.rotate(Math.PI/4);
+    }
+    ring(0,0,6,gold,2,ink);c.restore();
+    const cols=n<4?n:n===4?2:n<7?3:4,rows=Math.ceil(n/cols);
+    const stops=pts.map((p,i)=>{
+      const row=Math.floor(i/cols),len=Math.min(cols,n-row*cols),j=i%cols;
+      return {x:480+((row%2?len-1-j:j)-(len-1)/2)*Math.min(330,880/cols),
+        y:115+(H-161)*(row+.5)/rows-32+(j%2?-1:1)*(rows===3?6:18)};
+    });
+    c.save();
+    if(c.setLineDash)c.setLineDash([8,10]);
+    for(let i=1;i<n;i++){
+      const a=stops[i-1],b=stops[i],turn=i%cols===0;
+      const edge=a.x>480?911:49;
+      c.beginPath();c.moveTo(a.x,a.y);
+      if(turn)c.bezierCurveTo(edge,a.y,edge,b.y,b.x,b.y);
+      else c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-65,b.x,b.y);
+      line(gold,3);
+    }
+    c.restore();
+    const compact=rows===3;
+    stops.forEach(({x,y},i)=>{
+      const p=pts[i],r=compact?23:30;
+      ring(x,y,r+6,gold,1.5,ink);
+      ring(x,y,r,gold,2,p.current?'#9c3729':'#692e26');
+      label(String((fp.offset||0)+i+1).padStart(2,'0'),x,y+1,compact?22:27,ivory,mono);
+      label(p.city,x,y+r+(compact?26:34),compact?32:42,ivory,serif,820/cols);
+      if(!compact)label(String(p.date||'').slice(fp.year?5:0).replace(/-/g,'.'),x,y+r+77,24,gold,mono,820/cols);
+    });
+    c.restore();
   }
   const PHOTO_TAGS=[
     ['电影节证件','Badge'],['导演合影','With director'],['现场照片','On site'],
@@ -226,7 +254,7 @@ module.exports=(()=>{
       }else if(kind==='stamps'&&st.stamps.length){
         for(let i=0;i<st.stamps.length;i+=6)out.push({type:'stamps',offset:i,stamps:st.stamps.slice(i,i+6),films:[]});
       }else if(kind==='footprint'&&m.footprint&&m.footprint.points&&m.footprint.points.length>=2){
-        out.push({type:'footprint',films:[]});
+        for(let offset=0;offset<m.footprint.points.length;offset+=12)out.push({type:'footprint',offset,films:[]});
       }else if(kind==='closing'&&(m.caption||hasPicks(m.picks))){
         const pickFilms=PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>resolvePick(m,k,m.picks?.[k])?.film).filter(Boolean);
         out.push({type:'closing',films:pickFilms});
@@ -602,31 +630,11 @@ module.exports=(()=>{
         stamp(it,296+col*488,468+row*306,276);
       });
     }else if(part.type==='footprint'){
-      const fp=m.footprint,L=footprintLayout(fp,110,352,860,656);
+      const fp=m.footprint;
       text(t((fp.year?fp.year+' 年':'')+'影展足迹','Festival route '+(fp.year||'')),64,213,67,930,th.ink,serif,900);
-      text(t(fp.festivals+' 个影展 · '+fp.cities+' 座城市 · 按到访先后连线',fp.festivals+' festivals · '+fp.cities+' cities · in order of visit'),65,270,30,930,th.muted);
-      pill(64,320,952,720,22,th.card,th.line);
-      c.save();
-      c.strokeStyle=th.line;c.lineWidth=1;
-      for(const [[ax,ay],[bx,by]] of L.grid||[]){c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();}
-      const route=[...L.dots].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-      if(route.length>1){
-        c.strokeStyle=th.accent;c.lineWidth=3;if(c.setLineDash)c.setLineDash([12,12]);
-        c.beginPath();route.forEach((dt,i)=>i?c.lineTo(dt.x,dt.y):c.moveTo(dt.x,dt.y));c.stroke();
-        if(c.setLineDash)c.setLineDash([]);
-      }
-      for(const dt of route){
-        if(dt.current){c.strokeStyle=th.accent;c.lineWidth=3;c.beginPath();c.arc(dt.x,dt.y,26,0,Math.PI*2);c.stroke();}
-        c.fillStyle=dt.current?th.accent:th.ink;c.beginPath();c.arc(dt.x,dt.y,dt.current?12:9,0,Math.PI*2);c.fill();
-        text(dt.cities.join(' · '),dt.lx,dt.ly,30,300,th.ink,serif,800,dt.align);
-      }
-      c.restore();
-      let fy=1100;
-      if(L.far.length){
-        text(t('远行','FAR'),64,fy,24,110,th.accent,mono,700);
-        text(L.far.map(p=>p.city+' '+String(p.date||'').slice(5).replace('-','.')).join('   ·   '),150,fy,28,866,th.ink,sans,600);
-        fy+=60;
-      }
+      text(t(fp.festivals+' 个影展 · '+fp.cities+' 座城市 · 按影展开幕日期排序',fp.festivals+' festivals · '+fp.cities+' cities · by opening date'),65,270,30,930,th.muted);
+      routeArt(c,{...fp,offset:part.offset||0},64,320,952,720);
+      const fy=1100;
       [[fp.festivals,t('个影展','festivals')],[fp.cities,t('座城市','cities')],[fp.films,t('部在影展实看','films seen')]].forEach(([v,l],i)=>{
         const x=64+i*326;
         text(String(v),x,fy+80,72,300,i===0?th.accent:th.ink,serif,900);
@@ -1085,5 +1093,5 @@ module.exports=(()=>{
     c.restore();
   }
 
-  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,footprintLayout,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
+  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,deckOrderOf,routeArt,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();

@@ -61,3 +61,20 @@ const v1=Buffer.from(JSON.stringify({v:1,e:'test-2026',h:['a'],x:[],t:[],p:{}}))
 assert.equal(studio.decodeRecap(v1).h.join(','),'a');
 assert.equal(decoded.e,'test-2026');assert.equal(decoded.n,'麻雀影迷');assert.equal(decoded.q,'难忘的一届');assert.equal(decoded.h.join(','),'a,b');assert.equal(decoded.x.join(','),'other');assert.equal(decoded.t.join(','),'a');assert.equal(decoded.p.surprise,'a');
 console.log('PASS festival studio: attribution, ranks, 5 themes, Letterboxd, screening types, shareable recap URL, 9-page deck & bespoke long poster');
+
+// Two or more cities generate cards in chronological batches of 12.
+const points=Array.from({length:13},(_,i)=>({city:'City '+i,date:'2026-01-02'}));
+const journal={p,films:pool,photos:[],top:[],watched:{},footprint:{year:'2026',points,cities:13,festivals:13,films:20}};
+const cards=print.pages(journal).filter(x=>x.type==='footprint');
+assert.equal(cards.map(x=>x.offset).join(','),'0,12');
+const drawn=[];c.fillText=s=>drawn.push(s);
+for(const card of cards)print.paint({getContext:()=>c},journal,card);
+assert.deepEqual(drawn.filter(x=>/^City /.test(x)),points.map(p=>p.city));
+const mini=require('../miniprogram/packages/festival/print.js');
+assert.equal(print.routeArt.toString(),mini.routeArt.toString());
+assert(!extract('FestivalStudio').includes('fs-fp-grid'));
+const links=vm.runInNewContext(extract('FestivalStudio').replace('return {entry,stickyBar','return {mapLinks,entry,stickyBar')+'\nFestivalStudio.mapLinks',
+  {...fake,esc:s=>s})(points.map((p,i)=>({...p,lat:30,lon:112+i})));
+assert.equal((links.match(/uri\.amap\.com/g)||[]).length,2);
+assert(links.includes('City%2012'));
+
