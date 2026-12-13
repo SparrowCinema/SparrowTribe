@@ -120,6 +120,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 本机附加存储：网站 `sparrow-sync`（同步码）、`sparrow-profile-meta`（各项修改时间）、`sparrow-holder-photo`；小程序 `sk-sync`、`sk-profile-meta`。
 - 小程序默认用微信登录自动同步：启动时 `utils/sync.js` 的 `init` 调 `psync` 云函数的 `wx` 动作，按 openid 取得或创建绑定的同步码（集合 `psync_bind`），用户不用操作；用户点过「停止同步」后不再自动开启。
 - 扫码连接（2026-11-16）：网站同步卡片的「用小程序扫码连接」显示同步码二维码（内容 `SPARROW-SYNC:<同步码>`，没有同步码时先生成一串）；小程序「扫码连接网站」（`pages/my` 的 `syScan`，`wx.scanCode`）扫到后确认，再走原有的 `join`：改用网站的同步码、把本微信绑定到这串码、合并两边记录。网站显示二维码期间每 5 秒同步一次（最多 3 分钟），拉到合并结果后自动收起。云函数没有改动。
+- **影展总结（2026-12-13）**：个人档案多了 `fj` 字段 `{届次id:{j:总结,t}|{del:1,t}}`（`shared/psync.js` 的 `cleanFJ` / `mergeFJ`，逐届取较新者），完整备份的导出、恢复和清空云端都带上。总结只有文字和选择（选片、排名、城市、寄语、影展之最、页面顺序与隐藏、放映类型、风格），照片只在本机。页面类型、放映类型等枚举在同步里只查格式，具体取值由客户端按当前版本过滤，以后加新的页面类型不会在同步或备份里被丢掉。网站存在 `sparrow-festival-journals-v1`（`js/sync.js` 的 `fjSnap` / `fjApply`），小程序每届一个键 `sparrow-festival-v1:<id>`（主包 `utils/festival-journal.js`，影展分包 `model.js` 也用它）；保存时记修改时间 `t`，清空本届留删除标记。应用云端档案时合并而不是覆盖，旧版云函数不认识 `fj` 也不会清掉本机总结。**`psync` 与 `plan` 云函数需要重新部署**（带上新的 `psync.js`）才会在小程序与网站之间同步。小程序原有的每届「微信云备份」（`plan` 云函数的 `journal.js`）保留，它以前写死的页面列表漏了 `footprint`（影展足迹），备份后足迹页的隐藏与顺序会丢，现在同样只查格式。测试 `tools/check-festival-journal-sync.js`（随 check-companion 运行）。
 
 ## 影院地图、转场时间、时区与智能排片（网站与小程序同步）
 

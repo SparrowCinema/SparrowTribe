@@ -12,6 +12,7 @@ function run(name,app={}){
   return mod.exports;
 }
 const scope=deps['./festival-scope.js']=run('../../utils/festival-scope.js');
+deps['./festival-journal.js']=run('../../utils/festival-journal.js');
 const P=deps['./print.js']=run('print.js');
 const M=deps['./model.js']=run('model.js');
 deps['./draw.js']=run('draw.js');
@@ -30,7 +31,7 @@ assert.deepEqual(r.state.here,['a','c']);assert.deepEqual(r.state.elsewhere,['b'
 const s=r.state;s.top=['c','a'];s.style='review';s.picks={surprise:'a',moment:'海边散场'};
 M.change(s,['a'],'elsewhere');assert.deepEqual(s.top,['c']);
 assert.deepEqual(s.here,['c']);assert.equal(watched.a.k,'a');
-M.write(p.id,s);{const back=M.read(p.id);assert(/^\d{4}-\d{2}-\d{2}$/.test(back.savedAt));delete back.savedAt;assert.deepEqual(back,s);}
+M.write(p.id,s);{const back=M.read(p.id);assert(/^\d{4}-\d{2}-\d{2}$/.test(back.savedAt));assert(back.t>0,'保存时记下修改时间（随档案同步）');delete back.savedAt;delete back.t;assert.deepEqual(back,s);}
 assert.deepEqual(s.deckHidden,['ratings','stamps']);
 assert(scope.isEdition(p)===/-20\d\d$/.test(p.id));
 // 分享链接 v2：4 位片码，网页和小程序算法一致
