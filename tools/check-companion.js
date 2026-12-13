@@ -35,6 +35,7 @@ require('./check-tabbar-mp.js');
 require('./check-tokens.js');
 require('./check-addtip-mp.js');
 require('./check-glass-web.js');
+require('./check-mp-size.js');
 require('./check-lg-grafts.js');
 require('./check-poster-ring.js');
 require('./check-wxss.js');
