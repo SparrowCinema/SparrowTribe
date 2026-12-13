@@ -36,7 +36,7 @@ async function loadCode(page,load,preview){
   }
   return load(await page.code);
 }
-async function paint(page,node,m,part,preview,format){
+async function paint(page,node,m,part,preview,format,index,total){
   const fmt=format||'3:4';
   const cache=new Map(),failures=[];
   async function load(src){
@@ -47,7 +47,7 @@ async function paint(page,node,m,part,preview,format){
     }
     return page.cache.get(src);
   }
-  const needCode=fmt!=='3:4'||part?.type==='cover'||part?.type==='closing';
+  const needCode=fmt==='long'||!part||part.type==='cover'||part.type==='closing';
   const code=needCode?await loadCode(page,load,preview):null;
   const holderPhoto=m.style==='passport'&&m.holderPhotoSrc?await load(m.holderPhotoSrc):null;
   const needCoverPhotos=m.style==='poster'&&(m.coverSource==='photo'||m.coverSource==='collage');
@@ -61,7 +61,8 @@ async function paint(page,node,m,part,preview,format){
   if(photos.some(x=>!x))throw Error('photo');
   const pickPool=Print.PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>(m.allFilms||m.films||[]).find(f=>f.id===m.picks?.[k])).filter(Boolean);
   const coverExtra=needCoverPhotos?(m.films||[]).slice(0,4):[];
-  const filmList=fmt==='long'?[...(m.films||[]),...pickPool]:fmt==='1:1'||fmt==='9:16'?(m.films||[]).slice(0,6):[...((part&&part.films)||[]),...coverExtra];
+  const squareCover=(fmt==='1:1'||fmt==='9:16')&&(!part||part.type==='cover');
+  const filmList=fmt==='long'?[...(m.films||[]),...pickPool]:squareCover?(m.films||[]).slice(0,6):[...((part&&part.films)||[]),...coverExtra];
   const unique=new Map(filmList.map(f=>[f.id,f]));
   await Promise.all([...unique.values()].map(async f=>{
     const im=await load(U.thumb(f))||await load(U.poster(f));
@@ -92,14 +93,14 @@ async function paint(page,node,m,part,preview,format){
   try{
     c.scale(scale,scale);
     const fullM={...m,cache,code,holderPhoto,photos};
-    if(fmt==='1:1')Print.paintSquare(node,fullM);
-    else if(fmt==='9:16')Print.paintStory(node,fullM);
-    else if(fmt==='long')Print.paintLong(node,fullM);
-    else Print.paint(node,fullM,{...part,photos});
+    if(fmt==='long')Print.paintLong(node,fullM);
+    else if(!part&&fmt==='1:1')Print.paintSquare(node,fullM);
+    else if(!part&&fmt==='9:16')Print.paintStory(node,fullM);
+    else Print.paintPage(node,fullM,{...part,photos},fmt,index||0,total||1);
   }finally{c.restore();}
   return failures;
 }
-async function files(page,mode){
+async function files(page,mode,format){
   const node=await canvas(page,'#output');
   const m=page.model(),parts=Print.pages(m),urls=[],missing=new Set();
   try{
@@ -110,10 +111,12 @@ async function files(page,mode){
       urls.push(await temp(node));
       return {urls,missing:missing.size};
     }
-    const list=mode==='single'?[parts[Math.max(0,Math.min(page.data.pos,parts.length-1))]]:parts;
+    const fmt=format==='1:1'||format==='9:16'?format:'3:4';
+    const start=mode==='single'?Math.max(0,Math.min(page.data.pos,parts.length-1)):0;
+    const list=mode==='single'?[parts[start]]:parts;
     for(let i=0;i<list.length;i++){
       if(page.dead)throw Error('closed');
-      const absent=await paint(page,node,m,list[i],false,'3:4');
+      const absent=await paint(page,node,m,list[i],false,fmt,start+i,parts.length);
       absent.forEach(id=>missing.add(id));
       urls.push(await temp(node));
     }

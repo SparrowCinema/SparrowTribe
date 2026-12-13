@@ -345,7 +345,7 @@ const FestivalStudio = (() => {
         </div>
       </section>
       <section class="fs-right">
-        <div class="fs-formats">${seg([['fmt-3:4',lang('3:4 组图','3:4 set')],['fmt-1:1',lang('1:1 方图','1:1')],['fmt-9:16',lang('9:16 竖图','9:16')],['fmt-long',lang('长图','Long')]])}</div>
+        <div class="fs-formats">${seg([['fmt-3:4',lang('3:4 组图','3:4 set')],['fmt-1:1',lang('1:1 组图','1:1 set')],['fmt-9:16',lang('9:16 组图','9:16 set')],['fmt-long',lang('长图','Long')]])}</div>
         <div class="fs-preview"><canvas width="1080" height="1440"></canvas></div>
         <div class="fs-pager">${button('prev','‹','aria-label="Previous"')}<span class="fs-counter"></span>${button('next','›','aria-label="Next"')}</div>
         <p class="fs-preview-note">${lang('勾选时，封面上的部数和海报会跟着变','The cover updates as you pick')}</p>
@@ -494,31 +494,24 @@ const FestivalStudio = (() => {
         const hasFilms=m.films.length>0,fmt=step===2?format:'3:4';
         if(step===2)deckList(pages);
         $('[data-fs=zip]').textContent=lang('保存组图 · '+pages.length+' 张','Save set · '+pages.length);
-        $('.fs-pager').hidden=fmt!=='3:4'||!hasFilms;
+        $('.fs-pager').hidden=fmt==='long'||!hasFilms;
         for(const name of ['single','long','zip','share-web'])$('[data-fs="'+name+'"]').disabled=!hasFilms;
         if(!hasFilms){
           canvas.width=1080;canvas.height=1440;
           FestivalPrint.paint(canvas,m,null);
           return;
         }
-        if(fmt==='3:4'){
+        if(fmt!=='long'){
           page=Math.max(0,Math.min(page,pages.length-1));
           const part=pages[page];
           if(part)for(const f of part.films||[])picture(myPoster(f.id),f.id);
-          if(part?.type==='cover'&&data.coverSource==='collage')for(const f of m.films.slice(0,4))picture(myPoster(f.id),f.id);
-          canvas.width=1080;canvas.height=1440;
-          FestivalPrint.paint(canvas,m,part);
+          if(part?.type==='cover'&&(fmt!=='3:4'||data.coverSource==='collage'))for(const f of m.films.slice(0,6))picture(myPoster(f.id),f.id);
+          const [fw,fh]=FestivalPrint.frameSize(fmt);
+          canvas.width=fw;canvas.height=fh;
+          FestivalPrint.paintPage(canvas,m,part,fmt,page,pages.length);
           $('.fs-counter').textContent=(page+1)+' / '+pages.length;
           $('[data-fs=prev]').disabled=!page;
           $('[data-fs=next]').disabled=page>=pages.length-1;
-        }else if(fmt==='1:1'){
-          for(const f of m.films.slice(0,5))picture(myPoster(f.id),f.id);
-          canvas.width=1080;canvas.height=1080;
-          FestivalPrint.paintSquare(canvas,m);
-        }else if(fmt==='9:16'){
-          for(const f of m.films.slice(0,6))picture(myPoster(f.id),f.id);
-          canvas.width=1080;canvas.height=1920;
-          FestivalPrint.paintStory(canvas,m);
         }else{
           for(const f of m.films.slice(0,40))picture(myPoster(f.id),f.id);
           const rawH=FestivalPrint.longHeight(m),scale=Math.min(0.6,6000/rawH);
@@ -551,8 +544,8 @@ const FestivalStudio = (() => {
         if(a.startsWith('stype-'))b.setAttribute('aria-pressed',String(data.includeTypes.includes(a.slice(6))));
         else if(!a.startsWith('deck-')&&!['sync-pp','backup','restore'].includes(a))b.setAttribute('aria-pressed',String(!!pressed[a]));
       });
-      $('[data-fs=single]').textContent=format==='1:1'?lang('存 1:1 方图','Save 1:1'):format==='9:16'?lang('存 9:16 竖图','Save 9:16'):format==='long'?lang('存长图','Save long'):lang('存这一页','Save page');
-      $('[data-fs=long]').hidden=format==='long';
+      $('[data-fs=single]').textContent=format==='long'?lang('存长图','Save long'):lang('存这一页','Save page');
+      $('[data-fs=long]').hidden=$('[data-fs=zip]').hidden=format==='long';
       if(step===0)rows();else if(step===1)ranks();
       preview();
     }
@@ -560,14 +553,14 @@ const FestivalStudio = (() => {
       const m=model(),pages=FestivalPrint.pages(m);
       if(!m.films.length||busy)return;
       dirty=true;persist();
-      const actualKind=kind==='single'?(format==='1:1'?'square':format==='9:16'?'story':format==='long'?'long':'single'):kind;
+      const actualKind=kind==='single'&&format==='long'?'long':kind;
       const current=Math.min(page,Math.max(0,pages.length-1));
       const parts=actualKind==='single'?[pages[current]]:pages;
       busy=true;clearTimeout(timer);
       const content=$('.fs-content');content.inert=true;
       try{
         msg(lang('正在整理图片…','Preparing images…'));
-        const filmPool=actualKind==='long'||actualKind==='zip'?m.films:actualKind==='square'||actualKind==='story'?m.films.slice(0,6):(parts[0]?.films||[]);
+        const filmPool=actualKind==='long'||actualKind==='zip'?m.films:parts[0]?.type==='cover'?m.films.slice(0,6):(parts[0]?.films||[]);
         const pickFilms=FestivalPrint.PICK_FIELDS.filter(([,,,t])=>t==='film').map(([k])=>byID.get(data.picks[k])).filter(Boolean);
         const wanted=new Map([...filmPool,...pickFilms].map(f=>[f.id,f]));
         for(const f of wanted.values())picture(myPoster(f.id),f.id);
@@ -576,9 +569,10 @@ const FestivalStudio = (() => {
         const missing=[...wanted.keys()].filter(id=>!cache.get(id)).length;
         if(missing&&!confirm(lang(missing+' 张海报暂时打不开，用片名代替继续吗？',missing+' posters unavailable. Use title cards?')))return;
         m.cache=new Map(cache);
-        const result=await FestivalPrint.output(m,parts,actualKind);
+        const result=await FestivalPrint.output(m,parts,actualKind,format==='long'?'3:4':format,actualKind==='single'?current:0);
         if(disposed)return;
-        const suffix=actualKind==='single'?String(current+1):actualKind;
+        const tag=format==='1:1'?'-square':format==='9:16'?'-story':'';
+        const suffix=(actualKind==='single'?String(current+1):actualKind)+(actualKind==='long'?'':tag);
         const file=p.id+'-'+(m.all?'collection':'festival')+'-'+suffix;
         downloadBlob(result,file+(actualKind==='zip'?'.zip':'.jpg'));
         msg(lang('已保存，这份总结也放进了「我的影展档案」','Saved. This recap is in My festival archive.'));

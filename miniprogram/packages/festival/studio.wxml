@@ -92,8 +92,8 @@
   <view hidden="{{step!==2}}">
     <view class="seg">
       <view class="seg-i {{format==='3:4'?'on':''}}" data-value="3:4" bindtap="setFormat">{{en?'3:4 set':'3:4 组图'}}</view>
-      <view class="seg-i {{format==='1:1'?'on':''}}" data-value="1:1" bindtap="setFormat">1:1</view>
-      <view class="seg-i {{format==='9:16'?'on':''}}" data-value="9:16" bindtap="setFormat">9:16</view>
+      <view class="seg-i {{format==='1:1'?'on':''}}" data-value="1:1" bindtap="setFormat">{{en?'1:1 set':'1:1 组图'}}</view>
+      <view class="seg-i {{format==='9:16'?'on':''}}" data-value="9:16" bindtap="setFormat">{{en?'9:16 set':'9:16 组图'}}</view>
       <view class="seg-i {{format==='long'?'on':''}}" data-value="long" bindtap="setFormat">{{en?'Long':'长图'}}</view>
     </view>
     <view class="sub center" wx:if="{{!count}}">{{en?'Mark films first, or count films seen elsewhere':'先选片，或者在下面把别处看过的也算上'}}</view>
@@ -105,7 +105,7 @@
 </view>
 <canvas type="2d" id="output" class="away"/>
 <view class="wrap lower" wx:if="{{name && step===2}}">
-  <view wx:if="{{count}}" class="pager">
+  <view wx:if="{{count && format!=='long'}}" class="pager">
     <text class="ic" data-dir="-1" bindtap="turn">‹</text>
     <text class="grow center" data-value="single" bindtap="output">{{pos+1}} / {{count}} · {{en?'View large':'看大图'}}</text>
     <text class="ic" data-dir="1" bindtap="turn">›</text>
@@ -163,5 +163,5 @@
   <view class="sum">{{en?'Here ':'本届 '}}{{here}} · {{en?'Away ':'别处 '}}{{elsewhere}} · {{percent}}%<text wx:if="{{canUndo}}" class="link" bindtap="reverse">　{{en?'Undo':'撤销'}}</text></view>
   <view wx:if="{{step>0}}" class="btn sm" data-dir="-1" bindtap="go">‹ {{en?'Back':'上一步'}}</view>
   <view wx:if="{{step<2}}" class="btn sm primary" data-dir="1" bindtap="go">{{en?'Next':'下一步'}} ›</view>
-  <view wx:else class="btn sm primary {{count?'':'dis'}}" data-value="{{format==='3:4'?'album':'single'}}" bindtap="output">{{format==='3:4'?(en?'Save set · ':'保存组图 · ')+count:(en?'Save image':'保存图片')}}</view>
+  <view wx:else class="btn sm primary {{count?'':'dis'}}" data-value="{{format==='long'?'single':'album'}}" bindtap="output">{{format==='long'?(en?'Save image':'保存图片'):(en?'Save set · ':'保存组图 · ')+count}}</view>
 </view>
