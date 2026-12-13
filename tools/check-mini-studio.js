@@ -37,6 +37,18 @@ assert.equal(M.series(p),'test');assert.equal(M.milestones({id:'iffr-2027'}).len
 const journal=require('../cloudfunctions/plan/journal.js'),docs=new Map();
 const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}),set:o=>docs.set(k,o.data),remove:()=>docs.delete(k)})})};
 (async()=>{
+ const ctx=new Proxy({measureText:str=>({width:str.length*24}),createLinearGradient:()=>({addColorStop(){}})},{get:(t,k)=>t[k]||(()=>{})});
+ const node={getContext:()=>ctx,createImage:()=>({width:300,height:450,set src(v){this.onload();}})};
+ const sizes=[];
+ wx.createSelectorQuery=()=>({in(){return this;},select(){return this;},fields(){return this;},exec(cb){cb([{node}]);}});
+ wx.canvasToTempFilePath=o=>{sizes.push([o.destWidth,o.destHeight]);o.success({tempFilePath:'test.jpg'});};
+ const page={code:Promise.resolve('code'),model:()=>({...m,p,photos:['photo'],style:'poster'}),data:{pos:1}};
+ for(const mode of ['single','album','long']){
+   const result=await deps['./draw.js'].files(page,mode);
+   assert.equal(result.urls.length,mode==='album'?4:1);
+   assert.equal(result.missing,0);
+ }
+ assert.deepEqual(sizes[0],[1080,1440]);assert.deepEqual(sizes.at(-1),[1080,5760]);
  const call=(id,op)=>journal(db,id,{edition:p.id,op,value:{...s,photos:['private']}});
  await call('one','backup');assert.equal((await call('two','restore')).ok,false);
  assert.equal((await call('one','restore')).value.photos,undefined);
