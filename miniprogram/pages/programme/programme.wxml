@@ -73,10 +73,9 @@
     </view>
   </view>
 </view>
-<!-- 底栏只放一个按钮：影展结束后是做总结，之前是我的排片 -->
-<view wx:if="{{studio}}" class="festival-bar">
-  <navigator wx:if="{{p.status==='ended'}}" class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做影展总结'}}</navigator>
-  <view wx:else class="fb-btn primary" bindtap="toMyPlan">{{L.t(i,'我的排片')}}</view>
+<!-- 底部悬浮按钮只在影展结束后出现（做总结）；闭幕前不放，我的排片在底部「我的」里 -->
+<view wx:if="{{studio && p.status==='ended'}}" class="festival-bar">
+  <navigator class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做影展总结'}}</navigator>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 

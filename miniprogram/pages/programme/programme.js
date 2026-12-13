@@ -122,7 +122,6 @@ Page({
   onPageScroll(e) { this.scrollTop = e.scrollTop; T.scroll(this, e); },
   toTop() { T.go(); },
   toSchedule() { app.globalData.jumpProg = this.id; wx.switchTab({ url: '/pages/schedule/schedule' }); },
-  toMyPlan() { wx.switchTab({ url: '/pages/my/my' }); },
   sharePoster() {
     const p = this.data.p, st = this.data.stats || {}; if (!p) return;
     SM.make(this, { page: 'pages/programme/programme', scene: this.id.slice(0, 32), build: async load => ({

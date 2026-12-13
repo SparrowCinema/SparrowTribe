@@ -110,13 +110,13 @@ const FestivalStudio = (() => {
     return '<div class="fs-entry">'+button('open',lang('做一份影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"')+
       (isEdition(p)?'<a href="#festival-'+series(p)+'">'+lang('历届与重要日期','Editions & dates')+' ›</a>':'')+'</div>';
   }
-  // 片单页底部悬浮条只放一个按钮：闭幕前是「我的排片」，闭幕后换成「做影展总结」，不和页面顶部的入口重复
+  // 片单页底部悬浮按钮只在闭幕后出现（做影展总结）；闭幕前不放，避免一直挡着片单，我的排片在导航里
   function stickyBar(p){
     if(!eligible(p))return '';
     const ended=!p.ongoing&&p.end&&p.end<todayISO();
+    if(!ended)return '';
     return '<div class="fs-sticky-bar" role="region" aria-label="'+esc(lang('影展快捷操作','Festival actions'))+'">'+
-      (ended?button('open',lang('做影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"'):
-        button('plan',lang('我的排片','My plan'),'data-id="'+esc(p.id)+'" class="fs-primary"'))+'</div>';
+      button('open',lang('做影展总结','Make a recap'),'data-id="'+esc(p.id)+'" class="fs-primary"')+'</div>';
   }
   // 日历里的全部届次：有片单的专题 + data/festival-dates.json 里只有日期的届次（柏林、戛纳…）
   function allEditions(){
@@ -1063,7 +1063,6 @@ const FestivalStudio = (() => {
     const b=e.target.closest('[data-fs]');if(!b)return;
     if(b.dataset.fs==='choose')choose();
     if(b.dataset.fs==='open'&&PG[b.dataset.id]){b.closest('dialog')?.close();open(PG[b.dataset.id]);}
-    if(b.dataset.fs==='plan'&&PG[b.dataset.id]){if(typeof planFilt!=='undefined')planFilt=b.dataset.id;if(typeof go==='function')go('plan');}
   });
   return {entry,stickyBar,nav,calendar,viewRecap,choose,filmsFor,clean,prior,milestones,loadDates,syncToPassport,importLetterboxd,classifyScreening,encodeRecap,decodeRecap,SCREENING_TYPES};
 })();
