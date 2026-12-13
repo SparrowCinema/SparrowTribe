@@ -121,6 +121,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 本机附加存储：网站 `sparrow-sync`（同步码）、`sparrow-profile-meta`（各项修改时间）、`sparrow-holder-photo`；小程序 `sk-sync`、`sk-profile-meta`。
 - 小程序默认用微信登录自动同步：启动时 `utils/sync.js` 的 `init` 调 `psync` 云函数的 `wx` 动作，按 openid 取得或创建绑定的同步码（集合 `psync_bind`），用户不用操作；用户点过「停止同步」后不再自动开启。
 - 扫码连接（2026-11-16）：网站同步卡片的「用小程序扫码连接」显示同步码二维码（内容 `SPARROW-SYNC:<同步码>`，没有同步码时先生成一串）；小程序「扫码连接网站」（`pages/my` 的 `syScan`，`wx.scanCode`）扫到后确认，再走原有的 `join`：改用网站的同步码、把本微信绑定到这串码、合并两边记录。网站显示二维码期间每 5 秒同步一次（最多 3 分钟），拉到合并结果后自动收起。云函数没有改动。
+- **影展总结（2026-12-13）**：个人档案多了 `fj` 字段 `{届次id:{j:总结,t}|{del:1,t}}`（`shared/psync.js` 的 `cleanFJ` / `mergeFJ`，逐届取较新者），完整备份的导出、恢复和清空云端都带上。总结只有文字和选择（选片、排名、城市、寄语、影展之最、页面顺序与隐藏、放映类型、风格），照片只在本机。页面类型、放映类型等枚举在同步里只查格式，具体取值由客户端按当前版本过滤，以后加新的页面类型不会在同步或备份里被丢掉。网站存在 `sparrow-festival-journals-v1`（`js/sync.js` 的 `fjSnap` / `fjApply`），小程序每届一个键 `sparrow-festival-v1:<id>`（主包 `utils/festival-journal.js`，影展分包 `model.js` 也用它）；保存时记修改时间 `t`，清空本届留删除标记。应用云端档案时合并而不是覆盖，旧版云函数不认识 `fj` 也不会清掉本机总结。**`psync` 与 `plan` 云函数需要重新部署**（带上新的 `psync.js`）才会在小程序与网站之间同步。小程序原有的每届「微信云备份」（`plan` 云函数的 `journal.js`）保留，它以前写死的页面列表漏了 `footprint`（影展足迹），备份后足迹页的隐藏与顺序会丢，现在同样只查格式。测试 `tools/check-festival-journal-sync.js`（随 check-companion 运行）。
 
 ## 影院地图、转场时间、时区与智能排片（网站与小程序同步）
 
@@ -190,6 +191,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 ## 小程序包体积（主包上限 2MB）
 
+- **体积检查（2026-12-13）**：`node tools/check-mp-size.js`（随 check-companion 运行）统计主包（`miniprogram` 下除 `packages/` 以外的全部文件），超过 1900KB 提示、超过 1950KB 报错并列出最大的文件。2026-12-13 主包已涨到 1955KB，主要是离线英文层 `data/en.js` 的界面词典 `ui` 随网站长到 2300 多条；现在 `build-fallback.js` 最后只保留在小程序代码、`data.js` 或 `data/config.json` 里出现过的词条（约 1400 条），en.js 245KB → 157KB，主包降到约 1873KB。联网后 getData 会带回完整词典，所以只影响「第一次打开、没网、英文模式」。
 - 微信小程序主包（含 data、images）不能超过 2MB，上传前用 `find miniprogram -type f -printf '%s\n' | awk '{s+=$1}END{print s/1024" KB"}'` 自查，建议 ≤ 1900KB。
 - `node tools/build-fallback.js` 生成的离线兜底数据是精简版（去掉简介、荣誉、内容提示、收录短片等长文字段；英文层同理），完整内容联网后由 getData / 网站数据补全。需要新增离线必备字段时，注意别让包体积再次超限。
 - 包内海报宽 300px、专题封面不超过 930px 宽、小程序码为灰度 JPEG；新增图片请按此压缩。
