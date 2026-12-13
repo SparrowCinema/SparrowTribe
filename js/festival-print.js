@@ -100,6 +100,51 @@ const FestivalPrint=(()=>{
     });
     c.restore();
   }
+  // 档案页里的足迹印页：跟网页 / 小程序同一套纸色、深红点缀，不用墨绿和金色；pal 取页面配色（网页深色模式也跟着变）
+  const ROUTE_PAPER={bg:'#efe6d4',fg:'#2b2117',muted:'#6b5c48',line:'#d8cbb1',accent:'#8e2a22',onAccent:'#fffaf0'};
+  function routeCard(c,fp,x,y,w,h,pal){
+    const pts=fp.points.slice(fp.offset||0,(fp.offset||0)+12),n=pts.length;
+    if(!n)return;
+    const P={...ROUTE_PAPER,...(pal||{})},W=960,H=h*W/w;
+    c.save();c.translate(x,y);c.scale(w/W,w/W);
+    c.fillStyle=P.bg;c.fillRect(0,0,W,H);
+    function label(s,x,y,size,color,font,max=700,weight=600,align='center'){
+      c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
+      c.font=weight+' '+size+'px '+font;c.fillText(s,x,y,max);
+    }
+    // 左上角小标签，和页面上的 kicker 一样：灰字 + 年份深红
+    label('FESTIVAL ROUTE',48,58,20,P.muted,mono,400,600,'left');
+    c.font='600 20px '+mono;
+    label(fp.year||'ALL',48+((c.measureText('FESTIVAL ROUTE')||{}).width||190)+18,58,20,P.accent,mono,120,700,'left');
+    c.beginPath();c.moveTo(48,88);c.lineTo(W-48,88);c.strokeStyle=P.line;c.lineWidth=1.5;c.stroke();
+    const cols=n<4?n:n===4?2:n<7?3:4,rows=Math.ceil(n/cols);
+    const stops=pts.map((p,i)=>{
+      const row=Math.floor(i/cols),len=Math.min(cols,n-row*cols),j=i%cols;
+      return {x:480+((row%2?len-1-j:j)-(len-1)/2)*Math.min(330,880/cols),
+        y:128+(H-170)*(row+.5)/rows-36+(j%2?-1:1)*(rows===3?6:14)};
+    });
+    c.save();
+    if(c.setLineDash)c.setLineDash([6,10]);
+    c.globalAlpha=.55;
+    for(let i=1;i<n;i++){
+      const a=stops[i-1],b=stops[i],turn=i%cols===0,edge=a.x>480?911:49;
+      c.beginPath();c.moveTo(a.x,a.y);
+      if(turn)c.bezierCurveTo(edge,a.y,edge,b.y,b.x,b.y);
+      else c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-55,b.x,b.y);
+      c.strokeStyle=P.accent;c.lineWidth=3;c.stroke();
+    }
+    c.restore();
+    const compact=rows===3;
+    stops.forEach(({x,y},i)=>{
+      const p=pts[i],r=compact?19:24;
+      c.beginPath();c.arc(x,y,r+6,0,Math.PI*2);c.fillStyle=P.bg;c.fill();c.strokeStyle=P.line;c.lineWidth=2;c.stroke();
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=P.accent;c.fill();
+      label(String((fp.offset||0)+i+1).padStart(2,'0'),x,y+1,compact?17:21,P.onAccent,mono,60,700);
+      label(p.city,x,y+r+(compact?30:38),compact?30:38,P.fg,serif,820/cols,700);
+      if(!compact)label(String(p.date||'').slice(fp.year?5:0).replace(/-/g,'.'),x,y+r+80,22,P.muted,mono,820/cols,500);
+    });
+    c.restore();
+  }
   const PHOTO_TAGS=[
     ['电影节证件','Badge'],['导演合影','With director'],['现场照片','On site'],
     ['影院门头','Cinema facade'],['手写签名','Autograph'],['纸质票根','Paper ticket'],
@@ -1135,5 +1180,5 @@ const FestivalPrint=(()=>{
     }
     return zip(images);
   }
-  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,extractAccent,output,zip,deckOrderOf,routeArt,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
+  return {pages,paint,paintLong,paintSquare,paintStory,longHeight,computeStats,extractAccent,output,zip,deckOrderOf,routeArt,routeCard,ROUTE_PAPER,DECK_ITEMS,DECK_DEFAULT,DECK_HIDDEN_DEFAULT,PHOTO_TAGS,PICK_FIELDS,THEMES,W,H};
 })();

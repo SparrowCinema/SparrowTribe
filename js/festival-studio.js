@@ -924,6 +924,13 @@ const FestivalStudio = (() => {
     }
     return links.join(' ');
   }
+  // 足迹印页用页面自己的配色（纸色底、深红点缀），深色模式下也跟着变
+  function routePal(el){
+    const cs=getComputedStyle(el),v=k=>cs.getPropertyValue(k).trim();
+    const pal={bg:v('--bg'),fg:v('--fg'),muted:v('--muted'),line:v('--line'),accent:v('--accent'),onAccent:v('--on-accent')};
+    Object.keys(pal).forEach(k=>{if(!pal[k])delete pal[k];});
+    return pal;
+  }
   function mountRoute(box,fp,records){
     const pts=fp.points,cfg=window.SPARROW_ROUTE_MAP||{
       key:'2bc692d281feb2665eb4318ccbc61e24',
@@ -942,7 +949,7 @@ const FestivalStudio = (() => {
       active=i;
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
       const stop=pts[i];
-      if(!cv.hidden)FestivalPrint.routeArt(cv.getContext('2d'),{...fp,offset:Math.floor(i/12)*12},0,0,960,720);
+      if(!cv.hidden)FestivalPrint.routeCard(cv.getContext('2d'),{...fp,offset:Math.floor(i/12)*12},0,0,960,720,routePal(box));
       if(focus&&map)map.setCenter([stop.lon,stop.lat]);
       box.querySelector('.fs-stop-detail').innerHTML=records.filter(r=>hostCity(r)===stop.city).map(r=>{
         const stamped=prior(r.p,r.films).here,n=r.here.filter(id=>stamped.has(id)).length;
@@ -994,7 +1001,7 @@ const FestivalStudio = (() => {
         });
         map.add(marks);
         if(marks.length>1){
-          map.add(new A.Polyline({path,strokeColor:'#95362a',strokeWeight:3,strokeStyle:'dashed',strokeOpacity:.9}));
+          map.add(new A.Polyline({path,strokeColor:'#8e2a22',strokeWeight:3,strokeStyle:'dashed',strokeOpacity:.9}));
           map.setFitView(marks,true,[42,44,52,44]);
         }
       }catch{

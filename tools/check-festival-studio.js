@@ -72,6 +72,10 @@ for(const card of cards)print.paint({getContext:()=>c},journal,card);
 assert.deepEqual(drawn.filter(x=>/^City /.test(x)),points.map(p=>p.city));
 const mini=require('../miniprogram/packages/festival/print.js');
 assert.equal(print.routeArt.toString(),mini.routeArt.toString());
+assert.equal(print.routeCard.toString(),mini.routeCard.toString());
+const rd=f=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),studioSrc=rd('js/festival-studio.js');
+assert(/FestivalPrint\.routeCard\(/.test(studioSrc)&&!/FestivalPrint\.routeArt\(/.test(studioSrc),'档案页足迹用纸色印页 routeCard');
+assert(!/#153f38|#bd985c/.test(rd('styles/festival-studio.css')),'档案页不再用墨绿金色');
 assert(!extract('FestivalStudio').includes('fs-fp-grid'));
 const links=vm.runInNewContext(extract('FestivalStudio').replace('return {entry,stickyBar','return {mapLinks,entry,stickyBar')+'\nFestivalStudio.mapLinks',
   {...fake,esc:s=>s})(points.map((p,i)=>({...p,lat:30,lon:112+i})));

@@ -180,8 +180,8 @@ Page({
       fpMap:{lat:first.latitude||0,lng:first.longitude||0,
         markers:pts.map((p,i)=>({...p,id:i+1,width:16,height:23,
           callout:{content:fp.points[i].city,display:'ALWAYS',padding:5,borderRadius:6,
-            fontSize:12,bgColor:'#fff4dc',color:'#76241e',borderWidth:1,borderColor:'#bd985c'}})),
-        lines:pts.length>1?[{points:pts,color:'#91342dee',width:3,dottedLine:true}]:[]}},
+            fontSize:12,bgColor:'#f8f2e6',color:'#8e2a22',borderWidth:1,borderColor:'#d8cbb1'}})),
+        lines:pts.length>1?[{points:pts,color:'#8e2a22cc',width:3,dottedLine:true}]:[]}},
       ()=>{
         if(this.fpToken!==token||!pts.length)return;
         this.selectStop(active);
@@ -217,7 +217,7 @@ Page({
         const cv=res[0]&&res[0].node;
         if(!cv||token!==this.fpToken||i!==this.data.stopIndex)return;
         cv.width=960;cv.height=720;
-        Print.routeArt(cv.getContext('2d'),{...this.fp,offset:Math.floor(i/12)*12},0,0,960,720);
+        Print.routeCard(cv.getContext('2d'),{...this.fp,offset:Math.floor(i/12)*12},0,0,960,720);
       });
     });
   },
