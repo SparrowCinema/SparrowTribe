@@ -1,5 +1,5 @@
 <page-meta page-style="{{ps}}" />
-<view class="wrap" wx:if="{{name}}">
+<view class="wrap {{step===2?'tight':''}}" wx:if="{{name}}">
   <view class="kicker">FESTIVAL RECAP</view>
   <view class="title">{{name}}</view>
   <view class="steps">

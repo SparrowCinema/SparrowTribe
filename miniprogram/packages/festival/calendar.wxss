@@ -31,7 +31,7 @@
 .ed.on{border-color:var(--fg);box-shadow:inset 0 0 0 1rpx var(--fg)}
 .ed-y{font-size:34rpx;font-weight:700;width:96rpx;flex:none}
 .row-b{display:flex;justify-content:space-between;align-items:center;gap:16rpx;flex-wrap:wrap;margin-bottom:14rpx}
-.fp{position:relative;width:690rpx;max-width:100%;height:414rpx;margin:6rpx -26rpx 10rpx;overflow:hidden;background:var(--bg);border-radius:16rpx}
+.fp{position:relative;width:688rpx;height:413rpx;margin:6rpx -26rpx 10rpx;overflow:hidden;background:var(--bg);border-radius:16rpx}
 .fp-grid{position:absolute;background:var(--line);opacity:.7}
 .fp-grid.h{height:1rpx}
 .fp-grid.v{width:1rpx}

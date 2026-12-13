@@ -155,10 +155,10 @@ Page({
     this.paintMap();
   },
   setYear(e){this.year=e.currentTarget.dataset.year;this.paintMap();},
-  // 足迹图用 view 摆点和连线：画框 690×414rpx，对应 footprintLayout 的 1000×600
+  // 足迹图用 view 摆点和连线：画框 688×413rpx（卡片内宽加两侧负边距），对应 footprintLayout 的 1000×600
   paintMap(){
     const fp=M.footprint(this.archiveRecs||[],this.year,null,app.globalData.data);
-    const L=Print.footprintLayout(fp,40,40,920,520),k=0.69;
+    const L=Print.footprintLayout(fp,40,40,920,520),k=0.688;
     const dots=[...(L.dots||[])].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
     const lines=[];
     for(let i=1;i<dots.length;i++){

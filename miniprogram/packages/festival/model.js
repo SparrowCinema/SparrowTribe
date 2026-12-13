@@ -95,7 +95,7 @@ function edition(p,data,idx,watched){
     for(const v of Growth.views(rec)){
       const s=v.k&&byKey.get(v.k);
       if(!s||U.showIso(s)!==v.d)continue;
-      if(s.id!==f.id&&!(idx.F[s.id].screeningParts||[]).includes(f.id))continue;
+      if(s.id!==f.id&&!((idx.F[s.id]||{}).screeningParts||[]).includes(f.id))continue;
       attended=true;
       const venue=idx.VN[s.v];
       if(venue)places.push({id:f.id,venue});

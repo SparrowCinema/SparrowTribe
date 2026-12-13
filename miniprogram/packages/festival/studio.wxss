@@ -1,5 +1,6 @@
 @import "./festival.wxss";
-.wrap{padding-bottom:40rpx}
+.wrap{padding-bottom:calc(160rpx + env(safe-area-inset-bottom))}
+.wrap.tight{padding-bottom:40rpx}
 .steps{display:flex;align-items:center;gap:8rpx;margin:22rpx 0 8rpx;font-size:24rpx;color:var(--muted)}
 .step{display:flex;align-items:center;gap:8rpx;padding:10rpx 16rpx 10rpx 10rpx;border-radius:999rpx}
 .step .n{width:36rpx;height:36rpx;line-height:36rpx;text-align:center;border-radius:50%;border:1rpx solid var(--line);font-size:21rpx}

@@ -67,14 +67,19 @@ Page({
     this.refresh();
   },
   onReady(){Draw.canvas(this,'#preview').then(n=>{this.node=n;this.preview();}).catch(()=>toast(t('画布不可用','Canvas unavailable')));},
-  onHide(){this.persist();},
+  onHide(){this.persist();this.fpOthers=null;},
   onUnload(){this.persist();this.dead=true;this.seq++;clearTimeout(this.timer);clearTimeout(this.saveTimer);this.off&&this.off();this.cache.clear();},
   onShareAppMessage(){return {title:this.p?this.p.name+' · '+t('做你的影展总结','Make your recap'):t('麻雀观影护照','Film Passport'),path:'/pages/programme/programme?id='+encodeURIComponent(this.id)};},
   // 足迹页：同一年去过的各届 + 这一届
   footprint(){
     const data=app.globalData.data;if(!data||!this.p)return null;
-    const idx=U.index(data),watched=W.all(),year=M.yearOf(this.p);
-    const recs=data.programmes.filter(x=>Scope.isEdition(x)&&x.id!==this.p.id&&M.yearOf(x)===year).map(x=>M.record(x,data,idx,watched));
+    const year=M.yearOf(this.p);
+    // 同年其他各届的记录只算一次；编辑本届时只换掉本届这一条
+    if(!this.fpOthers||this.fpOthers.data!==data||this.fpOthers.id!==this.p.id){
+      const idx=U.index(data),watched=W.all();
+      this.fpOthers={data,id:this.p.id,recs:data.programmes.filter(x=>Scope.isEdition(x)&&x.id!==this.p.id&&M.yearOf(x)===year).map(x=>M.record(x,data,idx,watched))};
+    }
+    const recs=this.fpOthers.recs;
     const cur={p:this.p,here:this.state.here,saved:true,city:this.state.city};
     return M.footprint([...recs,cur],year,this.p.id,data);
   },
@@ -297,7 +302,8 @@ Page({
     if(!missing.length)return toast(t('这些片护照里都有记录了','Already in your passport'));
     if(!await ask(t('把 '+missing.length+' 部还没盖章的片记进观影护照？已有的评分和日期不变。','Add '+missing.length+' unstamped films to your passport?')))return;
     const today=W.iso(new Date()),day=this.p.end&&this.p.end<today?this.p.end:(this.p.start&&this.p.start<=today?today:(this.p.start||today));
-    for(const id of missing)W.set(id,{d:day,r:0,k:''});
+    W.setMany(missing.reduce((m,id)=>(m[id]={d:day,r:0,k:''},m),{}));
+    this.fpOthers=null;this.fp=null;
     toast(t('已记进护照 '+missing.length+' 部','Added '+missing.length+' films'));
   },
   async cloud(e){
