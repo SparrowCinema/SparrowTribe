@@ -294,22 +294,16 @@ const FestivalStudio = (() => {
     update();if(!matchMedia('(max-width:760px)').matches)search.focus({preventScroll:true});
   }
   // Calendar-only editions are separate from film programmes. Never imply a full catalogue.
-  const extra=[
-    ['berlin-2026','柏林国际电影节','Berlinale','柏林','2026-02-12','2026-02-22'],
-    ['berlin-2027','柏林国际电影节','Berlinale','柏林','2027-02-10','2027-02-21'],
-    ['cannes-2026','戛纳电影节','Festival de Cannes','戛纳','2026-05-12','2026-05-23'],
-    ['cannes-2027','戛纳电影节','Festival de Cannes','戛纳','2027-05-11','2027-05-22'],
-    ['busan-2026','釜山国际电影节','Busan International Film Festival','釜山','2026-10-06','2026-10-15']
-  ];
-  const dates={
-    'hainan-2026':[['2026-12-03','猫眼开票 12:00','Tickets 12:00'],['2026-12-12','正展闭幕','Festival closes'],['2026-12-14','延长展映开始','Extended run starts']],
-    'sundance-2027':[['2026-12-09','长片与剧集公布','Features and series announced'],['2027-01-08','单场票公开发售','Single tickets']],
-    'iffr-2027':[['2026-10-28','产业、媒体及学生注册开放','Accreditation opens'],['2027-01-06','常规注册费截止','Regular rate ends'],['2027-01-14','公众开票 20:00','Public sale 20:00'],['2027-01-30','产业日开始','Pro Days begin']],
-    'berlin-2027':[['2027-01-14','影展证及市场证常规费截止','Badge regular rate ends']],
-    'cannes-2027':[['2027-02-15','La Cinef 学生片申请截止','La Cinef deadline'],['2027-03-01','短片报名截止','Short film deadline'],['2027-03-15','长片报名截止','Feature deadline']]
-  };
+  // 日期在 data/festival-dates.json（与小程序共用），改日期只改数据文件。读不到时日历只显示专题自己的开幕、闭幕。
+  let DATES={editions:[],milestones:{},closing:{}},datesLoad=null,datesOk=false;
+  function loadDates(){
+    if(!datesLoad)datesLoad=fetch('data/festival-dates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('festival-dates.json '+r.status);return r.json();})
+      .then(d=>{DATES={editions:Array.isArray(d.editions)?d.editions:[],milestones:d.milestones||{},closing:d.closing||{}};datesOk=true;}).catch(()=>{datesLoad=null;});
+    return datesLoad;
+  }
   function milestones(p){
-    return [[p.start,'开幕','Opening'],...(dates[p.id]||[]),[p.end,p.id==='hainan-2026'?'延长展映结束':'闭幕',p.id==='hainan-2026'?'Extended run ends':'Closing']]
+    const close=DATES.closing[p.id]||['闭幕','Closing'];
+    return [[p.start,'开幕','Opening'],...(DATES.milestones[p.id]||[]),[p.end,close[0],close[1]]]
       .filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0]));
   }
   function calendarFile(p){
@@ -342,8 +336,9 @@ const FestivalStudio = (() => {
       '<p>'+lang('只标出你选过的到访城市和已绑定场次的影院城市。','Pins show chosen cities and linked screenings.')+'</p>';
   }
   function calendar(h){
+    if(!datesOk)loadDates().then(()=>{if(datesOk&&activeRoute===h)calendar(h);});
     const map=h==='festival-map', family=h==='festivals'||map?'':h.slice(9);
-    const all=festivals().concat(extra.map(([id,zh,en,city,start,end])=>({id,name:lang(zh,en),city,start,end})))
+    const all=festivals().concat(DATES.editions.map(([id,zh,en,city,start,end])=>({id,name:lang(zh,en),city,start,end})))
       .filter(p=>!family||series(p)===family).sort((a,b)=>a.start.localeCompare(b.start));
     const saved=journals(),today=todayISO();
     const records=all.map(p=>{
@@ -385,5 +380,5 @@ const FestivalStudio = (() => {
     if(b.dataset.fs==='choose')choose();
     if(b.dataset.fs==='open'&&PG[b.dataset.id]){b.closest('dialog')?.close();open(PG[b.dataset.id]);}
   });
-  return {entry,nav,calendar,choose,filmsFor,clean,prior,milestones};
+  return {entry,nav,calendar,choose,filmsFor,clean,prior,milestones,loadDates};
 })();

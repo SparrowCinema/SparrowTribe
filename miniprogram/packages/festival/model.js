@@ -15,22 +15,17 @@ function write(id,value){wx.setStorageSync(key(id),value);}
       scope:raw.scope==='all'?'all':'here'};
   }
 
-  const extra=[
-    ['berlin-2026','柏林国际电影节','Berlinale','柏林','2026-02-12','2026-02-22'],
-    ['berlin-2027','柏林国际电影节','Berlinale','柏林','2027-02-10','2027-02-21'],
-    ['cannes-2026','戛纳电影节','Festival de Cannes','戛纳','2026-05-12','2026-05-23'],
-    ['cannes-2027','戛纳电影节','Festival de Cannes','戛纳','2027-05-11','2027-05-22'],
-    ['busan-2026','釜山国际电影节','Busan International Film Festival','釜山','2026-10-06','2026-10-15']
-  ];
-  const dates={
-    'hainan-2026':[['2026-12-03','猫眼开票 12:00','Tickets 12:00'],['2026-12-12','正展闭幕','Festival closes'],['2026-12-14','延长展映开始','Extended run starts']],
-    'sundance-2027':[['2026-12-09','长片与剧集公布','Features and series announced'],['2027-01-08','单场票公开发售','Single tickets']],
-    'iffr-2027':[['2026-10-28','产业、媒体及学生注册开放','Accreditation opens'],['2027-01-06','常规注册费截止','Regular rate ends'],['2027-01-14','公众开票 20:00','Public sale 20:00'],['2027-01-30','产业日开始','Pro Days begin']],
-    'berlin-2027':[['2027-01-14','影展证及市场证常规费截止','Badge regular rate ends']],
-    'cannes-2027':[['2027-02-15','La Cinef 学生片申请截止','La Cinef deadline'],['2027-03-01','短片报名截止','Short film deadline'],['2027-03-15','长片报名截止','Feature deadline']]
-  };
+  // 影展日期：联网后用 getData（v3）带回的 data/festival-dates.json，改日期不用重新上传小程序；还没取到时用包里这份（tools/build-fallback.js 生成的 dates.js）
+  const BUNDLED=require('./dates.js');
+  function datesData(){
+    let d=null;
+    try{const a=getApp();d=a&&a.globalData&&a.globalData.data&&a.globalData.data.festivalDates;}catch(e){}
+    return d&&Array.isArray(d.editions)?d:BUNDLED;
+  }
+  function editions(){return datesData().editions||[];}
   function milestones(p){
-    return [[p.start,'开幕','Opening'],...(dates[p.id]||[]),[p.end,p.id==='hainan-2026'?'延长展映结束':'闭幕',p.id==='hainan-2026'?'Extended run ends':'Closing']]
+    const D=datesData(),close=(D.closing||{})[p.id]||['闭幕','Closing'];
+    return [[p.start,'开幕','Opening'],...((D.milestones||{})[p.id]||[]),[p.end,close[0],close[1]]]
       .filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0]));
   }
 
@@ -72,4 +67,4 @@ function printModel(state,lookup){
   if(all)order.push(...state.elsewhere);
   return {films:order.map(id=>lookup.get(id)),top:state.top.map(id=>lookup.get(id)),total:lookup.size,all,style:state.style,caption:state.caption};
 }
-module.exports={clean,series,extra,milestones,edition,read,write,change,printModel};
+module.exports={clean,series,editions,milestones,edition,read,write,change,printModel};

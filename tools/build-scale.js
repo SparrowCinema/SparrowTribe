@@ -59,10 +59,11 @@ function dataset() {
   });
 
   const en = read('data/i18n/en.json');
+  const festivalDates = () => { const d = optional('data/festival-dates.json', null); return d ? {editions:d.editions||[], milestones:d.milestones||{}, closing:d.closing||{}} : null; };
   const people = optional('data/people.json',{people:[]}).people||[];
   const profiles = Profiles.build(people, films, en.films||{}, optional('data/people-bios.json',{profiles:{}}).profiles||{});
   const peopleWithPhotos = withPhotos(people, optional('data/people-photos.json',{photos:[]}).photos||[]);
-  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),people:peopleWithPhotos,peopleBios:profiles};
+  return {films,shows,programmes,venues:cat.venues||[],aliases:cat.aliases||{},en,config:require('./build-lottie.js').withLottie(optional('data/config.json',null)),changes:(optional('data/changes.json',{}).moves||{}),guide:optional('data/guide.json',null),festivalDates:festivalDates(),people:peopleWithPhotos,peopleBios:profiles};
 }
 function main() {
   const check = process.argv.includes('--check');

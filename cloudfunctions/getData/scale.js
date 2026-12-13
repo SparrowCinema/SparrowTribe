@@ -37,6 +37,7 @@ function build(data, write, today = new Date(Date.now() + 8 * 3600e3).toISOStrin
   add('alias', data.aliases); add('change', data.changes);
   if (data.config) meta.push(['config', data.config]);
   if (data.guide) meta.push(['guide', data.guide]);
+  if (data.festivalDates) meta.push(['festivalDates', data.festivalDates]); // 影展日历的重要日期（data/festival-dates.json），小程序 packages/festival 用
   // 导演人物表（data/people.json，2026-12-12 小程序导演页）：整张表一行，小程序据此把影片的导演名对上人物编号
   if (Array.isArray(data.people) && data.people.length) meta.push(['people', data.people]);
   // 导演深度履历库（data/people-bios.json）：逐条写入 meta，由 split 自动分页，不撑爆单页上限

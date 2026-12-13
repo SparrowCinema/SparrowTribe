@@ -14,6 +14,10 @@ function watchGuess(id){const past=SH.filter(s=>s.id===id&&isPast(s)),mine=past.
 function watchShow(rec){const k=rec&&rec.k&&resolveKey(rec.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===rec.d?s:null;}
 function watchEntries(){return Object.keys(watched).filter(id=>F[id]&&watched[id]&&!watched[id].del&&watched[id].d).map(id=>{const rec=watched[id],s=watchShow(rec);return {id,f:F[id],rec,s,venue:s?vShort(VN[s.v]):''};})
   .sort((a,b)=>a.rec.d.localeCompare(b.rec.d)||(a.s&&b.s?showDate(a.s)-showDate(b.s):0)||a.id.localeCompare(b.id));}
+/* 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（shared/recap.js 的 watchProgrammes），同一部片在几个影展放映时，在哪个影展看的就算哪个 */
+function watchProgs(e){if(!e._pg)e._pg=window.SparrowRecap.watchProgrammes(window.SparrowGrowth?window.SparrowGrowth.views(e.rec):[e.rec],{main:progOf(e.f),progs:filmProgsOf(e.f).map(x=>x.p),
+  showOf:v=>{const k=v.k&&resolveKey(v.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===v.d?s:null;},progOfShow:s=>PG[s.p]});return e._pg;}
+const watchProg=e=>watchProgs(e)[0];
 /* ===== 想看（2026-11-16）=====
    本机 localStorage「sparrow-want-v1」：{影片id:{t}|{del:1,t}}，随个人档案云端同步（shared/psync.js 的 want）。
    看过（盖章）后自动不再算想看。「sparrow-want-seen-v1」只存在本机：{影片id:[已见过的待映场次键]}，
@@ -239,7 +243,7 @@ function refreshMyRate(id){const b=document.getElementById('my-rate');if(b&&F[id
 // —— 印章（SVG）——
 /* 片名排版改用 shared/recap.js 的 SparrowRecap.stampTitle（2026-11-18） */
 // 印章 SVG 与姿态在 shared/recap.js（stampSVG / stampPose），小程序护照用同一份（inline 模式当图片显示）
-function stampSVG(e,inline){const p=progOf(e.f);return window.SparrowRecap.stampSVG({id:e.id,title:e.f.cn,top:(p&&p.en)||'',venue:e.venue||'影院观影',date:e.rec.d,r:e.rec.r||0,views:window.SparrowGrowth?window.SparrowGrowth.views(e.rec).length:0},inline?{inline:true}:undefined);}
+function stampSVG(e,inline){const p=watchProg(e);return window.SparrowRecap.stampSVG({id:e.id,title:e.f.cn,top:(p&&p.en)||'',venue:e.venue||'影院观影',date:e.rec.d,r:e.rec.r||0,views:window.SparrowGrowth?window.SparrowGrowth.views(e.rec).length:0},inline?{inline:true}:undefined);}
 
 // —— 护照（封面 → 资料页 → 印章页，单页翻动）——
 const PP={mc:'',open:false,page:0,busy:false,vol:0,shelf:false,tab:'stamps',lvAll:false,gt:'level',cAll:false,gOpen:null},PP_PER=15,PP_VOL=285; // 每册 = 1 资料页 + 19 印章页（每页 15 枚）= 20 页 = 10 个跨页；满册自动换下一册
@@ -249,7 +253,7 @@ function ppCur(){const all=watchEntries(),vols=ppVols(all);PP.vol=Math.min(Math.
 const ppYM=d=>d?d.slice(0,7).replace('-','.'):'';
 function ppRange(list){return list.length?(ppYM(list[0].rec.d)===ppYM(list[list.length-1].rec.d)?ppYM(list[0].rec.d):ppYM(list[0].rec.d)+' – '+ppYM(list[list.length-1].rec.d)):'—';}
 const PP_EMBLEM='<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="36" stroke-dasharray="2 4"/><circle cx="60" cy="60" r="7"/>'+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3-Math.PI/2;return '<circle cx="'+(60+21*Math.cos(a)).toFixed(1)+'" cy="'+(60+21*Math.sin(a)).toFixed(1)+'" r="8"/>';}).join('')+'<path d="M60 16v-8M60 112v-8M16 60H8M112 60h-8"/><path d="M38 100c6 5 14 8 22 8s16-3 22-8M30 92c-6-8-9-19-8-30M90 92c6-8 9-19 8-30" stroke-dasharray="1 3"/></svg>';
-function passportStats(list){const venues=new Set(list.filter(e=>e.s).map(e=>e.s.v)),progs=new Set(list.map(e=>progOf(e.f).id)),rated=list.filter(e=>e.rec.r),mins=list.reduce((n,e)=>n+(e.f.min||0),0);
+function passportStats(list){const venues=new Set(list.filter(e=>e.s).map(e=>e.s.v)),progs=new Set(list.flatMap(e=>watchProgs(e).map(p=>p.id))),rated=list.filter(e=>e.rec.r),mins=list.reduce((n,e)=>n+(e.f.min||0),0);
   return {n:list.length,venues:venues.size,progs:progs.size,avg:rated.length?rated.reduce((n,e)=>n+e.rec.r,0)/rated.length:0,mins,hm:Math.floor(mins/60)+'h'+pad2(mins%60)};}
 function passportPages(list){const pages=['id'];for(let i=0;i<Math.max(1,list.length);i+=PP_PER)pages.push(i);return pages;}
 // 印章像真护照那样盖：位置略有偏移、角度各不相同，边缘允许轻微重叠（同一枚章每次位置固定）

@@ -4,10 +4,10 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const storage=new Map(),wx={getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,v)};
 const deps={'./util.js':{keyOf:s=>s.k,showIso:s=>s.d,progForShow:s=>({id:s.p}),thumb:f=>f.id,poster:f=>f.id},
   './library.js':{catalogueFilm:f=>!f.ev&&!f.screeningParts},'./growth.js':require('../miniprogram/utils/growth.js'),
-  './watched.js':{all:()=>({})},'./i18n.js':{isEn:()=>false},'./share-make.js':{}};
-function run(name){
+  './watched.js':{all:()=>({})},'./dates.js':require('../miniprogram/packages/festival/dates.js'),'./i18n.js':{isEn:()=>false},'./share-make.js':{}};
+function run(name,app={}){
   const mod={};
-  new vm.Script('(function(module,require,wx,Page,getApp){'+read(name)+'\n})').runInThisContext()(mod,p=>deps['./'+path.basename(p)],wx,x=>mod.exports=x,()=>({}));
+  new vm.Script('(function(module,require,wx,Page,getApp){'+read(name)+'\n})').runInThisContext()(mod,p=>deps['./'+path.basename(p)],wx,x=>mod.exports=x,()=>app);
   return mod.exports;
 }
 const scope=deps['./festival-scope.js']=run('../../utils/festival-scope.js');
@@ -34,6 +34,19 @@ const m=M.printModel(s,new Map(r.films.map(f=>[f.id,f])));
 assert.deepEqual(m.films.map(f=>f.id),['c','b','a']);
 assert.equal(P.pages({...m,photos:Array(9).fill('src')}).length,6);
 assert.equal(M.series(p),'test');assert.equal(M.milestones({id:'iffr-2027'}).length,4);
+// 影展日期在 data/festival-dates.json：小程序包里的 dates.js 是它的副本（兜底），联网后用 getData v3 带回的那份，改日期不用重新上传小程序
+{
+  const src=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/festival-dates.json'),'utf8')),iso=/^\d{4}-\d{2}-\d{2}$/;
+  delete src.note;assert.deepEqual(require('../miniprogram/packages/festival/dates.js'),src,'run node tools/build-fallback.js after editing data/festival-dates.json');
+  for(const e of src.editions){assert.equal(e.length,6,e[0]);assert(iso.test(e[4])&&iso.test(e[5])&&e[4]<=e[5],e[0]);}
+  for(const [id,list] of Object.entries(src.milestones))for(const x of list){assert.equal(x.length,3,id);assert(iso.test(x[0])&&x[1]&&x[2],id);}
+  for(const [id,x] of Object.entries(src.closing))assert(x.length===2&&x[0]&&x[1],id);
+  const live={editions:[['x-2027','测试影展','Test','城','2027-01-01','2027-01-02']],milestones:{'iffr-2027':[['2027-01-10','改过','Changed']]},closing:{'iffr-2027':['尾场','Last day']}};
+  const M2=run('model.js',{globalData:{data:{festivalDates:live}}});
+  assert.deepEqual(M2.editions().map(e=>e[0]),['x-2027']);
+  assert.deepEqual(M2.milestones({id:'iffr-2027',start:'2027-01-28',end:'2027-02-07'}).map(x=>x[1]),['改过','开幕','尾场']);
+  assert.equal(M.milestones({id:'hainan-2026',start:'2026-12-06',end:'2027-01-03'}).slice(-1)[0][1],'延长展映结束');
+}
 const journal=require('../cloudfunctions/plan/journal.js'),docs=new Map();
 const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}),set:o=>docs.set(k,o.data),remove:()=>docs.delete(k)})})};
 (async()=>{

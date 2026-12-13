@@ -106,6 +106,21 @@
     return pool.filter(e => !excluded.has(e.id));
   }
 
+  /* 一条盖章算进哪些专题（2026-12-13）：每次观影绑了场次，就按那一场所在的专题；没绑场次的，按观影日期落在影片所属哪个专题的会期里（主专题优先）；都对不上才归主专题。
+     同一部片在几个影展都放映时（如《当地最孤单的男人》金马、海南都有场次），在海南看的算海南。以前只按影片最早登记的专题算，按专题筛选结算时会漏片。
+     o: { main: 主专题, progs: 影片所属的全部专题, showOf(view) → 场次或 null, progOfShow(场次) → 专题 } */
+  function watchProgrammes(views, o) {
+    const out = [], main = o && o.main, progs = ((o && o.progs) || []).filter(Boolean);
+    const add = p => { if (p && p.id && !out.some(x => x.id === p.id)) out.push(p); };
+    (views || []).forEach(v => {
+      const s = v && v.k && o.showOf ? o.showOf(v) : null, sp = s && o.progOfShow ? o.progOfShow(s) : null;
+      if (sp) return add(sp);
+      const d = v && v.d, inRange = p => !!(p && p.start && d && p.start <= d && (!p.end || d <= p.end));
+      add(inRange(main) ? main : (progs.find(inRange) || main));
+    });
+    if (!out.length) add(main);
+    return out;
+  }
   function festivalStats(items, en) {
     const days = new Map();
     for (const {date} of items) {
@@ -474,6 +489,6 @@
       (views > 1 && badge ? '<g class="st-x"><circle cx="172" cy="28" r="19" fill="#8e2a22" stroke="#f8f2e6" stroke-width="3"/><text x="172" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#fff6e4" font-family="ui-monospace,Menlo,monospace">×' + views + '</text></g>' : '') + (inl ? '</g>' : '') + '</svg>';
   }
 
-  const api = { selectedFilms, festivalStats, W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
+  const api = { selectedFilms, watchProgrammes, festivalStats, W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowRecap = api;
 })(typeof window !== 'undefined' ? window : this);

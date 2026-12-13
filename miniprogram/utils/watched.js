@@ -44,6 +44,14 @@ function entries(data, idx) {
     return { id, f: idx.F[id], rec, s, venue: s ? vShort(idx.VN[s.v]) : '', venueFull: s ? idx.venueName(s) : '' };
   }).sort((a, b) => a.rec.d.localeCompare(b.rec.d) || (a.s && b.s ? U.showDate(a.s) - U.showDate(b.s) : 0) || a.id.localeCompare(b.id));
 }
+// 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（与网站 watchProgs 同一套，见 shared/recap.js 的 watchProgrammes）
+function progsOf(e, data, idx) {
+  if (!e._pg) {
+    const G = require('./growth.js'), R = require('./recap.js');
+    e._pg = R.watchProgrammes(G.views(e.rec), { main: idx.progOf(e.f), progs: idx.progsOf(e.f).map(x => x.p), showOf: v => showOf(v, data), progOfShow: s => U.progForShow(s, idx) });
+  }
+  return e._pg;
+}
 // 个人档案各项的最后修改时间（同步用）：{ holder, photo, picks }
 const META = 'sk-profile-meta';
 function meta() { try { return wx.getStorageSync(META) || {}; } catch (e) { return {}; } }
@@ -66,4 +74,4 @@ function syncFromCloud() {
   }).catch(() => { });
 }
 
-module.exports = { migrate, all, get, set, remove, onChange, guess, showOf, entries, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
+module.exports = { migrate, all, get, set, remove, onChange, guess, showOf, entries, progsOf, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
