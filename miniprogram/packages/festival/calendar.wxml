@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}"/>
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <!-- 影展日历 -->
 <view wx:if="{{view==='timeline'}}" class="wrap">
   <view class="kicker">FESTIVAL CALENDAR</view>

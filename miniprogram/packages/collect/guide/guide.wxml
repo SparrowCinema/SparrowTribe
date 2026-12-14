@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <view class="wrap gd-page">
  <view class="gd-head">{{i.__en?'Passport guide':'观影护照使用指南'}}</view>
  <view wx:if="{{news.length}}" class="gd-news">

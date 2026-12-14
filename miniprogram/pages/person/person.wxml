@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <!-- 导演页（2026-12-12，与网站 #person-<编号> 一致）：片库里这位导演的全部影片，海报网格与「我的影院观影海报墙」同一套样子 -->
 <view class="wrap pp-page">

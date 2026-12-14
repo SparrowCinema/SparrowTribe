@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <template name="catalog-pager">
   <view wx:if="{{p.more>0}}" class="cat-more" data-key="{{p.key}}" bindtap="moreRows" hover-class="hv">{{L.t(i,'继续显示')}}（{{p.more}}）</view>
