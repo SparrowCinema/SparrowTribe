@@ -17,15 +17,20 @@ Component({
   lifetimes: {
     // 文字一定要在 attached 里 setData：在 created 里直接改 this.data 不会送到渲染层（2026-12-07 #846 这样做过，
     // 真机上底栏只剩一条空胶囊、没有图标和文字，#847 改回）。透镜位置也只能由 setData（TB.select）决定。
+    // 外观也要在这一次 setData 里带上：新标签页底栏的第一帧还拿不到 setData 的数据（见 #846 的说明），
+    // 以前先按默认浅色画、再由 cfg.bind 换成暗色，暗色下每个标签第一次打开时底栏会闪一下白。
+    // 现在 ps 为空（还没收到外观）时整条底栏先不画（index.wxml 的 pre），收到时外观、文字、图标一次到位。
     attached() {
-      this.setData({ items: itemsOf(this.data.dk) });
+      const v = cfg.view();
+      this._dk = v.dk;
+      this.setData(Object.assign({ items: itemsOf(v.dk) }, v));
       cfg.bind(this);
     },
     detached() { if (this.__cfgOff) this.__cfgOff(); }
   },
   observers: {
     // 外观切换（cfg.bind 写入 dk）后换成对应颜色的图标
-    dk(v) { if (this.data.items.length) this.setData({ items: itemsOf(v) }); }
+    dk(v) { if (this.data.items.length && v !== this._dk) { this._dk = v; this.setData({ items: itemsOf(v) }); } }
   },
   methods: {
     // own：本页自己的标签（页面 onShow 经 TB.select 设好）；selected 只是透镜现在停在哪儿。

@@ -13,6 +13,8 @@
 }
 .tb.dk { --g-tint: rgba(33, 27, 21, .72); --g-rim: rgba(255, 255, 255, .14); --g-hi: rgba(255, 255, 255, .18); --g-shade: rgba(0, 0, 0, .55); --g-lens: rgba(255, 255, 255, .12); --g-lens-hi: rgba(255, 255, 255, .22); }
 .tb.hide { transform: translateY(140%); opacity: 0; }
+/* 还没收到外观（第一帧）：先不画，免得暗色下先闪一帧浅色玻璃（visibility 不在过渡里，收到后立刻显示，不淡入） */
+.tb.pre { visibility: hidden; }
 .tb-in {
   pointer-events: auto; position: relative; box-sizing: border-box; width: 100%; max-width: calc(760 * var(--r));
   display: flex; padding: calc(8 * var(--r)); border-radius: 999px;
