@@ -1,6 +1,7 @@
 <page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <wxs src="./curl-ctl.wxs" module="CU" />
+<glass-nav title="{{L.t(i,'我的观影护照')}}" on="{{gnOn}}" />
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
   <text class="x">×</text>

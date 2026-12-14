@@ -1,0 +1,15 @@
+/* 吸顶玻璃标题栏。层级低于各页弹层（片目筛选 1000、我的结算 50），高于页面内容。 */
+.gn { position: fixed; top: 0; left: 0; right: 0; z-index: 40; }
+.gn-glass {
+  position: absolute; top: 0; left: 0; right: 0; bottom: -16px; pointer-events: none;
+  background: var(--glass-thick, rgba(248, 242, 230, .88));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 26px), transparent 100%);
+  opacity: 0; transition: opacity .22s ease;
+}
+.gn.on .gn-glass { opacity: 1; }
+.gn-bar { position: absolute; left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.gn-t { color: var(--fg, #2b2117); font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.gn-sp { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .gn-glass { transition: none; } }

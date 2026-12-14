@@ -3,6 +3,7 @@
 <template name="catalog-pager">
   <view wx:if="{{p.more>0}}" class="cat-more" data-key="{{p.key}}" bindtap="moreRows" hover-class="hv">{{L.t(i,'继续显示')}}（{{p.more}}）</view>
 </template>
+<glass-nav title="{{L.t(i,'片目')}}" on="{{gnOn}}" />
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
   <text class="x">×</text>

@@ -1,5 +1,6 @@
 const Scope = require('../../utils/festival-scope.js');
 const T = require('../../utils/totop.js');
+const GN = require('../../utils/glassnav.js');
 const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
@@ -13,7 +14,7 @@ const abs = u => !u || /^(https?:|\/)/.test(u) ? u : SITE + u;
 
 // 专题底栏：影展在前，院线与艺术影院在后；有待放映场次的专题排在同类前面
 Page({
-  onPageScroll(e) { T.scroll(this, e); },
+  onPageScroll(e) { T.scroll(this, e); GN.scroll(this, e); },
   toTop() { T.go(); },
   data: { live: [], soon: [], past: [], pastYears: [], pastYearPills: [], pastMinis: [], pastByYear: false, pastYearFilt: '', total: 0, pastOpen: false },
   switchLang() { app.switchLang(); },
