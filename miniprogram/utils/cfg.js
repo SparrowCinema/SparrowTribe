@@ -33,7 +33,17 @@ const chrome = () => {
   try { wx.setBackgroundTextStyle(Object.assign({ textStyle: p.bgt }, nop)); } catch (e) { }
   // 底部标签栏已改为自定义液态玻璃组件（custom-tab-bar），它经 bind 自己跟随外观，不再调原生标签栏接口
 };
-const view = route => ({ ps: ps(route), notice: String(C.notice || ''), dk: isDark(), tpref: T });
+// pmBg / pmBgt：页面根节点 page-meta 的底色与下拉文字颜色，跟页面第一次渲染一起生效。
+// 原生窗口底色、下拉露出的底色按 theme.json 走系统外观；手机是浅色、小程序里选了暗色时，以前要等 onShow 调接口才换，
+// 打开页面和切标签的一瞬间先露出浅色底，看着像整页闪白。
+const view = route => { const p = PAL[isDark() ? 'dark' : 'light']; return { ps: ps(route), notice: String(C.notice || ''), dk: isDark(), tpref: T, pmBg: p.page, pmBgt: p.bgt }; };
+// 页面初始数据（app.js 在 Page() 时并进 data）：第一帧就带上暗色变量与底色，不等 onLoad 的 setData。
+// --r / --fr 不放进来，第一帧用 app.wxss 里按屏宽算的默认值，onLoad 后再换成带云端缩放的值（与以前一样）。
+const first = () => { const p = PAL[isDark() ? 'dark' : 'light']; return { ps: isDark() ? DARK : '', pmBg: p.page, pmBgt: p.bgt }; };
+// 已登记的页面定义（app.js 的 Page 包装）；换外观后把它们的初始数据也换掉，之后新开的页面第一帧仍是新外观
+const defs = [];
+const reg = o => { const f = first(); o.data = Object.assign({}, f, o.data || {}); defs.push({ o, f }); };
+const refresh = () => { const f = first(); defs.forEach(d => { try { Object.keys(f).forEach(k => { if (d.o.data[k] === d.f[k]) d.o.data[k] = f[k]; }); d.f = f; } catch (e) { } }); };
 const set = c => {
   if (!c || typeof c !== 'object') return;
   C = Object.assign({ scale: 1, notice: '', tips: {} }, c);
@@ -51,11 +61,12 @@ const setTheme = p => {
   T = p === 'light' || p === 'dark' ? p : 'auto';
   try { T === 'auto' ? wx.removeStorageSync(TKEY) : wx.setStorageSync(TKEY, T); } catch (e) { }
   subs.slice().forEach(fn => fn(view()));
+  refresh();
   chrome();
 };
 // 系统外观变了（只有选「跟随系统」时才有影响）：刷新所有页面并重设原生栏
-try { wx.onThemeChange && wx.onThemeChange(() => { if (T === 'auto') { subs.slice().forEach(fn => fn(view())); chrome(); } }); } catch (e) { }
+try { wx.onThemeChange && wx.onThemeChange(() => { if (T === 'auto') { subs.slice().forEach(fn => fn(view())); refresh(); chrome(); } }); } catch (e) { }
 const tip = (key, dflt) => { const a = C.tips && C.tips[key]; return Array.isArray(a) && a.length ? a.map(String) : dflt; };
 // Lottie 小动画（utils/fx.js）：部署时 tools/build-lottie.js 把 data/lottie/*.json 放进 data/config.json 的 lottie，换动画不用重新上传
 const fxData = name => { const L = C.lottie; return L && typeof L === 'object' && L[name] && typeof L[name] === 'object' ? L[name] : null; };
-module.exports = { set, bind, tip, view, setTheme, chrome, fxData, isDark };
+module.exports = { set, bind, tip, view, first, reg, setTheme, chrome, fxData, isDark };

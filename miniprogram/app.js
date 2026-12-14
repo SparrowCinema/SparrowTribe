@@ -25,7 +25,8 @@ const CFG = require('./utils/cfg.js');
 const _Page = Page;
 try { Page = function (o) {
   const on = o.onLoad, off = o.onUnload, sh = o.onShow;
-  o.onLoad = function (q) { try { CFG.bind(this); } catch (e) { } return on && on.call(this, q); };
+  try { CFG.reg(o); } catch (e) { } // 第一帧就按当前外观画（见 cfg.js 的 first）
+  o.onLoad = function (q) { try { CFG.bind(this); CFG.chrome(); } catch (e) { } return on && on.call(this, q); }; // 原生栏在 onLoad 就按当前外观改，不等 onShow，减少新页面先露出系统浅色的时间
   o.onShow = function () { try { CFG.chrome(); } catch (e) { } return sh && sh.apply(this, arguments); }; // 每次显示按当前外观重设原生导航栏/标签栏
   o.onUnload = function () { try { this.__cfgOff && this.__cfgOff(); } catch (e) { } return off && off.call(this); };
   return _Page(o);

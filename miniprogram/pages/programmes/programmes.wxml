@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />

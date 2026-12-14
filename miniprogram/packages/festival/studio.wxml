@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <view class="wrap {{step===2?'tight':''}}" wx:if="{{name}}">
   <view class="kicker">FESTIVAL RECAP</view>
   <view class="title">{{name}}</view>
