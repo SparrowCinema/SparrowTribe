@@ -136,7 +136,8 @@
       </view>
       <block wx:if="{{!fpEmpty}}">
         <canvas wx:if="{{fpArt}}" type="2d" id="routeArt" class="fp"/>
-        <map wx:else id="routeMap" class="fp" latitude="{{fpMap.lat}}" longitude="{{fpMap.lng}}" scale="6" markers="{{fpMap.markers}}" polyline="{{fpMap.lines}}" bindmarkertap="tapStop" bindcallouttap="tapStop" binderror="routeError" enable-rotate="{{false}}"/>
+        <map wx:elif="{{fpMap.ready}}" id="routeMap" class="fp" latitude="{{fpMap.lat}}" longitude="{{fpMap.lng}}" scale="{{fpMap.scale}}" markers="{{fpMap.markers}}" polyline="{{fpMap.lines}}" bindmarkertap="tapStop" bindcallouttap="tapStop" binderror="routeError" enable-rotate="{{false}}"/>
+        <view wx:else id="routeBox" class="fp"/>
         <view class="row-b">
           <text class="sub">{{en?'By opening date · one stop per city':'按影展开幕日排序 · 每城一站'}}</text>
           <text wx:if="{{fpOffline}}" class="sub">{{en?'Offline':'离线'}}</text>
