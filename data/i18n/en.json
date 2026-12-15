@@ -2212,6 +2212,9 @@
       }
     },
     "dune-part-three": {
+      "screeningNotes": {
+        "12/31-21:50-hz-xflh-qibao-imax": "New Year's Eve special screening"
+      },
       "title": "Dune: Part Three",
       "dir": "Denis Villeneuve",
       "dirLife": "b. 1967 · Canada",
@@ -2250,7 +2253,8 @@
     "avengers-doomsday": {
       "screeningNotes": {
         "12/19-16:10-hz-cgv-olympic-dolby": "CGV special-finish poster screening",
-        "12/18-10:00-hz-hy-binkang-imax": "Opening special: ¥39.9"
+        "12/18-10:00-hz-hy-binkang-imax": "Opening special: ¥39.9",
+        "12/27-15:25-hz-cgv-olympic-4dx": "Week-two 4DX poster screening · CGV-CA special-finish double-sided poster"
       },
       "title": "Avengers: Doomsday",
       "dir": "Anthony Russo / Joe Russo",
