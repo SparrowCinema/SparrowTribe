@@ -2212,6 +2212,9 @@
       }
     },
     "dune-part-three": {
+      "screeningNotes": {
+        "12/31-21:50-hz-xflh-qibao-imax": "New Year's Eve special screening"
+      },
       "title": "Dune: Part Three",
       "dir": "Denis Villeneuve",
       "dirLife": "b. 1967 · Canada",

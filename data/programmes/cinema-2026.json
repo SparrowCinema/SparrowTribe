@@ -510,6 +510,9 @@
     },
     {
       "id": "dune-part-three",
+      "screeningNotes": {
+        "12/31-21:50-hz-xflh-qibao-imax": "跨年特别场"
+      },
       "cn": "沙丘3",
       "o": "Dune: Part Three",
       "en": "Dune: Part Three",
@@ -10616,6 +10619,62 @@
       "hz-zy-xiguang",
       "imax",
       "s1gvx8gku"
+    ],
+    [
+      "12/31",
+      "13:20",
+      "dune-part-three",
+      "hz-zy-xiguang",
+      "imax",
+      "sldt61gin"
+    ],
+    [
+      "12/31",
+      "19:00",
+      "dune-part-three",
+      "hz-zy-xiguang",
+      "imax",
+      "s20n3v6sr"
+    ],
+    [
+      "12/31",
+      "19:00",
+      "dune-part-three",
+      "hz-xflh-qibao",
+      "imax",
+      "s2lnns06o"
+    ],
+    [
+      "12/31",
+      "21:50",
+      "dune-part-three",
+      "hz-xflh-qibao",
+      "imax",
+      "s1g0qjfr7"
+    ],
+    [
+      "12/31",
+      "14:00",
+      "dune-part-three",
+      "hz-wanda-gongshu",
+      "imax",
+      "s1a88w0fi"
+    ],
+    [
+      "12/31",
+      "16:30",
+      "dune-part-three",
+      "hz-wanda-gongshu",
+      "imax",
+      "sk26vji5b"
+    ],
+    [
+      "12/31",
+      "19:00",
+      "dune-part-three",
+      "hz-wanda-gongshu",
+      "imax",
+      "szhybmmag"
     ]
   ]
 }
