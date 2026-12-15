@@ -48,12 +48,21 @@ function entries(data, idx) {
   }).sort((a, b) => a.rec.d.localeCompare(b.rec.d) || (a.s && b.s ? U.showDate(a.s) - U.showDate(b.s) : 0) || a.id.localeCompare(b.id));
 }
 // 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（与网站 watchProgs 同一套，见 shared/recap.js 的 watchProgrammes）
+function watchOpts(e, data, idx) {
+  return { main: idx.progOf(e.f), progs: idx.progsOf(e.f).map(x => x.p), showOf: v => showOf(v, data), progOfShow: s => U.progForShow(s, idx),
+    showsOnDay: v => data.shows.filter(s => s.id === e.id && iso(U.showDate(s)) === v.d) };
+}
 function progsOf(e, data, idx) {
   if (!e._pg) {
     const G = require('./growth.js'), R = require('./recap.js');
-    e._pg = R.watchProgrammes(G.views(e.rec), { main: idx.progOf(e.f), progs: idx.progsOf(e.f).map(x => x.p), showOf: v => showOf(v, data), progOfShow: s => U.progForShow(s, idx) });
+    e._pg = R.watchProgrammes(G.views(e.rec), watchOpts(e, data, idx));
   }
   return e._pg;
+}
+// 按专题筛选用（海报墙、观影总账，与网站 watchedProgs 一致）：只算对得上的专题，对不上的不算进任何专题；keep 只看满足条件的那几次观影（所选年份 / 月份）
+function watchedIn(e, data, idx, keep) {
+  const G = require('./growth.js'), R = require('./recap.js'), vs = G.views(e.rec);
+  return R.watchedIn(keep ? vs.filter(keep) : vs, watchOpts(e, data, idx));
 }
 // 个人档案各项的最后修改时间（同步用）：{ holder, photo, picks }
 const META = 'sk-profile-meta';
@@ -77,4 +86,4 @@ function syncFromCloud() {
   }).catch(() => { });
 }
 
-module.exports = { migrate, all, get, set, setMany, remove, onChange, guess, showOf, entries, progsOf, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
+module.exports = { migrate, all, get, set, setMany, remove, onChange, guess, showOf, entries, progsOf, watchedIn, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };

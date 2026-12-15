@@ -15,7 +15,7 @@ Page({
  // 海报墙是空的（且没按专题筛选）时播空状态胶片盘
  fxSync(){if(!this.data.items.length&&this.data.programme==='all')Fx.loop(this,'reel');else Fx.stop(this);},
  onUnload(){Fx.leave(this);this._resize&&wx.offWindowResize&&wx.offWindowResize(this._resize);this.offData&&this.offData();this.offWatch&&this.offWatch();},
- context(){const data=app.globalData.data,idx=U.index(data);return {shows:data.shows||[],programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id};},
+ context(){const data=app.globalData.data,idx=U.index(data);return {shows:data.shows||[],programmeOf:f=>idx.progOf(f).id,programmeIds:f=>idx.progsOf(f).map(x=>x.p.id),showProgramme:s=>U.progForShow(s,idx).id,watchProgrammeIds:(e,keep)=>W.watchedIn(e,data,idx,keep).map(p=>p.id)};},
  archive(){const data=app.globalData.data;return W.entries(data,U.index(data)).filter(e=>!e.f.ev&&!e.rec.del).sort((a,b)=>b.rec.d.localeCompare(a.rec.d));},
  programmeNames(){const ps=app.globalData.data.programmes||[];return Lib.list(this.data.programme).map(id=>(ps.find(p=>p.id===id)||{}).name||id);},
  honors(data){let rev='',h={};try{rev=Tix.rev();if(this._honRev===rev&&this._hon)return this._hon;h=T.wallHonors(Tix.build(data,U.index(data)).tickets)||{};}catch(e){h={};}this._honRev=rev;return this._hon=h;},
