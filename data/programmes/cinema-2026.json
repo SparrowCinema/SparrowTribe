@@ -622,7 +622,8 @@
     {
       "id": "avengers-doomsday",
       "screeningNotes": {
-        "12/19-16:10-hz-cgv-olympic-dolby": "CGV工艺海报场"
+        "12/19-16:10-hz-cgv-olympic-dolby": "CGV工艺海报场",
+        "12/18-10:00-hz-hy-binkang-imax": "开业特惠 39.9元"
       },
       "ticket": "tickets/avengers-doomsday.png",
       "ticketPlatform": "微信",
@@ -10588,6 +10589,14 @@
       "hz-xgjy-raffles",
       "hall-4",
       "sx76euyk9"
+    ],
+    [
+      "12/18",
+      "10:00",
+      "avengers-doomsday",
+      "hz-hy-binkang",
+      "imax",
+      "semnvmlhr"
     ]
   ]
 }

@@ -3143,6 +3143,29 @@
       "addr": "杭州市拱墅区杭行路666号万达广场5层"
     },
     {
+      "id": "hz-hy-binkang",
+      "short": "寰映·滨康",
+      "name": "寰映影城（杭州滨康天街激光IMAX店）",
+      "brand": "寰映影城",
+      "store": "滨康天街激光IMAX店",
+      "fmt": [
+        "激光IMAX"
+      ],
+      "halls": [
+        {
+          "id": "imax",
+          "short": "激光IMAX厅",
+          "name": "激光IMAX厅"
+        }
+      ],
+      "city": "杭州",
+      "geo": [
+        30.183741,
+        120.231178
+      ],
+      "addr": "杭州市滨江区滨康路与风情大道交叉口龙湖滨康天街"
+    },
+    {
       "id": "hz-woodywood",
       "short": "伍笛坞",
       "name": "伍笛坞影院 WOODY WOOD",

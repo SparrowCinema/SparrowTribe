@@ -2249,7 +2249,8 @@
     },
     "avengers-doomsday": {
       "screeningNotes": {
-        "12/19-16:10-hz-cgv-olympic-dolby": "CGV special-finish poster screening"
+        "12/19-16:10-hz-cgv-olympic-dolby": "CGV special-finish poster screening",
+        "12/18-10:00-hz-hy-binkang-imax": "Opening special: ¥39.9"
       },
       "title": "Avengers: Doomsday",
       "dir": "Anthony Russo / Joe Russo",
@@ -30261,6 +30262,18 @@
         "imax": {
           "short": "Laser IMAX XT",
           "name": "Third-generation Laser IMAX XT Hall"
+        }
+      }
+    },
+    "hz-hy-binkang": {
+      "name": "Hoyts Cinema (Hangzhou Binkang Paradise Walk Laser IMAX)",
+      "short": "Hoyts · Binkang",
+      "brand": "Hoyts Cinema",
+      "store": "Binkang Paradise Walk Laser IMAX",
+      "halls": {
+        "imax": {
+          "short": "Laser IMAX",
+          "name": "Laser IMAX Hall"
         }
       }
     },
