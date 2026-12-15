@@ -102,15 +102,24 @@ const db={serverDate:()=>1,collection:()=>({doc:k=>({get:()=>({data:docs.get(k)}
   page.setData=(o,cb)=>{Object.assign(page.data,o);if(cb)cb();};
   const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});
   let paints=0;
+  let measured=0;
   wx.createSelectorQuery=()=>({in(){return this;},select(){return this;},fields(){return this;},
-    exec(cb){paints++;cb([{node:{getContext:()=>ctx}}]);}});
-  wx.createMapContext=()=>({includePoints({points}){assert.equal(points.length,3);}});
+    boundingClientRect(cb){this.rect=cb;return this;},
+    exec(cb){if(this.rect){measured++;return this.rect({width:345,height:237});}paints++;cb([{node:{getContext:()=>ctx}}]);}});
+  // 地图一次到位：挂载前就算好中心和缩放，不再用 includePoints 动画挪动
+  wx.createMapContext=()=>({includePoints(){throw new Error('地图不应再用 includePoints 二次挪动');}});
   page.idx=idx;
   page.archiveRecs=['杭州','嘉兴','柏林','杭州'].map((city,i)=>({city,here:['a','b'],stamped:['a'],
     p:{...p,id:String(i),city,name:'Festival',start:'2026-01-0'+(i+1)}}));
   page.year='2026';page.paintMap();
   assert.deepEqual(page.data.fpCities,['杭州','嘉兴','柏林']);
   assert.equal(page.data.fpMap.lines[0].points.length,3);
+  assert.equal(page.data.fpMap.ready,true);assert.equal(measured,1);
+  assert(page.data.fpMap.scale>=3&&page.data.fpMap.scale<=10,'缩放级别算出来');
+  assert(page.data.fpMap.lng>0&&page.data.fpMap.lng<121&&page.data.fpMap.lat>30&&page.data.fpMap.lat<53,'中心落在杭州到柏林之间');
+  const firstMap=page.data.fpMap;page.paintMap();
+  assert.equal(page.data.fpMap,firstMap,'足迹没变时不重设地图（联网回调、数据刷新、返回本页都不会拉回去）');
+  assert.equal(measured,1,'地图框只量一次');
   assert.equal(page.data.stopList.length,2);
   assert.equal(page.data.stopList[0].stamps,1);
   page.tapStop({detail:{markerId:2}});

@@ -34,6 +34,21 @@ function chips(p,today){
   return list.map(([d,zh,en],i)=>({key:d+i,iso:d,date:mdSlash(d),label:t(zh,en),next:i===next,future:d>=today,
     cls:d<today?'past':i===next?'next':/开票|票|ticket/i.test(zh+en)?'ticket':''}));
 }
+// 按地图框大小算出能装下所有城市的中心和缩放级别（与 includePoints 同样的留白），只取整数级别保证全装下
+const FP_PAD=[54,42,34,42];
+function fitView(pts,size){
+  if(pts.length===1)return {lat:pts[0].latitude,lng:pts[0].longitude,scale:6};
+  const X=lon=>(lon+180)/360;
+  const Y=lat=>{const s=Math.sin(Math.max(-85,Math.min(85,lat))*Math.PI/180);return 0.5-Math.log((1+s)/(1-s))/(4*Math.PI);};
+  const xs=pts.map(p=>X(p.longitude)),ys=pts.map(p=>Y(p.latitude));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const [pt,pr,pb,pl]=FP_PAD,aw=Math.max(40,size.w-pl-pr),ah=Math.max(40,size.h-pt-pb);
+  const z=Math.log2(Math.min(aw/Math.max((x1-x0)*256,1e-9),ah/Math.max((y1-y0)*256,1e-9)));
+  const scale=Math.max(3,Math.min(10,Math.floor(z)));
+  const world=256*Math.pow(2,scale);
+  const cx=(x0+x1)/2-(pl-pr)/2/world,cy=(y0+y1)/2-(pt-pb)/2/world;
+  return {lng:cx*360-180,lat:(2*Math.atan(Math.exp(Math.PI*(1-2*cy)))-Math.PI/2)*180/Math.PI,scale};
+}
 const TITLES={timeline:['影展日历','Festival calendar'],series:['历届与重要日期','Editions'],choose:['选一届做总结','Choose an edition'],archive:['我的影展档案','My festival archive']};
 Page({
   data:{view:'timeline',en:false,tab:'near',query:'',chooseTab:'all',moreOpen:false,year:''},
@@ -170,28 +185,42 @@ Page({
   },
   setYear(e){this.year=e.currentTarget.dataset.year;this.paintMap();},
   // 地图只在影展分包里使用，断网或手动选择印页时不挂载地图。
+  // 地图一次就停在最终位置：先量出地图框大小，自己算好中心和缩放级别再挂地图，
+  // 不再先停第一座城、再用 includePoints 动画挪过去；足迹没变时（联网回调、数据刷新、返回本页）不重设地图。
   paintMap(){
     const data=app.globalData.data;
-    const fp=this.fp=M.footprint(this.archiveRecs,this.year,null,data);
-    const token=this.fpToken={};
+    const fp=M.footprint(this.archiveRecs,this.year,null,data);
     const pts=fp.points.map(p=>({latitude:p.lat,longitude:p.lon}));
     const art=!!(this.fpOffline||this.wantArt||this.mapFailed);
+    const key=JSON.stringify([this.year,art,!!this.fpOffline,fp.points.map(p=>[p.city,p.lat,p.lon])]);
     const active=Math.max(0,fp.points.findIndex(p=>p.city===this.fpCity));
-    const first=pts[0]||{};
-    this.setData({year:this.year,yearK:(this.yearIds||[]).indexOf(this.year),fpEmpty:!pts.length,fpArt:art,fpOffline:!!this.fpOffline,
-      fpCities:fp.points.map(p=>p.city),
-      fpMap:{lat:first.latitude||0,lng:first.longitude||0,
-        markers:pts.map((p,i)=>({...p,id:i+1,width:16,height:23,
-          callout:{content:fp.points[i].city,display:'ALWAYS',padding:5,borderRadius:6,
-            fontSize:12,bgColor:'#f8f2e6',color:'#8e2a22',borderWidth:1,borderColor:'#d8cbb1'}})),
-        lines:pts.length>1?[{points:pts,color:'#8e2a22cc',width:3,dottedLine:true}]:[]}},
-      ()=>{
-        if(this.fpToken!==token||!pts.length)return;
-        this.selectStop(active);
-        if(art||pts.length===1)return;
-        wx.createMapContext('routeMap',this).includePoints({points:pts,padding:[54,42,34,42],
-          fail:()=>{if(this.fpToken===token)this.routeError();}});
-      });
+    this.fp=fp;
+    if(key===this.fpKey){this.selectStop(active);return;}
+    this.fpKey=key;
+    const token=this.fpToken={};
+    const base={year:this.year,yearK:(this.yearIds||[]).indexOf(this.year),fpEmpty:!pts.length,fpArt:art,fpOffline:!!this.fpOffline,
+      fpCities:fp.points.map(p=>p.city)};
+    const show=()=>{
+      if(this.fpToken!==token)return;
+      const view=art||!pts.length?{}:fitView(pts,this.fpSize);
+      this.setData({...base,
+        fpMap:{ready:!art&&!!pts.length,lat:view.lat||0,lng:view.lng||0,scale:view.scale||6,
+          markers:pts.map((p,i)=>({...p,id:i+1,width:16,height:23,
+            callout:{content:fp.points[i].city,display:'ALWAYS',padding:5,borderRadius:6,
+              fontSize:12,bgColor:'#f8f2e6',color:'#8e2a22',borderWidth:1,borderColor:'#d8cbb1'}})),
+          lines:pts.length>1?[{points:pts,color:'#8e2a22cc',width:3,dottedLine:true}]:[]}},
+        ()=>{if(this.fpToken===token&&pts.length)this.selectStop(active);});
+    };
+    if(art||!pts.length||this.fpSize)return show();
+    // 第一次：先放一个同样大小的空框，量好尺寸再挂地图
+    this.setData({...base,fpMap:{ready:false}},()=>{
+      if(this.fpToken!==token)return;
+      wx.createSelectorQuery().in(this).select('#routeBox').boundingClientRect(r=>{
+        if(r&&r.width&&r.height)this.fpSize={w:r.width,h:r.height};
+        else{const w=(wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync()).windowWidth;this.fpSize={w:w-48,h:w*474/750};}
+        show();
+      }).exec();
+    });
   },
   routeError(){
     if(!this.data.fpArt){this.mapFailed=true;this.paintMap();}
