@@ -1,5 +1,6 @@
 const Taste=require('../../utils/taste.js'),C=require('../../utils/community.js');
 const T = require('../../utils/totop.js');
+const GN = require('../../utils/glassnav.js');
 const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const MyP = require('../../utils/myposter.js');
@@ -23,7 +24,7 @@ const t = I.tr;
 const app = getApp();
 
 Page({
-  onPageScroll(e) { T.scroll(this, e); },
+  onPageScroll(e) { T.scroll(this, e); GN.scroll(this, e); },
   toTop() { T.go(); },
   data: {collectionOpen:true,cuCfg:null,cuCmd:null,friendOpen:false,friends:[{u:'https://michelin.sparrowcinema.org/',img:'/images/brand/friend-michelin.png',n:'全球米其林餐厅名录',g:'去全球看电影，别忘了顺路吃点美食。',d:'收录全球米其林餐厅，可标记想去、记录去过，让每座城市的电影与美味同行。'}],collectionOpen:false,todayExpanded:false,careOpen:false,todayRows:[], i: {}, pp: {}, ppOpen: false, ppPage: 0, ppVol: 0, ppShelf: false, ppTab: 'stamps', lvAll: false, gt: 'level', cAll: false, gOpen: null, mcat: '', gr: {}, wide: false, ppSp: 0, ppK: 1, ppH: 0, ppCH: 0, ppCK: 1, spreads: [], ppLabel: '', rc: {}, rcOpen: false, rcY: [], rcM: [], rcP: [], rcSections: R.SECTIONS.map(x=>x[0]), rcIncludeNotes: false, fbOpen: false},
   switchLang() { app.switchLang(); },
@@ -53,7 +54,7 @@ Page({
     if(vol!==this.data.pp.vol){this.setData({ppVol:vol});this.buildPassport();}
     const sp=Math.floor(page/2);this.cuReset();
     this.setData({ppShelf:false,ppOpen:true,ppTab:'stamps',ppPage:page,ppSp:sp,'pp.hit':id,cuCfg:this.cuCfg(page,sp),cuCmd:null},()=>this.cuMeasure());this.spLabel();this.ensureSvg();
-    setTimeout(()=>wx.pageScrollTo({selector:'.fp',offsetTop:-8,duration:300}),120);
+    setTimeout(()=>wx.pageScrollTo({selector:'.fp',offsetTop:-(GN.height()+8),duration:300}),120);
     clearTimeout(this._hitT);this._hitT=setTimeout(()=>this.setData({'pp.hit':''}),2400);},
   toggleToday(){this.setData({todayExpanded:!this.data.todayExpanded});},
   toggleCare(){this.setData({careOpen:!this.data.careOpen});},
