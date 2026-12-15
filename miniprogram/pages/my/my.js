@@ -368,15 +368,20 @@ Page({
   },
   recapCandidates() {
     const data = app.globalData.data, idx = U.index(data), Y = this.data.rcY || [], M = this.data.rcM || [], P = this.data.rcP || [];
-    const E = Y.length ? Y : M.length ? [...new Set(M.map(k => k.slice(0, 4)))] : null;
-    return W.entries(data, idx).filter(e => { const y = e.rec.d.slice(0, 4), m = e.rec.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return !P.length || W.progsOf(e, data, idx).some(p => P.includes(p.id)); });
+    const keep = this.recapKeep();
+    return W.entries(data, idx).filter(e => keep(e.rec) && (!P.length || W.watchedIn(e, data, idx, keep).some(p => P.includes(p.id))));
   },
-  // 结算里这条盖章显示哪个专题：按专题筛选时显示选中的那个，否则显示第一次观影所在的专题
-  recapProgOf(e, data, idx) { const P = this.data.rcP || [], ps = W.progsOf(e, data, idx); return (P.length && ps.find(p => P.includes(p.id))) || ps[0]; },
+  // 某次观影是否落在所选年份 / 月份里（2026-12-15：按专题归类时只看所选时段内的那几次观影，与网站 recapInTime 一致）
+  recapKeep() {
+    const Y = this.data.rcY || [], M = this.data.rcM || [], E = Y.length ? Y : M.length ? [...new Set(M.map(k => k.slice(0, 4)))] : null;
+    return v => { if (!v || !v.d) return false; const y = v.d.slice(0, 4), m = v.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return true; };
+  },
+  // 总账里这部片算哪个专题：所选时段内实际观影所在的专题（按专题筛选时取选中的那个）；对不上任何专题时为 null，专题分布里归「其他」
+  recapProgOf(e, data, idx) { const P = this.data.rcP || [], ps = W.watchedIn(e, data, idx, this.recapKeep()); return (P.length && ps.find(p => P.includes(p.id))) || ps[0] || null; },
   // 年份单选；月份 / 专题多选，空 = 全部
   buildRecap() {
     const data = app.globalData.data, idx = U.index(data), all = W.entries(data, idx);
-    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => W.progsOf(e, data, idx).some(p => p.id === id)));
+    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => W.watchedIn(e, data, idx).some(p => p.id === id)));
     if(!this._recapYearReady){this.setData({rcY:years.slice(0,1)});this._recapYearReady=true;}
     const y = (this.data.rcY || []).filter(v => years.includes(v)).slice(0,1), p = (this.data.rcP || []).filter(v => pids.includes(v));
     const m = (this.data.rcM || []).filter(k => all.some(e => e.rec.d.slice(0, 7) === k) && y.includes(k.slice(0, 4)));
@@ -395,7 +400,7 @@ Page({
     this.setData({ rc: {
       cover:this.data.rcSections.includes('cover'),
       films: pool.map(e => ({id:e.id, title:e.f.cn, on:!this._rcExcluded.has(e.id),
-        meta:[e.rec.d,e.venueFull || e.venue,this.recapProgOf(e, data, idx).name].filter(Boolean).join(' · ')})),
+        meta:[e.rec.d,e.venueFull || e.venue,(this.recapProgOf(e, data, idx) || {}).name].filter(Boolean).join(' · ')})),
       sections:R.SECTIONS.map(([id,label])=>({id,label:t(label),on:this.data.rcSections.includes(id)})), sectionCount:this.data.rcSections.length, notesInScope, grids, years: [{ v: 'all', n: t('全部年份'), c: nb(all.length), on: !y.length }].concat(years.map(v => ({ v, n: v, c: nb(ycnt[v]), on: y.includes(v) }))), mSel: m.length ? (I.isEn() ? m.length + ' selected' : '已选 ' + m.length + ' 个月') : '', progSearch:pids.length>4,progLabel:p.length?p.map(v=>idx.PG[v].name).join('、'):t('全部专题'), progs: [{ v: 'all', n: t('全部专题'), on: !p.length }].concat(pids.filter(v=>!this.data.rcProgQuery||idx.PG[v].name.toLocaleLowerCase().includes(this.data.rcProgQuery.toLocaleLowerCase())).map(v => ({ v, n: idx.PG[v].name, on: p.includes(v) }))),
       n: list.length, hm: Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), avg: rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—' } });
   },
@@ -438,7 +443,7 @@ Page({
         const qrImg = await load('/images/brand/miniprogram-code.jpg');
         const items = list.map(e => { const lk = R.look(e.id), p = this.recapProgOf(e, data, idx), n = includeNotes && typeof Notes.get === 'function' ? Notes.get(e.id) : null; return { id: e.id, title: e.f.cn, en: e.f.en || e.f.o || '', date: e.rec.d, dstamp: R.dstamp(e.rec.d), venue: I.isEn() ? e.venue : e.venueFull, vs: e.venue, score: e.rec.r || 0, color: lk.ink, shape: lk.shape, tilt: lk.tilt, top: (p && p.en) || 'SPARROW FILM PASSPORT', prog: p ? p.name : '', img: imgs[e.id], note: n && n.rc && n.text ? n.text : '' }; });
         const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
-        const byP = {}; list.forEach(e => { const p = this.recapProgOf(e, data, idx); const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
+        const byP = {}; list.forEach(e => { const p = this.recapProgOf(e, data, idx) || { id: '', name: t('其他') }; const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
         const years = [...new Set(list.map(e => e.rec.d.slice(0, 4)))].sort();
         const photoPath=sections.includes('cover') && this.data.rcPhoto;
         const photo=photoPath ? await load(photoPath) : null;

@@ -15,8 +15,12 @@ function watchShow(rec){const k=rec&&rec.k&&resolveKey(rec.k),s=k&&SH.find(x=>ke
 function watchEntries(){return Object.keys(watched).filter(id=>F[id]&&watched[id]&&!watched[id].del&&watched[id].d).map(id=>{const rec=watched[id],s=watchShow(rec);return {id,f:F[id],rec,s,venue:s?vShort(VN[s.v]):''};})
   .sort((a,b)=>a.rec.d.localeCompare(b.rec.d)||(a.s&&b.s?showDate(a.s)-showDate(b.s):0)||a.id.localeCompare(b.id));}
 /* 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（shared/recap.js 的 watchProgrammes），同一部片在几个影展放映时，在哪个影展看的就算哪个 */
-function watchProgs(e){if(!e._pg)e._pg=window.SparrowRecap.watchProgrammes(window.SparrowGrowth?window.SparrowGrowth.views(e.rec):[e.rec],{main:progOf(e.f),progs:filmProgsOf(e.f).map(x=>x.p),
-  showOf:v=>{const k=v.k&&resolveKey(v.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===v.d?s:null;},progOfShow:s=>PG[s.p]});return e._pg;}
+function watchOpts(e){return {main:progOf(e.f),progs:filmProgsOf(e.f).map(x=>x.p),
+  showOf:v=>{const k=v.k&&resolveKey(v.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===v.d?s:null;},progOfShow:s=>PG[s.p],showsOnDay:v=>SH.filter(s=>s.id===e.id&&showIso(s)===v.d)};}
+const watchViews=e=>window.SparrowGrowth?window.SparrowGrowth.views(e.rec):[e.rec];
+function watchProgs(e){if(!e._pg)e._pg=window.SparrowRecap.watchProgrammes(watchViews(e),watchOpts(e));return e._pg;}
+/* 按专题筛选用（海报墙、观影总账）：只算对得上的专题，对不上的不算进任何专题；keep 只看满足条件的那几次观影（所选年份 / 月份） */
+function watchedProgs(e,keep){return window.SparrowRecap.watchedIn(keep?watchViews(e).filter(keep):watchViews(e),watchOpts(e));}
 const watchProg=e=>watchProgs(e)[0];
 /* ===== 想看（2026-11-16）=====
    本机 localStorage「sparrow-want-v1」：{影片id:{t}|{del:1,t}}，随个人档案云端同步（shared/psync.js 的 want）。

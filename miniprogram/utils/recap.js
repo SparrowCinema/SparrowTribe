@@ -107,19 +107,32 @@
     return pool.filter(e => !excluded.has(e.id));
   }
 
-  /* 一条盖章算进哪些专题（2026-12-13）：每次观影绑了场次，就按那一场所在的专题；没绑场次的，按观影日期落在影片所属哪个专题的会期里（主专题优先）；都对不上才归主专题。
-     同一部片在几个影展都放映时（如《当地最孤单的男人》金马、海南都有场次），在海南看的算海南。以前只按影片最早登记的专题算，按专题筛选结算时会漏片。
-     o: { main: 主专题, progs: 影片所属的全部专题, showOf(view) → 场次或 null, progOfShow(场次) → 专题 } */
-  function watchProgrammes(views, o) {
-    const out = [], main = o && o.main, progs = ((o && o.progs) || []).filter(Boolean);
+  /* 一次观影是在哪个专题看的（2026-12-15 收紧，海报墙、观影总账按专题筛选和「专题分布」都用它；护照盖章的显示也从这里出发）：
+     1. 绑了场次（且场次日期和观影日期一致）→ 那一场所在的专题；
+     2. 没绑场次 → 看这部片当天有没有放映：当天的场次都在同一个专题 → 那个专题；
+     3. 当天没有它的场次 → 影片所属专题里，会期包含观影日期的只有一个 → 那个专题；
+     4. 都对不上，或者同时对上几个（金鸡、金马、风格万相、院线会期常有重叠）→ 不算进任何专题，只出现在「全部专题」里。
+     以前第 3 步先看主专题、对不上再「归主专题」，同时在几个影展片单里的片会被塞进没在那里看的影展。
+     views：这部片的几次观影（可先按所选年份 / 月份筛过）。o: { main, progs: 影片所属的全部专题, showOf(view) → 场次或 null, progOfShow(场次) → 专题, showsOnDay(view) → 这部片在观影当天的场次 } */
+  function watchedIn(views, o) {
+    const out = [], progs = ((o && o.progs) || []).concat(o && o.main ? [o.main] : []).filter(Boolean);
     const add = p => { if (p && p.id && !out.some(x => x.id === p.id)) out.push(p); };
+    const uniq = list => list.filter((p, i) => p && p.id && list.findIndex(x => x && x.id === p.id) === i);
     (views || []).forEach(v => {
       const s = v && v.k && o.showOf ? o.showOf(v) : null, sp = s && o.progOfShow ? o.progOfShow(s) : null;
       if (sp) return add(sp);
-      const d = v && v.d, inRange = p => !!(p && p.start && d && p.start <= d && (!p.end || d <= p.end));
-      add(inRange(main) ? main : (progs.find(inRange) || main));
+      const d = v && v.d; if (!d) return;
+      const day = uniq((o.showsOnDay ? o.showsOnDay(v) || [] : []).map(x => o.progOfShow ? o.progOfShow(x) : null));
+      if (day.length) { if (day.length === 1) add(day[0]); return; }
+      const hit = uniq(progs).filter(p => p.start && p.start <= d && (!p.end || d <= p.end));
+      if (hit.length === 1) add(hit[0]);
     });
-    if (!out.length) add(main);
+    return out;
+  }
+  /* 一条盖章算进哪些专题：同 watchedIn；一个都对不上时归主专题（护照印章顶上的专题名、总账里每部片的专题名需要有一个）。 */
+  function watchProgrammes(views, o) {
+    const out = watchedIn(views, o);
+    if (!out.length && o && o.main) out.push(o.main);
     return out;
   }
   function festivalStats(items, en) {
@@ -490,6 +503,6 @@
       (views > 1 && badge ? '<g class="st-x"><circle cx="172" cy="28" r="19" fill="#8e2a22" stroke="#f8f2e6" stroke-width="3"/><text x="172" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#fff6e4" font-family="ui-monospace,Menlo,monospace">×' + views + '</text></g>' : '') + (inl ? '</g>' : '') + '</svg>';
   }
 
-  const api = { selectedFilms, watchProgrammes, festivalStats, W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
+  const api = { selectedFilms, watchedIn, watchProgrammes, festivalStats, W, SECTIONS, hasSection, heightOf, draw, footer, FOOT: L.FOOT, drawStamp, look, dstamp, hash, INKS, stampTitle, stampSVG, stampPose };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowRecap = api;
 })(typeof window !== 'undefined' ? window : this);
