@@ -112,6 +112,17 @@
         "https://lecinemaparadiso.co.uk/review/belleville-rendez---vous-the-triplets-of-belleville"
       ],
       "notes": "影片既有发行或技术规格；海南展映具体拷贝规格以现场为准。"
+    },
+    "hn26-home-alone-1990": {
+      "cn": "小鬼当家",
+      "ratios": [
+        "1.85:1"
+      ],
+      "checked": "2026-12-17",
+      "sources": [
+        "https://www.imdb.com/title/tt0099785/technical/"
+      ],
+      "notes": "IMDb 技术规格：影院放映画幅 1.85:1（另列开遮幅扫描 1.33:1、1.14:1，非影院版）；2020 年 4K 数字中间片重制。"
     }
   }
 }

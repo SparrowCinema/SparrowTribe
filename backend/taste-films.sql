@@ -315,6 +315,7 @@ insert into sparrow_taste.films(id) values
 ('hn26-gy-shorts-2'),
 ('hn26-hazara-town'),
 ('hn26-heysel-85'),
+('hn26-home-alone-1990'),
 ('hn26-house-of-the-wind'),
 ('hn26-incendies-2010'),
 ('hn26-inside-llewyn-davis-2013'),
