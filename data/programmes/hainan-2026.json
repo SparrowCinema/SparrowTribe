@@ -6721,7 +6721,8 @@
         ],
         "checked": "2026-12-01"
       },
-      "printSource": "北京西河星汇影业有限公司"
+      "printSource": "北京西河星汇影业有限公司",
+      "ended": true
     },
     {
       "id": "extra-geography-2026",
@@ -9295,7 +9296,10 @@
       "min": 98,
       "screeningNotes": {
         "12/8-13:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
-        "12/11-10:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+        "12/11-10:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）",
+        "12/26-16:30-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/3-14:00-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/2-19:30-hn-xingyue-summer-hall-tba": "延长展映 · 海影惊喜"
       },
       "printSource": "厦门直觉映画影业有限公司"
     },
@@ -9478,7 +9482,10 @@
         "checked": "2026-12-03"
       },
       "screeningNotes": {
-        "12/10-14:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+        "12/10-14:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）",
+        "12/26-14:00-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/2-14:00-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/3-19:30-hn-xingyue-summer-hall-tba": "延长展映 · 海影惊喜"
       },
       "printSource": "Salaud Morisset",
       "printSourceEn": "Salaud Morisset"
@@ -10330,7 +10337,10 @@
         "ratios": []
       },
       "screeningNotes": {
-        "12/9-13:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
+        "12/9-13:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）",
+        "12/27-14:00-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/3-16:30-hn-wanda-riyue-hall-tba": "延长展映 · 海影惊喜",
+        "1/1-19:30-hn-xingyue-summer-hall-tba": "延长展映 · 海影惊喜"
       },
       "printSource": "Gargantua Film Distribution",
       "printSourceEn": "Gargantua Film Distribution"
@@ -11712,6 +11722,9 @@
         "rating": "PG",
         "edition": "美国公映版",
         "checked": "2026-12-10"
+      },
+      "screeningNotes": {
+        "12/27-16:30-hn-wanda-riyue-hall-tba": "映后活动 · 嘉宾：王凯梅（伯格曼文集译者）（以实际到场为准）"
       }
     },
     {
@@ -12087,6 +12100,94 @@
         "rating": "R",
         "edition": "美国公映版",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "id": "hn26-home-alone-1990",
+      "cn": "小鬼当家",
+      "o": "Home Alone",
+      "en": "Home Alone",
+      "y": 1990,
+      "c": "美国",
+      "min": 103,
+      "reg": "us",
+      "dir": "克里斯·哥伦布",
+      "dirO": "Chris Columbus",
+      "dirLife": "1958–",
+      "r": [
+        8.5,
+        7.8,
+        66,
+        63,
+        3.87
+      ],
+      "syn": "圣诞节前夕，芝加哥郊区的麦卡利斯特一家准备举家飞往巴黎过节。八岁的凯文在出发前一晚和家人大吵一架，被罚独自睡在阁楼，赌气许愿全家人都消失。第二天一早，暴风雨导致停电，闹钟失灵，手忙脚乱赶往机场的一大家子竟把凯文落在了家里。起初凯文尽情享受无人管束的自由，可很快发现，两个专挑空屋下手的窃贼哈里和马夫已经盯上了自家这栋房子。与此同时，远在巴黎的妈妈凯特发现儿子不见，千方百计想赶回芝加哥。凯文决定独自守住家，在屋里布下一连串机关，迎接圣诞夜的入侵者。",
+      "writers": [
+        "约翰·休斯"
+      ],
+      "cast": [
+        "麦考利·卡尔金",
+        "乔·佩西",
+        "丹尼尔·斯特恩",
+        "凯瑟琳·奥哈拉",
+        "约翰·赫德"
+      ],
+      "genre": [
+        "喜剧",
+        "家庭"
+      ],
+      "language": "英语",
+      "honors": [
+        "提名｜1991 第63届奥斯卡金像奖 · 最佳原创配乐、最佳原创歌曲",
+        "提名｜1991 第48届金球奖 · 最佳音乐/喜剧片、音乐/喜剧片最佳男主角（麦考利·卡尔金）",
+        "入选｜2026 第八届海南岛国际电影节 · 延长展映·经典回归"
+      ],
+      "section": "延长展映·经典回归",
+      "version": "4K",
+      "highlights": [
+        "约翰·休斯编剧、克里斯·哥伦布执导的圣诞喜剧经典，八岁男孩独守家门的故事陪伴了几代观众过节。",
+        "麦考利·卡尔金一人撑起全片，凯文布下的连环机关与两个笨贼的狼狈遭遇是影史最著名的闹剧段落之一。",
+        "约翰·威廉姆斯的配乐获奥斯卡提名，《Somewhere in My Memory》至今仍是圣诞季的标志旋律。"
+      ],
+      "st": "《小鬼当家》的故事来自编剧约翰·休斯为出门度假列清单时的念头：要是把孩子落在家里会怎样？影片最初由华纳兄弟投资，因预算超支一度停拍，随后转到二十世纪福斯继续制作，预算约1800万美元。休斯推荐了曾在《巴克叔叔》中合作的麦考利·卡尔金，导演克里斯·哥伦布在试镜约两百名小演员之后，最终确定由卡尔金出演凯文。\n\n影片于1990年2月至5月在伊利诺伊州拍摄，麦卡利斯特家的外景取自芝加哥北郊温内特卡的一栋住宅。1990年11月10日，影片在全美约一千家影院举行抢先场，11月16日在北美正式公映，最终全球票房约4.77亿美元，长期保持影史真人喜剧票房纪录，并获奥斯卡最佳原创配乐与最佳原创歌曲两项提名。本次放映为4K修复版本。",
+      "bio": "克里斯·哥伦布（1958–）是美国导演、编剧与制片人。他早年以编剧身份写出《小精灵》（1984）、《七宝奇谋》（1985）等影片，1987年以《保姆奇遇记》开始执导长片。《小鬼当家》（1990）及其续集让他成为好莱坞最擅长家庭喜剧的导演之一，此后又执导了《窈窕奶爸》（1993）以及《哈利·波特与魔法石》（2001）、《哈利·波特与密室》（2002），并担任《哈利·波特与阿兹卡班的囚徒》的制片人。",
+      "warnings": [
+        "闹剧式受伤（陷阱整蛊）",
+        "儿童独自在家"
+      ],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据剧情与公开影片资料，影片涉及闹剧式受伤（陷阱整蛊）、儿童独自在家等情节，以喜剧方式呈现。具体呈现及声光强度待核实，请结合个人情况选择。",
+      "editorial": "在大银幕上重看凯文布置机关的那半小时：哥伦布把每一个陷阱都先在前面埋下伏笔，等到圣诞夜才一个个兑现，全场的笑声就是最好的节拍器。",
+      "links": {
+        "imdb": "tt0099785",
+        "lb": "home-alone",
+        "douban": "1293088"
+      },
+      "poster": "https://upload.wikimedia.org/wikipedia/en/7/76/Home_alone_poster.jpg",
+      "metadataChecked": "2026-12-17",
+      "ratingChecked": "2026-12-17",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "1990-11-10",
+        "festival": null,
+        "festivalEn": null,
+        "kind": "theatrical",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-17"
       }
     },
     {
@@ -14325,6 +14426,214 @@
       "hn-xingyue-summer",
       "hall-tba",
       "s28zal3di"
+    ],
+    [
+      "12/23",
+      "19:30",
+      "hn26-incendies-2010",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1ed5quso"
+    ],
+    [
+      "12/25",
+      "19:30",
+      "hn26-home-alone-1990",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s25a2lt5z"
+    ],
+    [
+      "12/26",
+      "14:00",
+      "hn26-heysel-85",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1cmsj0u2"
+    ],
+    [
+      "12/26",
+      "16:30",
+      "hn26-arrows",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s11dfoye8"
+    ],
+    [
+      "12/26",
+      "19:30",
+      "wild-strawberries",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "sel0dw4gg"
+    ],
+    [
+      "12/27",
+      "14:00",
+      "hn26-like-any-other-mortal",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1f1lhglu"
+    ],
+    [
+      "12/27",
+      "16:30",
+      "hn26-autumn-sonata-1978",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s8sa17bnw"
+    ],
+    [
+      "12/27",
+      "19:30",
+      "hn26-the-raid-2011",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1n1tqoth"
+    ],
+    [
+      "12/31",
+      "19:30",
+      "hn26-peppermint-candy-1999",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1ew2r0v0"
+    ],
+    [
+      "1/1",
+      "16:30",
+      "hn26-triplets-of-belleville-2003",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2a4o6cs1"
+    ],
+    [
+      "1/1",
+      "19:30",
+      "hn26-the-fall-2006",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s17m0onv8"
+    ],
+    [
+      "1/2",
+      "14:00",
+      "hn26-heysel-85",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1au9j6e7"
+    ],
+    [
+      "1/2",
+      "16:30",
+      "hn26-incendies-2010",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s1utqdsqe"
+    ],
+    [
+      "1/2",
+      "19:30",
+      "hn26-inside-llewyn-davis-2013",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2i8d9tx4"
+    ],
+    [
+      "1/3",
+      "14:00",
+      "hn26-arrows",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s2k7e7fdq"
+    ],
+    [
+      "1/3",
+      "16:30",
+      "hn26-like-any-other-mortal",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "s20j3hs3a"
+    ],
+    [
+      "1/3",
+      "19:30",
+      "hn26-the-fall-2006",
+      "hn-wanda-riyue",
+      "hall-tba",
+      "sgyldz5rn"
+    ],
+    [
+      "12/25",
+      "19:30",
+      "hn26-2001-a-space-odyssey",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "sd0lr12sh"
+    ],
+    [
+      "12/26",
+      "14:00",
+      "wild-strawberries",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s13n8pukg"
+    ],
+    [
+      "12/26",
+      "16:30",
+      "hn26-inside-llewyn-davis-2013",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s1xi0frff"
+    ],
+    [
+      "12/27",
+      "14:00",
+      "hn26-the-raid-2011",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s1l1zds4v"
+    ],
+    [
+      "12/27",
+      "16:30",
+      "hn26-the-fall-2006",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "swwp9b9oi"
+    ],
+    [
+      "12/27",
+      "19:30",
+      "hn26-autumn-sonata-1978",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "slgrqut4m"
+    ],
+    [
+      "1/1",
+      "19:30",
+      "hn26-like-any-other-mortal",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s1sy0a8rs"
+    ],
+    [
+      "1/2",
+      "19:30",
+      "hn26-arrows",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "shw2o4ee7"
+    ],
+    [
+      "1/3",
+      "19:30",
+      "hn26-heysel-85",
+      "hn-xingyue-summer",
+      "hall-tba",
+      "s201uwk1x"
     ]
   ]
 }
