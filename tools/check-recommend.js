@@ -75,4 +75,11 @@ const recsWatched = R.forFilm(films[0], {
 }, 4);
 assert.equal(recsWatched[0].film.id, 'f3', 'unwatched taste neighbor should rank above already-watched f2');
 
-console.log('PASS: decision filter traits, decades, last-chance detection and Next Up recommendations.');
+// 同导演按人物编号（网站传 ctx.directorIds）：同一位导演的两种译名也算同导演；不传时只按名字比（小程序）
+const variant = [{ id: 'v1', prog: 'gh26', cn: '片甲', dir: '阿涅斯·瓦尔达', y: 2000, reg: 'eu', genre: ['纪录片'], r: [] }, { id: 'v2', prog: 'gh26', cn: '片乙', dir: '安妮华达', y: 1962, reg: 'eu', genre: ['剧情'], r: [] }];
+const vctx = { films: variant, shows: [], programmes: [], watched: {}, want: {}, picked: new Set(), keyOf: s => s.k, isPast: () => false, showDate: s => s.st };
+assert(!R.forFilm(variant[0], vctx, 4).some(x => x.reasons.includes('同导演')), 'different spellings are not matched by name alone');
+const byId = R.forFilm(variant[0], Object.assign({}, vctx, { directorIds: () => ['agnes-varda'] }), 4);
+assert(byId[0] && byId[0].film.id === 'v2' && byId[0].reasons.includes('同导演'), 'person ids should match variant spellings as same director');
+
+console.log('PASS: decision filter traits, decades, last-chance detection, Next Up recommendations and same director by person id.');

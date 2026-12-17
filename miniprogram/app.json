@@ -5,6 +5,7 @@
     "pages/films/films",
     "pages/my/my",
     "pages/film/film",
+    "pages/person/person",
     "pages/programme/programme",
     "pages/events/events",
     "pages/venues/venues",
@@ -13,6 +14,7 @@
     "pages/checkin/checkin"
   ],
   "subPackages": [
+    {"root":"packages/festival","name":"festival","pages":["studio","calendar"]},
     {
       "root": "packages/collect",
       "name": "collect",

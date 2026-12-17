@@ -163,6 +163,10 @@
    ],
    "honors": [],
    "warnings": [],
+   "moods": [
+    "紧张刺激",
+    "节奏明快"
+   ],
    "contentReview": {
     "status": "pending",
     "checked": "2026-12-05",
@@ -261,6 +265,10 @@
     "追逐与伤害",
     "血迹"
    ],
+   "moods": [
+    "浪漫",
+    "紧张刺激"
+   ],
    "contentNote": "幻想暴力与追逐，部分画面有血迹。内地放映版本的具体尺度及闪烁等感官信息待核实。",
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -357,6 +365,10 @@
     "高风险行为",
     "吸血鬼与狼群暴力"
    ],
+   "moods": [
+    "催泪",
+    "浪漫"
+   ],
    "contentNote": "涉及丧失后的孤立、自杀意图和高风险行为，也有幻想暴力。内地放映版本的具体尺度及闪烁等感官信息待核实。",
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -452,6 +464,10 @@
     "死亡与肢体损伤",
     "涉及性暴力的往事"
    ],
+   "moods": [
+    "浪漫",
+    "紧张刺激"
+   ],
    "contentNote": "涉及幻想暴力、死亡和肢体损伤，人物往事涉及性暴力。内地放映版本的具体尺度及闪烁等感官信息待核实。",
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -546,6 +562,10 @@
     "性暗示与亲密场面",
     "危险妊娠与分娩",
     "血腥及身体恐怖"
+   ],
+   "moods": [
+    "浪漫",
+    "紧张刺激"
    ],
    "contentNote": "涉及亲密场面、危险妊娠和分娩，部分画面血腥。内地放映版本的具体尺度及闪烁等感官信息待核实。",
    "contentReview": {
@@ -643,6 +663,10 @@
     "断头与肢体损伤",
     "儿童遭受威胁"
    ],
+   "moods": [
+    "浪漫",
+    "紧张刺激"
+   ],
    "contentNote": "涉及儿童遭受威胁、幻想暴力及肢体损伤。内地放映版本的具体尺度及闪烁等感官信息待核实。",
    "contentReview": {
     "status": "synopsis-reviewed",
@@ -733,6 +757,10 @@
    ],
    "honors": [],
    "warnings": [],
+   "moods": [
+    "紧张刺激",
+    "适合带孩子"
+   ],
    "contentReview": {
     "status": "pending",
     "checked": "2026-11-26",
@@ -814,6 +842,11 @@
    ],
    "honors": [],
    "warnings": [],
+   "moods": [
+    "轻松",
+    "节奏明快",
+    "适合带孩子"
+   ],
    "contentReview": {
     "status": "pending",
     "checked": "2026-11-26",
@@ -837,5 +870,70 @@
    }
   }
  ],
- "shows": []
+ "shows": [
+  [
+   "1/1",
+   "13:20",
+   "dune-part-three",
+   "hz-xflh-qibao",
+   "imax",
+   "si6t3pwae"
+  ],
+  [
+   "1/1",
+   "16:10",
+   "dune-part-three",
+   "hz-xflh-qibao",
+   "imax",
+   "s2pssmlt4"
+  ],
+  [
+   "1/2",
+   "13:20",
+   "dune-part-three",
+   "hz-xflh-qibao",
+   "imax",
+   "s1t6qrqcf"
+  ],
+  [
+   "1/2",
+   "16:10",
+   "dune-part-three",
+   "hz-xflh-qibao",
+   "imax",
+   "s1w98n2yt"
+  ],
+  [
+   "1/1",
+   "15:00",
+   "dune-part-three",
+   "hz-wanda-gongshu",
+   "imax",
+   "sfzz66nff"
+  ],
+  [
+   "1/1",
+   "19:00",
+   "dune-part-three",
+   "hz-wanda-gongshu",
+   "imax",
+   "s2281ooay"
+  ],
+  [
+   "1/2",
+   "15:00",
+   "dune-part-three",
+   "hz-wanda-gongshu",
+   "imax",
+   "s299wxliw"
+  ],
+  [
+   "1/3",
+   "19:00",
+   "dune-part-three",
+   "hz-wanda-gongshu",
+   "imax",
+   "s13w6ow9w"
+  ]
+ ]
 }

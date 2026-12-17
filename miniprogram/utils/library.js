@@ -196,7 +196,9 @@
  function posterColumns(width,height){const ratio=Number(width)/Number(height);return Number.isFinite(ratio)&&ratio>0?Math.round(5+5*Math.min(1,Math.max(0,(ratio-.8)/.4))):5;}
  function posterPeriod(date,mode){const m=/^(\d{4})-(0[1-9]|1[0-2])-\d{2}$/.exec(String(date||''));if(!m)return '';return mode==='month'?m[1]+'-'+m[2]:mode==='quarter'?m[1]+'-Q'+Math.ceil(+m[2]/3):m[1];}
  function posterPeriods(entries,mode){return [...new Set(entries.map(e=>posterPeriod(e.rec.d,mode)).filter(Boolean))].sort().reverse();}
- function posterEntries(entries,mode,period,programme='all',ctx={shows:[]}){return entries.filter(e=>posterPeriod(e.rec.d,mode)===period&&inProgramme(e.f,programme,ctx));}
+ /* 海报墙按专题筛选（2026-12-15）：给了 ctx.watchProgrammeIds 时按这部片在所选时段内每次观影实际所在的专题（绑定的场次；没绑场次的按观影日期落在哪个专题会期，与护照盖章同一套 shared/recap.js 的 watchProgrammes），
+   不再按影片在不在该专题片单里——在别的影展看过、只是也在这个片单里的片不会混进来。没给时沿用片单归属。 */
+ function posterEntries(entries,mode,period,programme='all',ctx={shows:[]}){const want=list(programme);return entries.filter(e=>posterPeriod(e.rec.d,mode)===period&&(!want.length||(ctx.watchProgrammeIds?ctx.watchProgrammeIds(e,v=>!!v&&posterPeriod(v.d,mode)===period).some(id=>want.includes(id)):inProgramme(e.f,programme,ctx))));}
  // 海报墙导出标题：二选一——选了专题按专题命名（时间放副标题），否则按年/季/月命名
  const EN_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
  function posterPeriodLabel(period,en){const s=String(period||'');let m=/^(\d{4})-Q([1-4])$/.exec(s);if(m)return en?'Q'+m[2]+' '+m[1]:m[1]+'年第'+'一二三四'[m[2]-1]+'季度';m=/^(\d{4})-(\d{2})$/.exec(s);if(m)return en?EN_MON[+m[2]-1]+' '+m[1]:m[1]+'年'+(+m[2])+'月';return /^\d{4}$/.test(s)?(en?s:s+'年'):s;}

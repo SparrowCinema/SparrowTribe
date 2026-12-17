@@ -21,6 +21,8 @@ assert.equal(fs.readFileSync(path.join(root,'shared/aspect-ratio.js'),'utf8'),fs
 console.log('PASS: backup round trip, no credentials, merge semantics, deletions, malformed imports, city-scoped selection and JavaScript parsing.');
 
 require('./check-recap.js');
+require('./check-festival-studio.js');
+require('./check-festival-journal-sync.js');
 require('./check-tickets.js');
 require('./check-ticket-ocr.js');
 require('./check-ticket-collect.js');
@@ -31,7 +33,12 @@ require('./check-autograph-trace.js');
 require('./check-ticket-find.js');
 require('./check-ticket-find-mp.js');
 require('./check-tabbar-mp.js');
+require('./check-page-theme-mp.js');
+require('./check-glass-nav-mp.js');
+require('./check-tokens.js');
+require('./check-addtip-mp.js');
 require('./check-glass-web.js');
+require('./check-mp-size.js');
 require('./check-lg-grafts.js');
 require('./check-poster-ring.js');
 require('./check-wxss.js');
@@ -58,6 +65,8 @@ require('./check-plan-tidy.js');
 require('./check-plan-poster.js');
 require('./check-plan-archive.js');
 require('./check-recommend.js');
+require('./check-moods.js');
+require('./check-people.js'); // 导演人物编号（data/people.json）
 require('./check-handbook.js');
 require('./check-notes-eco.js');
 require('./check-pipeline.js');
@@ -68,3 +77,5 @@ require('./check-mp-detail.js');
 require('./check-domain-move.js'); // 换域名搬家（docs/domain-move.md）
 // 场次编号：每场都有、不重复（tools/assign-sids.js）
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'assign-sids.js'), '--check'], { stdio: 'inherit' });
+
+require('./check-mini-studio.js');

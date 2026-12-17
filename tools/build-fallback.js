@@ -53,6 +53,9 @@ console.log('taste-report.js copied');
 // AI 观影画像 / 评语：shared/taste-portrait.js 复制给小程序分包
 fs.writeFileSync(path.join(root, 'miniprogram/packages/collect/utils/taste-portrait.js'), '/* 由 tools/build-fallback.js 从 shared/taste-portrait.js 复制，请改 shared/taste-portrait.js 后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/taste-portrait.js'), 'utf8'));
 console.log('taste-portrait.js copied');
+// 影展日历的重要日期：data/festival-dates.json 复制给小程序 packages/festival 作兜底（联网后用 getData v3 带回的那份，改日期不用重新上传小程序）
+{ const fd = JSON.parse(fs.readFileSync(path.join(root, 'data/festival-dates.json'), 'utf8')); delete fd.note;
+  fs.writeFileSync(path.join(root, 'miniprogram/packages/festival/dates.js'), '/* 由 tools/build-fallback.js 从 data/festival-dates.json 生成，请改那个文件后重新运行。 */\nmodule.exports = ' + JSON.stringify(fd) + ';\n'); }
 // 使用指南：shared/guide.js 复制给小程序分包，末尾附 data/guide.json 作离线兜底（联网后用 getData 返回的 guide，改手册不用重新上传小程序）
 { const gd = JSON.parse(fs.readFileSync(path.join(root, 'data/guide.json'), 'utf8')); delete gd.note;
   fs.writeFileSync(path.join(root, 'miniprogram/packages/collect/utils/guide.js'), '/* 由 tools/build-fallback.js 从 shared/guide.js 复制并附上 data/guide.json，请改那两个文件后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/guide.js'), 'utf8') + '\nmodule.exports.DATA = ' + JSON.stringify(gd) + ';\n'); }
@@ -83,6 +86,7 @@ fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/archive-post
 // Film-library membership and search rules shared with the website.
 fs.writeFileSync(path.join(root, 'miniprogram/utils/library.js'), fs.readFileSync(path.join(root, 'shared/library.js'), 'utf8'));
 fs.copyFileSync(path.join(root,'shared/recommend.js'),path.join(root,'miniprogram/utils/recommend.js'));
+fs.copyFileSync(path.join(root,'shared/moods.js'),path.join(root,'miniprogram/utils/moods.js')); // 口味标签与「你可能还会喜欢」
 fs.copyFileSync(path.join(root,'shared/notes-crypto.js'),path.join(root,'miniprogram/utils/notes-crypto.js'));
 fs.copyFileSync(path.join(root,'shared/ecosystem.js'),path.join(root,'miniprogram/utils/ecosystem.js'));
 
@@ -110,3 +114,26 @@ fs.writeFileSync(path.join(root,'backend/taste-films.sql'),"-- Allow only real c
 
 // 定位：城市中心坐标 data/cities.json 复制给小程序（utils/cities.js），由 utils/locate.js 使用
 fs.writeFileSync(path.join(root, 'miniprogram/utils/cities.js'), '/* 由 tools/build-fallback.js 从 data/cities.json 生成，请勿直接修改。 */\nmodule.exports = ' + JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8')).cities) || {}) + ';\n');
+
+// 影展总结画布引擎（2026-12-13）：网站与小程序共用 shared/festival-print.js，复制到影展分包（以前两份各 1100 多行手工同步，已经走偏过）
+fs.writeFileSync(path.join(root,'miniprogram/packages/festival/print.js'),'/* 由 tools/build-fallback.js 从 shared/festival-print.js 复制，请改 shared/festival-print.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/festival-print.js'),'utf8'));
+
+// Lottie 小动画（2026-12-11）：换色工具复制给小程序；data/lottie/*.json 打进 collect 分包当内置版本（云端配置没带动画时用）
+fs.writeFileSync(path.join(root,'miniprogram/utils/lottie-fx.js'),'/* 由 tools/build-fallback.js 从 shared/lottie-fx.js 复制，请改 shared/lottie-fx.js 后重新运行。 */\n'+fs.readFileSync(path.join(root,'shared/lottie-fx.js'),'utf8'));
+{const fx={};for(const n of require(path.join(root,'shared/lottie-fx.js')).NAMES)fx[n]=JSON.parse(fs.readFileSync(path.join(root,'data/lottie',n+'.json'),'utf8'));
+fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/fx-data.js'),'/* 由 tools/build-fallback.js 从 data/lottie/*.json 生成，请改那些文件（或 tools/make-lottie.js）后重新运行。 */\nmodule.exports = '+JSON.stringify(fx)+';\n');}
+
+// 包体积（2026-12-13）：离线英文层的界面词典 ui 只留小程序用得到的词条。ui 是网站和小程序共用的整份词典（约 2300 条），
+// 一大半是网站专用文字；联网时 getData 会带回完整词典并替换这份，这里只在「第一次打开、没网、英文模式」时用。
+// 规则：词条的中文在小程序代码（pages / packages / utils / components / custom-tab-bar 等，含上面复制好的共用代码）、
+// 离线兜底数据 data.js 或云端配置 data/config.json 里出现过才保留。要在小程序里显示新的界面文字，照常写在代码里即可自动保留。
+{
+  const mp = path.join(root, 'miniprogram'), texts = [];
+  const walk = d => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n), st = fs.statSync(p);
+    if (st.isDirectory()) walk(p); else if (/\.(js|wxml|wxs|json)$/.test(n) && p !== path.join(mp, 'data/en.js')) texts.push(fs.readFileSync(p, 'utf8')); } };
+  walk(mp); texts.push(fs.readFileSync(path.join(root, 'data/config.json'), 'utf8'));
+  const src = texts.join('\n'), all = Object.keys(en.ui || {}).length;
+  for (const k of Object.keys(en.ui || {})) if (!src.includes(k)) delete en.ui[k];
+  fs.writeFileSync(path.join(root, 'miniprogram/data/en.js'), '/* 英文层：由 tools/build-fallback.js 从 data/i18n/en.json 生成。 */\nmodule.exports = ' + JSON.stringify(en) + ';\n');
+  console.log('en.js ui', Object.keys(en.ui).length, '/', all, Math.round(fs.statSync(path.join(root, 'miniprogram/data/en.js')).size / 1024) + 'KB');
+}

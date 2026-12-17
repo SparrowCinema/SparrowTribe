@@ -1,0 +1,48 @@
+/* 影展日历、选一届、影展档案、做总结共用的样式 */
+.wrap{padding:28rpx 30rpx 200rpx;font-size:27rpx;color:var(--fg);overflow-wrap:anywhere}
+.kicker{font-size:20rpx;letter-spacing:4rpx;color:var(--muted);font-weight:600}
+.title{font-size:44rpx;font-weight:700;line-height:1.3;margin:8rpx 0 6rpx}
+.h2{font-size:30rpx;font-weight:700;margin:40rpx 0 14rpx}
+.h3{font-size:24rpx;font-weight:600;color:var(--muted);margin:30rpx 0 10rpx;letter-spacing:2rpx}
+.sub{font-size:23rpx;color:var(--muted);line-height:1.6}
+.b{font-weight:600}
+.mono{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.grow{flex:1;min-width:0}
+.link{color:var(--accent)}
+.go{color:var(--muted)}
+.note{font-size:22rpx;color:var(--muted);line-height:1.6;margin:36rpx 4rpx 0}
+.field{background:var(--surface);border:1rpx solid var(--line);border-radius:20rpx;padding:0 24rpx;height:76rpx;line-height:76rpx;font-size:26rpx;margin:18rpx 0;color:var(--fg)}
+.card{background:var(--surface);border:1rpx solid var(--line);border-radius:24rpx;padding:26rpx;margin:20rpx 0}
+.seg{display:flex;gap:6rpx;padding:6rpx;border-radius:999rpx;background:var(--surface);border:1rpx solid var(--line);margin:22rpx 0 4rpx}
+.seg-i{flex:1;text-align:center;padding:14rpx 10rpx;border-radius:999rpx;font-size:25rpx;color:var(--muted)}
+.seg-i.on{background:var(--fg);color:var(--bg);font-weight:600}
+.seg.mini{margin:0;flex:none}
+.seg.mini .seg-i{flex:none;padding:8rpx 18rpx;font-size:22rpx}
+/* 玻璃分段（2026-12-14）：沿用 app.wxss 的 .glass-seg + .seg-lens，整行的分段铺满，小分段按内容宽 */
+page .seg.glass-seg{display:grid}
+page .seg.mini.glass-seg{display:inline-grid}
+.glass-seg .seg-i{padding:12rpx 8rpx}
+.seg.mini.glass-seg .seg-i{padding:8rpx 18rpx}
+.btn{text-align:center;padding:20rpx 18rpx;border-radius:999rpx;border:1px solid var(--glass-rim);background:var(--glass);color:var(--fg);font-size:26rpx;font-weight:600;margin-top:18rpx;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 8rpx 24rpx -12rpx var(--glass-shade)}
+.btn.primary{background:var(--accent-fill,var(--accent));color:var(--on-accent,#fffaf0);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8rpx 24rpx -12rpx var(--glass-shade)}
+.btn-hover{opacity:.82;transform:scale(.97)}
+.btn.sm{padding:12rpx 22rpx;font-size:23rpx;margin:0;flex:none}
+.btn.dis{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:12rpx}
+.chip{font-size:21rpx;padding:6rpx 14rpx;border-radius:10rpx;background:var(--bg);border:1rpx solid var(--line);color:var(--fg)}
+.chip.past{color:var(--muted);text-decoration:line-through}
+.chip.next{background:var(--fg);color:var(--bg);border-color:transparent}
+.chip.ticket{color:var(--accent);border-color:var(--accent)}
+.chip.muted{color:var(--muted)}
+.tag{font-size:21rpx;padding:6rpx 14rpx;border-radius:999rpx;background:var(--fg);color:var(--bg)}
+.tag.soft{background:var(--bg);color:var(--fg);border:1rpx solid var(--line)}
+.empty{display:flex;flex-direction:column;gap:12rpx;align-items:center;text-align:center;padding:80rpx 30rpx;border:2rpx dashed var(--line);border-radius:24rpx;margin:30rpx 0}
+.empty .btn{align-self:stretch}
+.kpis{display:flex;gap:14rpx;margin:24rpx 0 8rpx}
+.kpis>view{flex:1;background:var(--surface);border:1rpx solid var(--line);border-radius:22rpx;padding:20rpx 22rpx;display:flex;flex-direction:column}
+.kv{font-size:46rpx;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.ch{display:flex;align-items:center;gap:18rpx;padding:20rpx 4rpx;border-bottom:1rpx solid var(--line)}
+.list .ch:last-child{border-bottom:0}
+.list{padding-top:6rpx;padding-bottom:6rpx}
+.sw{width:14rpx;height:64rpx;border-radius:8rpx;flex:none}

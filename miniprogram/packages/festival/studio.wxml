@@ -1,0 +1,167 @@
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
+<view class="wrap {{step===2?'tight':''}}" wx:if="{{name}}">
+  <view class="kicker">FESTIVAL RECAP</view>
+  <view class="title">{{name}}</view>
+  <view class="steps">
+    <view class="step {{step===0?'on':''}}" data-step="0" bindtap="go"><text class="n">1</text>{{en?'Films':'选片'}}</view>
+    <text class="sep">›</text>
+    <view class="step {{step===1?'on':''}}" data-step="1" bindtap="go"><text class="n">2</text>{{en?'Favourites':'最爱与寄语'}}</view>
+    <text class="sep">›</text>
+    <view class="step {{step===2?'on':''}}" data-step="2" bindtap="go"><text class="n">3</text>{{en?'Style & save':'版式与导出'}}</view>
+  </view>
+
+  <!-- 第 1 步：选片 -->
+  <block wx:if="{{step===0}}">
+    <view wx:if="{{tip}}" class="tip">{{en?'Pre-selected '+tip+' films stamped at this edition. ':'护照里有 '+tip+' 部本届的观影记录，已经帮你勾好。'}}<text class="link" bindtap="tipUndo">{{en?'Undo':'撤销'}}</text></view>
+    <view class="tools">
+      <input class="field grow" placeholder="{{en?'Search title or director':'搜片名、导演'}}" value="{{query}}" bindinput="search"/>
+      <picker wx:if="{{units.length}}" range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="field unit">{{units[unitIdx]}} ▾</view></picker>
+    </view>
+    <view class="seg glass-seg" style="--n:4;--k:{{filter===''?0:filter==='here'?1:filter==='else'?2:3}}"><view class="seg-lens"/>
+      <view class="seg-i {{filter===''?'on':''}}" data-value="" bindtap="setFilter">{{en?'All':'全部'}} {{counts.all}}</view>
+      <view class="seg-i {{filter==='here'?'on':''}}" data-value="here" bindtap="setFilter">{{en?'Here':'本届看过'}} {{counts.here}}</view>
+      <view class="seg-i {{filter==='else'?'on':''}}" data-value="else" bindtap="setFilter">{{en?'Elsewhere':'别处看过'}} {{counts.else}}</view>
+      <view class="seg-i {{filter==='none'?'on':''}}" data-value="none" bindtap="setFilter">{{en?'Not seen':'没看'}} {{counts.none}}</view>
+    </view>
+    <view class="acts">
+      <text class="act" bindtap="fromPassport">{{en?'Use passport stamps':'把护照记录都标成本届'}}</text>
+      <text class="act" bindtap="importLB">{{en?'Import Letterboxd':'导入 Letterboxd'}}</text>
+      <text class="act {{batchOn?'':'dis'}}" bindtap="batch">{{en?'Mark results here':'筛出来的都标成本届'}}</text>
+      <text class="act" bindtap="clearAll">{{en?'Clear':'清空'}}</text>
+    </view>
+    <view wx:for="{{rows}}" wx:key="id" class="film">
+      <image class="art" src="{{item.src}}" mode="aspectFill" lazy-load="true"/>
+      <view class="grow">
+        <view class="ft">{{item.title}}</view>
+        <view class="sub">{{item.sub}}</view>
+        <view wx:if="{{item.stamp}}" class="stamp">{{item.stamp}}</view>
+      </view>
+      <view class="toggle glass-seg" style="--n:2;--k:{{item.st==='here'?0:item.st==='else'?1:-1}}"><view class="seg-lens {{item.st==='else'?'teal':''}} {{item.st==='here'||item.st==='else'?'':'off'}}"/>
+        <text class="{{item.st==='here'?'on':''}}" data-id="{{item.id}}" data-kind="here" bindtap="mark">{{en?'Here':'本届'}}</text>
+        <text class="{{item.st==='else'?'on else':''}}" data-id="{{item.id}}" data-kind="elsewhere" bindtap="mark">{{en?'Away':'别处'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{!rows.length}}" class="empty"><text class="sub">{{en?'No matching films':'没有符合条件的影片'}}</text></view>
+  </block>
+
+  <!-- 第 2 步：最爱与寄语 -->
+  <block wx:if="{{step===1}}">
+    <view class="h2">{{en?'My favourites':'我的最爱'}} <text class="sub">{{top.length}} / 10 · {{en?'No. 1 is the cover':'第 1 部上封面'}}</text></view>
+    <view wx:if="{{!here}}" class="empty"><text class="sub">{{en?'Mark the films you saw here first':'先在第 1 步标出本届看过的片'}}</text><view hover-class="btn-hover" class="btn" data-step="0" bindtap="go">{{en?'Back to films':'回到选片'}}</view></view>
+    <view class="card list" wx:if="{{top.length}}">
+      <view class="rk" wx:for="{{top}}" wx:key="id">
+        <text class="rk-n">{{item.n}}</text><image class="art sm" src="{{item.src}}" mode="aspectFill"/>
+        <view class="grow ft">{{item.title}}</view>
+        <text class="ic" data-dir="-1" data-id="{{item.id}}" bindtap="rank">↑</text>
+        <text class="ic" data-dir="1" data-id="{{item.id}}" bindtap="rank">↓</text>
+        <text class="ic" data-id="{{item.id}}" bindtap="rank">×</text>
+      </view>
+    </view>
+    <view wx:if="{{rest.length}}" class="sub">{{en?'Tap to add, in the order you like them':'按喜欢的顺序点进来'}}</view>
+    <view class="rk add" wx:for="{{rest}}" wx:key="id" data-id="{{item.id}}" bindtap="rank">
+      <image class="art sm" src="{{item.src}}" mode="aspectFill"/><view class="grow ft">{{item.title}}</view><text class="link">＋</text>
+    </view>
+    <view class="lbl">{{en?'One line for this edition':'写给这一届的一句话'}} <text class="sub">{{capN}}/48</text></view>
+    <input class="field" maxlength="48" bindinput="caption" value="{{caption}}" placeholder="{{en?'Optional':'可以不写'}}"/>
+    <view class="lbl">{{en?'City visited':'到访城市'}} <text class="sub">{{en?'Used on the cover and route page':'用在封面和足迹页'}}</text></view>
+    <picker range="{{cities}}" bindchange="city"><view class="field">{{city||(en?'None':'不标记')}} ▾</view></picker>
+    <view class="fold" data-panel="picksOpen" bindtap="togglePanel">{{en?'Highlights · all optional':'影展之最 · 都可以跳过'}}<text>{{picksOpen?'⌄':'›'}}</text></view>
+    <view wx:if="{{picksOpen}}" class="card">
+      <input class="field" maxlength="40" data-field="favDir" bindinput="pickText" value="{{picks.favDir}}" placeholder="{{en?'Favourite director':'最爱导演'}}"/>
+      <picker range="{{filmNames}}" data-field="surprise" bindchange="pickFilm"><view class="field">{{en?'Biggest surprise':'最大惊喜'}}：{{pickLabels.surprise||(en?'Skip':'跳过')}}</view></picker>
+      <picker range="{{filmNames}}" data-field="recommend" bindchange="pickFilm"><view class="field">{{en?'Top recommendation':'最想推荐给朋友'}}：{{pickLabels.recommend||(en?'Skip':'跳过')}}</view></picker>
+      <picker range="{{filmNames}}" data-field="disappoint" bindchange="pickFilm"><view class="field">{{en?'Biggest letdown':'最失望的一部'}}：{{pickLabels.disappoint||(en?'Skip':'跳过')}}</view></picker>
+      <picker range="{{filmNames}}" data-field="missed" bindchange="pickFilm"><view class="field">{{en?'Most missed':'最遗憾错过'}}：{{pickLabels.missed||(en?'Skip':'跳过')}}</view></picker>
+      <input class="field" maxlength="60" data-field="moment" bindinput="pickText" value="{{picks.moment}}" placeholder="{{en?'A moment to remember':'写下最难忘的一刻'}}"/>
+    </view>
+    <view class="fold" data-panel="photosOpen" bindtap="togglePanel">{{en?'Photos · up to 9':'现场照片 · 最多 9 张'}} {{photos.length}}/9<text>{{photosOpen?'⌄':'›'}}</text></view>
+    <view wx:if="{{photosOpen}}" class="card">
+      <view class="photos">
+        <view wx:for="{{photos}}" wx:key="src" class="photo-card">
+          <image src="{{item.src}}" mode="aspectFill" class="photo"/>
+          <text class="photo-x" data-i="{{index}}" bindtap="remove">×</text>
+          <picker range="{{photoTags}}" data-i="{{index}}" bindchange="tagPhoto"><view class="photo-tag">{{item.tag||(en?'Tag':'标场景')}}</view></picker>
+        </view>
+        <view class="photo add" wx:if="{{photos.length<9}}" bindtap="photos">＋</view>
+      </view>
+      <view class="sub">{{en?'Photos stay on this page only. Save your images before leaving.':'照片只用在这一次排版，不会存下来。离开前记得导出。'}}</view>
+    </view>
+  </block>
+
+  <!-- 第 3 步：版式与导出 -->
+  <view hidden="{{step!==2}}">
+    <view class="seg glass-seg" style="--n:4;--k:{{format==='3:4'?0:format==='1:1'?1:format==='9:16'?2:3}}"><view class="seg-lens"/>
+      <view class="seg-i {{format==='3:4'?'on':''}}" data-value="3:4" bindtap="setFormat">{{en?'3:4 set':'3:4 组图'}}</view>
+      <view class="seg-i {{format==='1:1'?'on':''}}" data-value="1:1" bindtap="setFormat">{{en?'1:1 set':'1:1 组图'}}</view>
+      <view class="seg-i {{format==='9:16'?'on':''}}" data-value="9:16" bindtap="setFormat">{{en?'9:16 set':'9:16 组图'}}</view>
+      <view class="seg-i {{format==='long'?'on':''}}" data-value="long" bindtap="setFormat">{{en?'Long':'长图'}}</view>
+    </view>
+    <view class="sub center" wx:if="{{!count}}">{{en?'Mark films first, or count films seen elsewhere':'先选片，或者在下面把别处看过的也算上'}}</view>
+  </view>
+</view>
+<view wx:else class="wrap sub">{{en?'Programme loading or not announced yet':'正在读取片单，如果还没公布可以稍后再来'}}</view>
+<view class="{{step===2 && count?(format==='1:1'?'stage stage-sq':format==='9:16'?'stage stage-story':format==='long'?'stage stage-long':'stage'):'away'}}">
+  <canvas type="2d" id="preview" style="{{format==='long'?longStyle:''}}" class="{{format==='1:1'?'preview preview-sq':format==='9:16'?'preview preview-story':format==='long'?'preview preview-long':'preview'}}"/>
+</view>
+<canvas type="2d" id="output" class="away"/>
+<view class="wrap lower" wx:if="{{name && step===2}}">
+  <view wx:if="{{count && format!=='long'}}" class="pager">
+    <text class="ic" data-dir="-1" bindtap="turn">‹</text>
+    <text class="grow center" data-value="single" bindtap="output">{{pos+1}} / {{count}} · {{en?'View large':'看大图'}}</text>
+    <text class="ic" data-dir="1" bindtap="turn">›</text>
+  </view>
+  <view wx:if="{{missing}}" class="sub center">{{en?'Some posters unavailable, titles shown':'部分海报暂时没加载出来，先用片名代替'}}</view>
+  <view class="h3">{{en?'Style':'版式'}}</view>
+  <view class="themes">
+    <view wx:for="{{themes}}" wx:key="id" class="theme {{styleId===item.id?'on':''}}" data-field="style" data-value="{{item.id}}" bindtap="option">
+      <view class="th-sw" style="background:{{item.paper}}"><view style="background:{{item.accent}}"/><view style="background:{{item.ink}}"/></view>
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+  <view wx:if="{{styleId==='poster'}}" class="card opts">
+    <view class="opt"><text class="ol">{{en?'Cover':'封面'}}</text>
+      <view class="seg mini glass-seg" style="--n:3;--k:{{coverSource==='photo'?1:coverSource==='collage'?2:0}}"><view class="seg-lens"/><view class="seg-i {{coverSource==='poster'?'on':''}}" data-field="coverSource" data-value="poster" bindtap="option">{{en?'Poster':'片海报'}}</view><view class="seg-i {{coverSource==='photo'?'on':''}}" data-field="coverSource" data-value="photo" bindtap="option">{{en?'Photo':'现场照片'}}</view><view class="seg-i {{coverSource==='collage'?'on':''}}" data-field="coverSource" data-value="collage" bindtap="option">{{en?'Collage':'多图拼贴'}}</view></view></view>
+    <view class="opt"><text class="ol">{{en?'Crop':'裁切'}}</text>
+      <view class="seg mini glass-seg" style="--n:3;--k:{{coverFocus==='top'?0:coverFocus==='bottom'?2:1}}"><view class="seg-lens"/><view class="seg-i {{coverFocus==='top'?'on':''}}" data-field="coverFocus" data-value="top" bindtap="option">{{en?'Top':'偏上'}}</view><view class="seg-i {{coverFocus==='center'?'on':''}}" data-field="coverFocus" data-value="center" bindtap="option">{{en?'Center':'居中'}}</view><view class="seg-i {{coverFocus==='bottom'?'on':''}}" data-field="coverFocus" data-value="bottom" bindtap="option">{{en?'Bottom':'偏下'}}</view></view></view>
+    <view class="opt"><text class="ol">{{en?'Tone':'底色'}}</text>
+      <view class="seg mini glass-seg" style="--n:2;--k:{{posterTone==='light'?1:0}}"><view class="seg-lens"/><view class="seg-i {{posterTone==='dark'?'on':''}}" data-field="posterTone" data-value="dark" bindtap="option">{{en?'Dark':'深色'}}</view><view class="seg-i {{posterTone==='light'?'on':''}}" data-field="posterTone" data-value="light" bindtap="option">{{en?'Light':'浅色'}}</view></view></view>
+  </view>
+  <view class="h3">{{en?'What counts':'怎么算部数'}}</view>
+  <view class="seg glass-seg" style="--n:2;--k:{{scope==='all'?1:0}}"><view class="seg-lens"/>
+    <view class="seg-i {{scope==='here'?'on':''}}" data-value="here" bindtap="setScope">{{en?'Here only · ':'只算本届 · '}}{{scopeHere}}</view>
+    <view class="seg-i {{scope==='all'?'on':''}}" data-value="all" bindtap="setScope">{{en?'Plus elsewhere · ':'含别处看过 · '}}{{scopeAll}}</view>
+  </view>
+  <view class="fold" data-panel="typesOpen" bindtap="togglePanel">{{en?'Filter by screening type':'按放映类型筛选'}}<text>{{typesOpen?'⌄':'›'}}</text></view>
+  <view wx:if="{{typesOpen}}" class="card">
+    <view class="sub">{{en?'Only affects films seen here, e.g. leave out press screenings.':'只影响「本届」的部数，比如不算媒体场。'}}</view>
+    <view class="chips"><text wx:for="{{typeRows}}" wx:key="id" class="chip {{item.on?'next':''}}" data-id="{{item.id}}" bindtap="toggleType">{{item.label}}</text></view>
+  </view>
+  <view class="fold" data-panel="deckOpen" bindtap="togglePanel">{{en?'Pages in this set':'这一组有哪些页'}}<text>{{deckOpen?'⌄':'›'}}</text></view>
+  <view wx:if="{{deckOpen}}" class="card list">
+    <view wx:for="{{deckRows}}" wx:key="id" class="dk">
+      <view class="sw-t {{item.on?'on':''}}" data-id="{{item.id}}" bindtap="deckToggle"><view/></view>
+      <view class="grow" data-id="{{item.id}}" bindtap="deckToggle"><view class="ft">{{item.label}}</view><view class="sub">{{item.note}}</view></view>
+      <text class="ic {{item.first?'dis':''}}" data-id="{{item.id}}" data-dir="-1" bindtap="deckMove">↑</text>
+      <text class="ic {{item.last?'dis':''}}" data-id="{{item.id}}" data-dir="1" bindtap="deckMove">↓</text>
+    </view>
+  </view>
+  <view class="fold" data-panel="ppOpen" bindtap="togglePanel">{{en?'Passport & backup':'观影护照与备份'}}<text>{{ppOpen?'⌄':'›'}}</text></view>
+  <view wx:if="{{ppOpen}}" class="card">
+    <view hover-class="btn-hover" class="btn" bindtap="syncPassport">{{en?'Add to my passport':'把本届实看记进观影护照'}}</view>
+    <view class="sub">{{en?'Adds unstamped films only. Ratings and dates stay.':'只补还没盖章的片，不改已有的评分和日期。'}}</view>
+    <view class="acts">
+      <text class="act" data-action="backup" bindtap="cloud">{{en?'Cloud backup':'备份到微信云'}}</text>
+      <text class="act" data-action="restore" bindtap="cloud">{{en?'Restore':'读取备份'}}</text>
+      <text class="act" data-action="delete" bindtap="cloud">{{en?'Delete backup':'删除云备份'}}</text>
+    </view>
+  </view>
+  <view wx:if="{{count && format!=='long'}}" hover-class="btn-hover" class="btn" data-value="long" bindtap="output">{{en?'Also save as one long image':'另存一张长图'}}</view>
+  <view wx:if="{{count}}" hover-class="btn-hover" class="btn" bindtap="copyShareLink">{{en?'Copy share link (no photos)':'复制分享链接（不含照片）'}}</view>
+  <button class="share" open-type="share">{{en?'Share the public programme':'转发公开专题给朋友（不含个人记录）'}}</button>
+</view>
+<view wx:if="{{name}}" class="bottom">
+  <view class="sum">{{en?'Here ':'本届 '}}{{here}} · {{en?'Away ':'别处 '}}{{elsewhere}} · {{percent}}%<text wx:if="{{canUndo}}" class="link" bindtap="reverse">　{{en?'Undo':'撤销'}}</text></view>
+  <view wx:if="{{step>0}}" hover-class="btn-hover" class="btn sm" data-dir="-1" bindtap="go">‹ {{en?'Back':'上一步'}}</view>
+  <view wx:if="{{step<2}}" hover-class="btn-hover" class="btn sm primary" data-dir="1" bindtap="go">{{en?'Next':'下一步'}} ›</view>
+  <view wx:else hover-class="btn-hover" class="btn sm primary {{count?'':'dis'}}" data-value="{{format==='long'?'single':'album'}}" bindtap="output">{{format==='long'?(en?'Save image':'保存图片'):(en?'Save set · ':'保存组图 · ')+count}}</view>
+</view>

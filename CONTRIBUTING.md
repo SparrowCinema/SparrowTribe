@@ -35,10 +35,19 @@
 ## 字号、圆角与颜色变量（2026-11-25，网站）
 
 - 视觉翻新方向 A「放映档案」：保留米色纸张与酒红，细节统一使用 `app.css` 开头 `:root` 的变量。
-- 字号只用五档（紧凑版，2026-11-25 用户选定，保留以往缩小后的密度）：`--t-xs` 11px（辅助说明、标签，网站最小字号）、`--t-s` 12px（筛选值、影院、场次信息）、`--t-m` 13px（正文、按钮、片名）、`--t-l` 16px（区块标题）、`--t-xl` 20px（页面标题）。整体调大调小只改这五个值。新样式写 `font-size:var(--t-s)`，不要再写 10.6px 之类的值。32px 以上的大标题、`calc(var(--u)*…)` 的护照与印章、`--k` 缩放的组件不在此列。
+- 字号只用五档（紧凑版，2026-11-25 用户选定，保留以往缩小后的密度；2026-12-11 往上加了 `--t-2xl` / `--t-3xl` 两档给大片名，见「共用设计变量」）：`--t-xs` 11px（辅助说明、标签，网站最小字号）、`--t-s` 12px（筛选值、影院、场次信息）、`--t-m` 13px（正文、按钮、片名）、`--t-l` 16px（区块标题）、`--t-xl` 20px（页面标题）。整体调大调小只改这五个值。新样式写 `font-size:var(--t-s)`，不要再写 10.6px 之类的值。32px 以上的大标题、`calc(var(--u)*…)` 的护照与印章、`--k` 缩放的组件不在此列。
 - 圆角：`--r-s` 6px、`--r-m` 12px、`--r-l` 18px、`--r-pill` 999px。色块上的文字用 `var(--on-block)`；护照金色用 `var(--gold)`（暗色模式另有色值）。
 - 护照、票根、印章、长图等手工造型（`.fp-*`、`.st-*`、`.pw-*`、`.share-*`、`.plate`、`.seal`、`styles/tickets.css`）保留各自的尺寸与颜色。
 - 小程序字号维持原有较紧凑的尺寸（见「小程序字号」），这次只改网站。
+
+## 共用设计变量：配色、字号层级、线条图标（2026-12-11，网站与小程序）
+
+- **一份来源**：颜色、字号、行高都写在 `shared/tokens.js`，改完运行 `node tools/build-tokens.js`，它改写 `app.css` 开头和 `miniprogram/app.wxss` 里 `tokens:start` 到 `tokens:end` 之间的变量、`miniprogram/utils/tokens.js`（`cfg.js` 的暗色 `DARK` 与原生栏 `PAL` 从这里取）和 `miniprogram/theme.json`。这几段不要手改。`node tools/check-tokens.js`（随 check-companion 运行）检查是否同步、文字对比度是否达到 AA 4.5:1、Lottie 着色和底栏图标的颜色是否一致。
+- **配色角色**（realtimecolors 的五个角色）：文字 `--fg` / `--muted`，背景 `--bg` / `--surface`，主色 `--accent`（酒红），次色 `--teal`（海青），强调色 `--gold`（护照金，装饰用，不做小字）。主按钮底色用 `--accent-fill`、上面的字用 `--on-accent`：暗色下 `--accent` 是亮一些的珊瑚红，适合做文字，但做按钮底配白字只有 2.9:1。新写的选中态 / 主按钮请用这两个变量。冲突与错误用 `--bad-fg` / `--bad-bg`（网站以前没定义这两个变量，只靠后备值）。
+- **2026-12-11 统一的差异**：小程序暗色主色 `#d9634f` → 与网站一致的 `#e0705e`；网站暗色海青 `#33807b` → 与小程序一致的 `#4aa39d`；网站暗色赭石 → `#d9953a`；浅色灰字 `#7a6a55` → `#6b5c48`、错误红 `#c4372d` → `#b8322a`（原值在米色底上不到 4.5:1）。
+- **字号层级**（typescale）：下三档仍是 2026-11-25 选定的紧凑尺寸，往上按 1.2 倍延伸：`--t-xs` 11 小字、`--t-s` 12 场次、`--t-m` 13 正文、`--t-l` 16 区块标题、`--t-xl` 20 页面标题、`--t-2xl` 24 影片页片名、`--t-3xl` 29 宽屏片名（替换原来零散的 22.7 / 24.1 / 28.4 / 31.2px）。行高 `--lh-title` 1.3、`--lh-body` 1.6、`--lh-read` 1.85（简介等中文长段落）。小程序同名变量按 1px = 1.485 `--fr` 换算（13px 正文 = 19.31 `--fr`，与原来一致），2026-12-11 把各页面与某一档相差不到 6% 的字号（约 450 处）换成了变量；差得多的（如排片页单独放大的 21–22 档、护照与票根的手工造型）保留原值。
+- **线条图标**：「我的」菜单、影片页「分享影片 / 分享海报」、场次旁的地图图钉改用 iconoir（MIT，`vendor/iconoir/LICENSE`），线宽 1.5、圆角端点。网站在 `js/my.js` 的 `menuIcon` 与 `js/core.js` 的 `ICON_PIN`，小程序在 `miniprogram/images/menu/*.svg`（`pin.svg` 新增）。iconoir 没有票根图标，典藏票根册沿用自绘的票根，线宽同样 1.5。底栏四个图标是带动效的分层图标，不在这次范围。
+- 小程序这些改动是页面样式与图片，需要在微信开发者工具上传新版本。
 
 ## 换域名（sparrowcinema.org，2026-11-24 起）
 
@@ -97,7 +106,9 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片页「我的观影」：点「看过」盖章，五星十分制打分（每颗星 2 分，可半颗；再点同一分数清除）。默认观影日期取已放映的个人排片场次，其次本片最近一场已放映场次，否则今天；可改日期。
 - 「我的」页顶部是可翻页的观影护照：封面 → 资料页 → 印章页（每页 4 枚）。每部影片一枚印章，形状（圆章 / 方章 / 八角章 / 票根章）、倾角、墨色按影片 id 固定，网站与小程序一致。
 - 「生成我的影院观影结算」按年份、专题筛选，生成长图（统计、本期最爱、按专题、印章墙、观影清单）。
+- **观影总账与影展总结分工（2026-12-13）**：上面这张长图现在叫「我的观影总账」（My Film Ledger，原「我的影展观影结算」「生成我的影院观影结算」），定位是跨影展、院线与艺术影院的年度 / 跨专题总账，「我的」菜单用 iconoir `book-stack` 图标（网站 `menuIcon('ledger')`，小程序 `images/menu/ledger.svg`）。单届影展的总结是「影展总结」（`js/festival-studio.js` / `packages/festival`），入口在影展专题页「做一份影展总结」和「我的影展档案」（仍用 `recap` 图标）。新写面向用户的文字时，年度汇总叫「总账」，一届影展叫「总结」，不要混用。代码里的 `recap` 变量名、`shared/recap.js` 文件名不变。
 - 护照页印章（2026-11-18 起两端一致）：画面是 `shared/recap.js` 的 `stampSVG`（油墨纹理滤镜、片名排版、评分星、×N 角标），姿态是 `stampPose`；网站直接插入 SVG，小程序用 `inline` 模式转成 data URI 图片（`utils/svguri.js`），只为当前页及前后页按需生成（`pages/my` 的 `ensureSvg`），图片显示失败时退回文字印章。小程序的 SVG 不带滤镜（`ink:false`，手机按低分辨率处理 SVG 滤镜会让字发虚），油墨纹理改用 `my.wxss` 里 `.st-img` 的遮罩图（由网站滤镜的斑驳层渲染而来，最淡处保留 62% 墨色），×N 角标用 `.st-x` 单独显示。版式同网站：3 列 × 5 行，印章宽为页宽 21%。`shared/*.js` 被 service worker 缓存优先，改了网站依赖的新函数时要同时改 `index.html` 里该脚本的 `?v=` 并升级 `sw.js` 缓存名。
+- **按专题归类看实际观影所在的专题（2026-12-15）**：海报墙的「专题」筛选、观影总账的专题筛选和「专题分布」都用 `shared/recap.js` 的 `watchedIn`：绑了场次按那一场的专题；没绑场次时，这部片当天只有一个专题有场次就算那个专题；当天没有场次时，会期包含观影日期的专题只有一个才算它；都对不上或同时对上几个（金鸡、金马、风格万相、院线会期常重叠）就不算进任何专题，只在「全部专题」里出现，总账的专题分布里归「其他」。只看所选时段（海报墙的年 / 季 / 月，总账的年份 / 月份）内的那几次观影。不要再用 `inProgramme`（片单归属）给观影记录归类，否则在别的影展看的片会混进来。护照印章顶上的专题名仍用 `watchProgrammes`（对不上时归主专题）。网站 `js/passport.js` 的 `watchedProgs`，小程序 `utils/watched.js` 的 `watchedIn`；测试 `tools/check-recap.js`、`tools/check-poster-filters.js`。
 - 结算长图与画布印章的代码在 `shared/recap.js`，网站直接加载；小程序用的 `miniprogram/utils/recap.js` 由 `node tools/build-fallback.js` 复制生成，不要直接改小程序那份。
 - 记录保存：网站存在浏览器 localStorage `sparrow-watched-v1`（护照持有人名 `sparrow-holder`）；小程序存在本机 `sk-watched-v1` 并通过 `plan` 云函数（action `setWatched` / `get`）按微信用户同步，`plan` 云函数改动后需重新部署。
 
@@ -111,6 +122,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 本机附加存储：网站 `sparrow-sync`（同步码）、`sparrow-profile-meta`（各项修改时间）、`sparrow-holder-photo`；小程序 `sk-sync`、`sk-profile-meta`。
 - 小程序默认用微信登录自动同步：启动时 `utils/sync.js` 的 `init` 调 `psync` 云函数的 `wx` 动作，按 openid 取得或创建绑定的同步码（集合 `psync_bind`），用户不用操作；用户点过「停止同步」后不再自动开启。
 - 扫码连接（2026-11-16）：网站同步卡片的「用小程序扫码连接」显示同步码二维码（内容 `SPARROW-SYNC:<同步码>`，没有同步码时先生成一串）；小程序「扫码连接网站」（`pages/my` 的 `syScan`，`wx.scanCode`）扫到后确认，再走原有的 `join`：改用网站的同步码、把本微信绑定到这串码、合并两边记录。网站显示二维码期间每 5 秒同步一次（最多 3 分钟），拉到合并结果后自动收起。云函数没有改动。
+- **影展总结（2026-12-13）**：个人档案多了 `fj` 字段 `{届次id:{j:总结,t}|{del:1,t}}`（`shared/psync.js` 的 `cleanFJ` / `mergeFJ`，逐届取较新者），完整备份的导出、恢复和清空云端都带上。总结只有文字和选择（选片、排名、城市、寄语、影展之最、页面顺序与隐藏、放映类型、风格），照片只在本机。页面类型、放映类型等枚举在同步里只查格式，具体取值由客户端按当前版本过滤，以后加新的页面类型不会在同步或备份里被丢掉。网站存在 `sparrow-festival-journals-v1`（`js/sync.js` 的 `fjSnap` / `fjApply`），小程序每届一个键 `sparrow-festival-v1:<id>`（主包 `utils/festival-journal.js`，影展分包 `model.js` 也用它）；保存时记修改时间 `t`，清空本届留删除标记。应用云端档案时合并而不是覆盖，旧版云函数不认识 `fj` 也不会清掉本机总结。**`psync` 与 `plan` 云函数需要重新部署**（带上新的 `psync.js`）才会在小程序与网站之间同步。小程序原有的每届「微信云备份」（`plan` 云函数的 `journal.js`）保留，它以前写死的页面列表漏了 `footprint`（影展足迹），备份后足迹页的隐藏与顺序会丢，现在同样只查格式。测试 `tools/check-festival-journal-sync.js`（随 check-companion 运行）。
 
 ## 影院地图、转场时间、时区与智能排片（网站与小程序同步）
 
@@ -180,6 +192,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 ## 小程序包体积（主包上限 2MB）
 
+- **体积检查（2026-12-13）**：`node tools/check-mp-size.js`（随 check-companion 运行）统计主包（`miniprogram` 下除 `packages/` 以外的全部文件），超过 1900KB 提示、超过 1950KB 报错并列出最大的文件。2026-12-13 主包已涨到 1955KB，主要是离线英文层 `data/en.js` 的界面词典 `ui` 随网站长到 2300 多条；现在 `build-fallback.js` 最后只保留在小程序代码、`data.js` 或 `data/config.json` 里出现过的词条（约 1400 条），en.js 245KB → 157KB，主包降到约 1873KB。联网后 getData 会带回完整词典，所以只影响「第一次打开、没网、英文模式」。
 - 微信小程序主包（含 data、images）不能超过 2MB，上传前用 `find miniprogram -type f -printf '%s\n' | awk '{s+=$1}END{print s/1024" KB"}'` 自查，建议 ≤ 1900KB。
 - `node tools/build-fallback.js` 生成的离线兜底数据是精简版（去掉简介、荣誉、内容提示、收录短片等长文字段；英文层同理），完整内容联网后由 getData / 网站数据补全。需要新增离线必备字段时，注意别让包体积再次超限。
 - 包内海报宽 300px、专题封面不超过 930px 宽、小程序码为灰度 JPEG；新增图片请按此压缩。
@@ -224,6 +237,33 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 内容提醒针对具体情节，不把性取向、身份或残障本身作为风险。光敏与音量提示无法从剧情推断。
 - 美国 MPA 分级只使用已核实的 `mpa: {rating, edition, checked}`，证据记录在内部文档。不同剪辑版不能套用旧版分级；未知时不显示破折号占位。
 - 提交前运行 `node tools/build-fallback.js`、`node tools/check-content.js`、`node tools/check-library.js`、`node tools/check-companion.js`、`node tools/check-config.js`（改小程序云端配置 data/config.json 后）`；部署也会执行后三项，避免后续片目漏掉提醒。
+
+## 口味标签与「你可能还会喜欢」（2026-12-10，网站与小程序同步；每部影片必填）
+
+- 影片字段 `moods`（必填）：只用 10 个词，顺序固定为 `烧脑` `轻松` `沉重` `催泪` `浪漫` `黑色幽默` `紧张刺激` `节奏明快` `慢节奏` `适合带孩子`（词表在 `shared/moods.js` 的 `TAGS`，英文写在 `data/i18n/en.json` 的 `exact`）。其中 `轻松`/`沉重`、`慢节奏`/`节奏明快` 是成对的两面，同一部片不要同时标。每部片 2–3 个，只标简介和内容提示看得出来的明显特征。所有专题（含已结束的影展和院线专题）的每部影片都要有；新增影片导入时一并写上，不写的话 `node tools/check-moods.js` 会报错并列出缺标签的片。只有活动、拼场放映（`screeningParts`）、短片合辑（`parts`）和盲盒（`blind-box-*`）可以不写；盲盒和拼场放映不能写。同一部片出现在几个专题文件里时标签必须一致。
+- 标签根据影片简介整理，界面上一律写明「根据影片简介整理，仅供参考」，不提 AI，与内容提示「不是官方分级」的说法一致；「怎么匹配的」用大白话说排序方法，不写具体分值。`适合带孩子` 只标内容温和的动画、儿童片和合家欢；内容提示里有暴力、血腥、性、死亡、战争等字样的影片不能标，`node tools/check-moods.js`（由 `check-companion.js` 调用）会拦下。
+- 专题页口味开关：专题未结束，且片单里至少 6 部已打标签、用到至少 2 个词时才显示，放在单元选择下方。多选取交集；开关上的数字是再选上它后剩几部，0 部的开关变灰不可点；片单里没有人用到的词不显示。网站 `js/programmes.js` `moodChipsHTML`，小程序 `pages/programme` `toggleMood`。
+- 影片页「你可能还会喜欢」（2026-12-11 由原「片单里相似的片」和「看完再看」合并成一块）：先列口味相同的片，规则不变：只在本片所在、未结束的专题里找，候选至少有一个相同口味，且在该专题还有未放映场次或场次待公布；每个相同口味 3 分，相同类型每个 1.5 分（最多算 2 个），同一单元加 1 分，同分时有待映场次的在前，最多 4 部。再用 `shared/recommend.js` `forFilm`（原「看完再看」的规则：同导演、同单元 / 同专题、趣味评分相近、类型、地区、年代，偏向没看过、还有场次、不和个人排片冲突的片）补上没列过的片，一共最多 6 部；一部口味相同的都没有时补满 4 部。每行写明理由（「同为 烧脑」或「同导演 · 同单元」）。说明写在「怎么匹配的」（网站）/ 列表下方（小程序），用大白话，不写分值。网站 `js/film-detail.js` `likeHTML`，小程序 `pages/film` `buildRecs`。
+- 2026-12-10 首批覆盖 6 个在映专题；同日改为全部影片必填，并加入 `沉重` `浪漫` `黑色幽默` `节奏明快` 四个词，已有的 705 部影片全部补齐。2026-12-11 起每部片至少 2 个标签，原来只有 1 个的 360 部都补到 2 个，说明文字去掉了「AI」。开关只在未结束的专题显示，已结束专题的标签供以后的片单与推荐使用。
+
+## 人物编号与导演页（2026-12-11）
+- 为以后的导演个人页（影片页点导演名跳到这位导演在库里的全部作品）准备：`data/people.json` 给每位导演一个固定编号，一人一行，字段只有 `id`、`cn`（标准中文名）、`o`（外文名）、`alt`（其他译法，中外文都放这里）。影片资料里的 `dir` / `dirO` 原样保留，不改、不加字段；编号由 `shared/people.js` 按名字对上。
+- 比对规则（`shared/people.js`）：多位导演用「 / 」「、」「，」「&」分开（「和」不是分隔符：袁和平、西川美和），中外文人数相同时按位置配对，对不上时只按中文名找；括号里的说明不算名字。中文名去掉间隔号、空格后比；外文名不分大小写、重音和姓名顺序（`Quentin DUPIEUX` = `Quentin Dupieux`）；没有 `dirO` 时用英文层 `en.json` 的 `dir`。中文名和外文名分别对到两个人时，取两个名字都有的那一位。
+- 编号：外文名转成小写连字符（`ruben-ostlund`），没有外文名时用中文名算一个短码（`p-xxxxxxx`），重名加 `-2`。**编号一经发布不再改**，改标准名或补译名都不换编号；影片下架后人物也保留。
+- 新导入影片后运行 `node tools/assign-people.js`（`--dry` 只看不写）：只新增人物和其他译法，已有人物的编号、标准名不动。它会列出「需要核对」的情况而不自动归并：外文名相同但两边中文名都像中日韩人名（拼音相同的两位华语导演），或中文名相同但外文名没有一个词相同。确认是同一人时，把多出来那条的写法加进原人物的 `alt`，删掉多出来的那条。
+- `node tools/check-people.js`（由 `check-companion.js` 调用）：编号唯一、格式正确，两个人物不能中外文名都相同，片单里每位导演都能对上编号，已知的几位不同译名（基亚罗斯塔米有无间隔号、瓦尔达 / 安妮华达、杜皮约 / 杜皮尔、萨金塞夫 / 兹维亚金采夫、许鞍华两种英文名）对到同一人。PR 检查里找不到编号会报错；发布工作流设了 `PEOPLE_WARN_ONLY=1` 只提示，不拦发布。
+- 2026-12-11 首次生成：751 位导演，853 处导演署名全部对上；5 位有不同写法已归并；38 位没有外文名，用短码。演员表暂不编号（只有前 3–6 位主演，绝大多数只出现一次）。
+- 第二步网站导演页（2026-12-11）：`#person-<编号>`，页面代码在 `js/people.js`。影片页「导演介绍」卡片和「影片信息」的导演、联合导演名字对上编号后是链接（浅下划线，样子不变）；人物资料 `data/people.json` 第一次打开影片页时才加载，到了再把名字换成链接。导演页列出片库里这位导演（含联合导演）的全部影片，按年份新到旧，海报格子同「我的影院观影海报墙」，标出看过的和还有场次的；导演介绍优先取独立编审资料；其余从全部影片和短片中选择最充分的独立介绍，合作背景另行标注。英文版影片的 `dir` 换成英文，中文原名留在 `dirZh`（`js/i18n.js`），对编号仍按中文名。「你可能还会喜欢」的同导演在网站上同时按名字和编号比（`shared/recommend.js` 的 `ctx.directorIds`；第三步起小程序也传）。片目搜导演名本来就能搜到这位导演的片，没有另加入口。
+- 第三步小程序导演页（2026-12-12）：新页面 `pages/person/person?id=<编号>`（主包），影片页「导演介绍」卡片和「影片信息」的导演、联合导演名字对上编号后可点，样子同网站（浅下划线）。人物表跟着数据走：`tools/build-scale.js` 把 `data/people.json` 作为 meta 里的 `['people', 表]` 一行打进 v3 数据页，`catalog-scale.js` 读到 `data.people`，本机缓存 `datacache.js` 一并保存；云函数原样转发 meta 行，不用重新部署。`miniprogram/utils/people.js` 是 `shared/people.js` 的副本（`check-people.js` 核对两份一致），比对逻辑在 `miniprogram/utils/directors.js`，与网站 `js/people.js` 相同。英文模式下 `utils/i18n.js` 把中文原名留在 `dirZh` / `dirOZh` / `coDirectorZh`，对编号仍按中文名。导演页内容同网站：片库里这位导演的影片按年份新到旧，海报格子同海报墙，标出看过的和下一场，底部导演介绍（优先独立编审、最佳个人资料索引及短片介绍；兼容旧版本的影片详情回退）；编号不存在时显示「找不到这位导演」。可以转发。旧缓存里没有人物表时会重新读一次数据，读不到人物表时名字只是普通文字。
+- 导演照片统计（2026-12-12，只读）：`tools/audit-director-photos.js` 数一数导演里有多少位在维基数据 / 维基共享资源上有照片，先按影片的 IMDb 编号在维基数据对上导演（可信），没对上的再按名字找（只认职业是电影人、同名只有一位的，用前要人工核对），并列出照片授权。只在 GitHub Actions 里跑（`.github/workflows/director-photos.yml`，手动或改脚本时运行），不下载照片、不改数据。要不要给导演页加头像，看这份统计再定。
+- 导演头像（2026-12-12）：导演页标题左边的圆形头像，网站（`js/people.js`）和小程序（`pages/person`）一样；没有照片时显示名字第一个字（`shared/people.js` 的 `initial`），有照片时名字下方一行小字署名「照片：作者 · 授权 · 维基共享资源」或其他公开来源 `site`（`photoCredit`，网站上点它打开来源页）。照片存在 `people/<编号>.jpg`，署名在 `data/people-photos.json`；网站和人物表一起读这个文件，小程序由 `tools/build-scale.js` 并进人物表的 `ph`。维基共享资源照片继续严格核对公开授权（公有领域、CC0、CC BY、CC BY-SA），其他公开来源（如 MUBI 等）须注明 `site` 与 `src`，统一成最宽 320 像素的渐进式 JPEG。认错人或照片不合适时，把编号加进 `data/people-photos.json` 的 `hide`。`check-people.js` 核对每张照片都有来源与署名。
+- 导演独立履历库（`data/people-bios.json`，2026-12-12）：按导演编号存放深度个人介绍与履历（`{life, zh, en}`），网站导演页按需加载、小程序经 `tools/build-scale.js` 与 `cloudfunctions/getData/scale.js` 逐条写入 v3 `meta`（`['personBio', id, val]`，不撑爆单页上限）。导演页优先显示 `people-bios.json`，未收录时回退到该导演单独执导或联合执导影片的 `bio`（自动跳过短片合辑通用说明），解决联合导演与短片导演无介绍、单片简介过短的问题。`check-people.js` 核对编号合法、不含「处女作」且随 scale meta 下发。
+- 自动更新（2026-12-12）：`.github/workflows/director-auto.yml`「Director pages auto update」在片库改动（`data/catalog.json`、`data/programmes/`、`data/i18n/en.json`、`data/people.json`、`data/people-photos.json`）合并进 main 后自动跑，每周一凌晨 3 点（北京时间）再补跑一次，也可手动运行。它先跑 `assign-people.js` 给新导演编号，再跑 `fetch-director-photos.js` 给还没有头像的导演取照片（不重取已有的），每一步都跑 `check-people.js`；取照片出错或检查不通过时丢掉照片改动，只留编号。有改动就由 github-actions[bot] 直接提交到 main，并触发「Publish website」重新发布；运行摘要列出新增编号、「需要核对」和跳过的照片。PR 里加片仍要自己跑 `assign-people.js`（PR 检查照旧要求每位导演有编号），自动流程是漏掉时的补救。要全部重取照片时手动运行「Fetch director photos」并勾选全部重取。
+- 头像裁切（2026-12-12）：维基共享资源的人像多是竖幅，圆形头像按中间裁会把头顶裁掉。`tools/crop-director-photos.py` 用 OpenCV 的人脸检测模型 YuNet（`tools/models/`，MIT 许可）找到最大的一张脸，把 `people/<编号>.jpg` 裁成正方形，脸的中心在从上往下约 42% 处，脸太小时适当放大（边长不小于 200 像素）；找不到脸时偏上裁。`data/people-photos.json` 里写上 `sq`（1 按脸，2 没找到脸）和新的宽高，`check-people.js` 核对每张头像都是正方形。两个取照片的工作流取完照片会紧接着裁；本地运行要先 `python3 -m pip install opencv-python-headless`。裁得不好的照片可以加进 `hide`。
+- 编剧、主演、出镜的名字（2026-12-12）：影片信息里这几栏的名字是人物表里已有的人（目前都是导演）时也链到导演页，其余照常是文字；按名字对编号用 `shared/people.js` 的 `creditIds`（括号说明不算名字，一格写了几个人的不拆；英文版按 `writersZh` / `castZh` 里的中文写法对）。网站在 `js/people.js` 的 `creditNamesHTML`，小程序在 `utils/directors.js` 的 `creditLinks`。导演页在执导作品下面另列这个人做编剧、主演或出镜的影片（不含已列的执导作品），年份后注明担任什么。`check-people.js` 核对几个已知例子。
+- 2026-12-12 导演独立履历：`data/people-bios.json` 以固定人物编号记录中英文独立编审资料（来源放 sources，不展示给用户），无需重复修改同导演的多部影片。部署时 `tools/build-people-profiles.js` 扫描全部影片及合辑短片，优先独立编审，其他取内容最充分的个人介绍；合拍资料明确标为合作创作背景，未核实履历留待补充。短片导演页同时列出片库收录的短片；`tools/build-scale.js` 生成网站按需加载的 `data/people-profiles.json`，小程序将同一索引随人物表下发。生成文件不需手工维护。
+- 扩充头像：`tools/fetch-director-photos.js` 补扫合辑内短片的 IMDb；同名候选必须经影片 IMDb 或片名、年份、导演署名复核才可自动使用。人工核过人物的共享资源照片可登记在 `data/people-photo-reviewed.json`，运行时仍确认授权、文件格式、尺寸、署名；hide 列表优先，无合法来源的保持姓名首字，不用生成的脸或其他人的照片。手动 Fetch director photos 工作流的 extended 参数开启严格片名、年份交叉核验；自动更新使用 IMDb 和已经人工核对的文件，避免每次片库更新都对数百人重新搜索。
+- 后续：演员页等演员表资料补全后再做。
 
 ## 影展影片介绍完整性（2026-12-08）
 
@@ -293,6 +333,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 影片页「放映场次」（筛选后）多于 4 场时只显示时间最近的 3 场，下面一条虚线票边的「展开其余 N 场 · 12/5–12/7」按钮，点开后变成「收起 · 只看最近 3 场」。不足 5 场时不折叠，避免只藏一两场。适用所有影片，院线新片最常见。
 - 网站 `js/film-detail.js` 的 `SH_FOLD` / `SH_SHOW` / `showFoldHTML`（按钮 `aria-expanded` + `aria-controls="fd-showmore"`，折叠部分用 `hidden`；展开状态记在 `FSF.open`，换一部影片清零；收起时按钮若已滚出屏幕就滚回来），样式 `.fd-shfold`（`app.css`）。小程序 `pages/film` 的 `shMore` / `shToggle`（`.sh-fold`）。测试 `tools/check-show-fold.js`（随 check-companion 运行）。小程序页面代码改动需在微信开发者工具上传新版本并提交审核。
 
+## 影展总结画布引擎（2026-12-13 起两端共用）
+
+- 影展总结的 3:4 组图、1:1、9:16 与连续长图全部画在 `shared/festival-print.js`（只依赖 2d 画布接口）。网站由 `index.html` 加载（全局 `SparrowFestivalPrint`），`js/festival-print.js` 只在它上面加网站专用的导出（组图 ZIP、单张 JPEG），对外仍叫 `FestivalPrint`。小程序的 `packages/festival/print.js` 由 `node tools/build-fallback.js` 复制生成，**不要直接改**。
+- 以前两份各 1100 多行手工同步，已经出现过一端改了另一端漏改。`tools/check-festival-studio.js` 会检查小程序那份是不是最新副本、网站 `FestivalPrint` 是否齐全，以及 `js/festival-print.js` 有没有又塞进绘图代码。
+- 改了 `shared/festival-print.js`：把 `index.html` 和 `sw.js` 里它的 `?v=` 一起加 1，运行 `build-fallback.js`，小程序要上传新版本。
+
 ## 影片 / 专题分享海报
 
 - 影片页（网页「分享海报」、小程序「生成分享海报」）和专题页（「分享海报」）生成一张分享图：影片＝海报 + 片名、版本、英文名、导演/年份/地区/片长、所属专题 + 最近 3 场；专题＝头图 + 名称、档期城市、统计（全为 0 时不显示）、简介（最多 5 行）+ 即将放映的 5 张海报。页脚深色通栏放二维码。
@@ -320,6 +366,13 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 
 - 从分享卡片或海报小程序码直接打开影片页 / 专题页时（页面栈只有一页，微信左上角显示「主页」按钮），顶部弹出深色轻提示「更多影片与排片 · 点左上角「主页」查看」，箭头指向主页按钮。点提示直接回首页，点 × 关闭后不再出现；8 秒自动消失，每次启动最多一次，累计最多 3 次（本机 `sk-hometip`）。代码 `miniprogram/utils/hometip.js`，样式在 `app.wxss` 的 `.home-tip`。
 
+## 「添加到我的小程序」提示（小程序，2026-12-11）
+
+- 排片首页右上角的深色轻提示（和「主页」提示同款），箭头用 px 对准微信胶囊左半边的「···」（`wx.getMenuButtonBoundingClientRect`），文案「添加到「我的小程序」 / 点右上角「···」添加，下次在微信首页下拉就能打开」。代码 `miniprogram/utils/addtip.js`，样式在 `app.wxss` 的 `.add-tip`，测试 `tools/check-addtip-mp.js`（随 check-companion 运行）。
+- 规则：第一次启动不提示（第 2 次启动起），进入首页约 1.5 秒后出现、10 秒自动消失；每次启动最多一次，累计最多 3 次，两次至少隔 3 天；点气泡只收起这一次，点 × 以后不再出现；电脑版微信、本次启动已弹过「主页」提示时不出现。
+- 已添加的不提示：基础库 2.29.1 起用 `wx.checkIsAddedToMyMiniProgram`；`app.js` 的 `onShow` 遇到场景 1103 / 1104（我的小程序列表、下拉栏）、1257（电脑版我的小程序）、1023（安卓桌面图标）也记为已添加。本机记录 `sk-addtip`。
+- 中文文案可在 `data/config.json` 的 `tips.addmine` 改（两行：标题、说明），不用重新上传；英文文案写在 addtip.js。
+
 ## 生成我的电影趣味图谱（长图）
 
 - 「我的电影趣味图谱」页（「我的」菜单与影片页趣味弹层底部的青色胶囊入口；网页 `#taste-map` 的 `makeTasteReport`，小程序 `pages/taste-map` 的 `makeReport`）有「生成我的趣味图谱」按钮：至少 3 部影片两项趣味都打过分才可用。长图标题「{持有人}的电影趣味图谱」，依次为：专属称号 + 趣味代码胶囊 + 金句 + 标签、趣味四维度条形图、人格解读（隐藏技能 / 观影雷区 / 灵魂搭子 / 下一步）、四象限图、四项统计、数据解读、代表作、虚线提醒框（图谱会随每年观影变化，含生成日期与影片数）、页脚「扫码生成你的电影趣味图谱」（`shared/recap.js` 的 `footer` 支持 `footHead` / `footLine` 覆盖文案）。
@@ -327,6 +380,7 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - 年份与版图（2026-11-10）：生成按钮左侧有「观影年份」单选（全部年份 / 各年份，按观影日期；网页 scope `tyear` / `tasteYear`，小程序 `picker` / `setYear`）。选了年份时标题为「{持有人}的2026电影趣味图谱」，若上一年也有 ≥3 部，人格解读首行显示「变化轨迹」（上一年代码 → 今年代码）。统计下方新增片单版图：最常看的导演（≥2 部）、年代跨度、国家和地区数，并写入数据解读；导演 / 年代 / 国家直接读影片资料，片库扩大后自动丰富，不需要每年更新词库。四维度计算中每部影片权重相同，四象限同一位置的多部影片各自计入（圆点大小只是显示）。
 - 算法 v2（2026-11-10）：① 权重——每部影片 1 份，重看过的每多看一次 +0.5、最多 2 份（`validRows` 的 `w`），均值、起伏、相关都按权重算；四象限圆圈面积按「该位置权重 ÷ 最大一组」等比缩放，图上金色十字是加权重心。② 倾向强度按样本量收缩（`conf = W/(W+4)`），几部电影不会给出 99% 的结论；页眉显示画像清晰度（预告片 / 标清 / 高清 / 2K / 4K / IMAX，对应 <10 / 10 / 30 / 100 / 300 / 1000 部）。③ 评价方式 F/J 改为看星级（折半）与有趣度的差距，先扣掉整体偏严或偏松的习惯。④ 称号用稳定种子（最早看的三部），多打一部同档评分不会换形容词；偏好新增国家与「某导演派」，随片库自动增长。⑤ 内容：每型两句金句、家族色彩（松石绿 / 琥珀橙 / 深海蓝 / 酒红）、近邻人格（最弱一维 <56% 时提示差几个点会变成哪一型）、按数据生成的第三个标签（重看党 / 阅片过百 / 某导演常客 / 环球观众 / 穿越年代 / 某类型胃）、「最常给出的评价」。
 - 专题图谱（2026-11-10）：生成按钮上方是与片目、海报墙同款的两栏筛选条「专题 | 年份」（下方小字说明二选一，再下面是整行「生成我的趣味图谱」按钮）；「专题」单选，只列出有趣味评分的专题；与年份二选一（选一个会清掉另一个；网页 `tasteProg` / scope `tprog` / `tasteScope()`，小程序 `setProg` / `scope()`）。`analyze` 收到 `programme`（专题名）+ `inProg`（判断影片归属，用 `shared/library.js` 的 `inProgramme`，含跨专题场次）时只算该专题，标题为「{持有人}的2026金鸡影展趣味图谱」，人格解读首行「平时的你」对比全部影片的人格，提醒框换成专题版。专题内同样至少 3 部。
+- 小程序界面不出现 AI 相关字样（2026-12-11）：趣味图谱页的评语卡叫「我的影展人格解读」，没选专题时提示可在上方「专题」里选一个影展专题；分享图由 `shared/taste-portrait.js` 的 `drawCard(c, p, {plain: true})` 画，标题写「影展人格解读」，注脚写「基于个人观影记录生成」，不写模型名。票根详情页的「AI 识票」叫「增强识票」。网站界面暂时保留原来的叫法；使用指南（`data/guide.json`）两边共用，按小程序的叫法写。新加给用户看的文字（按钮、提示、说明、报错）也照此处理。
 
 ## 购票码按专题自动隐藏（2026-11-18）
 
@@ -694,7 +748,11 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **小程序第四批（2026-12-07）**：分段切换统一成玻璃胶囊 + 一块连续滑动的玻璃透镜（和底栏一样，不再逐项换背景）：WXML 容器加 `glass-seg` 类和 `style="--n:项数;--k:选中序号"`，第一个子元素是 `<view class="seg-lens" />`（`--k` 为 -1 时加 `off`）；容器是等宽网格（`grid-auto-columns:1fr`），透镜按 `--k` 平移。用在排片「时间轴 / 清单」`.view-switch` 与密度 `.dens`、中 / EN `.lang`、护照 `.fp-tabs`、外观 `.th-seg`、影院排序 `.vn-sort`、趣味四象限 `.taste-switch`（透镜加 `teal`）、海报墙 `.pw-view-seg`、影片页「我的评价」档位 `.mr-tier-seg`（透镜加 `tier t1/t2/t3`，保留档位本色，序号是 `mine.wantK`）。结算年份 `.rc-seg` 可横向滚动、不等宽，保留逐项透镜。影片页头图标签 `.unit` / `.tg` 加模糊与高光；海报墙放映环 `.pr-btn` / `.pr-zoom`、票根详情 `.te-style`、护照翻页 `.fp-nav .nb` 用浅玻璃。页面 wxss 里的实底选中样式（如 `schedule.wxss` 的 `.view-switch>view.on`）和 app.wxss 同权重时页面后加载会赢，所以 app.wxss 要多写一层选择器；新加玻璃前先比一下权重。「主页」提示的箭头不单独模糊，用 clip-path 只留上半个三角。
 - **底栏点亮哪一个由页面决定（2026-12-07 修复）**：四个标签页各有一个底栏实例。每个标签页 `onShow` 第一行调 `utils/tabbar.js` 的 `TB.select(this, 序号)`（0 排片、1 专题、2 片目、3 我的），无动画地点亮自己的标签；只有在本页底栏上点别的标签（`go`）时透镜才滑动。**底栏不要再按 `getCurrentPages()` 猜路由，也不要做跨页滑动**：切页瞬间拿到的常常还是上一页，曾导致点了「专题」却亮在「片目」、透镜抖动乱跳或消失（#839 的 `globalData.tabSel` 跨页滑动已去掉）。新增标签页时同样在 `onShow` 里调 `TB.select`。底栏另记 `own`（本页标签）与 `selected`（透镜位置）：再点 `own` 才回到顶部；`switchTab` 还没回调时（`_going`）再点不算回到顶部；切页失败在 `fail` 里把透镜放回 `own`。
 - **快速切换不卡、不闪另一种语言（2026-12-07）**：① 底栏文字在 `attached` 里 `setData`，透镜由 `TB.select` 每次 `setData`。**不要在 `created` 里直接改 `this.data`**：渲染层收不到，#846 这样做后真机底栏只剩一条空胶囊（#847 改回，`check-tabbar-mp` 现在按渲染层实际收到的数据断言）；② 标签页 `build()` 开头 `TB.mark(this)`，`onShow` 里只在 `TB.stale(this)` 时重建（没建过、超过 60 秒，或云端同步 `utils/sync.js` 的 `apply` 调了 `TB.touch()`）：排片、看过、想看、档案、数据变化都有 `onChange` 订阅即时重建，切回来不用整页再算（以前每次切标签都整页重建，首次进入还建两遍，「我的」每次还遍历全部场次、写两次本机存储），**给标签页加新的数据来源时，记得订阅它的变化或在改动后 `TB.touch()`**；③ 导航栏标题只在 `onLoad` 设一次，page json 的标题与之一致（「我的」是「我的观影护照」）；④ 中 / EN 胶囊的透镜等 `onLoad` 写进 `i` 后才出现（`wx:if="{{i}}"`），英文版不再先亮「中」再滑到 EN。测试在 `tools/check-tabbar-mp.js`。
+- **暗色下底栏不闪白（2026-12-14）**：新标签页的底栏第一帧拿不到 `setData` 的数据，以前先按默认浅色玻璃画一帧、再由 `cfg.bind` 换成暗色，暗色下每个标签第一次打开时底栏闪一下白。现在 `attached` 的第一次 `setData` 就带上 `cfg.view()` 的外观（`dk`、`ps`）和对应颜色的图标；`ps` 还是空的那一帧整条底栏 `visibility: hidden`（`.tb.pre`），不画浅色。改底栏时别把外观拆回后面的 `setData`（`check-tabbar-mp` 会拦）。
+- **整页暗色不闪白（2026-12-14）**：原生窗口底色、导航栏、下拉露出的底色按 `theme.json` 跟手机系统走，小程序里「外观」选了暗色而手机是浅色时，以前新页面第一帧按浅色画（暗色变量要等 onLoad 的 setData），原生底色要等 onShow 调接口才换，打开页面和第一次切到某个标签时整页闪一下白。现在 `app.js` 的 Page 包装在注册时调 `utils/cfg.js` 的 `reg`，把暗色变量 `ps` 和底色 `pmBg` / `pmBgt` 并进页面初始数据（换外观时 `refresh` 一并更新），每个页面的 `page-meta` 写 `background-color` / `background-color-top` / `background-color-bottom` / `root-background-color="{{pmBg}}"` 与 `background-text-style="{{pmBgt}}"`，原生栏在 onLoad 就重设。**新增页面时照抄这一行 page-meta，页面自己的 data 里不要写 `ps: ''`**（会盖掉第一帧的暗色）。页面切换动画开始、页面还没画出来的那一瞬间，微信仍按系统外观显示原生底色，这一点小程序改不了。测试 `tools/check-page-theme-mp.js`（随 check-companion 运行）。
 - **收尾（2026-12-07）**：「我的 › 护照 › 成长」的子标签 `.gt`（等级 / 足迹 / 纪念章）也换成 `glass-seg`。必看 / 可看 / 随缘透镜改用 `--tier1/2/3`（浅色 `#8e2a22` / `#7d5a12` / `#2c6f6a`，暗色在 `cfg.js` 的 `DARK`），高光只留上缘，白字对比度都 ≥ 5.4:1（WCAG AA，`check-tabbar-mp` 会算）。**玻璃范围到此为止，不再扩大**。
+- **专题页「按口味选片」（2026-12-11，用户要求，玻璃范围的唯一一次扩大）**：小程序 `pages/programme/programme.wxss` 的 `.mood-chips .chip` 改成玻璃胶囊：未选用 `--glass` 底 + `--glass-rim` 描边 + `--glass-hi` 上缘高光 + 柔和投影，选中用 `--tier1` 酒红底 + 上缘高光（白字对比度浅色 8.1:1、暗色 6.1:1），按下缩到 0.96。不加 `backdrop-filter`：按钮下面只有平的页面底色，模糊看不出区别，横向滚动里十个按钮各自模糊会让安卓滑动变卡。全局 `.chip`、网站 `.fchip` 不变。
+- **专题、片目、我的的吸顶玻璃标题栏（2026-12-14，用户要求的第二次扩大）**：这三页 `navigationStyle: "custom"`，标题栏是自绘组件 `miniprogram/components/glass-nav/`（`<glass-nav title="{{L.t(i,'专题')}}" on="{{gnOn}}" />`，放在 `.brandbar` 前面）。页面顶部时透明、和页面同色；`onPageScroll` 里 `utils/glassnav.js` 的 `GN.scroll(this, e)` 在滚过 8px 时把 `gnOn` 设为真（只在变化时 setData），玻璃层用透明度淡入：`--glass-thick` 底 + 14px 模糊，底边多出 16px 并用 `mask-image` 渐隐，没有分隔线和投影；浅色 / 暗色跟着「外观」（暗色值在 `cfg.js` 的 `DARK`）。高度＝状态栏 + 与胶囊上下对齐的标题栏（`GN.geo()` / `GN.height()`），标题左右留出胶囊宽度；组件下面有同高的占位，内容不会被盖住。层级 40，低于片目筛选（1000）和「我的」结算弹层（50）。按选择器滚动的 `pageScrollTo` 要把 `offsetTop` 减去 `GN.height()`（「我的」跳到护照印章那一处已改）。状态栏文字颜色仍由 `cfg.chrome()` 的 `setNavigationBarColor` 设置。测试 `tools/check-glass-nav-mp.js`（随 check-companion 运行）。其他页面仍用原生标题栏；以后要给别的页面加，照这三页接上组件和 `GN.scroll`。
 - **回弹反馈（2026-12-07）**：按下底栏标签时图标缩到 0.88（`hover-class`，不拦点击），松手按回弹曲线弹回；每次页面显示（`TB.select`），透镜在本页标签原地淡入、从 0.9 回弹到 1（约 320ms）。透镜分两层：外层 `.tb-lens` 只管 `translateX` 位置，里层 `.tb-lg` 画玻璃并做缩放动画；`pop` 在 1 / 2 之间轮换（两个同样的关键帧换名字才会重播）。只用本实例自己的状态，**不记跨页位置、不从上一页滑过来**。开了「减少动态效果」时没有这些动画。
 - **放大镜透镜已撤回（2026-12-09）**：曾试过在底栏透镜里放标签副本模拟凸透镜放大 + 边缘彩虹（小程序 #860 / #861、网站 #864），用户对比支付宝录屏后不满意，两端都改回原来的玻璃滑块（保留 #862 / #865 图标切页动效）。支付宝那种透镜会真实折射、扭曲下面的页面内容，小程序没有位移滤镜、网页也没有通用办法，用副本叠放做不出同样效果，**不要再尝试**。
 - **小程序分层图标（2026-12-09）**：小程序底栏图标不再用 `images/tab/*.png`（这些图只留给 `app.json` 的 `tabBar.list`），改为按网站 `index.html` 底栏 SVG 拆成几层（`custom-tab-bar/icons.js`，每层一张 24 × 24 的 SVG data URI，浅色 / 暗色、选中 / 未选中各一套），`index.wxss` 按层做和网站 `app.css`「底栏四格图标切换动效」一样的关键帧（`tl-<层名>`，a1/a2 切入、n1/n2 重复点击）。网站描线效果的换法：胶片缠绕是 r=6.5 圆上的一段弧随层转动，出片丝带和片目高光用 `clip-path` 露出。单位：网站整个图标（`<svg>`）上的 px 是 CSS px（图标 22px）→ 这里 ×46/22 `--r`；图标里各层（`<g>`）上的 px 是画布单位 → ×46/24 `--r`。**改网站底栏图标或动效时同步改这两处**，`check-tabbar-mp` 会比对路径和每个有动效的部件。按下缩小留在外层 `.tb-ic`，动效放在里层 `.tb-ib`，免得动画的 `both` 停留值盖掉按下效果。
@@ -702,6 +760,17 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
 - **网页端液态玻璃 2.0（2026-12-07）**：`app.css` 末尾统一厚玻璃弹层、分段切换、年份多选、放映环及票根工具，`js/glass.js` 按现有选中语义与真实按钮宽高绘制单块透镜；同一路由重绘可重播滑动，新路由直接定位，原按钮与业务状态不变。字号、布局、护照纸页与甘特表头均保留；浏览器支持的降低透明度与减少动态效果分别降级。`tools/check-glass-web.js` 检查重绘和选择语义（随 check-companion 执行）。控件外框尺寸与原来一致（实测手机 / 桌面、浅色 / 暗色），玻璃不让页面变高。透镜是 `::before`，组内按钮必须 `position:relative;z-index:1`（新增分段控件要加进那条规则，否则文字被透镜盖住发白）；选择器列表里的 `:not()` 写成 `:where(:not(...))`，不然 `:is()` 会抬高权重，盖掉四象限青色、档位色等单独设置。
 - 不做玻璃的：列表、表单、卡片等大段阅读的地方，以及甘特图吸顶表头（透出下面的色块会干扰影院名）。
 - 小程序页面代码改动需在微信开发者工具上传新版本并提交审核；上传前在真机上看一下底栏、切换标签和打开筛选弹层时底栏收起。
+
+## 小程序私密笔记与键盘（2026-12-11）
+
+- 影片页私密笔记弹层在 `page-container` 里，属于固定定位，微信自带的「输入框上推」对它不起作用，iOS 键盘上方的「完成」条也不算在键盘高度里，会压住输入框。所以 `nt-ta` 设 `adjust-position="{{false}}"`、`show-confirm-bar="{{false}}"`，由 `film.js` 的 `ntKbH` 按 `bindkeyboardheightchange` 给的键盘高度给弹层加底部留白（`.ts-sheet.nt-kb`），收起键盘或关闭弹层时归零。网站的同类问题已在 #882（2026-12-10）用 `visualViewport` 修好。
+
+## 私密笔记图片（2026-12-12）
+
+- 小程序影片页私密笔记可加最多 6 张图片（`miniprogram/utils/note-imgs.js`）。图片用 `wx.compressImage` 压到宽约 1280、质量 80，点「保存」时才复制到 `USER_DATA_PATH/note-img/`，路径记在 `sk-note-img-v1`（按影片 id）。
+- 图片**只存本机**：不进 `Notes.forCloud()`、不进 psync 档案、不进备份 JSON 和 Letterboxd 导出。不要把图片或路径塞进 `sk-notes-v1` 的笔记条目，否则会被同步和导出带走。
+- 文字为空、只有图片也算一条笔记：影片页那一行显示「N 张图片」，删除笔记会连图片一起删。
+- 网站的私密笔记暂不支持图片。
 
 ## 推文链接（2026-11-30，网站工具页）
 
@@ -722,3 +791,12 @@ Claude 与 GPT 可能使用同一 GitHub 身份，审批人数可先设为0；�
   - 小程序端放在独立轻量分包 `packages/share`（不占主包配额、冷启动仅十余 KB），接上 `CFG.bind`/`CFG.chrome` 深色模式与 `--fr`/`--r` 字号缩放，海报统一走 `U.thumb(f)`，且 `onShareAppMessage` 在对比页保持标题与分享数据归属一致。
 - **排片首页刚散场提醒**：`SparrowTasteCompare.recentEnded` 筛选个人排片中过去 4 小时内刚散场且尚未盖章、未忽略（`sparrow-post-dismiss-v1` / `sk-post-dismiss-v1`）的场次，点「盖章打分」幂等盖章并立即收起提示；小程序首页通过 `W.onChange` 实时刷新。
 - **验证脚本**：`node tools/check-taste-compare.js`。
+
+## Lottie 小动画（2026-12-11）
+
+- **三段动画，网站与小程序共用**：`data/lottie/stamp.json`（盖章：印章落下压实、墨点四溅）、`reveal.json`（揭晓票根：金色光环与星芒散开）、`reel.json`（空状态：胶片盘慢转，可循环）。由 `tools/make-lottie.js` 自绘生成（纯矢量，无图片、文字和表达式，三个合计约 27KB），麻雀观影护照自有，没有第三方授权问题。改动画就改这个脚本后运行 `node tools/make-lottie.js`，再运行 `node tools/build-fallback.js`。
+- **颜色**：动画里用占位色写死（纯红 = 墨色 `--accent`，纯绿 = 金色 `--gold`，纯蓝 = 灰字色 `--muted`），播放前由 `shared/lottie-fx.js` 的 `tint` 换成当前浅色 / 暗色主题的颜色；不是占位色的颜色原样保留。所以也可以直接换成别处做的 Lottie（如 LottieFiles 上**可免费商用**的动画）：同名替换 JSON 即可，但必须是纯矢量（带图片素材的小程序画布播不了，`tools/build-lottie.js` 会拒收）。缩到看不见时用 1% 而不是 0（缩放为 0 的矩阵不可逆，有的画布会整帧画不出来）。
+- **在哪里播**：影片页「看过 · 盖章」和第一次打分自动盖章（网站 `js/passport.js`，小程序 `pages/film`）、现场签到成功（网站 `checkinPage`，小程序 `pages/checkin`，重复签到不播）、新票根第一次翻面揭晓（网站 `ticketRunReveal`，小程序 `ticket-edit`，隐藏款整段用金色）、票根册和海报墙空状态（海报墙只在没按专题筛选时）。
+- **网站**：`js/fx.js`。播放库 `vendor/lottie/lottie_light.min.js`（lottie-web 5.13 的 SVG 精简版，MIT）和动画 JSON 都是第一次要播时才加载。`fxPlayAt(名, 元素, {k, min, max, pal})` 在元素中心叠一层播一次（不挡点击、播完移除，元素不在屏幕上就不播）；空状态写 `<div class="fx-loop" data-fx-loop="reel" aria-hidden="true">`，出现在页面上自动播、划出屏幕暂停、被移除时销毁，换主题时按新颜色重画。系统开了「减少动态效果」：一次性动画不播，空状态只显示静止的一帧。
+- **小程序**：`utils/fx.js`（主包）。播放库 `packages/collect/utils/lottie.js`（lottie-miniprogram 1.0.12，MIT）和内置动画 `fx-data.js`（build-fallback 从 `data/lottie` 生成）都在 collect 分包，经 `fx-pack.js` 用 `require.async` 按需加载，不占主包。页面要放 `<canvas wx:if="{{lfx.on}}" type="2d" id="fx-cv" class="fx-cv" …>`（一次性）或 `<canvas type="2d" id="fx-loop" class="fx-loop">`（循环），调 `Fx.play(this, 名, {at: 选择器})` / `Fx.loop(this, 'reel')`；页面 `onHide` 调 `Fx.stop(this)`、`onUnload` 调 `Fx.leave(this)`。播放库的 `lottie.setup` 是全局的，同一时间只能播一段，新动画开始前会停掉旧的。
+- **换动画不用重新上传小程序**：部署时 `tools/build-scale.js` 经 `tools/build-lottie.js` 的 `withLottie` 把 `data/lottie/*.json` 放进 v3 目录元数据里的云端配置（`config.lottie`），小程序 `utils/cfg.js` 的 `fxData` 读到完整动画就用它，否则用分包内置版本。只放进 v3 数据，网站上的 `data/config.json` 不变：旧版小程序走的老接口首屏已接近云函数 1MB 返回上限。`node tools/build-lottie.js` 单独检查动画文件（完整、无图片、合计 ≤120KB）。

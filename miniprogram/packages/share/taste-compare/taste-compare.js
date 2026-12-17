@@ -12,7 +12,6 @@ const NICK_KEY = 'sk-tc-nick';
 
 Page({
   data: {
-    ps: '',
     i: {},
     mode: 'self',
     bad: false,

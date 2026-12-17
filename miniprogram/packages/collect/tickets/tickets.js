@@ -12,6 +12,7 @@ const U=require('../../../utils/util.js');
 const W=require('../../../utils/watched.js');
 const I=require('../../../utils/i18n.js');
 const CFG=require('../../../utils/cfg.js');
+const Fx=require('../../../utils/fx.js'); // 空状态胶片盘小动画
 const app=getApp();
 const DENS='sk-ticket-density',DENS_OPT=[['l','大图'],['m','中图'],['s','小图'],['spine','书脊']],STEP=48,PICK_MAX=24,PEND_STEP=60,TILE_W={l:300,m:200,s:130};
 const say=phrase=>wx.showToast({title:I.tr(phrase),icon:'none'});
@@ -75,9 +76,13 @@ Page({
         else if(styleChanged||filmStylesChanged)this.paint(false);
       }
     }
+    if(this._shownOnce)this.fxSync();
     this._shownOnce=true;
   },
-  onUnload(){this._ready=false;this._render++;this.__cfgOff?.();this._agOff?.();},
+  onHide(){Fx.stop(this);},
+  // 票根册是空的时候播空状态胶片盘，有票根或切到别的模式就停
+  fxSync(){if(this.data.mode==='album'&&!this.data.all)Fx.loop(this,'reel');else Fx.stop(this);},
+  onUnload(){Fx.leave(this);this._ready=false;this._render++;this.__cfgOff?.();this._agOff?.();},
   onPageScroll(e){this._scrollTop=e.scrollTop;},
   onReachBottom(){if(this.data.mode==='album'&&this.data.more){this._limit+=STEP;this.paint('more');}},
   load(){
@@ -139,7 +144,7 @@ Page({
         chips:(q.film?[{k:'film',v:q.film,t:'《'+(film?(I.isEn()&&film.en?film.en:film.cn):q.film)+'》'}]:[]).concat(R.FACETS.flatMap(k=>q[k].map(v=>({k,v,t:v}))),q.badge.map(v=>({k:'badge',v,t:I.tr((R.BADGES.find(b=>b[0]===v)||[v,v])[1])}))),activeN});
     }
     const turn=++this._render;this._queue=[];
-    this.setData(patch,()=>{done&&done();if(turn===this._render&&this.data.density!=='spine')this.queueAll(turn);});
+    this.setData(patch,()=>{this.fxSync();done&&done();if(turn===this._render&&this.data.density!=='spine')this.queueAll(turn);});
   },
   styleFor(row){return this._filmStyles.get(row.filmId)||this.data.artStyle;},
   item(r){
@@ -228,6 +233,7 @@ Page({
     if(this._rev!==Tix.rev())this.load();
     const {pending}=this._built,base=Tix.baseFor(this.data_,this.idx),shown=pending.slice(0,this._pendShown||PEND_STEP);
     this._draft=null;++this._render;
+    Fx.stop(this);
     this.setData({mode:'pending',sum:{n:this._built.tickets.length,pending:pending.length},pendingMore:pending.length-shown.length,
       pending:shown.map(x=>{const f=this.idx.F[x.filmId],b=base(x.filmId,x.view,x.view.d)||{};return {k:x.key,t:(f&&f.cn)||x.filmId,poster:f?U.thumb(f):'',m:[x.view.d.replace(/-/g,'.'),b.time,b.venue].filter(Boolean).join(' · ')};})});
   },
@@ -242,7 +248,7 @@ Page({
   },
   openPendingItem(e){this.openEditor('key='+encodeURIComponent(e.currentTarget.dataset.k));},
   // ——— 制作 ———
-  start(){this._draft=null;++this._render;this.setData({mode:'search',query:''});this.search('');},
+  start(){this._draft=null;++this._render;Fx.stop(this);this.setData({mode:'search',query:''});this.search('');},
   inputSearch(e){const query=e.detail.value;this.setData({query});this.search(query);},
   search(query){
     const data=this.data_,terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);

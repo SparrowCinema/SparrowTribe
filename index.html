@@ -137,8 +137,8 @@ html.ts-lock{overflow:hidden}
 </style>
 <title>麻雀观影护照</title>
 <link rel="manifest" href="manifest.webmanifest?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
 <meta name="theme-color" content="#f8f2e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211b15" media="(prefers-color-scheme: dark)">
 <script>try{var __t=localStorage.getItem("sk-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
@@ -160,6 +160,7 @@ return M.runArrive(env).then(function(v){return v||M.runDepart(env)})["catch"](f
 <!-- 网络字体不阻挡首屏：中国大陆连不上 fonts.googleapis.com 时页面先用系统字体显示，字体到了再换上 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="styles/festival-studio.css?v=glass2">
 <link rel="stylesheet" href="styles/companion.css?v=20261126ai3">
 <link rel="stylesheet" href="styles/tickets.css?v=28">
 </head>
@@ -188,15 +189,16 @@ setTimeout(function(){show(false);},12000);})();
 </div></nav>
 
 <script src="vendor/qrcode.js"></script>
-<script src="shared/recap.js?v=20261124"></script>
+<script src="shared/recap.js?v=20261215pw"></script>
 <script src="shared/taste.js?v=2"></script>
 <script src="shared/taste-client.js?v=3"></script>
 <script src="shared/psync.js?v=20261202a"></script>
 <script src="shared/plan-archive.js?v=2"></script>
 <script src="shared/notes-crypto.js?v=1"></script>
 <script src="shared/ecosystem.js?v=1"></script>
-<script src="shared/library.js?v=20261206scale"></script>
-<script src="shared/recommend.js?v=1"></script>
+<script src="shared/library.js?v=20261215pw"></script>
+<script src="shared/recommend.js?v=2"></script><script src="shared/people.js?v=4"></script>
+<script src="shared/moods.js?v=1"></script>
 <script src="shared/premiere.js"></script>
 <script src="shared/aspect-ratio.js?v=2"></script>
 <script src="shared/screenings.js?v=2"></script>
@@ -211,6 +213,7 @@ setTimeout(function(){show(false);},12000);})();
 <script src="shared/ticket-sketch.js?v=17"></script>
 <script src="shared/tickets.js?v=20261206cos"></script>
 <script src="shared/guide.js?v=2"></script>
+<script src="shared/festival-print.js?v=1"></script>
 <!-- 网站主脚本：按功能拆在 js/ 下，按下面的顺序加载；部署时 tools/build-assets.js 把这一段合并成一个 app.js?v=… -->
 <!-- app-js:start -->
 <script src="js/i18n.js"></script>
@@ -218,6 +221,9 @@ setTimeout(function(){show(false);},12000);})();
 <script src="js/schedule.js"></script>
 <script src="js/films.js"></script>
 <script src="js/film-detail.js"></script>
+<script src="js/people.js"></script>
+<script src="js/festival-print.js"></script>
+<script src="js/festival-studio.js"></script>
 <script src="js/programmes.js"></script>
 <script src="js/plan-store.js"></script>
 <script src="js/stats.js"></script>
@@ -231,6 +237,7 @@ setTimeout(function(){show(false);},12000);})();
 <script src="js/archive.js"></script>
 <script src="js/tickets.js"></script>
 <script src="js/glass.js"></script>
+<script src="js/fx.js"></script>
 <script src="js/router.js"></script>
 <!-- app-js:end -->
 <script>/* 液态玻璃（开源 Liquid Glass UI，MIT，见 vendor/liquid-glass）：默认开启，页面显示后空闲时再加载；?lg=0 关闭，省流量 / 减少动态效果 / 降低透明度时不加载，不支持 WebGL2 时库自己不启用 */try{(function(){var q=location.search,m=function(x){return window.matchMedia&&matchMedia(x).matches},c=navigator.connection;if(/[?&]lg=0/.test(q))return;if(!/[?&]lg=1/.test(q)&&((c&&c.saveData)||m("(prefers-reduced-motion: reduce)")||m("(prefers-reduced-transparency: reduce)")))return;var go=function(){var s=document.createElement("script");s.src="vendor/liquid-glass/lg.js";document.body.appendChild(s)},idle=function(){(window.requestIdleCallback||function(f){setTimeout(f,600)})(go,{timeout:3000})};if(document.readyState==="complete")idle();else addEventListener("load",idle,{once:true})})()}catch(e){}</script>

@@ -1,0 +1,292 @@
+{
+  "note": "经人工核对维基共享资源文件说明中的人物；抓取脚本仍须实时确认公开授权、尺寸、图片类型和署名。不使用来历不明的照片。仅用于没有头像的导演。",
+  "photos": [
+    {
+      "id": "aki-kaurismaki",
+      "image": "Aki Kaurismäki.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Aki_Kaurism%C3%A4ki.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "albert-serra",
+      "image": "Albert Serra at the 79th Locarno Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Albert_Serra_at_the_79th_Locarno_Film_Festival_01.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "jr",
+      "image": "Portrait de l'artiste JR.png",
+      "src": "https://commons.wikimedia.org/wiki/File:Portrait_de_l'artiste_JR.png",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "bela-tarr",
+      "image": "Béla Tarr.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:B%C3%A9la_Tarr.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "barbara-kopple",
+      "image": "Barbara Kopple at the 2026 Sundance Film Festival 02 (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Barbara_Kopple_at_the_2026_Sundance_Film_Festival_02_(cropped).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "chad-stahelski",
+      "image": "Chad Stahelski.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Chad_Stahelski.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "p-25kp779",
+      "image": "Tsai Ming-liang at 82nd Venice International Film Festival-1.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Tsai_Ming-liang_at_82nd_Venice_International_Film_Festival-1.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "mo-harawe",
+      "image": "Österreichischer Filmpreis 2025 - Mo Harawe BHO-5055.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:%C3%96sterreichischer_Filmpreis_2025_-_Mo_Harawe_BHO-5055.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "andrei-tarkovsky",
+      "image": "Andrei Tarkovsky by Boris Baldin (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andrei_Tarkovsky_by_Boris_Baldin_(cropped).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "jia-zhang-ke",
+      "image": "Jia Zhangke cropped.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Jia_Zhangke_cropped.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "peter-chan-ho-sun",
+      "image": "Peter Ho-sun Chan at TIFF 2025 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Peter_Ho-sun_Chan_at_TIFF_2025_01.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "joaquin-cocina",
+      "image": "Joaquín Cociña at 2024 Cannes Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Coci%C3%B1a_at_2024_Cannes_Film_Festival.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "marysia-nikitiuk",
+      "image": "Марися Нікітюк (2025).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%81%D1%8F_%D0%9D%D1%96%D0%BA%D1%96%D1%82%D1%8E%D0%BA_(2025).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "norris-wong-yee-lam",
+      "image": "Norris Wong at 2026 Shanghai International Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Norris_Wong_at_2026_Shanghai_International_Film_Festival_01.jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "majid-majidi",
+      "image": "Director Majid Majidi at 2026 Busan International Film Festival 02 (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Director_Majid_Majidi_at_2026_Busan_International_Film_Festival_02_(cropped).jpg",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "fernanda-tovar",
+      "image": "Fernanda Tovar at the 2026 Busan International Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Fernanda_Tovar_at_the_2026_Busan_International_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://cineuropa.org/en/interview/489305/",
+      "identityNote": "Sad Girlz：Cineuropa 导演专访；釜山电影节现场单人照"
+    },
+    {
+      "id": "grzegorz-debowski",
+      "image": "Grzegorz Dębowski at the 2026 Busan International Film Festival. 02.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Grzegorz_D%C4%99bowski_at_the_2026_Busan_International_Film_Festival._02.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.labiennale.org/en/cinema/2026/orizzonti/cudze-rzeczy-what-belongs-others",
+      "identityNote": "What Belongs to Others：威尼斯电影节片目导演署名；釜山电影节现场单人照"
+    },
+    {
+      "id": "hirose-nanako",
+      "image": "Nanako Hirose at the 2026 Busan International Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Nanako_Hirose_at_the_2026_Busan_International_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://biff.kr/pop/20260918/2026_BIFF_Ticket_Catalogue.pdf?ver=3#page=24",
+      "identityNote": "Between Two Lovers：釜山电影节场刊导演介绍；原图说明同片"
+    },
+    {
+      "id": "helene-rosselet-ruiz",
+      "image": "Hélène Rosselet-Ruiz at the 2026 Cannes Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:H%C3%A9l%C3%A8ne_Rosselet-Ruiz_at_the_2026_Cannes_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.festival-cannes.com/en/f/le-triangle-d-or/",
+      "identityNote": "Le Triangle d’Or：戛纳官方片目导演；摄影师明示单人肖像",
+      "credit": "Gabriel Hutchinson / WikiPortraits"
+    },
+    {
+      "id": "le-bao",
+      "image": "Director Lê Bâo at 2026 Locarno Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_B%C3%A2o_at_2026_Locarno_Film_Festival_01.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://biff.kr/eng/html/program/prog_view.asp?QueryStep=2&c_idx=432&idx=90097",
+      "identityNote": "Hearing：釜山电影节资料导演署名；洛迦诺导演单人照"
+    },
+    {
+      "id": "michelle-zhou",
+      "image": "Michelle Zhou at 2026 Busan International Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Michelle_Zhou_at_2026_Busan_International_Film_Festival_01.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.labiennale.org/en/cinema/2026/orizzonti/huangyan-shenghuo-big-little-things",
+      "identityNote": "Big Little Things：威尼斯官方导演署名；釜山电影节女性导演对谈单人照"
+    },
+    {
+      "id": "rebeca-huntt",
+      "image": "Rebeca Huntt at the 2026 Toronto International Film Festival 2.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Rebeca_Huntt_at_the_2026_Toronto_International_Film_Festival_2.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://qdocfilmfest.org/rapinoe",
+      "identityNote": "Rapinoe：QDoc电影节导演署名；TIFF导演单人照"
+    },
+    {
+      "id": "sam-mcconnell",
+      "image": "Sam McConnell for \"The Test\" at the Deauville American Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Sam_McConnell_for_%22The_Test%22_at_the_Deauville_American_Film_Festival.jpg",
+      "checked": "2026-12-12",
+      "identitySrc": "https://www.frameline.org/films/frameline50/test",
+      "identityNote": "Test：Frameline 电影节导演署名；多维尔电影节同片单人照"
+    },
+    {
+      "id": "judd-apatow",
+      "image": "Judd Apatow.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Judd_Apatow.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "abbi-jacobson",
+      "image": "AbbiJacobson-byPhilipRomano.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:AbbiJacobson-byPhilipRomano.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "lin-manuel-miranda",
+      "image": "LinManuelMiranda.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:LinManuelMiranda.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "rachel-sennott",
+      "image": "Rachel Sennott at the 2025 Sundance Film Festival 01.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Rachel_Sennott_at_the_2025_Sundance_Film_Festival_01.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "emily-mortimer",
+      "image": "Emily Mortimer.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Emily_Mortimer.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "asif-kapadia",
+      "image": "Asif Kapadia 1.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Asif_Kapadia_1.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "andy-garcia",
+      "image": "Andy Garcia close portrait 2009.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andy_Garcia_close_portrait_2009.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "craig-zobel",
+      "image": "Craig Zobel Deauville 2012.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Craig_Zobel_Deauville_2012.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "sam-green",
+      "image": "Sam Green - San Francisco-based documentary filmmaker.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Sam_Green_-_San_Francisco-based_documentary_filmmaker.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "tom-kalin",
+      "image": "Tom Kalin by David Shankbone.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Tom_Kalin_by_David_Shankbone.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "robert-connolly",
+      "image": "Robert Connolly 2012.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Robert_Connolly_2012.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "andrew-rossi",
+      "image": "Andrew Rossi 2014.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Andrew_Rossi_2014.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "bryan-fogel",
+      "image": "Bryan-Fogel-Wiki-Photo.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Bryan-Fogel-Wiki-Photo.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "india-donaldson",
+      "image": "India Donaldson (2024).png",
+      "src": "https://commons.wikimedia.org/wiki/File:India_Donaldson_(2024).png",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "ivy-wolk",
+      "image": "Ivy Wolk at 2025 Toronto International Film Festival.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Ivy_Wolk_at_2025_Toronto_International_Film_Festival.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "marcela-said",
+      "image": "The Summer Of Flying Fish (9701017430) (cropped).jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:The_Summer_Of_Flying_Fish_(9701017430)_(cropped).jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "mercedes-bryce-morgan",
+      "image": "Mercedes Bryce Morgan.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Mercedes_Bryce_Morgan.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "mindie-lind",
+      "image": "Mindie Lind at SIFF 2025.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Mindie_Lind_at_SIFF_2025.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "theo-rollason",
+      "image": "Theo Rollason attends the UK premiere of the documentary \"Queer Edward II\" during the 70th BFI London Film Festival 02.jpg",
+      "src": "https://commons.wikimedia.org/wiki/File:Theo_Rollason_attends_the_UK_premiere_of_the_documentary_%22Queer_Edward_II%22_during_the_70th_BFI_London_Film_Festival_02.jpg",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "bisan-owda",
+      "image": "Bisan Owda gives update from Al Mawasi for Save the Children.png",
+      "src": "https://commons.wikimedia.org/wiki/File:Bisan_Owda_gives_update_from_Al_Mawasi_for_Save_the_Children.png",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "danny-philippou",
+      "image": "Danny Philippou on Cold Ones.png",
+      "src": "https://commons.wikimedia.org/wiki/File:Danny_Philippou_on_Cold_Ones.png",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "michael-philippou",
+      "image": "Michael Philippou on Cold Ones.png",
+      "src": "https://commons.wikimedia.org/wiki/File:Michael_Philippou_on_Cold_Ones.png",
+      "checked": "2026-12-13"
+    }
+  ]
+}

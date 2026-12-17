@@ -1,4 +1,6 @@
+const Scope = require('../../utils/festival-scope.js');
 const T = require('../../utils/totop.js');
+const GN = require('../../utils/glassnav.js');
 const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
@@ -12,7 +14,7 @@ const abs = u => !u || /^(https?:|\/)/.test(u) ? u : SITE + u;
 
 // 专题底栏：影展在前，院线与艺术影院在后；有待放映场次的专题排在同类前面
 Page({
-  onPageScroll(e) { T.scroll(this, e); },
+  onPageScroll(e) { T.scroll(this, e); GN.scroll(this, e); },
   toTop() { T.go(); },
   data: { live: [], soon: [], past: [], pastYears: [], pastYearPills: [], pastMinis: [], pastByYear: false, pastYearFilt: '', total: 0, pastOpen: false },
   switchLang() { app.switchLang(); },
@@ -24,8 +26,9 @@ Page({
     TB.mark(this);
     const data = app.globalData.data, idx = U.index(data), now = Date.now();
     const list = data.programmes.map((p, i) => {
-      const { shows, up, a, b, status } = U.progInfo(p, data, idx, now);
-      const pFilms = data.films.filter(f => !f.ev && (idx.progOf(f).id === p.id || (p.sections||{})[f.id] || (p.members||[]).includes(f.id)));
+      const { a, b, status } = U.progInfo(p, data, idx, now);
+      const shows=Scope.screenings(p,data,idx), up=shows.filter(s=>!U.ended(s,idx)).length;
+      const pFilms=Scope.catalogue(p,data,idx,shows);
       const fn = pFilms.length;
       const st = Library.spineStyle ? Library.spineStyle(p.id) : { bg: '#663c58', ink: '#fffaf2' };
       const yr = Library.progEndYear ? Library.progEndYear(p, b || 0) : '其他';
@@ -34,7 +37,7 @@ Page({
       const f0 = pFilms.find(f => U.thumb(f));
       const art = abs(p.cardCover || p.cover) || (f0 ? U.thumb(f0) : '');
       return Object.assign({}, p, { cover: abs(p.cover), cardCover: abs(p.cardCover), ord: i, n: shows.length, up, fn, fest: U.isFest(p), status, loc: U.localProg(p, data, idx, status), statusText: t(p.ongoing && status === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[status]), a: a || 0, b: b || 0,
-        kt: t(p.kind), pt: t(p.period), stat: p.sub + ' · ' + t(fn + ' 部' + (shows.length ? ' / ' + shows.length + ' 场' : '')), goTxt: up ? t(up + ' 场') + (I.isEn() ? ' upcoming ›' : '待放映 ›') : t('专题') + ' ›',
+        kt: t(p.kind), pt: t(p.period), stat: p.sub + ' · ' + t(fn + ' 部' + (shows.length ? ' / ' + shows.length + ' 场' : ''))+((p.events||[]).length?' · '+p.events.length+(I.isEn()?' events':' 项活动'):''), goTxt: up ? t(up + ' 场') + (I.isEn() ? ' upcoming ›' : '待放映 ›') : t('专题') + ' ›',
         spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, year: yr, meta, subCnt: t(fn + ' 部'), bg: st.bg, ink: st.ink, art, ch: (p.name || '')[0] || '' });
     });
     const rank = (x, y) => (y.loc - x.loc) || ((y.up > 0) - (x.up > 0)) || (x.a - y.a) || x.ord - y.ord;

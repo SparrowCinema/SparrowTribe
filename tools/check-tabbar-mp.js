@@ -53,6 +53,15 @@ const bars=[mk(),mk(),mk(),mk()];[0,3,1,2,0,1,3].forEach(i=>{bars[i].go({current
  // 失败后再点本页标签仍是回到顶部
  b.go({currentTarget:{dataset:{i:'1'}}});a.equal(scrolled,sc+1);def.lifetimes.detached.call(b);}
 require(path.join(root,'utils/cfg.js')).setTheme('dark');a.equal(c.data.dk,true);a.ok(/--glass:/.test(c.data.ps));
+// 暗色下新打开的标签页：底栏第一帧拿不到 setData，默认数据（ps 为空）要整条隐藏，不能先画一帧浅色玻璃；
+// attached 的第一次 setData 就带上暗色外观和暗色图标，不靠之后 cfg.bind / observer 再换（以前每个标签第一次打开都闪白）
+{const wm=fs.readFileSync(root+'/custom-tab-bar/index.wxml','utf8'),ws=fs.readFileSync(root+'/custom-tab-bar/index.wxss','utf8');
+ a.equal(def.data.ps,'','default data has no appearance yet');a.ok(/\{\{ps \? '' : 'pre'\}\}/.test(wm),'bar is marked pre until appearance arrives');
+ a.ok(/\.tb\.pre \{ visibility: hidden; \}/.test(ws),'pre bar is not painted (no light first frame)');
+ const first=[];const clone=o=>JSON.parse(JSON.stringify(o));const d={data:clone(def.data),setData(x){first.push(clone(x));Object.assign(this.data,x)},...def.methods};def.lifetimes.attached.call(d);
+ a.equal(first[0].dk,true,'first setData already dark');a.ok(/--glass:/.test(first[0].ps),'first setData carries the dark palette');
+ const lightIc=c.view.items[0].off[0].u;a.ok(first[0].items[0].off[0].u&&first[0].items[0].off[0].u!==lightIc,'first setData carries dark icons');
+ def.lifetimes.detached.call(d);}
 def.lifetimes.detached.call(c);bars.forEach(b=>def.lifetimes.detached.call(b));
 // 英文版：底栏第一帧就是英文（以前先空白再出文字）
 {const I=require(path.join(root,'utils/i18n.js'));I.set('en');const e=mk();a.equal(e.view.items.length,4);a.notEqual(e.view.items[0].t,'排片','English labels');a.ok(!/[\u4e00-\u9fff]/.test(e.view.items.map(x=>x.t).join('')),'no Chinese in English tab bar');TB.select(page(e),2);a.equal(e.view.selected,2,'lens rendered at own tab');def.lifetimes.detached.call(e);I.set('zh');const z=mk();a.equal(z.view.items[3].t,'我的');def.lifetimes.detached.call(z);}

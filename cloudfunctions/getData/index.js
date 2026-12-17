@@ -228,9 +228,14 @@ function slim(data) {
   if (data.en && data.en.films) { const ef = {}; Object.keys(data.en.films).forEach(id => { ef[id] = drop(data.en.films[id], EN_HEAVY); }); out.en = Object.assign({}, data.en, { films: ef }); }
   return out;
 }
+// 旧版小程序（v2）英文首屏推迟下发的字段（2026-12-12 加圣丹斯 2027 完整片单后英文首屏到 1049KB，超过 960KB）：
+// 演员表 cast 与片目搜索用的影展名 fx 不进英文首屏，cast 改随长文分段 / 单片长文补齐（小程序 mergeDetail 按 id 合并），
+// 分段带回 honors 后片目搜索直接用 honors（library.js 在 honors 缺失时才用 fx）。中文首屏、往期包、v3 不变。
+const EN_DEFER = ['cast', 'fx'];
+const DETAIL = HEAVY.concat(['cast']);
 function detailPart(data, i, en = true) {
   const d = {}, e = {};
-  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, HEAVY); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
+  data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, DETAIL); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
   return { ok: true, part: i, d, e };
 }
 // ---- v2（2026-11-18，新版小程序传 {v:2}）：首屏只给进行中 / 即将开始 / 常设专题，且不带任何长文 ----
@@ -253,17 +258,35 @@ function packOf(data, keep) {
   const e = {}; const ef = data.en && data.en.films; if (ef) films.forEach(f => { if (ef[f.id]) e[f.id] = drop(ef[f.id], EN_HEAVY); });
   return { films, shows, e };
 }
+// 评审团简介、单元导读只带当前语言那份（2026-12-11 加海南评委会后英文首屏超过 960KB）：英文界面把英文放进 bio / intro、不带中文，中文界面不带英文。小程序 programme 页按 (en && bioEn) || bio 显示；从英文切回中文时不重取首屏，这时简介与导读暂显示英文（不会空白），下次取数据后恢复中文
+function juryLang(p, en) {
+  const o = Object.assign({}, p);
+  if (Array.isArray(p.jury)) o.jury = p.jury.map(g => Object.assign({}, g, { members: (g.members || []).map(m => { const x = Object.assign({}, m); if (en) { if (x.bioEn) { x.bio = x.bioEn; delete x.bioEn; } } else delete x.bioEn; return x; }) }));
+  // 单元导读同理（programme 页按 (en && (en || introEn)) || intro 显示）：英文界面把 introEn 放进 intro，中文界面不带 introEn
+  if (p.sectionNotes && typeof p.sectionNotes === 'object') { o.sectionNotes = {}; Object.keys(p.sectionNotes).forEach(k => { const n = p.sectionNotes[k]; if (!n || typeof n !== 'object' || Array.isArray(n)) { o.sectionNotes[k] = n; return; } const x = Object.assign({}, n); if (en) { if (x.introEn) { x.intro = x.introEn; delete x.introEn; } } else delete x.introEn; o.sectionNotes[k] = x; }); }
+  return o;
+}
 function leanV2(data, en) {
   const act = activeIds(data), pk = packOf(data, id => act.has(id));
   const out = Object.assign({}, data, { films: pk.films, shows: pk.shows, lean: true, v2: true, active: [...act], past: (data.programmes || []).map(p => p.id).filter(id => !act.has(id)), detailParts: Math.ceil(data.films.length / PART) });
-  if (data.en && en) out.en = Object.assign({}, data.en, { films: pk.e }); else { delete out.en; out.enOmitted = true; }
+  if (data.en && en) { out.en = Object.assign({}, data.en, { films: pk.e }); out.films = pk.films.map(f => drop(f, EN_DEFER)); } else { delete out.en; out.enOmitted = true; }
+  out.programmes = (data.programmes || []).map(p => juryLang(p, en));
+  if (data.guide) out.guide = mpGuide(data.guide);
   return out;
+}
+// 使用手册的「最近更新」：小程序只显示本端可见的最新 5 条（shared/guide.js 的 newsFor），「新」标记只看最新日期（latest）。
+// v2 首屏只带小程序可见的最新 GUIDE_NEWS 条，网站专属（only:'web'）和更早的不带（2026-12-13 旧版英文首屏超过 960KB 时省下约 15KB）。
+const GUIDE_NEWS = 12;
+function mpGuide(g) {
+  if (!g || !Array.isArray(g.news)) return g;
+  const news = g.news.filter(n => n && n.only !== 'web').sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).slice(0, GUIDE_NEWS);
+  return Object.assign({}, g, { news });
 }
 // {v:2, film:id}：单部影片的长文（影片页打开时按需取，不用等全部分段取完）
 function filmDetail(data, id, en) {
   const f = (data.films || []).find(x => x.id === id); if (!f) return { ok: false, film: id };
   const x = en && data.en && data.en.films && data.en.films[id];
-  return { ok: true, film: id, d: pick(f, HEAVY), e: x ? pick(x, EN_HEAVY) : null };
+  return { ok: true, film: id, d: pick(f, DETAIL), e: x ? pick(x, EN_HEAVY) : null };
 }
 function progPack(data, id, en) { const pk = packOf(data, p => p === id); return { ok: true, prog: id, films: pk.films, shows: pk.shows, e: en ? pk.e : {} }; }
 const shape = (data, event) => {

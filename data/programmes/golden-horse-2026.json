@@ -44,6 +44,10 @@
         "家庭冲突",
         "死亡与哀伤"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -125,6 +129,10 @@
       "warnings": [
         "谋杀与暴力"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -203,6 +211,10 @@
         "赌博与犯罪",
         "死亡威胁",
         "家庭冲突"
+      ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentNote": "官方剧情资料涉及人命赌局、死亡威胁与家庭冲突。尚未完整审片，具体画面强度及光敏信息未核实。",
       "contentReview": {
@@ -295,6 +307,10 @@
         "心理创伤与精神困扰",
         "家庭冲突"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -377,6 +393,10 @@
       "warnings": [
         "歧视与排斥"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -454,6 +474,10 @@
       "warnings": [
         "谋杀与暴力",
         "死亡与哀伤"
+      ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -537,6 +561,10 @@
       "section": "金马奖入围影片",
       "warnings": [
         "谋杀与暴力"
+      ],
+      "moods": [
+        "轻松",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -629,6 +657,10 @@
         "谋杀与暴力",
         "恐怖与惊悚元素"
       ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -714,6 +746,10 @@
       "warnings": [
         "家庭冲突"
       ],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -795,6 +831,10 @@
       "warnings": [
         "恐怖与惊悚元素",
         "死亡与哀伤"
+      ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -890,6 +930,10 @@
       "warnings": [
         "家庭冲突"
       ],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -965,6 +1009,10 @@
       "section": "金马奖入围影片",
       "warnings": [
         "家庭冲突"
+      ],
+      "moods": [
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1051,6 +1099,10 @@
       "warnings": [
         "家庭冲突",
         "监禁与司法压力"
+      ],
+      "moods": [
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1145,6 +1197,10 @@
       "warnings": [
         "政治压迫"
       ],
+      "moods": [
+        "沉重",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -1216,6 +1272,10 @@
       },
       "warnings": [
         "动物伤害"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1291,6 +1351,10 @@
       },
       "warnings": [
         "家庭冲突"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1379,6 +1443,10 @@
         "谋杀与暴力",
         "疾病与照护"
       ],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -1451,6 +1519,10 @@
         "政治压迫",
         "死亡与哀伤"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -1522,6 +1594,10 @@
         "疾病与照护",
         "死亡与哀伤"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -1592,6 +1668,10 @@
       },
       "warnings": [
         "死亡与哀伤"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1665,6 +1745,10 @@
         "11/21-18:20-tp-vieshow-xinyi-hall-12": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -1734,6 +1818,10 @@
       },
       "warnings": [
         "家庭冲突"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1816,6 +1904,10 @@
       "warnings": [
         "政治压迫"
       ],
+      "moods": [
+        "节奏明快",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -1890,6 +1982,10 @@
       },
       "warnings": [
         "恐怖与惊悚元素"
+      ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2733,6 +2829,10 @@
         "家庭冲突",
         "失踪与亲人分离"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -2823,6 +2923,10 @@
         "战争与历史创伤",
         "歧视与排斥"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -2908,6 +3012,10 @@
         "死亡与哀伤",
         "心理创伤与精神困扰"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -2983,6 +3091,10 @@
         "11/7-13:40-tp-muvie-titan-titan": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -3058,6 +3170,10 @@
       "warnings": [
         "死亡与哀伤",
         "失踪与亲人分离"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3143,6 +3259,10 @@
         "性与裸露内容",
         "谋杀与暴力"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -3215,6 +3335,10 @@
         "11/15-10:50-tp-vieshow-xinyi-hall-11": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -3285,6 +3409,10 @@
       "warnings": [
         "药物或酒精成瘾",
         "心理创伤与精神困扰"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3358,6 +3486,10 @@
         "心理创伤与精神困扰",
         "死亡与哀伤"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -3426,6 +3558,10 @@
       "warnings": [
         "疾病与照护",
         "死亡与哀伤"
+      ],
+      "moods": [
+        "催泪",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4018,6 +4154,10 @@
         "家庭冲突",
         "监禁与司法压力"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4025,8 +4165,8 @@
       },
       "contentNote": "剧情涉及儿童受虐、家庭冲突、监禁与司法压力。依据简介与公开资料整理，具体画面与表现强度尚未核实，请结合个人情况选择。",
       "editorial": "一场家庭教育的争议，牵出了移民、信仰和儿童保护之间的冲突。不急着给答案，靠群戏把伦理难题一层层展开。",
-      "printSource": "光年映画有限公司 Light Year Images Co., Ltd.",
-      "printSourceEn": "Light Year Images Co., Ltd.",
+      "printSource": "光年映画有限公司 Light Year Images Co., Ltd.；中国大陆：浪漫发行科",
+      "printSourceEn": "Light Year Images Co., Ltd.; Chinese mainland: 浪漫发行科",
       "links": {
         "imdb": "tt35410859",
         "lb": "fjord-2026",
@@ -4110,6 +4250,10 @@
       "warnings": [
         "战争与历史创伤",
         "谋杀与暴力"
+      ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4198,6 +4342,10 @@
         "心理创伤与精神困扰",
         "监禁与司法压力"
       ],
+      "moods": [
+        "浪漫",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4279,6 +4427,10 @@
       "warnings": [
         "政治压迫",
         "战争与历史创伤"
+      ],
+      "moods": [
+        "烧脑",
+        "沉重"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4365,6 +4517,10 @@
       "warnings": [
         "监禁与司法压力",
         "心理创伤与精神困扰"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4456,6 +4612,10 @@
         "性与裸露内容",
         "疾病与照护"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4542,6 +4702,10 @@
         "药物或酒精成瘾",
         "心理创伤与精神困扰"
       ],
+      "moods": [
+        "沉重",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4627,6 +4791,10 @@
       "warnings": [
         "家庭暴力与虐待",
         "家庭冲突"
+      ],
+      "moods": [
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4716,6 +4884,10 @@
         "家庭冲突",
         "经济压力"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4804,6 +4976,11 @@
       },
       "warnings": [
         "死亡与哀伤"
+      ],
+      "moods": [
+        "轻松",
+        "催泪",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4898,6 +5075,10 @@
         "家庭冲突",
         "经济压力"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -4981,6 +5162,10 @@
         "监禁与司法压力",
         "家庭冲突"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5062,6 +5247,10 @@
       "warnings": [
         "战争与历史创伤",
         "谋杀与暴力"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5160,6 +5349,10 @@
         "战争与历史创伤",
         "政治压迫"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5241,6 +5434,10 @@
       "section": "影迷嘉年华",
       "warnings": [
         "死亡与哀伤"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5326,6 +5523,10 @@
       "warnings": [
         "性暴力与性骚扰"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5403,6 +5604,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "影坛新势力",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -5482,6 +5687,10 @@
       "warnings": [
         "自杀或结束生命议题",
         "家庭冲突"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5566,6 +5775,10 @@
         "谋杀与暴力",
         "歧视与排斥"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5640,7 +5853,8 @@
         "入选｜2026 苏黎世影展",
         "入选｜2026 温哥华影展",
         "入选｜2026 釜山影展",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳女演员奖（崔娜·迪尔霍姆）",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "ageRating": "保护级（6+）",
       "subtitles": "原文发音，中文字幕",
@@ -5649,6 +5863,10 @@
         "家庭冲突与代际情感创伤",
         "精神疾病困扰与情绪失控场面",
         "持续性的心理压迫与言语对抗"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -5739,6 +5957,10 @@
         "家庭冲突",
         "死亡与哀伤"
       ],
+      "moods": [
+        "沉重",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5827,6 +6049,10 @@
         "11/16-12:50-tp-vieshow-xinyi-hall-13": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -5914,6 +6140,10 @@
         "谋杀与暴力",
         "恐怖与惊悚元素"
       ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -5994,7 +6224,9 @@
         "入选｜2026 耶路撒冷影展",
         "入选｜2026 悉尼影展",
         "入选｜2026 慕尼黑影展",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳影片奖",
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳编剧奖（瓦莱斯卡·格里策巴赫）",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "ageRating": "辅12级（12+）",
       "subtitles": "原文发音，中文字幕",
@@ -6003,6 +6235,10 @@
         "黑市犯罪与走私暗流",
         "潜藏暴力威胁与心理压迫",
         "历史创伤与边缘生存压力"
+      ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6099,6 +6335,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "不设防地带",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6181,6 +6421,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "不设防地带",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6272,6 +6516,10 @@
         "11/18-15:50-tp-vieshow-xinyi-hall-13": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "紧张刺激",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6354,6 +6602,10 @@
         "国家暴力、拘禁与族群驱逐题材",
         "神秘疫病与身体灼伤意象",
         "人物失踪与压抑幽暗的惊悚氛围"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6449,6 +6701,10 @@
       "warnings": [
         "恐怖与惊悚元素"
       ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -6533,6 +6789,10 @@
       },
       "warnings": [
         "经济压力"
+      ],
+      "moods": [
+        "催泪",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6623,6 +6883,10 @@
         "11/17-21:10-tp-vieshow-xinyi-hall-12": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6710,6 +6974,10 @@
         "11/19-13:20-tp-vieshow-xinyi-hall-13": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6793,6 +7061,10 @@
         "11/18-21:20-tp-vieshow-xinyi-hall-12": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -6874,6 +7146,10 @@
       },
       "warnings": [
         "死亡与哀伤"
+      ],
+      "moods": [
+        "催泪",
+        "浪漫"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -6958,6 +7234,10 @@
         "11/15-13:50-tp-muvie-titan-titan": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -7041,6 +7321,10 @@
       "warnings": [
         "战争与历史创伤",
         "谋杀与暴力"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7126,6 +7410,10 @@
         "家庭冲突",
         "失踪与亲人分离"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -7207,6 +7495,10 @@
         "11/8-10:20-tp-vieshow-xinyi-hall-11": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -7287,6 +7579,10 @@
       "warnings": [
         "家庭冲突"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -7366,6 +7662,10 @@
       "section": "日正当中",
       "warnings": [
         "家庭冲突"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7450,6 +7750,10 @@
         "死亡与哀伤",
         "经济压力"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -7528,6 +7832,10 @@
       "warnings": [
         "家庭暴力与虐待",
         "谋杀与暴力"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7611,6 +7919,10 @@
         "11/9-18:50-tp-vieshow-xinyi-hall-12": "映后活动 · 司法讲堂（与本片连场）"
       },
       "warnings": [],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -7700,6 +8012,10 @@
       "warnings": [
         "谋杀与暴力"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -7785,6 +8101,10 @@
         "11/8-15:50-tp-vieshow-xinyi-hall-12": "映后活动 · 司法讲堂（与本片连场）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -7871,6 +8191,10 @@
       "warnings": [
         "心理创伤与精神困扰"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -7955,6 +8279,10 @@
       "warnings": [
         "死亡与哀伤"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -8037,6 +8365,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "金马×柏林新世代",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -8126,6 +8458,10 @@
       },
       "warnings": [
         "家庭冲突"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8443,6 +8779,10 @@
       "warnings": [
         "歧视与排斥"
       ],
+      "moods": [
+        "沉重",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -8528,6 +8868,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "日常酷儿",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -8613,6 +8957,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "日常酷儿",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -8696,6 +9044,10 @@
       "warnings": [
         "性与裸露内容"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -8777,6 +9129,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "日常酷儿",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -8852,6 +9208,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "日常酷儿",
       "warnings": [],
+      "moods": [
+        "慢节奏",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -8936,6 +9296,10 @@
         "药物或酒精成瘾",
         "性与裸露内容"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -9014,6 +9378,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "摇滚再放送",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9087,6 +9455,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "摇滚再放送",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9178,6 +9550,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "摇滚再放送",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9267,6 +9643,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "摇滚再放送",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9352,6 +9732,11 @@
       "subtitles": "原文发音，中文字幕",
       "section": "奇幻特快车",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9438,6 +9823,10 @@
       "section": "奇幻特快车",
       "warnings": [
         "谋杀与暴力"
+      ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9526,6 +9915,10 @@
         "恐怖与惊悚元素",
         "心理创伤与精神困扰"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -9610,6 +10003,10 @@
       "warnings": [
         "恐怖与惊悚元素"
       ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -9688,6 +10085,10 @@
       "section": "奇幻特快车",
       "warnings": [
         "谋杀与暴力"
+      ],
+      "moods": [
+        "轻松",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9772,6 +10173,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "奇幻特快车",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9860,6 +10265,10 @@
         "12/10-19:45-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -9949,6 +10358,10 @@
       "warnings": [
         "谋杀与暴力"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -10036,6 +10449,10 @@
       "warnings": [
         "心理创伤与精神困扰"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -10118,6 +10535,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "经典影事",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10199,6 +10620,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "经典影事",
       "warnings": [],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10274,6 +10699,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "经典影事",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10356,6 +10785,10 @@
         "11/7-16:50-tp-vieshow-xinyi-hall-10": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10433,6 +10866,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "电影如何成为我们：策展人的再访",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10511,6 +10948,10 @@
       "section": "电影如何成为我们：策展人的再访",
       "warnings": [
         "自杀或结束生命议题"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10601,6 +11042,10 @@
         "11/15-10:20-tp-vieshow-xinyi-hall-12": "映后活动 · 策展人座谈（与本片连场）"
       },
       "warnings": [],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10681,6 +11126,10 @@
         "11/14-12:20-tp-vieshow-xinyi-hall-10": "映后活动 · 策展人座谈（与本片连场）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -10768,6 +11217,10 @@
       "warnings": [
         "谋杀与暴力"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -10853,6 +11306,10 @@
       "warnings": [
         "谋杀与暴力"
       ],
+      "moods": [
+        "沉重",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -10935,6 +11392,10 @@
       "warnings": [
         "性暴力与性骚扰",
         "经济压力"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11020,6 +11481,10 @@
       "warnings": [
         "性暴力与性骚扰"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -11101,6 +11566,10 @@
       "section": "致敬：今村昌平",
       "warnings": [
         "性与裸露内容"
+      ],
+      "moods": [
+        "浪漫",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11185,6 +11654,10 @@
       },
       "warnings": [
         "谋杀与暴力"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11272,6 +11745,10 @@
         "战争与历史创伤",
         "疾病与照护"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -11356,6 +11833,10 @@
       "warnings": [
         "谋杀与暴力",
         "监禁与司法压力"
+      ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11444,6 +11925,10 @@
         "11/13-18:30-tp-vieshow-xinyi-hall-11": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -11536,6 +12021,10 @@
         "谋杀与暴力",
         "死亡与哀伤"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -11626,6 +12115,10 @@
         "谋杀与暴力",
         "监禁与司法压力"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -11710,6 +12203,10 @@
       "section": "遇见大师",
       "warnings": [
         "心理创伤与精神困扰"
+      ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11802,6 +12299,10 @@
         "性与裸露内容",
         "自我伤害画面"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-03",
@@ -11882,6 +12383,10 @@
         "11/16-14:30-tp-muvie-titan-titan": "映后活动 · 大师讲堂：三谷幸喜（16:30，MUVIE TITAN）"
       },
       "warnings": [],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -11969,6 +12474,10 @@
         "悬疑命案与死亡题材",
         "轻度惊险与追逐场面"
       ],
+      "moods": [
+        "烧脑",
+        "轻松"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -12050,6 +12559,10 @@
         "11/8-10:20-tp-muvie-titan-titan": "映后活动 · 影人出席（嘉宾待公布）"
       },
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12129,6 +12642,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "神秘影片",
       "warnings": [],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12225,6 +12742,10 @@
         "11/14-21:00-tp-vieshow-xinyi-hall-10": "影片页列有本场，场次总表未列出，请以金马官网及现场公布为准"
       },
       "warnings": [],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12309,6 +12830,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "神秘影片",
       "warnings": [],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -12385,6 +12910,10 @@
       "subtitles": "原文发音，中文字幕",
       "section": "神秘影片",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",

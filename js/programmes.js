@@ -25,8 +25,16 @@ function progFilmGroups(pid,films){
   up.sort((a,b)=>(a.at===b.at?0:a.at<b.at?-1:1)||filmOrder(a.f,b.f)); gone.sort((a,b)=>b.at-a.at||a.f.cn.localeCompare(b.f.cn,"zh"));
   return {up:up.map(x=>x.f), gone:gone.map(x=>x.f)};
 }
+/* 按口味选片（2026-12-10）：在映或即将开始、且片单里已打口味标签的影片够多（shared/moods.js eligible）时，在单元选择下方显示口味开关。
+   多选取交集，开关上的数字是再选上它后剩下的部数；标签根据影片简介整理，开关下方写明「仅供参考」，与内容提示的说法一致。 */
+function progMoodsOn(p,films){return typeof SparrowMoods!=="undefined"&&progStatus(p)!=="ended"&&SparrowMoods.eligible(films);}
+function moodChipsHTML(pid,films){
+  const pool=films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)),cs=SparrowMoods.chips(pool,moodFilter);
+  return `<div class="filters mood-chips" role="group" aria-label="${esc(tr("按口味选片"))}">${cs.map(c=>`<button class="fchip" type="button" data-mood="${esc(c.tag)}" aria-pressed="${c.on}"${c.disabled?" disabled":""}>${esc(tr(c.tag))}<small>${c.count}</small></button>`).join("")}</div><p class="src mood-src">${esc(tr("口味标签根据影片简介整理，仅供参考；选多个时只显示同时符合的影片"))}</p>`;
+}
 function progFilmsHTML(pid,films){
-  const {up,gone}=progFilmGroups(pid,films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)));
+  const moodOn=moodFilter.length&&typeof SparrowMoods!=="undefined";
+  const {up,gone}=progFilmGroups(pid,films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)&&(!moodOn||SparrowMoods.matches(f,moodFilter))));
   const grid=(list,ended)=>`<div class="pg-grid${ended?" pg-gone":""}">${list.map(f=>progFilmCard(f,pid,ended)).join("")}</div>`;
   const upHTML=up.length?`<h3 class="blockh pg-grp" id="pg-up">即将放映 <small>UPCOMING · ${up.length} 部</small></h3>${grid(up)}`:`<h3 class="blockh pg-grp" id="pg-up">即将放映 <small>UPCOMING · 0 部</small></h3><div class="fd-noshow"><b>暂无待映场次</b><span>新场次公布后会更新到这里。</span></div>`;
   const goneHTML=gone.length?`<details class="pg-ended" id="pg-gone"${up.length?"":" open"}><summary class="blockh pg-grp">已结束 <small>ENDED · ${gone.length} 部</small></summary>${grid(gone,true)}</details>`:"";
@@ -60,7 +68,7 @@ function partsHTML(f){
   return `<section class="fd-block"><h3 class="fd-h">${esc(tr(f.screeningParts?.length?"联映影片":"收录短片"))}</h3>${f.parts.map((m,i)=>{
     const linked = F[f.screeningParts?.[i]];
     const aspect = globalThis.SparrowAspect?.format(linked?.aspectRatio ? linked : m, en);
-    return `<div class="fd-part"><b>${esc(en?m.en:m.cn)}</b>${linked?` <a class="text-button" href="#film-${esc(linked.id)}">${esc(tr("查看单片详情"))}</a>`:""}<small>${esc(en?m.cn:m.en)}${m.y?" · "+m.y:""}${m.min?" · "+m.min+(en?" min":"分钟"):""}${m.c?" · "+esc(m.c):""}</small>${m.dir?`<small>${esc(tr("导演"))}：${esc(en&&m.dirO?m.dirO:m.dir)}</small>`:""}${m.printSource?`<small>${esc(tr("影片版权"))}：${esc(en&&m.printSourceEn?m.printSourceEn:m.printSource)}</small>`:""}${aspect?`<small>${en?"Aspect ratio":"画幅"}：${esc(aspect.split("\n").join(" / "))}</small>`:""}${(en?m.synEn:m.syn)?`<p>${esc(en?m.synEn:m.syn)}</p>`:""}${(en?m.bioEn:m.bio)?`<p>${esc(tr("导演介绍"))}：${esc(en?m.bioEn:m.bio)}</p>`:""}${(m.honors||[]).length?`<ul class="fd-honors">${m.honors.map(honorHTML).join("")}</ul>`:""}</div>`;
+    return `<div class="fd-part"><b>${esc(en?m.en:m.cn)}</b>${linked?` <a class="text-button" href="#film-${esc(linked.id)}">${esc(tr("查看单片详情"))}</a>`:""}<small>${esc(en?m.cn:m.en)}${m.y?" · "+m.y:""}${m.min?" · "+m.min+(en?" min":"分钟"):""}${m.c?" · "+esc(m.c):""}</small>${m.dir?`<small>${esc(tr("导演"))}：${typeof partDirNamesHTML==="function"?partDirNamesHTML(f,i):esc(en&&m.dirO?m.dirO:m.dir)}</small>`:""}${m.printSource?`<small>${esc(tr("影片版权"))}：${esc(en&&m.printSourceEn?m.printSourceEn:m.printSource)}</small>`:""}${aspect?`<small>${en?"Aspect ratio":"画幅"}：${esc(aspect.split("\n").join(" / "))}</small>`:""}${(en?m.synEn:m.syn)?`<p>${esc(en?m.synEn:m.syn)}</p>`:""}${(en?m.bioEn:m.bio)?`<p>${esc(tr("导演介绍"))}：${esc(en?m.bioEn:m.bio)}</p>`:""}${(m.honors||[]).length?`<ul class="fd-honors">${m.honors.map(honorHTML).join("")}</ul>`:""}</div>`;
   }).join("")}</section>`;
 }
 
@@ -75,6 +83,7 @@ function eventsPage(pid){
   ${eventsBodyHTML(p,evKind)}</section>`;
 }
 let evProg="";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mood]");if(!b||b.disabled)return;const t=b.dataset.mood;moodFilter=moodFilter.includes(t)?moodFilter.filter(x=>x!==t):[...moodFilter,t];const y=window.scrollY;route();window.scrollTo(0,y);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-evkind]");if(!b)return;evKind=b.dataset.evkind;const y=window.scrollY;route();window.scrollTo(0,y);});
 function sectionNoteHTML(p, sec){
   if(!sec||!p||!p.sectionNotes)return "";
@@ -91,12 +100,12 @@ function juryHTML(p){
   return `<details class="jury-box"><summary class="ev-entry jury-sum"><i class="ev-ic" aria-hidden="true">◆</i><span><b>${esc(tr("评审团与竞赛名单"))}</b><small>${esc(p.jury.map(g=>LANG==="en"&&g.unitEn?g.unitEn:g.unit).filter(Boolean).join(" · "))}</small></span><em>${total} ${esc(tr("位"))}</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary><div class="jury-body">${p.jury.map(g=>`<section class="jury-unit"><h4>${esc(LANG==="en"&&g.unitEn?g.unitEn:g.unit||"")}</h4><ul class="jury-list">${(g.members||[]).map(m=>{const nm=LANG==="en"&&m.nameEn?m.nameEn:m.name,rl=LANG==="en"&&m.roleEn?m.roleEn:m.role,bio=LANG==="en"&&m.bioEn?m.bioEn:m.bio;return `<li class="jury-mem"><span class="jury-av" aria-hidden="true">${esc(String(nm||"?")[0])}</span><div class="jury-info"><div class="jury-head"><b>${esc(nm||"")}</b>${m.president?`<em class="jury-chair">${esc(tr("评审团主席"))}</em>`:""}${rl?`<small>${esc(rl)}</small>`:""}</div>${bio?`<p>${esc(bio)}</p>`:""}</div></li>`;}).join("")}</ul></section>`).join("")}</div></details>`;
 }
 function progVenuesOf(pid){
-  const shows=progShows(pid);
-  const ids=[...new Set(shows.map(s=>s.v))];
+  const p=PG[pid], shows=progShows(pid);
+  const ids=[...new Set([...shows.map(s=>s.v),...(Array.isArray(p?.venues)?p.venues:[])])];
   return VENUES.filter(v=>ids.includes(v.id)).map(v=>{
     const vs=shows.filter(s=>s.v===v.id), up=vs.filter(s=>!isPast(s));
     const hallIds=[...new Set(vs.map(s=>s.h))];
-    const halls=(v.halls||[]).filter(h=>hallIds.includes(h.id));
+    const halls=hallIds.length?(v.halls||[]).filter(h=>hallIds.includes(h.id)):(v.halls||[]);
     const hasAcc=!!(v.access?.length||halls.some(h=>h.access?.length));
     const filmN=new Set(up.filter(s=>F[s.id]&&!F[s.id].ev).map(s=>s.id)).size; // 只数还有待映场次的影片
     return {v, total:vs.length, up:up.length, halls, hasAcc, filmN};
@@ -323,7 +332,7 @@ function venueBoardHTML(pid,vid){
 function venueCardsHTML(pid,rows){
   return vmNearBarHTML()+(rows.map((r,i)=>{
     const v=r.v, num=String(i+1).padStart(2,"0"), mapUrl=typeof SparrowPlanner!=="undefined"?SparrowPlanner.mapURL(v):"", sel=vmSel===v.id, id=esc(v.id);
-    const trRows=v.transit?[["地铁",v.transit.metro],["公交",v.transit.bus],["停车",v.transit.parking],["提示",v.transit.note]].filter(x=>x[1]):[];
+    const trRows=v.transit?(typeof v.transit==="string"?[["提示",v.transit]]:[["地铁",v.transit.metro],["公交",v.transit.bus],["停车",v.transit.parking],["提示",v.transit.note]]).filter(x=>x[1]):[];
     const cnt=r.up?[r.filmN?tr(r.filmN+" 部"):"",tr("待映 "+r.up+" 场")].filter(Boolean).join(" · "):tr("暂无待映场次");
     return `<article class="vm-card${sel?" hi open":""}" id="vc-${id}"><header class="vm-ch" data-vsel="${id}"><button type="button" class="vm-idx mono" data-vfocus="${id}" title="${esc(tr("在地图上定位"))}">${num}</button><div class="vm-ct"><h3><button type="button" class="vm-name" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}">${esc(v.name)}</button></h3><small>${esc([v.city?tr(v.city):"",v.addr||"",r.km!=null?tr("距离")+" "+vmFmtKm(r.km):""].filter(Boolean).join(" · "))}</small></div>${mapUrl?`<a class="secondary-button vm-nav" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(tr("地图导航"))} ↗</a>`:""}</header>${r.halls.length?`<div class="vm-halls">${r.halls.map(h=>{const acc=[...(v.access||[]),...(h.access||[])];return `<span class="vm-hall">${esc(h.name)}${acc.length?` <em>${esc(tr("无障碍"))}</em>`:""}</span>`;}).join("")}</div>`:""}${trRows.length?`<dl class="vm-tr">${trRows.map(([k,val])=>`<dt>${esc(tr(k))}</dt><dd>${esc(val)}</dd>`).join("")}</dl>`:""}<button type="button" class="vm-open" data-vsel="${id}" aria-expanded="${sel}" aria-controls="vb-${id}" aria-label="${esc(tr(sel?"收起本院影片与排片":"看本院影片与排片"))}"><span>${sel?`<b>${esc(stripCity(v.short||v.name,v))}</b>`:esc(tr("看本院影片与排片"))}</span><em class="mono">${esc(cnt)}</em>${vbChevron}</button>${sel?`<div class="vm-board" id="vb-${id}">${venueBoardHTML(pid,v.id)}</div>`:""}</article>`;
   }).join("")||`<div class="fd-noshow"><b>${esc(tr("暂无影院排片信息"))}</b></div>`);
@@ -437,15 +446,16 @@ document.addEventListener("click",e=>{
   if(db){vmPick.day=db.dataset.vbday;vmBoardRefresh();}
 });
 function progPage(pid){
-  if(sectionProgramme!==pid){sectionFilter="";sectionProgramme=pid;}
+  if(sectionProgramme!==pid){sectionFilter="";sectionProgramme=pid;moodFilter=[];}
   const p=PG[pid]; if(!p){ notFoundPage("prog"); return; }
-  const shows=progShows(pid), fids=new Set(shows.map(x=>x.id)), films=catalogueFilms().filter(f=>f.prog===pid||p.sections?.[f.id]||p.members?.includes(f.id)||fids.has(f.id)).sort(filmOrder);
+  const shows=progShows(pid).filter(x=>!F[x.id]?.ev), films=FestivalStudio.filmsFor(p);
   topEl.innerHTML = `<div class="row"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg>返回</button><span class="sp"></span><span class="pill">${esc(p.kind)}</span></div>`;
   main.innerHTML = `<article class="pg">
     ${p.cover?`<div class="pg-cover"><img src="${p.cover}"${p.coverPos?` style="object-position:${p.coverPos}"`:""} alt="${esc(p.name)} 主视觉"></div>`:""}
     <div class="gut">
       <header class="pg-head"><small>${esc(p.en||"")}</small><h1>${esc(p.name)}</h1><p class="pg-sub">${statusTag(p)}${esc(p.sub)} · ${esc(p.period)}${p.city?`<span style="white-space:nowrap"> · ${esc(p.city)}</span>`:""}</p></header>
-      <div class="pstats pg-stats"><div><b>${films.length}</b><small>部影片</small></div><div><b>${shows.filter(x=>!F[x.id]?.ev).length}</b><small>场放映</small></div><div><b>${new Set(shows.map(x=>x.d)).size}</b><small>个放映日</small></div><div><b>${new Set(shows.map(x=>x.v+x.h)).size}</b><small>个影厅</small></div></div>
+      <div class="pstats pg-stats"><div><b>${films.length}</b><small>部影片</small></div><div><b>${shows.length}</b><small>场放映</small></div><div><b>${new Set(shows.map(x=>x.d)).size}</b><small>个放映日</small></div><div><b>${new Set(shows.map(x=>x.v+x.h)).size}</b><small>个影厅</small></div></div>
+      ${FestivalStudio.entry(p)}
       ${p.blurb?`<p class="pg-blurb">${esc(p.blurb)}</p>`:""}
       ${progActsHTML(p)}
       ${buyDirectHTML(p)}
@@ -456,9 +466,10 @@ function progPage(pid){
       ${p.ticket&&!p.noPageTicket&&progStatus(p)!=="ended"?ticketCardHTML({ticket:p.ticket,ticketPlatform:p.ticketPlatform,ticketHint:p.ticketHint},p.name,"prog:"+p.id,""):""}
       ${p.sections?`<div class="plan-scope sec-scope"><button class="schedule-filter" data-section-sel aria-haspopup="dialog"><span><small>${esc(tr("选择单元"))}</small><b>${esc(tr(secLabel(sectionFilter)))}</b></span><span class="scope-count">${tr(films.filter(f=>programmeFilmInSection(f,pid,sectionFilter)).length+" 部")}</span>${filterChevron}</button></div>`:""}
       ${sectionNoteHTML(p,sectionFilter)}
+      ${progMoodsOn(p,films)?moodChipsHTML(pid,films):""}
       <div class="plan-toolbar"><button class="primary-button" data-prog-jump="up">即将放映</button><button class="secondary-button" data-prog-jump="gone">已结束</button></div>
       <p class="src">场次与排片表自动同步 · 页面打开时每分钟检查更新</p>${films.length?progFilmsHTML(pid,films):`<div class="fd-noshow"><b>片单与场次即将公布</b><span>公布后会第一时间更新到这里。</span></div>`}
-    </div></article>`;
+    </div>${FestivalStudio.stickyBar(p)}</article>`;
 }
 /* 购票直达（2026-12-05）：院线新片专题（catalog 填了 filmTicketShortLink，即本专题影片购票码所属的麻雀映画小程序）显示「购票直达」。
    网页打不开 #小程序:// 短链，点了弹层说明：复制链接到微信聊天里点开、或微信搜索小程序；专题填了 filmTicketCode（小程序码图片）时一并显示，可长按识别 / 扫码。 */

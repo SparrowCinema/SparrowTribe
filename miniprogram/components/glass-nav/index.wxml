@@ -1,0 +1,5 @@
+<view class="gn {{on ? 'on' : ''}}" style="height:{{h}}px">
+  <view class="gn-glass" />
+  <view class="gn-bar" style="top:{{sb}}px;height:{{nh}}px;padding:0 {{pad}}px"><text class="gn-t">{{title}}</text></view>
+</view>
+<view class="gn-sp" style="height:{{h}}px" />

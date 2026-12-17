@@ -1,5 +1,6 @@
 const Taste=require('../../utils/taste.js'),C=require('../../utils/community.js');
 const T = require('../../utils/totop.js');
+const GN = require('../../utils/glassnav.js');
 const TB = require('../../utils/tabbar.js');
 const U = require('../../utils/util.js');
 const MyP = require('../../utils/myposter.js');
@@ -23,7 +24,7 @@ const t = I.tr;
 const app = getApp();
 
 Page({
-  onPageScroll(e) { T.scroll(this, e); },
+  onPageScroll(e) { T.scroll(this, e); GN.scroll(this, e); },
   toTop() { T.go(); },
   data: {collectionOpen:true,cuCfg:null,cuCmd:null,friendOpen:false,friends:[{u:'https://michelin.sparrowcinema.org/',img:'/images/brand/friend-michelin.png',n:'全球米其林餐厅名录',g:'去全球看电影，别忘了顺路吃点美食。',d:'收录全球米其林餐厅，可标记想去、记录去过，让每座城市的电影与美味同行。'}],collectionOpen:false,todayExpanded:false,careOpen:false,todayRows:[], i: {}, pp: {}, ppOpen: false, ppPage: 0, ppVol: 0, ppShelf: false, ppTab: 'stamps', lvAll: false, gt: 'level', cAll: false, gOpen: null, mcat: '', gr: {}, wide: false, ppSp: 0, ppK: 1, ppH: 0, ppCH: 0, ppCK: 1, spreads: [], ppLabel: '', rc: {}, rcOpen: false, rcY: [], rcM: [], rcP: [], rcSections: R.SECTIONS.map(x=>x[0]), rcIncludeNotes: false, fbOpen: false},
   switchLang() { app.switchLang(); },
@@ -53,7 +54,7 @@ Page({
     if(vol!==this.data.pp.vol){this.setData({ppVol:vol});this.buildPassport();}
     const sp=Math.floor(page/2);this.cuReset();
     this.setData({ppShelf:false,ppOpen:true,ppTab:'stamps',ppPage:page,ppSp:sp,'pp.hit':id,cuCfg:this.cuCfg(page,sp),cuCmd:null},()=>this.cuMeasure());this.spLabel();this.ensureSvg();
-    setTimeout(()=>wx.pageScrollTo({selector:'.fp',offsetTop:-8,duration:300}),120);
+    setTimeout(()=>wx.pageScrollTo({selector:'.fp',offsetTop:-(GN.height()+8),duration:300}),120);
     clearTimeout(this._hitT);this._hitT=setTimeout(()=>this.setData({'pp.hit':''}),2400);},
   toggleToday(){this.setData({todayExpanded:!this.data.todayExpanded});},
   toggleCare(){this.setData({careOpen:!this.data.careOpen});},
@@ -65,11 +66,11 @@ Page({
     TB.mark(this, 'pp');
     const data = app.globalData.data, idx = U.index(data), list = W.entries(data, idx);
     const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
-    const st = { n: list.length, progs: new Set(list.map(e => idx.progOf(e.f).id)).size, venues: new Set(list.filter(e => e.s).map(e => e.s.v)).size,
+    const st = { n: list.length, progs: new Set([].concat(...list.map(e => W.progsOf(e, data, idx).map(p => p.id)))).size, venues: new Set(list.filter(e => e.s).map(e => e.s.v)).size,
       avg: rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—', hm: Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0') };
     this._stSrc = {};
     const stamps = list.map((e, k) => {
-      const lk = R.look(e.id), p = idx.progOf(e.f), r = e.rec.r || 0;
+      const lk = R.look(e.id), p = W.progsOf(e, data, idx)[0], r = e.rec.r || 0;
       const stt = R.stampTitle(e.f.cn, lk.shape); // 片名排版与网站 / 长图印章同一套（shared/recap.js 的 stampTitle）
       // 印章画面与网站护照同一份 SVG（shared/recap.js 的 stampSVG）。不带 SVG 滤镜，保证文字清晰；油墨纹理由 my.wxss 的 .st 遮罩提供（较网站淡一些）。只在当前页附近按需生成（见 ensureSvg）
       const q = R.stampPose(e.id, k % 15);
@@ -341,21 +342,52 @@ Page({
   toPosterWall(){wx.navigateTo({url:'/packages/collect/poster-wall/poster-wall'});},
   setRcSections(e){const values=e.detail.value||[],sections=R.SECTIONS.map(x=>x[0]).filter(k=>values.includes(k));this.setData({rcSections:sections});try{wx.setStorageSync('sk-recap-sections-v1',sections);}catch(err){}this.buildRecap();},
   setRcIncludeNotes(e){const on=(e.detail.value||[]).includes('1');this.setData({rcIncludeNotes:on});},
-  // ===== 影院观影结算：按年份 / 专题 =====
-  recapScope() {
-    const data = app.globalData.data, idx = U.index(data), Y = this.data.rcY || [], M = this.data.rcM || [], P = this.data.rcP || [];
-    const E = Y.length ? Y : M.length ? [...new Set(M.map(k => k.slice(0, 4)))] : null;
-    return W.entries(data, idx).filter(e => { const y = e.rec.d.slice(0, 4), m = e.rec.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return !P.length || P.includes(idx.progOf(e.f).id); });
+  // ===== 我的观影总账（原「影展观影结算」）：按年份 / 专题 =====
+  recapScope(pool = this.recapCandidates()) {
+    return R.selectedFilms(pool, this._rcExcluded || new Set());
   },
+  pickRecapPhoto() {
+    wx.chooseMedia({count:1,mediaType:['image'],sourceType:['album','camera'],sizeType:['compressed'],
+      success:res=>{const file=res.tempFiles[0];if(file && this.data.rcOpen)this.setData({rcPhoto:file.tempFilePath});},
+      fail:err=>{if(!/cancel/.test(err.errMsg||''))wx.showToast({title:I.isEn()?'Cannot select photo':'无法选择照片，请检查权限',icon:'none'});}
+    });
+  },
+  removeRecapPhoto() { this.setData({rcPhoto:''}); },
+  setRcCaption(e) { this.setData({rcCaption:e.detail.value}); },
+  toggleRcFilms() {
+    this.setData({ rcFilmsOpen: !this.data.rcFilmsOpen, rcProgOpen: false });
+  },
+  pickRcFilm(e) {
+    const {id, action} = e.currentTarget.dataset;
+    const excluded = this._rcExcluded;
+    if (action) {
+      this.recapCandidates().forEach(f => action === 'all' ? excluded.delete(f.id) : excluded.add(f.id));
+    } else if (excluded.has(id)) excluded.delete(id);
+    else excluded.add(id);
+    this.buildRecap();
+  },
+  recapCandidates() {
+    const data = app.globalData.data, idx = U.index(data), Y = this.data.rcY || [], M = this.data.rcM || [], P = this.data.rcP || [];
+    const keep = this.recapKeep();
+    return W.entries(data, idx).filter(e => keep(e.rec) && (!P.length || W.watchedIn(e, data, idx, keep).some(p => P.includes(p.id))));
+  },
+  // 某次观影是否落在所选年份 / 月份里（2026-12-15：按专题归类时只看所选时段内的那几次观影，与网站 recapInTime 一致）
+  recapKeep() {
+    const Y = this.data.rcY || [], M = this.data.rcM || [], E = Y.length ? Y : M.length ? [...new Set(M.map(k => k.slice(0, 4)))] : null;
+    return v => { if (!v || !v.d) return false; const y = v.d.slice(0, 4), m = v.d.slice(0, 7); if (E && !E.includes(y)) return false; if (M.some(k => k.startsWith(y)) && !M.includes(m)) return false; return true; };
+  },
+  // 总账里这部片算哪个专题：所选时段内实际观影所在的专题（按专题筛选时取选中的那个）；对不上任何专题时为 null，专题分布里归「其他」
+  recapProgOf(e, data, idx) { const P = this.data.rcP || [], ps = W.watchedIn(e, data, idx, this.recapKeep()); return (P.length && ps.find(p => P.includes(p.id))) || ps[0] || null; },
   // 年份单选；月份 / 专题多选，空 = 全部
   buildRecap() {
     const data = app.globalData.data, idx = U.index(data), all = W.entries(data, idx);
-    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => idx.progOf(e.f).id === id));
+    const years = [...new Set(all.map(e => e.rec.d.slice(0, 4)))].sort().reverse(), pids = data.programmes.map(p => p.id).filter(id => all.some(e => W.watchedIn(e, data, idx).some(p => p.id === id)));
     if(!this._recapYearReady){this.setData({rcY:years.slice(0,1)});this._recapYearReady=true;}
     const y = (this.data.rcY || []).filter(v => years.includes(v)).slice(0,1), p = (this.data.rcP || []).filter(v => pids.includes(v));
     const m = (this.data.rcM || []).filter(k => all.some(e => e.rec.d.slice(0, 7) === k) && y.includes(k.slice(0, 4)));
     this.setData({ rcY: y, rcP: p, rcM: m });
-    const list = this.recapScope(), rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
+    if(!this._rcExcluded)this._rcExcluded=new Set();
+    const pool = this.recapCandidates(), list = this.recapScope(pool), rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
     const notesInScope = typeof Notes.get === 'function' ? list.filter(e => { const n = Notes.get(e.id); return n && n.rc && n.text; }).length : 0;
     const ys = y;
     const nb = n => n + (I.isEn() ? (n === 1 ? ' film' : ' films') : ' 部');
@@ -365,7 +397,11 @@ Page({
       return { y: Y, cells: Array.from({ length: 12 }, (_, i) => { const k = Y + '-' + String(i + 1).padStart(2, '0'), c = cnt[k] || 0, on = m.includes(k);
         return { v: k, n: String(i + 1), c, cs: c ? nb(c) : '—', on, bg: c && !on ? 'background:rgba(142,42,34,' + (0.14 + 0.46 * c / max).toFixed(2) + ');border-color:rgba(142,42,34,' + (0.22 + 0.46 * c / max).toFixed(2) + ')' : '' }; }) }; });
     const ycnt = {}; all.forEach(e => { const k = e.rec.d.slice(0, 4); ycnt[k] = (ycnt[k] || 0) + 1; });
-    this.setData({ rc: { sections:R.SECTIONS.map(([id,label])=>({id,label:t(label),on:this.data.rcSections.includes(id)})), sectionCount:this.data.rcSections.length, notesInScope, grids, years: [{ v: 'all', n: t('全部年份'), c: nb(all.length), on: !y.length }].concat(years.map(v => ({ v, n: v, c: nb(ycnt[v]), on: y.includes(v) }))), mSel: m.length ? (I.isEn() ? m.length + ' selected' : '已选 ' + m.length + ' 个月') : '', progSearch:pids.length>4,progLabel:p.length?p.map(v=>idx.PG[v].name).join('、'):t('全部专题'), progs: [{ v: 'all', n: t('全部专题'), on: !p.length }].concat(pids.filter(v=>!this.data.rcProgQuery||idx.PG[v].name.toLocaleLowerCase().includes(this.data.rcProgQuery.toLocaleLowerCase())).map(v => ({ v, n: idx.PG[v].name, on: p.includes(v) }))),
+    this.setData({ rc: {
+      cover:this.data.rcSections.includes('cover'),
+      films: pool.map(e => ({id:e.id, title:e.f.cn, on:!this._rcExcluded.has(e.id),
+        meta:[e.rec.d,e.venueFull || e.venue,(this.recapProgOf(e, data, idx) || {}).name].filter(Boolean).join(' · ')})),
+      sections:R.SECTIONS.map(([id,label])=>({id,label:t(label),on:this.data.rcSections.includes(id)})), sectionCount:this.data.rcSections.length, notesInScope, grids, years: [{ v: 'all', n: t('全部年份'), c: nb(all.length), on: !y.length }].concat(years.map(v => ({ v, n: v, c: nb(ycnt[v]), on: y.includes(v) }))), mSel: m.length ? (I.isEn() ? m.length + ' selected' : '已选 ' + m.length + ' 个月') : '', progSearch:pids.length>4,progLabel:p.length?p.map(v=>idx.PG[v].name).join('、'):t('全部专题'), progs: [{ v: 'all', n: t('全部专题'), on: !p.length }].concat(pids.filter(v=>!this.data.rcProgQuery||idx.PG[v].name.toLocaleLowerCase().includes(this.data.rcProgQuery.toLocaleLowerCase())).map(v => ({ v, n: idx.PG[v].name, on: p.includes(v) }))),
       n: list.length, hm: Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), avg: rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—' } });
   },
   recapSub(list, idx) {
@@ -377,9 +413,11 @@ Page({
   },
   openRecap() {
     const data = app.globalData.data; if (!W.entries(data, U.index(data)).length) { wx.showToast({ title: t('先在影片页点「看过」，盖下第一枚印章'), icon: 'none' }); return; }
-    this.buildRecap(); this.setData({ rcOpen: true });
+    this._rcExcluded = new Set();
+    this.setData({ rcOpen: true, rcPhoto:'', rcCaption:'', rcFilmsOpen:false, rcProgOpen:false, rcProgQuery:'', rcIncludeNotes:false });
+    this.buildRecap();
   },
-  closeRecap() { this.setData({ rcOpen: false }); },
+  closeRecap() { this.setData({ rcOpen: false, rcPhoto:'' }); },
   setRcM(e) { const d = e.currentTarget.dataset; if (d.v === 'all') this.setData({ rcM: [] }); else if (d.c === 0) return; else { const c = this.data.rcM || []; this.setData({ rcM: c.includes(d.v) ? c.filter(x => x !== d.v) : c.concat(d.v) }); } this.buildRecap(); },
   copyContact(e) { const v = e.currentTarget.dataset.v; wx.setClipboardData({ data: v, success: () => wx.showToast({ title: /^https?:/.test(v) ? t('链接已复制') : t('已复制') + ' ' + v, icon: 'none' }) }); },
   toggleFriend() { this.setData({ friendOpen: !this.data.friendOpen }); },
@@ -389,11 +427,11 @@ Page({
   toggleAppearance(){this.setData({appearanceOpen:!this.data.appearanceOpen});},
   toggleRcProgrammes(){this.setData({rcProgOpen:!this.data.rcProgOpen});},
   searchRcProgrammes(e){this.setData({rcProgQuery:e.detail.value});this.buildRecap();},
-  setRcP(e) { const v = e.currentTarget.dataset.v, c = this.data.rcP || []; this.setData({ rcP: v === 'all' ? [] : c.includes(v) ? c.filter(x => x !== v) : c.concat(v) }); this.buildRecap(); },
+  setRcP(e) { const v = e.currentTarget.dataset.v, c = this.data.rcP || []; this.setData({ rcProgOpen:false, rcProgQuery:'', rcFilmsOpen:false, rcP: v === 'all' ? [] : c.includes(v) ? c.filter(x => x !== v) : c.concat(v) }); this.buildRecap(); },
   noop() { },
   makeRecap() {
     const list = this.recapScope(); if (!list.length || !this.data.rcSections.length || this.busy) return;
-    const sections=[...this.data.rcSections], includeNotes=!!this.data.rcIncludeNotes;this.busy = true; wx.showLoading({ title: t('正在生成观影结算…'), mask: true });
+    const sections=[...this.data.rcSections], includeNotes=!!this.data.rcIncludeNotes;this.busy = true; wx.showLoading({ title: t('正在生成观影总账…'), mask: true });
     const fail = () => { this.busy = false; wx.hideLoading(); wx.showToast({ title: t('图片生成失败，请稍后再试'), icon: 'none' }); };
     const data = app.globalData.data, idx = U.index(data);
     wx.createSelectorQuery().select('#recap').fields({ node: true, size: true }).exec(async res => {
@@ -403,23 +441,24 @@ Page({
         const imgs = {}; await Promise.all((sections.includes('favorite')||sections.includes('list')?list:[]).map(async e => { imgs[e.id] = await load(MyP.pick(e.f) || U.poster(e.f)); }));
         const marks = await Promise.all(['/images/brand/sparrow-movies-sq.png', '/images/brand/sparrow-tribe-sq.png'].map(load));
         const qrImg = await load('/images/brand/miniprogram-code.jpg');
-        const items = list.map(e => { const lk = R.look(e.id), p = idx.progOf(e.f), n = includeNotes && typeof Notes.get === 'function' ? Notes.get(e.id) : null; return { id: e.id, title: e.f.cn, en: e.f.en || e.f.o || '', date: e.rec.d, dstamp: R.dstamp(e.rec.d), venue: I.isEn() ? e.venue : e.venueFull, vs: e.venue, score: e.rec.r || 0, color: lk.ink, shape: lk.shape, tilt: lk.tilt, top: (p && p.en) || 'SPARROW FILM PASSPORT', prog: p ? p.name : '', img: imgs[e.id], note: n && n.rc && n.text ? n.text : '' }; });
-        const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0), months = {};
-        list.forEach(e => { const m = +e.rec.d.slice(5, 7); months[m] = (months[m] || 0) + 1; });
-        const topM = Object.keys(months).sort((a, b) => months[b] - months[a] || a - b)[0];
-        const byP = {}; list.forEach(e => { const p = idx.progOf(e.f); const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
+        const items = list.map(e => { const lk = R.look(e.id), p = this.recapProgOf(e, data, idx), n = includeNotes && typeof Notes.get === 'function' ? Notes.get(e.id) : null; return { id: e.id, title: e.f.cn, en: e.f.en || e.f.o || '', date: e.rec.d, dstamp: R.dstamp(e.rec.d), venue: I.isEn() ? e.venue : e.venueFull, vs: e.venue, score: e.rec.r || 0, color: lk.ink, shape: lk.shape, tilt: lk.tilt, top: (p && p.en) || 'SPARROW FILM PASSPORT', prog: p ? p.name : '', img: imgs[e.id], note: n && n.rc && n.text ? n.text : '' }; });
+        const rated = list.filter(e => e.rec.r), mins = list.reduce((n, e) => n + (e.f.min || 0), 0);
+        const byP = {}; list.forEach(e => { const p = this.recapProgOf(e, data, idx) || { id: '', name: t('其他') }; const g = byP[p.id] = byP[p.id] || { name: p.name, n: 0, sum: 0, k: 0 }; g.n++; if (e.rec.r) { g.sum += e.rec.r; g.k++; } });
         const years = [...new Set(list.map(e => e.rec.d.slice(0, 4)))].sort();
-        const o = { title: t('我的影院观影结算'), sub: this.recapSub(list, idx),
-          kicker: 'SPARROW FILM PASSPORT · MY CINEMA RECAP', yearTag: years[years.length - 1],
+        const photoPath=sections.includes('cover') && this.data.rcPhoto;
+        const photo=photoPath ? await load(photoPath) : null;
+        if(photoPath && !photo)return fail();
+        const o = { photo, caption:(this.data.rcCaption || '').trim(), title: (I.isEn()?'My Film Ledger':'我的观影总账'), sub: this.recapSub(list, idx),
+          kicker: 'SPARROW FILM PASSPORT · MY FESTIVAL RECAP', yearTag: years[years.length - 1],
           stats: [[list.length, t('部影片')], [Math.floor(mins / 60) + 'h' + String(mins % 60).padStart(2, '0'), t('银幕时长')], [rated.length ? (rated.reduce((n, e) => n + e.rec.r, 0) / rated.length).toFixed(1) : '—', t('平均评分')],
-            [new Set(list.filter(e => e.s).map(e => e.s.v)).size, t('家影院')], [Object.keys(byP).length, t('个专题')], [topM ? t(topM + '月') : '—', t('看得最多的月份')]],
+            [new Set(list.filter(e => e.s).map(e => e.s.v)).size, t('家影院')], ...R.festivalStats(items, I.isEn())],
           fav: items.filter(x => x.score).sort((a, b) => b.score - a.score || b.date.localeCompare(a.date))[0] || null,
           progs: Object.keys(byP).map(k => ({ name: byP[k].name, n: byP[k].n, avg: byP[k].k ? byP[k].sum / byP[k].k : 0 })).sort((a, b) => b.n - a.n),
           sections, includeNotes, items, qr: null, qrImg, marks, T: t, en: I.isEn() };
         if(!R.heightOf(o)){this.busy=false;wx.hideLoading();wx.showToast({title:t('所选项目暂无内容，请选择其他项目'),icon:'none'});return;}
         const k = 0.6; canvas.width = Math.round(R.W * k); canvas.height = Math.round(R.heightOf(o) * k);
         const c = canvas.getContext('2d'); c.scale(k, k); R.draw(c, o);
-        wx.canvasToTempFilePath({ canvas, fileType: 'png', success: r => { this.busy = false; wx.hideLoading(); this.setData({ rcOpen: false }); this.showImage(r.tempFilePath); }, fail: () => fail() });
+        wx.canvasToTempFilePath({ canvas, fileType: 'png', success: r => { this.busy = false; wx.hideLoading(); this.setData({ rcOpen: false, rcPhoto:'' }); this.showImage(r.tempFilePath); }, fail: () => fail() });
       } catch (err) { fail(); }
     });
   },

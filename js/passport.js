@@ -14,6 +14,14 @@ function watchGuess(id){const past=SH.filter(s=>s.id===id&&isPast(s)),mine=past.
 function watchShow(rec){const k=rec&&rec.k&&resolveKey(rec.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===rec.d?s:null;}
 function watchEntries(){return Object.keys(watched).filter(id=>F[id]&&watched[id]&&!watched[id].del&&watched[id].d).map(id=>{const rec=watched[id],s=watchShow(rec);return {id,f:F[id],rec,s,venue:s?vShort(VN[s.v]):''};})
   .sort((a,b)=>a.rec.d.localeCompare(b.rec.d)||(a.s&&b.s?showDate(a.s)-showDate(b.s):0)||a.id.localeCompare(b.id));}
+/* 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（shared/recap.js 的 watchProgrammes），同一部片在几个影展放映时，在哪个影展看的就算哪个 */
+function watchOpts(e){return {main:progOf(e.f),progs:filmProgsOf(e.f).map(x=>x.p),
+  showOf:v=>{const k=v.k&&resolveKey(v.k),s=k&&SH.find(x=>keyOf(x)===k);return s&&showIso(s)===v.d?s:null;},progOfShow:s=>PG[s.p],showsOnDay:v=>SH.filter(s=>s.id===e.id&&showIso(s)===v.d)};}
+const watchViews=e=>window.SparrowGrowth?window.SparrowGrowth.views(e.rec):[e.rec];
+function watchProgs(e){if(!e._pg)e._pg=window.SparrowRecap.watchProgrammes(watchViews(e),watchOpts(e));return e._pg;}
+/* 按专题筛选用（海报墙、观影总账）：只算对得上的专题，对不上的不算进任何专题；keep 只看满足条件的那几次观影（所选年份 / 月份） */
+function watchedProgs(e,keep){return window.SparrowRecap.watchedIn(keep?watchViews(e).filter(keep):watchViews(e),watchOpts(e));}
+const watchProg=e=>watchProgs(e)[0];
 /* ===== 想看（2026-11-16）=====
    本机 localStorage「sparrow-want-v1」：{影片id:{t}|{del:1,t}}，随个人档案云端同步（shared/psync.js 的 want）。
    看过（盖章）后自动不再算想看。「sparrow-want-seen-v1」只存在本机：{影片id:[已见过的待映场次键]}，
@@ -185,7 +193,7 @@ function noteOpen(id){
       '</div></div></div>'+
       '<div class="nt-opts" role="group" aria-label="'+esc(ppV('笔记用途','Note options'))+'">'+
         '<label class="nt-chk"><input type="checkbox" id="nt-tb"'+(n&&n.tb?' checked':'')+'><span><b>'+ppV('印在典藏票根背面','Print on ticket back')+'</b><small>'+ppV('节选印在本片票根背面','Short quote on ticket back')+'</small></span></label>'+
-        '<label class="nt-chk"><input type="checkbox" id="nt-rc"'+(n&&n.rc?' checked':'')+'><span><b>'+ppV('收进年度观影总结','Include in annual recap')+'</b><small>'+ppV('生成观影结算长图时可选附带','Optional quote in recap poster')+'</small></span></label>'+
+        '<label class="nt-chk"><input type="checkbox" id="nt-rc"'+(n&&n.rc?' checked':'')+'><span><b>'+ppV('收进观影总账','Include in film ledger')+'</b><small>'+ppV('生成观影总账长图时可选附带','Optional quote in recap poster')+'</small></span></label>'+
       '</div>'+
     '</div>'+
     '</section></div>');
@@ -239,7 +247,7 @@ function refreshMyRate(id){const b=document.getElementById('my-rate');if(b&&F[id
 // —— 印章（SVG）——
 /* 片名排版改用 shared/recap.js 的 SparrowRecap.stampTitle（2026-11-18） */
 // 印章 SVG 与姿态在 shared/recap.js（stampSVG / stampPose），小程序护照用同一份（inline 模式当图片显示）
-function stampSVG(e,inline){const p=progOf(e.f);return window.SparrowRecap.stampSVG({id:e.id,title:e.f.cn,top:(p&&p.en)||'',venue:e.venue||'影院观影',date:e.rec.d,r:e.rec.r||0,views:window.SparrowGrowth?window.SparrowGrowth.views(e.rec).length:0},inline?{inline:true}:undefined);}
+function stampSVG(e,inline){const p=watchProg(e);return window.SparrowRecap.stampSVG({id:e.id,title:e.f.cn,top:(p&&p.en)||'',venue:e.venue||'影院观影',date:e.rec.d,r:e.rec.r||0,views:window.SparrowGrowth?window.SparrowGrowth.views(e.rec).length:0},inline?{inline:true}:undefined);}
 
 // —— 护照（封面 → 资料页 → 印章页，单页翻动）——
 const PP={mc:'',open:false,page:0,busy:false,vol:0,shelf:false,tab:'stamps',lvAll:false,gt:'level',cAll:false,gOpen:null},PP_PER=15,PP_VOL=285; // 每册 = 1 资料页 + 19 印章页（每页 15 枚）= 20 页 = 10 个跨页；满册自动换下一册
@@ -249,7 +257,7 @@ function ppCur(){const all=watchEntries(),vols=ppVols(all);PP.vol=Math.min(Math.
 const ppYM=d=>d?d.slice(0,7).replace('-','.'):'';
 function ppRange(list){return list.length?(ppYM(list[0].rec.d)===ppYM(list[list.length-1].rec.d)?ppYM(list[0].rec.d):ppYM(list[0].rec.d)+' – '+ppYM(list[list.length-1].rec.d)):'—';}
 const PP_EMBLEM='<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="36" stroke-dasharray="2 4"/><circle cx="60" cy="60" r="7"/>'+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3-Math.PI/2;return '<circle cx="'+(60+21*Math.cos(a)).toFixed(1)+'" cy="'+(60+21*Math.sin(a)).toFixed(1)+'" r="8"/>';}).join('')+'<path d="M60 16v-8M60 112v-8M16 60H8M112 60h-8"/><path d="M38 100c6 5 14 8 22 8s16-3 22-8M30 92c-6-8-9-19-8-30M90 92c6-8 9-19 8-30" stroke-dasharray="1 3"/></svg>';
-function passportStats(list){const venues=new Set(list.filter(e=>e.s).map(e=>e.s.v)),progs=new Set(list.map(e=>progOf(e.f).id)),rated=list.filter(e=>e.rec.r),mins=list.reduce((n,e)=>n+(e.f.min||0),0);
+function passportStats(list){const venues=new Set(list.filter(e=>e.s).map(e=>e.s.v)),progs=new Set(list.flatMap(e=>watchProgs(e).map(p=>p.id))),rated=list.filter(e=>e.rec.r),mins=list.reduce((n,e)=>n+(e.f.min||0),0);
   return {n:list.length,venues:venues.size,progs:progs.size,avg:rated.length?rated.reduce((n,e)=>n+e.rec.r,0)/rated.length:0,mins,hm:Math.floor(mins/60)+'h'+pad2(mins%60)};}
 function passportPages(list){const pages=['id'];for(let i=0;i<Math.max(1,list.length);i+=PP_PER)pages.push(i);return pages;}
 // 印章像真护照那样盖：位置略有偏移、角度各不相同，边缘允许轻微重叠（同一枚章每次位置固定）
@@ -320,7 +328,7 @@ function passportHTML(){const C=ppCur(),list=C.list,pages=passportPages(list),n=
     '<div class="fp-tabs" role="tablist"><button role="tab" aria-selected="'+(PP.tab!=='growth')+'" data-pp="tab" data-t="stamps">'+ppV('签章','Stamps')+'</button><button role="tab" aria-selected="'+(PP.tab==='growth')+'" data-pp="tab" data-t="growth">'+ppV('成长','Growth')+'</button></div>'+
     (PP.tab==='growth'?growthHTML():PP.shelf?ppShelfHTML(C):PP.open?bookHTML(list,n)+'<div class="fp-close-row"><span>'+ppV('左右滑动翻页','Swipe to turn pages')+'</span><span>'+(C.nv>1?'<button class="text-button" data-pp="shelf">'+ppV('书架','Shelf')+' · '+C.nv+ppV(' 册',' vols')+'</button> ':'')+'<button class="text-button" data-pp="close">合上护照</button></span></div>'
       :'<div class="fp-collection"><div class="fp-cover-stage">'+cover+'<p class="fp-cap">'+(C.nv>1?ppV('第 '+C.vol+' 册 · 共 '+C.nv+' 册 · ','Vol. '+C.vol+' of '+C.nv+' · '):'')+'轻触封面，翻开你的银幕旅程 ↗</p></div><div class="fp-collection-copy"><span class="fp-archive-label">A PERSONAL FILM ARCHIVE</span><h3>每一场，<br>都值得留下。</h3><p>看过、评分、盖章。<br>让喜欢的电影，成为你的独家收藏。</p>'+tallies+'<button class="fp-explore" data-library-mine="watched">查看我的已看影片 <span>↗</span></button><button class="fp-explore" data-tab="taste-compare">'+ppV('和朋友比比电影口味','Compare film tastes')+' <span>↗</span></button>'+(C.nv>1?'<button class="fp-explore" data-pp="shelf">'+ppV('护照书架 · 共 '+C.nv+' 册','Passport shelf · '+C.nv+' volumes')+' <span>↗</span></button>':'')+'</div></div>')+
-    '<button class="fp-recap" data-pp="recap"><span class="recap-emblem" aria-hidden="true">'+PP_EMBLEM+'</span><span class="recap-copy"><small>我的银幕足迹</small><b>生成我的影院观影结算</b><span>按年份与专题，收藏印章与评分。</span></span><i aria-hidden="true">↗</i></button>'+
+    '<button class="fp-recap" data-pp="recap"><span class="recap-emblem" aria-hidden="true">'+PP_EMBLEM+'</span><span class="recap-copy"><small>我的银幕足迹</small><b>生成我的观影总账</b><span>按年份汇总全部影展、院线与艺术影院的印章和评分。</span></span><i aria-hidden="true">↗</i></button>'+
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pp-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="11" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.05" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg></section>';}
 function sizeBook(){document.querySelectorAll('#fp .fp-book,#fp .fp-cover').forEach(el=>{const w=el.clientWidth;if(w)el.style.setProperty('--u',(w/(el.classList.contains('fp-spread')?200:100))+'px');});}
 let ppWasSpread=ppSpread();
@@ -439,10 +447,10 @@ document.addEventListener('click',e=>{
   const wl=e.target.closest('[data-want-list]');
   if(wl){fmine='want';ffilt=fcity=fyear=freg=flen=ftrait='all';fq='';if(location.hash==='#films')films();else location.hash='films';return;}
   const sv=e.target.closest('[data-seen]');
-  if(sv){const id=sv.dataset.seen;if(!(watched[id]&&watched[id].d))stat('watched',id);if(watched[id]&&watched[id].d){if(!confirm(tr('移出观影护照？这部电影的印章和评分会一起删除。')))return;unstamp(id);return;}else{watched[id]=Object.assign({r:0,t:Date.now()},watchGuess(id));saveWatched();toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();}refreshMyRate(id);return;}
+  if(sv){const id=sv.dataset.seen;if(!(watched[id]&&watched[id].d))stat('watched',id);if(watched[id]&&watched[id].d){if(!confirm(tr('移出观影护照？这部电影的印章和评分会一起删除。')))return;unstamp(id);return;}else{watched[id]=Object.assign({r:0,t:Date.now()},watchGuess(id));saveWatched();toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();refreshMyRate(id);if(typeof fxPlayAt==='function')fxPlayAt('stamp',document.querySelector('#my-rate .mr-stamp'));return;}refreshMyRate(id);return;}
   const taste=e.target.closest('[data-taste]');if(taste){const id=taste.dataset.taste,k=taste.dataset.key,v=+taste.dataset.value,rec=watched[id];if(rec&&rec.d&&['fun','bore'].includes(k)&&window.SparrowTaste.valid(v)){watched[id]=window.SparrowTaste.rateForCommunity(rec,k,v);saveWatched();refreshMyRate(id);}return;}
   const rt=e.target.closest('[data-rate]');
-  if(rt){const id=rt.dataset.rate,v=+rt.dataset.v,isNew=!(watched[id]&&watched[id].d);if(isNew)watched[id]=Object.assign({r:0},watchGuess(id));{const G=window.SparrowGrowth,vs=G.views(watched[id]);if(vs.length>1){vs[vs.length-1].r=vs[vs.length-1].r===v?0:v;watched[id].v=vs;G.normRec(watched[id]);}else watched[id].r=watched[id].r===v?0:v;}watched[id].t=Date.now();saveWatched();if(isNew){toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();}refreshMyRate(id);return;}
+  if(rt){const id=rt.dataset.rate,v=+rt.dataset.v,isNew=!(watched[id]&&watched[id].d);if(isNew)watched[id]=Object.assign({r:0},watchGuess(id));{const G=window.SparrowGrowth,vs=G.views(watched[id]);if(vs.length>1){vs[vs.length-1].r=vs[vs.length-1].r===v?0:v;watched[id].v=vs;G.normRec(watched[id]);}else watched[id].r=watched[id].r===v?0:v;}watched[id].t=Date.now();saveWatched();if(isNew){toast('已盖章 · 加入观影护照');if(typeof safeNudge==='function')safeNudge();}refreshMyRate(id);if(isNew)if(typeof fxPlayAt==='function')fxPlayAt('stamp',document.querySelector('#my-rate .mr-stamp'));return;}
   const pp=e.target.closest('[data-pp]');
   if(pp){if(performance.now()<ppSuppress){e.preventDefault();return;}const a=pp.dataset.pp;
     if(a==='recap'){openRecap();return;}

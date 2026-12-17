@@ -1,4 +1,5 @@
 const T = require('../../utils/tickets.js');
+const Fx = require('../../utils/fx.js'); // 签到成功的盖章小动画
 const Tix = require('../../utils/ticketstore.js');
 const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
@@ -41,6 +42,7 @@ Page({
     this.tryRun();
   },
   onUnload() {
+    Fx.leave(this);
     if (this._waitTimer) clearTimeout(this._waitTimer);
     if (this.offData) this.offData();
   },
@@ -93,7 +95,7 @@ Page({
       } catch (e) {
         ed = T.editionLines({ issue: r.no, showNo: r.sno, checkedIn: r.ci || Date.now() });
       }
-      this.setData({ state: 'ok', again: !!r.again, ticketKey: r.key || '', filmId: r.film || s.id, ed });
+      this.setData({ state: 'ok', again: !!r.again, ticketKey: r.key || '', filmId: r.film || s.id, ed }, () => { if (!r.again) Fx.play(this, 'stamp', { at: '.ci-poster', k: 1.3, max: 240 }); });
       return;
     }
     this.setData({

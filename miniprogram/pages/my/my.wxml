@@ -1,6 +1,7 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <wxs src="./curl-ctl.wxs" module="CU" />
+<glass-nav title="{{L.t(i,'我的观影护照')}}" on="{{gnOn}}" />
 <view class="brandbar">
   <image class="sq" src="{{dk ? '/images/brand/sparrow-movies-sq-dark.png' : '/images/brand/sparrow-movies-sq.png'}}" mode="aspectFit" />
   <text class="x">×</text>
@@ -128,7 +129,8 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
  <view class="menu card">
   <view class="me-row" hover-class="hv" bindtap="openLibrary" data-mode="want"><image class="me-ic" src="/images/menu/want.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'想看清单')}}</text><text class="me-s">{{wantSub}}</text></view><text class="me-go">›</text></view>
   <view class="me-row" hover-class="hv" bindtap="toPlan"><image class="me-ic" src="/images/menu/plan.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'个人排片')}}</text><text class="me-s">{{planSub}}</text></view><text class="me-go">›</text></view>
-  <view class="me-row" hover-class="hv" bindtap="openRecap"><image class="me-ic" src="/images/menu/recap.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'我的影院观影结算')}}</text><text class="me-s">{{L.t(i,'按年份与专题，收藏印章与评分。')}}</text></view><text class="me-go">›</text></view>
+  <navigator class="me-row" hover-class="hv" url="/packages/festival/calendar?mode=archive"><image class="me-ic" src="/images/menu/recap.svg"/><view class="me-copy"><text class="me-t">{{i.__en?'My festival archive':'我的影展档案'}}</text><text class="me-s">{{i.__en?'Saved recaps · festival route':'已存的影展总结 · 影展足迹'}}</text></view><text class="me-go">›</text></navigator>
+  <view class="me-row" hover-class="hv" bindtap="openRecap"><image class="me-ic" src="/images/menu/ledger.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{i.__en?'My Film Ledger':'我的观影总账'}}</text><text class="me-s">{{i.__en?'Festivals, cinemas & art houses · by year':'全部影展、院线与艺术影院 · 按年份汇总'}}</text></view><text class="me-go">›</text></view>
   <view class="me-row" hover-class="hv" bindtap="toPosterWall"><image class="me-ic" src="/images/menu/wall.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'我的海报墙')}}</text><text class="me-s">{{L.t(i,'看过的影片 · 我的评分')}}</text></view><text class="me-go">›</text></view>
   <view class="me-row" hover-class="hv" bindtap="toTicketAlbum"><image class="me-ic" src="/images/menu/recap.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'我的典藏票根册')}}</text><text class="me-s">{{L.t(i,'每次观影一张票根 · 年度与专题票根墙')}}</text></view><text class="me-go">›</text></view>
   <view class="me-row" hover-class="hv" bindtap="toTasteMap"><image class="me-ic" src="/images/menu/taste.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'我的电影趣味图谱')}}</text><text class="me-s">{{tasteSub}}</text></view><text class="me-go">›</text></view>
@@ -199,7 +201,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
 
 <view wx:if="{{rcOpen}}" class="rc-mask" bindtap="closeRecap">
   <view class="rc-panel" catchtap="noop">
-    <view class="rc-head"><text class="b">{{L.t(i,'我的影院观影结算')}}</text><text class="rc-x" bindtap="closeRecap">✕</text></view>
+    <view class="rc-head"><text class="b">{{i.__en?'My Film Ledger':'我的观影总账'}}</text><text class="rc-x" bindtap="closeRecap">✕</text></view>
     <scroll-view scroll-y class="rc-scroll">
     <text class="rc-k mono">{{L.t(i,'年份 / YEAR')}}</text>
     <scroll-view scroll-x class="rc-seg-sv" enable-flex scroll-into-view="{{rcYearAnchor}}"><view class="rc-seg"><view wx:for="{{rc.years}}" wx:key="v" id="rc-year-{{item.v}}" class="rc-y {{item.on ? 'on' : ''}}" data-v="{{item.v}}" bindtap="setRcY"><text class="yb mono">{{item.n}}</text><text class="ys">{{item.c}}</text></view></view></scroll-view>
@@ -209,6 +211,32 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
     <text class="rc-k mono">{{L.t(i,'专题 / PROGRAMME')}} <text class="rc-hint">{{i.__en?'multi-select':'可多选'}}</text></text>
     <view wx:if="{{rc.progSearch}}" class="rc-prog-picker"><view class="rc-prog-summary" bindtap="toggleRcProgrammes"><text class="rc-prog-label">{{rc.progLabel}}</text><text>{{rcProgOpen?'⌃':'⌄'}}</text></view><view wx:if="{{rcProgOpen}}" class="rc-prog-body"><input class="rc-prog-search" value="{{rcProgQuery}}" placeholder="{{L.t(i,'搜索专题')}}" bindinput="searchRcProgrammes" /><scroll-view scroll-y class="rc-prog-list"><view wx:for="{{rc.progs}}" wx:key="v" class="rc-prog-option {{item.on?'on':''}}" data-v="{{item.v}}" bindtap="setRcP"><text>{{item.on?'✓':'○'}}</text><text>{{item.n}}</text></view><view wx:if="{{rc.progs.length===1}}" class="me-s">{{L.t(i,'没有匹配的专题')}}</view></scroll-view></view></view>
     <view wx:else class="rc-chips"><text wx:for="{{rc.progs}}" wx:key="v" class="chip {{item.on ? 'on' : ''}}" data-v="{{item.v}}" bindtap="setRcP">{{item.n}}</text></view>
+    <view wx:if="{{rc.films.length}}" class="rc-prog-picker">
+      <view class="rc-prog-summary" bindtap="toggleRcFilms"><text>{{i.__en?'Films included':'计入总账的影片'}} · {{rc.n}} / {{rc.films.length}}</text><text>{{rcFilmsOpen?'⌃':'⌄'}}</text></view>
+      <view wx:if="{{rcFilmsOpen}}" class="rc-prog-body">
+        <view class="me-s">{{i.__en?'Uncheck films seen elsewhere. Your passport stays unchanged.':'在别处看过的片可以取消勾选，仅影响这一次生成。'}}</view>
+        <view class="rc-chips">
+          <text class="chip" bindtap="pickRcFilm" data-action="all">{{i.__en?'Select all':'全选'}}</text>
+          <text class="chip" bindtap="pickRcFilm" data-action="none">{{i.__en?'Clear':'清空选择'}}</text>
+        </view>
+        <scroll-view scroll-y class="rc-prog-list">
+          <view wx:for="{{rc.films}}" wx:key="id" class="rc-prog-option {{item.on?'on':''}}" bindtap="pickRcFilm" data-id="{{item.id}}">
+            <text>{{item.on?'✓':'○'}}</text><view>{{item.title}}<view class="me-s">{{item.meta}}</view></view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+    <view wx:if="{{rc.cover}}">
+      <text class="rc-k">{{i.__en?'Cover line · optional':'封面寄语 · 选填'}}</text>
+      <input class="rc-prog-search" maxlength="26" value="{{rcCaption}}" bindinput="setRcCaption" placeholder="{{i.__en?'One line to remember this festival':'用一句话记住这次影展，最多 26 字'}}" />
+        <text class="rc-k">{{i.__en?'Festival photo · optional':'影展照片 · 选填'}}</text>
+        <image wx:if="{{rcPhoto}}" src="{{rcPhoto}}" mode="aspectFit" style="width:100%;height:300rpx" />
+        <view class="rc-chips">
+          <text class="chip" bindtap="pickRecapPhoto">{{rcPhoto?(i.__en?'Replace':'换一张'):(i.__en?'Add a photo':'添加照片')}}</text>
+          <text wx:if="{{rcPhoto}}" class="chip" bindtap="removeRecapPhoto">{{i.__en?'Remove':'移除'}}</text>
+        </view>
+        <view class="me-s">{{i.__en?'Shown below the cover. Used locally for this export.':'完整显示在封面下方，仅本次在本机使用。'}}</view>
+    </view>
     <text class="rc-k">{{L.t(i,'长图展示项目')}} · {{L.t(i,'可多选')}}</text>
     <checkbox-group class="rc-options" bindchange="setRcSections"><label wx:for="{{rc.sections}}" wx:key="id"><checkbox value="{{item.id}}" checked="{{item.on}}" color="#2f6f6c"/><text>{{item.label}}</text></label></checkbox-group>
     <checkbox-group wx:if="{{rc.notesInScope}}" bindchange="setRcIncludeNotes"><label class="rc-note-opt"><checkbox value="1" checked="{{rcIncludeNotes}}" color="#8e2a22"/><text>{{i.__en?'Include opted-in private notes ('+rc.notesInScope+')':'附带已勾选「收进总结」的个人笔记（'+rc.notesInScope+' 条）'}}</text></label></checkbox-group>
@@ -218,9 +246,9 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
       <view><text class="n mono">{{rc.hm}}</text><text class="l">{{L.t(i,'银幕时长')}}</text></view>
       <view><text class="n mono">{{rc.avg}}</text><text class="l">{{L.t(i,'平均评分')}}</text></view>
     </view>
-    <view wx:else class="rc-sum"><text class="l">{{L.t(i,'这个范围里还没有看过的影片')}}</text></view>
+    <view wx:else class="rc-sum"><text class="l">{{rc.films.length?(i.__en?'Select at least one film':'请至少选一部影片'):L.t(i,'这个范围里还没有看过的影片')}}</text></view>
     </scroll-view>
-    <view class="btn rc-go {{rc.n && rc.sectionCount ? '' : 'dis'}}" bindtap="makeRecap">{{L.t(i,'生成结算长图')}}</view>
+    <view class="btn rc-go {{rc.n && rc.sectionCount ? '' : 'dis'}}" bindtap="makeRecap">{{L.t(i,'生成总账长图')}}</view>
   </view>
 </view>
 <canvas type="2d" id="recap" class="poster-cv" />

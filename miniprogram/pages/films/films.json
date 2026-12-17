@@ -1,1 +1,1 @@
-{ "navigationBarTitleText": "片目" }
+{"navigationBarTitleText": "片目", "navigationStyle": "custom", "usingComponents": {"glass-nav": "/components/glass-nav/index"}}

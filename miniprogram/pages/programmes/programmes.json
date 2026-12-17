@@ -1,1 +1,1 @@
-{ "navigationBarTitleText": "专题", "enablePullDownRefresh": true }
+{"navigationBarTitleText": "专题", "enablePullDownRefresh": true, "navigationStyle": "custom", "usingComponents": {"glass-nav": "/components/glass-nav/index"}}

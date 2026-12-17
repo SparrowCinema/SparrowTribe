@@ -7,7 +7,11 @@ const Premiere = require('../../utils/premiere.js');
 const AspectRatio = require('../../utils/aspect-ratio.js');
 const Library = require('../../utils/library.js');
 const Recommend = require('../../utils/recommend.js');
+const P = require('../../utils/people.js');
+const Dirs = require('../../utils/directors.js'); // 导演名可点，进导演页（pages/person）；同导演推荐按人物编号
+const Moods = require('../../utils/moods.js'); // 口味标签与「你可能还会喜欢」（shared/moods.js 复制），与网站影片页一致
 const Notes = require('../../utils/notes.js');
+const NI = require('../../utils/note-imgs.js'); // 私密笔记图片：只存本机
 const plan = require('../../utils/plan.js');
 const W = require('../../utils/watched.js');
 const Want = require('../../utils/want.js');
@@ -29,20 +33,21 @@ function honor(x) {
 const SM = require('../../utils/share-make.js');
 const HT = require('../../utils/hometip.js');
 const Stats = require('../../utils/stats.js');
+const Fx = require('../../utils/fx.js'); // 盖章小动画
 const Remind = require('../../utils/remind.js');
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, nt: { text: '', tb: false, rc: false, has: false, encrypted: false }, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
+  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false, imgs: [] }, ntImgMax: NI.MAX, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
   onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build();this.loadCommunity(); },
   loadCommunity(){C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
   withdrawCommunity(){C.withdraw(this.id);},
-  // 我的海报（2026-11-23）：资料里有 2 张以上的图时点大海报选一张，只改本人的影片页、海报墙、观影结算长图和典藏票根默认票面图
+  // 我的海报（2026-11-23）：资料里有 2 张以上的图时点大海报选一张，只改本人的影片页、海报墙、观影总账长图和典藏票根默认票面图
   ppOpen() {
     const f = app.globalData.data && U.index(app.globalData.data).F[this.id]; if (!f) return;
     const arts = MyP.artOf(f); if (arts.length < 2) return;
     const cur = MyP.pick(f) || arts[0], labels = arts.map((a, i) => (a === cur ? '✓ ' : '') + artText(MyP.label(f, a) || '海报 ' + (i + 1))).slice(0, 6);
-    wx.showActionSheet({ alertText: I.tr('只改你自己看到的：影片页、海报墙、观影结算长图和典藏票根默认票面图'), itemList: labels, success: r => {
+    wx.showActionSheet({ alertText: I.tr('只改你自己看到的：影片页、海报墙、观影总账长图和典藏票根默认票面图'), itemList: labels, success: r => {
       const u = arts[r.tapIndex]; if (!u || u === cur) return;
       MyP.set(f, u); this.setData({ 'f.poster': MyP.pick(f) || U.poster(f) });
       wx.showToast({ title: I.tr(r.tapIndex ? '已换成你选的海报' : '已恢复主海报'), icon: 'none' });
@@ -51,7 +56,7 @@ Page({
   toggleGone() { this.setData({ goneOpen: !this.data.goneOpen }); },
   homeTipGo() { HT.home(); },
   homeTipClose() { HT.close(this); },
-  onUnload() { clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
+  onUnload() { Fx.leave(this); clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   build() {
     const data = app.globalData.data, idx = U.index(data);
     if (this.id && !idx.F[this.id]) { const hit = Object.keys(idx.F).find(k => k.startsWith(this.id)); if (hit) this.id = hit; } // 扫码 scene 只含 id 前 32 字符
@@ -102,9 +107,9 @@ Page({
       v: v == null ? '—' : i === 2 ? v + '%' : i === 4 ? Number(v).toFixed(1) : i < 2 ? Number(v).toFixed(1) : v,
       pct: v == null ? 0 : Math.min(100, v / RT[i][1] * 100)
     }));
-    const credits = [...Premiere.rows(f,I.isEn()), ['导演', f.dir], ['联合导演', f.coDirector], [f.writerLabel || '编剧', (f.writers || []).join(' / ')], ['原著', t(f.book || '')],
-      [(f.genre || []).includes('纪录片') ? '出镜' : '主演', (f.cast || []).join(' / ')], ['影片版权', (I.isEn() && f.printSourceEn) || f.printSource], ['类型', (f.genre || []).map(t).join(' / ')], ['原始语言', t(f.language)], ...AspectRatio.rows(f,I.isEn()), ['海报说明', t(f.posterNote || '')]]
-      .filter(x => x[1]).map(x => ({ k: t(x[0]), v: x[1] }));
+    const credits = [...Premiere.rows(f,I.isEn()), ['导演', f.dir, 'dir'], ['联合导演', f.coDirector, 'co'], [f.writerLabel || '编剧', (f.writers || []).join(' / '), 'writers'], ['原著', t(f.book || '')],
+      [(f.genre || []).includes('纪录片') ? '出镜' : '主演', (f.cast || []).join(' / '), 'cast'], ['影片版权', (I.isEn() && f.printSourceEn) || f.printSource], ['类型', (f.genre || []).map(t).join(' / ')], ['原始语言', t(f.language)], ...AspectRatio.rows(f,I.isEn()), ['海报说明', t(f.posterNote || '')]]
+      .filter(x => x[1]).map(x => ({ k: t(x[0]), v: x[1], dirs: x[2] === 'dir' || x[2] === 'co' ? Dirs.links(f, x[2] === 'co', data) : x[2] ? Dirs.creditLinks(f, x[2], data) : [] }));
     const all = data.films.filter(Library.catalogueFilm), i = all.indexOf(f);
     const nav = (f.ev ? [null, null] : [all[i - 1], all[i + 1]]).map(x => x ? { id: x.id, cn: x.cn, poster: U.thumb(x) } : null);
     const screeningGroups = Library.screeningGroups(f.id, data.films).map(group => ({
@@ -140,17 +145,17 @@ Page({
       tickets: tks,
       f: {
         id: f.id, ev: !!f.ev, ended: !!f.ended, cn: f.cn, cnDb: (!I.isEn() && f.cnDb && f.cnDb !== f.cn) ? f.cnDb : '',warnings:f.warnings||[],contentNote:f.contentNote||t('具体内容尚待核实，不代表没有敏感内容或适合所有年龄。'),sensory:f.contentReview?.sensory==='flashing', en: f.en || f.o, minText: t(f.min ? f.min + ' 分钟' : '片长待定'), release: t(f.release || ''), o: f.o !== f.cn && f.o !== (f.en || f.o) ? f.o : '', y: f.y, c: t(f.c), min: f.min, lang: t(f.language),
-        version: t(f.version || ''), genre: (f.genre || []).map(t), dir: f.dir, dirO: f.dirO, dirLife: f.dirLife,
+        version: t(f.version || ''), genre: (f.genre || []).map(t), dir: f.dir, dirs: Dirs.links(f, false, data), dirO: f.dirO, dirLife: f.dirLife,
         color: (data.reg[f.reg] || {}).c, reg: t((data.reg[f.reg] || {}).n || ''), poster: MyP.pick(f) || U.poster(f), ppN: MyP.artOf(f).length, ticket: U.ticket(f), ticketHint: t([f.ticketPlatform ? f.ticketPlatform + "扫码" + (f.ticketLabel || "购票") : "", (f.ticketHint || "").replace(/^淘票票扫码购票\s*[·・]?\s*/, "")].filter(Boolean).join(" · ")), section: t(f.section || ""), ticketLabel: t(f.ticketLabel || '购票'),
         prog: { id: p.id, name: p.name, kind: t(p.kind) }, progs: Library.featuredProgrammes(idx.progsOf(f),p=>U.progInfo(p,data,idx)).map(x => ({ id: x.p.id, name: x.p.name, kind: t(x.p.kind), section: t(x.sec || '') })), multi: idx.progsOf(f).length > 1, section: t(f.section || ''),
         syn: para(f.syn), bio: para(f.bio), st: para(f.st), long: String(f.syn || '').length > 220, hasDir: !!(f.dir && (f.bio || f.dirO || f.dirLife)), noIntro: !(f.syn || f.bio || f.st || f.editorial || (f.highlights || []).length || (f.honors || []).length), /* 与网站 has.dir / 「影片介绍整理中」一致：空板块不显示标题 */
-        ini: (f.dir || '').charAt(0), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
+        ini: (f.dir || '').charAt(0), dirPh: this.dirPhoto(f, data), avs: this.dirAvatars(f, data), highlights: [f.editorial,...(f.highlights || [])].filter(Boolean).map((x, k) => ({ n: String(k + 1).padStart(2, '0'), x })),
         honors: (f.honors || []).map(honor),
         gifts: (f.gifts || []).map((g, k) => ({ k, label: t(g.label || ''), items: (g.items || []).map(t) }))
       },
       qa: (q => q ? { label: f.qaStart + ' – ' + f.qaEnd, guest: t(f.qaGuest) } : null)(U.qaOf(f)),
       sfAll: showsAllN, cnt: !allShows.length && screeningGroups.length ? t('联映场次') : !showsAllN && f.ended ? t('已下映') : sf.active && shows.length !== showsAllN ? t(shows.length + ' / ' + showsAllN + ' 场') : t(showsAllN + ' 场'), sf,
-      shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
+      shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', dirs: Dirs.partLinks(m, data), src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
     });
     this.buildMine();
     Want.markSeen(this.id, this.wantKeys());
@@ -180,19 +185,31 @@ Page({
   },
   buildRecs() {
     const data = app.globalData.data, idx = U.index(data), f = idx.F[this.id];
-    if (!f || f.ev) { this.setData({ recs: [] }); return; }
+    if (!f || f.ev) { this.setData({ likes: [], simMine: '' }); return; }
+    // 你可能还会喜欢（原「片单里相似的片」与「看完再看」合并，同网站 js/film-detail.js likeHTML）：
+    // 先列本片所在、未结束的影展片单里口味相同的片（最多 4 部），再用看完再看的规则补上同导演、同单元、类型或趣味评分相近的片，一共最多 6 部；没有口味相同的片时补满 4 部
+    const simItems = Moods.similar(f, { films: data.films.filter(Library.catalogueFilm), programmes: data.programmes, live: p => U.progInfo(p, data, idx).status !== 'ended', shows: data.shows, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx) }, 4);
+    const simIds = simItems.map(it => it.film.id), watched = W.all();
+    const sims = simItems.map(it => ({
+      id: it.film.id, cn: it.film.cn, poster: U.thumb(it.film), color: (data.reg[it.film.reg] || {}).c,
+      why: t('同为') + (I.isEn() ? ' ' : '') + it.moods.map(t).join(' · '),
+      slot: it.nextShow ? it.nextShow.d + ' ' + it.nextShow.t : t('场次待公布'),
+      lastChance: it.lastChance, seen: !!(watched[it.film.id] && !watched[it.film.id].del && watched[it.film.id].d), wanted: Want.isOn(it.film.id)
+    }));
     const overlaps = (a, b) => { const sa = U.showDate(a, idx), sb = U.showDate(b, idx), da = (idx.F[a.id] && idx.F[a.id].min) || 120, db = (idx.F[b.id] && idx.F[b.id].min) || 120; return sa < sb + db * 60000 - 120000 && sb < sa + da * 60000 - 120000; };
     const items = Recommend.forFilm(f, {
-      films: data.films.filter(Library.catalogueFilm), shows: data.shows, programmes: data.programmes, watched: W.all(), want: Want.all(), picked: plan.get(),
-      keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id)
-    }, 4);
+      films: data.films.filter(x => Library.catalogueFilm(x) && simIds.indexOf(x.id) < 0), shows: data.shows, programmes: data.programmes, watched, want: Want.all(), picked: plan.get(),
+      keyOf: U.keyOf, isPast: s => U.ended(s, idx), showDate: s => U.showDate(s, idx), overlaps, tasteGet: id => C.get(id),
+      directorIds: Dirs.index(data) ? x => Dirs.filmIds(x, data) : null // 同导演按人物编号认（不同译名也算），人物表没到时按名字
+    }, Math.max(4, sims.length + 2) - sims.length);
     const recs = items.map(it => ({
       id: it.film.id, cn: it.film.cn, poster: U.thumb(it.film), color: (data.reg[it.film.reg] || {}).c,
       why: it.reasons.slice(0, 2).map(t).join(' · '),
       slot: it.nextShow ? it.nextShow.d + ' ' + it.nextShow.t + (it.fitsPlan ? ' ✓' : '') : '',
       lastChance: it.lastChance, seen: it.seen, wanted: Want.isOn(it.film.id)
     }));
-    this.setData({ recs });
+    const likes = sims.concat(recs);
+    this.setData({ likes, simMine: likes.length ? Moods.of(f).map(t).join(' · ') : '' });
   },
   dyToggle() { this.dyOpen = !this.dyOpen; this.buildMine(); },
   buildMine() {
@@ -204,10 +221,11 @@ Page({
         tag: n > 1 ? (i === n - 1 ? (en ? 'Latest' : '最近') : i === 0 ? (en ? 'First' : '首刷') : '') : '' }; }).reverse();
     const fold = n > 3, open = !!this.dyOpen, hid = n - 3, shown = fold && !open ? diary.slice(0, 3) : diary;
     const taste = rec ? ['fun','bore'].map(k => ({ key:k, value: Taste.valid(rec[k]) ? rec[k] : null, stars: [1,2,3,4,5].map(n => ({ n, fill: Taste.valid(rec[k]) ? (rec[k] >= n ? 100 : rec[k] >= n - 0.5 ? 50 : 0) : 0 })) })) : ['fun','bore'].map(k => ({ key:k, value:null, stars:[1,2,3,4,5].map(n=>({n,fill:0})) }));
-    const note = Notes.get(this.id);
-    const noteRow = !note ? { text: '', locked: false, badge: '' }
-      : note.locked ? { text: '', locked: true, badge: en ? 'Encrypted' : '已加密' }
-      : { text: note.text.replace(/\s+/g, ' '), locked: false, badge: note.tb || note.rc ? [note.tb ? (en ? 'Ticket' : '票根') : '', note.rc ? (en ? 'Recap' : '总结') : ''].filter(Boolean).join('·') : (note.encrypted ? (en ? 'E2E' : '加密同步') : (en ? 'Local' : '仅本机')) };
+    const note = Notes.get(this.id), imgN = NI.count(this.id);
+    const imgTxt = imgN ? (en ? imgN + (imgN > 1 ? ' photos' : ' photo') : imgN + ' 张图片') : '';
+    const noteRow = !note ? { text: '', locked: false, badge: imgN ? (en ? 'Local' : '仅本机') : '', imgTxt }
+      : note.locked ? { text: '', locked: true, badge: en ? 'Encrypted' : '已加密', imgTxt: '' }
+      : { text: note.text.replace(/\s+/g, ' '), locked: false, imgTxt, badge: note.tb || note.rc ? [note.tb ? (en ? 'Ticket' : '票根') : '', note.rc ? (en ? 'Recap' : '总结') : ''].filter(Boolean).join('·') : (note.encrypted ? (en ? 'E2E' : '加密同步') : (en ? 'Local' : '仅本机')) };
     const wantOn = Want.isOn(this.id), wTier = Want.tierOf(this.id);
     this.setData({ community:C.model(this.id,I.isEn()), tsRow:this.tsRowModel(), noteRow, taste, mine: { seen: !!rec, n, r, diary: shown, dyFold: fold, dyOpen: open, dyMoreTxt: open ? (en ? 'Show fewer' : '收起较早的观影') : (en ? 'Show ' + hid + ' earlier' : '展开其余 ' + hid + ' 次'), nTxt: en ? '×' + n : n + ' 次', stars: [1, 2, 3, 4, 5].map(i => Math.max(0, Math.min(2, r - (i - 1) * 2)) * 50),
       want: wantOn, wantTier: wTier, wantK: wTier >= 1 && wTier <= 3 ? wTier - 1 : -1, wantTiers: [1, 2, 3].map(p => ({ p, label: Want.tierLabel(p, en), on: wTier === p })),
@@ -227,21 +245,50 @@ Page({
       wx.showModal({ title: t('云端加密笔记'), content: t('这条笔记由你的独立口令加密。请先在「我的 → 个人档案云端同步」输入笔记口令解锁。'), confirmText: t('去解锁'), success: r => { if (r.confirm) wx.switchTab({ url: '/pages/my/my' }); } });
       return;
     }
-    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!(n && n.text), encrypted: !!Notes.pass() } });
+    const imgs = NI.list(this.id);
+    this.setData({ tsShow: false, lgShow: false, ntShow: true, nt: { text: (n && n.text) || '', tb: !!(n && n.tb), rc: !!(n && n.rc), has: !!((n && n.text) || imgs.length), encrypted: !!Notes.pass(), imgs } });
   },
+  // 私密笔记加图片（2026-12-12）：先压缩成长边约 1280 的图放在弹层里，点「保存」才写进本机；不保存直接关掉就不留下
+  ntAddImg(){
+    const left = NI.MAX - ((this.data.nt && this.data.nt.imgs) || []).length;
+    if (left <= 0 || this._ntPicking) return;
+    this._ntPicking = true;
+    wx.chooseMedia({ count: left, mediaType: ['image'], sizeType: ['compressed'], sourceType: ['album', 'camera'],
+      success: r => {
+        const files = ((r && r.tempFiles) || []).map(f => f && f.tempFilePath).filter(Boolean).slice(0, left);
+        const squeeze = f => new Promise(ok => wx.compressImage({ src: f, quality: 80, compressedWidth: 1280, success: c => ok(c.tempFilePath || f), fail: () => ok(f) }));
+        Promise.all(files.map(squeeze)).then(out => {
+          this._ntPicking = false;
+          if (!this.data.ntShow) return;
+          const cur = (this.data.nt && this.data.nt.imgs) || [];
+          this.setData({ 'nt.imgs': cur.concat(out).slice(0, NI.MAX) });
+        });
+      },
+      fail: () => { this._ntPicking = false; }
+    });
+  },
+  ntImgView(e){ const imgs = (this.data.nt && this.data.nt.imgs) || [], u = imgs[+e.currentTarget.dataset.k]; if (u) wx.previewImage({ urls: imgs, current: u }); },
+  ntImgDel(e){ const imgs = ((this.data.nt && this.data.nt.imgs) || []).slice(); imgs.splice(+e.currentTarget.dataset.k, 1); this.setData({ 'nt.imgs': imgs }); },
   ntInput(e){ this.setData({ 'nt.text': e.detail.value }); },
+  // 键盘弹出时弹层整体抬高（2026-12-11）：输入框关掉微信自带的上推和 iOS「完成」条（它不算在键盘高度里，会压住输入框），
+  // 改为按键盘实际高度给弹层底部留白，标题、输入框和「保存」都停在键盘上方
+  ntKbH(e){ const h = Math.max(0, Math.round((e && e.detail && e.detail.height) || 0)); if (h !== this.data.ntKb) this.setData({ ntKb: h }); },
+  ntBlur(){ if (this.data.ntKb) this.setData({ ntKb: 0 }); },
   ntTogTb(e){ this.setData({ 'nt.tb': !!e.detail.value }); },
   ntTogRc(e){ this.setData({ 'nt.rc': !!e.detail.value }); },
   ntSave(){
-    const o = this.data.nt || {};
+    const o = this.data.nt || {}, en = I.isEn();
+    const im = NI.commit(this.id, o.imgs || []);
     Notes.save(this.id, o.text || '', { tb: !!o.tb, rc: !!o.rc });
-    this.setData({ ntShow: false });
-    wx.showToast({ title: (o.text || '').trim() ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
+    this.setData({ ntShow: false, ntKb: 0 });
+    if (im.failed) { wx.showToast({ title: en ? im.failed + ' photo(s) not saved. Phone storage may be full.' : im.failed + ' 张图片没存上，手机空间可能不够了', icon: 'none', duration: 3000 }); return; }
+    wx.showToast({ title: (o.text || '').trim() || im.saved ? t('私密笔记已保存') : t('已删除这条笔记'), icon: 'none' });
   },
   ntDel(){
-    wx.showModal({ title: t('删除这条私密笔记？'), confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; Notes.save(this.id, '', {}); this.setData({ ntShow: false }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
+    const nImg = ((this.data.nt && this.data.nt.imgs) || []).length;
+    wx.showModal({ title: t('删除这条私密笔记？'), content: nImg ? (I.isEn() ? 'Its photos will be deleted too.' : '笔记里的 ' + nImg + ' 张图片也会一起删除。') : '', confirmColor: '#8e2a22', success: r => { if (!r.confirm) return; NI.clear(this.id); Notes.save(this.id, '', {}); this.setData({ ntShow: false, ntKb: 0 }); wx.showToast({ title: t('已删除这条笔记'), icon: 'none' }); } });
   },
-  ntClose(){ if (this.data.ntShow) this.setData({ ntShow: false }); },
+  ntClose(){ if (this.data.ntShow || this.data.ntKb) this.setData({ ntShow: false, ntKb: 0 }); },
   sheetLeave(){this.closeTaste();this.lgClose();this.ntClose();},
   closeTaste(){if(this.data.tsShow)this.setData({tsShow:false});},
   toTasteMap(){this.setData({tsShow:false});wx.navigateTo({url:'/packages/collect/taste-map/taste-map'});},
@@ -306,14 +353,14 @@ Page({
     if (!W.get(this.id)) Stats.stat('watched', this.id);
     if (W.get(this.id)) {
       wx.showModal({ title: t('移出观影护照？'), content: t('这部电影的印章和评分会一起删除。'), confirmText: t('移出'), confirmColor: '#8e2a22', success: r => { if (r.confirm) { W.remove(this.id); wx.showToast({ title: t('已移出观影护照'), icon: 'none' }); } } });
-    } else { const data = app.globalData.data; W.set(this.id, W.guess(this.id, data, U.index(data), plan.get())); wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); }
+    } else { const data = app.globalData.data; W.set(this.id, W.guess(this.id, data, U.index(data), plan.get())); wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); Fx.play(this, 'stamp', { at: '.mr-stamp' }); }
   },
   rate(e) {
     const v = +e.currentTarget.dataset.v, data = app.globalData.data, old = W.get(this.id), rec = old || W.guess(this.id, data, U.index(data), plan.get());
     const vs = G.views(rec);
     if (old && vs.length > 1) { vs[vs.length - 1].r = vs[vs.length - 1].r === v ? 0 : v; this.saveViews(vs); }
     else W.set(this.id, Object.assign({}, rec, { r: rec.r === v ? 0 : v }));
-    if (!old) wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' });
+    if (!old) { wx.showToast({ title: t('已盖章 · 加入观影护照'), icon: 'none' }); Fx.play(this, 'stamp', { at: '.mr-stamp' }); }
   },
   // 「已盖章」：到「我的」展开护照并翻到这部电影印章所在页（my.js ppJump）
   // 「已盖章」：弹出菜单——在护照中查看 / 取消印章（整部移出），不再直接跳转
@@ -357,6 +404,27 @@ Page({
   },
   more() { this.setData({ open: !this.data.open }); },
   openFilm(e) { wx.redirectTo({ url: '/pages/film/film?id=' + e.currentTarget.dataset.id }); },
+  // 导演页（2026-12-12）：返回回到本片；在导演页与影片页之间来回点时页面层数接近上限就改为替换当前页
+  // 导演介绍卡片的圆形头像（2026-12-12）：一位导演、导演页有照片时显示照片，没有照片显示名字的第一个字；几位导演合拍见 dirAvatars
+  dirPhoto(f, data) {
+    const es = Dirs.entries(f, false, data);
+    const p = es.length === 1 && es[0].id && !f.coDirector ? Dirs.person(es[0].id, data) : null;
+    const u = p && p.ph && p.ph.u ? p.ph.u : '';
+    return u && u !== this._dirPhFail ? u : '';
+  },
+  dirPhotoError() { this._dirPhFail = this.data.f && this.data.f.dirPh; this.setData({ 'f.dirPh': '' }); },
+  // 几位导演合拍（含联合导演，2026-12-12）：每位一个小圆叠在一起，点哪个进哪位的导演页；超过三位时第三个圆写「+几」，和网站影片页一致
+  dirAvatars(f, data) {
+    const es = Dirs.entries(f, false, data).concat(Dirs.entries(f, true, data));
+    if (es.length < 2) return [];
+    const en = I.isEn(), shown = es.length > 3 ? es.slice(0, 2) : es;
+    const out = shown.map(e => { const p = e.id ? Dirs.person(e.id, data) : null;
+      return { id: e.id || '', ini: p ? P.initial(p, en) : String(e.name || '').charAt(0), ph: p && p.ph && p.ph.u ? p.ph.u : '' }; });
+    if (es.length > shown.length) out.push({ id: '', ini: '+' + (es.length - shown.length), ph: '', more: true });
+    return out;
+  },
+  dirAvError(e) { const i = +e.currentTarget.dataset.i; if (this.data.f && this.data.f.avs && this.data.f.avs[i]) this.setData({ ['f.avs[' + i + '].ph']: '' }); },
+  openPerson(e) { const id = e.currentTarget.dataset.id; if (!id) return; const url = '/pages/person/person?id=' + encodeURIComponent(id); if (getCurrentPages().length >= 8) wx.redirectTo({ url }); else wx.navigateTo({ url }); },
   openProg(e) { wx.navigateTo({ url: '/pages/programme/programme?id=' + ((e && e.currentTarget.dataset.id) || this.data.f.prog.id) }); },
   toSchedule() { wx.switchTab({ url: '/pages/schedule/schedule' }); },
   seeDay(e) { app.globalData.jumpDay = e.currentTarget.dataset.d; wx.switchTab({ url: '/pages/schedule/schedule' }); },

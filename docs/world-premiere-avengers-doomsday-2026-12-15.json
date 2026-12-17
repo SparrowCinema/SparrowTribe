@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-15",
+  "scope": "Avengers: Doomsday follow-up after the Los Angeles world premiere: premiere record, Chinese cast-name spellings, runtime and IMAX aspect-ratio recheck. Sources are internal and not shown on the site.",
+  "verifiedRecords": {
+    "avengers-doomsday": {
+      "cn": "复仇者联盟5",
+      "status": "verified",
+      "date": "2026-12-14",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-15",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+        "https://wdwnt.com/2026/12/avengers-doomsday-world-premiere-streams-tonight-on-disney-more-with-nearly-10-foot-doctor-doom-lego-display/",
+        "https://www.marvel.com/doomsdaypremiere",
+        "https://k.sina.cn/article_7879848925_1d5acf3dd06801xa56.html"
+      ],
+      "note": "World premiere held Monday 14 Dec 2026 (Los Angeles local time, red carpet from 6 p.m. PT) at the Intuit Dome; Sina report published 15 Dec 12:26 Beijing time says the full screening had begun. Earlier than the 16 Dec mainland/UK releases, so it is the first public screening. Not a festival premiere."
+    }
+  },
+  "otherChecks": [
+    {
+      "field": "cast Chinese names",
+      "notes": "James Marsden: 詹姆斯·麦斯登 and Letitia Wright: 莱蒂希娅·赖特 are the forms used on the Douban film credits page (subject 36011202, read 2026-12-15) and in the gcores cast article; replaced 詹姆斯·马斯登 / 利蒂希娅·赖特 for consistency. Cast list itself unchanged: Douban also lists unconfirmed user-added names, which were not added.",
+      "sources": [
+        "https://movie.douban.com/subject/36011202/celebrities",
+        "https://www.gcores.com/articles/196600"
+      ]
+    },
+    {
+      "field": "runtime",
+      "notes": "Kept 151 minutes: Douban lists 151 min; BBFC 151m 2s. Wikipedia infobox gives 150 min (151 min for Infinity Vision), Rotten Tomatoes 2h 30m; ifeng says about 150 min. No change.",
+      "sources": [
+        "https://movie.douban.com/subject/36011202/",
+        "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+        "https://www.rottentomatoes.com/m/avengers_doomsday"
+      ]
+    },
+    {
+      "field": "aspect ratio",
+      "notes": "Kept 2.39:1 / 1.90:1. Rotten Tomatoes lists Digital 2.39:1. The Week (16 Nov 2026) reports the film supports the expanded 1.90:1 IMAX ratio; mainland China is one of the few markets with an IMAX run. No IMAX or Disney statement on the expanded ratio was found.",
+      "sources": [
+        "https://www.rottentomatoes.com/m/avengers_doomsday",
+        "https://www.theweek.in/news/entertainment/2026/11/16/avengers-doomsday-ticket-booking-india-release-date-screen-formats.html",
+        "https://thedirect.com/article/avengers-doomsday-imax-release"
+      ]
+    }
+  ]
+}

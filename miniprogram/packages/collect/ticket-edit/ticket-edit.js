@@ -21,6 +21,7 @@ const U=require('../../../utils/util.js');
 const MyP=require('../../../utils/myposter.js');
 const I=require('../../../utils/i18n.js');
 const CFG=require('../../../utils/cfg.js');
+const Fx=require('../../../utils/fx.js'); // 拆盲盒开票的光点小动画
 const app=getApp();
 const SITE='https://sparrowcinema.org/';
 const FACE_W=600,FAST_W=360,FACE_H=Math.round(FACE_W*R.H/R.W);
@@ -87,7 +88,7 @@ Page({
   },
   onShow(){CFG.chrome();this.startTilt();},
   onHide(){this.stopTilt();},
-  onUnload(){this.stopTilt();this._ready=false;this._turn++;this._lastOcrImg=null;this.__cfgOff&&this.__cfgOff();this._agOff&&this._agOff();},
+  onUnload(){Fx.leave(this);this.stopTilt();this._ready=false;this._turn++;this._lastOcrImg=null;this.__cfgOff&&this.__cfgOff();this._agOff&&this._agOff();},
   startTilt(){
     if(!wx.startAccelerometer||!wx.onAccelerometerChange||this._tiltOn)return;
     this._tiltOn=true;this._tiltN=0;this._tiltBx=null;this._tiltBy=null;this._tiltAt=0;
@@ -208,6 +209,7 @@ Page({
       setTimeout(()=>{
         if(!this._ready)return;
         this.setData({revealing:true});this.turnTo('front');
+        Fx.play(this,'reveal',{at:'#te-card',k:1.15,min:200,max:420,pal:this._draft&&this._draft.hidden?{ink:CFG.isDark()?'#d8b46a':'#b8892f'}:null});
         setTimeout(()=>{if(this._ready){this._reveal='done';this.setData({revealing:false});}markRevealed(key);},2000);
         if(this._draft&&this._draft.hidden)setTimeout(()=>{if(this._ready)wx.showToast({title:I.tr('开出隐藏款 · 1/1 孤品'),icon:'none'});},900);
       },750);
@@ -310,7 +312,7 @@ Page({
       count:1,mediaType:['image'],sizeType:['compressed'],sourceType:['camera','album'],
       success:res=>{
         const file=res&&res.tempFiles&&res.tempFiles[0];if(!file||!file.tempFilePath)return;
-        this.setData({ocrBusy:true,ocrMode:mode,ocrTone:'',ocrCanRetryAi:false,ocrMsg:I.tr(mode==='ai'?'正在通过 AI 识别票面信息（仅本次识别，不保存图片）…':'正在识别票面文字…')});
+        this.setData({ocrBusy:true,ocrMode:mode,ocrTone:'',ocrCanRetryAi:false,ocrMsg:I.tr(mode==='ai'?'正在增强识别票面信息（仅本次识别，不保存图片）…':'正在识别票面文字…')});
         wx.getFileSystemManager().readFile({
           filePath:file.tempFilePath,encoding:'base64',
           success:rf=>{
@@ -326,7 +328,7 @@ Page({
   },
   retryAiScan(){
     if(this.data.ocrBusy||!this._draft||!this._lastOcrImg)return;
-    this.setData({ocrBusy:true,ocrMode:'ai',ocrTone:'',ocrCanRetryAi:false,ocrMsg:I.tr('正在通过 AI 识别票面信息（仅本次识别，不保存图片）…')});
+    this.setData({ocrBusy:true,ocrMode:'ai',ocrTone:'',ocrCanRetryAi:false,ocrMsg:I.tr('正在增强识别票面信息（仅本次识别，不保存图片）…')});
     this.runOcrCall(this._lastOcrImg.imgBase64,this._lastOcrImg.contentType,'ai');
   },
   runOcrCall(imgBase64,contentType,mode){
@@ -365,16 +367,16 @@ Page({
       if(parsed.matchedShow&&parsed.matchedShow.city)d.city=parsed.matchedShow.city;
       const fbPrefix=out.fallback
         ?(out.fallbackReason==='rate_limited'
-          ?I.tr('AI 识票请求过于频繁，已自动改用微信识字。')+' '
-          :I.tr('AI 识票暂不可用，已自动改用微信识字。')+' ')
+          ?I.tr('增强识票请求过于频繁，已自动改用微信识字。')+' '
+          :I.tr('增强识票暂不可用，已自动改用微信识字。')+' ')
         :'';
       const canRetry=mode==='wx'&&!!this._lastOcrImg;
       if(filled.length){
         const sep=en?', ':'、';
-        const tag=viaAi?I.tr('AI 已自动填入：'):I.tr('已自动填入：');
+        const tag=I.tr('已自动填入：');
         this.setData({draft:d,...this.seatStateOf(d.seat),showIdx:this.showIndex(),ocrBusy:false,ocrTone:'ok',ocrCanRetryAi:canRetry,ocrMsg:fbPrefix+tag+filled.join(sep)+I.tr('（可继续核对修改）')});
         this.renderFaces();
-        say((viaAi?I.tr('AI 已识别并填入'):I.tr('已识别并填入'))+' '+filled.join(sep));
+        say(I.tr('已识别并填入')+' '+filled.join(sep));
       }else{
         fail(fbPrefix+I.tr('未能从图片中提取到场次或座位信息，请直接在下方手动填写。'),canRetry);
       }

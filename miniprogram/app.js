@@ -25,14 +25,15 @@ const CFG = require('./utils/cfg.js');
 const _Page = Page;
 try { Page = function (o) {
   const on = o.onLoad, off = o.onUnload, sh = o.onShow;
-  o.onLoad = function (q) { try { CFG.bind(this); } catch (e) { } return on && on.call(this, q); };
+  try { CFG.reg(o); } catch (e) { } // 第一帧就按当前外观画（见 cfg.js 的 first）
+  o.onLoad = function (q) { try { CFG.bind(this); CFG.chrome(); } catch (e) { } return on && on.call(this, q); }; // 原生栏在 onLoad 就按当前外观改，不等 onShow，减少新页面先露出系统浅色的时间
   o.onShow = function () { try { CFG.chrome(); } catch (e) { } return sh && sh.apply(this, arguments); }; // 每次显示按当前外观重设原生导航栏/标签栏
   o.onUnload = function () { try { this.__cfgOff && this.__cfgOff(); } catch (e) { } return off && off.call(this); };
   return _Page(o);
 }; } catch (e) { }
 
 App({
-  onShow() { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } },
+  onShow(o) { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } try { require('./utils/addtip.js').scene(o && o.scene); } catch (e) { } }, // 从「我的小程序」打开说明已添加（utils/addtip.js）
   onHide() { try { require('./utils/stats.js').flush(); } catch (e) { } },
   // full：片库是否完整（本机缓存是往期专题补齐后才写的；往期专题补齐后置为 true）。典藏票根的封版与满贯只在完整时判断
   globalData: { data: LOCAL, source: 'local', raw: LOCAL, full: CACHED, guide: null },
@@ -44,6 +45,7 @@ App({
   onLaunch() {
     try { const g = wx.getStorageSync('sk-guide-v1'); if (g && g.chapters) this.globalData.guide = g; } catch (e) { }
     I.init(); if (I.isEn() && LOCAL.scaleEN) I.setEN(LOCAL.scaleEN); this.globalData.data = withEnded(I.localize(LOCAL)); this.chrome();
+    try { require('./utils/addtip.js').launch(); } catch (e) { } // 记启动次数，第 2 次启动起才提示「添加到我的小程序」
     try { require('./utils/update.js').check(wx, I.tr); } catch (e) { } // 新版本下载好后提示重启（utils/update.js）
     // 场次变更：个人排片一变就记下各场次的影片与时间（utils/planchange.js），之后数据里找不到时才能提示
     try { const PC = require('./utils/planchange.js'), P = require('./utils/plan.js'); P.onChange(() => PC.track(this.globalData.data)); PC.track(this.globalData.data); } catch (e) { } try { watched.migrate(LOCAL.aliases); } catch (e) { }
@@ -104,7 +106,8 @@ App({
     if (!Scale.validManifest(m)) return false;
     if (this._scaleToken !== token) return true;
     const prev = this.globalData.raw || LOCAL;
-    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang) {
+    // 导演人物表（people）是 2026-12-12 起随清单下发的：旧版代码存的本机缓存版本号相同但没有人物表时，照常重新读一遍
+    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang && Array.isArray(prev.people)) {
       this._scaleVersion=m.version; this._enLang=lang;
       if(lang==='en'&&prev.scaleEN){this._en=prev.scaleEN;I.setEN(this._en);}
       if(prev.guide)this.setGuide(prev.guide); if(prev.config)CFG.set(prev.config);

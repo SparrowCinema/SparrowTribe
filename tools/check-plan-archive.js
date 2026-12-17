@@ -220,7 +220,7 @@ assert.equal(A.defaultTitle({month:'2026-11',name:'院线'}),'2026年11月 · �
  assert(sync.includes('if(d.arch)archMergeIn(d.arch);d.picks.k=SparrowArchive.filterPicks(d.picks.k,archAll());'),'web applies archives before the plan');
  assert(sync.includes('[c.watched,c.want,c.holder,c.photo,c.picks,c.arch]')&&sync.includes("['my','','plan','archive']"),'web sync refreshes plan and archive routes on remote archive change');
  assert(sync.includes('WATCH_KEY,HOLDER_KEY,PHOTO_KEY,PLAN_KEY,META_KEY,ARCH_KEY')&&sync.includes('archCache=null;'),'applyProfileSafely rolls back ARCH_KEY on storage failure');
- assert(/arch:JSON\.parse\(JSON\.stringify\(archAll\(\)\)\)/.test(sync)&&sync.includes('notesRev,archRev]'),'web snapshot + change detection');
+ assert(/arch:JSON\.parse\(JSON\.stringify\(archAll\(\)\)\)/.test(sync)&&/notesRev,archRev[,\]]/.test(sync),'web snapshot + change detection');
  const v=(idx.match(/shared\/plan-archive\.js\?v=(\w+)/)||[])[1];assert(v&&sw.includes('./shared/plan-archive.js?v='+v),'service worker caches the same plan-archive.js version');
  assert.equal((idx.match(/shared\/psync\.js\?v=(\w+)/)||[])[1],(sw.match(/shared\/psync\.js\?v=(\w+)/)||[])[1],'psync.js version matches sw.js');
  assert.equal((idx.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],(sw.match(/shared\/profile-backup\.js\?v=(\w+)/)||[])[1],'profile-backup.js version matches sw.js');

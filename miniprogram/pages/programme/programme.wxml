@@ -1,4 +1,4 @@
-<page-meta page-style="{{ps}}" />
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
 <wxs src="../../utils/l.wxs" module="L" />
 <view wx:if="{{homeTip}}" class="home-tip" catchtap="homeTipGo"><view class="home-tip-arrow" /><text class="home-tip-i">⌂</text><view class="home-tip-copy"><text class="home-tip-t">{{i.__en?'More films & schedules':'更多影片与排片'}}</text><text class="home-tip-s">{{i.__en?'Tap Home at top left':'点左上角「主页」查看'}}</text></view><text class="home-tip-x" catchtap="homeTipClose">×</text></view>
 <view wx:if="{{p}}">
@@ -12,6 +12,11 @@
       <view><text class="n mono">{{stats.s}}</text><text class="l">{{L.t(i,'场放映')}}</text></view>
       <view><text class="n mono">{{stats.d}}</text><text class="l">{{L.t(i,'个放映日')}}</text></view>
       <view><text class="n mono">{{stats.h}}</text><text class="l">{{L.t(i,'个影厅')}}</text></view>
+    </view>
+    <!-- 影展总结、历届与重要日期：数据卡下面一排描边小胶囊，和网页一样，不和购票、活动与论坛抢眼 -->
+    <view wx:if="{{studio}}" class="pill-row">
+      <navigator class="pill" hover-class="hv" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a recap':'做一份影展总结'}} <text>›</text></navigator>
+      <navigator wx:if="{{edition}}" class="pill" hover-class="hv" url="/packages/festival/calendar?family={{family}}">{{i.__en?'Editions & dates':'历届与重要日期'}} <text>›</text></navigator>
     </view>
     <view wx:if="{{p.blurb}}" class="blurb">{{p.blurb}}</view>
     <view wx:if="{{p.ticketUrl && p.status !== 'ended'}}" class="jumps"><view class="btn" bindtap="copyTicket">{{L.t(i,p.ticketLabel||'购票')}}</view></view>
@@ -37,6 +42,7 @@
     <view wx:if="{{secNote}}" class="sec-note card"><text class="sec-nk mono">CURATORIAL NOTE · {{secNote.title}}</text><text class="sec-np">{{secNote.intro}}</text><text wx:if="{{secNote.curator}}" class="sec-nc">— {{secNote.curator}}</text></view>
     <view wx:if="{{p.filmTicketShortLink && p.status !== 'ended'}}" class="jumps"><view class="btn" hover-class="hv" bindtap="buyDirect">{{L.t(i,p.filmTicketJumpLabel||'购票直达')}}</view></view>
     <view class="jumps"><view class="btn ghost" hover-class="hv" bindtap="subCal">{{L.t(i,'订阅日历')}}</view><view class="btn ghost" hover-class="hv" bindtap="sharePoster">{{L.t(i,'分享海报')}}</view></view>
+    <block wx:if="{{moodChips.length}}"><scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="mood-scroll"><view class="chips mood-chips"><view wx:for="{{moodChips}}" wx:key="tag" class="chip {{item.on ? 'on' : ''}} {{item.off ? 'off' : ''}}" hover-class="{{item.off ? 'none' : 'hv'}}" bindtap="toggleMood" data-tag="{{item.tag}}" data-off="{{item.off}}">{{item.name}}<text class="mood-n mono">{{item.n}}</text></view></view></scroll-view><text class="mood-note">{{L.t(i,'口味标签根据影片简介整理，仅供参考；选多个时只显示同时符合的影片')}}</text></block>
     <view class="jumps"><view class="btn" bindtap="jump" data-to="up">{{L.t(i,'即将放映')}}</view><view class="btn ghost" bindtap="jump" data-to="gone">{{L.t(i,'已结束')}}</view></view>
     <view class="blockh" id="pg-up">{{L.t(i,'即将放映')}} <text class="en">UPCOMING · {{upN}}</text></view>
     <view wx:if="{{!films.length}}" class="empty"><text class="eb">{{gone.length ? L.t(i,'暂无待映场次') : L.t(i,'片单与场次即将公布')}}</text><text class="es">{{gone.length ? L.t(i,'新场次公布后会更新到这里。') : L.t(i,'公布后会第一时间更新到这里。')}}</text></view>
@@ -67,6 +73,10 @@
       <scroll-view scroll-y class="selector-results"><view wx:for="{{selRows}}" wx:key="id" class="selector-option {{item.selected?'selected':''}}" data-id="{{item.id}}" bindtap="chooseSel"><view class="selector-copy"><text class="b">{{item.name}}</text><text class="small muted">{{item.sub}}</text></view><text class="selector-check">{{item.selected?'✓':''}}</text></view><view wx:if="{{!selRows.length}}" class="selector-empty">{{L.t(i,'没有匹配的结果')}}</view></scroll-view>
     </view>
   </view>
+</view>
+<!-- 底部悬浮按钮只在影展结束后出现（做总结）；闭幕前不放，我的排片在底部「我的」里 -->
+<view wx:if="{{studio && p.status==='ended'}}" class="festival-bar">
+  <navigator class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做影展总结'}}</navigator>
 </view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 

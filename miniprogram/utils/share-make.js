@@ -26,4 +26,4 @@ async function make(page, opts) {
 }
 // 扫码进入时 scene 是 id 的前 32 个字符：精确匹配不到就按前缀找
 const fromScene = (q, ids) => { if (q.id) return q.id; const s = q.scene ? decodeURIComponent(q.scene) : ''; if (!s) return ''; return ids.includes(s) ? s : (ids.find(x => x.startsWith(s)) || s); };
-module.exports = { make, fromScene };
+module.exports = { make, fromScene, pageCode };

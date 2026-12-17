@@ -63,6 +63,10 @@
         "大量呕吐画面",
         "海难与死亡"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -91,7 +95,8 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "北京世代数字科技有限公司"
     },
     {
       "id": "the-square-2017",
@@ -149,6 +154,10 @@
         "暴力威胁与恐吓",
         "性爱场面"
       ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -177,7 +186,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "数梦 DDDream",
+      "printSourceEn": "DDDream"
     },
     {
       "id": "force-majeure-2014",
@@ -235,6 +246,10 @@
         "雪崩灾难惊吓",
         "婚姻与家庭冲突"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -266,7 +281,9 @@
           "2.35:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "play-2011",
@@ -324,6 +341,10 @@
         "未成年人欺凌与抢劫",
         "涉及种族与阶级的冲突"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -352,7 +373,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "incident-by-a-bank",
@@ -404,6 +427,10 @@
       "warnings": [
         "抢劫与持械威胁"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -431,7 +458,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "involuntary-2008",
@@ -490,6 +519,10 @@
         "性暗示内容",
         "对醉酒少女的潜在侵害"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -518,7 +551,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "hn26-ostlund-bank-involuntary",
@@ -587,7 +622,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "autobiographical-scene-6882",
@@ -642,6 +679,10 @@
       "warnings": [
         "高处跳水的危险行为"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -667,7 +708,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "the-guitar-mongoloid",
@@ -722,6 +765,10 @@
         "枪械与破坏行为",
         "片名含冒犯性用语"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-20",
@@ -749,7 +796,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-04"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "hn26-ostlund-6882-guitar",
@@ -817,7 +866,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "Coproduction Office",
+      "printSourceEn": "Coproduction Office"
     },
     {
       "id": "faith-lacking-deed-lies-dead",
@@ -867,6 +918,10 @@
       "st": "巴塞罗那塔皮埃斯博物馆委托塞拉创作本片，邀请他从自身的兴趣进入画家的世界。塔皮埃斯常用粗粝的物质、划痕和记号堆出一层画面，需要观众近看表面。塞拉在《岛屿上的煎熬》已经使用过叠印，这次把它发展成全片的构图方法，由罗曼·巴亚里负责摄影与剪辑，马克·韦尔达格尔作曲。导演在马赛的访谈中说，图像里的形状和字幕里的文字各自召唤画家的世界。两者没有一一对照的关系，文字也就成了画面中的一层。\n\n博物馆把2025年5月8日在加泰罗尼亚电影资料馆举行的活动列为首映，马赛国际电影节把2026年7月的场次列为国际首映。",
       "bio": "阿尔伯特·塞拉1975年生于西班牙巴尼奥莱斯，以加泰罗尼亚语创作起步。《骑士的荣誉》重访堂吉诃德，把注意力放到旅行中的等待与闲谈。《路易十四的死亡纪事》守着君主临终的一张床，《岛屿上的煎熬》进入戛纳主竞赛，政治疑影在海岛漫长的日常里逐渐积累。2024年，他以观察斗牛士训练与演出的《孤独的下午》获得圣塞巴斯蒂安电影节金贝壳奖。他也为美术馆制作影像，本片延续了他对同一画面里可以出现多少件事的兴趣。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-21",
@@ -901,7 +956,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Andergraun Films",
+      "printSourceEn": "Andergraun Films"
     },
     {
       "id": "from-dawn-to-dawn-2026",
@@ -950,6 +1007,10 @@
         "帮派经历与暴力话题",
         "抑郁与失眠话题"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -981,7 +1042,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Parallax Films",
+      "printSourceEn": "Parallax Films"
     },
     {
       "id": "let-us-through-dear-ancestors",
@@ -1038,6 +1101,10 @@
         "殖民暴力与强迫劳动",
         "性暴力情节"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1066,7 +1133,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "lover-not-a-fighter-2026",
@@ -1119,6 +1188,10 @@
       "warnings": [
         "饮酒与冲动行为"
       ],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1152,7 +1225,9 @@
         "checked": "2026-12-01",
         "note": "DCP宽银幕2.39:1；片中穿插竖屏手机视频片段",
         "noteEn": "2.39:1 Scope DCP; incorporates vertical phone-video segments"
-      }
+      },
+      "printSource": "Low Light Films",
+      "printSourceEn": "Low Light Films"
     },
     {
       "id": "gh63-054",
@@ -1197,6 +1272,10 @@
         "家庭暴力与虐待",
         "死亡与哀伤",
         "家庭冲突"
+      ],
+      "moods": [
+        "轻松",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1297,6 +1376,10 @@
       "warnings": [
         "经济压力",
         "婚外关系"
+      ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -1422,6 +1505,10 @@
       "warnings": [
         "家庭与社群冲突"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1450,7 +1537,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Les Films du Losange",
+      "printSourceEn": "Les Films du Losange"
     },
     {
       "id": "the-spiral-2026",
@@ -1504,6 +1593,10 @@
         "超自然惊吓",
         "家庭控制"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1534,7 +1627,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Le Pacte",
+      "printSourceEn": "Le Pacte"
     },
     {
       "id": "time-and-water-2026",
@@ -1588,6 +1683,10 @@
         "亲人离世与哀伤",
         "气候变化与生态丧失"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1624,7 +1723,9 @@
         "usesEn": [
           "Theatrical projection"
         ]
-      }
+      },
+      "printSource": "Dogwoof",
+      "printSourceEn": "Dogwoof"
     },
     {
       "id": "woman-unknown-2026",
@@ -1681,6 +1782,10 @@
       "warnings": [
         "战后公开羞辱与针对女性的暴力"
       ],
+      "moods": [
+        "沉重",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-21",
@@ -1711,7 +1816,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "新芒文化 Neo Glow Culture",
+      "printSourceEn": "Neo Glow Culture"
     },
     {
       "id": "bleda-y-rosa-a-place-an-image",
@@ -1759,6 +1866,10 @@
       "st": "克雷斯波和项目发起人卡莱斯·坎德拉在2007年拍摄西班牙内战末期共和国政府流亡题材的电视纪录片时，开始讨论这对艺术家的照片。多年后，团队跟拍两人创作《Res Communis》的过程。这件作品依次经历对地景的介入、摄影记录和美术馆展出。\n\n分屏最初是方便查看双机位同期素材的工作界面。剪辑师埃洛伊·恩西索将它带进初剪，团队随即按这种并置关系设计后续补拍，声音设计师阿马德奥·莫斯卡多也要处理两个画面怎样共享一个声场。最终，分屏让观众得以同时注视两项工作，就像两位摄影艺术家需要把各自的判断放在一起比较。",
       "bio": "哈维尔·克雷斯波是西班牙纪录片导演和制片人。本片由达克萨制作公司出品，坎德拉提出初始构想，西尔维娅·布拉斯科参与建立跟拍方法。被摄者玛丽亚·布莱达与何塞·玛丽亚·罗莎相识于瓦伦西亚的艺术与设计学校，原有系列包括《足球场》《战场》和《起源》。他们在2008年获得西班牙国家摄影奖，常选择外表平静的地点，让地貌和文字共同提示那里曾经发生的事。这次克雷斯波转过镜头，记录他们怎样作出那些决定。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -1783,7 +1894,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Dacsa Produccions",
+      "printSourceEn": "Dacsa Produccions"
     },
     {
       "id": "foreign-travel-2026",
@@ -1836,6 +1949,10 @@
       "st": "芬特在马赛访谈里说，2015年在巴黎，曾出演斯特劳布作品的焦万娜·朱利亚尼向他推荐奥尔泰塞。后来他和莱奥妮·罗德里安逐场写作，芬特起草，罗德里安修订，演员也可调整说起来不顺的台词。为了节省经费，剧组每月拍一到两天，使用尽可能少的16毫米胶片，再把选好的镜头接起来。摄影由珍妮·卢·齐格尔担任。\n\n取景集中在柏林同一片街区。影片隔一段时间才开机的做法，让季节本身参与了剪辑。书页、三种语言和译者对词句的斟酌，把几条街的空间延伸到了人物身体未曾抵达的地方。",
       "bio": "泰德·芬特出生于美国费城，是导演、译者，也是胶片放映师。早年他用在纽约放电影挣的钱在费城和新泽西一带拍摄，请身边的人出演。长片《短暂停留》和《古典时期》先后入选柏林论坛，后来又拍了《外部噪音》。迁居柏林后，他继续做放映与翻译，包括为奥地利电影博物馆翻译节目文字。阅读、译词与放映在他的工作里本就相连，这次它们直接进入了角色的日常。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -1861,7 +1978,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Superzoom Film",
+      "printSourceEn": "Superzoom Film"
     },
     {
       "id": "otium-2026",
@@ -1912,6 +2031,10 @@
         "经济困境与就业压力",
         "孤独与情绪低落"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -1937,7 +2060,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "无形记忆（杭州）文化科技有限公司"
     },
     {
       "id": "september-afternoon-2026",
@@ -1988,6 +2112,10 @@
       "warnings": [
         "灾难与末日意象"
       ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -2016,7 +2144,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Kino Rebelde",
+      "printSourceEn": "Kino Rebelde"
     },
     {
       "id": "the-birds-tell-me-all-there-is-to-know",
@@ -2069,6 +2199,10 @@
         "亲人离世与哀伤",
         "酗酒"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -2100,7 +2234,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Aidan Cronin",
+      "printSourceEn": "Aidan Cronin"
     },
     {
       "id": "the-mirage-bingham-bryant-2026",
@@ -2154,6 +2290,10 @@
       "warnings": [
         "跟踪与执念情节"
       ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-23",
@@ -2182,7 +2322,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Terratreme Filmes",
+      "printSourceEn": "Terratreme Filmes"
     },
     {
       "id": "gr26-011",
@@ -2241,6 +2383,10 @@
         "家庭争执",
         "儿童情绪压力"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "editorial": "可以留意大人讲话时，镜头有多高，以及谁被排除在画框之外。阿女靠卖泡泡糖给自己创造一点可以做主的空间，照顾妹妹又让她不得不提早走进大人的生活。\n\n把她在学校卖泡泡糖的手势和她在家照看妹妹的动作放在一起看。前者让她练习开价、交换，后者让她第一次意识到，一些事即使没法商量，她仍能为妹妹做点什么。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -2283,7 +2429,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "高先电影有限公司 Golden Scene Company Limited",
+      "printSourceEn": "Golden Scene Company Limited"
     },
     {
       "id": "another-green-world-2026",
@@ -2334,6 +2482,10 @@
         "家庭分歧",
         "就业压力"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2370,7 +2522,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "方坛"
     },
     {
       "id": "cassowary-2026",
@@ -2418,6 +2571,10 @@
         "火灾",
         "酒精使用"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2453,7 +2610,8 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "可贵影业（上海）有限公司"
     },
     {
       "id": "four-seasons-in-java-2026",
@@ -2506,6 +2664,10 @@
         "监禁",
         "父权压迫"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2545,7 +2707,9 @@
         ],
         "note": "印尼影视资料库列2.39:1，IMDb列2.35:1。海南展映拷贝的精确比例待确认。",
         "noteEn": "The Indonesian database lists 2.39:1 and IMDb lists 2.35:1. The exact Hainan screening specification remains unconfirmed."
-      }
+      },
+      "printSource": "Goodfellas",
+      "printSourceEn": "Goodfellas"
     },
     {
       "id": "head-to-head-2026",
@@ -2596,6 +2760,10 @@
         "性别歧视与审查压力",
         "言语冲突"
       ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2630,7 +2798,9 @@
         "usesEn": [
           "Scope · copy unverified"
         ]
-      }
+      },
+      "printSource": "DreamLab Films",
+      "printSourceEn": "DreamLab Films"
     },
     {
       "id": "master-rezwan-shahriar-sumit-2026",
@@ -2681,6 +2851,10 @@
         "政治胁迫",
         "暴力与腐败情节"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2709,7 +2883,9 @@
       },
       "screeningNotes": {
         "12/10-19:30-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Rezwan Shahriar Sumit",
+      "printSourceEn": "Rezwan Shahriar Sumit"
     },
     {
       "id": "the-remotes-2026",
@@ -2754,6 +2930,10 @@
         "丧亲",
         "监控与操纵"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2782,7 +2962,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Diversion",
+      "printSourceEn": "Diversion"
     },
     {
       "id": "water-of-the-sea-2026",
@@ -2827,6 +3009,10 @@
         "病痛与临终话题",
         "历史创伤"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2853,7 +3039,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "视幻文化 Parallax Films",
+      "printSourceEn": "Parallax Films"
     },
     {
       "id": "whispers-in-may-2026",
@@ -2899,6 +3087,10 @@
         "青春期变化",
         "成长与婚育压力"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -2941,7 +3133,8 @@
         ],
         "note": "南特三大洲电影节将DCP列为1.85:1，IMDb另列1.78:1。海南放映的画面有效区域待确认。",
         "noteEn": "Festival des 3 Continents lists a 1.85:1 DCP and IMDb lists 1.78:1. The active image in the Hainan screening remains unconfirmed."
-      }
+      },
+      "printSource": "尾巴咬尾巴影像 / 木裔影视"
     },
     {
       "id": "gr26-013",
@@ -2995,6 +3188,10 @@
         "亲友失联",
         "记忆与现实混淆"
       ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "editorial": "观影时不妨把注意力交给声音设计如何悄然改写“虚拟与现实”两种空间的权重：前半段游戏指令与高密度数字音效不断放大寻人的悬疑感，到了后半段外卖员等真实城市段落，那些夸张的电子音逐渐退场，把空间让位给真实的街道风声与具体的人。若看过董劼的毕业短片《课间休息》，连着对照更有妙趣——两部作品起初都在问“人去了哪里”，走着走着却共同撞向了更尖锐的问题：究竟谁有资格替别人讲述他的故事？",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3024,7 +3221,8 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "做事（上海）文化有限公司"
     },
     {
       "id": "9-temples-to-heaven-2026",
@@ -3080,6 +3278,10 @@
         "疾病与死亡预言",
         "家庭争执"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-24",
@@ -3116,7 +3318,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-06"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "gr26-038",
@@ -3176,6 +3380,10 @@
         "纳粹与维希政权",
         "政治迫害议题"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "editorial": "如果对维希法国、“平庸之恶”这类题材有兴趣，值得一看。影片篇幅较长、节奏冷静，不必追求情节爽感，留意镜头怎样把亨利拍得“渺小”，以及他与妻子之间越来越冷的书信。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3209,7 +3417,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "可乐艺术文创股份有限公司 Cola Films Co., Ltd.；中国大陆：和观映像 Hugoeast",
+      "printSourceEn": "Cola Films Co., Ltd.; Chinese mainland: Hugoeast"
     },
     {
       "id": "gh63-102",
@@ -3247,6 +3457,10 @@
       "section": "天涯海角",
       "warnings": [
         "心理创伤与精神困扰"
+      ],
+      "moods": [
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3294,7 +3508,9 @@
           "1.43:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Charades",
+      "printSourceEn": "Charades"
     },
     {
       "id": "gr26-015",
@@ -3346,6 +3562,10 @@
         "流亡",
         "家庭旧伤"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "editorial": "了解托马斯·曼与克劳斯、埃里卡姐弟在流亡岁月的文坛往事会更好读，但即使毫不了解也完全无碍进入。留意帕夫利科夫斯基与老搭档卢卡什·扎尔标志性的黑白近方形画幅——肃穆克制的构图把流亡知识分子的精神漂泊框得极具雕塑感，更要细听桑德拉·惠勒与汉斯·齐施勒饰演的父女对“故乡”截然不同的回答，以及片末那句直抵人心的“哪里是家”。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3377,7 +3597,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "The Match Factory；中国大陆：良多电影有限公司 Light Films Limited",
+      "printSourceEn": "The Match Factory; Chinese mainland: Light Films Limited"
     },
     {
       "id": "gr26-045",
@@ -3427,6 +3649,10 @@
         "衰老与家庭照护",
         "家庭疏离"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "editorial": "即便从未看过洪常秀的作品，也非常适合从这部篇幅轻盈、线索明晰的第35部长片入门。不妨把注意力放进那些看似漫不经心的饭桌闲谈与酒杯停顿里：几句礼貌寒暄、一次眼神闪躲，便把人物心底难以言明的疲惫与失望一点点透了出来；也别错过片中尚熙亲手拍摄的短片与影片收尾之间微妙而温柔的互文呼应，以及金敏喜重返银幕后松弛动人的存在感。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3458,7 +3684,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "gr26-006",
@@ -3515,6 +3743,10 @@
       "warnings": [
         "儿童间的敌意与排斥"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "editorial": "想见识法国鬼才布鲁诺·杜蒙创作生涯里“最温柔”也最出人意料的一面，可以从这部被影展称作“一次新出发”的作品开始：全片几乎摒弃传统强情节，更像一场沉浸式的盛夏田野观察。耐心看五到七岁孩子们之间瞬息万变的结盟、争风吃醋与秘密游戏，同时留意摄影机如何刻意把成人的说教与目光挡在画框之外，还给童年一片纯粹而炽热的夏日时空。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3550,7 +3782,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Luxbox；中国大陆：数梦 DDDream",
+      "printSourceEn": "Luxbox; Chinese mainland: DDDream"
     },
     {
       "id": "gh63-116",
@@ -3589,6 +3823,10 @@
       ],
       "section": "天涯海角",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-11-03",
@@ -3636,7 +3874,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Be For Films",
+      "printSourceEn": "Be For Films"
     },
     {
       "id": "gr26-064",
@@ -3696,6 +3936,10 @@
         "经济压力",
         "代际与家庭冲突"
       ],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "editorial": "作为陈哲艺“成长三部曲”（继《爸妈不在家》《热带雨》）的收官之作，这部157分钟的家庭长篇用从容不迫的史诗耐力，细写血缘亲人与彼此选择的家人如何重新学着共处。前段节奏舒缓、不时闪烁新加坡市井特有的黑色幽默，后段则逐步逼近现实金钱、债务与照护的沉重压力，最适合愿意放慢呼吸、陪着两代人物在漫长岁月里共同成长的观众。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -3729,7 +3973,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "长景路电影工作室 Giraffe Pictures Pte. Ltd.；中国大陆：赤角 Radiance",
+      "printSourceEn": "Giraffe Pictures Pte. Ltd.; Chinese mainland: Radiance"
     },
     {
       "id": "a-good-little-soldier-2026",
@@ -3781,6 +4027,10 @@
       "warnings": [
         "职场压力与权力博弈"
       ],
+      "moods": [
+        "沉重",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-25",
@@ -3812,7 +4062,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "和观映像 Hugoeast",
+      "printSourceEn": "Hugoeast"
     },
     {
       "id": "back-to-buenos-aires-2026",
@@ -3868,6 +4120,10 @@
         "绑架与酷刑（证词与回忆）",
         "军政府暴力"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-25",
@@ -3898,7 +4154,9 @@
           "2.00:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Fandango",
+      "printSourceEn": "Fandango"
     },
     {
       "id": "one-minute-to-midnight-2026",
@@ -3952,6 +4210,10 @@
         "亲人离世",
         "性与权力议题讨论"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-25",
@@ -3981,7 +4243,9 @@
           "2.39:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Pyramide",
+      "printSourceEn": "Pyramide"
     },
     {
       "id": "variations-on-a-theme-2026",
@@ -4034,6 +4298,10 @@
         "针对老人的诈骗",
         "衰老与失去独立生活"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-25",
@@ -4064,7 +4332,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Kraal",
+      "printSourceEn": "Kraal"
     },
     {
       "id": "july-rhapsody-2002",
@@ -4125,6 +4395,10 @@
         "婚姻冲突",
         "疾病"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4154,7 +4428,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "FILMKO FILMS' LIBRARY",
+      "printSourceEn": "FILMKO FILMS' LIBRARY"
     },
     {
       "id": "echoes-of-the-rainbow-2010",
@@ -4212,6 +4488,10 @@
         "重病与丧亲",
         "自然灾害"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4237,7 +4517,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "my-heart-is-that-eternal-rose-1989",
@@ -4298,6 +4579,10 @@
         "枪击",
         "胁迫"
       ],
+      "moods": [
+        "浪漫",
+        "紧张刺激"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4324,7 +4609,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "full-alert-1997",
@@ -4386,6 +4672,10 @@
         "家庭受威胁",
         "自杀情节"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4412,7 +4702,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "美亚娱乐资讯集团有限公司"
     },
     {
       "id": "shanghai-blues-1984",
@@ -4474,6 +4765,10 @@
         "战争空袭",
         "情感冲突"
       ],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4500,7 +4795,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "66cc Company Limited",
+      "printSourceEn": "66cc Company Limited"
     },
     {
       "id": "days-of-being-wild-1990",
@@ -4561,6 +4858,10 @@
         "枪击",
         "角色死亡"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "c": "中国香港",
       "reg": "cn",
       "section": "香港国际电影节特别展映",
@@ -4587,7 +4888,8 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "寰亚电影发行（北京）有限公司"
     },
     {
       "id": "love-at-sea-1963",
@@ -4653,6 +4955,10 @@
       "warnings": [
         "情感疏离与离别"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentNote": "公开剧情涉及情感疏离与异地离别，整体气质克制抒情。具体声光强度待核实。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4675,7 +4981,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "wall-engravings-1968",
@@ -4738,6 +5046,10 @@
         "角色死亡与哀悼",
         "边缘青年困境"
       ],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "contentNote": "公开剧情涉及叛逆青年的离世与女主人公的追忆哀悼，情绪基调忧郁。具体声光强度待核实。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4760,7 +5072,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "earth-light-1970",
@@ -4822,6 +5136,10 @@
         "亲人离世与创伤记忆",
         "乡愁与身份疏离"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentNote": "公开剧情涉及青年追忆早逝母亲及离乡后的身份疏离，情绪怀旧忧郁。具体声光强度待核实。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4844,7 +5162,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "mk2",
+      "printSourceEn": "mk2"
     },
     {
       "id": "land-and-freedom-1995",
@@ -4916,6 +5236,10 @@
         "角色死亡",
         "政治冲突与处决"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentNote": "公开剧情涉及西班牙内战前线交火、枪击、同伴牺牲及阵营内部武装冲突。具体画面血腥度与声光强度待核实。",
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -4938,7 +5262,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Goodfellas",
+      "printSourceEn": "Goodfellas"
     },
     {
       "id": "alexandria-new-york-2004",
@@ -4992,6 +5318,10 @@
         "情感创伤与家庭疏离",
         "身份与文化冲突"
       ],
+      "moods": [
+        "催泪",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5021,7 +5351,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "cairo-station-1958",
@@ -5079,6 +5411,10 @@
         "谋杀与暴力威胁",
         "性压抑与精神失控"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5110,7 +5446,9 @@
           "1.37:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "destiny-1997",
@@ -5170,6 +5508,10 @@
         "宗教狂热与焚书迫害",
         "历史暴力与刺杀情节"
       ],
+      "moods": [
+        "浪漫",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5200,7 +5542,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Misr International Films",
+      "printSourceEn": "Misr International Films"
     },
     {
       "id": "hand-of-justice-2026",
@@ -5259,6 +5603,10 @@
         "历史战争创伤",
         "暗杀与枪击暴力"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5288,7 +5636,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Andergraun Films",
+      "printSourceEn": "Andergraun Films"
     },
     {
       "id": "how-come-its-all-green-out-here-2025",
@@ -5344,6 +5694,10 @@
         "丧亲与迁葬题材",
         "战争流散记忆"
       ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5375,7 +5729,9 @@
       },
       "screeningNotes": {
         "12/9-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "QČE",
+      "printSourceEn": "QČE"
     },
     {
       "id": "the-home-resort-2026",
@@ -5428,6 +5784,10 @@
       "warnings": [
         "家庭争执与讽刺喜剧冲突"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5459,7 +5819,9 @@
       },
       "screeningNotes": {
         "12/7-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映 · 微博电影特别专场（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Uros Tomic",
+      "printSourceEn": "Uros Tomic"
     },
     {
       "id": "wind-talk-to-me-2025",
@@ -5516,6 +5878,10 @@
         "丧亲哀悼题材",
         "动物意外受伤情节"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5548,7 +5914,9 @@
       },
       "screeningNotes": {
         "12/8-19:00-hn-outdoor-tianya-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "exile-s-tales-from-an-island-2026",
@@ -5595,6 +5963,10 @@
       "warnings": [
         "历史流散与族群记忆"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5623,7 +5995,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Yorgos Iliopoulos",
+      "printSourceEn": "Yorgos Iliopoulos"
     },
     {
       "id": "kyuka-before-summers-end-2024",
@@ -5677,6 +6051,10 @@
       "warnings": [
         "原生家庭裂痕与情感疏离"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5709,7 +6087,9 @@
       },
       "screeningNotes": {
         "12/9-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "the-way-elsewhere-2026",
@@ -5756,6 +6136,10 @@
       "warnings": [
         "都市生计压力"
       ],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5787,7 +6171,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Long Run Productions",
+      "printSourceEn": "Long Run Productions"
     },
     {
       "id": "north-an-epic-journey-of-friendship-2025",
@@ -5841,6 +6227,10 @@
       "warnings": [
         "轻度奇幻冒险惊险场面"
       ],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5870,7 +6260,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "titina-2022",
@@ -5928,6 +6320,10 @@
       "warnings": [
         "极地遇险与历史人物离世"
       ],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -5961,7 +6357,9 @@
       },
       "screeningNotes": {
         "12/8-19:00-hn-outdoor-luhuitou-outdoor": "嗨放·露天放映 · 景区免门票（具体时间以现场为准）"
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "hn26-norway-animated-shorts",
@@ -5974,7 +6372,7 @@
       "reg": "eu",
       "dir": "安德烈·斯坎德森 / 恩德雷·伦德·埃里克森 / 伊萨克·耶特森 / 托里尔·科夫",
       "dirO": "Endre Skandfer / Endre Lund Eriksen / Isak Gjertsen / Torill Kove",
-      "syn": "合辑放映，共 4 部短片，总片长 61 分钟。依序为：《峻达岭的小怪物》、《诺亚方舟》、《丹麦诗人》、《也许是大象》。",
+      "syn": "合辑放映，共 4 部短片，总片长 61 分钟。依序为：《峻达岭的小怪物》、《诺拉方舟》、《丹麦诗人》、《也许是大象》。",
       "writers": [],
       "cast": [],
       "genre": [
@@ -6007,10 +6405,12 @@
           "links": {
             "imdb": "tt6180062",
             "lb": "dunder"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
-          "cn": "诺亚方舟",
+          "cn": "诺拉方舟",
           "en": "Nora's Ark",
           "y": 2026,
           "c": "挪威 / 克罗地亚",
@@ -6027,11 +6427,13 @@
             "入选｜2026 第八届海南岛国际电影节 · 挪威电影特别展映（中国首映）"
           ],
           "poster": "posters/noras-ark-2026.jpg",
-          "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺亚方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺亚方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
+          "bio": "恩德雷·伦德·埃里克森（Endre Lund Eriksen，1977–）是挪威享有盛誉的儿童与青少年文学作家、编剧及Fabelfjord工作室联合创始人兼制片人，著有畅销童书《皮特布尔·泰耶》《峻达岭》系列及《诺拉方舟》等；联合导演伊萨克·耶特森（Isak Gjertsen）为挪威新生代动画创作者与视觉艺术家。《诺拉方舟》是两人将北欧当代绘本语言转化为银幕诗篇的最新合作。",
           "bioEn": "Endre Lund Eriksen (born 1977) is an acclaimed Norwegian children's author, screenwriter and co-founder of Tromsø studio Fabelfjord, known for beloved books including Pitbull-Terje and the Dunderly series. Co-director Isak Gjertsen is a rising Norwegian animator; together they bring Eriksen's illustrated story Noras Ark to the screen.",
           "links": {
             "lb": "noras-ark"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
           "cn": "丹麦诗人",
@@ -6063,7 +6465,9 @@
               "1.85:1"
             ],
             "checked": "2026-12-02"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         },
         {
           "cn": "也许是大象",
@@ -6088,7 +6492,9 @@
             "imdb": "tt32601294",
             "lb": "maybe-elephants",
             "douban": "36847474"
-          }
+          },
+          "printSource": "极地光影 BEYOND FROZEN FILMS",
+          "printSourceEn": "BEYOND FROZEN FILMS"
         }
       ],
       "section": "挪威电影特别展映",
@@ -6096,15 +6502,19 @@
         "洪水灾害与轻度冒险紧张场面",
         "家庭情绪困扰与婚姻裂痕"
       ],
+      "moods": [
+        "轻松",
+        "适合带孩子"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-30",
         "sensory": "unverified"
       },
-      "contentNote": "合辑整体面向家庭观众。《诺亚方舟》有洪水灾害与轻度冒险紧张场面，《也许是大象》涉及家庭情绪困扰与婚姻裂痕。依据各片简介与公开资料整理，具体画面与声光强度尚未核实。",
+      "contentNote": "合辑整体面向家庭观众。《诺拉方舟》有洪水灾害与轻度冒险紧张场面，《也许是大象》涉及家庭情绪困扰与婚姻裂痕。依据各片简介与公开资料整理，具体画面与声光强度尚未核实。",
       "editorial": "四部挪威动画短片从孩子的友情一路看到大人的家族往事。前两部讲小伙伴间的嫉妒和一场护虫冒险，后两部出自托里尔·科夫，一部讲父母如何相识，一部讲少女时代随家人搬到内罗毕。可以对照科夫相隔十八年的这两部作品，看旁白式的家族叙述如何延续下来。",
       "poster": "posters/noras-ark-2026.jpg",
-      "posterNote": "短片合辑封面选用收录作品《诺亚方舟》的海报。",
+      "posterNote": "短片合辑封面选用收录作品《诺拉方舟》的海报。",
       "r": [
         null,
         null,
@@ -6129,7 +6539,9 @@
         "status": "not-applicable",
         "ratios": [],
         "kind": "collection"
-      }
+      },
+      "printSource": "极地光影 BEYOND FROZEN FILMS",
+      "printSourceEn": "BEYOND FROZEN FILMS"
     },
     {
       "id": "the-fox-king-2025",
@@ -6182,6 +6594,10 @@
       "warnings": [
         "亲情疏离与青春期情感创伤"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -6212,7 +6628,9 @@
           "2.00:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Greenlight Pictures / Da Huang Pictures",
+      "printSourceEn": "Greenlight Pictures / Da Huang Pictures"
     },
     {
       "id": "white-building-2021",
@@ -6267,6 +6685,10 @@
       "warnings": [
         "拆迁迫迁与家庭病痛"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-28",
@@ -6298,7 +6720,8 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "北京西河星汇影业有限公司"
     },
     {
       "id": "extra-geography-2026",
@@ -6356,6 +6779,10 @@
       "warnings": [
         "青春期情感纠葛与粗口"
       ],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6386,7 +6813,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "The Festival Agency",
+      "printSourceEn": "The Festival Agency"
     },
     {
       "id": "forever-your-maternal-animal-2026",
@@ -6439,6 +6868,10 @@
       "warnings": [
         "家庭关系疏离与心理脆弱"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6469,7 +6902,9 @@
           "1.50:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Heretic",
+      "printSourceEn": "Heretic"
     },
     {
       "id": "i-built-a-rocket-imagining-your-arrival-2026",
@@ -6529,6 +6964,10 @@
       "warnings": [
         "医疗检查意象与家庭创伤记忆"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6557,7 +6996,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Patra Spanou Film",
+      "printSourceEn": "Patra Spanou Film"
     },
     {
       "id": "shana-2026",
@@ -6610,6 +7051,10 @@
       "warnings": [
         "经济窘境、情感控制与涉毒交易情节"
       ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6640,7 +7085,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Les Films du Losange",
+      "printSourceEn": "Les Films du Losange"
     },
     {
       "id": "small-talk-2026",
@@ -6693,6 +7140,10 @@
       "warnings": [
         "无明显极端刺激，含性别与阶层规训议题"
       ],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6718,7 +7169,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Urban Sales",
+      "printSourceEn": "Urban Sales"
     },
     {
       "id": "everybody-digs-bill-evans-2026",
@@ -6776,6 +7229,10 @@
       "warnings": [
         "至亲挚友亡故、哀伤抑郁与药物成瘾"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6807,7 +7264,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Mister Smith Entertainment",
+      "printSourceEn": "Mister Smith Entertainment"
     },
     {
       "id": "providence-and-the-guitar-2026",
@@ -6863,6 +7322,10 @@
       "warnings": [
         "节奏松弛具实验音乐剧色彩"
       ],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6888,7 +7351,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Shellac Films",
+      "printSourceEn": "Shellac Films"
     },
     {
       "id": "rider-2026",
@@ -6944,6 +7409,10 @@
       "warnings": [
         "都市夜色追逐、暴力冲突与高分贝电子说唱"
       ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -6969,7 +7438,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Movimenti Production / Red Joint / Emotion Network / Rai Cinema",
+      "printSourceEn": "Movimenti Production / Red Joint / Emotion Network / Rai Cinema"
     },
     {
       "id": "rock-weed-and-wheels-2025",
@@ -7027,6 +7498,10 @@
       "warnings": [
         "1970年代嬉皮文化、大麻与酒精场面及粗口"
       ],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7054,7 +7529,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Pirexia Films / Cinépolis Distribución",
+      "printSourceEn": "Pirexia Films / Cinépolis Distribución"
     },
     {
       "id": "the-moment-2026",
@@ -7111,6 +7588,10 @@
       "warnings": [
         "高频粗口、夜店药物场景、情绪压力与舞台强光"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7142,7 +7623,9 @@
           "1.66:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "A24",
+      "printSourceEn": "A24"
     },
     {
       "id": "still-standing-still-stuffed-2026",
@@ -7198,6 +7681,10 @@
       "warnings": [
         "怪诞木偶造型与轻度邪典奇幻惊悚笑料"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7223,7 +7710,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Admiral Films / STVR",
+      "printSourceEn": "Admiral Films / STVR"
     },
     {
       "id": "american-dollhouse-2026",
@@ -7276,6 +7765,10 @@
       "warnings": [
         "血腥暴力、心理恐怖、药物成瘾与圣诞虐杀惊吓"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7305,7 +7798,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Blue Finch Films",
+      "printSourceEn": "Blue Finch Films"
     },
     {
       "id": "imposters-2026",
@@ -7361,6 +7856,10 @@
       "warnings": [
         "幼童失踪焦虑、心理惊悚、暴力冲突与枪械元素"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7387,7 +7886,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Blue Finch Films",
+      "printSourceEn": "Blue Finch Films"
     },
     {
       "id": "silenced-nights-2026",
@@ -7442,6 +7943,10 @@
       "warnings": [
         "真实法外处决背景、街头暴力威胁与压抑社会氛围"
       ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7470,7 +7975,9 @@
           "1.85:1"
         ],
         "checked": "2026-12-02"
-      }
+      },
+      "printSource": "Quantum Films",
+      "printSourceEn": "Quantum Films"
     },
     {
       "id": "snapshot-2026",
@@ -7526,6 +8033,10 @@
       "warnings": [
         "连环凶案阴郁氛围、哥特惊吓与圆形暗角画面"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7556,7 +8067,9 @@
         "checked": "2026-12-01",
         "note": "全片采用1:1圆形针孔相机构图",
         "noteEn": "Shot entirely in a 1:1 circular pinhole-camera framing"
-      }
+      },
+      "printSource": "Alief",
+      "printSourceEn": "Alief"
     },
     {
       "id": "crocodile-2026",
@@ -7611,6 +8124,10 @@
       "warnings": [
         "涉及青年成长压力与地方社会现实困境"
       ],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7637,7 +8154,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Crocodile Film Ltd.",
+      "printSourceEn": "Crocodile Film Ltd."
     },
     {
       "id": "the-peril-at-pincer-point-2026",
@@ -7694,6 +8213,10 @@
       "warnings": [
         "复古黑白民俗怪诞氛围与大量螃蟹意象"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7723,7 +8246,9 @@
           "1.33:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Gittes-Cross Pictures",
+      "printSourceEn": "Gittes-Cross Pictures"
     },
     {
       "id": "this-is-not-a-french-film-2026",
@@ -7772,6 +8297,10 @@
       "warnings": [
         "涉及种族刻板印象与欧洲殖民历史讽刺讨论"
       ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-29",
@@ -7800,7 +8329,9 @@
           "1.78:1"
         ],
         "checked": "2026-12-01"
-      }
+      },
+      "printSource": "Odd Slice Films",
+      "printSourceEn": "Odd Slice Films"
     },
     {
       "id": "hn26-god-skin",
@@ -7830,6 +8361,10 @@
         "地下拳赛暴力",
         "身体衰竭与反噬",
         "亲人重病"
+      ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -7871,7 +8406,9 @@
         "12/8-19:00-hn-outdoor-summer-outdoor": "嗨放·露天放映（具体时间以现场为准）"
       },
       "bio": "巴域·普瑞克潘也是泰国导演，早年在 GTH 公司执导恐怖片《Body》，并参与恐怖集锦片《4Bia》的创作；2024 年为 Jungka Studio 执导 Netflix 科幻剧集《Tomorrow and I》，2025 年担任影片《The Stone》的监制。他说自己的作品不拘泥于某一类型，习惯用略带超现实的视角处理社会议题：《Body》写一个人如何用无瑕的假面逃避内疚，《4Bia》触及对异类的霸凌，《Tomorrow and I》则涉及佛教社群、性工作者、性别流动与气候负担。他认为恐怖片的经验，尤其是节奏和声音设计，也帮他拍好了动作场面。",
-      "st": "《神拳赌约》由 Jungka Studio 制作，并获得 Workpoint 与 Major Group 合资的 Karman Line Studio 支持。故事把泰国的刺符（Sak Yant）信仰和纳米科技接在一起：导演提到，许多泰国人把动物刺符视为精神寄托；合作编剧 Pat Pataranutaporn 当时在麻省理工学院做研究，向他介绍了植入肌肉、用来治疗瘫痪的纳米机器人，两人由此设想：如果这种技术能反过来控制身体，会发生什么。\n\n导演从小喜欢格斗游戏，片中的对战机制、终结技和画面界面都借鉴了格斗游戏，希望观众有身在擂台里的感觉。动作由已故动作导演 Panna Rittikrai 创立的 Panna 动作团队设计，招式混合泰拳和孔剧（Khon）舞蹈的身段，动物之力从一开始就写进了编舞。打斗按场次逐步升级：前四场偏向奇幻，第五、六场开始加入粗粝的写实感，最后一场则直接、残酷。\n\n影片由 Sutthirak Subvijitra、Phantira Pipityakorn、Itkron Pungkiatrussamee、Tanawat Cheawaram 和 Arak Amornsupasiri 主演，在加拿大蒙特利尔的 Fantasia 国际电影节首映，2026 年 8 月 27 日由 M Studio 在泰国上映，Well Go USA 购得北美发行权。"
+      "st": "《神拳赌约》由 Jungka Studio 制作，并获得 Workpoint 与 Major Group 合资的 Karman Line Studio 支持。故事把泰国的刺符（Sak Yant）信仰和纳米科技接在一起：导演提到，许多泰国人把动物刺符视为精神寄托；合作编剧 Pat Pataranutaporn 当时在麻省理工学院做研究，向他介绍了植入肌肉、用来治疗瘫痪的纳米机器人，两人由此设想：如果这种技术能反过来控制身体，会发生什么。\n\n导演从小喜欢格斗游戏，片中的对战机制、终结技和画面界面都借鉴了格斗游戏，希望观众有身在擂台里的感觉。动作由已故动作导演 Panna Rittikrai 创立的 Panna 动作团队设计，招式混合泰拳和孔剧（Khon）舞蹈的身段，动物之力从一开始就写进了编舞。打斗按场次逐步升级：前四场偏向奇幻，第五、六场开始加入粗粝的写实感，最后一场则直接、残酷。\n\n影片由 Sutthirak Subvijitra、Phantira Pipityakorn、Itkron Pungkiatrussamee、Tanawat Cheawaram 和 Arak Amornsupasiri 主演，在加拿大蒙特利尔的 Fantasia 国际电影节首映，2026 年 8 月 27 日由 M Studio 在泰国上映，Well Go USA 购得北美发行权。",
+      "printSource": "Jungka Studio / Karman Line Studio",
+      "printSourceEn": "Jungka Studio / Karman Line Studio"
     },
     {
       "id": "hn26-slow-road-to-hainan",
@@ -7896,6 +8433,10 @@
       ],
       "section": "特别展映",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-11-30",
@@ -7973,6 +8514,10 @@
         "战争与枪炮爆炸",
         "年轻战士牺牲",
         "长辈病重住院"
+      ],
+      "moods": [
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8134,6 +8679,10 @@
       "writers": [],
       "syn": "父子重返二十五年未见的故居。入选第八届海南岛国际电影节「嗨放·露天放映」，于12月6日在三亚马岭社区天涯小镇放映。",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "pending",
         "checked": "2026-12-03",
@@ -8192,6 +8741,10 @@
       "syn": "以琼崖革命隐蔽战线真实历史故事为蓝本，由《星火》《姨母》《传警》《智取》《险渡》《传承》六集短片组成，采用今昔呼应的叙事方式，再现百年前琼崖青年革命者在白色恐怖下开展地下交通工作的动人往事。为纪念中共琼崖第一次代表大会召开100周年策划出品，于2026年6月29日全网上线，并入选第八届海南岛国际电影节「嗨放·露天放映」。",
       "warnings": [
         "革命隐蔽战线生死险情"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8272,6 +8825,10 @@
         "种族歧视与排华历史",
         "家庭长期分离与代际创伤",
         "反亚裔仇恨事件讨论"
+      ],
+      "moods": [
+        "沉重",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8366,6 +8923,10 @@
         "移工遭剥削与遣返",
         "犬只车祸受伤与重病"
       ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -8407,7 +8968,9 @@
         "跨越泰、日、缅三语境与三组孤寂人群，先后亮相乌迪内远东、富川、纽约亚洲电影节并担任爱沙尼亚塔尔图爱情电影节开幕片。"
       ],
       "st": "《心犬相随》（Gohan / โกฮัง..หัวใจโกโฮม）是泰国王牌制片公司 GDH 559 与《天才枪手》导演纳塔吾·彭皮里亚个人厂牌 BASK 的首次合作，由《姥姥的外孙》制片人万莉迪·蓬西提萨与纳塔吾共同监制。企划缘起于两人对狗的喜爱：最初纳塔吾仅任制片，随后邀来志趣相投的查亚诺普·布恩帕拉科布与阿塔·汉瓦迪共同编剧并敲定三段式结构，自己也下场执导中间章节。三章分别以流浪犬在不同人生阶段被赋予的三个名字——“小饭”（Gohan）、“布朗尼”（Brownie）与“雪儿”（Hima）——串起十年光阴，并赴春武里府是拉差（泰国著名的日企聚集地）与华达科火车站实景拍摄。\n\n为了呈现真实的生命流逝，剧组起用三只对应年龄段的真狗共同饰演主角：幼犬“科里”在筹备初期甚至尚未出生，原主人因移居海外正为它寻找新家；成年篇“米乔克”原本是泰国网络小有名气的网红犬，纳塔吾反复沟通才让狗主人相信并非诈骗；老年篇“希玛”则是纳塔吾在清迈市集偶遇的被弃流浪犬，被带回曼谷治疗后成为银幕主角，导演阿塔·汉瓦迪也融入了自己早年在拉卡邦先皇理工大学求学时校园流浪犬“希玛”的真实记忆。整个拍摄期间，兽医与动物照护专家全程驻组保障犬只福利。\n\n影片于2026年4月1日在曼谷暹罗百丽宫举办首映礼，4月2日泰国公映，首周末力压《超级马力欧银河大电影》夺得票房冠军，本土票房突破300万美元并在越南登顶票房榜，国际发行覆盖40余个国家和地区。随后影片开启密集影展巡礼，先后入选第28届乌迪内远东国际电影节、第30届富川国际奇幻电影节、第25届纽约亚洲电影节“泰国视野”单元，并获选第21届爱沙尼亚塔尔图爱情电影节露天开幕片。",
-      "metadataChecked": "2026-12-03"
+      "metadataChecked": "2026-12-03",
+      "printSource": "GDH",
+      "printSourceEn": "GDH"
     },
     {
       "id": "hn26-outdoor-tianya-1206",
@@ -8623,6 +9186,10 @@
         "青春期忧郁与死亡梦境意象",
         "母女情绪摩擦"
       ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -8651,7 +9218,9 @@
       },
       "screeningNotes": {
         "12/10-16:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Lucky Number",
+      "printSourceEn": "Lucky Number"
     },
     {
       "id": "hn26-arrows",
@@ -8670,35 +9239,47 @@
         null,
         null
       ],
-      "syn": "中国内地导演元栩执导的剧情长片《箭》，入围2026年第8届海南岛国际电影节金椰奖剧情长片竞赛单元，并在本届影展举行世界首映。\n\n影片官方详细剧情简介、完整演职员表与准确片长尚未对外全面公开，将于三亚影展首映期间首次与观众见面，带来华语新生代竞赛新作的未知锋芒。",
+      "syn": "一天，三组人沿着三条线路爬野长城。他们汇聚在山顶的烽火台上，当他们凝视沧桑壮美的长城时，现实烦恼的云也在山间飘起。夜幕降临，他们各怀心事下山，当山上摔死人的消息传来，愧疚也如黑夜般袭来……",
       "writers": [],
-      "cast": [],
+      "cast": [
+        "郑静茹",
+        "柳天齐",
+        "许逗逗"
+      ],
       "genre": [
         "剧情"
       ],
       "language": "汉语普通话",
       "section": "金椰奖竞赛：剧情长片",
       "honors": [
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳华语贡献奖",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片（世界首映）",
+        "入选｜2024 中国电影金鸡奖创投大会 · 制作中项目（WIP）单元特别关注项目"
       ],
       "highlights": [
-        "2026年第8届海南岛国际电影节金椰奖主竞赛剧情长片单元两部“世界首映”华语新作之一，此前未在任何国际影展曝光。",
-        "与多部已在戛纳、威尼斯、柏林、釜山载誉归来的国际名作同场角逐金椰奖，呈现华语新锐作者的神秘一面。",
-        "官方资料保持高度神秘，适合喜爱在影展“盲盒开箱”、第一时间见证全球首映惊喜的影迷重点关注。"
+        "三组人沿三条线路爬上同一段野长城，在山顶烽火台交汇，又各怀心事下山，看一段路程怎样把几组陌生人的心事并到一处。",
+        "留意“山上摔死人”的消息传来之后，每个人的愧疚如何像夜色一样落下。",
+        "2024 年入选金鸡创投制作中项目特别关注，在海南金椰奖竞赛单元世界首映。"
       ],
-      "st": "《箭》（英文名 Arrows）由中国内地导演元栩执导，是2026年第8届海南岛国际电影节金椰奖剧情长片竞赛单元中备受好奇的一部“世界首映”华语竞赛片。在2026年12月初影展正式公布金椰奖入围名单之前，本片并未提前释放公开剧情介绍或国际影展履历，保持了十足的神秘感。\n\n作为本届主竞赛单元里与威尼斯、戛纳、柏林获奖佳作同台竞技的中国本土首映新片，《箭》的入选本身即代表了选片团队对其作者表达与成片质地的认可。影片将于2026年12月海南岛国际电影节期间在三亚完成全球首映，届时完整主创阵容、片长与影像风貌也将正式揭晓。",
-      "bio": "元栩（Yuan Xu），中国内地电影导演。2026年，其执导的剧情长片《箭》入围第8届海南岛国际电影节金椰奖剧情长片竞赛单元并举行世界首映，为影展发掘的华语新锐创作力量。",
-      "warnings": [],
+      "st": "《箭》是编剧、导演、制片人元栩的长片作品，2024 年入选中国电影金鸡奖创投大会制作中项目（WIP）单元特别关注项目，2026 年入围第八届海南岛国际电影节金椰奖剧情长片竞赛并在三亚世界首映。\n\n影片把故事放在一天之内、一段野长城上：三组人从三条线路出发，在山顶的烽火台汇合，又在夜幕中各自下山。山上有人坠亡的消息，让原本只是出游的一天变成每个人都要面对的良心拷问。",
+      "bio": "元栩（Yuan Xu），编剧、导演及制片人。长片《箭》入选 2024 年金鸡创投 WIP 特别关注项目，另一部长片《月光，荡漾！》正在后期制作中。由其担任制片人的《小白快跑》曾获 2019 年海南岛国际电影节 H!Action 创投会“三亚关注”奖，编剧作品《马赛的炮仗》入选 2018 年 FIRST 创投。",
+      "warnings": [
+        "角色死亡"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
-        "checked": "2026-12-03",
+        "checked": "2026-12-11",
         "sensory": "unverified"
       },
-      "contentNote": "本片为第8届海南岛国际电影节世界首映竞赛新片，官方剧情简介、内容提示及画面声光强度均尚未公开，待首映后补充核实。",
-      "editorial": "每一届电影节主竞赛单元里，总有那么一两部在首映前几乎零剧透、零影评的“盲盒”新片——今年海南金椰奖里，《箭》正是这样一份留给现场观众的未知悬念。没有先入为主的影评标签，也没有既定的风格预期，如果你享受在影厅灯灭那一刻与一部全新华语作品素面相见的纯粹体验，这场世界首映值得留出一个席位。",
+      "contentNote": "剧情涉及登山途中有人坠亡，以及随之而来的愧疚与心理压力。依据官方简介整理，具体画面与声光强度尚未核实，请结合个人情况选择。",
+      "editorial": "一段野长城、三条上山的路、一个关于坠亡的消息——《箭》把群像放进一天的登山行程里，看现实的烦恼怎样在山顶短暂散开，又在下山时随愧疚一起压回来。喜欢在封闭时空里观察人物关系与道德余波的观众，可以留意这部金椰奖竞赛的世界首映华语新片。",
       "poster": "posters/hn26-arrows.jpg",
       "ratingChecked": "2026-12-03",
-      "metadataChecked": "2026-12-03",
+      "metadataChecked": "2026-12-11",
       "aspectRatio": {
         "status": "pending",
         "ratios": []
@@ -8711,11 +9292,12 @@
         "kind": "festival",
         "checked": "2026-12-03"
       },
-      "min": 100,
+      "min": 98,
       "screeningNotes": {
         "12/8-13:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/11-10:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "厦门直觉映画影业有限公司"
     },
     {
       "id": "hn26-goodbye-cruel-world",
@@ -8755,7 +9337,8 @@
       "honors": [
         "入选｜2026 第79届戛纳电影节 · 影评人周闭幕片（世界首映）",
         "入围｜2026 第79届戛纳电影节 · 金摄影机奖",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳导演奖（菲利克斯·德·吉夫里）",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "highlights": [
         "《坠落的审判》少年演员米洛·马查多-格拉内担纲主演，与新人简·比弗演绎一段在绝望之后意外萌芽的夜色青春邂逅。",
@@ -8767,6 +9350,10 @@
       "warnings": [
         "青少年自杀未遂与心理危机",
         "抑郁与家庭疏离情绪"
+      ],
+      "moods": [
+        "催泪",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8793,11 +9380,14 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "hn26-heysel-85",
-      "cn": "海瑟尔惨案",
+      "cn": "海瑟尔，1985",
+      "cnDb": "海瑟尔惨案",
       "o": "Heysel 85",
       "en": "Heysel 85",
       "y": 2026,
@@ -8837,19 +9427,24 @@
       "section": "金椰奖竞赛：剧情长片",
       "honors": [
         "入选｜2026 第76届柏林国际电影节 · 特别展映（Berlinale Special Gala）",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖评委会大奖",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "highlights": [
         "直面1985年欧洲冠军杯决赛前震惊世界的布鲁塞尔海瑟尔球场惨案，以近乎实时的高压惊悚节奏切入这场现代足球史的集体创伤。",
         "《文明》导演特奥多拉·安娜·米海携手罗马尼亚王牌摄影师马里乌斯·潘杜鲁（《毕业会考》《警察，形容词》），以冷峻凌厉的镜头调度还原失控之夜。",
         "汇聚维奥莱特·布拉克曼、马泰奥·西莫尼、约瑟·德·保与达内兄弟御用男星法布里齐奥·隆吉奥内等比利时及欧洲实力派演员，于2026年柏林国际电影节特别展映单元世界首映。"
       ],
-      "st": "《海瑟尔惨案》是比利时籍罗马尼亚导演特奥多拉·安娜·米海的第三部剧情长片，由比利时、荷兰与德国三国联合制作。影片聚焦1985年5月29日利物浦对阵尤文图斯的欧洲冠军杯决赛前夕，布鲁塞尔海瑟尔球场因安保失职与看台暴动酿成的39人遇难惨案。\n\n不同于泛泛的历史全景回顾，米海与多位编剧选择以市政大厅与球场通道为双线，紧盯市长之女玛丽（维奥莱特·布拉克曼饰）与意大利记者卢卡（马泰奥·西莫尼饰）两个身处风暴眼的普通人。当体育盛事瞬间沦为人间炼狱，球赛竟然在尸骨未寒时照常开踢，体制甩锅、政治公关与个体道德之间的撕裂在92分钟内步步紧逼。摄影师马里乌斯·潘杜鲁以极具压迫感的手持与自然光调度，赋予影片如纪录片般刺骨的临场感。\n\n影片于2026年2月在第76届柏林国际电影节特别展映单元（Berlinale Special Gala）举行世界首映，随后行销英、爱及欧洲多国，并入选棕榈泉等国际影展，此番在海南迎来中国首映。",
-      "bio": "特奥多拉·安娜·米海（Teodora Ana Mihai），1981年生于罗马尼亚布加勒斯特，1989年随家人移居比利时，比利时籍罗马尼亚导演、编剧。2014年凭纪录长片《等待八月》崭露头角；2021年首部剧情长片《文明》（La Civil）入围第74届戛纳电影节“一种关注”单元并获勇气奖；2024年执导由克里斯蒂安·蒙吉编剧的犯罪剧情片《交通》（Traffic / Jaful secolului），获华沙国际电影节大奖。《海瑟尔惨案》（2026）是其第三部剧情长片。",
+      "st": "《海瑟尔，1985》是比利时籍罗马尼亚导演特奥多拉·安娜·米海的第三部剧情长片，由比利时、荷兰与德国三国联合制作。影片聚焦1985年5月29日利物浦对阵尤文图斯的欧洲冠军杯决赛前夕，布鲁塞尔海瑟尔球场因安保失职与看台暴动酿成的39人遇难惨案。\n\n不同于泛泛的历史全景回顾，米海与多位编剧选择以市政大厅与球场通道为双线，紧盯市长之女玛丽（维奥莱特·布拉克曼饰）与意大利记者卢卡（马泰奥·西莫尼饰）两个身处风暴眼的普通人。当体育盛事瞬间沦为人间炼狱，球赛竟然在尸骨未寒时照常开踢，体制甩锅、政治公关与个体道德之间的撕裂在92分钟内步步紧逼。摄影师马里乌斯·潘杜鲁以极具压迫感的手持与自然光调度，赋予影片如纪录片般刺骨的临场感。\n\n影片于2026年2月在第76届柏林国际电影节特别展映单元（Berlinale Special Gala）举行世界首映，随后行销英、爱及欧洲多国，并入选棕榈泉等国际影展，此番在海南迎来中国首映。",
+      "bio": "特奥多拉·安娜·米海（Teodora Ana Mihai），1981年生于罗马尼亚布加勒斯特，1989年随家人移居比利时，比利时籍罗马尼亚导演、编剧。2014年凭纪录长片《等待八月》崭露头角；2021年首部剧情长片《文明》（La Civil）入围第74届戛纳电影节“一种关注”单元并获勇气奖；2024年执导由克里斯蒂安·蒙吉编剧的犯罪剧情片《交通》（Traffic / Jaful secolului），获华沙国际电影节大奖。《海瑟尔，1985》（2026）是其第三部剧情长片。",
       "warnings": [
         "真实历史踩踏惨案与群死群伤",
         "球场骚乱与暴力冲突",
         "重大创伤与悲痛情绪"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8884,7 +9479,9 @@
       },
       "screeningNotes": {
         "12/10-14:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Salaud Morisset",
+      "printSourceEn": "Salaud Morisset"
     },
     {
       "id": "hn26-house-of-the-wind",
@@ -8922,7 +9519,8 @@
         "获奖｜2026 第83届威尼斯国际电影节 · 地平线单元评审团特别奖",
         "获奖｜2026 第83届威尼斯国际电影节 · 未来之狮（路易吉·德·劳伦蒂斯最佳首作奖）",
         "获奖｜2026 第23届马拉喀什国际电影节 · 金星奖（最佳影片）",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳艺术贡献奖",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "highlights": [
         "横扫2026年国际影坛的非洲年度重磅首作：先在威尼斯连夺地平线评审团特别奖与未来之狮最佳首作奖，又刚于11月底摘得马拉喀什国际电影节最高荣誉金星奖。",
@@ -8934,6 +9532,10 @@
       "warnings": [
         "老龄孤独与家庭疏离",
         "情感失落与代际冲突"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -8963,7 +9565,9 @@
       },
       "screeningNotes": {
         "12/11-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Celluloid Dreams",
+      "printSourceEn": "Celluloid Dreams"
     },
     {
       "id": "hn26-poems-of-the-rainy-season",
@@ -8988,14 +9592,14 @@
       ],
       "cast": [
         "沈诗雨",
-        "李晓功",
+        "李晓玏",
         "胡伊一",
         "向进"
       ],
       "genre": [
         "剧情"
       ],
-      "language": "汉语普通话",
+      "language": "汉语普通话 / 台州方言",
       "section": "金椰奖竞赛：剧情长片",
       "honors": [
         "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
@@ -9009,6 +9613,10 @@
       "bio": "王丽娜（Wang Lina），出生于新疆阿克苏地区沙雅县，毕业于中国传媒大学，中国内地导演、编剧。2018年自编自导长片首作《第一次的离别》，先后斩获第69届柏林国际电影节新生代儿童单元国际评审团最佳影片、第31届东京国际电影节亚洲未来单元最佳影片、第43届香港国际电影节新秀电影竞赛（华语）最佳影片及第33届中国电影金鸡奖最佳导演首作等多项荣誉。作品以饱含诗意的自然观察与真挚动人的生命凝视著称。《雨季诗章》（2026）是其最新剧情长片。",
       "warnings": [
         "亲情思念与成长伤痛情绪"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9039,7 +9647,8 @@
       "screeningNotes": {
         "12/9-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/11-13:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "杭州吉曼星空影视文化有限公司"
     },
     {
       "id": "hn26-sometimes-sadness",
@@ -9091,6 +9700,10 @@
         "异乡孤独与漂泊情绪",
         "劳工历史创伤讨论"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9120,7 +9733,9 @@
       "screeningNotes": {
         "12/7-16:00-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/10-14:00-hn-bona-sanya-joycity-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "LAS FLORES",
+      "printSourceEn": "LAS FLORES"
     },
     {
       "id": "hn26-the-phantom",
@@ -9174,6 +9789,10 @@
       "st": "《黯淡旧影》由阿根廷著名独立制片厂牌 El Pampero Cine 打造、劳拉·西塔雷拉担任制片人，阿古斯丁·门迪拉哈苏、沃尔特·雅各布与伊格纳西奥·马斯洛伦斯联合编剧，维罗妮卡·巴尔杜齐掌镜。影片以1960年代布宜诺斯艾利斯传奇前卫艺术重镇迪特拉学院为历史回声，邀请亲历者大卫·拉梅拉斯亲自入画，在纪录片式的采访考证与精心设计的虚构喜剧之间自由穿行。\n\n影片前半段以辛辣机智的笔调调侃当代美术馆委托、策展话术与摄制组磨合，后半段则随着档案线索屡屡中断，转入对死亡、缺席与友谊的深情回望。片中提及的鲁本·桑坦托宁在去世前焚毁了大量作品，使得“寻找幽灵”既是具体的制片任务，也成为全片的结构隐喻。\n\n本片于2026年9月在第83届威尼斯国际电影节“威尼斯日”特别展映单元世界首映，随后入围第74届圣塞巴斯蒂安国际电影节 Zabaltegi-Tabakalera 单元并亮相圣保罗国际电影节，本次在第8届海南岛国际电影节金椰奖剧情长片竞赛单元迎来亚洲首映。",
       "bio": "伊格纳西奥·马斯洛伦斯（Ignacio Masllorens），阿根廷导演、编剧、剪辑师，长期活跃于布宜诺斯艾利斯独立影坛，以轻盈灵动的实验叙事与对电影史、艺术史的跨界戏仿著称。\n\n大卫·拉梅拉斯（David Lamelas），1946年生于阿根廷布宜诺斯艾利斯，国际知名的概念艺术与实验电影先驱。1968年他成为代表阿根廷参加威尼斯双年展最年轻的艺术家，创作横跨雕塑、摄影与电影装置，代表影像作品包括《Film Script (Manipulation of Meaning)》等。《黯淡旧影》是两位创作者跨代合作的结晶。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "轻松"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9202,7 +9821,9 @@
       },
       "screeningNotes": {
         "12/7-13:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "El Pampero Cine",
+      "printSourceEn": "El Pampero Cine"
     },
     {
       "id": "hn26-there-will-be-snow",
@@ -9253,6 +9874,10 @@
       "warnings": [
         "情感疏离与城市拆迁失落"
       ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9283,7 +9908,9 @@
       "screeningNotes": {
         "12/7-19:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）",
         "12/9-10:30-hn-bona-sanya-joycity-hall-6": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "北京天浩盛世娱乐文化有限公司 T.H. Entertainment",
+      "printSourceEn": "T.H. Entertainment"
     },
     {
       "id": "hn26-too-many-beasts",
@@ -9330,7 +9957,8 @@
         "获奖｜2026 第79届戛纳电影节 · 导演双周单元欧洲院线奖（Europa Cinemas Label）",
         "入围｜2026 第79届戛纳电影节 · 金摄影机奖",
         "获奖｜2026 第44届都灵电影节 · 主竞赛最佳影片奖",
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳男演员奖（阿列克西·马南蒂）",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛剧情长片"
       ],
       "highlights": [
         "瑞士-意大利裔女导演萨拉·阿诺尔德技惊四座的长片首作，先在2026年戛纳导演双周斩获欧洲院线奖，又于12月初刚夺得第44届都灵电影节最佳影片。",
@@ -9343,6 +9971,10 @@
         "枪击与乡村暴力冲突",
         "狩猎与野生动物画面",
         "情绪失控与精神危机"
+      ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -9372,7 +10004,9 @@
       },
       "screeningNotes": {
         "12/11-13:15-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Playtime",
+      "printSourceEn": "Playtime"
     },
     {
       "id": "hn26-agaar",
@@ -9422,6 +10056,10 @@
       "warnings": [
         "牧区生计压力与家庭分离"
       ],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9449,7 +10087,8 @@
       },
       "screeningNotes": {
         "12/8-20:00-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "上海晴时语文化传媒有限公司"
     },
     {
       "id": "hn26-gabin",
@@ -9498,6 +10137,10 @@
         "农场与肉铺劳作日常画面",
         "家庭期望与青春期压力"
       ],
+      "moods": [
+        "轻松",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9523,7 +10166,9 @@
         "festivalEn": "Cannes Film Festival",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "LIGHTDOX",
+      "printSourceEn": "LIGHTDOX"
     },
     {
       "id": "hn26-hazara-town",
@@ -9571,6 +10216,10 @@
         "难民流亡与亲人离散",
         "死亡与悼念场景"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9599,7 +10248,9 @@
       },
       "screeningNotes": {
         "12/10-10:30-hn-xingyue-summer-hall-1": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Filmotor",
+      "printSourceEn": "Filmotor"
     },
     {
       "id": "hn26-like-any-other-mortal",
@@ -9631,7 +10282,8 @@
       ],
       "language": "西班牙语 / 英语 / 荷兰语",
       "honors": [
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛纪录长片",
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳纪录片奖",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛纪录长片",
         "获奖｜2026 第29届马拉加电影节 · 纪录片竞赛单元最佳导演银比斯纳加奖",
         "获奖｜2026 巴西凝视电影节（Olhar de Cinema）· 最佳影片奖",
         "入围｜2026 哥本哈根国际纪录片电影节（CPH:DOX）· Next:Wave 竞赛单元",
@@ -9647,6 +10299,10 @@
       "st": "《凡人皆如此》是西班牙艺术家、电影人兼研究者玛丽亚·莫利纳·佩罗的长片首作，由荷兰与西班牙联合制片，戴安娜·图塞多担任剪辑，片长92分钟。项目在开发阶段便荣获马德里燃点之家（La Casa Encendida）MGR WORK 最佳开发项目奖及里斯本国际纪录片节（Doclisboa）Arche 单元评审团提及。\n\n影片在宏阔的安达卢西亚矿区地貌、漆黑洞穴里的显微生命与火星探测器影像之间自由剪接，几乎摒弃传统说教式旁白，而是通过天体生物学家的低声交谈、导游的解说、村民的忧虑与一曲曲苍凉的弗拉门戈，让观众直面人类永不知足的探索欲与开采代价。\n\n本片于2026年3月在第29届西班牙马拉加电影节纪录片官方竞赛单元世界首映，并一举斩获最佳导演银比斯纳加奖；随后在哥本哈根国际纪录片节（CPH:DOX）Next:Wave 单元举行国际首映，摘得巴西 Olhar de Cinema 最佳影片奖，并接连入选 IDFA 与印度国际电影节。此次入围第8届海南岛国际电影节金椰奖纪录长片竞赛单元，迎来中国首映。",
       "bio": "玛丽亚·莫利纳·佩罗（María Molina Peiró），西班牙视觉艺术家、电影导演、研究者，常驻荷兰与西班牙。她的影像创作长期游走于科幻想象、技术史与生态研究之间，作品曾展映于鹿特丹国际电影节、BFI 伦敦电影节、巴黎卢浮宫、巴塞罗那当代艺术馆（MACBA）及华盛顿国家美术馆等机构。代表短片包括《The Sasha》（2019）等；长片首作《凡人皆如此》（2026）在马拉加电影节与巴西凝视电影节连获大奖。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9675,7 +10331,9 @@
       },
       "screeningNotes": {
         "12/9-13:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Gargantua Film Distribution",
+      "printSourceEn": "Gargantua Film Distribution"
     },
     {
       "id": "hn26-the-clearing",
@@ -9724,6 +10382,10 @@
       "warnings": [
         "殖民暴力与性剥削历史议题"
       ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9752,7 +10414,9 @@
       },
       "screeningNotes": {
         "12/9-10:45-hn-xingyue-summer-hall-4": "映后活动 · 主创交流（以实际到场为准）"
-      }
+      },
+      "printSource": "Kino Rebelde",
+      "printSourceEn": "Kino Rebelde"
     },
     {
       "id": "hn26-amma-do-giraffes-cry",
@@ -9805,6 +10469,10 @@
         "圈养动物处境反思",
         "异乡亲情思念"
       ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -9830,7 +10498,9 @@
         "festivalEn": "Visions du Réel",
         "kind": "festival",
         "checked": "2026-12-03"
-      }
+      },
+      "printSource": "Raina",
+      "printSourceEn": "Raina"
     },
     {
       "id": "hn26-gy-shorts-2",
@@ -9885,7 +10555,9 @@
           "c": "索马里 / 奥地利 / 德国",
           "min": 27,
           "dir": "莫·哈拉韦",
-          "dirO": "Mo Harawe"
+          "dirO": "Mo Harawe",
+          "printSource": "Square Eyes",
+          "printSourceEn": "Square Eyes"
         },
         {
           "cn": "月宫",
@@ -9894,7 +10566,9 @@
           "c": "中国大陆 / 美国",
           "min": 19,
           "dir": "余佳麒",
-          "dirO": "Jiaqi Yu"
+          "dirO": "Jiaqi Yu",
+          "printSource": "余佳麒",
+          "printSourceEn": "Jiaqi Yu"
         },
         {
           "cn": "何日再相逢",
@@ -9903,7 +10577,8 @@
           "c": "中国大陆",
           "min": 25,
           "dir": "杨圆圆",
-          "dirO": "Luka Yuanyuan Yang"
+          "dirO": "Luka Yuanyuan Yang",
+          "printSource": "北京圆场影视文化有限公司"
         },
         {
           "cn": "雷霆排",
@@ -9912,7 +10587,9 @@
           "c": "哥伦比亚 / 法国",
           "min": 15,
           "dir": "泰奥·蒙托亚",
-          "dirO": "Theo Montoya"
+          "dirO": "Theo Montoya",
+          "printSource": "Gargantua Film Distribution",
+          "printSourceEn": "Gargantua Film Distribution"
         },
         {
           "cn": "妈妈，长颈鹿会哭吗？",
@@ -9921,7 +10598,9 @@
           "c": "捷克 / 印度",
           "min": 27,
           "dir": "卡蒂凯亚·萨克塞纳",
-          "dirO": "Kartikeya Saxena"
+          "dirO": "Kartikeya Saxena",
+          "printSource": "Raina",
+          "printSourceEn": "Raina"
         }
       ],
       "aspectRatio": {
@@ -9982,6 +10661,10 @@
       "st": "《皑皑星辉》由蒋子重执导并与法国电影人拉斐尔·马曼共同编剧及制作，成片于2025年7月完成，在洛杉矶等地拍摄。创作初衷源自导演对当代影像文化中“表演凌驾于真实体验”现象的观察：在人人都渴望被看见、被消费的时代，名利场的聚光灯反而让人难以在镜中认出自己。\n\n影片采用约27分钟的中短片体量，从容铺陈片场后台的群像调度——从导演、第一副导演到经纪人、裁缝与演员，构成一幅微缩的影视生态素描。主角在戏内戏外的身份摇摆，既制造了错位笑料，也为结尾回归本心的情感落点留出缓冲空间。\n\n作为蒋子重在海外独立制片体系下完成的跨文化作品，本片入围第8届海南岛国际电影节金椰奖短片竞赛单元，并在此迎来国际首映。",
       "bio": "蒋子重（Jiang Zizhong），中国导演、编剧、制片人。早年曾于中信里昂证券（CLSA）从事投资银行工作，参与小米集团等项目的上市融资，具备跨界制片融资与项目统筹经验；随后投身影视创作，曾在剧集《谍报上不封顶》《风与潮》等项目中担任副导演等核心现场职务。《皑皑星辉》是他与法国影人拉斐尔·马曼联合打造的美国独立短片，聚焦名利场中的身份认同与情感联结。",
       "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10007,7 +10690,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "蒋子重",
+      "printSourceEn": "Jiang Zizhong"
     },
     {
       "id": "hn26-language-of-heart",
@@ -10038,7 +10723,8 @@
       ],
       "language": "波斯语",
       "honors": [
-        "入围｜第8届海南岛国际电影节 · 金椰奖竞赛短片",
+        "获奖｜2026 第8届海南岛国际电影节 · 金椰奖最佳短片奖",
+        "入围｜2026 第8届海南岛国际电影节 · 金椰奖竞赛短片",
         "获奖｜2026 葡萄牙国家动画奖（Prémio Nacional da Animação）· 入选获奖单元",
         "入围｜2026 巴尼亚卢卡国际动画电影节 · 竞赛单元"
       ],
@@ -10051,6 +10737,10 @@
       "st": "《语言的尽头》由伊朗动画导演卡斯拉·亚兹达尼在欧洲伊拉斯谟世界联合硕士项目 Re:Anima 期间创作完成，联合葡萄牙卢索福纳大学（Lusófona）、比利时 LUCA 艺术学院与芬兰阿尔托大学（Aalto University）共同出品，全片约10至11分钟。\n\n作品延续导演一贯对“克制、减法与静止的结构力量”的探索。全片摒弃繁复的角色塑造与戏剧冲突，让两个近乎镜像的人物在空阔风景中辩论、失语、再归于静观，以视觉节奏回应信息过载时代人们对言语与意义的双重疲惫。\n\n影片于2026年亮相巴尼亚卢卡国际动画电影节与葡萄牙国家动画奖（PNA）等多个国际动画展映平台，并入围第8届海南岛国际电影节金椰奖短片竞赛单元（亚洲首映）。",
       "bio": "卡斯拉·亚兹达尼（Kasra Yazdani），伊朗动画导演、视觉艺术家。早年在伊朗接受动画与平面设计训练，后赴欧洲攻读 Re:Anima 联合硕士项目。他的创作横跨实验动画与短片影像，代表作包括《Ruined Arbor》（2022）、《Misplaced Analogy》（2022）、《UP, DOWN, BEHIND》（2025）及《语言的尽头》（2026），以精准的视觉构图、极简叙事与对静默节奏的探索见长，作品屡次入围国际动画节。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10075,7 +10765,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Re:Anima",
+      "printSourceEn": "Re:Anima"
     },
     {
       "id": "hn26-moon-palace",
@@ -10099,7 +10791,11 @@
       "writers": [
         "余佳麒"
       ],
-      "cast": [],
+      "cast": [
+        "陆燕",
+        "余建华",
+        "余佳麒"
+      ],
       "genre": [
         "实验",
         "纪录片"
@@ -10119,6 +10815,10 @@
       "st": "《月宫》是由华裔青年影像作者余佳麒执导的19分钟实验短片，于中国大陆与美国两地语境下完成创作。影片以“家”与亲情为核心，并未采用常规纪实访谈，而是把失真的家庭录像、家族旧照不断叠加、扭曲、重拍，让每一帧画面都带着仿佛被反复摩挲多年的时间包浆。\n\n在策展与影评语境中，本片因兼具接地气的私密情感与浩渺的宇宙诗意而备受瞩目：那座被唤作“月宫”的（非）空间，既是东方神话里遥远清冷的居所，也是记忆得以跨越生死与地理距离、让亲人再度相聚的敞开之境。\n\n影片于2026年9月在第51届多伦多国际电影节“波长（Wavelengths）”单元“House and Home”短片节目中举行世界首映，随后亮相第64届纽约电影节“潮流（Currents）”单元完成美国首映，此次入围第8届海南岛国际电影节金椰奖短片竞赛单元，迎来亚洲首映。",
       "bio": "余佳麒（Jiaqi Yu），中国电影人、实验影像艺术家，创作横跨中美两地。他的作品关注家庭档案、亲密记忆与影像媒介的物质性纹理，善于通过拼贴、叠印与机内变形构建跨越时空的个人诗学。2026年短片《月宫》接连入选第51届多伦多国际电影节“波长”单元与第64届纽约电影节“潮流”单元，备受国际先锋影坛瞩目。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10144,7 +10844,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "余佳麒",
+      "printSourceEn": "Jiaqi Yu"
     },
     {
       "id": "hn26-multo",
@@ -10198,6 +10900,10 @@
       "warnings": [
         "灵异与心理惊悚氛围"
       ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10222,7 +10928,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Lights On",
+      "printSourceEn": "Lights On"
     },
     {
       "id": "hn26-normal-planet",
@@ -10274,6 +10982,10 @@
       "st": "《普通星球》由法国创作三人组埃吉姆·巴比尔、古尔赫姆·考西与昆汀·海格亚克联合执导并编剧，由 Les Films Invisibles 制片，片长30分钟。此前三人凭借完全在多人在线游戏中拍摄的纪录长片《编织岛》（2023）斩获尼翁真实电影节“燃烧之光”大奖，开创了独特的“虚拟田野纪录片”方法。\n\n新作延续并拓展了这一影像实验：创作者潜入一座悬浮在网络空间的虚拟美术馆，跟随误入其中的小鱼视角，记录不同虚拟化身与艺术作品、空间规则的互动。在电子迷幻氛围与冷幽默对话的交错中，影片探讨了当“看展”不再依赖肉身与白盒子空间，艺术与人的亲密关系会呈现出何种新形态。\n\n本片于2026年4月在第57届瑞士尼翁真实电影节国际中短片竞赛单元世界首映，此后巡展于巴黎蓬皮杜中心、里斯本、克拉科夫、科索沃 DokuFest、韩国 DMZ、乌普萨拉与温特图尔等十余个重要影展，并在第8届海南岛国际电影节迎来中国首映。",
       "bio": "埃吉姆·巴比尔（Ekiem Barbier，1993年生）、古尔赫姆·考西（Guilhem Causse，1993年生）与昆汀·海格亚克（Quentin L'helgoualc'h，1992年生）是活跃于当代艺术与纪录电影交界地带的法国导演兼视觉艺术家三人组。三人长期围绕虚拟空间、声音、图像与玩家社群展开合作，代表作包括获尼翁真实电影节大奖的长片《编织岛》（2023）及与 ARTE 联合制作的剧集《真实生活》（La Vraie Vie，2025）。《普通星球》（2026）是他们最新的实验纪录短片。",
       "warnings": [],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10299,7 +11011,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Square Eyes",
+      "printSourceEn": "Square Eyes"
     },
     {
       "id": "hn26-gy-shorts-1",
@@ -10351,7 +11065,9 @@
           "c": "德国",
           "min": 29,
           "dir": "丹尼尔·胡斯",
-          "dirO": "Daniel Huss"
+          "dirO": "Daniel Huss",
+          "printSource": "Filmakademie Baden-Württemberg",
+          "printSourceEn": "Filmakademie Baden-Württemberg"
         },
         {
           "cn": "穆尔托",
@@ -10360,7 +11076,9 @@
           "c": "美国 / 菲律宾",
           "min": 17,
           "dir": "科尔曼·韦默",
-          "dirO": "Coleman Weimer"
+          "dirO": "Coleman Weimer",
+          "printSource": "Lights On",
+          "printSourceEn": "Lights On"
         },
         {
           "cn": "皑皑星辉",
@@ -10369,7 +11087,9 @@
           "c": "美国",
           "min": 27,
           "dir": "蒋子重",
-          "dirO": "Jiang Zizhong"
+          "dirO": "Jiang Zizhong",
+          "printSource": "蒋子重",
+          "printSourceEn": "Jiang Zizhong"
         },
         {
           "cn": "语言的尽头",
@@ -10378,7 +11098,9 @@
           "c": "比利时 / 芬兰 / 伊朗 / 葡萄牙",
           "min": 10,
           "dir": "卡斯拉·亚兹达尼",
-          "dirO": "Kasra Yazdani"
+          "dirO": "Kasra Yazdani",
+          "printSource": "Re:Anima",
+          "printSourceEn": "Re:Anima"
         },
         {
           "cn": "普通星球",
@@ -10387,7 +11109,9 @@
           "c": "法国",
           "min": 30,
           "dir": "埃吉姆·巴比尔 / 古尔赫姆·考西 / 昆汀·海格亚克",
-          "dirO": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h"
+          "dirO": "Ekiem Barbier / Guilhem Causse / Quentin L'helgoualc'h",
+          "printSource": "Square Eyes",
+          "printSourceEn": "Square Eyes"
         }
       ],
       "aspectRatio": {
@@ -10444,6 +11168,10 @@
       "st": "《我们的歌》由德国青年导演丹尼尔·胡斯执导，于2025年春季在柏林及勃兰登堡易北河沿岸实景拍摄，由童星芬莱·伯杰与实力演员安妮卡·库尔等出演，片长29分钟。导演此前以敏锐的摄影眼光与细腻的亲密关系观察受到关注，并于2026年2月入选柏林电影节天才训练营（Berlinale Talents）。\n\n本片将镜头对准一次看似寻常的家庭离别——哥哥的离家打破了多代同堂的微妙平衡，也让十三岁的弟弟第一次直面“时间不会停驻”的现实。导演并不刻意渲染戏剧冲突，而是让歌声、游戏与日常琐碎缓缓沉淀为一段关于分离的记忆。\n\n影片于2026年11月在第30届瑞士温特图尔国际短片节世界首映，随即跨越大洲入围第8届海南岛国际电影节金椰奖短片竞赛单元（亚洲首映）。",
       "bio": "丹尼尔·胡斯（Daniel Huss），德国导演、摄影师，活跃于柏林独立影坛与视觉艺术领域。其短片《Melodies of Barking Dogs》曾入围2024年奥伯豪森国际短片节，同年凭《Bärbel》拍摄期间创作的摄影作品获德西德里亚摄影奖（Desideria Photography Award）新锐奖，并入选2026年柏林电影节天才训练营（Berlinale Talents）。《我们的歌》是其最新短片作品。",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10469,7 +11197,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Filmakademie Baden-Württemberg",
+      "printSourceEn": "Filmakademie Baden-Württemberg"
     },
     {
       "id": "hn26-see-you-someday",
@@ -10488,11 +11218,15 @@
         null,
         null
       ],
-      "syn": "在时间流转与聚散离合的缝隙里，影片以细腻温润的视角回望一段尚未画上句号的羁绊与思念。当往昔的记忆、离别的余温与对重逢的期许交织在同一帧画面中，“何日再相逢”既是一声轻轻的追问，也是留给时光与远方故人的温柔注脚。\n\n作为导演杨圆圆的最新短片力作，本片延续她一贯游走于档案记忆、跨文化叙事与女性生命经验之间的诗意笔法，将于第8届海南岛国际电影节金椰奖短片竞赛单元迎来世界首映。",
+      "syn": "外婆走后，女儿一家回到海南“印尼村”，一代归侨在印尼老歌与中文红歌之间，唱着没说完的告别。\n\n作为导演杨圆圆的最新短片力作，本片延续她一贯游走于档案记忆、跨文化叙事与女性生命经验之间的诗意笔法，将于第8届海南岛国际电影节金椰奖短片竞赛单元迎来世界首映。",
       "writers": [
         "杨圆圆"
       ],
-      "cast": [],
+      "cast": [
+        "庄芳娇",
+        "钟艳苑",
+        "钟庆敏"
+      ],
       "genre": [
         "剧情"
       ],
@@ -10509,6 +11243,10 @@
       "st": "《何日再相逢》是艺术家、电影导演杨圆圆于2026年完成的最新短片作品。此前她凭借聚焦旧金山华埠高龄华裔女舞者群体的长片首作《女人世界》（Chinatown Cha-Cha）广获海内外好评，并于2025年出版双语专著《她乡舞曲》（Dance in Herland），将长期的田野档案研究与影像叙事融会贯通。\n\n杨圆圆的短片创作同样屡获国际认可，曾登陆《纽约客》（The New Yorker）并展映于新奥尔良电影节、亚特兰大电影节、卡姆登国际电影节及台湾女性影展等平台，作品被上海当代艺术博物馆（PSA）与卡蒂斯特艺术基金会等机构收藏。\n\n作为第8届海南岛国际电影节金椰奖短片竞赛单元中明确标注“世界首映”的华语竞赛片，《何日再相逢》将在三亚大银幕首次与观众见面。",
       "bio": "杨圆圆（Luka Yuanyuan Yang），中国电影导演、视觉艺术家，工作生活于北京。她的创作融合影像、摄影、表演与艺术书，长期关注跨地域移民史、城市变迁与女性记忆。其短片作品曾登上《纽约客》并入选新奥尔良、亚特兰大、卡姆登等国际电影节；纪录长片首作《女人世界》（Chinatown Cha-Cha）荣获多项国内外影展支持与展映肯定，作品亦被上海当代艺术博物馆（PSA）、卡蒂斯特艺术基金会（Kadist）等机构收藏。《何日再相逢》（2026）是她最新执导的竞赛短片。",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10532,7 +11270,8 @@
         "status": "pending",
         "ratios": []
       },
-      "min": 25
+      "min": 25,
+      "printSource": "北京圆场影视文化有限公司"
     },
     {
       "id": "hn26-thunder-platoon",
@@ -10556,7 +11295,11 @@
       "writers": [
         "泰奥·蒙托亚"
       ],
-      "cast": [],
+      "cast": [
+        "胡安·卡米洛·哈拉米略·皮德拉伊塔",
+        "妮可·达亚娜·格里萨莱斯",
+        "亚历山大·托罗·帕尼亚瓜"
+      ],
       "genre": [
         "剧情",
         "战争"
@@ -10578,6 +11321,10 @@
       "warnings": [
         "军事暴力历史背景",
         "酗酒与压抑氛围"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10604,7 +11351,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Gargantua Film Distribution",
+      "printSourceEn": "Gargantua Film Distribution"
     },
     {
       "id": "hn26-whispers-of-a-burning-scent",
@@ -10652,6 +11401,10 @@
       "st": "《灰烬的呢喃》由索马里裔奥地利导演莫·哈拉韦编剧并执导，携手《天堂旁的村庄》（2024）原班创作团队及演员奥马尔·阿卜迪共同完成，由索马里、奥地利与德国联合制作。本片是鹿特丹国际电影节与凯特·布兰切特联合发起的“流离失所电影基金（Displacement Film Fund）”首批资助的五部短片之一。\n\n片名中的“burning scent”并非抽象修辞，而是主角在房中为妻子点燃的真实熏香——那股几乎触手可及的浓厚烟气，既是无声的爱意馈赠，也渐渐沾染上疲惫、猜忌与离别预感。哈拉韦以精准的固定景别与克制对白，敏锐剖开情感与财产、照料与权力、私人真心与法庭裁决之间的灰色地带。\n\n本片于2026年1月30日在第55届鹿特丹国际电影节举行世界首映，随后巡展维也纳国际电影节、里加国际电影节及美国黑星电影节，本次入围第8届海南岛国际电影节金椰奖短片竞赛单元，迎来中国首映。",
       "bio": "莫·哈拉韦（Mo Harawe），1992年生于索马里摩加迪沙，现居维也纳的索马里裔奥地利导演、编剧。早年作品《Life on the Horn》（2020）与《Will My Parents Come to See Me》（2022）屡获洛迦诺、克莱蒙费朗短片节、德国电影奖及奥地利电影奖等殊荣。2024年长片首作《天堂旁的村庄》（The Village Next to Paradise）成为首部入围戛纳电影节“一种关注”单元的索马里影片。《灰烬的呢喃》（2026）是其最新短片力作。",
       "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-03",
@@ -10677,7 +11430,9 @@
       "aspectRatio": {
         "status": "pending",
         "ratios": []
-      }
+      },
+      "printSource": "Square Eyes",
+      "printSourceEn": "Square Eyes"
     },
     {
       "id": "hn26-gertrud-1964",
@@ -10731,6 +11486,10 @@
       "warnings": [
         "婚姻冲突",
         "情感疏离"
+      ],
+      "moods": [
+        "浪漫",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10818,6 +11577,10 @@
       "warnings": [
         "角色死亡",
         "幽闭紧张场面"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -10910,6 +11673,10 @@
         "家庭冲突",
         "情绪虐待与童年创伤"
       ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-10",
@@ -10999,6 +11766,10 @@
       "warnings": [
         "绑架",
         "卡通暴力"
+      ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11091,6 +11862,10 @@
         "性别歧视",
         "家庭与婚姻压力"
       ],
+      "moods": [
+        "轻松",
+        "浪漫"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-10",
@@ -11181,6 +11956,10 @@
         "警察与军事暴力",
         "创伤"
       ],
+      "moods": [
+        "烧脑",
+        "催泪"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-10",
@@ -11268,6 +12047,10 @@
         "自杀意念",
         "伤病",
         "幻想暴力"
+      ],
+      "moods": [
+        "烧脑",
+        "催泪"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11364,6 +12147,10 @@
         "酷刑",
         "角色死亡"
       ],
+      "moods": [
+        "催泪",
+        "紧张刺激"
+      ],
       "contentReview": {
         "status": "synopsis-reviewed",
         "checked": "2026-12-10",
@@ -11453,6 +12240,10 @@
         "大量近身暴力",
         "血腥伤害",
         "枪战"
+      ],
+      "moods": [
+        "紧张刺激",
+        "节奏明快"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
@@ -11547,6 +12338,10 @@
         "丧亲与悲伤",
         "粗口",
         "肢体冲突"
+      ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
       ],
       "contentReview": {
         "status": "synopsis-reviewed",

@@ -1,12 +1,14 @@
 /* js/core.js — 数据全局变量与通用工具：影片 / 影院 / 场次索引、城市筛选、专题状态、海报与缩略图、转义与格式化、品牌。
    网站脚本按功能拆成 js/*.js，按 index.html 里的顺序加载；部署时 tools/build-assets.js 按同样顺序合并成一个 app.js。 */
+// 地图图钉：iconoir map-pin（MIT），跟随文字颜色
+const ICON_PIN='<svg class="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10C20 14.4183 12 22 12 22C12 22 4 14.4183 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z"/><path d="M12 11C12.5523 11 13 10.5523 13 10C13 9.44772 12.5523 9 12 9C11.4477 9 11 9.44772 11 10C11 10.5523 11.4477 11 12 11Z" fill="currentColor"/></svg>';
 const REG = {cn:{n:"华语",c:"var(--oxblood)"},eu:{n:"欧洲",c:"var(--teal)"},us:{n:"美国",c:"var(--ochre)"},as:{n:"亚洲",c:"var(--olive)"},me:{n:"非洲",c:"#6d4c6f"},la:{n:"拉美",c:"#8a6350"}};
 /* 影片、影院、专题与排片数据在 data/ 目录：data/catalog.json（专题与影院）+ data/programmes/<专题id>.json（片目与排片）。新增影展只需新增一个专题文件并在 catalog 中登记。 */
 let FILMS=[], VENUES=[], PROGRAMMES=[], SH=[], VN={}, F={}, PG={}, days=[];
 /* 只在个别页面用到的共用脚本（趣味图谱、分享海报、识票、签名描摹）不在首屏加载，进入对应功能时再加载（2026-11-25） */
 const LAZY_LIBS={tasteReport:"shared/taste-report.js",tastePortrait:"shared/taste-portrait.js?v=4",sharePoster:"shared/share-poster.js",ticketOcr:"shared/ticket-ocr.js?v=2",trace:"shared/autograph-trace.js?v=1",archivePoster:"shared/archive-poster.js?v=1",jsqr:"vendor/jsqr.js?v=1"},lazyLibP={};
 /* 链接里的影片 / 专题已不存在（改名、合并、下架）时给出提示，不再悄悄跳到别的页面 */
-function notFoundPage(kind){const film=kind==="film";main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr(film?"找不到这部影片":"找不到这个专题")+'</h1><p class="sub">'+tr(film?"链接里的影片可能已更名、合并或下架。可以在片目里搜索，或回到排片表。":"链接里的专题可能已更名或下架。可以在专题页查看全部专题。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="'+(film?"films":"programmes")+'">'+tr(film?"去片目搜索":"查看全部专题")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);}
+function notFoundPage(kind){if(kind==="person"){main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr("找不到这位导演")+'</h1><p class="sub">'+tr("链接里的导演编号可能已合并或更改。可以在片目里搜索导演名字。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="films">'+tr("去片目搜索")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);return;}const film=kind==="film";main.innerHTML='<section class="view gut nf-view"><h1 class="sec">'+tr(film?"找不到这部影片":"找不到这个专题")+'</h1><p class="sub">'+tr(film?"链接里的影片可能已更名、合并或下架。可以在片目里搜索，或回到排片表。":"链接里的专题可能已更名或下架。可以在专题页查看全部专题。")+'</p><div class="nf-actions"><button type="button" class="primary-button" data-tab="'+(film?"films":"programmes")+'">'+tr(film?"去片目搜索":"查看全部专题")+'</button><button type="button" class="secondary-button" data-tab="schedule">'+tr("回到排片表")+'</button></div></section>';window.scrollTo(0,0);}
 function loadLib(name){const src=LAZY_LIBS[name]||name;return lazyLibP[src]||(lazyLibP[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=()=>ok();s.onerror=()=>{delete lazyLibP[src];no(new Error(src));};document.head.appendChild(s);}));}
 
 const hallOf = s => VN[s.v].halls.find(x=>x.id===s.h);
@@ -41,7 +43,7 @@ const filmProgsOf = f => { const main=progOf(f), out=[{p:main,sec:f.section||mai
 let shByProg=null,shByProgSrc=null,shByProgN=-1;
 const progShows = pid => { if(shByProgSrc!==SH||shByProgN!==SH.length){shByProg=new Map();for(const x of SH){let a=shByProg.get(x.p);if(!a)shByProg.set(x.p,a=[]);a.push(x);}shByProgSrc=SH;shByProgN=SH.length;} return (shByProg.get(pid)||[]).slice(); };
 let pfilt = "all";
-let sectionFilter="", sectionProgramme="";
+let sectionFilter="", sectionProgramme="", moodFilter=[]; // moodFilter：专题页选中的口味标签（shared/moods.js），换专题时清空
 const durationOf=s=>{const e=F[s.id].screeningEnds?.[keyOf(s)];return e?toMin(e)-toMin(s.t):F[s.id].min;};
 const inProg = x => selHas(pfilt,x.p);
 /* 时间：?now=2026-11-07T15:00 可模拟当前时间，便于检查“已放映 / 已结束”的显示 */
@@ -118,7 +120,7 @@ function pastProgsArchiveHTML(past){
     const lim=pgPastYearLimit[yr]||grouped.batchSize;
     const shown=list.slice(0,lim), rest=list.length-shown.length;
     const cards=shown.map(p=>{
-      const fn=FILMS.filter(f=>SparrowLibrary.catalogueFilm(f)&&(f.prog===p.id||p.sections?.[f.id]||p.members?.includes(f.id))).length;
+      const fn=FestivalStudio.filmsFor(p).length;
       const f0=FILMS.find(f=>(f.prog===p.id||p.sections?.[f.id]||p.members?.includes(f.id))&&pst(f.id));
       return progSpineHTML(p,{count:fn,art:f0?pthumb(f0.id,360):""});
     }).join("");
@@ -147,11 +149,12 @@ document.addEventListener("click",e=>{
   const pm=e.target.closest("[data-pg-past-more]");
   if(pm){const yr=pm.dataset.pgPastMore;pgPastYearLimit[yr]=(pgPastYearLimit[yr]||12)+24;const y=window.scrollY;const box=document.getElementById("pg-past-drawer");if(box)box.outerHTML=pastProgsArchiveHTML(progOrdered().filter(p=>progStatus(p)==="ended"));window.scrollTo(0,y);}
 });
-function progCardHTML(p){ const n=progShows(p.id).length, fn=FILMS.filter(f=>SparrowLibrary.catalogueFilm(f)&&(f.prog===p.id||p.sections?.[f.id]||p.members?.includes(f.id))).length; return `<button class="prog-card pc-${progStatus(p)}" data-prog="${p.id}">${p.cover?`<img src="${p.cardCover||p.cover}" alt="" loading="lazy">`:""}<span class="pc-body"><small>${statusTag(p)}${esc(p.kind)} · ${esc(p.period)}${p.city?` · ${esc(p.city)}`:""}</small><b>${esc(p.name)}</b><span>${esc(p.sub)} · ${fn} 部${n?` / ${n} 场`:""}</span>${p.blurb?`<span class="pc-blurb">${esc(tr(p.blurb))}</span>`:""}</span><span class="pc-go">专题 ›</span></button>`; }
+function progCardHTML(p){ const n=progShows(p.id).filter(s=>!F[s.id]?.ev).length, fn=FestivalStudio.filmsFor(p).length; return `<button class="prog-card pc-${progStatus(p)}" data-prog="${p.id}">${p.cover?`<img src="${p.cardCover||p.cover}" alt="" loading="lazy">`:""}<span class="pc-body"><small>${statusTag(p)}${esc(p.kind)} · ${esc(p.period)}${p.city?` · ${esc(p.city)}`:""}</small><b>${esc(p.name)}</b><span>${esc(p.sub)} · ${fn} 部${n?` / ${n} 场`:""}</span>${p.blurb?`<span class="pc-blurb">${esc(tr(p.blurb))}</span>`:""}</span><span class="pc-go">专题 ›</span></button>`; }
 function programmesPage(){
   const all=progOrdered(), live=all.filter(p=>progStatus(p)==="live"), soon=all.filter(p=>progStatus(p)==="soon"), past=all.filter(p=>progStatus(p)==="ended");
   const sec=(t,en,list)=>list.length?`<h3 class="blockh pgl-h">${t} <small>${list.length} · ${en}</small></h3><div class="prog-strip">${list.map(progCardHTML).join("")}</div>`:"";
   main.innerHTML=`<section class="view gut"><h1 class="sec">专题</h1><p class="sub">影展、院线新片与艺术影院 · ${live.length+soon.length} 个进行中或即将开始</p>
+    ${FestivalStudio.nav()}
     ${sec("进行中","NOW ON",live)}${sec("即将开始","COMING UP",soon)}
     ${pastProgsArchiveHTML(past)}
     ${all.length?"":`<div class="g-empty"><b>专题整理中</b><span>新的影展与放映专题会陆续上线</span></div>`}
@@ -203,11 +206,11 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const paragraphsHTML = value => String(value||"").split(/\n{2,}/).map(p=>`<p>${esc(p)}</p>`).join("");
 const creditsHTML = f => [
   ...SparrowPremiere.rows(f,LANG==="en"),
-  ["导演", f.dir],
-  ["联合导演", f.coDirector],
-  [f.writerLabel||"编剧", (f.writers||[]).join(" / ")],
+  ["导演", f.dir, typeof dirNamesHTML==="function"?dirNamesHTML(f):""],
+  ["联合导演", f.coDirector, typeof dirNamesHTML==="function"?dirNamesHTML(f,true):""],
+  [f.writerLabel||"编剧", (f.writers||[]).join(" / "), typeof creditNamesHTML==="function"?creditNamesHTML(f,"writers"):""],
   ["原著", f.book],
-  [(f.genre||[]).includes("纪录片")?"出镜":"主演", (f.cast||[]).join(" / ")],
+  [(f.genre||[]).includes("纪录片")?"出镜":"主演", (f.cast||[]).join(" / "), typeof creditNamesHTML==="function"?creditNamesHTML(f,"cast"):""],
   ["类型", (f.genre||[]).join(" / ")],
   ["国别", f.c],
   ["放映语言", f.language],
@@ -218,7 +221,7 @@ const creditsHTML = f => [
   ["海报说明", f.posterNote],
   ["年龄提示", f.ageRating],
   ["无障碍", (f.access||[]).join(" / ")]
-].filter(([,value])=>value).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
+].filter(([,value])=>value).map(([name,value,html])=>`<dt>${esc(name)}</dt><dd>${html||esc(value).replace(/\n/g,"<br>")}</dd>`).join("");
 
 const chevron = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
 const topEl = document.getElementById("topbar"), main = document.getElementById("main");

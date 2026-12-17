@@ -1,4 +1,4 @@
-<view class="tb {{dk ? 'dk' : ''}} {{hide ? 'hide' : ''}}" style="{{ps}}">
+<view class="tb {{dk ? 'dk' : ''}} {{hide ? 'hide' : ''}} {{ps ? '' : 'pre'}}" style="{{ps}}">
   <view class="tb-in">
     <view class="tb-lens {{selected < 0 ? 'off' : ''}} {{snap ? 'snap' : ''}}" style="transform:translateX({{selected * 100}}%)"><view class="tb-lg {{pop ? 'pop' + pop : ''}}" /></view>
     <view wx:for="{{items}}" wx:key="n" class="tb-it {{selected === index ? 'on' : ''}}" hover-class="tb-hv" hover-stay-time="80" data-i="{{index}}" bindtap="go" aria-role="tab" aria-label="{{item.t}}" aria-selected="{{selected === index}}">
