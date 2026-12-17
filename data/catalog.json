@@ -2549,7 +2549,7 @@
       "tz": "America/Denver",
       "cover": "programmes/sundance-2027.jpg",
       "file": "data/programmes/sundance-2027.json",
-      "blurb": "2027年1月21日至31日，美国科罗拉多州博尔德（线上放映1月28日至31日）。本届为圣丹斯电影节迁址博尔德后的首届。官方已于2026年12月9日公布长片与剧集片单：107部长片、9部剧集，含美国剧情片竞赛、美国纪录片竞赛、世界电影剧情片竞赛、世界电影纪录片竞赛、首映单元、NEXT、午夜、聚焦等单元，另有「经典修复」单元的修复经典。世界首映集中在1月21日至26日。排片表与短片片单将在官网公布后同步更新。单场票于2027年1月8日公开发售。",
+      "blurb": "2027年1月21日至31日，美国科罗拉多州博尔德（线上放映1月28日至31日）。本届为圣丹斯电影节迁址博尔德后的历史性首届，现已完整收录官方公布的 116 部长片（含闭幕片《土星回归》与 8 部经典修复）、9 部剧集及 10 组短片单元合辑，并上线 14 处博尔德场馆地图。单场公开发售于2027年1月8日开启。",
       "ticketUrl": "https://festival.sundance.org/tickets/",
       "ticketPlatform": "Sundance 官网",
       "ticketHint": "圣丹斯电影节官方售票（单场票 2027 年 1 月 8 日公开发售）",
@@ -2684,7 +2684,18 @@
         "sd27-real-women-have-curves": "经典修复",
         "sd27-swoon": "经典修复",
         "sd27-y-tu-mama-tambien": "经典修复",
-        "memento": "经典修复 · 特别活动"
+        "memento": "经典修复 · 特别活动",
+        "sd27-saturn-return": "首映单元",
+        "sd27-new-frontier-short-program": "短片单元",
+        "sd27-midnight-short-program": "短片单元",
+        "sd27-doc-short-program-2": "短片单元",
+        "sd27-doc-short-program-1": "短片单元",
+        "sd27-animated-short-program": "短片单元",
+        "sd27-short-program-5": "短片单元",
+        "sd27-short-program-4": "短片单元",
+        "sd27-short-program-3": "短片单元",
+        "sd27-short-program-2": "短片单元",
+        "sd27-short-program-1": "短片单元"
       },
       "sectionNotes": {
         "美国剧情片竞赛": "圣丹斯主竞赛单元之一，汇集美国独立剧情长片，全部为世界首映。",
@@ -2701,7 +2712,11 @@
         "剧集": "Episodic 单元，展映剧集与纪录剧集的部分或全部集数。",
         "剧集试播": "Episodic Pilot Showcase，展映尚未上线的剧集试播集。",
         "经典修复": "原「馆藏精选」（From the Collection）单元，与 Letterboxd 联合呈现。放映 2027 年 1 月 27 日至 31 日举行，聚焦圣丹斯历史上具有重要影响的独立电影全新修复版。",
-        "经典修复 · 特别活动": "圣丹斯联合科罗拉多大学博尔德分校推出两场式集体影评放映活动「Cinema Interruptus」，放映克里斯托弗·诺兰《记忆碎片》4K 修复版，观众可随时喊停展开现场讨论。"
+        "经典修复 · 特别活动": "圣丹斯联合科罗拉多大学博尔德分校推出两场式集体影评放映活动「Cinema Interruptus」，放映克里斯托弗·诺兰《记忆碎片》4K 修复版，观众可随时喊停展开现场讨论。",
+        "短片单元": {
+          "intro": "2027 年圣丹斯电影节短片单元从 10,512 部投稿中精选 65 部剧情、纪录、动画与实验短片，编排为 10 组官方放映合辑，角逐 1 月 29 日颁发的短片评审团与观众奖。",
+          "introEn": "Selected from 10,512 submissions, the 2027 Sundance Short Film Program presents 65 fiction, nonfiction, animated, and experimental shorts curated across 10 official screening programs."
+        }
       },
       "venues": [
         "bd-boulder-theater",

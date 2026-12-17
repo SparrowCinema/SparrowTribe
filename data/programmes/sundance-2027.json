@@ -776,7 +776,8 @@
    },
    "links": {},
    "poster": "posters/sd27-20-20.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 99
   },
   {
    "id": "sd27-the-alchemy-of-being-okay",
@@ -860,7 +861,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-alchemy-of-being-okay.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 107
   },
   {
    "id": "sd27-braided",
@@ -943,7 +945,8 @@
    },
    "links": {},
    "poster": "posters/sd27-braided.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 115
   },
   {
    "id": "sd27-full-moon",
@@ -1019,7 +1022,8 @@
    },
    "links": {},
    "poster": "posters/sd27-full-moon.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-here-for-the-weekend",
@@ -1099,7 +1103,8 @@
    },
    "links": {},
    "poster": "posters/sd27-here-for-the-weekend.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 106
   },
   {
    "id": "sd27-the-incredible-heist-of-hallelujah-jones",
@@ -1184,7 +1189,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-incredible-heist-of-hallelujah-jones.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 95
   },
   {
    "id": "sd27-little-one",
@@ -1267,7 +1273,8 @@
    },
    "links": {},
    "poster": "posters/sd27-little-one.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 109
   },
   {
    "id": "sd27-relative",
@@ -1351,7 +1358,8 @@
    },
    "links": {},
    "poster": "posters/sd27-relative.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 89
   },
   {
    "id": "sd27-thirstygirl",
@@ -1433,7 +1441,8 @@
    },
    "links": {},
    "poster": "posters/sd27-thirstygirl.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-transcendent",
@@ -1517,7 +1526,8 @@
    },
    "links": {},
    "poster": "posters/sd27-transcendent.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 103
   },
   {
    "id": "sd27-triumph-of-the-will",
@@ -1600,7 +1610,8 @@
    },
    "links": {},
    "poster": "posters/sd27-triumph-of-the-will.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 95
   },
   {
    "id": "sd27-verano",
@@ -1682,7 +1693,8 @@
    },
    "links": {},
    "poster": "posters/sd27-verano.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 110
   },
   {
    "id": "sd27-animal-mother",
@@ -1753,7 +1765,8 @@
    },
    "links": {},
    "poster": "posters/sd27-animal-mother.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 80
   },
   {
    "id": "sd27-a-bird-with-a-knife",
@@ -1824,7 +1837,8 @@
    },
    "links": {},
    "poster": "posters/sd27-a-bird-with-a-knife.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 92
   },
   {
    "id": "sd27-bury-me-standing",
@@ -1893,7 +1907,8 @@
    },
    "links": {},
    "poster": "posters/sd27-bury-me-standing.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 110
   },
   {
    "id": "sd27-consensus",
@@ -1963,7 +1978,8 @@
    },
    "links": {},
    "poster": "posters/sd27-consensus.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 110
   },
   {
    "id": "sd27-the-ghost-candidate",
@@ -2034,7 +2050,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-ghost-candidate.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 96
   },
   {
    "id": "sd27-ground-game-the-election-of-zohran-mamdani",
@@ -2107,7 +2124,8 @@
    },
    "links": {},
    "poster": "posters/sd27-ground-game-the-election-of-zohran-mamdani.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 94
   },
   {
    "id": "sd27-metropolis",
@@ -2176,7 +2194,8 @@
    },
    "links": {},
    "poster": "posters/sd27-metropolis.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 94
   },
   {
    "id": "sd27-poster-child",
@@ -2256,7 +2275,8 @@
     "imdb": "tt25954290"
    },
    "poster": "posters/sd27-poster-child.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 106
   },
   {
    "id": "sd27-time-for-teletubbies",
@@ -2323,7 +2343,8 @@
    },
    "links": {},
    "poster": "posters/sd27-time-for-teletubbies.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 110
   },
   {
    "id": "sd27-view-from-the-floor",
@@ -2400,7 +2421,8 @@
    },
    "links": {},
    "poster": "posters/sd27-view-from-the-floor.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 98
   },
   {
    "id": "sd27-we-keep-us-safe",
@@ -2469,7 +2491,8 @@
    },
    "links": {},
    "poster": "posters/sd27-we-keep-us-safe.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-with-woman",
@@ -2538,7 +2561,8 @@
    },
    "links": {},
    "poster": "posters/sd27-with-woman.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 104
   },
   {
    "id": "sd27-the-arrival",
@@ -2622,7 +2646,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-arrival.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 88
   },
   {
    "id": "sd27-daughter-of-eden",
@@ -2878,7 +2903,8 @@
    },
    "links": {},
    "poster": "posters/sd27-immaculate-conception.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 95
   },
   {
    "id": "sd27-its-all-going-very-well",
@@ -2961,7 +2987,8 @@
    },
    "links": {},
    "poster": "posters/sd27-its-all-going-very-well.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 100
   },
   {
    "id": "sd27-the-mechanism",
@@ -3041,7 +3068,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-mechanism.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 120
   },
   {
    "id": "sd27-memorial",
@@ -3372,7 +3400,8 @@
    },
    "links": {},
    "poster": "posters/sd27-sitora.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 98
   },
   {
    "id": "sd27-something-precious",
@@ -3456,7 +3485,8 @@
    },
    "links": {},
    "poster": "posters/sd27-something-precious.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 88
   },
   {
    "id": "sd27-violence-violence",
@@ -3539,7 +3569,8 @@
    },
    "links": {},
    "poster": "posters/sd27-violence-violence.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 109
   },
   {
    "id": "sd27-anatomy-of-indifference",
@@ -3613,7 +3644,8 @@
    },
    "links": {},
    "poster": "posters/sd27-anatomy-of-indifference.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-because-the-night",
@@ -3682,7 +3714,8 @@
    },
    "links": {},
    "poster": "posters/sd27-because-the-night.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 87
   },
   {
    "id": "sd27-blue-sweater-with-a-yellow-hole",
@@ -3759,7 +3792,8 @@
    },
    "links": {},
    "poster": "posters/sd27-blue-sweater-with-a-yellow-hole.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 136
   },
   {
    "id": "sd27-dawn-of-the-post-plantation",
@@ -3834,7 +3868,8 @@
    },
    "links": {},
    "poster": "posters/sd27-dawn-of-the-post-plantation.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 102
   },
   {
    "id": "sd27-god-of-the-in-between",
@@ -3904,7 +3939,8 @@
    },
    "links": {},
    "poster": "posters/sd27-god-of-the-in-between.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-home-movie",
@@ -3978,7 +4014,8 @@
    },
    "links": {},
    "poster": "posters/sd27-home-movie.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 85
   },
   {
    "id": "sd27-i-want-to-kill-my-grandfather",
@@ -4053,7 +4090,8 @@
    },
    "links": {},
    "poster": "posters/sd27-i-want-to-kill-my-grandfather.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 75
   },
   {
    "id": "sd27-sanctuary",
@@ -4123,7 +4161,8 @@
    },
    "links": {},
    "poster": "posters/sd27-sanctuary.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 94
   },
   {
    "id": "sd27-sidelines",
@@ -4199,7 +4238,8 @@
    },
    "links": {},
    "poster": "posters/sd27-sidelines.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 80
   },
   {
    "id": "sd27-the-storyteller",
@@ -4273,7 +4313,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-storyteller.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-this-little-time-we-have",
@@ -4342,7 +4383,8 @@
    },
    "links": {},
    "poster": "posters/sd27-this-little-time-we-have.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 71
   },
   {
    "id": "sd27-we-are-birds",
@@ -4419,7 +4461,8 @@
    },
    "links": {},
    "poster": "posters/sd27-we-are-birds.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 92
   },
   {
    "id": "sd27-animal",
@@ -4504,7 +4547,8 @@
    },
    "links": {},
    "poster": "posters/sd27-animal.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 99
   },
   {
    "id": "sd27-ded",
@@ -4588,7 +4632,8 @@
    },
    "links": {},
    "poster": "posters/sd27-ded.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 105
   },
   {
    "id": "sd27-gigante",
@@ -4659,7 +4704,8 @@
    },
    "links": {},
    "poster": "posters/sd27-gigante.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 120
   },
   {
    "id": "sd27-isle-of-caprice",
@@ -4739,7 +4785,8 @@
    },
    "links": {},
    "poster": "posters/sd27-isle-of-caprice.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 79
   },
   {
    "id": "sd27-margarethe-no-quiere-que-la-vean-bailar",
@@ -4819,7 +4866,8 @@
    },
    "links": {},
    "poster": "posters/sd27-margarethe-no-quiere-que-la-vean-bailar.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 75
   },
   {
    "id": "sd27-peaches",
@@ -4902,7 +4950,8 @@
    },
    "links": {},
    "poster": "posters/sd27-peaches.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 83
   },
   {
    "id": "sd27-unknownia",
@@ -4989,7 +5038,8 @@
    },
    "links": {},
    "poster": "posters/sd27-unknownia.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 83
   },
   {
    "id": "sd27-vestibule",
@@ -5062,7 +5112,8 @@
    },
    "links": {},
    "poster": "posters/sd27-vestibule.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 87
   },
   {
    "id": "sd27-bloodsuckers",
@@ -5149,7 +5200,8 @@
    },
    "links": {},
    "poster": "posters/sd27-bloodsuckers.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-brides",
@@ -5233,7 +5285,8 @@
    },
    "links": {},
    "poster": "posters/sd27-brides.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 115
   },
   {
    "id": "sd27-crashout",
@@ -5319,7 +5372,8 @@
    },
    "links": {},
    "poster": "posters/sd27-crashout.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-deathmatch",
@@ -5393,7 +5447,8 @@
    },
    "links": {},
    "poster": "posters/sd27-deathmatch.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 105
   },
   {
    "id": "sd27-the-land-of-nod",
@@ -5471,7 +5526,8 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {}
+   "links": {},
+   "min": 94
   },
   {
    "id": "sd27-the-lonely-woman",
@@ -5557,7 +5613,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-lonely-woman.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 89
   },
   {
    "id": "sd27-perfect-girl",
@@ -5641,7 +5698,8 @@
    },
    "links": {},
    "poster": "posters/sd27-perfect-girl.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-salsa-sangre",
@@ -5725,7 +5783,8 @@
    },
    "links": {},
    "poster": "posters/sd27-salsa-sangre.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-american-volcano-eruption-at-mount-st-helens",
@@ -5798,7 +5857,8 @@
    },
    "links": {},
    "poster": "posters/sd27-american-volcano-eruption-at-mount-st-helens.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 91
   },
   {
    "id": "sd27-the-animated-mind-of-oliver-sacks",
@@ -5867,7 +5927,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-animated-mind-of-oliver-sacks.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-bill-moyers-a-story-worth-telling",
@@ -5936,7 +5997,8 @@
    },
    "links": {},
    "poster": "posters/sd27-bill-moyers-a-story-worth-telling.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 110
   },
   {
    "id": "sd27-billy-strings-light-the-way",
@@ -6009,7 +6071,8 @@
    },
    "links": {},
    "poster": "posters/sd27-billy-strings-light-the-way.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 119
   },
   {
    "id": "sd27-the-chaperones",
@@ -6090,7 +6153,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-chaperones.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 112
   },
   {
    "id": "sd27-dear-kevin-bacon",
@@ -6169,7 +6233,8 @@
    },
    "links": {},
    "poster": "posters/sd27-dear-kevin-bacon.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 96
   },
   {
    "id": "sd27-dennis",
@@ -6248,7 +6313,8 @@
    },
    "links": {},
    "poster": "posters/sd27-dennis.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 117
   },
   {
    "id": "sd27-the-empire-of-ebony",
@@ -6320,7 +6386,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-empire-of-ebony.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 91
   },
   {
    "id": "sd27-fentanyl-inc",
@@ -6396,7 +6463,8 @@
    },
    "links": {},
    "poster": "posters/sd27-fentanyl-inc.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 94
   },
   {
    "id": "sd27-kate-might-die",
@@ -6483,7 +6551,8 @@
    },
    "links": {},
    "poster": "posters/sd27-kate-might-die.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 96
   },
   {
    "id": "sd27-kelly",
@@ -6553,7 +6622,8 @@
    },
    "links": {},
    "poster": "posters/sd27-kelly.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 121
   },
   {
    "id": "sd27-a-mans-world-the-heidi-fleiss-story",
@@ -6626,7 +6696,8 @@
    },
    "links": {},
    "poster": "posters/sd27-a-mans-world-the-heidi-fleiss-story.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 113
   },
   {
    "id": "sd27-master-thief",
@@ -6701,7 +6772,8 @@
    },
    "links": {},
    "poster": "posters/sd27-master-thief.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 104
   },
   {
    "id": "sd27-the-muff-diving-palace-of-wonder",
@@ -6782,7 +6854,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-muff-diving-palace-of-wonder.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 85
   },
   {
    "id": "sd27-no-way-out",
@@ -6857,7 +6930,8 @@
    },
    "links": {},
    "poster": "posters/sd27-no-way-out.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 96
   },
   {
    "id": "sd27-octet",
@@ -6940,7 +7014,8 @@
    },
    "links": {},
    "poster": "posters/sd27-octet.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 106
   },
   {
    "id": "sd27-our-julie",
@@ -7015,7 +7090,8 @@
    },
    "links": {},
    "poster": "posters/sd27-our-julie.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 114
   },
   {
    "id": "sd27-perfect-circle-this-is-not-an-rem-documentary",
@@ -7086,7 +7162,8 @@
    },
    "links": {},
    "poster": "posters/sd27-perfect-circle-this-is-not-an-rem-documentary.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 115
   },
   {
    "id": "sd27-the-puma",
@@ -7170,7 +7247,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-puma.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 94
   },
   {
    "id": "sd27-rubber-hut",
@@ -7255,7 +7333,8 @@
    },
    "links": {},
    "poster": "posters/sd27-rubber-hut.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-samo-lives",
@@ -7341,7 +7420,8 @@
    },
    "links": {},
    "poster": "posters/sd27-samo-lives.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 138
   },
   {
    "id": "sd27-scorn",
@@ -7426,7 +7506,8 @@
    },
    "links": {},
    "poster": "posters/sd27-scorn.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 97
   },
   {
    "id": "sd27-shiver",
@@ -7511,7 +7592,8 @@
    },
    "links": {},
    "poster": "posters/sd27-shiver.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 119
   },
   {
    "id": "sd27-trust-the-man",
@@ -7597,7 +7679,8 @@
    },
    "links": {},
    "poster": "posters/sd27-trust-the-man.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 122
   },
   {
    "id": "sd27-turpentine",
@@ -7680,7 +7763,8 @@
    },
    "links": {},
    "poster": "posters/sd27-turpentine.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 112
   },
   {
    "id": "sd27-walk-of-life",
@@ -7756,7 +7840,8 @@
    },
    "links": {},
    "poster": "posters/sd27-walk-of-life.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 149
   },
   {
    "id": "sd27-when-the-walls-came-down",
@@ -7828,7 +7913,8 @@
    },
    "links": {},
    "poster": "posters/sd27-when-the-walls-came-down.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 102
   },
   {
    "id": "sd27-winnie-and-nelson-portrait-of-a-political-marriage",
@@ -7901,7 +7987,8 @@
    },
    "links": {},
    "poster": "posters/sd27-winnie-and-nelson-portrait-of-a-political-marriage.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 99
   },
   {
    "id": "sd27-the-world-is-split-in-two",
@@ -7970,7 +8057,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-world-is-split-in-two.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 100
   },
   {
    "id": "sd27-the-worst",
@@ -8055,7 +8143,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-worst.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 99
   },
   {
    "id": "sd27-calvin-klein-inside-out",
@@ -8129,7 +8218,8 @@
    },
    "links": {},
    "poster": "posters/sd27-calvin-klein-inside-out.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 171
   },
   {
    "id": "sd27-the-favoured",
@@ -8202,7 +8292,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-favoured.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 180
   },
   {
    "id": "sd27-i-love-la-season-2",
@@ -8283,7 +8374,8 @@
    },
    "links": {},
    "poster": "posters/sd27-i-love-la-season-2.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 90
   },
   {
    "id": "sd27-if-they-caught-you",
@@ -8358,7 +8450,8 @@
    },
    "links": {},
    "poster": "posters/sd27-if-they-caught-you.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 205
   },
   {
    "id": "sd27-up-to-no-good",
@@ -8441,7 +8534,8 @@
    },
    "links": {},
    "poster": "posters/sd27-up-to-no-good.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 93
   },
   {
    "id": "sd27-age-of-consent",
@@ -8521,7 +8615,8 @@
    },
    "links": {},
    "poster": "posters/sd27-age-of-consent.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 24
   },
   {
    "id": "sd27-bags",
@@ -8597,7 +8692,8 @@
    },
    "links": {},
    "poster": "posters/sd27-bags.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 25
   },
   {
    "id": "sd27-belly-button",
@@ -8671,7 +8767,8 @@
    },
    "links": {},
    "poster": "posters/sd27-belly-button.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 38
   },
   {
    "id": "sd27-good-daughter",
@@ -8748,7 +8845,8 @@
    },
    "links": {},
    "poster": "posters/sd27-good-daughter.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 20
   },
   {
    "id": "sd27-diamond",
@@ -8999,7 +9097,8 @@
    },
    "links": {},
    "poster": "posters/sd27-halima.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 70
   },
   {
    "id": "sd27-the-neverending-pillow-fort",
@@ -9085,7 +9184,8 @@
    },
    "links": {},
    "poster": "posters/sd27-the-neverending-pillow-fort.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 85
   },
   {
    "id": "sd27-70up",
@@ -9159,7 +9259,8 @@
    },
    "links": {},
    "poster": "posters/sd27-70up.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 123
   },
   {
    "id": "sd27-caustics",
@@ -9226,7 +9327,8 @@
    },
    "links": {},
    "poster": "posters/sd27-caustics.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 82
   },
   {
    "id": "sd27-none-of-this-matters",
@@ -9301,7 +9403,8 @@
    },
    "links": {},
    "poster": "posters/sd27-none-of-this-matters.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 87
   },
   {
    "id": "sd27-body-in-plural",
@@ -9382,7 +9485,8 @@
    },
    "links": {},
    "poster": "posters/sd27-body-in-plural.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 74
   },
   {
    "id": "sd27-an-injury-to-all",
@@ -9461,7 +9565,8 @@
    },
    "links": {},
    "poster": "posters/sd27-an-injury-to-all.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 84
   },
   {
    "id": "sd27-trees-in-six-parts",
@@ -9539,7 +9644,1295 @@
    },
    "links": {},
    "poster": "posters/sd27-trees-in-six-parts.jpg",
-   "posterLabel": "官方剧照"
+   "posterLabel": "官方剧照",
+   "min": 65
+  },
+  {
+   "id": "sd27-saturn-return",
+   "cn": "土星回归",
+   "o": "Saturn Return",
+   "en": "Saturn Return",
+   "y": 2027,
+   "c": "美国",
+   "min": null,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "格雷格·奎达尔",
+   "dirO": "Greg Kwedar",
+   "writers": [
+    "格雷格·奎达尔",
+    "克林特·本特利",
+    "盖琳·戈尔德"
+   ],
+   "cast": [
+    "蕾切尔·布罗斯纳安",
+    "查尔斯·梅尔顿",
+    "威尔·保尔特"
+   ],
+   "genre": [
+    "剧情",
+    "爱情"
+   ],
+   "language": "英语",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "从芝加哥大学时代满怀憧憬的青春爱恋，到步入成年现实的十年间，三位好友共同经历了爱情、失落与意想不到的情感联结。\n\n本片为 2027 年圣丹斯电影节闭幕片，将于 1 月 29 日在科罗拉多大学麦基礼堂举行世界首映。",
+   "bio": "格雷格·奎达尔（Greg Kwedar），美国导演、编剧与制片人，与克林特·本特利长期搭档创作。前作《监狱剧院》（Sing Sing）获第 97 届奥斯卡三项提名，曾参与编剧、制片《骑师》（Jockey）与《火车梦》（Train Dreams）。",
+   "editorial": "2027 年圣丹斯迁址博尔德首届特别恢复设立的闭幕片单元。格雷格·奎达尔与克林特·本特利继《骑师》《监狱剧院》《火车梦》后再携新作回归，由蕾切尔·布罗斯纳安、查尔斯·梅尔顿与威尔·保尔特演绎横跨十年的青春与成年变奏。",
+   "highlights": [
+    "2027 年圣丹斯电影节官方闭幕片（首映单元世界首映）。",
+    "《监狱剧院》导演格雷格·奎达尔与编剧克林特·本特利再度联手。",
+    "蕾切尔·布罗斯纳安、查尔斯·梅尔顿、威尔·保尔特领衔主演，Plan B 制片。"
+   ],
+   "honors": [
+    "入围｜2027 圣丹斯电影节 首映单元（闭幕片）"
+   ],
+   "warnings": [],
+   "moods": [
+    "浪漫",
+    "催泪"
+   ],
+   "contentReview": {
+    "status": "synopsis-reviewed",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "根据圣丹斯官方剧情简介，影片围绕三位好友跨越十年的爱情与失落展开，暂无明确敏感内容提示。本提示基于公开简介整理，不等同完整审片，具体画面与声效待核实。",
+   "worldPremiere": {
+    "status": "verified",
+    "date": "2027-01-29",
+    "festival": "圣丹斯电影节",
+    "festivalEn": "Sundance Film Festival",
+    "kind": "festival",
+    "checked": "2026-12-17"
+   },
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "poster": "posters/sd27-saturn-return.jpg",
+   "posterLabel": "官方剧照",
+   "st": "影片由 Plan B Entertainment 制片（迪·加德纳、杰里米·克莱纳、艾米丽·沃尔夫任制片人），于 2026 年 12 月 17 日由圣丹斯学院正式宣布为 2027 年圣丹斯电影节闭幕片，定于 2027 年 1 月 29 日晚 8 时在科罗拉多大学博尔德分校麦基礼堂举行世界首映，也标志着圣丹斯闭幕片首映档期的正式回归。"
+  },
+  {
+   "id": "sd27-new-frontier-short-program",
+   "cn": "新前沿短片单元",
+   "o": "New Frontier Short Film Program",
+   "en": "New Frontier Short Film Program",
+   "y": 2027,
+   "c": "多国",
+   "min": 80,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「新前沿短片单元」，共收录 6 部入围短片，包含《i wonder shall i fly》、《I Fear I Dissolve My Voice》、《The Chinese Lady》、《Celestial Attraction》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「新前沿短片单元」合映 6 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（新前沿短片单元）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "i wonder shall i fly",
+     "en": "i wonder shall i fly",
+     "y": 2026,
+     "c": "United States",
+     "min": 16,
+     "dir": "Harlan Banks",
+     "dirO": "Harlan Banks",
+     "syn": "Formerly enslaved people reflect Black history through 1940s interview audio paired with home movies.",
+     "synEn": "Formerly enslaved people reflect Black history through 1940s interview audio paired with home movies."
+    },
+    {
+     "cn": "I Fear I Dissolve My Voice",
+     "en": "I Fear I Dissolve My Voice",
+     "y": 2027,
+     "c": "United States",
+     "min": 11,
+     "dir": "Sky Hopinka",
+     "dirO": "Sky Hopinka",
+     "syn": "Personal and family archival footage and voice-over reflect on aging, movement, and landscapes.",
+     "synEn": "Personal and family archival footage and voice-over reflect on aging, movement, and landscapes."
+    },
+    {
+     "cn": "The Chinese Lady",
+     "en": "The Chinese Lady",
+     "y": 2026,
+     "c": "United States",
+     "min": 7,
+     "dir": "Yuge Zhou",
+     "dirO": "Yuge Zhou",
+     "syn": "Archives and a centuries-old ginkgo tree intertwine in a meditation on migration, memory, and the story of the first documented Chinese woman to arrive in the United States.",
+     "synEn": "Archives and a centuries-old ginkgo tree intertwine in a meditation on migration, memory, and the story of the first documented Chinese woman to arrive in the United States."
+    },
+    {
+     "cn": "Celestial Attraction",
+     "en": "Celestial Attraction",
+     "y": 2026,
+     "c": "France",
+     "min": 15,
+     "dir": "Agathe Simon",
+     "dirO": "Agathe Simon",
+     "syn": "At an altitude of 16,400 feet in an Argentine desert where a new telescope points to the sky, a cosmologist and a llama herder embody two contrasting visions of the creation of the universe.",
+     "synEn": "At an altitude of 16,400 feet in an Argentine desert where a new telescope points to the sky, a cosmologist and a llama herder embody two contrasting visions of the creation of the universe."
+    },
+    {
+     "cn": "They Began to Speak",
+     "en": "They Began to Speak",
+     "y": 2027,
+     "c": "Canada",
+     "min": 10,
+     "dir": "Caroline Monnet",
+     "dirO": "Caroline Monnet",
+     "syn": "Indigenous objects considered to be ancestors are held in Western museums, far from the communities to which they belong. A reflection on their displacement, their display, and the possibility of their return.",
+     "synEn": "Indigenous objects considered to be ancestors are held in Western museums, far from the communities to which they belong. A reflection on their displacement, their display, and the possibility of their return."
+    },
+    {
+     "cn": "Ãsheghetam",
+     "en": "Ãsheghetam",
+     "y": 2026,
+     "c": "France/Switzerland/Iran",
+     "min": 21,
+     "dir": "Filmsaaz",
+     "dirO": "Filmsaaz",
+     "syn": "When an underground Tehran rave is disrupted by the morality police and then the sudden outbreak of war, a queer youth chooses to retreat into a bubble of romantic illusion with their partner just to survive the brutal reality outside.",
+     "synEn": "When an underground Tehran rave is disrupted by the morality police and then the sudden outbreak of war, a queer youth chooses to retreat into a bubble of romantic illusion with their partner just to survive the brutal reality outside."
+    }
+   ],
+   "poster": "posters/sd27-new-frontier-short-program.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-midnight-short-program",
+   "cn": "午夜短片单元",
+   "o": "Midnight Short Film Program",
+   "en": "Midnight Short Film Program",
+   "y": 2027,
+   "c": "多国",
+   "min": 96,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「午夜短片单元」，共收录 7 部入围短片，包含《Black Egg》、《Fingerbang》、《Forerunner》、《Bagman》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「午夜短片单元」合映 7 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（午夜短片单元）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "Black Egg",
+     "en": "Black Egg",
+     "y": 2026,
+     "c": "United States",
+     "min": 15,
+     "dir": "Gus Reed",
+     "dirO": "Gus Reed",
+     "syn": "A couple’s harrowing last encounter takes on a strange new life as an urban legend.",
+     "synEn": "A couple’s harrowing last encounter takes on a strange new life as an urban legend."
+    },
+    {
+     "cn": "Fingerbang",
+     "en": "Fingerbang",
+     "y": 2026,
+     "c": "Republic of Korea",
+     "min": 15,
+     "dir": "Yeonwoo Kim",
+     "dirO": "Yeonwoo Kim",
+     "syn": "Rejected by everyone, a woman follows a mysterious finger into a surreal realm, where a tender yet unsettling touch slowly begins to twist her reality.",
+     "synEn": "Rejected by everyone, a woman follows a mysterious finger into a surreal realm, where a tender yet unsettling touch slowly begins to twist her reality."
+    },
+    {
+     "cn": "Forerunner",
+     "en": "Forerunner",
+     "y": 2026,
+     "c": "United States",
+     "min": 11,
+     "dir": "Jared Lank",
+     "dirO": "Jared Lank",
+     "syn": "In 1970s Maine, an otherworldly force descends on an abandoned farm where a child is being hidden from what comes knocking in the night.",
+     "synEn": "In 1970s Maine, an otherworldly force descends on an abandoned farm where a child is being hidden from what comes knocking in the night."
+    },
+    {
+     "cn": "Bagman",
+     "en": "Bagman",
+     "y": 2026,
+     "c": "Canada",
+     "min": 10,
+     "dir": "Connor Gaston / Vaughn Gaston",
+     "dirO": "Connor Gaston / Vaughn Gaston",
+     "syn": "A graduate researcher monitoring wildlife cameras notices a garbage bag suddenly appear in a forest clearing. She sends her senior technician to check it out — watching his every move through the live camera feed.",
+     "synEn": "A graduate researcher monitoring wildlife cameras notices a garbage bag suddenly appear in a forest clearing. She sends her senior technician to check it out — watching his every move through the live camera feed."
+    },
+    {
+     "cn": "Lookalike",
+     "en": "Lookalike",
+     "y": 2026,
+     "c": "United States",
+     "min": 8,
+     "dir": "Amber Steigelfest",
+     "dirO": "Amber Steigelfest",
+     "syn": "An Austin Powers impersonator is booked to work at a house with no escape and no one home except another trapped Austin Powers impersonator who warns him he must stay in character or die.",
+     "synEn": "An Austin Powers impersonator is booked to work at a house with no escape and no one home except another trapped Austin Powers impersonator who warns him he must stay in character or die."
+    },
+    {
+     "cn": "Dog House",
+     "en": "Dog House",
+     "y": 2026,
+     "c": "United States",
+     "min": 23,
+     "dir": "Brian Niles",
+     "dirO": "Brian Niles",
+     "syn": "A college graduate comes home for the first time since his parents’ divorce to find his childhood dog missing and a strange man living with his mother.",
+     "synEn": "A college graduate comes home for the first time since his parents’ divorce to find his childhood dog missing and a strange man living with his mother."
+    },
+    {
+     "cn": "Blueberry",
+     "en": "Blueberry",
+     "y": 2026,
+     "c": "United States",
+     "min": 16,
+     "dir": "J Wang",
+     "dirO": "J Wang",
+     "syn": "A man is still attached to his mother by his umbilical cord.",
+     "synEn": "A man is still attached to his mother by his umbilical cord."
+    }
+   ],
+   "poster": "posters/sd27-midnight-short-program.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-doc-short-program-2",
+   "cn": "纪录短片单元 2",
+   "o": "Documentary Short Film Program 2",
+   "en": "Documentary Short Film Program 2",
+   "y": 2027,
+   "c": "多国",
+   "min": 92,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「纪录短片单元 2」，共收录 7 部入围短片，包含《New Trees》、《Loud》、《The Death and Life of Martha Roth》、《The Boys Who Never Saw The Snow》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「纪录短片单元 2」合映 7 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（纪录短片单元 2）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "New Trees",
+     "en": "New Trees",
+     "y": 2026,
+     "c": "United States",
+     "min": 11,
+     "dir": "Brian Imakura Guthmann",
+     "dirO": "Brian Imakura Guthmann",
+     "syn": "Six conversations about trees inspired by a moment of enlightenment on the Las Vegas Strip.",
+     "synEn": "Six conversations about trees inspired by a moment of enlightenment on the Las Vegas Strip."
+    },
+    {
+     "cn": "Loud",
+     "en": "Loud",
+     "y": 2027,
+     "c": "Sweden",
+     "min": 12,
+     "dir": "Balder Ljunggren / Joel Viksten Abrahamsson",
+     "dirO": "Balder Ljunggren / Joel Viksten Abrahamsson",
+     "syn": "In the rural areas of West Bengal, people build gigantic sound systems and mount them onto motorcycles. They gather in empty fields and blast remixes of old Bollywood songs, competing against each other, trying to find out who’s the loudest.",
+     "synEn": "In the rural areas of West Bengal, people build gigantic sound systems and mount them onto motorcycles. They gather in empty fields and blast remixes of old Bollywood songs, competing against each other, trying to find out who’s the loudest."
+    },
+    {
+     "cn": "The Death and Life of Martha Roth",
+     "en": "The Death and Life of Martha Roth",
+     "y": 2026,
+     "c": "United States",
+     "min": 19,
+     "dir": "David Roth / Jennifer Roth",
+     "dirO": "David Roth / Jennifer Roth",
+     "syn": "Martha, a healthy 85-year-old woman, is determined to end her life through the Canadian medical assistance in dying program. Heartbroken, her children document their mother’s journey toward exercising her ultimate human right.",
+     "synEn": "Martha, a healthy 85-year-old woman, is determined to end her life through the Canadian medical assistance in dying program. Heartbroken, her children document their mother’s journey toward exercising her ultimate human right."
+    },
+    {
+     "cn": "The Boys Who Never Saw The Snow",
+     "en": "The Boys Who Never Saw The Snow",
+     "y": 2026,
+     "c": "Egypt/United States",
+     "min": 15,
+     "dir": "Adam Rayan",
+     "dirO": "Adam Rayan",
+     "syn": "In the limestone quarries of Minya, Egypt, the rhythm of daily labor unfolds amid dust, danger, and the relentless noise of machines, revealing an unforgiving world where resilience is not celebrated but quietly lived.",
+     "synEn": "In the limestone quarries of Minya, Egypt, the rhythm of daily labor unfolds amid dust, danger, and the relentless noise of machines, revealing an unforgiving world where resilience is not celebrated but quietly lived."
+    },
+    {
+     "cn": "The Kid In Green Tights",
+     "en": "The Kid In Green Tights",
+     "y": 2027,
+     "c": "United States",
+     "min": 6,
+     "dir": "Theodore Collatos",
+     "dirO": "Theodore Collatos",
+     "syn": "A father films his son’s most humiliating loss.",
+     "synEn": "A father films his son’s most humiliating loss."
+    },
+    {
+     "cn": "Anonymous Confidant",
+     "en": "Anonymous Confidant",
+     "y": 2026,
+     "c": "Canada/France",
+     "min": 11,
+     "dir": "Candice Vallantin",
+     "dirO": "Candice Vallantin",
+     "syn": "When mysterious posters invite passersby to call an anonymous phone line, the messages confirm that their fears, hopes, and desires are more alike than they imagine.",
+     "synEn": "When mysterious posters invite passersby to call an anonymous phone line, the messages confirm that their fears, hopes, and desires are more alike than they imagine."
+    },
+    {
+     "cn": "And Counting",
+     "en": "And Counting",
+     "y": 2026,
+     "c": "United States",
+     "min": 20,
+     "dir": "Arielle C. Knight",
+     "dirO": "Arielle C. Knight",
+     "syn": "Mo and his mother, Olivia, journey home after his release from prison. Together, they reckon with what was lost and what remains.",
+     "synEn": "Mo and his mother, Olivia, journey home after his release from prison. Together, they reckon with what was lost and what remains."
+    }
+   ],
+   "poster": "posters/sd27-doc-short-program-2.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-doc-short-program-1",
+   "cn": "纪录短片单元 1",
+   "o": "Documentary Short Film Program 1",
+   "en": "Documentary Short Film Program 1",
+   "y": 2027,
+   "c": "多国",
+   "min": 86,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「纪录短片单元 1」，共收录 4 部入围短片，包含《Florence from Ohio》、《Miner》、《The Battle of Chiaraje》、《A Month in Minnesota》。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「纪录短片单元 1」合映 4 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（纪录短片单元 1）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "Florence from Ohio",
+     "en": "Florence from Ohio",
+     "y": 2026,
+     "c": "United States/Taiwan",
+     "min": 16,
+     "dir": "Stevie Wang",
+     "dirO": "Stevie Wang",
+     "syn": "Digging through a box of VHS tapes, Stevie Wang sets out to understand her Taiwanese mother, Florence — a local TV chef, St. John devotee, and fixture in Youngstown, Ohio — who has opinions about everything, including her daughter’s film.",
+     "synEn": "Digging through a box of VHS tapes, Stevie Wang sets out to understand her Taiwanese mother, Florence — a local TV chef, St. John devotee, and fixture in Youngstown, Ohio — who has opinions about everything, including her daughter’s film."
+    },
+    {
+     "cn": "Miner",
+     "en": "Miner",
+     "y": 2026,
+     "c": "United Kingdom/Ukraine",
+     "min": 18,
+     "dir": "Edgar Dubrovskiy",
+     "dirO": "Edgar Dubrovskiy",
+     "syn": "Beneath a country at war, a woman takes a job never meant for her at a coal mine. With every shift, the most dangerous place she knows begins to feel like the only place she can breathe.",
+     "synEn": "Beneath a country at war, a woman takes a job never meant for her at a coal mine. With every shift, the most dangerous place she knows begins to feel like the only place she can breathe."
+    },
+    {
+     "cn": "The Battle of Chiaraje",
+     "en": "The Battle of Chiaraje",
+     "y": 2026,
+     "c": "Peru/United States",
+     "min": 12,
+     "dir": "Alex Fischman Cárdenas",
+     "dirO": "Alex Fischman Cárdenas",
+     "syn": "After the birth of his first son, a veteran warrior returns to the battle of Chiaraje — a deadly ritual where Andean communities fight with whips, stones, and slingshots.",
+     "synEn": "After the birth of his first son, a veteran warrior returns to the battle of Chiaraje — a deadly ritual where Andean communities fight with whips, stones, and slingshots."
+    },
+    {
+     "cn": "A Month in Minnesota",
+     "en": "A Month in Minnesota",
+     "y": 2026,
+     "c": "United States",
+     "min": 39,
+     "dir": "Annie Sundberg",
+     "dirO": "Annie Sundberg",
+     "syn": "Confronted with a violent federal invasion, ordinary citizens find extraordinary ways to resist and show the world the power of ”neighboring.”",
+     "synEn": "Confronted with a violent federal invasion, ordinary citizens find extraordinary ways to resist and show the world the power of ”neighboring.”"
+    }
+   ],
+   "poster": "posters/sd27-doc-short-program-1.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-animated-short-program",
+   "cn": "动画短片单元",
+   "o": "Animated Short Film Program",
+   "en": "Animated Short Film Program",
+   "y": 2027,
+   "c": "多国",
+   "min": 89,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「动画短片单元」，共收录 8 部入围短片，包含《PLEASE》、《Uka-uka》、《The Ineffable Hum》、《Intellectual Power》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「动画短片单元」合映 8 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（动画短片单元）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "PLEASE",
+     "en": "PLEASE",
+     "y": 2026,
+     "c": "Sweden/France/Czech Republic/Norway/Finland",
+     "min": 9,
+     "dir": "Anna Mantzaris",
+     "dirO": "Anna Mantzaris",
+     "syn": "An exploration of humankind’s desire to love and be loved in a world that preaches self-control, revealing the vulnerable sides that people try to hide.",
+     "synEn": "An exploration of humankind’s desire to love and be loved in a world that preaches self-control, revealing the vulnerable sides that people try to hide."
+    },
+    {
+     "cn": "Uka-uka",
+     "en": "Uka-uka",
+     "y": 2026,
+     "c": "Estonia",
+     "min": 12,
+     "dir": "Henri Veermäe",
+     "dirO": "Henri Veermäe",
+     "syn": "Battling boredom, a little boy gets trapped in the trunk of a car. When he gets out, he’s no longer the same.",
+     "synEn": "Battling boredom, a little boy gets trapped in the trunk of a car. When he gets out, he’s no longer the same."
+    },
+    {
+     "cn": "The Ineffable Hum",
+     "en": "The Ineffable Hum",
+     "y": 2026,
+     "c": "United States",
+     "min": 18,
+     "dir": "John Christopher Kelley",
+     "dirO": "John Christopher Kelley",
+     "syn": "In middle age, a former punk musician drifts through fragmented memories of love, loss, and addiction.",
+     "synEn": "In middle age, a former punk musician drifts through fragmented memories of love, loss, and addiction."
+    },
+    {
+     "cn": "Intellectual Power",
+     "en": "Intellectual Power",
+     "y": 2026,
+     "c": "United States",
+     "min": 9,
+     "dir": "Carl Jones",
+     "dirO": "Carl Jones",
+     "syn": "A South Central Los Angeles activist fights to save his neighborhood when the government unleashes monsters bioengineered to kill anyone saying the N-word. Whether it’s hard “r,” soft “r,” or song lyrics, offenders are met with the ultimate cost: fatality.",
+     "synEn": "A South Central Los Angeles activist fights to save his neighborhood when the government unleashes monsters bioengineered to kill anyone saying the N-word. Whether it’s hard “r,” soft “r,” or song lyrics, offenders are met with the ultimate cost: fatality."
+    },
+    {
+     "cn": "Andrew Ganvickton",
+     "en": "Andrew Ganvickton",
+     "y": 2026,
+     "c": "United Kingdom/United States",
+     "min": 4,
+     "dir": "Joseph Pelling",
+     "dirO": "Joseph Pelling",
+     "syn": "Andrew has to go to the doctor for a checkup.",
+     "synEn": "Andrew has to go to the doctor for a checkup."
+    },
+    {
+     "cn": "Adgwa-Ata",
+     "en": "Adgwa-Ata",
+     "y": 2026,
+     "c": "Hungary/France",
+     "min": 15,
+     "dir": "Zsuzsanna Kreif",
+     "dirO": "Zsuzsanna Kreif",
+     "syn": "Abducted into a jungle tribe’s brutal initiation, three adolescent girls enter a divine dimension where taming their soul animals — giant snakes — becomes the only path to adulthood.",
+     "synEn": "Abducted into a jungle tribe’s brutal initiation, three adolescent girls enter a divine dimension where taming their soul animals — giant snakes — becomes the only path to adulthood."
+    },
+    {
+     "cn": "La veritat et rebutja, Cornelius",
+     "en": "La veritat et rebutja, Cornelius",
+     "y": 2026,
+     "c": "Spain",
+     "min": 17,
+     "dir": "Marc Torices / Khris Cembe",
+     "dirO": "Marc Torices / Khris Cembe",
+     "syn": "During a session with his shrimp therapist, a dog named Cornelius attempts to piece together a move through his fractured psyche, seeking refuge in an optimism that proves to be little more than another form of abuse.",
+     "synEn": "During a session with his shrimp therapist, a dog named Cornelius attempts to piece together a move through his fractured psyche, seeking refuge in an optimism that proves to be little more than another form of abuse."
+    },
+    {
+     "cn": "Invisible Harvests",
+     "en": "Invisible Harvests",
+     "y": 2026,
+     "c": "Canada",
+     "min": 6,
+     "dir": "Stephanie Dudley",
+     "dirO": "Stephanie Dudley",
+     "syn": "A woman prepares food in her apothecary kitchen. What she preserves keeps changing in the dark, transformed by lives she will never see.",
+     "synEn": "A woman prepares food in her apothecary kitchen. What she preserves keeps changing in the dark, transformed by lives she will never see."
+    }
+   ],
+   "poster": "posters/sd27-animated-short-program.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-short-program-5",
+   "cn": "短片单元 5",
+   "o": "Short Film Program 5",
+   "en": "Short Film Program 5",
+   "y": 2027,
+   "c": "多国",
+   "min": 97,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 5」，共收录 7 部入围短片，包含《Elderwood》、《A Tenderness》、《Man Made Lake》、《Ephemeral River》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 5」合映 7 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（短片单元 5）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "Elderwood",
+     "en": "Elderwood",
+     "y": 2026,
+     "c": "United States",
+     "min": 16,
+     "dir": "Luke Gardiner",
+     "dirO": "Luke Gardiner",
+     "syn": "At Elderwood Senior Living, a reserved widower’s quiet routine is disrupted when a free-spirited couple move in next door.",
+     "synEn": "At Elderwood Senior Living, a reserved widower’s quiet routine is disrupted when a free-spirited couple move in next door."
+    },
+    {
+     "cn": "A Tenderness",
+     "en": "A Tenderness",
+     "y": 2026,
+     "c": "Netherlands, Palestine",
+     "min": 17,
+     "dir": "Sabrine Khoury",
+     "dirO": "Sabrine Khoury",
+     "syn": "During her parents’ visit, a new Palestinian mother living in Amsterdam struggles to connect with her baby. As the tribe’s dynamics unfold, postpartum challenges and family expectations grow, revealing the quiet suffocation that can exist within love.",
+     "synEn": "During her parents’ visit, a new Palestinian mother living in Amsterdam struggles to connect with her baby. As the tribe’s dynamics unfold, postpartum challenges and family expectations grow, revealing the quiet suffocation that can exist within love."
+    },
+    {
+     "cn": "Man Made Lake",
+     "en": "Man Made Lake",
+     "y": 2026,
+     "c": "United States/China",
+     "min": 17,
+     "dir": "Annie Ning",
+     "dirO": "Annie Ning",
+     "syn": "In the idyllic confines of a gated community in China, young Nita is bitten by something in the neighborhood’s lake. Her foreign mother, Marie, is determined to find out what’s lurking in the waters, igniting cultural clashes among her neighbors.",
+     "synEn": "In the idyllic confines of a gated community in China, young Nita is bitten by something in the neighborhood’s lake. Her foreign mother, Marie, is determined to find out what’s lurking in the waters, igniting cultural clashes among her neighbors."
+    },
+    {
+     "cn": "Ephemeral River",
+     "en": "Ephemeral River",
+     "y": 2026,
+     "c": "Chad",
+     "min": 12,
+     "dir": "Bentley Brown / Tahir Ben Mahamat Zene",
+     "dirO": "Bentley Brown / Tahir Ben Mahamat Zene",
+     "syn": "Historic flooding causes an ephemeral river in Chad’s arid Batha region to dangerously swell. In the absence of a bridge, ferries carry people and cattle from one shore to another, traversing the realm between life and death.",
+     "synEn": "Historic flooding causes an ephemeral river in Chad’s arid Batha region to dangerously swell. In the absence of a bridge, ferries carry people and cattle from one shore to another, traversing the realm between life and death."
+    },
+    {
+     "cn": "Angels",
+     "en": "Angels",
+     "y": 2026,
+     "c": "United States",
+     "min": 10,
+     "dir": "Sam Mandich",
+     "dirO": "Sam Mandich",
+     "syn": "On their way to a high school party, two girls find their friendship tested by a series of unsettling encounters with men.",
+     "synEn": "On their way to a high school party, two girls find their friendship tested by a series of unsettling encounters with men."
+    },
+    {
+     "cn": "Jed Ain’t Dead",
+     "en": "Jed Ain’t Dead",
+     "y": 2026,
+     "c": "United States",
+     "min": 11,
+     "dir": "Anthon Chase Johnson",
+     "dirO": "Anthon Chase Johnson",
+     "syn": "Preparations for the party of the century get uprooted by a demon who’s been dead for a century.",
+     "synEn": "Preparations for the party of the century get uprooted by a demon who’s been dead for a century."
+    },
+    {
+     "cn": "How to be a Slut Without Dying",
+     "en": "How to be a Slut Without Dying",
+     "y": 2026,
+     "c": "United States",
+     "min": 14,
+     "dir": "Daisy Friedman",
+     "dirO": "Daisy Friedman",
+     "syn": "After a casual hookup sends her to the emergency room, a transplant recipient confronts the cost of claiming sexual agency in a body the world treats as breakable.",
+     "synEn": "After a casual hookup sends her to the emergency room, a transplant recipient confronts the cost of claiming sexual agency in a body the world treats as breakable."
+    }
+   ],
+   "poster": "posters/sd27-short-program-5.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-short-program-4",
+   "cn": "短片单元 4",
+   "o": "Short Film Program 4",
+   "en": "Short Film Program 4",
+   "y": 2027,
+   "c": "多国",
+   "min": 90,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 4」，共收录 6 部入围短片，包含《Till The Milk Runs Dry》、《Jimmy’s Custom Coffin》、《Untitled Woman》、《Apple Pie》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 4」合映 6 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（短片单元 4）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "Till The Milk Runs Dry",
+     "en": "Till The Milk Runs Dry",
+     "y": 2026,
+     "c": "Canada/India",
+     "min": 11,
+     "dir": "Kalainithan Kalaichelvan",
+     "dirO": "Kalainithan Kalaichelvan",
+     "syn": "A young Bharatanatyam dancer at a prestigious academy faces mounting pressure to end an unexpected pregnancy or risk losing the only life she’s ever known.",
+     "synEn": "A young Bharatanatyam dancer at a prestigious academy faces mounting pressure to end an unexpected pregnancy or risk losing the only life she’s ever known."
+    },
+    {
+     "cn": "Jimmy’s Custom Coffin",
+     "en": "Jimmy’s Custom Coffin",
+     "y": 2028,
+     "c": "United States",
+     "min": 13,
+     "dir": "James P. Gannon",
+     "dirO": "James P. Gannon",
+     "syn": "Jimmy is trying to plan his funeral in his own unique style. After finding out that a half-cremation, half-burial is not possible, he decides to build his own coffin.",
+     "synEn": "Jimmy is trying to plan his funeral in his own unique style. After finding out that a half-cremation, half-burial is not possible, he decides to build his own coffin."
+    },
+    {
+     "cn": "Untitled Woman",
+     "en": "Untitled Woman",
+     "y": 2026,
+     "c": "United Kingdom",
+     "min": 18,
+     "dir": "Camille Summers-Valli",
+     "dirO": "Camille Summers-Valli",
+     "syn": "Dawn is invisible to those around her in a world that favors youth. In attending a self-portrait art class, she learns to reveal herself.",
+     "synEn": "Dawn is invisible to those around her in a world that favors youth. In attending a self-portrait art class, she learns to reveal herself."
+    },
+    {
+     "cn": "Apple Pie",
+     "en": "Apple Pie",
+     "y": 2027,
+     "c": "United States",
+     "min": 16,
+     "dir": "Sara Crow",
+     "dirO": "Sara Crow",
+     "syn": "On the eve of a violent act they believe will change the world, four lifelong friends gather for one last night together. But as tensions rise and secrets surface, their shared resolve begins to fracture.",
+     "synEn": "On the eve of a violent act they believe will change the world, four lifelong friends gather for one last night together. But as tensions rise and secrets surface, their shared resolve begins to fracture."
+    },
+    {
+     "cn": "Sundial",
+     "en": "Sundial",
+     "y": 2026,
+     "c": "United States/Egypt/Qatar/Sudan",
+     "min": 19,
+     "dir": "Atheel Elmalik",
+     "dirO": "Atheel Elmalik",
+     "syn": "A few hours in the life of a girl as war rearranges her sense of time.",
+     "synEn": "A few hours in the life of a girl as war rearranges her sense of time."
+    },
+    {
+     "cn": "The Performer",
+     "en": "The Performer",
+     "y": 2026,
+     "c": "United States/Denmark",
+     "min": 14,
+     "dir": "Máté  Boegi",
+     "dirO": "Máté  Boegi",
+     "syn": "Kristian’s lie to his blind girlfriend — that he is a gifted pianist — spirals out of control during a dinner with her parents, where a desperate bid to impress them pushes his performance a little too far.",
+     "synEn": "Kristian’s lie to his blind girlfriend — that he is a gifted pianist — spirals out of control during a dinner with her parents, where a desperate bid to impress them pushes his performance a little too far."
+    }
+   ],
+   "poster": "posters/sd27-short-program-4.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-short-program-3",
+   "cn": "短片单元 3",
+   "o": "Short Film Program 3",
+   "en": "Short Film Program 3",
+   "y": 2027,
+   "c": "多国",
+   "min": 98,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 3」，共收录 7 部入围短片，包含《How to Hold Animals》、《And If Thuy Didn’t Exist》、《Donuts》、《Prospect and Refuge》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 3」合映 7 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（短片单元 3）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "How to Hold Animals",
+     "en": "How to Hold Animals",
+     "y": 2026,
+     "c": "United Kingdom",
+     "min": 20,
+     "dir": "Paisley Valentine Walsh",
+     "dirO": "Paisley Valentine Walsh",
+     "syn": "Rita is a child in tune with nature. After immigrating to coastal Scotland, she finally makes new friends with a boy and his big white dog. But soon after, things in her world begin to shift.",
+     "synEn": "Rita is a child in tune with nature. After immigrating to coastal Scotland, she finally makes new friends with a boy and his big white dog. But soon after, things in her world begin to shift."
+    },
+    {
+     "cn": "And If Thuy Didn’t Exist",
+     "en": "And If Thuy Didn’t Exist",
+     "y": 2026,
+     "c": "Philippines/France/Indonesia",
+     "min": 16,
+     "dir": "Carlo Francisco Manatad",
+     "dirO": "Carlo Francisco Manatad",
+     "syn": "An undocumented immigrant is now ready to pair up.",
+     "synEn": "An undocumented immigrant is now ready to pair up."
+    },
+    {
+     "cn": "Donuts",
+     "en": "Donuts",
+     "y": 2026,
+     "c": "United States",
+     "min": 13,
+     "dir": "Shaandiin Tome",
+     "dirO": "Shaandiin Tome",
+     "syn": "An evening trip to the video rental store sends a father’s world spinning out of control.",
+     "synEn": "An evening trip to the video rental store sends a father’s world spinning out of control."
+    },
+    {
+     "cn": "Prospect and Refuge",
+     "en": "Prospect and Refuge",
+     "y": 2026,
+     "c": "United States",
+     "min": 7,
+     "dir": "Evan Briggs",
+     "dirO": "Evan Briggs",
+     "syn": "An exploration of the principles of architecture and design takes an unexpected turn.",
+     "synEn": "An exploration of the principles of architecture and design takes an unexpected turn."
+    },
+    {
+     "cn": "The Chair",
+     "en": "The Chair",
+     "y": 2026,
+     "c": "United States/Türkiye/United Kingdom",
+     "min": 15,
+     "dir": "Chloé Aktaş",
+     "dirO": "Chloé Aktaş",
+     "syn": "One afternoon in Istanbul, a family disagrees over whether or not to replace a grandmother’s old chair.",
+     "synEn": "One afternoon in Istanbul, a family disagrees over whether or not to replace a grandmother’s old chair."
+    },
+    {
+     "cn": "Stephanie",
+     "en": "Stephanie",
+     "y": 2026,
+     "c": "United States",
+     "min": 11,
+     "dir": "Kob / Taylor Ortega",
+     "dirO": "Kob / Taylor Ortega",
+     "syn": "When someone from Stephanie’s past unexpectedly shows up at her friend’s surprise birthday party, she launches an impromptu smear campaign to prevent the group from discovering her secret.",
+     "synEn": "When someone from Stephanie’s past unexpectedly shows up at her friend’s surprise birthday party, she launches an impromptu smear campaign to prevent the group from discovering her secret."
+    },
+    {
+     "cn": "Book Talk",
+     "en": "Book Talk",
+     "y": 2026,
+     "c": "United States",
+     "min": 14,
+     "dir": "Grace Sunny Sun",
+     "dirO": "Grace Sunny Sun",
+     "syn": "When aspiring writer Jessie Li meets her idol, acclaimed author Lydia Chen, at a campus book talk, she discovers that legends don’t always live up to their own stories.",
+     "synEn": "When aspiring writer Jessie Li meets her idol, acclaimed author Lydia Chen, at a campus book talk, she discovers that legends don’t always live up to their own stories."
+    }
+   ],
+   "poster": "posters/sd27-short-program-3.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-short-program-2",
+   "cn": "短片单元 2",
+   "o": "Short Film Program 2",
+   "en": "Short Film Program 2",
+   "y": 2027,
+   "c": "多国",
+   "min": 96,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 2」，共收录 6 部入围短片，包含《Trimmed》、《Brace Yourself》、《Erresir’》、《Superfake》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 2」合映 6 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（短片单元 2）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "Trimmed",
+     "en": "Trimmed",
+     "y": 2026,
+     "c": "United States",
+     "min": 16,
+     "dir": "Matty Peacock",
+     "dirO": "Matty Peacock",
+     "syn": "An American dancer arrives in Berlin to audition for a renowned dance company, only to enter a strange world of rules and unspoken boundaries.",
+     "synEn": "An American dancer arrives in Berlin to audition for a renowned dance company, only to enter a strange world of rules and unspoken boundaries."
+    },
+    {
+     "cn": "Brace Yourself",
+     "en": "Brace Yourself",
+     "y": 2026,
+     "c": "United States",
+     "min": 12,
+     "dir": "Chloe Sarbib",
+     "dirO": "Chloe Sarbib",
+     "syn": "Sixteen-year-old Mia Bahgat is going to kill herself, but not until she gets her braces off.",
+     "synEn": "Sixteen-year-old Mia Bahgat is going to kill herself, but not until she gets her braces off."
+    },
+    {
+     "cn": "Erresir’",
+     "en": "Erresir’",
+     "y": 2026,
+     "c": "Greece",
+     "min": 23,
+     "dir": "Aulona Lupa",
+     "dirO": "Aulona Lupa",
+     "syn": "“Erresir’” in Albanian is what happens to the light when the sun sets. During this time, Melissa works at a Greek Albanian wedding. She is Alex’s mother, but she’s also a young woman with an untamed desire for life.",
+     "synEn": "“Erresir’” in Albanian is what happens to the light when the sun sets. During this time, Melissa works at a Greek Albanian wedding. She is Alex’s mother, but she’s also a young woman with an untamed desire for life."
+    },
+    {
+     "cn": "Superfake",
+     "en": "Superfake",
+     "y": 2026,
+     "c": "United States",
+     "min": 16,
+     "dir": "River Gallo",
+     "dirO": "River Gallo",
+     "syn": "Giselle has the designer bag and the man of her dreams — until her shift at the crab shack serves up a nightmare of transsexual proportions.",
+     "synEn": "Giselle has the designer bag and the man of her dreams — until her shift at the crab shack serves up a nightmare of transsexual proportions."
+    },
+    {
+     "cn": "Lemongrass",
+     "en": "Lemongrass",
+     "y": 2026,
+     "c": "United States",
+     "min": 14,
+     "dir": "David Woon",
+     "dirO": "David Woon",
+     "syn": "As David descends into a deep, drug-fueled mania that threatens to destroy his life, Sam and a ragtag group of friends must come up with a plan to bring him back or risk losing him forever.",
+     "synEn": "As David descends into a deep, drug-fueled mania that threatens to destroy his life, Sam and a ragtag group of friends must come up with a plan to bring him back or risk losing him forever."
+    },
+    {
+     "cn": "Aftertouch",
+     "en": "Aftertouch",
+     "y": 2026,
+     "c": "Netherlands",
+     "min": 15,
+     "dir": "Levi Verspeek",
+     "dirO": "Levi Verspeek",
+     "syn": "When a man introduces a thought experiment to hit his girlfriend with her consent, their ordinary movie night takes a dangerous turn.",
+     "synEn": "When a man introduces a thought experiment to hit his girlfriend with her consent, their ordinary movie night takes a dangerous turn."
+    }
+   ],
+   "poster": "posters/sd27-short-program-2.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
+  },
+  {
+   "id": "sd27-short-program-1",
+   "cn": "短片单元 1",
+   "o": "Short Film Program 1",
+   "en": "Short Film Program 1",
+   "y": 2027,
+   "c": "多国",
+   "min": 97,
+   "reg": "us",
+   "version": "DCP",
+   "dir": "",
+   "genre": [
+    "短片"
+   ],
+   "language": "多语种",
+   "r": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 1」，共收录 6 部入围短片，包含《States》、《God Loves a Terrier》、《Wild Bird》、《Unidentified Objects》 等。",
+   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 1」合映 6 部新作。",
+   "honors": [
+    "入围｜2027 圣丹斯电影节 短片单元（短片单元 1）"
+   ],
+   "warnings": [],
+   "contentReview": {
+    "status": "pending",
+    "checked": "2026-12-17",
+    "sensory": "unverified"
+   },
+   "contentNote": "短片合辑包含多部不同题材短片，具体内容提示与画面声效待逐部核实。",
+   "aspectRatio": {
+    "status": "pending",
+    "ratios": [],
+    "checked": "2026-12-17"
+   },
+   "parts": [
+    {
+     "cn": "States",
+     "en": "States",
+     "y": 2027,
+     "c": "Poland",
+     "min": 16,
+     "dir": "Katarzyna Kijek / Przemysław Adamski",
+     "dirO": "Katarzyna Kijek / Przemysław Adamski",
+     "syn": "Leaving communist Poland for the U.S. to support her family back home, Helena embarks on what she believes will be a temporary journey, only for it to turn into an irreversible separation.",
+     "synEn": "Leaving communist Poland for the U.S. to support her family back home, Helena embarks on what she believes will be a temporary journey, only for it to turn into an irreversible separation."
+    },
+    {
+     "cn": "God Loves a Terrier",
+     "en": "God Loves a Terrier",
+     "y": 2026,
+     "c": "United States",
+     "min": 13,
+     "dir": "Robert Arnett",
+     "dirO": "Robert Arnett",
+     "syn": "A struggling actress pays her bills by working as a property manager at a Hollywood Hills estate. When a crisis erupts, one moral choice will define her life.",
+     "synEn": "A struggling actress pays her bills by working as a property manager at a Hollywood Hills estate. When a crisis erupts, one moral choice will define her life."
+    },
+    {
+     "cn": "Wild Bird",
+     "en": "Wild Bird",
+     "y": 2026,
+     "c": "United Kingdom",
+     "min": 14,
+     "dir": "Andrew Haigh",
+     "dirO": "Andrew Haigh",
+     "syn": "Creative muse Isabella Blow takes infamous fashion designer Alexander McQueen on an imagined road trip seeking emotional redemption.",
+     "synEn": "Creative muse Isabella Blow takes infamous fashion designer Alexander McQueen on an imagined road trip seeking emotional redemption."
+    },
+    {
+     "cn": "Unidentified Objects",
+     "en": "Unidentified Objects",
+     "y": 2026,
+     "c": "United States",
+     "min": 12,
+     "dir": "Alexandra Stergiou",
+     "dirO": "Alexandra Stergiou",
+     "syn": "Mira’s day spirals after she discovers her mother’s back is covered in secret tattoos.",
+     "synEn": "Mira’s day spirals after she discovers her mother’s back is covered in secret tattoos."
+    },
+    {
+     "cn": "The  Proposal",
+     "en": "The  Proposal",
+     "y": 2026,
+     "c": "Mexico/Argentina",
+     "min": 12,
+     "dir": "Wenceslao Arias / Santiago Tróccoli",
+     "dirO": "Wenceslao Arias / Santiago Tróccoli",
+     "syn": "Following his ancestors’ tradition, Antonio prepares gifts and gathers his relatives and friends to visit his beloved’s family home to ask for permission to marry her.",
+     "synEn": "Following his ancestors’ tradition, Antonio prepares gifts and gathers his relatives and friends to visit his beloved’s family home to ask for permission to marry her."
+    },
+    {
+     "cn": "The Animals",
+     "en": "The Animals",
+     "y": 2026,
+     "c": "United Kingdom",
+     "min": 18,
+     "dir": "Calvin Demba",
+     "dirO": "Calvin Demba",
+     "syn": "After another man is hailed as a hero, an insecure boyfriend becomes determined to prove that he, too, can protect the woman he loves.",
+     "synEn": "After another man is hailed as a hero, an insecure boyfriend becomes determined to prove that he, too, can protect the woman he loves."
+    }
+   ],
+   "poster": "posters/sd27-short-program-1.jpg",
+   "posterLabel": "官方剧照",
+   "worldPremiere": {
+    "status": "pending",
+    "date": null,
+    "festival": null,
+    "festivalEn": null,
+    "kind": "unknown"
+   }
   }
  ],
  "shows": []
