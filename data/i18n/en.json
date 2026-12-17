@@ -362,7 +362,8 @@
     "剧集试播": "Episodic Pilot Showcase",
     "官方剧照": "Official Still",
     "专题或影展日历选一届，选片、排名、出图，自动保存。在「我的 › 我的影展档案」点城市查片和盖章，断网可看印页。逐届云备份不含照片，恢复后请保存到本机。": "Pick an edition, select films, rank and export. Recaps auto-save. In My › My festival archive, tap cities for films and stamps, or see the route card offline. Cloud backups omit photos. Save locally after restoring.",
-    "在专题内点「做一份影展总结」，选片、排名、出图。别处看过只计入片单进度。记录自动保存在本机，备份不含照片。在「我的 › 我的影展档案」按城市查片和盖章，足迹按影展开幕日排序。": "Select, rank and export from a programme. Other viewings count toward coverage only. Recaps save locally. Backups omit photos. My › My festival archive shows films and stamps by city, ordered by festival opening date."
+    "在专题内点「做一份影展总结」，选片、排名、出图。别处看过只计入片单进度。记录自动保存在本机，备份不含照片。在「我的 › 我的影展档案」按城市查片和盖章，足迹按影展开幕日排序。": "Select, rank and export from a programme. Other viewings count toward coverage only. Recaps save locally. Backups omit photos. My › My festival archive shows films and stamps by city, ordered by festival opening date.",
+    "短片单元": "Short Film Program"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -29096,6 +29097,166 @@
       "warnings": [],
       "contentNote": "Based on published film descriptions: no notable sensitive content identified; presented as a live performance with live music; no official classification or sensory review verified. This is not a full viewing review.",
       "st": "Written by Green with Rebecca Solnit and shot by Yoni Brook, with Josh Penn, Thomas O. Kriegsmann and Nora Wilkinson listed by Sundance as producers. Commissioners include the Boston Symphony Orchestra, New World Symphony, Oregon Symphony, Lincoln Center, Wiener Festwochen, the Barbican, Holland Festival, Stanford Live and Duke Arts.\n\nThe work is touring, for example at Duke University on January 29-30, 2027, where the running time is given as about 1 hour 35 minutes. The New York Times described it as unique and ephemeral."
+    },
+    "sd27-saturn-return": {
+      "cn": "Saturn Return",
+      "dir": "Greg Kwedar",
+      "writers": [
+        "Greg Kwedar",
+        "Clint Bentley",
+        "Gaelyn Golde"
+      ],
+      "cast": [
+        "Rachel Brosnahan",
+        "Charles Melton",
+        "Will Poulter"
+      ],
+      "c": "U.S.A.",
+      "language": "English",
+      "syn": "In the 10 years between the aspirational young love of college in Chicago and the realities of adulthood, three friends experience the kaleidoscope of romance, loss, and surprising connection. Closing Night Film of the 2027 Sundance Film Festival.",
+      "bio": "Greg Kwedar is an American director, screenwriter, and producer known for Sing Sing, Jockey, and Train Dreams alongside frequent collaborator Clint Bentley.",
+      "editorial": "Anchoring the return of Sundance's Closing Night premiere slot in Boulder, Greg Kwedar and Clint Bentley reunite with Rachel Brosnahan, Charles Melton, and Will Poulter for a decade-spanning romance.",
+      "highlights": [
+        "Official Closing Night Film of the 2027 Sundance Film Festival (Premieres World Premiere).",
+        "Reunites Sing Sing director Greg Kwedar and co-writer Clint Bentley.",
+        "Stars Rachel Brosnahan, Charles Melton, and Will Poulter; produced by Plan B."
+      ],
+      "honors": [
+        "入围｜2027 Sundance Film Festival Premieres (Closing Night Film)"
+      ],
+      "contentNote": "Based on the official festival synopsis, the film follows three friends across ten years of romance and loss, with no specific content advisories noted. Sensory details remain unverified.",
+      "st": "Produced by Dede Gardner, Jeremy Kleiner, and Emily Wolfe, Saturn Return was announced on December 17, 2026 as the Closing Night Film of the 2027 Sundance Film Festival, world premiering January 29, 2027 at Macky Auditorium on the CU Boulder campus.",
+      "warnings": []
+    },
+    "sd27-new-frontier-short-program": {
+      "cn": "New Frontier Short Film Program",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival New Frontier Short Film Program, featuring 6 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 6 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival New Frontier Short Film Program"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-midnight-short-program": {
+      "cn": "Midnight Short Film Program",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Midnight Short Film Program, featuring 7 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 7 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Midnight Short Film Program"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-doc-short-program-2": {
+      "cn": "Documentary Short Film Program 2",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Documentary Short Film Program 2, featuring 7 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 7 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Documentary Short Film Program 2"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-doc-short-program-1": {
+      "cn": "Documentary Short Film Program 1",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Documentary Short Film Program 1, featuring 4 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 4 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Documentary Short Film Program 1"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-animated-short-program": {
+      "cn": "Animated Short Film Program",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Animated Short Film Program, featuring 8 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 8 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Animated Short Film Program"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-short-program-5": {
+      "cn": "Short Film Program 5",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Short Film Program 5, featuring 7 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 7 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Short Film Program 5"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-short-program-4": {
+      "cn": "Short Film Program 4",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Short Film Program 4, featuring 6 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 6 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Short Film Program 4"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-short-program-3": {
+      "cn": "Short Film Program 3",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Short Film Program 3, featuring 7 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 7 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Short Film Program 3"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-short-program-2": {
+      "cn": "Short Film Program 2",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Short Film Program 2, featuring 6 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 6 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Short Film Program 2"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
+    },
+    "sd27-short-program-1": {
+      "cn": "Short Film Program 1",
+      "dir": "Various Directors",
+      "c": "International",
+      "language": "Various",
+      "syn": "Official 2027 Sundance Film Festival Short Film Program 1, featuring 6 selected short films.",
+      "editorial": "Part of the 2027 Sundance Short Film Program selected from 10,512 submissions; this bundle presents 6 shorts.",
+      "honors": [
+        "入围｜2027 Sundance Film Festival Short Film Program 1"
+      ],
+      "contentNote": "Short film anthology featuring multiple titles; individual advisories and sensory details remain pending.",
+      "warnings": []
     }
   },
   "programmes": {
@@ -30088,7 +30249,7 @@
       "kind": "Festival",
       "period": "Jan 21 – 31, 2027",
       "city": "Boulder",
-      "blurb": "January 21–31, 2027 in Boulder, Colorado (online January 28–31), the festival's first edition in its new home. The feature and episodic lineup announced on December 9, 2026 includes 107 features and 9 episodic projects across the U.S. and World Cinema competitions, Premieres, NEXT, Midnight, Spotlight and more, plus the Legacy restorations. World premieres run January 21–26. The screening schedule and shorts lineup will be added once published. Single tickets go on sale January 8, 2027.",
+      "blurb": "January 21–31, 2027 in Boulder, Colorado (online January 28–31), marking the festival's historic debut in its new home. Features the complete lineup of 116 features (including Closing Night Film Saturn Return and 8 Legacy restorations), 9 episodic projects, 10 Short Film Programs, and 14 Boulder venues. Single tickets go on sale January 8, 2027.",
       "ticketPlatform": "Sundance Official",
       "ticketHint": "Official Sundance ticketing (Single Film Tickets on sale Jan 8, 2027)",
       "ticketLabel": "Official Tickets",
