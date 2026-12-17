@@ -1,847 +1,5114 @@
 {
- "programme": "iffr-2027",
- "year": "2027",
- "films": [
-  {
-   "id": "iffr27-in-the-name-of-galeela",
-   "cn": "以加利拉之名",
-   "o": "علشان خاطر جليلة",
-   "en": "In the Name of Galeela",
-   "y": 2027,
-   "c": "埃及",
-   "min": 110,
-   "reg": "me",
-   "dir": "穆罕默德·埃尔·扎亚特",
-   "dirO": "Mohamed El Zayat",
-   "dirLife": "埃及",
-   "writers": [
-    "奥马尔·哈立德"
-   ],
-   "cast": [
-    "塔哈·德苏基",
-    "吉汉·埃尔·沙马舍尔吉",
-    "索桑·巴德尔"
-   ],
-   "genre": [
-    "剧情",
-    "喜剧"
-   ],
-   "language": "阿拉伯语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "父亲卷走了全家原本用来前往麦加朝圣的积蓄后，年轻的奥纳决定策划一场大胆的善意骗局：他动员整个社区齐心协力，让年迈失明、深受邻里敬重的祖母加利拉相信自己依然正踏上朝圣之旅。\n\n随着「出发倒计时」开启，住在旧工厂里的左邻右舍纷纷登场——奥纳的伴侣费里亚尔、失意的消防员巴赫纳西叔叔、顽皮少年胡德胡德各显神通。尽管每个人的生活背后都暗藏纠葛，奥纳内心也渴望走出村庄去往更远的世界，但对祖母深沉的爱让他不惜一切代价守护这场温柔的幻梦。",
-   "bio": "穆罕默德·埃尔·扎亚特（Mohamed El Zayat），埃及青年电影导演。《以加利拉之名》是其长片首作，以充满巧思的镜头角度与手工搭景闻名，入选 2027 年第 56 届鹿特丹国际电影节「未来之光」单元并举行世界首映。\n\n扎亚特曾在伯克利音乐学院研习爵士演奏、在纽约电影学院学习导演，长期从事广告创意与导演工作，并于2023年获D&AD广告导演类黄铅笔奖。音乐训练及广告领域经验为理解其跨媒介创作背景提供线索。",
-   "editorial": "一场由全村人共同编织的善意骗局，用轻盈的群像喜剧触碰信仰、年迈与社区羁绊，颇具《再见列宁》式的温情构思，是 2027 年鹿特丹「未来之光」单元首批公布的亮眼新声。\n\n关注骗局如何由个体决定转变为集体表演：观众可以从置景、邻里行动及信息不对称观察喜剧与伦理之间的张力，而不必将失明本身视作内容风险。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
-    "埃及导演穆罕默德·埃尔·扎亚特的长片首作。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
-   ],
-   "warnings": [
-    "家庭经济困境",
-    "欺骗与照护"
-   ],
-   "moods": [
-    "轻松",
-    "黑色幽默"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：家庭经济困境、欺骗与照护伦理；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-in-the-name-of-galeela.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片由埃及制片公司 26one1 与 NineProjects 联合制作、知名阿拉伯电影发行机构 Film Clinic 负责全球销售。主创团队包括编剧奥马尔·哈立德（Omar Khaled）、摄影塔里克·赫夫尼（Tarek Hefny）、剪辑艾哈迈德·哈菲兹（Ahmed Hafez）、美术埃斯拉姆·哈桑（Eslam Hassan）及配乐萨里·哈尼（Sary Hany）。\n\n作为第 56 届鹿特丹国际电影节 2026 年 10 月 29 日率先公布的首批 10 部世界首映影片之一，策展团队称赞导演在旧工厂群居社区的置景与调度上极具想象力，在欢快诙谐的群像互动中流露出苦乐参半的深情。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "lb": "in-the-name-of-galeela"
-   }
-  },
-  {
-   "id": "iffr27-kids-go-free",
-   "cn": "儿童免票",
-   "o": "Kids Go Free",
-   "en": "Kids Go Free",
-   "y": 2027,
-   "c": "美国 / 中国台湾 / 日本",
-   "min": 95,
-   "reg": "us",
-   "dir": "本·希克斯",
-   "dirO": "Ben Hicks",
-   "dirLife": "美国",
-   "writers": [
-    "本·希克斯"
-   ],
-   "cast": [
-    "卡门·纳维斯",
-    "本·希克斯",
-    "莉兹·卡德纳斯",
-    "郑宇林"
-   ],
-   "genre": [
-    "剧情"
-   ],
-   "language": "英语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "独自置身静谧森林中的三十多岁女子迪伊，翻看着笔记本电脑里的旧照片，回溯她与男友格雷厄姆跨越漫长岁月的动人往事。怀揣着对未知世界的好奇，两人结伴远赴日本与台湾，在教当地人英语、结识新朋友与面对不确定的未来之间，经历着既有分量又琐碎的日常瞬间。\n\n回到美国后，他们不被传统期待接纳的生活方式屡遭家人质疑。随着当下视角一点点浮现，记忆终在林间迎来一次直面伤痛与救赎的情感决堤——在十五年的真实光阴里，发型更迭、容颜渐长，一段被真实活过的关系在银幕上缓缓显影。",
-   "bio": "本·希克斯（Ben Hicks），生于美国的独立编剧、导演与演员。《儿童免票》取材自其亲身经历的悲痛往事，历时十五年横跨美国、台湾与日本三国拍摄完成，是其长片首作，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
-   "editorial": "跨越十五年与三个国家的时间跨度本身，就赋予了这部独立首作罕见的生命重量。导演用漫长的真实光阴去沉淀一段关系的起伏，值得期待它如何在大银幕上显影。\n\n观看重点可放在十五年的自然时间如何成为叙事材料：地点与生活条件的变化不只提供异国景观，也改变亲密关系的现实选择。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
-    "历时 15 年、横跨三个国家拍摄完成的独立长片首作。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
-   ],
-   "warnings": [
-    "家庭与关系冲突",
-    "伤痛回忆"
-   ],
-   "moods": [
-    "催泪",
-    "慢节奏"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：关系变迁、经济压力、家庭冲突与伤痛回忆；具体敏感画面与感官风险待审片。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-kids-go-free.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "本片由 Ten to the Six Pictures 出品并负责全球销售，莉兹·卡德纳斯（Liz Cardenas）制片兼参演，库巴·泽拉泽克（Kuba Zelazek）掌镜，本·希克斯、考特尼·韦尔与克里斯·麦基联合剪辑，亚伦·布德罗（Aaron Boudreaux）配乐。\n\n影片最大的创作奇观在于横跨 15 年、跨越美台日三地的真实时间拍摄，导演本人与女主角卡门·纳维斯（Carmen Navis）在银幕上随真实岁月自然老去，以万花筒般的非线性结构折射出自由漂泊、经济焦虑、承诺与释怀。\n\n哥伦比亚芝加哥学院2021年的项目报道显示，影片当时使用《Kids Go Free to Fun Fun Time》这一工作片名，并发起众筹补充制作资金；导演与摄影师均为该校校友。这使十五年的拍摄跨度不仅是故事卖点，也是独立制作的真实历程。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt3883738"
-   }
-  },
-  {
-   "id": "iffr27-the-muglur",
-   "cn": "怪灵契约",
-   "o": "El Muglur",
-   "en": "The Muglur",
-   "y": 2027,
-   "c": "墨西哥 / 阿根廷",
-   "min": 93,
-   "reg": "la",
-   "dir": "露西拉·拉斯·埃拉斯",
-   "dirO": "Lucila Las Heras",
-   "dirLife": "阿根廷",
-   "writers": [
-    "露西拉·拉斯·埃拉斯"
-   ],
-   "cast": [
-    "露西亚娜·格拉索",
-    "胡安·曼努埃尔·贝尔纳尔",
-    "埃尔南·门多萨",
-    "乌苏拉·普鲁内达"
-   ],
-   "genre": [
-    "奇幻",
-    "剧情"
-   ],
-   "language": "西班牙语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "在酗酒父亲的高压阴影下，怀揣奇幻小说梦想的年轻女作家奥萝拉迟迟无法动笔。走投无路之际，她与盘踞在地下室里的奇异生物「怪灵」（Muglur）签下了一场浮士德式的契约。\n\n这个靠祭品召唤、所到之处留下墨渍的古怪生物仿佛从她自己的想象中爬出。在这部幽闭而带着早期吉尔莫·德尔·托罗气息的暗黑童话里，怪物并非只有超自然的存在——父权暴力、对创作成功的偏执渴望、家族尘封的秘密接踵而至。怪灵究竟是奥萝拉的仙女教母，还是十字路口的魔鬼？",
-   "bio": "露西拉·拉斯·埃拉斯（Lucila Las Heras），阿根廷导演与编剧。《怪灵契约》是其与墨西哥合拍的长片首作，巧妙游走于阴郁寓言、家庭伦理剧与童真恐怖之间，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
-   "editorial": "鹿特丹一向钟爱带着类型奇想与怪诞气质的作者首作。从浮士德交易到暗黑童话的设定，这部墨西哥新作有望成为 2027 年「未来之光」单元里最具想象力的一匹黑马。\n\n可从怪灵的物质性与女主角写作的困境两条线阅读：幻想所提供的创作自由，与交易所要求的代价相互牵制。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
-    "融合暗黑童话与浮士德寓言的墨西哥长片首作。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
-   ],
-   "warnings": [
-    "家庭控制与暴力议题",
-    "酗酒",
-    "恐怖奇幻元素"
-   ],
-   "moods": [
-    "烧脑",
-    "紧张刺激"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及家庭控制、酗酒、潜在家庭暴力以及暗黑奇幻和恐怖主题；具体暴力画面与感官风险待审片。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-the-muglur.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片为墨西哥与阿根廷合拍，由 Disruptiva Films、BDC 与 Leo Films 联合出品，保利娜·比利亚维森西奥（Paulina Villavicencio）制片，胡安·何塞·萨拉维亚（Juan José Saravia）掌镜，阿黛尔·阿查尔（Adelle Achar）担任美术设计，卡洛·艾隆（Carlo Ayhllón）配乐。\n\n全片以充满手工触感与反差轻盈感的视听语言塑造「怪灵」这一奇异生物，在 2027 鹿特丹首批片单中以鲜明的类型混搭脱颖而出。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt36839935"
-   }
-  },
-  {
-   "id": "iffr27-portrait-of-a-young-criminal",
-   "cn": "青年罪犯肖像",
-   "o": "Portrait of a Young Criminal",
-   "en": "Portrait of a Young Criminal",
-   "y": 2027,
-   "c": "尼泊尔 / 美国",
-   "min": 134,
-   "reg": "as",
-   "dir": "帕尔巴特·查帕盖",
-   "dirO": "Parbat Chapagai",
-   "dirLife": "尼泊尔",
-   "writers": [
-    "帕尔巴特·查帕盖"
-   ],
-   "cast": [
-    "安詹·塔帕",
-    "希拉·加达尔",
-    "佩玛·塔芒",
-    "希亚姆·拉伊",
-    "库马尔·约吉"
-   ],
-   "genre": [
-    "剧情",
-    "犯罪"
-   ],
-   "language": "尼泊尔语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "将陀思妥耶夫斯基名著《罪与罚》移植到尼泊尔东部小镇达马克。穷困潦倒的家庭教师大卫对年轻的性工作者索妮娅产生深切依恋，为了将她从周遭的精神污浊中拯救出来，他在社会不公、冷酷与腐败的包围下，一步步为谋杀富有的雇主构筑起扭曲的道德理由。\n\n全片以冷峻克制的黑白影像精雕细琢，并极具创造性地引入大卫亡父反复回响的声音——如同失控的超我，不断怂恿他凌驾于凡俗道德之上：「总有一天全世界都会记住你。」在布列松式的极简形式与狂热幻想的交织中，影片宛如一张 X 光片，透视出最终在 2025 年尼泊尔历史性 Z 世代抗议浪潮中爆发的青年困顿。",
-   "bio": "帕尔巴特·查帕盖（Parbat Chapagai），尼泊尔裔美国电影人，曾就读于纽约大学帝势艺术学院（NYU Tisch），痴迷于冷峻的极简形式主义美学。《青年罪犯肖像》是其身兼编、导、摄、剪、制片于一身的长片首作，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
-   "editorial": "把《罪与罚》的道德深渊放进 134 分钟的极简风格化影像与尼泊尔现实土壤中，这份野心本身就足够引人注目。作为 2027 年鹿特丹首批片单中片长最长的一部首作，值得留出整段安静的观影时间。\n\n观看时可留意小说内部独白如何被转译为黑白构图和声音：影片的伦理问题并不在于观众是否认同人物，而在于如何理解他为行动寻找合理性的过程。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
-    "尼泊尔长片首作，极简风格化改编陀思妥耶夫斯基《罪与罚》。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
-   ],
-   "warnings": [
-    "谋杀与犯罪议题",
-    "性剥削与心理压迫议题"
-   ],
-   "moods": [
-    "烧脑",
-    "沉重"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：改编《罪与罚》，涉及谋杀念头、青少年性工作者处境、社会剥削与心理压迫；具体画面强度待首映后核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-portrait-of-a-young-criminal.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片为尼泊尔与美国合拍（Pc Arts 出品），导演帕尔巴特·查帕盖一人包揽编剧、导演、制片、摄影与剪辑，桑达亚·拉伊（Sandhaya Rai）负责美术设计，伊莱·阿克塞尔罗德与卢夫·塔杰普里亚负责声音设计。\n\n鹿特丹官方策展词高度评价影片将布列松式的克制构图与炽热的心理幻象融为一体，既让观众深陷主角大卫的内心煎熬，又对他的行径保持冷静的批判距离。官方页面特别标注本片包含潜在敏感题材提示。\n\n原著关系：陀思妥耶夫斯基1866年小说《罪与罚》提供了故事的基本伦理结构；影片改写为当代尼泊尔小镇语境，而非小说时代的俄国历史重现。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt31614071"
-   }
-  },
-  {
-   "id": "iffr27-ali-and-bens-spicy-meats",
-   "cn": "阿里与本的香辣肉铺",
-   "o": "Curi makan",
-   "en": "Ali and Ben's Spicy Meats",
-   "y": 2027,
-   "c": "马来西亚",
-   "min": 72,
-   "reg": "as",
-   "dir": "费萨尔·阿齐祖丁 / 伊斯坎德·阿齐祖丁",
-   "dirO": "Feisal Azizuddin / Iskander Azizuddin",
-   "dirLife": "马来西亚",
-   "writers": [
-    "费萨尔·阿齐祖丁"
-   ],
-   "cast": [
-    "阿米尔·纳菲斯",
-    "沙扎尼·齐克里",
-    "贝拉·伊玛尼",
-    "哈里斯·安德里亚"
-   ],
-   "genre": [
-    "喜剧",
-    "恐怖"
-   ],
-   "language": "马来语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "走投无路的难兄难弟阿里与本蜗居在铁皮屋里，网店腌菜生意濒临破产，债主又紧追不舍。绝境之中，他们误打误撞研制出一道以人肉入料的「爆浆牛肉干」秘方，一经推出便在网上彻底爆红。\n\n随着订单暴涨、产能不断扩大，他们所处的毒品泛滥村落犯罪率却诡异下降，由此引来了地方政客的怀疑与觊觎。为了守住刚刚起飞的「暗黑商业帝国」，这对活宝不得不走上一条愈发失控的荒诞之路。",
-   "bio": "费萨尔·阿齐祖丁（Feisal Azizuddin）与伊斯坎德·阿齐祖丁（Iskander Azizuddin）是来自马来西亚的兄弟档独立导演与制片人，擅长以癫狂的手工类型片质感讽刺消费主义与人性欲望。\n\n两人早已在独立类型片及短片领域合作，伊斯坎德参与制作马来西亚短片《Nails》（2017）和《We Need to Know》（2018）等项目，在《Nails》中亦担任联合导演。",
-   "editorial": "72 分钟短小精悍的马来荒诞恐怖喜剧，把创业焦虑与「暗黑料理」食人梗捏合在一起，是鹿特丹「港湾」单元里最适合深夜场的狂欢之选。\n\n从食物商品化与网店成功的荒诞联系入手，可把它作为一部以恐怖喜剧处理商业逻辑与道德失控的类型电影，而非单纯追求重口刺激。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "马来西亚兄弟档导演打造的 72 分钟荒诞食人恐怖喜剧。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "食人与恐怖喜剧元素",
-    "犯罪与毒品背景"
-   ],
-   "moods": [
-    "黑色幽默",
-    "紧张刺激"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及食人、犯罪、可能的血腥惊悚场面及毒品背景；具体呈现方式和强度尚未核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-ali-and-bens-spicy-meats.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片由 Feisk Productions 制作、Abnormal Studios 负责全球销售。费萨尔·阿齐祖丁同时担任编剧、剪辑与联合摄影（与黄锦添 Wong Kam Thim 合作），布兰登·沈（Brandon Shen）配乐。\n\n鹿特丹策展人评价该片以充满手工趣味的荒诞笑料与重口桥段开场，继而深入「人吃人」世界的道德暗面，辛辣讽刺沉迷于金钱、名声与权力的虚无消费社会——「一道只适合胃口够硬观众的猛料」。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt50289088"
-   }
-  },
-  {
-   "id": "iffr27-karl-marx-luanda",
-   "cn": "卡尔·马克思，罗安达",
-   "o": "Karl Marx, Luanda",
-   "en": "Karl Marx, Luanda",
-   "y": 2027,
-   "c": "安哥拉 / 葡萄牙",
-   "min": 75,
-   "reg": "me",
-   "dir": "基卢安吉·基亚·亨达",
-   "dirO": "Kiluanji Kia Henda",
-   "dirLife": "安哥拉",
-   "writers": [
-    "基卢安吉·基亚·亨达",
-    "翁贾基（早期制作资料）"
-   ],
-   "cast": [
-    "卡洛斯·贝萨",
-    "科雷亚·阿当",
-    "奥兰多·塞尔吉奥",
-    "劳尔·德罗萨里奥",
-    "蒂娅·费娅",
-    "维尔吉利奥·安东尼奥",
-    "约兰达·维埃加斯"
-   ],
-   "genre": [
-    "科幻",
-    "爱情",
-    "西部"
-   ],
-   "language": "葡萄牙语 / 俄语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "安哥拉视觉艺术家基卢安吉·基亚·亨达构想了一段荒诞而犀利的「未来史」：如果安哥拉重新宣布回归共产主义国家，会发生什么？刹那间，新意识形态的符号席卷全城——标语高呼马列主义与非洲乌班图（Ubuntu）传统的革命联姻，巨型铜像拔地而起，《非洲共产主义宣言》向大众宣读。\n\n影片以精准的政治讽刺穿梭于多重类型之间：一场虚构的电台辩论中，天主教神父与老牌共产主义者针锋相对；而在穿越时空的爱情故事与「非洲科幻 × 意大利面西部片」的混搭外衣下，它剖析着殖民历史在非洲留下的深刻悖论，并轻轻点破一条朴素真理：在森林里，政治教条并不能让天降甘霖。",
-   "bio": "基卢安吉·基亚·亨达（Kiluanji Kia Henda），生于安哥拉罗安达的国际知名视觉艺术家与导演，以充满机锋的装置、摄影与影像作品著称。他曾携短片专题（2020）与委约演出《Resetting Birds' Memories》（2021）亮相鹿特丹。",
-   "editorial": "「非洲科幻 × 意大利面西部片 × 时空穿越爱情」——光看类型组合就充满鹿特丹独有的先锋气质。艺术家出身的导演曾在鹿特丹留下过令人难忘的委约演出，此次 75 分钟长片回归颇具看点。\n\n将广场、纪念碑、壁画与广播都看成作品中的公共记忆媒介，会比单纯追问影片赞同哪种意识形态更有助于理解其政治讽刺。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "安哥拉知名视觉艺术家基卢安吉·基亚·亨达重返鹿特丹的跨类型新作。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "政治冲突与殖民历史议题"
-   ],
-   "moods": [
-    "烧脑",
-    "黑色幽默"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及殖民历史、政治意识形态冲突及社会不平等；未核实具体暴力、画面或音量强度。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-karl-marx-luanda.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片为安哥拉与葡萄牙合拍，由 Uika Filmes 与 Wonder Maria Filmes 出品，卡米·拉拉（Kamy Lara）制片并剪辑，雷森·韦克龙（Resem Verkron）掌镜，米歇尔·菲格雷多（Zumbi Albino）配乐。\n\n作为鹿特丹长期合作艺术家的最新 75 分钟长片，本片将葡萄牙语与俄语、政治讽刺、科幻与西部片语法熔于一炉，入选第 56 届 IFFR「港湾」单元世界首映。\n\n2026年曾进入 IndieLisboa 行业项目资料及11月 Porto/Post/Doc 的工作样片展示，后者的项目页列出卡米·拉拉、布鲁诺·卡布拉尔、费尔南达·波拉科为制片，并面向国际销售代理和发行伙伴。早期行业手册列出安哥拉作家 Ondjaki 参与编剧及上述演员阵容；这些为制作阶段资料，最终字幕表待首映确认。行业资料分别列预计70分钟、80分钟，本条保留现有影展片长75分钟，待最终场刊确认。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt50289087"
-   }
-  },
-  {
-   "id": "iffr27-the-lapse",
-   "cn": "空文",
-   "o": "空文",
-   "en": "The Lapse",
-   "y": 2027,
-   "c": "中国台湾 / 英国",
-   "min": 71,
-   "reg": "cn",
-   "dir": "许雅舒",
-   "dirO": "Rita Hui Nga Shu",
-   "dirLife": "中国香港 / 台湾",
-   "writers": [
-    "许雅舒"
-   ],
-   "cast": [],
-   "genre": [
-    "纪录片",
-    "论文电影"
-   ],
-   "language": "英语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "香港导演与录像艺术家许雅舒移居英国后，偶然接触到一批可追溯至 1980 年代的解密政府档案——这些文件原本旨在规划并保障香港在回归前后与未来的命运，其中一份应急方案令她尤为震动。\n\n在《空文》中，许雅舒将这些冰冷的官僚文本与当代现实正面碰撞，并从局外人的距离回望自身作为香港人的记忆。她让一个语气严厉的 AI 克隆人声朗读扫描档案，将 AI 生成的拟态官方影像与日常生活的琐碎声画层层叠印，让纸面上的虚幻承诺与现实落差触手可及。",
-   "bio": "许雅舒（Rita Hui Nga Shu），独立电影人、作家与影像艺术家，长期致力于实验叙事与论文电影创作。其前作《十日谈》（Decameron）曾于 2021 年在鹿特丹国际电影节首映，《空文》是其重返鹿特丹的最新力作。",
-   "editorial": "2027 年鹿特丹首批公布片单中唯一的华语作品。继 2021 年《十日谈》之后，许雅舒以 71 分钟的论文电影再次回到鹿特丹，继续以敏锐的个人视听语言直面时代变迁。\n\n可从声音与文字的关系切入：当导演的私人生活被冷峻的档案朗读覆盖时，声音的来源、可信度与影像的日常性构成了作品的关键对照。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "许雅舒继 2021 年《十日谈》后再度携论文电影新作回归鹿特丹。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "政治事件与历史创伤议题"
-   ],
-   "moods": [
-    "烧脑",
-    "慢节奏"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及政治运动、历史创伤、流离与移居经验；包含档案和合成声音的描述，但闪烁、音量及具体画面待核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP（4K制作）",
-   "poster": "posters/iffr27-the-lapse.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片由 Sycamore Street Film Production Company Limited 制作与发行，许雅舒与任砚聪（Peter Yam）共同制片，并由许雅舒亲自担任编剧、导演、摄影与剪辑，在中国台湾与英国两地完成制作。\n\n本片是 2027 年第 56 届鹿特丹国际电影节首批公布片单中唯一的华语背景导演作品，以解密档案、AI 语音克隆与日常私密影像的碰撞构成一部极具当下性的论文电影。\n\n导演项目网站注明2026年制作、4K彩色、英语、71分钟，英国文化协会影片目录则将同一作品记为2027年并确认在鹿特丹世界首映。本站暂沿用2027影展登记年份；制作完成年份与首映年并非同一概念。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   }
-  },
-  {
-   "id": "iffr27-tehran-obscure-atelier",
-   "cn": "德黑兰：欲望的幽暗画室",
-   "o": "Tehran the Obscure Atelier of Desire",
-   "en": "Tehran the Obscure Atelier of Desire",
-   "y": 2027,
-   "c": "伊朗",
-   "min": 85,
-   "reg": "me",
-   "dir": "阿里·巴赫蒂亚里",
-   "dirO": "Ali Bakhtiari",
-   "dirLife": "伊朗",
-   "writers": [
-    "阿里·巴赫蒂亚里"
-   ],
-   "cast": [
-    "纽莎·塔瓦科利安",
-    "沙赫拉·侯赛尼",
-    "阿什坎·萨内伊",
-    "比塔·法亚齐",
-    "阿里·阿克巴尔·萨德吉"
-   ],
-   "genre": [
-    "纪录片",
-    "艺术"
-   ],
-   "language": "波斯语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "「他们说要离开德黑兰，却把双手深埋进它的泥土。」窗玻璃上贴着防爆防碎的棕色胶带，窗外是挥之不去的战争阴云，而画室之内，艺术家们仍在刮擦、涂抹、雕塑、听着音乐，回到未完成的画布与被搁置的实验之中。\n\n伊朗电影人阿里·巴赫蒂亚里在其长片首作中穿行于首都德黑兰一座座私密工作室，既凝视当下创作者在静默、烟雾与突发灵感中的孤独仪式，也寻访已故艺术家的旧居遗痕。一间间孤立的画室最终拼贴出整座德黑兰的马赛克——在动荡与未卜的未来面前，艺术创作不再是奢侈品，而是维系生命的必需。",
-   "bio": "阿里·巴赫蒂亚里（Ali Bakhtiari），伊朗策展人、研究者与电影人，长期深耕伊朗现当代艺术档案与视觉文化。《德黑兰：欲望的幽暗画室》是其纪录长片首作，入选第 56 届鹿特丹国际电影节「港湾」单元。",
-   "editorial": "透过策展人与档案研究者的目光走进德黑兰的私密画室，把创作过程拍成一场静谧的精神仪式，为外界提供了观察当代伊朗艺术生态的珍贵切面。\n\n作为艺术工作室肖像而非全景式新闻纪录，观看时可关注手部动作、物质材料、环境声音如何把私人创作空间与外部不确定性连接起来。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "伊朗策展人阿里·巴赫蒂亚里的纪录长片首作，近距离凝视德黑兰艺术创作现场。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "战争威胁背景"
-   ],
-   "moods": [
-    "烧脑",
-    "慢节奏"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及战争威胁、不安与创作在动荡中的持续；未核实直接暴力或其他感官风险。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-tehran-obscure-atelier.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片由德黑兰著名当代艺术机构 Pejman Foundation 出品，阿里·巴赫蒂亚里与哈米德雷扎·佩日曼（Hamidreza Pejman）联合制片，阿里·加齐（Ali Ghazi）摄影，普亚·帕尔萨马加姆（Pouya Parsamagham）剪辑。\n\n出镜者涵盖摄影师纽莎·塔瓦科利安（Newsha Tavakolian）、动画与绘画大师阿里·阿克巴尔·萨德吉（Ali Akbar Sadeghi）、雕塑家比塔·法亚齐（Bita Fayyazi）与法尔希德·梅斯加利（Farshid Mesghali）等伊朗当代艺术界代表人物。\n\n策展与档案视角令影片可作为了解当代艺术生态的入口：既从创作现场观察个体劳动，也记录城市环境变化对艺术实践的影响。制作资料目前未能核实每一位艺术家的银幕署名次序。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   }
-  },
-  {
-   "id": "iffr27-waiting-room",
-   "cn": "候诊室",
-   "o": "Les témoins",
-   "en": "Waiting Room",
-   "y": 2027,
-   "c": "法国",
-   "min": 76,
-   "reg": "eu",
-   "dir": "奥默·沙米尔",
-   "dirO": "Omer Shamir",
-   "dirLife": "法国",
-   "writers": [
-    "奥默·沙米尔"
-   ],
-   "cast": [
-    "穆罕默德·扎努恩（纪录片被摄者）",
-    "沙伊玛及家人（纪录片被摄者）"
-   ],
-   "genre": [
-    "纪录片"
-   ],
-   "language": "阿拉伯语 / 英语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "逃离汗尤尼斯后，屡获殊荣的巴勒斯坦摄影记者穆罕默德·扎努恩靠筹集来的捐款，勉强只够带妻子沙伊玛与四个孩子迁往埃及开罗暂避战火。生于耶路撒冷、常驻巴黎的导演奥默·沙米尔走进扎努恩一家在开罗的寓所，历时一年贴身记录他们悬置在流亡与未知之间的生活。\n\n全片几乎完全发生在开罗新家的四壁之内：父母盘算着生计、签证与育儿难题，孩子们在嬉闹中依然思念故土、带着创伤记忆。与仍留在巴勒斯坦的父母手足天各一方，穆罕默德也在镜头前留下关于「在恐惧与沉默的世界里，电影究竟能做什么」的沉重叩问。",
-   "bio": "奥默·沙米尔（Omer Shamir），生于耶路撒冷、常驻巴黎的纪录片导演与社会活动者。《候诊室》以克制而深情的室内观察入选第 56 届鹿特丹国际电影节「港湾」单元世界首映。",
-   "editorial": "当镜头的主角本身就是一名摄影记者，影像便多了一重关于「凝视与被凝视」的张力。76 分钟的克制陪伴，将宏大的地缘迁徙落回一个家庭在等待中的细微呼吸。\n\n从摄影记者成为纪录片被摄者的视角转换理解本片：家庭的选择与日常时间构成叙事，而不是把被摄者仅仅化为冲突的例证。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "近距离记录巴勒斯坦摄影记者及其家庭在流亡与庇护等待中的日常肖像。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "流亡与战争创伤背景",
-    "家庭分离"
-   ],
-   "moods": [
-    "沉重",
-    "催泪"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及战争创伤、流亡、家庭分离和生活不确定性；是否含直接战争影像及其强度尚待核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "unannounced",
-    "ratios": []
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-waiting-room.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片由法国知名独立制片公司 UNITÉ 出品，布鲁诺·纳翁（Bruno Nahon）与托马·莫尔万（Thomas Morvan）制片，戴安娜·赫加齐（Diana Hegazy）掌镜，夏洛特·蒙克·本斯滕（Charlotte Munch Bengsten）剪辑，圣地亚哥·多兰（Santiago Dolan）配乐。\n\n法语原片名《Les témoins》意为「见证者」，与英文片名《Waiting Room》形成双重隐喻，将宏大冲突浓缩为一个家庭在异乡客厅里漫长一年的呼吸与等待。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   }
-  },
-  {
-   "id": "iffr27-yiannis",
-   "cn": "扬尼斯",
-   "o": "Yiannis",
-   "en": "Yiannis",
-   "y": 2027,
-   "c": "塞浦路斯 / 希腊",
-   "min": 100,
-   "reg": "eu",
-   "dir": "基罗斯·帕帕瓦西利乌",
-   "dirO": "Kyros Papavassiliou",
-   "dirLife": "塞浦路斯",
-   "writers": [
-    "扬尼斯·盖塔尼迪斯",
-    "基罗斯·帕帕瓦西利乌"
-   ],
-   "cast": [
-    "玛丽亚·斯库拉",
-    "伊拉克利斯·哈里托斯",
-    "克里斯托弗·格雷科"
-   ],
-   "genre": [
-    "剧情"
-   ],
-   "language": "塞浦路斯希腊语 / 希腊语 / 英语",
-   "r": [
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "syn": "17 岁少年阿里斯正准备安葬痴迷鸟类的父亲安德烈亚斯，父亲的遗体却离奇从太平间失踪。当局束手无策之下，阿里斯拖着母亲莉娜踏上一场寻人之旅，追索父亲过往留下的唯一线索——一位被称为「鸟类心理学家」的神秘人物扬尼斯。\n\n据说扬尼斯住在绿线（Green Line）另一侧的北塞浦路斯。母子二人与半秃的鹦鹉「罗莎」一同穿越分裂岛屿的边界，原本一桩遗体失踪谜案，渐渐化作一场梦幻而近乎形而上的哀悼公路之旅，轻触着塞浦路斯数十年来无数家庭苦寻失踪亲人的时代伤痕。",
-   "bio": "基罗斯·帕帕瓦西利乌（Kyros Papavassiliou），塞浦路斯导演与编剧，擅长以冷峻梦境般的笔法书写分裂岛屿的记忆与身份。其前作《溺水者的印象》曾入围 2015 年鹿特丹国际电影节金虎奖主竞赛。",
-   "editorial": "「父亲遗体失踪」与「寻找鸟类心理学家」的荒诞公路设定，轻巧地勾勒出塞浦路斯这座分裂岛屿的地理与心理边界。曾入围金虎奖竞赛的导演重返鹿特丹，令人期待其标志性的超现实冷幽默。\n\n可把这场寻找看成两种边界的并置：在岛屿上真实存在的地理分界，与家庭内部难以说出口的哀悼经验。",
-   "highlights": [
-    "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
-    "前金虎奖竞赛导演基罗斯·帕帕瓦西利乌重返鹿特丹的荒诞超现实新作。"
-   ],
-   "honors": [
-    "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
-   ],
-   "warnings": [
-    "亲人离世议题",
-    "遗体失踪"
-   ],
-   "moods": [
-    "黑色幽默",
-    "慢节奏"
-   ],
-   "contentReview": {
-    "status": "synopsis-reviewed",
-    "checked": "2026-12-06",
-    "sensory": "unverified"
-   },
-   "contentNote": "根据已公布的影片介绍整理：涉及亲人离世、遗体失踪、哀悼及历史性分离；具体遗体呈现方式与感官强度尚未核实。 以下提示非完整审片结论。",
-   "worldPremiere": {
-    "status": "partial",
-    "date": "2027",
-    "festival": "第56届鹿特丹国际电影节",
-    "festivalEn": "56th International Film Festival Rotterdam",
-    "kind": "festival",
-    "checked": "2026-12-06"
-   },
-   "aspectRatio": {
-    "status": "verified",
-    "ratios": [
-     "1.85:1"
-    ],
-    "checked": "2026-12-06",
-    "note": "制片方DCP项目资料，最终影展拷贝待确认。",
-    "noteEn": "Producer's DCP specification; final festival print to be confirmed."
-   },
-   "medium": "DCP",
-   "poster": "posters/iffr27-yiannis.jpg",
-   "posterLabel": "影展海报卡",
-   "st": "影片为塞浦路斯与希腊合拍，由 dryTree Films 与 Graal Films 联合出品，扬尼斯·盖塔尼迪斯（Yiannis Gaitanidis）与导演共同编剧，塞奥多罗斯·米霍普洛斯（Theodoros Michopoulos）摄影，斯马罗·帕帕万杰卢与扬尼斯·哈尔基亚达基斯剪辑，尼科斯·韦利奥蒂斯与迪米特里斯·卡里奥菲利斯配乐。\n\n影片借「绿线」边界与沉默婚姻的裂痕双线交织，成为 2027 年鹿特丹「港湾」单元最受瞩目的重返作者新作之一。\n\n制片方 dryTree Films 项目页确认1.85:1画幅和DCP格式，标示早期版本104分钟；IMDb登记片长100分钟，暂保留现有影展片长。导演上一部长片《Embryo Larva Butterfly》（2023）与其对时间、失去和身份的长期关注亦值得对照。",
-   "ratingsChecked": "2026-12-06",
-   "ratingStatus": {
-    "douban": "unverified",
-    "imdb": "unverified",
-    "rt": "unverified",
-    "mc": "unverified",
-    "lb": "unverified"
-   },
-   "links": {
-    "imdb": "tt29256271"
-   }
-  }
- ],
- "shows": []
+  "programme": "iffr-2027",
+  "year": "2027",
+  "films": [
+    {
+      "id": "iffr27-in-the-name-of-galeela",
+      "cn": "以加利拉之名",
+      "o": "علشان خاطر جليلة",
+      "en": "In the Name of Galeela",
+      "y": 2027,
+      "c": "埃及",
+      "min": 110,
+      "reg": "me",
+      "dir": "穆罕默德·埃尔·扎亚特",
+      "dirO": "Mohamed El Zayat",
+      "dirLife": "埃及",
+      "writers": [
+        "奥马尔·哈立德"
+      ],
+      "cast": [
+        "塔哈·德苏基",
+        "吉汉·埃尔·沙马舍尔吉",
+        "索桑·巴德尔"
+      ],
+      "genre": [
+        "剧情",
+        "喜剧"
+      ],
+      "language": "阿拉伯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "父亲卷走了全家原本用来前往麦加朝圣的积蓄后，年轻的奥纳决定策划一场大胆的善意骗局：他动员整个社区齐心协力，让年迈失明、深受邻里敬重的祖母加利拉相信自己依然正踏上朝圣之旅。\n\n随着「出发倒计时」开启，住在旧工厂里的左邻右舍纷纷登场——奥纳的伴侣费里亚尔、失意的消防员巴赫纳西叔叔、顽皮少年胡德胡德各显神通。尽管每个人的生活背后都暗藏纠葛，奥纳内心也渴望走出村庄去往更远的世界，但对祖母深沉的爱让他不惜一切代价守护这场温柔的幻梦。",
+      "bio": "穆罕默德·埃尔·扎亚特（Mohamed El Zayat），埃及青年电影导演。《以加利拉之名》是其长片首作，以充满巧思的镜头角度与手工搭景闻名，入选 2027 年第 56 届鹿特丹国际电影节「未来之光」单元并举行世界首映。\n\n扎亚特曾在伯克利音乐学院研习爵士演奏、在纽约电影学院学习导演，长期从事广告创意与导演工作，并于2023年获D&AD广告导演类黄铅笔奖。音乐训练及广告领域经验为理解其跨媒介创作背景提供线索。",
+      "editorial": "一场由全村人共同编织的善意骗局，用轻盈的群像喜剧触碰信仰、年迈与社区羁绊，颇具《再见列宁》式的温情构思，是 2027 年鹿特丹「未来之光」单元首批公布的亮眼新声。\n\n关注骗局如何由个体决定转变为集体表演：观众可以从置景、邻里行动及信息不对称观察喜剧与伦理之间的张力，而不必将失明本身视作内容风险。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+        "埃及导演穆罕默德·埃尔·扎亚特的长片首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "家庭经济困境",
+        "欺骗与照护"
+      ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：家庭经济困境、欺骗与照护伦理；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-in-the-name-of-galeela.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片由埃及制片公司 26one1 与 NineProjects 联合制作、知名阿拉伯电影发行机构 Film Clinic 负责全球销售。主创团队包括编剧奥马尔·哈立德（Omar Khaled）、摄影塔里克·赫夫尼（Tarek Hefny）、剪辑艾哈迈德·哈菲兹（Ahmed Hafez）、美术埃斯拉姆·哈桑（Eslam Hassan）及配乐萨里·哈尼（Sary Hany）。\n\n作为第 56 届鹿特丹国际电影节 2026 年 10 月 29 日率先公布的首批 10 部世界首映影片之一，策展团队称赞导演在旧工厂群居社区的置景与调度上极具想象力，在欢快诙谐的群像互动中流露出苦乐参半的深情。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "lb": "in-the-name-of-galeela"
+      }
+    },
+    {
+      "id": "iffr27-kids-go-free",
+      "cn": "儿童免票",
+      "o": "Kids Go Free",
+      "en": "Kids Go Free",
+      "y": 2027,
+      "c": "美国 / 中国台湾 / 日本",
+      "min": 95,
+      "reg": "us",
+      "dir": "本·希克斯",
+      "dirO": "Ben Hicks",
+      "dirLife": "美国",
+      "writers": [
+        "本·希克斯"
+      ],
+      "cast": [
+        "卡门·纳维斯",
+        "本·希克斯",
+        "莉兹·卡德纳斯",
+        "郑宇林"
+      ],
+      "genre": [
+        "剧情"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "独自置身静谧森林中的三十多岁女子迪伊，翻看着笔记本电脑里的旧照片，回溯她与男友格雷厄姆跨越漫长岁月的动人往事。怀揣着对未知世界的好奇，两人结伴远赴日本与台湾，在教当地人英语、结识新朋友与面对不确定的未来之间，经历着既有分量又琐碎的日常瞬间。\n\n回到美国后，他们不被传统期待接纳的生活方式屡遭家人质疑。随着当下视角一点点浮现，记忆终在林间迎来一次直面伤痛与救赎的情感决堤——在十五年的真实光阴里，发型更迭、容颜渐长，一段被真实活过的关系在银幕上缓缓显影。",
+      "bio": "本·希克斯（Ben Hicks），生于美国的独立编剧、导演与演员。《儿童免票》取材自其亲身经历的悲痛往事，历时十五年横跨美国、台湾与日本三国拍摄完成，是其长片首作，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "跨越十五年与三个国家的时间跨度本身，就赋予了这部独立首作罕见的生命重量。导演用漫长的真实光阴去沉淀一段关系的起伏，值得期待它如何在大银幕上显影。\n\n观看重点可放在十五年的自然时间如何成为叙事材料：地点与生活条件的变化不只提供异国景观，也改变亲密关系的现实选择。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+        "历时 15 年、横跨三个国家拍摄完成的独立长片首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "家庭与关系冲突",
+        "伤痛回忆"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：关系变迁、经济压力、家庭冲突与伤痛回忆；具体敏感画面与感官风险待审片。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-kids-go-free.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "本片由 Ten to the Six Pictures 出品并负责全球销售，莉兹·卡德纳斯（Liz Cardenas）制片兼参演，库巴·泽拉泽克（Kuba Zelazek）掌镜，本·希克斯、考特尼·韦尔与克里斯·麦基联合剪辑，亚伦·布德罗（Aaron Boudreaux）配乐。\n\n影片最大的创作奇观在于横跨 15 年、跨越美台日三地的真实时间拍摄，导演本人与女主角卡门·纳维斯（Carmen Navis）在银幕上随真实岁月自然老去，以万花筒般的非线性结构折射出自由漂泊、经济焦虑、承诺与释怀。\n\n哥伦比亚芝加哥学院2021年的项目报道显示，影片当时使用《Kids Go Free to Fun Fun Time》这一工作片名，并发起众筹补充制作资金；导演与摄影师均为该校校友。这使十五年的拍摄跨度不仅是故事卖点，也是独立制作的真实历程。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt3883738"
+      }
+    },
+    {
+      "id": "iffr27-the-muglur",
+      "cn": "怪灵契约",
+      "o": "El Muglur",
+      "en": "The Muglur",
+      "y": 2027,
+      "c": "墨西哥 / 阿根廷",
+      "min": 93,
+      "reg": "la",
+      "dir": "露西拉·拉斯·埃拉斯",
+      "dirO": "Lucila Las Heras",
+      "dirLife": "阿根廷",
+      "writers": [
+        "露西拉·拉斯·埃拉斯"
+      ],
+      "cast": [
+        "露西亚娜·格拉索",
+        "胡安·曼努埃尔·贝尔纳尔",
+        "埃尔南·门多萨",
+        "乌苏拉·普鲁内达"
+      ],
+      "genre": [
+        "奇幻",
+        "剧情"
+      ],
+      "language": "西班牙语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在酗酒父亲的高压阴影下，怀揣奇幻小说梦想的年轻女作家奥萝拉迟迟无法动笔。走投无路之际，她与盘踞在地下室里的奇异生物「怪灵」（Muglur）签下了一场浮士德式的契约。\n\n这个靠祭品召唤、所到之处留下墨渍的古怪生物仿佛从她自己的想象中爬出。在这部幽闭而带着早期吉尔莫·德尔·托罗气息的暗黑童话里，怪物并非只有超自然的存在——父权暴力、对创作成功的偏执渴望、家族尘封的秘密接踵而至。怪灵究竟是奥萝拉的仙女教母，还是十字路口的魔鬼？",
+      "bio": "露西拉·拉斯·埃拉斯（Lucila Las Heras），阿根廷导演与编剧。《怪灵契约》是其与墨西哥合拍的长片首作，巧妙游走于阴郁寓言、家庭伦理剧与童真恐怖之间，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "鹿特丹一向钟爱带着类型奇想与怪诞气质的作者首作。从浮士德交易到暗黑童话的设定，这部墨西哥新作有望成为 2027 年「未来之光」单元里最具想象力的一匹黑马。\n\n可从怪灵的物质性与女主角写作的困境两条线阅读：幻想所提供的创作自由，与交易所要求的代价相互牵制。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+        "融合暗黑童话与浮士德寓言的墨西哥长片首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "家庭控制与暴力议题",
+        "酗酒",
+        "恐怖奇幻元素"
+      ],
+      "moods": [
+        "烧脑",
+        "紧张刺激"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及家庭控制、酗酒、潜在家庭暴力以及暗黑奇幻和恐怖主题；具体暴力画面与感官风险待审片。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-muglur.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片为墨西哥与阿根廷合拍，由 Disruptiva Films、BDC 与 Leo Films 联合出品，保利娜·比利亚维森西奥（Paulina Villavicencio）制片，胡安·何塞·萨拉维亚（Juan José Saravia）掌镜，阿黛尔·阿查尔（Adelle Achar）担任美术设计，卡洛·艾隆（Carlo Ayhllón）配乐。\n\n全片以充满手工触感与反差轻盈感的视听语言塑造「怪灵」这一奇异生物，在 2027 鹿特丹首批片单中以鲜明的类型混搭脱颖而出。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt36839935"
+      }
+    },
+    {
+      "id": "iffr27-portrait-of-a-young-criminal",
+      "cn": "青年罪犯肖像",
+      "o": "Portrait of a Young Criminal",
+      "en": "Portrait of a Young Criminal",
+      "y": 2027,
+      "c": "尼泊尔 / 美国",
+      "min": 134,
+      "reg": "as",
+      "dir": "帕尔巴特·查帕盖",
+      "dirO": "Parbat Chapagai",
+      "dirLife": "尼泊尔",
+      "writers": [
+        "帕尔巴特·查帕盖"
+      ],
+      "cast": [
+        "安詹·塔帕",
+        "希拉·加达尔",
+        "佩玛·塔芒",
+        "希亚姆·拉伊",
+        "库马尔·约吉"
+      ],
+      "genre": [
+        "剧情",
+        "犯罪"
+      ],
+      "language": "尼泊尔语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "将陀思妥耶夫斯基名著《罪与罚》移植到尼泊尔东部小镇达马克。穷困潦倒的家庭教师大卫对年轻的性工作者索妮娅产生深切依恋，为了将她从周遭的精神污浊中拯救出来，他在社会不公、冷酷与腐败的包围下，一步步为谋杀富有的雇主构筑起扭曲的道德理由。\n\n全片以冷峻克制的黑白影像精雕细琢，并极具创造性地引入大卫亡父反复回响的声音——如同失控的超我，不断怂恿他凌驾于凡俗道德之上：「总有一天全世界都会记住你。」在布列松式的极简形式与狂热幻想的交织中，影片宛如一张 X 光片，透视出最终在 2025 年尼泊尔历史性 Z 世代抗议浪潮中爆发的青年困顿。",
+      "bio": "帕尔巴特·查帕盖（Parbat Chapagai），尼泊尔裔美国电影人，曾就读于纽约大学帝势艺术学院（NYU Tisch），痴迷于冷峻的极简形式主义美学。《青年罪犯肖像》是其身兼编、导、摄、剪、制片于一身的长片首作，入选第 56 届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "把《罪与罚》的道德深渊放进 134 分钟的极简风格化影像与尼泊尔现实土壤中，这份野心本身就足够引人注目。作为 2027 年鹿特丹首批片单中片长最长的一部首作，值得留出整段安静的观影时间。\n\n观看时可留意小说内部独白如何被转译为黑白构图和声音：影片的伦理问题并不在于观众是否认同人物，而在于如何理解他为行动寻找合理性的过程。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「未来之光」单元首批公布片单，世界首映。",
+        "尼泊尔长片首作，极简风格化改编陀思妥耶夫斯基《罪与罚》。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "谋杀与犯罪议题",
+        "性剥削与心理压迫议题"
+      ],
+      "moods": [
+        "烧脑",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：改编《罪与罚》，涉及谋杀念头、青少年性工作者处境、社会剥削与心理压迫；具体画面强度待首映后核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-portrait-of-a-young-criminal.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片为尼泊尔与美国合拍（Pc Arts 出品），导演帕尔巴特·查帕盖一人包揽编剧、导演、制片、摄影与剪辑，桑达亚·拉伊（Sandhaya Rai）负责美术设计，伊莱·阿克塞尔罗德与卢夫·塔杰普里亚负责声音设计。\n\n鹿特丹官方策展词高度评价影片将布列松式的克制构图与炽热的心理幻象融为一体，既让观众深陷主角大卫的内心煎熬，又对他的行径保持冷静的批判距离。官方页面特别标注本片包含潜在敏感题材提示。\n\n原著关系：陀思妥耶夫斯基1866年小说《罪与罚》提供了故事的基本伦理结构；影片改写为当代尼泊尔小镇语境，而非小说时代的俄国历史重现。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt31614071"
+      }
+    },
+    {
+      "id": "iffr27-ali-and-bens-spicy-meats",
+      "cn": "阿里与本的香辣肉铺",
+      "o": "Curi makan",
+      "en": "Ali and Ben's Spicy Meats",
+      "y": 2027,
+      "c": "马来西亚",
+      "min": 72,
+      "reg": "as",
+      "dir": "费萨尔·阿齐祖丁 / 伊斯坎德·阿齐祖丁",
+      "dirO": "Feisal Azizuddin / Iskander Azizuddin",
+      "dirLife": "马来西亚",
+      "writers": [
+        "费萨尔·阿齐祖丁"
+      ],
+      "cast": [
+        "阿米尔·纳菲斯",
+        "沙扎尼·齐克里",
+        "贝拉·伊玛尼",
+        "哈里斯·安德里亚"
+      ],
+      "genre": [
+        "喜剧",
+        "恐怖"
+      ],
+      "language": "马来语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "走投无路的难兄难弟阿里与本蜗居在铁皮屋里，网店腌菜生意濒临破产，债主又紧追不舍。绝境之中，他们误打误撞研制出一道以人肉入料的「爆浆牛肉干」秘方，一经推出便在网上彻底爆红。\n\n随着订单暴涨、产能不断扩大，他们所处的毒品泛滥村落犯罪率却诡异下降，由此引来了地方政客的怀疑与觊觎。为了守住刚刚起飞的「暗黑商业帝国」，这对活宝不得不走上一条愈发失控的荒诞之路。",
+      "bio": "费萨尔·阿齐祖丁（Feisal Azizuddin）与伊斯坎德·阿齐祖丁（Iskander Azizuddin）是来自马来西亚的兄弟档独立导演与制片人，擅长以癫狂的手工类型片质感讽刺消费主义与人性欲望。\n\n两人早已在独立类型片及短片领域合作，伊斯坎德参与制作马来西亚短片《Nails》（2017）和《We Need to Know》（2018）等项目，在《Nails》中亦担任联合导演。",
+      "editorial": "72 分钟短小精悍的马来荒诞恐怖喜剧，把创业焦虑与「暗黑料理」食人梗捏合在一起，是鹿特丹「港湾」单元里最适合深夜场的狂欢之选。\n\n从食物商品化与网店成功的荒诞联系入手，可把它作为一部以恐怖喜剧处理商业逻辑与道德失控的类型电影，而非单纯追求重口刺激。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "马来西亚兄弟档导演打造的 72 分钟荒诞食人恐怖喜剧。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "食人与恐怖喜剧元素",
+        "犯罪与毒品背景"
+      ],
+      "moods": [
+        "黑色幽默",
+        "紧张刺激"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及食人、犯罪、可能的血腥惊悚场面及毒品背景；具体呈现方式和强度尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-ali-and-bens-spicy-meats.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片由 Feisk Productions 制作、Abnormal Studios 负责全球销售。费萨尔·阿齐祖丁同时担任编剧、剪辑与联合摄影（与黄锦添 Wong Kam Thim 合作），布兰登·沈（Brandon Shen）配乐。\n\n鹿特丹策展人评价该片以充满手工趣味的荒诞笑料与重口桥段开场，继而深入「人吃人」世界的道德暗面，辛辣讽刺沉迷于金钱、名声与权力的虚无消费社会——「一道只适合胃口够硬观众的猛料」。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt50289088"
+      }
+    },
+    {
+      "id": "iffr27-karl-marx-luanda",
+      "cn": "卡尔·马克思，罗安达",
+      "o": "Karl Marx, Luanda",
+      "en": "Karl Marx, Luanda",
+      "y": 2027,
+      "c": "安哥拉 / 葡萄牙",
+      "min": 75,
+      "reg": "me",
+      "dir": "基卢安吉·基亚·亨达",
+      "dirO": "Kiluanji Kia Henda",
+      "dirLife": "安哥拉",
+      "writers": [
+        "基卢安吉·基亚·亨达",
+        "翁贾基（早期制作资料）"
+      ],
+      "cast": [
+        "卡洛斯·贝萨",
+        "科雷亚·阿当",
+        "奥兰多·塞尔吉奥",
+        "劳尔·德罗萨里奥",
+        "蒂娅·费娅",
+        "维尔吉利奥·安东尼奥",
+        "约兰达·维埃加斯"
+      ],
+      "genre": [
+        "科幻",
+        "爱情",
+        "西部"
+      ],
+      "language": "葡萄牙语 / 俄语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "安哥拉视觉艺术家基卢安吉·基亚·亨达构想了一段荒诞而犀利的「未来史」：如果安哥拉重新宣布回归共产主义国家，会发生什么？刹那间，新意识形态的符号席卷全城——标语高呼马列主义与非洲乌班图（Ubuntu）传统的革命联姻，巨型铜像拔地而起，《非洲共产主义宣言》向大众宣读。\n\n影片以精准的政治讽刺穿梭于多重类型之间：一场虚构的电台辩论中，天主教神父与老牌共产主义者针锋相对；而在穿越时空的爱情故事与「非洲科幻 × 意大利面西部片」的混搭外衣下，它剖析着殖民历史在非洲留下的深刻悖论，并轻轻点破一条朴素真理：在森林里，政治教条并不能让天降甘霖。",
+      "bio": "基卢安吉·基亚·亨达（Kiluanji Kia Henda），生于安哥拉罗安达的国际知名视觉艺术家与导演，以充满机锋的装置、摄影与影像作品著称。他曾携短片专题（2020）与委约演出《Resetting Birds' Memories》（2021）亮相鹿特丹。",
+      "editorial": "「非洲科幻 × 意大利面西部片 × 时空穿越爱情」——光看类型组合就充满鹿特丹独有的先锋气质。艺术家出身的导演曾在鹿特丹留下过令人难忘的委约演出，此次 75 分钟长片回归颇具看点。\n\n将广场、纪念碑、壁画与广播都看成作品中的公共记忆媒介，会比单纯追问影片赞同哪种意识形态更有助于理解其政治讽刺。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "安哥拉知名视觉艺术家基卢安吉·基亚·亨达重返鹿特丹的跨类型新作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "政治冲突与殖民历史议题"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及殖民历史、政治意识形态冲突及社会不平等；未核实具体暴力、画面或音量强度。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-karl-marx-luanda.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片为安哥拉与葡萄牙合拍，由 Uika Filmes 与 Wonder Maria Filmes 出品，卡米·拉拉（Kamy Lara）制片并剪辑，雷森·韦克龙（Resem Verkron）掌镜，米歇尔·菲格雷多（Zumbi Albino）配乐。\n\n作为鹿特丹长期合作艺术家的最新 75 分钟长片，本片将葡萄牙语与俄语、政治讽刺、科幻与西部片语法熔于一炉，入选第 56 届 IFFR「港湾」单元世界首映。\n\n2026年曾进入 IndieLisboa 行业项目资料及11月 Porto/Post/Doc 的工作样片展示，后者的项目页列出卡米·拉拉、布鲁诺·卡布拉尔、费尔南达·波拉科为制片，并面向国际销售代理和发行伙伴。早期行业手册列出安哥拉作家 Ondjaki 参与编剧及上述演员阵容；这些为制作阶段资料，最终字幕表待首映确认。行业资料分别列预计70分钟、80分钟，本条保留现有影展片长75分钟，待最终场刊确认。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt50289087"
+      }
+    },
+    {
+      "id": "iffr27-the-lapse",
+      "cn": "空文",
+      "o": "空文",
+      "en": "The Lapse",
+      "y": 2027,
+      "c": "中国台湾 / 英国",
+      "min": 71,
+      "reg": "cn",
+      "dir": "许雅舒",
+      "dirO": "Rita Hui Nga Shu",
+      "dirLife": "中国香港 / 台湾",
+      "writers": [
+        "许雅舒"
+      ],
+      "cast": [],
+      "genre": [
+        "纪录片",
+        "论文电影"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "香港导演与录像艺术家许雅舒移居英国后，偶然接触到一批可追溯至 1980 年代的解密政府档案——这些文件原本旨在规划并保障香港在回归前后与未来的命运，其中一份应急方案令她尤为震动。\n\n在《空文》中，许雅舒将这些冰冷的官僚文本与当代现实正面碰撞，并从局外人的距离回望自身作为香港人的记忆。她让一个语气严厉的 AI 克隆人声朗读扫描档案，将 AI 生成的拟态官方影像与日常生活的琐碎声画层层叠印，让纸面上的虚幻承诺与现实落差触手可及。",
+      "bio": "许雅舒（Rita Hui Nga Shu），独立电影人、作家与影像艺术家，长期致力于实验叙事与论文电影创作。其前作《十日谈》（Decameron）曾于 2021 年在鹿特丹国际电影节首映，《空文》是其重返鹿特丹的最新力作。",
+      "editorial": "2027 年鹿特丹首批公布片单中唯一的华语作品。继 2021 年《十日谈》之后，许雅舒以 71 分钟的论文电影再次回到鹿特丹，继续以敏锐的个人视听语言直面时代变迁。\n\n可从声音与文字的关系切入：当导演的私人生活被冷峻的档案朗读覆盖时，声音的来源、可信度与影像的日常性构成了作品的关键对照。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "许雅舒继 2021 年《十日谈》后再度携论文电影新作回归鹿特丹。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "政治事件与历史创伤议题"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及政治运动、历史创伤、流离与移居经验；包含档案和合成声音的描述，但闪烁、音量及具体画面待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP（4K制作）",
+      "poster": "posters/iffr27-the-lapse.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片由 Sycamore Street Film Production Company Limited 制作与发行，许雅舒与任砚聪（Peter Yam）共同制片，并由许雅舒亲自担任编剧、导演、摄影与剪辑，在中国台湾与英国两地完成制作。\n\n本片是 2027 年第 56 届鹿特丹国际电影节首批公布片单中唯一的华语背景导演作品，以解密档案、AI 语音克隆与日常私密影像的碰撞构成一部极具当下性的论文电影。\n\n导演项目网站注明2026年制作、4K彩色、英语、71分钟，英国文化协会影片目录则将同一作品记为2027年并确认在鹿特丹世界首映。本站暂沿用2027影展登记年份；制作完成年份与首映年并非同一概念。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-tehran-obscure-atelier",
+      "cn": "德黑兰：欲望的幽暗画室",
+      "o": "Tehran the Obscure Atelier of Desire",
+      "en": "Tehran the Obscure Atelier of Desire",
+      "y": 2027,
+      "c": "伊朗",
+      "min": 85,
+      "reg": "me",
+      "dir": "阿里·巴赫蒂亚里",
+      "dirO": "Ali Bakhtiari",
+      "dirLife": "伊朗",
+      "writers": [
+        "阿里·巴赫蒂亚里"
+      ],
+      "cast": [
+        "纽莎·塔瓦科利安",
+        "沙赫拉·侯赛尼",
+        "阿什坎·萨内伊",
+        "比塔·法亚齐",
+        "阿里·阿克巴尔·萨德吉"
+      ],
+      "genre": [
+        "纪录片",
+        "艺术"
+      ],
+      "language": "波斯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "「他们说要离开德黑兰，却把双手深埋进它的泥土。」窗玻璃上贴着防爆防碎的棕色胶带，窗外是挥之不去的战争阴云，而画室之内，艺术家们仍在刮擦、涂抹、雕塑、听着音乐，回到未完成的画布与被搁置的实验之中。\n\n伊朗电影人阿里·巴赫蒂亚里在其长片首作中穿行于首都德黑兰一座座私密工作室，既凝视当下创作者在静默、烟雾与突发灵感中的孤独仪式，也寻访已故艺术家的旧居遗痕。一间间孤立的画室最终拼贴出整座德黑兰的马赛克——在动荡与未卜的未来面前，艺术创作不再是奢侈品，而是维系生命的必需。",
+      "bio": "阿里·巴赫蒂亚里（Ali Bakhtiari），伊朗策展人、研究者与电影人，长期深耕伊朗现当代艺术档案与视觉文化。《德黑兰：欲望的幽暗画室》是其纪录长片首作，入选第 56 届鹿特丹国际电影节「港湾」单元。",
+      "editorial": "透过策展人与档案研究者的目光走进德黑兰的私密画室，把创作过程拍成一场静谧的精神仪式，为外界提供了观察当代伊朗艺术生态的珍贵切面。\n\n作为艺术工作室肖像而非全景式新闻纪录，观看时可关注手部动作、物质材料、环境声音如何把私人创作空间与外部不确定性连接起来。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "伊朗策展人阿里·巴赫蒂亚里的纪录长片首作，近距离凝视德黑兰艺术创作现场。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "战争威胁背景"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及战争威胁、不安与创作在动荡中的持续；未核实直接暴力或其他感官风险。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-tehran-obscure-atelier.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片由德黑兰著名当代艺术机构 Pejman Foundation 出品，阿里·巴赫蒂亚里与哈米德雷扎·佩日曼（Hamidreza Pejman）联合制片，阿里·加齐（Ali Ghazi）摄影，普亚·帕尔萨马加姆（Pouya Parsamagham）剪辑。\n\n出镜者涵盖摄影师纽莎·塔瓦科利安（Newsha Tavakolian）、动画与绘画大师阿里·阿克巴尔·萨德吉（Ali Akbar Sadeghi）、雕塑家比塔·法亚齐（Bita Fayyazi）与法尔希德·梅斯加利（Farshid Mesghali）等伊朗当代艺术界代表人物。\n\n策展与档案视角令影片可作为了解当代艺术生态的入口：既从创作现场观察个体劳动，也记录城市环境变化对艺术实践的影响。制作资料目前未能核实每一位艺术家的银幕署名次序。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-waiting-room",
+      "cn": "候诊室",
+      "o": "Les témoins",
+      "en": "Waiting Room",
+      "y": 2027,
+      "c": "法国",
+      "min": 76,
+      "reg": "eu",
+      "dir": "奥默·沙米尔",
+      "dirO": "Omer Shamir",
+      "dirLife": "法国",
+      "writers": [
+        "奥默·沙米尔"
+      ],
+      "cast": [
+        "穆罕默德·扎努恩（纪录片被摄者）",
+        "沙伊玛及家人（纪录片被摄者）"
+      ],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "阿拉伯语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "逃离汗尤尼斯后，屡获殊荣的巴勒斯坦摄影记者穆罕默德·扎努恩靠筹集来的捐款，勉强只够带妻子沙伊玛与四个孩子迁往埃及开罗暂避战火。生于耶路撒冷、常驻巴黎的导演奥默·沙米尔走进扎努恩一家在开罗的寓所，历时一年贴身记录他们悬置在流亡与未知之间的生活。\n\n全片几乎完全发生在开罗新家的四壁之内：父母盘算着生计、签证与育儿难题，孩子们在嬉闹中依然思念故土、带着创伤记忆。与仍留在巴勒斯坦的父母手足天各一方，穆罕默德也在镜头前留下关于「在恐惧与沉默的世界里，电影究竟能做什么」的沉重叩问。",
+      "bio": "奥默·沙米尔（Omer Shamir），生于耶路撒冷、常驻巴黎的纪录片导演与社会活动者。《候诊室》以克制而深情的室内观察入选第 56 届鹿特丹国际电影节「港湾」单元世界首映。",
+      "editorial": "当镜头的主角本身就是一名摄影记者，影像便多了一重关于「凝视与被凝视」的张力。76 分钟的克制陪伴，将宏大的地缘迁徙落回一个家庭在等待中的细微呼吸。\n\n从摄影记者成为纪录片被摄者的视角转换理解本片：家庭的选择与日常时间构成叙事，而不是把被摄者仅仅化为冲突的例证。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "近距离记录巴勒斯坦摄影记者及其家庭在流亡与庇护等待中的日常肖像。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "流亡与战争创伤背景",
+        "家庭分离"
+      ],
+      "moods": [
+        "沉重",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及战争创伤、流亡、家庭分离和生活不确定性；是否含直接战争影像及其强度尚待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-waiting-room.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片由法国知名独立制片公司 UNITÉ 出品，布鲁诺·纳翁（Bruno Nahon）与托马·莫尔万（Thomas Morvan）制片，戴安娜·赫加齐（Diana Hegazy）掌镜，夏洛特·蒙克·本斯滕（Charlotte Munch Bengsten）剪辑，圣地亚哥·多兰（Santiago Dolan）配乐。\n\n法语原片名《Les témoins》意为「见证者」，与英文片名《Waiting Room》形成双重隐喻，将宏大冲突浓缩为一个家庭在异乡客厅里漫长一年的呼吸与等待。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-yiannis",
+      "cn": "扬尼斯",
+      "o": "Yiannis",
+      "en": "Yiannis",
+      "y": 2027,
+      "c": "塞浦路斯 / 希腊",
+      "min": 100,
+      "reg": "eu",
+      "dir": "基罗斯·帕帕瓦西利乌",
+      "dirO": "Kyros Papavassiliou",
+      "dirLife": "塞浦路斯",
+      "writers": [
+        "扬尼斯·盖塔尼迪斯",
+        "基罗斯·帕帕瓦西利乌"
+      ],
+      "cast": [
+        "玛丽亚·斯库拉",
+        "伊拉克利斯·哈里托斯",
+        "克里斯托弗·格雷科"
+      ],
+      "genre": [
+        "剧情"
+      ],
+      "language": "塞浦路斯希腊语 / 希腊语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "17 岁少年阿里斯正准备安葬痴迷鸟类的父亲安德烈亚斯，父亲的遗体却离奇从太平间失踪。当局束手无策之下，阿里斯拖着母亲莉娜踏上一场寻人之旅，追索父亲过往留下的唯一线索——一位被称为「鸟类心理学家」的神秘人物扬尼斯。\n\n据说扬尼斯住在绿线（Green Line）另一侧的北塞浦路斯。母子二人与半秃的鹦鹉「罗莎」一同穿越分裂岛屿的边界，原本一桩遗体失踪谜案，渐渐化作一场梦幻而近乎形而上的哀悼公路之旅，轻触着塞浦路斯数十年来无数家庭苦寻失踪亲人的时代伤痕。",
+      "bio": "基罗斯·帕帕瓦西利乌（Kyros Papavassiliou），塞浦路斯导演与编剧，擅长以冷峻梦境般的笔法书写分裂岛屿的记忆与身份。其前作《溺水者的印象》曾入围 2015 年鹿特丹国际电影节金虎奖主竞赛。",
+      "editorial": "「父亲遗体失踪」与「寻找鸟类心理学家」的荒诞公路设定，轻巧地勾勒出塞浦路斯这座分裂岛屿的地理与心理边界。曾入围金虎奖竞赛的导演重返鹿特丹，令人期待其标志性的超现实冷幽默。\n\n可把这场寻找看成两种边界的并置：在岛屿上真实存在的地理分界，与家庭内部难以说出口的哀悼经验。",
+      "highlights": [
+        "第 56 届鹿特丹国际电影节「港湾」单元首批公布片单，世界首映。",
+        "前金虎奖竞赛导演基罗斯·帕帕瓦西利乌重返鹿特丹的荒诞超现实新作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "亲人离世议题",
+        "遗体失踪"
+      ],
+      "moods": [
+        "黑色幽默",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-06",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及亲人离世、遗体失踪、哀悼及历史性分离；具体遗体呈现方式与感官强度尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-06"
+      },
+      "aspectRatio": {
+        "status": "verified",
+        "ratios": [
+          "1.85:1"
+        ],
+        "checked": "2026-12-06",
+        "note": "制片方DCP项目资料，最终影展拷贝待确认。",
+        "noteEn": "Producer's DCP specification; final festival print to be confirmed."
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-yiannis.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片为塞浦路斯与希腊合拍，由 dryTree Films 与 Graal Films 联合出品，扬尼斯·盖塔尼迪斯（Yiannis Gaitanidis）与导演共同编剧，塞奥多罗斯·米霍普洛斯（Theodoros Michopoulos）摄影，斯马罗·帕帕万杰卢与扬尼斯·哈尔基亚达基斯剪辑，尼科斯·韦利奥蒂斯与迪米特里斯·卡里奥菲利斯配乐。\n\n影片借「绿线」边界与沉默婚姻的裂痕双线交织，成为 2027 年鹿特丹「港湾」单元最受瞩目的重返作者新作之一。\n\n制片方 dryTree Films 项目页确认1.85:1画幅和DCP格式，标示早期版本104分钟；IMDb登记片长100分钟，暂保留现有影展片长。导演上一部长片《Embryo Larva Butterfly》（2023）与其对时间、失去和身份的长期关注亦值得对照。",
+      "ratingsChecked": "2026-12-06",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt29256271"
+      }
+    },
+    {
+      "id": "iffr27-candy-kings",
+      "cn": "糖果之王",
+      "o": "Candy Kings",
+      "en": "Candy Kings",
+      "y": 2027,
+      "c": "丹麦",
+      "min": 105,
+      "reg": "eu",
+      "dir": "乌拉·萨利姆",
+      "dirO": "Ulaa Salim",
+      "dirLife": "丹麦",
+      "writers": [
+        "乌拉·萨利姆"
+      ],
+      "cast": [
+        "贝西尔·泽奇里",
+        "索菲·托普",
+        "马文·卡博内·曼诺夫",
+        "伊马德·阿布尔-富尔"
+      ],
+      "genre": [
+        "剧情",
+        "犯罪"
+      ],
+      "language": "丹麦语 / 阿尔巴尼亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "第56届鹿特丹国际电影节开幕片。小混混亚历克斯游走于社会边缘，企图打入利润丰厚的走私糖果黑市，同时还要独自照料年幼的儿子亚当。每日奔波于廉价软糖的地下交易与父职责任之间，亚历克斯与儿子逐渐建立起深厚的情感羁绊。\n\n在冷峻写实的犯罪类型外壳下，影片以温暖而富有人文关怀的笔触，勾勒出一位父亲为孩子奋力挣扎、并鼓起勇气学会长大与担当的动人旅程。",
+      "bio": "乌拉·萨利姆（Ulaa Salim），丹麦导演与编剧，2017年毕业于丹麦国家电影学院导演系。他的创作深植于个人经历，擅长在类型片框架中探讨人际关系、身份认同与归属感。\n\n《糖果之王》是他连续第三部在鹿特丹国际电影节举行世界首映的长片——此前其长片首作、政治惊悚片《丹麦之子》（2019）入围金虎奖主竞赛，第二部长片、科幻爱情片《永恒》（2024）入围大银幕竞赛。",
+      "editorial": "犯罪类型与父子温情的轻盈融合，以「走私糖果」的荒诞切口映照丹麦底层工人阶层的日常细节与尊严。\n\n可留意贝西尔·泽奇里在街头精明与笨拙父爱之间的情绪转换，以及导演如何在类型张力中保持幽默与温柔。",
+      "highlights": [
+        "第56届鹿特丹国际电影节开幕片，2027年1月28日世界首映。",
+        "丹麦导演乌拉·萨利姆继《丹麦之子》《永恒》后第三度在鹿特丹世界首映。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 开幕片（世界首映）"
+      ],
+      "warnings": [
+        "犯罪与黑市交易",
+        "底层生活困境"
+      ],
+      "moods": [
+        "催泪",
+        "黑色幽默",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及地下走私交易与底层生活困境；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2027-01-28",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-candy-kings.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由丹麦制片公司 Hyæne Film 制作、Daniel Mühlendorph 制片，Stroud Rohde Pearce 担任摄影，REinvent Yellow 负责国际销售，丹麦院线定档 2027 年 3 月 18 日。\n\n鹿特丹电影节总监瓦尼亚·卡卢杰尔契奇（Vanja Kaludjercic）评价本片「让一桩犯罪故事化作对父爱的温柔凝视」，并将开闭幕片献给从首作起便与鹿特丹一路同行的作者导演。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-rita-and-wil",
+      "cn": "丽塔与威尔",
+      "o": "Rita and Wil",
+      "en": "Rita and Wil",
+      "y": 2027,
+      "c": "法国",
+      "min": null,
+      "reg": "eu",
+      "dir": "阿娜伊斯·沃尔佩",
+      "dirO": "Anaïs Volpé",
+      "dirLife": "法国",
+      "writers": [
+        "阿娜伊斯·沃尔佩"
+      ],
+      "cast": [
+        "卡米尔·露",
+        "达利·本萨拉赫",
+        "卡米尔·拉瑟福德",
+        "伊莲娜·雅各布"
+      ],
+      "genre": [
+        "剧情",
+        "爱情"
+      ],
+      "language": "法语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "第56届鹿特丹国际电影节闭幕片。丽塔与威尔在一间餐厅里共同协助一名孕妇分娩，命运就此交汇，两人迅速坠入爱河。丽塔投身女性权益事业，威尔则在社区中心陪伴孩子们欢笑，他们满怀憧憬地期盼拥有属于自己的孩子。\n\n然而命运屡屡考验这对恋人，接连遭遇流产的心碎让他们陷入沉默与失落。在悲伤与禁忌的重压之下，他们的爱情能否依然成为一场欢欣而倔强的反抗？",
+      "bio": "阿娜伊斯·沃尔佩（Anaïs Volpé），法国自学成才的导演、编剧与演员。她于2017年携跨媒介首作《海斯》（HEIS）亮相鹿特丹「未来之光」单元崭露头角，2021年第二部长片《海浪之间》（Entre les vagues）入选戛纳电影节导演双周单元。《丽塔与威尔》是她的第三部长片。",
+      "editorial": "以充满诗意与生命力的法式爱情片语汇，直面大银幕上极少被正面书写的反复流产与生育失落。\n\n关注影片如何在热恋的轻盈欢欣与哀悼的沉重之间建立节奏，以及卡米尔·露、达利·本萨拉赫与伊莲娜·雅各布的细腻群戏。",
+      "highlights": [
+        "第56届鹿特丹国际电影节闭幕片，2027年2月7日世界首映。",
+        "法国导演阿娜伊斯·沃尔佩第三部长片，伊莲娜·雅各布加盟出演。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 闭幕片（世界首映）"
+      ],
+      "warnings": [
+        "流产与生育失落",
+        "情感悲痛"
+      ],
+      "moods": [
+        "浪漫",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：核心情节涉及反复流产与失去孩子的悲痛，对相关议题敏感的观众请留意；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2027-02-07",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-rita-and-wil.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由以女性为主导的创作团队打造，包括摄影师伊内斯·塔巴兰（Ines Tabarin）、制片人卡罗琳·纳塔夫（Caroline Nataf）与剪辑师佐伊·萨西耶（Zoé Sassier），Lucky Number 代理全球销售。\n\n导演表示：「流产意味着在沉默与禁忌的高墙背后，哀悼一个从未有机会存在的生命。我深感有必要为这段经历创造影像，赋予它声音。」",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-confession",
+      "cn": "告解",
+      "o": "Bekjennelsen",
+      "en": "Confession",
+      "y": 2027,
+      "c": "挪威",
+      "min": 109,
+      "reg": "eu",
+      "dir": "卡米拉·菲根肖",
+      "dirO": "Camilla Figenschou",
+      "dirLife": "挪威",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "挪威语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "景观建筑师丽芙与好友乌娜、哈丽雅特结伴前往挪威罗弗敦群岛度假。旅途中，丽芙向两位挚友吐露了一段尘封的私密过往——数年前她曾深陷一段施虐受虐关系，并在屈辱与痛楚中体味过强烈的快感。\n\n她并没有刻意渲染情绪，而是以近乎平静的清晰娓娓道来；朋友们也以好奇而不加评判的姿态倾听。在孩童嬉戏、众人聚餐与草地野花、窗外微光与垂悬绳索的日常切片之间，影片悄然探入人类欲望与心灵的幽微之处。",
+      "bio": "卡米拉·菲根肖（Camilla Figenschou），挪威导演与视觉艺术家。她擅长在诗意写实的日常观察中打破叙事与实验的边界，《告解》入选第56届鹿特丹国际电影节金虎奖主竞赛单元并举行世界首映。",
+      "editorial": "以克制而诗意的方式讲述一段关于激情、臣服与自我坦诚的对话，将私密告解安放于北欧夏日的寻常烟火之中。\n\n留意导演如何借助窗外虚焦、野花与悬绳等极简意象，在毫不猎奇的前提下让情感张力自然渗出。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "以诗意写实手法探索亲密关系、欲望与女性友谊的挪威新作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "成人亲密与施虐受虐关系讨论"
+      ],
+      "moods": [
+        "慢节奏",
+        "浪漫"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：对话涉及过往施虐受虐亲密关系与身体疼痛体验；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-confession.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节金虎奖主竞赛12部世界首映片单。电影节总监瓦尼亚·卡卢杰尔契奇将本片誉为「拒绝被类型归类、开启存在新可能」的代表作品，策展团队称其为「对人心深处的细腻探寻」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-i-dont-want-to-go-home",
+      "cn": "我不想回家",
+      "o": "I Don't Want to Go Home",
+      "en": "I Don't Want to Go Home",
+      "y": 2027,
+      "c": "希腊",
+      "min": 81,
+      "reg": "eu",
+      "dir": "科斯蒂斯·萨马拉斯",
+      "dirO": "Kostis Samaras",
+      "dirLife": "希腊",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "希腊语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "雅典烈日之下，异象频生：有人头戴防毒面具、身披垃圾拼凑的铠甲在街头游荡；有人四处救助死去的鸽子；一名环卫工人的双手突然僵硬如石。这些素不相识的边缘人彼此碰撞，结成一支荒诞而流动的「幸存者联盟」。\n\n与此同时，军用战机在头顶低空盘旋，空气中弥漫着末日将至的惶恐。影片如同一场充满魔幻与恐怖微光的城市密谋游戏，折射出当代世界无家可归的焦虑与荒诞日常。",
+      "bio": "科斯蒂斯·萨马拉斯（Kostis Samaras），希腊导演。他以雅典混杂而未经雕琢的城市肌理为灵感，通过超现实主义与政治寓言回应欧洲当下的危机，《我不想回家》入围第56届鹿特丹国际电影节金虎奖主竞赛。",
+      "editorial": "把战云密布的当代焦虑化作雅典街头的荒诞群像，既有魔幻现实的怪诞幽默，又暗藏凛冽的政治讽刺。\n\n适合喜爱希腊「怪浪潮」美学与城市超现实寓言的观众。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "以超现实与荒诞笔触描绘当代雅典的「城市幸存者联盟」。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "战争与末日焦虑",
+        "超现实惊悚氛围"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：包含战争阴影、末日恐慌与轻度超现实惊悚氛围；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-i-dont-want-to-go-home.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节金虎奖主竞赛单元。鹿特丹电影节总监瓦尼亚·卡卢杰尔契奇称其为「对希腊社会的一次超现实凝视」，在纪录感十足的雅典街头氛围中将反乌托邦的日常焦虑推向荒诞诗意。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-the-invisible-wall",
+      "cn": "无形之墙",
+      "o": "Den osynliga muren",
+      "en": "The Invisible Wall",
+      "y": 2027,
+      "c": "瑞典 / 英国",
+      "min": 83,
+      "reg": "eu",
+      "dir": "拉斯穆斯·林德格伦",
+      "dirO": "Rasmus Lindgren",
+      "dirLife": "瑞典",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "瑞典语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "弗朗茨·科登沉溺于电视屏幕多年，早已失去与真实世界的一切联结——对他而言，视听奇观构成的媒介社会比脚下的土地与眼前的墙壁更加真实。已故的女儿曾试图将他从「消费植物人」的麻木状态中唤醒。\n\n如今，弗朗茨必须独自面对自己在周遭筑起的幻象之墙，踏上一场追寻真实生命与自然本源的梦境之旅。",
+      "bio": "拉斯穆斯·林德格伦（Rasmus Lindgren），瑞典电影导演。受情境主义国际（Situationist）思想启发，他以极具视觉壮丽感的超现实影像回应媒介成瘾与奇观社会，《无形之墙》入围第56届鹿特丹国际电影节金虎奖主竞赛。",
+      "editorial": "借情境主义「景观社会」的哲学脉络，将屏幕成瘾拍成一部梦境般华美的北欧超现实寓言。\n\n看点在于高度风格化的视觉构图，以及自然景致如何成为冲破媒介茧房的精神出口。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "融合情境主义批判与北欧超现实美学的媒介成瘾寓言。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "亲人离世与精神孤立"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及失去女儿的伤痛与长期媒介孤立状态；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-invisible-wall.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "瑞典与英国联合制作，入选第56届鹿特丹国际电影节金虎奖主竞赛单元。鹿特丹总监瓦尼亚·卡卢杰尔契奇盛赞其为「视觉令人屏息的媒介成瘾寓言」，策展笔记形容它以优雅瑰丽的梦境美学对抗当代媒介的平庸单一形态。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-jaguar",
+      "cn": "美洲豹",
+      "o": "Jaguar",
+      "en": "Jaguar",
+      "y": 2027,
+      "c": "菲律宾 / 美国",
+      "min": 99,
+      "reg": "as",
+      "dir": "迪恩·科林·马西亚尔",
+      "dirO": "Dean Colin Marcial",
+      "dirLife": "菲律宾 / 美国",
+      "writers": [],
+      "cast": [
+        "伊利亚·坎拉斯",
+        "席德·卢塞罗"
+      ],
+      "genre": [
+        "剧情",
+        "犯罪",
+        "惊悚"
+      ],
+      "language": "菲律宾语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "夜色笼罩的马尼拉。在公寓大楼担任保安的年轻人鲍伊（伊利亚·坎拉斯 饰）薪水微薄、生活拮据。当丑闻缠身的权贵富二代阿尼入住顶层豪宅，并邀他担任贴身杂务助手时，鲍伊抓住了这根改变命运的稻草。\n\n然而当阿尼的女友离奇身亡，鲍伊被迫在刚刚换来的阶层跃升与内心道德底线之间做出残酷抉择。",
+      "bio": "迪恩·科林·马西亚尔（Dean Colin Marcial），菲律宾裔美国电影人。他曾担任2025年鹿特丹展映影片《差事》（An Errand）的创意制片人，《美洲豹》是其长片导演首作，直面马尼拉保安群体的日常与阶级权力结构。",
+      "editorial": "向利诺·布罗卡1979年同名经典致敬的马尼拉夜色新黑色电影，犀利揭示半个世纪后依旧顽固的阶级鸿沟与日常腐败。\n\n保安群体充满街头真实感的语言、情谊与伊利亚·坎拉斯的表演极具代入感。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "致敬利诺·布罗卡1979年同名经典，伊利亚·坎拉斯与席德·卢塞罗主演。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "可疑命案与犯罪",
+        "阶级压迫与权钱腐败"
+      ],
+      "moods": [
+        "紧张刺激",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：情节涉及可疑命案、犯罪掩盖与阶级压迫；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-jaguar.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片呼应菲律宾电影大师利诺·布罗卡（Lino Brocka）1979年同名经典《美洲豹》，延续布罗卡与伊斯梅尔·贝尔纳尔的新现实主义批判传统，同时注入凌厉的新黑色电影质感。由菲律宾实力派演员伊利亚·坎拉斯与席德·卢塞罗担纲主演。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-the-last-days-of-rm",
+      "cn": "R.M.的最后日子",
+      "o": "The Last Days of R.M.",
+      "en": "The Last Days of R.M.",
+      "y": 2027,
+      "c": "法国 / 阿尔及利亚",
+      "min": 135,
+      "reg": "eu",
+      "dir": "阿明·西迪-布迈丁",
+      "dirO": "Amin Sidi-Boumédiène",
+      "dirLife": "法国 / 阿尔及利亚",
+      "writers": [],
+      "cast": [
+        "利耶斯·萨莱姆"
+      ],
+      "genre": [
+        "剧情",
+        "惊悚",
+        "悬疑"
+      ],
+      "language": "法语 / 阿拉伯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "1990年代的阿尔及尔，阿尔及利亚作家 R.M.（利耶斯·萨莱姆 饰）接连收到死亡威胁。为保护妻子与年幼的儿子，他被迫背井离乡，流亡至法国某座大城市的偏远郊区。\n\n然而即便身处异国，被追猎的持续焦虑仍如影随形，R.M. 在偏执与愧疚的夹缝中越陷越深，一步步坠入自身想象编织的迷宫。",
+      "bio": "阿明·西迪-布迈丁（Amin Sidi-Boumédiène），法籍阿尔及利亚导演与编剧。其长片首作《阿布·莱拉》（Abou Leila，2019）入围戛纳影评人周并备受瞩目。《R.M.的最后日子》是他的第二部长片，与首作构成凝视1990年代阿尔及利亚历史创伤的双联画。",
+      "editorial": "继《阿布·莱拉》之后，阿明·西迪-布迈丁再次直面1990年代阿尔及利亚的暴力记忆与流亡创伤，将外部政治威慑转化为令人窒息的内心迷宫。\n\n利耶斯·萨莱姆的表演与梦境、记忆、现实交织的环形叙事是最大看点。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "《阿布·莱拉》导演新作，灵感源自阿尔及利亚作家拉希德·米穆尼生平。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "政治迫害与死亡威胁",
+        "流亡创伤与偏执心理"
+      ],
+      "moods": [
+        "烧脑",
+        "沉重",
+        "紧张刺激"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及1990年代阿尔及利亚暴力背景、死亡威胁及流亡后的心理偏执；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-last-days-of-rm.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "灵感源自阿尔及利亚著名作家拉希德·米穆尼（Rachid Mimouni）的真实流亡经历，由演员兼导演利耶斯·萨莱姆领衔主演。影片融合政治惊悚、文学黑色电影与奇幻心理元素，以环形结构与碎片化剪辑呈现流亡者的精神图景。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-manantial",
+      "cn": "源泉",
+      "o": "Manantial",
+      "en": "Manantial",
+      "y": 2027,
+      "c": "西班牙",
+      "min": 95,
+      "reg": "eu",
+      "dir": "曼努埃尔·穆尼奥斯·里瓦斯",
+      "dirO": "Manuel Muñoz Rivas",
+      "dirLife": "西班牙",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "西班牙语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "年迈的马诺洛与妻子卡门结伴驱车深入西班牙乡野，踏上寻找瓜达尔基维尔河源头的旅程。高龄让这段看似寻常的郊野出行既充满未知与风险，又洋溢着久违的悸动。\n\n随着距离河源越来越近，相濡以沫一生的两人也迎来了对体能、默契与未来岁月的温柔考验。导演以近乎自传式的凝视，将父母彼此照料的点滴化作一首献给家庭与永恒之爱的电影情诗。",
+      "bio": "曼努埃尔·穆尼奥斯·里瓦斯（Manuel Muñoz Rivas），西班牙导演、编剧与剪辑师。他曾凭短片《阿克戎河》（Aqueronte）入选2023年鹿特丹金虎短片竞赛，此前亦执导纪录长片《海之光》（El mar nos mira de lejos）。《源泉》是其剧情长片首作。",
+      "editorial": "一曲献给相守一生的父母与岁月流逝的银幕情诗，没有戏剧化的煽情，却在极细微的照料与眼神交会里直击人心。\n\n适合偏好沉静节奏、自然风光与细腻家庭观察的观众。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "西班牙导演曼努埃尔·穆尼奥斯·里瓦斯自传式剧情长片首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "衰老与晚年健康议题"
+      ],
+      "moods": [
+        "慢节奏",
+        "催泪",
+        "浪漫"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及高龄夫妻出行风险与晚年衰老议题；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-manantial.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节金虎奖主竞赛单元。导演以自己父母为原型，用克制沉静的当代凝视捕捉日常细微处的光亮，让时间、手势与眼神成为情感流动的载体。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-phosphor",
+      "cn": "磷火",
+      "o": "Fosfor",
+      "en": "Phosphor",
+      "y": 2027,
+      "c": "荷兰",
+      "min": 75,
+      "reg": "eu",
+      "dir": "伊夫克·范·贝尔克拉尔",
+      "dirO": "Yfke van Berckelaer",
+      "dirLife": "荷兰",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "恐怖",
+        "悬疑"
+      ],
+      "language": "荷兰语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "布蕾亚在无边无际的漆黑空间中醒来，似乎孤身一人，口袋里只有一盒装着九根火柴的火柴盒。只要火柴微光未灭，她便看似安全；一旦九根火柴燃尽，黑暗中便只剩下飞速逼近的脚步声。\n\n紧接着一切重头开始：她带着一盒全新的九根火柴再度苏醒，唯有身上的伤痕与记忆留存。每一次循环，布蕾亚都必须拼命摸索周围的环境、潜伏的怪物以及逃离噩梦的唯一生机。",
+      "bio": "伊夫克·范·贝尔克拉尔（Yfke van Berckelaer），荷兰女性导演与编剧，此前凭借多部类型短片崭露头角。《磷火》是她的长片首作，以极简幽闭设定入选第56届鹿特丹国际电影节金虎奖主竞赛。",
+      "editorial": "九根火柴、一片漆黑与死亡循环——用极简到极致的高概念设定制造出令人屏息的幽闭恐怖体验。\n\n对声音设计、微光构图和「肉鸽（roguelike）」循环叙事感兴趣的恐怖片影迷不可错过。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "荷兰导演伊夫克·范·贝尔克拉尔长片首作，融合游戏循环机制的极简恐怖寓言。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "幽闭黑暗恐惧",
+        "惊悚怪物与身体伤痕"
+      ],
+      "moods": [
+        "紧张刺激",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：全片以黑暗幽闭环境、循环求生与恐怖惊悚氛围为主，可能含强明暗对比与惊吓音效；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-phosphor.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "荷兰本土入围2027年鹿特丹金虎奖主竞赛的代表作。影片巧妙借用电子游戏的循环机制与关卡逻辑，同时唤起人类童年对黑暗的本能恐惧，以75分钟极致紧凑的篇幅完成一场极简恐怖寓言。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-raccoon",
+      "cn": "浣熊",
+      "o": "Raccoon",
+      "en": "Raccoon",
+      "y": 2027,
+      "c": "美国",
+      "min": 98,
+      "reg": "us",
+      "dir": "迈克尔·巴斯塔",
+      "dirO": "Michael Basta",
+      "dirLife": "美国",
+      "writers": [],
+      "cast": [
+        "蒂姆·海德克"
+      ],
+      "genre": [
+        "喜剧",
+        "剧情"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "内向的中年男人伯纳德（蒂姆·海德克 饰）是一家发行量仅六千份的牙科杂志广告推销员。出差参加行业大会期间，他每天循规蹈矩地给妻子打电话，却一次次听闻家里的金鱼接连死去。\n\n眼见同事们纷纷寻欢作乐，伯纳德也暗自渴望一点能点燃平庸生活的出轨艳遇。然而他的每一次笨拙尝试都屡屡碰壁，反而在加油站员工、旅馆前台与便利店员的牵引下，坠入一场如梦似幻、处处透着诡异的小镇荒诞奇遇。",
+      "bio": "迈克尔·巴斯塔（Michael Basta），美国独立电影导演，独立创作团体 Omnes Films 联合创始人之一。《浣熊》是他的长片导演首作，延续了该团体荒诞而温暖的美国独立喜剧脉络。",
+      "editorial": "Omnes Films 独立创作团体的又一怪趣力作，蒂姆·海德克把中年平庸男子的尴尬与渴望演得既辛酸又好笑。\n\n在错拍的冷幽默、迷幻夜景摄影与合成器配乐之间，一场失败的出轨竟意外演变为奇妙的自我探寻。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "Omnes Films 联合创始人迈克尔·巴斯塔长片首作，蒂姆·海德克主演。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "婚外情念头与中年危机",
+        "荒诞古怪情境"
+      ],
+      "moods": [
+        "黑色幽默",
+        "轻松"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及中年出轨尝试与荒诞黑色幽默情境；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-raccoon.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由美国独立喜剧怪才蒂姆·海德克领衔主演，Omnes Films 核心成员卡森·隆德（Carson Lund，曾执导《Eephus》）掌镜夜景摄影，搭配令人不安的合成器配乐，获鹿特丹总监盛赞为「喧闹而怪诞的类型颠覆喜剧」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-truntum",
+      "cn": "特伦图姆：终启之门",
+      "o": "Truntum: pintu yang terbuka",
+      "en": "Truntum: The Door That Finally Opened",
+      "y": 2027,
+      "c": "印度尼西亚",
+      "min": 85,
+      "reg": "as",
+      "dir": "安妮莎·赫尔塔米",
+      "dirO": "Annisa Hertami",
+      "dirLife": "印度尼西亚",
+      "writers": [],
+      "cast": [
+        "奎因·多萝西娅"
+      ],
+      "genre": [
+        "剧情",
+        "历史"
+      ],
+      "language": "爪哇语 / 印度尼西亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "18世纪的爪哇，王国正深陷抗击荷兰东印度公司（VOC）与王位继承内战的动荡之中。遭国王遗弃的王后被迫退回儿时故居，在孤立无援与生计窘迫的境地里，她必须寻找新的谋生之道——由此孕育出流传后世的经典蜡染纹样「特伦图姆（Truntum）」。\n\n镜头始终克制地停留在庭院高墙之内，以极简凝练的构图映照墙外汹涌的政治经济巨变，凝视一位被抛弃的女性如何拒绝屈服、亲手重掌命运。",
+      "bio": "安妮莎·赫尔塔米（Annisa Hertami），印度尼西亚演员与导演，曾出演加林·努格罗霍执导的2025年鹿特丹展映影片《爪哇爱经》（Gowok: Javanese Kamasutra）。《特伦图姆：终启之门》是她的长片导演首作。",
+      "editorial": "将18世纪爪哇殖民动荡浓缩于一座深宅庭院之中，把传统蜡染「特伦图姆」的诞生拍成一则沉静而坚韧的女性觉醒寓言。\n\n极简美学与突然起舞的仆人等轻盈调度相映成趣，极具东南亚作者电影的独特韵致。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "印尼演员安妮莎·赫尔塔米长片导演首作，重塑爪哇蜡染文化与女性历史。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "历史战争背景",
+        "女性孤立与经济困境"
+      ],
+      "moods": [
+        "慢节奏",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：背景涉及殖民抗争与王位内战，以及主角遭遗弃后的孤立与困顿；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-truntum.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "影片融合古典艺术电影构图与印尼大师加林·努格罗霍（Garin Nugroho）一脉的表演美学，由奎因·多萝西娅（Quin Dorothea）饰演王后，获鹿特丹总监评价为「以女性主义视角重塑历史遗产电影的惊艳首作」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-voiceless",
+      "cn": "失声者",
+      "o": "Voiceless",
+      "en": "Voiceless",
+      "y": 2027,
+      "c": "日本",
+      "min": 90,
+      "reg": "as",
+      "dir": "松尾匠",
+      "dirO": "Matsuo Takumi",
+      "dirLife": "日本",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "犯罪"
+      ],
+      "language": "日语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "从小立志成为警察的久保刚从警校毕业，被分配到一间派出所，师从以「严厉指导」闻名的巡查部长清本。某天，清本的步步紧逼将久保推向极限，一声枪响骤然打破平静。\n\n当清本试图掩盖真相，师徒间的权力天平悄然逆转，久保被迫面临残酷抉择：是顺从前辈的游戏规则同流合污，还是挺身吹哨揭露黑幕？",
+      "bio": "松尾匠（Matsuo Takumi），日本青年电影导演。《失声者》是其长片首作，以冷峻精准的写实风格直指日本警界职场霸凌与体制权力滥用，入围第56届鹿特丹国际电影节金虎奖主竞赛。",
+      "editorial": "毫无花哨炫技的日式冷峻写实，将派出所这一封闭微型体制中的职场霸凌、权力异化与道德抉择拍得步步紧逼。\n\n喜欢《孤狼之血》之外更克制的日本体制批判剧的观众会倍感震撼。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "日本导演松尾匠长片首作，直面警界权力滥用与吹哨抉择。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "警界暴力与枪击事件",
+        "职场霸凌与权力滥用"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及警界严苛管教、职场霸凌、枪击意外及掩盖真相的道德冲突；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-voiceless.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节金虎奖主竞赛单元。日本警界箴言呼吁「怜悯无声者、勇于直面邪恶」，本片却冷静揭开崇高口号与体制内常态化职场欺凌之间的尖锐讽刺，获策展团队盛赞为「稳健而充满力量的惊艳首作」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-the-water-with-a-thousand-arms",
+      "cn": "千臂之水",
+      "o": "The Water with a Thousand Arms",
+      "en": "The Water with a Thousand Arms",
+      "y": 2027,
+      "c": "法国 / 比利时",
+      "min": 92,
+      "reg": "eu",
+      "dir": "艾莉丝·弗洛伦蒂 / 马塞尔·图尔科夫斯基",
+      "dirO": "Elise Florenty / Marcel Türkowsky",
+      "dirLife": "法国 / 德国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "法语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在法国东南部的迪朗斯河谷，一位年轻的景观建筑师踏上穿越重力灌溉渠迷宫的旅程，循着昔日将干旱土地化作沃土的引水脉络前行。沿途，她与农夫、工程师、水渠管理员、博物学家、社会学家和当地居民展开长谈。\n\n在纪录观察与诗意冥想之间，影片以胶片捕捉古老水渠在现代化基建与生态危机下悄然消逝前的最后姿态，追问水究竟只是待优化的资源，还是承载记忆与共同命运的公共之物。",
+      "bio": "艾莉丝·弗洛伦蒂与马塞尔·图尔科夫斯基（Élise Florenty & Marcel Türkowsky），活跃于欧洲的法德艺术家与电影人双人组。两人长期在纪录片、实验影像与视觉艺术之间跨界创作，《千臂之水》是他们的第二部长片。",
+      "editorial": "将水利工程史、土地记忆与当代生态危机编织成一部温润而深邃的胶片散文电影。\n\n适合喜爱散文电影、胶片质感与人文地理田野观察的影迷。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "法德艺术家双人组第二部长片，以胶片凝视水渠与生态记忆。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "生态危机与水资源冲突"
+      ],
+      "moods": [
+        "慢节奏",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：探讨气候与水资源危机带来的生态与社会张力，整体为沉静纪录与散文风格；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-water-with-a-thousand-arms.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "法国与比利时合拍，采用胶片拍摄印象派段落并与深度访谈交织，入选第56届鹿特丹国际电影节金虎奖主竞赛单元。鹿特丹总监称其「超越类型归类，为生态危机提供了诗意的电影散文」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-who-stole-my-cross",
+      "cn": "谁偷了我的十字架？",
+      "o": "Who Stole My Cross?",
+      "en": "Who Stole My Cross?",
+      "y": 2027,
+      "c": "韩国 / 德国 / 沙特阿拉伯",
+      "min": 97,
+      "reg": "as",
+      "dir": "朴世荣",
+      "dirO": "Park Syeyoung",
+      "dirLife": "韩国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "韩语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "孤儿阿罗起初只是为了寻找食物与温暖走进教堂。渐渐地，她嫉妒起身旁每一个仿佛都能与神对话的人——似乎只有她听不见上帝的声音。渴望建立联结的她把这当成使命，当一切祈祷都无果后，她开始偷窃十字架，只为引起上帝的注意。\n\n像一名误闯宗教迷宫的现代爱丽丝，阿罗很快意识到，这些热情迎客的宗教团体或许并非归宿：她渴望联结，却拒绝被驯服。",
+      "bio": "朴世荣（Park Syeyoung），韩国新锐导演与摄影师。其长片首作《第五胸椎》（The Fifth Thoracic Vertebra，2022）以粗粝奇诡的影像风格在国际影展大放异彩。《谁偷了我的十字架？》是他的第三部长片。",
+      "editorial": "韩国独立影坛最具野性的新生代作者朴世荣再度出击，用粗粝而灵动的影像语言切入韩国社会高度敏感的宗教与邪教议题。\n\n既不居高临下批判信仰，也毫不回避孤独者被组织吞噬的危险，荒诞与悲悯并存。",
+      "highlights": [
+        "第56届鹿特丹国际电影节金虎奖主竞赛入围，世界首映。",
+        "《第五胸椎》导演朴世荣第三部长片，聚焦韩国边缘青年与宗教组织。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 金虎奖主竞赛（世界首映）"
+      ],
+      "warnings": [
+        "宗教操控与邪教议题",
+        "孤儿边缘处境"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及组织化宗教操控、邪教风险与边缘青年的孤独处境；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-who-stole-my-cross.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "韩国、德国与沙特阿拉伯联合制作，入选第56届鹿特丹国际电影节金虎奖主竞赛单元。导演以极具侵入感的近景特写、真实电影式的抽离长镜头与粗粝颗粒质感，不加评判地直视当代韩国边缘人群与宗教生态。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-all-is-hidden",
+      "cn": "一切皆隐",
+      "o": "All Is Hidden",
+      "en": "All Is Hidden",
+      "y": 2027,
+      "c": "荷兰 / 冰岛 / 波兰 / 比利时",
+      "min": 110,
+      "reg": "eu",
+      "dir": "里基·赖内克",
+      "dirO": "Ricky Rijneke",
+      "dirLife": "荷兰",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "惊悚"
+      ],
+      "language": "荷兰语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在冰封的无人边境地带，14岁少女尤里与父亲洛伦佐、叔叔伊万相依为命。父亲是一名边境守卫，日常工作是搜查藏匿在卡车与集装箱中的难民。一次狩猎意外打破了家庭微妙的平衡，潜藏已久的情绪暗流开始浮出水面。\n\n随着父女之间的沉默愈发沉重，尤里决定独自踏上自己的道路；而当14岁的女儿突然失踪，边境守卫的精神世界也随之彻底崩塌。",
+      "bio": "里基·赖内克（Ricky Rijneke），荷兰导演、编剧、剪辑师与视觉艺术家，2005年获乌得勒支艺术大学硕士学位。其长片首作《沉默者》（Silent Ones，2013）曾入围鹿特丹金虎奖主竞赛，暌违多年后携新作重返鹿特丹大银幕竞赛。",
+      "editorial": "极寒边境的冷峻摄影与杰尔加乔夫极具压迫感的配乐交织，在缓慢燃烧的悬疑节奏中把难民议题与父女创伤紧紧缝合。\n\n既延续了《沉默者》的诗意冷冽，也展现出导演更为成熟的叙事掌控力。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "《沉默者》荷兰导演里基·赖内克重返鹿特丹，《回归》作曲家操刀配乐。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "狩猎意外与未成年人失踪",
+        "难民与边境创伤"
+      ],
+      "moods": [
+        "沉重",
+        "紧张刺激",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及狩猎事故、少女失踪及边境搜查难民的沉重现实；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-all-is-hidden.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "荷兰、冰岛、波兰与比利时四国合拍，配乐由曾与安德烈·萨金塞夫合作《回归》的作曲家安德烈·杰尔加乔夫（Andrey Dergachev）操刀。影片借私密的家庭戏剧，映射当代欧洲的边境政治与道德责任。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-all-that-exists",
+      "cn": "存在的一切",
+      "o": "All That Exists",
+      "en": "All That Exists",
+      "y": 2027,
+      "c": "日本",
+      "min": 159,
+      "reg": "as",
+      "dir": "濑濑敬久",
+      "dirO": "Zeze Takahisa",
+      "dirLife": "日本",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "悬疑",
+        "犯罪"
+      ],
+      "language": "日语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "三十年前，记者门田次郎追踪过一桩轰动一时的双童绑架悬案：两名被绑男孩中，敦之很快平安归家，凉却在整整三年后才回到祖父母身边。那失踪的三年，令门田在警界的挚友中妻即便退休后也始终耿耿于怀。\n\n重查旧案的脚步引领门田结识了一位神秘的写实主义画家，昔日的爆炸性新闻逐渐化作一场超越罪案本身的精神追问——动机与缘由或许比罪行更重要，画作的背景也与主体同样分量沉重。",
+      "bio": "濑濑敬久（Zeze Takahisa），日本资深导演与编剧，横跨独立艺术片与社会派商业巨制，代表作包括《天堂故事》《64》《那些得不到保护的人》以及曾入选2024年鹿特丹的《春去春又来》（One Last Bloom）。",
+      "editorial": "濑濑敬久以沉静而宽厚的大师手笔，将一桩跨越三十年的绑架悬案拍成关于艺术凝视与人性深度的社会派长卷。\n\n159分钟从容铺展细节与人物命运，适合喜爱《64》与日式社会派推理的影迷。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "日本名导濑濑敬久改编盐田武士推理小说，159分钟社会派悬疑巨制。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "儿童绑架旧案",
+        "罪案调查"
+      ],
+      "moods": [
+        "烧脑",
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：主线围绕三十年前的儿童绑架悬案展开；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-all-that-exists.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "改编自日本推理作家盐田武士（Shiota Takeshi）同名悬疑小说，由东映（Toei Company）参与制作，159分钟鸿篇巨制入选第56届鹿特丹国际电影节大银幕竞赛并举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-djambola",
+      "cn": "詹博拉",
+      "o": "Djambola",
+      "en": "Djambola",
+      "y": 2027,
+      "c": "南非 / 坦桑尼亚",
+      "min": 97,
+      "reg": "me",
+      "dir": "卡吉索·莱迪加",
+      "dirO": "Kagiso Lediga",
+      "dirLife": "南非",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "喜剧"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在绰号「野兽」的独裁者埃德森·尼伦贝统治二十年后，虚构国家詹博拉即将迎来史上首次民主大选。面对联合国与非盟制裁、低迷的国民自尊以及高悬头顶的国际刑事法院逮捕令，这位性压抑的独裁者决定祭出一项惊世豪赌来挽救政权——启动「詹博拉太空计划」。\n\n随着大选与火箭发射日步步逼近，一场举国瞩目的奇观逐渐失控，演变为充斥偏执、政治混乱与危险秘密的狂野闹剧。",
+      "bio": "卡吉索·莱迪加（Kagiso Lediga），南非导演、编剧与脱口秀喜剧人，代表作包括《抓住感觉》（Catching Feelings）及热门剧集《Queen Sono》。《詹博拉》是他的第三部长片。",
+      "editorial": "辛辣大胆的非洲政治讽刺喜剧，把独裁政权的荒谬执念与「登月奇观」拍得辛辣爆笑又发人深省。\n\n在颠覆刻板印象的同时直指现实政治机制的荒诞本质，娱乐性与批判力兼备。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "南非喜剧人卡吉索·莱迪加第三部长片，独裁者太空计划荒诞讽刺剧。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "政治讽刺与独裁压迫题材",
+        "成人幽默"
+      ],
+      "moods": [
+        "黑色幽默",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：以独裁政治与性压抑为讽刺对象，含成人幽默与政治荒诞情节；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-djambola.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "南非与坦桑尼亚合拍，灵感汲取自恩古吉·瓦·提安哥（Ngũgĩ wa Thiong’o）与沃莱·索因卡（Wole Soyinka）等非洲文学巨匠的讽刺传统，入选第56届鹿特丹国际电影节大银幕竞赛。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-if-on-a-summer-night",
+      "cn": "如果在夏夜……",
+      "o": "If on a summer night…",
+      "en": "If on a summer night…",
+      "y": 2027,
+      "c": "法国",
+      "min": 98,
+      "reg": "eu",
+      "dir": "西蒙·加约",
+      "dirO": "Simon Gaillot",
+      "dirLife": "法国",
+      "writers": [
+        "西蒙·加约",
+        "尤娜·阿隆佐",
+        "露易丝·谢维约特"
+      ],
+      "cast": [
+        "尤娜·阿隆佐",
+        "露易丝·谢维约特"
+      ],
+      "genre": [
+        "喜剧",
+        "冒险"
+      ],
+      "language": "法语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "一个阳光明媚的夏日清晨，曾是旧友的两位年轻女性比莉与莫妮卡在马赛街头不期而遇，话匣子一开便仿佛从未分别。一名凭空出现的神秘「英国人」瞬间点燃了她们的想象力。\n\n如同雅克·里维特《塞琳和朱莉出航记》的当代回响，两位机敏俏皮的女主角穿梭在明亮生动的马赛街巷之间，借由自由奔放的对话与天马行空的「侦探游戏」，共同重塑眼前的世界。",
+      "bio": "西蒙·加约（Simon Gaillot），法国青年导演与编剧，此前曾将多部戏剧作品搬上银幕。《如果在夏夜……》是他与主演共同创作的原创剧本长片，入围第56届鹿特丹国际电影节大银幕竞赛。",
+      "editorial": "致敬雅克·里维特《塞琳和朱莉出航记》的马赛夏日漫游喜剧，轻快、机智、充满语言的魔力与女性友谊的欢愉。\n\n在厚重的影展片单里宛如一阵清冽海风，极适合作为调剂心情的观影首选。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "露易丝·谢维约特主演并联合编剧，致敬法国新浪潮的马赛夏日喜剧。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [],
+      "moods": [
+        "轻松",
+        "浪漫",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：为轻快明亮的女性友谊与城市漫游喜剧，目前未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-if-on-a-summer-night.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由法国新锐女演员露易丝·谢维约特（《嫉妒》《正发生》）与尤娜·阿隆佐联袂主演并参与编剧。影片洋溢着法国新浪潮的轻盈灵气，入选2027年鹿特丹大银幕竞赛。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-im-angesicht",
+      "cn": "面对面",
+      "o": "Im Angesicht",
+      "en": "Im Angesicht",
+      "y": 2027,
+      "c": "瑞士",
+      "min": 81,
+      "reg": "eu",
+      "dir": "斯特凡·耶格",
+      "dirO": "Stefan Jäger",
+      "dirLife": "瑞士",
+      "writers": [
+        "斯特凡·耶格",
+        "露娜·韦德勒",
+        "马克斯·胡巴赫"
+      ],
+      "cast": [
+        "露娜·韦德勒",
+        "马克斯·胡巴赫"
+      ],
+      "genre": [
+        "剧情",
+        "历史"
+      ],
+      "language": "德语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "1940年10月18日清晨，汉斯·沃伦韦德因谋杀阿洛伊斯·冯·莫斯被处以斩首——这是瑞士民法体系下最后一次死刑执行，而瑞士其实早在1938年便已决定于1942年正式废除死刑。\n\n这起极具争议的案件背后，最耐人寻味的是一封由受害者遗孀玛格丽特写给当局、请求宽恕凶手的信。历史上两人从未谋面，但在本片中，他们展开了一场跨越生死的静谧对话，探讨人生、抉择、宽恕与恩典。",
+      "bio": "斯特凡·耶格（Stefan Jäger），瑞士导演、编剧与制片人，作品涵盖历史剧情与心理剖析，代表作包括《蒙特维里塔》（Monte Verità）等。",
+      "editorial": "将瑞士最后一次民法死刑的历史档案转化为一场如梦似幻的「双人思辨剧」，以极简形式探问死刑、正义与宽恕的极限。\n\n露娜·韦德勒与马克斯·胡巴赫的对手戏极具穿透力。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "改编自1940年瑞士最后一次民法死刑真实档案，露娜·韦德勒与马克斯·胡巴赫主演。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "谋杀与死刑历史案件",
+        "丧偶悲痛"
+      ],
+      "moods": [
+        "沉重",
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：取材自真实谋杀与斩首死刑历史案件，侧重心理对话与伦理思辨；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-im-angesicht.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由瑞士新生代实力派演员露娜·韦德勒（《蓝色的我》《沉默的朋友》）与马克斯·胡巴赫（《冒牌上尉》）主演，并与导演依据海量历史档案共同打磨剧本，以角色推演的方式构建这场虚实交织的真实罪案冥想。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-mr-libeskind-close-your-eyes",
+      "cn": "李布斯金先生，请闭上眼",
+      "o": "Mr. Libeskind, Close Your Eyes",
+      "en": "Mr. Libeskind, Close Your Eyes",
+      "y": 2027,
+      "c": "丹麦 / 瑞典 / 德国",
+      "min": 100,
+      "reg": "eu",
+      "dir": "迈克尔·马德森",
+      "dirO": "Michael Madsen",
+      "dirLife": "丹麦",
+      "writers": [],
+      "cast": [
+        "丹尼尔·李布斯金"
+      ],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "丹尼尔·李布斯金是当代最具辨识度的建筑大师之一，其标志性的锐利切角与折线赋予建筑一种动荡而短暂的气息，从柏林犹太博物馆到阿姆斯特丹国家大屠杀遇难者姓名纪念碑皆承载着沉重的历史记忆。\n\n丹麦纪录片作者迈克尔·马德森摒弃传统人物传记拍法，向年迈的大师抛出一连串别出心裁的建筑与艺术命题，借由思辨、争论与追忆，直抵建筑、历史与20至21世纪人类命运的哲学核心。",
+      "bio": "迈克尔·马德森（Michael Madsen），丹麦纪录片导演与概念艺术家，以兼具哲学深度与视觉奇观的散文纪录片闻名，代表作包括《走入永恒》（Into Eternity，2010）与《拜访》（The Visit，2015）。",
+      "editorial": "《走入永恒》导演迈克尔·马德森与建筑大师李布斯金的思想交锋，用「出题对话」取代流水账式传记。\n\n与本届聚光灯单元维姆·文德斯拍摄彼得·卒姆托的纪录片形成绝妙互文，建筑与哲学影迷必看。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "《走入永恒》导演迈克尔·马德森对话建筑大师丹尼尔·李布斯金。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "大屠杀历史记忆讨论"
+      ],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及大屠杀纪念建筑与20世纪历史记忆讨论，整体为思辨对话型纪录片；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-mr-libeskind-close-your-eyes.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "丹麦、瑞典与德国合拍，入选第56届鹿特丹国际电影节大银幕竞赛单元。鹿特丹策展团队称本片让观众享有「与一颗非凡头脑共处、聆听其清晰思辨的罕见特权」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-la-roja",
+      "cn": "红衣军团",
+      "o": "La Roja",
+      "en": "La Roja",
+      "y": 2027,
+      "c": "西班牙",
+      "min": 109,
+      "reg": "eu",
+      "dir": "马塞尔·巴雷纳",
+      "dirO": "Marcel Barrena",
+      "dirLife": "西班牙",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "喜剧",
+        "运动"
+      ],
+      "language": "西班牙语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "板球教练马里奥·哈里森来到巴塞罗那，立志组建并训练西班牙史上第一支国家板球队，冲击欧洲锦标赛前五名——顺便赢回前女友的芳心。然而抵达后他才发现，眼前的这支草台班子完全不具备参赛实力。\n\n在移民出租车司机阿伦的协助下，马里奥顶着种族偏见与社会刻板印象，带领一群来自多元文化背景的移民球员向不可能发起冲击。",
+      "bio": "马塞尔·巴雷纳（Marcel Barrena），西班牙加泰罗尼亚导演与编剧，擅长取材真实事件的温情社会剧情片与喜剧，代表作包括《100米》（100 Meters）、《地中海》（Mediterráneo）及获戈雅奖的《47路公交车》（El 47）。",
+      "editorial": "充满阳光与笑声的巴塞罗那真实体育喜剧，用「在足球王国打板球」的反差感温柔击碎歧视与偏见。\n\n大银幕竞赛中最具观众缘的励志合家欢之选，轻快又动人。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "戈雅奖得主马塞尔·巴雷纳新作，改编自西班牙首支国家板球队真实故事。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "种族偏见与社会排斥"
+      ],
+      "moods": [
+        "轻松",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：喜剧框架下涉及移民群体遭遇的种族偏见与隔离；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-la-roja.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "改编自西班牙移民群体组建国家板球队的真实故事，入选第56届鹿特丹国际电影节大银幕竞赛单元。影片以轻盈机智的体育喜剧外衣，礼赞巴塞罗那移民社群的韧性与跨文化团结。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-song-and-slaughter",
+      "cn": "歌与屠戮",
+      "o": "Song & Slaughter",
+      "en": "Song & Slaughter",
+      "y": 2027,
+      "c": "葡萄牙",
+      "min": 110,
+      "reg": "eu",
+      "dir": "卡洛斯·孔塞桑",
+      "dirO": "Carlos Conceição",
+      "dirLife": "葡萄牙",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "奇幻",
+        "歌舞"
+      ],
+      "language": "葡萄牙语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "战火纷飞中的爱恋、雕塑丰腴躯体的未来修女、神秘莫测的书店、吞噬住客的致命旅馆与闹鬼古堡——多个独立却彼此呼应的章节共同织就一部华丽奔放的歌剧式多段体电影。\n\n在音乐、浓烈色彩与肆意激情之中，歌剧、类型片与文学传统碰撞出既古典又当代的梦魇美学，召唤出关于恐惧与欲望的永恒银幕意象。",
+      "bio": "卡洛斯·孔塞桑（Carlos Conceição），葡萄牙导演、编剧与制片人，生于安哥拉，以华丽奇诡、融合类型片与哥特美学的作者风格著称，代表作包括《蛇》（Serpentarius）、《恶名昭彰的阿比萨尔》（Tommy Guns）等。",
+      "editorial": "视听极尽华丽张扬的葡萄牙歌剧奇幻多段体，在梦魇般的精致摄影与古典歌剧韵律中尽情挥洒爱欲与惊悚。\n\n适合迷恋巴洛克视觉风格、哥特奇幻与歌剧电影的观众。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "葡萄牙鬼才卡洛斯·孔塞桑新作，集结多位葡萄牙作曲家共谱歌剧多段体。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "惊悚与暗黑奇幻意象",
+        "情欲与暴力暗示"
+      ],
+      "moods": [
+        "浪漫",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：含歌剧化惊悚、致命旅馆与暗黑情欲意象；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-song-and-slaughter.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "全片每一章节均由不同葡萄牙作曲家度身配乐，虽为多段体结构却构成一部连贯完整的艺术长片。入选第56届鹿特丹国际电影节大银幕竞赛并举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-vampyr",
+      "cn": "吸血鬼",
+      "o": "Vampyr",
+      "en": "Vampyr",
+      "y": 2027,
+      "c": "挪威",
+      "min": 100,
+      "reg": "eu",
+      "dir": "阿里尔德·弗勒利希",
+      "dirO": "Arild Fröhlich",
+      "dirLife": "挪威",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "悬疑",
+        "恐怖",
+        "动画"
+      ],
+      "language": "挪威语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "1893年，挪威画家爱德华·蒙克创作了《爱与痛》，后世更常以他友人赋予的名字称呼这幅名作——《吸血鬼》。当一连串血腥命案在当代奥斯陆掀起恐慌，一位蒙克研究专家敏锐察觉，这些凶案与画家的艺术世界及隐秘生平竟存在惊人呼应。\n\n影片既是步步紧逼的侦探悬疑片，也是一场巴洛克式的视觉恐怖狂想，并穿插大胆动画段落潜入蒙克与宿命笼罩的挪威往昔。",
+      "bio": "阿里尔德·弗勒利希（Arild Fröhlich），挪威导演与编剧，横跨喜剧、悬疑与类型片，代表作包括《胖孩子》（Fatso）与《博士的放屁粉》系列。",
+      "editorial": "把爱德华·蒙克的艺术遗产、当代奥斯陆连环凶案与巴洛克动画狂想熔于一炉，脑洞大开又娱乐性十足。\n\n既有侦探解谜的快感，又不失挪威式暗黑幽默与艺术史彩蛋。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "融合真人侦探悬疑与巴洛克动画，围绕爱德华·蒙克名作《吸血鬼》展开。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "连环血腥命案",
+        "哥特恐怖意象"
+      ],
+      "moods": [
+        "紧张刺激",
+        "烧脑",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及当代奥斯陆连环血腥谋杀与巴洛克哥特恐怖画面；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-vampyr.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "改编自挪威著名漫画家斯特芬·克韦内兰（Steffen Kverneland）的哥特小说首作，入选第56届鹿特丹国际电影节大银幕竞赛。影片打破侦探片常规，以真人实拍与奇幻动画交织出兼具幽默感与脑洞的艺术史惊悚奇观。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-veha",
+      "cn": "维哈",
+      "o": "Veha",
+      "en": "Veha",
+      "y": 2027,
+      "c": "土耳其 / 沙特阿拉伯",
+      "min": 87,
+      "reg": "me",
+      "dir": "埃利夫·索森",
+      "dirO": "Elif Sözen",
+      "dirLife": "土耳其",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "土耳其语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在土耳其宁静的田园村落里，三位女性与一个小男孩同处一个屋檐下。母亲的儿时旧友妮莱前来暂住，屋外的原野与牲畜遵循着自然的节奏缓缓流转，小男孩阿里则游走于屋舍与旷野之间，静静聆听大人们欲言又止的对话。\n\n在看似琐碎的日常起居里，阿里与妮莱渐渐生出一段特殊的羁绊，而尘封的创伤也借由孩童的感官视角悄然浮现。",
+      "bio": "埃利夫·索森（Elif Sözen），土耳其女性导演。《维哈》是她的长片首作，以极其细腻的感官电影语言入选第56届鹿特丹国际电影节大银幕竞赛单元。",
+      "editorial": "如同一首轻柔而余韵绵长的土耳其乡野室内诗，从孩童的感官视角捕捉母职、女性友谊与未说出口的创伤。\n\n节奏沉静、细节精微，擅长以留白与环境声传递澎湃情感。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "土耳其导演埃利夫·索森长片首作，以独特感官视角描绘童年与女性情谊。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "过往创伤与家庭隐痛"
+      ],
+      "moods": [
+        "慢节奏",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：以克制隐晦的视角触及过往情感创伤与家庭隐痛；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-veha.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "土耳其与沙特阿拉伯合拍，入选第56届鹿特丹国际电影节大银幕竞赛单元。策展团队称赞导演精准掌握了「画外对话」的微妙艺术，以极具触感的镜头唤醒观众自身的童年记忆。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-what-god-thinks-about-animals",
+      "cn": "上帝如何看待动物",
+      "o": "What God Thinks about Animals",
+      "en": "What God Thinks about Animals",
+      "y": 2027,
+      "c": "罗马尼亚",
+      "min": 95,
+      "reg": "eu",
+      "dir": "克劳迪乌·米特库",
+      "dirO": "Claudiu Mitcu",
+      "dirLife": "罗马尼亚",
+      "writers": [],
+      "cast": [
+        "罗迪卡·内格雷亚"
+      ],
+      "genre": [
+        "剧情"
+      ],
+      "language": "罗马尼亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "退休幼儿园厨师桑达年逾七旬，在忍受了近五十年情感匮乏的婚姻后，出人意料地决定与忘恩负义、专横跋扈的丈夫图多尔离婚。她梦想卖掉两人共住的公寓，用分得的钱搬进养老院，与自己最好的朋友共度余生。\n\n然而社会孤立、法律障碍与繁琐官僚程序接踵而至，与此同时死亡的气息也在暗处悄然逼近：丈夫病重、爱猫生病、挚友日渐虚弱。桑达必须与丈夫、体制和时间赛跑，争夺迟来的晚年独立。",
+      "bio": "克劳迪乌·米特库（Claudiu Mitcu），罗马尼亚导演与制片人，此前以纪录片创作见长（《马戏团》《我们在布加勒斯特的夜晚》），擅长冷静犀利的罗马尼亚现实主义观察。",
+      "editorial": "毫不廉价煽情的罗马尼亚现实主义佳作，把「七十岁决定离婚」拍得既心酸荒诞又充满尊严与黑色幽默。\n\n罗迪卡·内格雷亚的表演极具分量，直面衰老、官僚体制与女性晚年自主权。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "罗马尼亚现实主义力作，罗迪卡·内格雷亚演绎七旬女性争取晚年独立的抗争。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "衰老、疾病与死亡议题",
+        "婚姻情感压抑"
+      ],
+      "moods": [
+        "沉重",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及晚年疾病、宠物生病、死亡阴影与压抑婚姻；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-what-god-thinks-about-animals.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "取景于布加勒斯特的城市街景与公共机构室内空间，由罗马尼亚资深女演员罗迪卡·内格雷亚贡献极具感染力的主演表现，入选第56届鹿特丹国际电影节大银幕竞赛。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-zemfo",
+      "cn": "泽姆福",
+      "o": "Zemfo",
+      "en": "Zemfo",
+      "y": 2027,
+      "c": "亚美尼亚 / 意大利 / 瑞士",
+      "min": 90,
+      "reg": "eu",
+      "dir": "瓦哈格·哈恰图良 / 阿伦·马拉基扬",
+      "dirO": "Vahagn Khachatryan / Aren Malakyan",
+      "dirLife": "亚美尼亚",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "亚美尼亚语 / 波斯语 / 库尔德语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "纳戈尔诺-卡拉巴赫冲突升级，亚美尼亚村民被迫仓促逃离家园，一头名叫泽姆福的小牛犊也随之失去归宿。刚出生便与母亲分离的他被卖给伊朗牛贩，踏上一场无法自主命运的未知迁徙。\n\n两位导演摒弃旁白解说，紧贴小牛的视线，从亚美尼亚一路穿越伊朗直至伊拉克库尔德斯坦。在这片被战火、变幻国界与影子经济撕裂的辽阔土地上，小牛的惶惑与悲伤映照着沿途每一个流离失所的普通人。",
+      "bio": "瓦哈格·哈恰图良与阿伦·马拉基扬（Vahagn Khachatryan & Aren Malakyan），亚美尼亚纪录片导演双人组。两人前作《5个梦想者与一匹马》（5 Dreamers and a Horse，2022）曾入选瑞士真实影展等国际影展，《泽姆福》获鹿特丹休伯特·巴尔斯基金支持。",
+      "editorial": "借一头新生小牛的眼睛穿越战火与国界，以克制而充满感官冲击的实时凝视，拍出《驴子巴特萨》或《奶牛》式的跨物种诗意寓言。\n\n无需一句说教旁白，便让冲突地带的脆弱与共情直抵人心。",
+      "highlights": [
+        "第56届鹿特丹国际电影节大银幕竞赛入围，世界首映。",
+        "获鹿特丹休伯特·巴尔斯基金支持，以小牛视角穿越高加索与中东冲突地带。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 大银幕竞赛（世界首映）"
+      ],
+      "warnings": [
+        "战争与流离失所背景",
+        "动物分离与运输处境"
+      ],
+      "moods": [
+        "催泪",
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：背景涉及纳卡冲突与民众逃离，全程跟拍幼畜与母牛分离及跨国转卖运输过程；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-zemfo.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "亚美尼亚、意大利与瑞士联合制作，获鹿特丹国际电影节休伯特·巴尔斯基金（Hubert Bals Fund）资助，入选第56届鹿特丹国际电影节大银幕竞赛并举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-about-colors",
+      "cn": "关于色彩",
+      "o": "About Colors",
+      "en": "About Colors",
+      "y": 2027,
+      "c": "伊朗 / 英国",
+      "min": 107,
+      "reg": "me",
+      "dir": "西亚瓦什·法哈蒂",
+      "dirO": "Siavash Farhadi",
+      "dirLife": "伊朗",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "波斯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "影片以一记极具冲击力的长镜头开篇：一名男子向伴侣讲述受虐男孩沦为连环杀手的故事；随后一桩疑点重重的致命车祸与一名目睹创伤事件的少女相继登场。看似毫无关联的三代伊朗人，在罪疚感的侵蚀下逐渐交织成一张密不可分的命运之网。\n\n身处宗教教义渗透日常的严格社会，每个角色都被迫在个人责任的棱镜下直面自己犯下的过错或目击的罪孽。",
+      "bio": "西亚瓦什·法哈蒂（Siavash Farhadi），伊朗电影导演。《关于色彩》是其长片首作，以克制沉稳的群像叙事入选第56届鹿特丹国际电影节「未来之光」单元并举行世界首映。",
+      "editorial": "以一镜到底的叙事张力拉开帷幕，在三代人的交错线索中冷静剖析罪疚感、宗教规训与个人责任。\n\n低饱和画面中偶尔刺入的红色与克制配乐，赋予这部伊朗首作罕见的沉稳质感。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "伊朗导演西亚瓦什·法哈蒂长片首作，剖析三代人交织的罪疚与责任。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "致命车祸与暴力创伤",
+        "儿童受虐故事提及"
+      ],
+      "moods": [
+        "沉重",
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及致命车祸、创伤目击及对话中提及受虐与连环杀手故事；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-about-colors.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "伊朗与英国联合制作，配以极简的管风琴与弦乐配乐，全片以低饱和色调为主、偶尔闪现醒目红光，获鹿特丹策展团队誉为「沉静而精湛的当代伊朗社会群像」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-book-of-high-wisdom",
+      "cn": "世界与自然的大智慧之书",
+      "o": "The Book of High Wisdom of the World and Nature",
+      "en": "The Book of High Wisdom of the World and Nature",
+      "y": 2027,
+      "c": "拉脱维亚",
+      "min": 109,
+      "reg": "eu",
+      "dir": "拉斯玛·贝尔图莱",
+      "dirO": "Lāsma Bērtule",
+      "dirLife": "拉脱维亚",
+      "writers": [],
+      "cast": [
+        "伊娃·普特尼尼亚"
+      ],
+      "genre": [
+        "剧情",
+        "历史",
+        "喜剧"
+      ],
+      "language": "拉脱维亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "18世纪的拉脱维亚库尔兰教区，波罗的海德意志启蒙牧师 G.F. 斯滕德尔试图向当地农民讲授地球如何自转、彩虹如何形成以及人体如何运转。农民们虽然乐于倾听，却依然笃信先辈流传的前基督教神话与民俗。\n\n影片以黑白16毫米胶片拍摄，将斯滕德尔1774年编纂的欧洲首部面向农民的科普百科全书，与民歌、文学文本交织，在画外与画内叙事的轻盈穿梭间，赋予科学理性与乡野神话同等着迷的凝视。",
+      "bio": "拉斯玛·贝尔图莱（Lāsma Bērtule），拉脱维亚实验电影人与导演。《世界与自然的大智慧之书》是她的长片首作，以16毫米黑白胶片探索波罗的海早期现代知识史。",
+      "editorial": "把18世纪启蒙科普百科拍成一部灵动诙谐的黑白16毫米胶片梦境，既有存在主义哲思，又洋溢着波罗的海民间奇趣。\n\n画外旁白与画内表演自由交错，是对文学改编与历史片形式的迷人拓宽。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "黑白16毫米胶片摄制，改编自1774年拉脱维亚经典启蒙百科全书。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [],
+      "moods": [
+        "慢节奏",
+        "烧脑",
+        "轻松"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：为18世纪历史科普与民俗题材的诗意轻喜剧，目前未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-book-of-high-wisdom.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "改编自 G.F. 斯滕德尔1774年出版的拉脱维亚经典启蒙著作，采用黑白16毫米胶片拍摄，起用大量非职业演员，并由画家伊娃·普特尼尼亚反串饰演牧师斯滕德尔。入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-earbug",
+      "cn": "耳虫",
+      "o": "Earbug",
+      "en": "Earbug",
+      "y": 2027,
+      "c": "韩国",
+      "min": 84,
+      "reg": "as",
+      "dir": "金孝美",
+      "dirO": "Kim Hyo-mi",
+      "dirLife": "韩国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "动画",
+        "剧情",
+        "科幻"
+      ],
+      "language": "韩语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "一名外星生物化作「耳虫」钻进人类耳中，倾听他们的潜意识并寻找最纯粹的爱——这是26岁的贞妍正在撰写的科幻小说设定。她与怀揣画家梦的儿时好友挤在半地下室里，一边在便利店打零工、上网参加写作课，一边苦苦打磨手稿。\n\n在现实生计的窘迫与创作焦虑的双重夹击下，贞妍渐渐明白：想要写完这部小说，她必须先重写自己的人生。",
+      "bio": "金孝美（Kim Hyo-mi），韩国独立动画导演。《耳虫》是她的动画长片首作，以凌厉又微微颤动的线条美学入选第56届鹿特丹国际电影节「未来之光」单元并举行国际首映。",
+      "editorial": "把韩国半地下室青年的创作窘境拍成一部脑洞大开的独立科幻动画，将「异化」具象为钻入耳中的外星耳虫。\n\n直面世代焦虑却毫不犬儒，献给每一个在现实缝隙里坚持写作与创作的人。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（国际首映）。",
+        "韩国独立动画长片首作，融合卡夫卡式科幻寓言与青年创作焦虑。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（国际首映）"
+      ],
+      "warnings": [
+        "青年生计压力与精神焦虑"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及青年创作者的生计窘迫与心理焦虑；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-earbug.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "在卡夫卡与梵高耳朵的文学艺术互文之间，影片以极富张力的独立动画画风，将半地下室青年创作者的迷茫、异化与艺术野心具象化为一场科幻与现实交融的心灵突围。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-jani-be-good",
+      "cn": "乖乖雅妮",
+      "o": "Jani Be Good",
+      "en": "Jani Be Good",
+      "y": 2027,
+      "c": "印度尼西亚",
+      "min": 95,
+      "reg": "as",
+      "dir": "阿里亚尼·达玛万",
+      "dirO": "Ariani Darmawan",
+      "dirLife": "印度尼西亚",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "家庭"
+      ],
+      "language": "印度尼西亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "姐姐朱莉娅离家出走后，13岁少女雅妮天马行空的小世界泛起涟漪。母亲与外婆沉默地埋头于家务和副业，用各自笨拙的方式等待着大女儿归来；雅妮则一边和母亲打冷战，一边偷偷用纸板搭建机器人迎接姐姐，还和闺蜜密谋着一场出游。\n\n在琐碎的家庭日常与代际摩擦中，雅妮步入青春期的方式并非失去纯真，而是学会在生活一团糟时依然向挚爱伸出温柔的手。",
+      "bio": "阿里亚尼·达玛万（Ariani Darmawan），印度尼西亚影像艺术家与导演，曾凭探讨印尼华裔姓名与身份认同的短片《苏吉哈蒂·哈利姆》（Sugiharti Halim，2008）亮相鹿特丹。《乖乖雅妮》是她的长片首作。",
+      "editorial": "纸板机器人、少女闺蜜与东方家庭的沉默牵挂——轻盈治愈又不失真挚情感分量的印尼成长片。\n\n在三代女性的日常羁绊里，温柔呈现青春期最初的体谅与包容。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（欧洲首映）。",
+        "印尼影像艺术家阿里亚尼·达玛万长片首作，温暖治愈的少女成长故事。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（欧洲首映）"
+      ],
+      "warnings": [
+        "家庭成员离家失踪",
+        "亲子代际冲突"
+      ],
+      "moods": [
+        "轻松",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及姐姐离家出走与母女冷战，整体基调温暖柔和；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-jani-be-good.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「未来之光」单元并举行欧洲首映。鹿特丹策展团队称其「在欲言又止的家庭摩擦中捕捉到动人温柔，是一部真正意义上的治愈系成长电影」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-je-suis-fleur",
+      "cn": "我是芙蓉",
+      "o": "Je suis fleur",
+      "en": "Je suis fleur",
+      "y": 2027,
+      "c": "法国 / 西班牙 / 比利时",
+      "min": 75,
+      "reg": "eu",
+      "dir": "奥利维娅·巴埃斯",
+      "dirO": "Olivia Baes",
+      "dirLife": "法国 / 美国",
+      "writers": [],
+      "cast": [
+        "伊曼·佩雷斯",
+        "塔莉亚·布列松"
+      ],
+      "genre": [
+        "惊悚",
+        "剧情"
+      ],
+      "language": "法语 / 西班牙语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "暴雨倾盆的法西边境黑夜。一名劳工走进霓虹浸染的酒吧；一位前性工作者独自层层涂抹口红，试图开启对话；另一处，关系因动荡、心碎与秘密而日渐侵蚀的姐妹芙蓉与奥菲莉亚各自倾诉却彼此错位。\n\n当陌生人与隐秘往事在暗夜中交汇，一场突如其来的暴力或许成为释放整夜紧绷张力的唯一出口。",
+      "bio": "奥利维娅·巴埃斯（Olivia Baes），法籍美国跨媒介艺术家与导演。《我是芙蓉》是她的长片首作，以鲜明的女性凝视重塑铅黄电影（Giallo）的迷幻惊悚美学。",
+      "editorial": "霓虹暴雨、铅黄电影般浓烈诡谲的色彩，以及令人心跳加速的电子声景，共同构筑一场充满感官诱惑的暗夜惊悚梦境。\n\n75分钟短小精悍，将姐妹情谊中的身份拉扯与欲望张力推向极致。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "法美跨媒介艺术家奥利维娅·巴埃斯长片首作，霓虹铅黄风超现实惊悚片。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "突发暴力事件",
+        "成人情欲与惊悚氛围"
+      ],
+      "moods": [
+        "紧张刺激",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及突发暴力、情欲主题及高饱和霓虹与强烈音效；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-je-suis-fleur.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "法国、西班牙与比利时合拍，由现实中的表姐妹伊曼·佩雷斯与塔莉亚·布列松联袂主演。影片以高饱和霓虹色彩与令人不安的电子噪音配乐，编织出75分钟如高烧梦境般的超现实惊悚体验。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-kaktarua",
+      "cn": "稻草人",
+      "o": "Kaktarua",
+      "en": "Kaktarua",
+      "y": 2027,
+      "c": "印度 / 中国台湾",
+      "min": 108,
+      "reg": "as",
+      "dir": "尤达吉特·巴苏 / 普里特维乔伊·甘古利",
+      "dirO": "Yudhajit Basu / Prithvijoy Ganguly",
+      "dirLife": "印度",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "惊悚",
+        "悬疑",
+        "剧情"
+      ],
+      "language": "孟加拉语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "拉达首次回到祖籍村庄帕基，本意是寻回母亲的婚戒并追查父亲失踪之谜，却一头撞进了一场暗流涌动的权力角力。她发现整个村庄正处于一个被称为「他们」的武装集团的全方位声音监控之下，而一支完全由孩童组成的地下反抗组织正在秘密筹划革命。\n\n影片以黑白影像与红外线摄影交错拍摄，在冷峻的反乌托邦惊悚氛围中融入民俗恐怖与时代错置的戏谑，隐喻印度独立后漫长的压迫与反抗史。",
+      "bio": "尤达吉特·巴苏与普里特维乔伊·甘古利（Yudhajit Basu & Prithvijoy Ganguly），印度青年导演组合。《稻草人》是两人的长片首作，曾获鹿特丹产业单元 IFFR Pro Darkroom 扶持。",
+      "editorial": "黑白与红外线摄影的视觉奇观、里维特式的政治密谋迷局，再加上全由儿童组成的地下反抗军——这部印台合拍首作气质极其凌厉独特。\n\n兼顾反乌托邦政治寓言与民俗恐怖张力，令人过目难忘。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "印度与中国台湾合拍，采用黑白与红外线摄影打造的反乌托邦政治惊悚片。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "极权监控与武装压迫",
+        "亲人失踪与民俗恐怖氛围"
+      ],
+      "moods": [
+        "烧脑",
+        "紧张刺激",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及武装集团监控、父亲失踪与反乌托邦压迫主题；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-kaktarua.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "印度与中国台湾联合制作，获鹿特丹 IFFR Pro Darkroom 后期项目支持，入选第56届鹿特丹国际电影节「未来之光」单元并举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-light-no-light",
+      "cn": "光，无光",
+      "o": "Licht, kein Licht",
+      "en": "Light, No Light",
+      "y": 2026,
+      "c": "奥地利",
+      "min": 83,
+      "reg": "eu",
+      "dir": "马蒂亚斯·范·巴伦",
+      "dirO": "Matthias van Baaren",
+      "dirLife": "奥地利",
+      "writers": [],
+      "cast": [
+        "斯蒂菲·克劳茨",
+        "娜埃米·拉策尔",
+        "比尔吉特·施特格",
+        "卢卡斯·瓦尔歇"
+      ],
+      "genre": [
+        "剧情",
+        "犯罪"
+      ],
+      "language": "德语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "一部冷静严密的奥地利思辨罪案与法庭剧情片，深入剖析一名非典型连环罪犯的心理动机与社会对「复仇权」的执念。几乎所有角色皆隐去姓名，母子在激烈对话中控诉罪犯与纵容罪行的制度，主角亦与痴迷犯罪心理的社会学家展开交锋。\n\n导演刻意在叙事中留下大量空白与静默，拒绝非黑即白的道德二元论，在奥地利电影惯有的冷峻基调中开辟出一条克制而发人深省的心理探问之路。",
+      "bio": "马蒂亚斯·范·巴伦（Matthias van Baaren），奥地利导演。《光，无光》是其长片首作，2026年率先亮相奥地利格拉茨 Diagonale 电影节，随后入选第56届鹿特丹国际电影节「未来之光」单元举行国际首映。",
+      "editorial": "在迈克尔·哈内克与乌尔里希·塞德尔的奥地利冷峻传统之外，以更碎片化与留白式的对话结构拷问罪责、复仇与中产阶层道德。\n\n节奏克制、对白锋利，适合喜爱思辨型欧洲艺术片的观众。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（国际首映）。",
+        "奥地利 Diagonale 电影节展映佳作，冷峻剖析罪案动机与道德审判。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（国际首映）",
+        "入围｜2026 奥地利 Diagonale 电影节"
+      ],
+      "warnings": [
+        "连环罪案与复仇道德讨论"
+      ],
+      "moods": [
+        "烧脑",
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：探讨连环犯罪心理与社会复仇伦理；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2026-03",
+        "festival": "奥地利 Diagonale 电影节",
+        "festivalEn": "Diagonale — Festival of Austrian Film",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-light-no-light.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由斯蒂菲·克劳茨、娜埃米·拉策尔、比尔吉特·施特格与卢卡斯·瓦尔歇主演，2026年3月首映于奥地利 Diagonale 电影节，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-liminal",
+      "cn": "阈限",
+      "o": "Liminal",
+      "en": "Liminal",
+      "y": 2027,
+      "c": "西班牙",
+      "min": 80,
+      "reg": "eu",
+      "dir": "阿尔韦托·加西亚·巴列斯特罗斯",
+      "dirO": "Alberto García Ballesteros",
+      "dirLife": "西班牙",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "恐怖",
+        "剧情"
+      ],
+      "language": "西班牙语 / 土耳其语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "土耳其移民德尼兹白天在巴塞罗那一座购物中心担任保安，夜晚兼职外卖骑手。她穿梭在奢华楼盘与游客如织的街道之间，给远方的家人打电话、四处寻找走失的猫，身体却一次次莫名负伤。\n\n在一个班次无缝滑入下一个班次的疲惫循环里，关于西班牙内战时期地下隧道的传闻、形迹可疑的身影与从未真正消散的过往幽灵悄然苏醒，日常都市生活渐渐沦为一场清醒的噩梦。",
+      "bio": "阿尔韦托·加西亚·巴列斯特罗斯（Alberto García Ballesteros），西班牙青年导演。《阈限》是其长片首作，以独特的都市恐怖韵律入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "用恐怖片的节奏与感官扭曲来拍当代大都市的零工经济与移民孤独，没有廉价跳吓，却让人脊背发凉。\n\n在旅游明信片之外，呈现出一个被内战幽灵与深夜班次笼罩的异色巴塞罗那。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "以都市恐怖韵律透视巴塞罗那移民劳工与城市隐秘历史。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "都市惊悚与身体负伤",
+        "移民劳工高压处境"
+      ],
+      "moods": [
+        "紧张刺激",
+        "烧脑",
+        "沉重"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：含都市心理惊悚氛围、主角反复负伤及扭曲声画体验；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-liminal.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「未来之光」单元世界首映。影片不依靠具象怪物制造惊吓，而是通过声画扭曲与沉浸式律动，把零工经济疲惫与城市历史创伤拍成一种令人不安的潜伏恐怖。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-mad-rush",
+      "cn": "疯狂奔波",
+      "o": "Mad Rush",
+      "en": "Mad Rush",
+      "y": 2027,
+      "c": "澳大利亚",
+      "min": 76,
+      "reg": "us",
+      "dir": "玛德琳·麦肯纳",
+      "dirO": "Maddelin McKenna",
+      "dirLife": "澳大利亚",
+      "writers": [],
+      "cast": [
+        "塞努里·钱德拉尼"
+      ],
+      "genre": [
+        "剧情",
+        "喜剧",
+        "惊悚"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "失去干了多年的咖啡馆工作六周后，二十多岁的玛迪莎（塞努里·钱德拉尼 饰）又迎来室友搬离的打击。就在她攥着简历赶往求职中心的路上，一通自称来自税务局的电话宣称她的银行账户涉嫌洗钱。\n\n接连不断的恐吓来电迫使她在墨尔本街头展开了一场长达18小时的惊魂狂奔。在濒临崩溃的慌乱之中，她与一名魅力十足的网约车司机、住在乡下的弟弟和教堂里的一对夫妇短暂交会，在荒诞与焦虑的尽头重新照见生命的真正重量。",
+      "bio": "玛德琳·麦肯纳（Maddelin McKenna），澳大利亚新锐导演。《疯狂奔波》是她的长片首作，以极具代入感的电信诈骗噩梦折射当代青年生存高压，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "把人人都可能遭遇的电信诈骗恐慌拍成一场76分钟高能墨尔本狂奔，黑色幽默与窒息焦虑精准交织。\n\n节奏飞快、共鸣极强，最后落脚在人与人之间微弱却真实的善意，令人长舒一口气。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（国际首映）。",
+        "聚焦电信诈骗与当代青年生存焦虑的76分钟墨尔本黑色喜剧。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（国际首映）"
+      ],
+      "warnings": [
+        "电信诈骗与财务恐吓",
+        "高强度心理焦虑"
+      ],
+      "moods": [
+        "紧张刺激",
+        "黑色幽默",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：全程围绕高强度电信诈骗恐吓与失业焦虑展开；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-mad-rush.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由塞努里·钱德拉尼领衔主演，76分钟紧凑叙事全程紧贴主角穿越墨尔本街头的18小时失控旅程，入选第56届鹿特丹国际电影节「未来之光」单元国际首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-one-sky-is-not-enough",
+      "cn": "一片天空远远不够",
+      "o": "One Sky Is Not Enough",
+      "en": "One Sky Is Not Enough",
+      "y": 2027,
+      "c": "叙利亚",
+      "min": 70,
+      "reg": "me",
+      "dir": "胡萨姆·吉利拉蒂",
+      "dirO": "Hussam Jlilaty",
+      "dirLife": "叙利亚",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "阿拉伯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "重返成长的大马士革街区，导演胡萨姆·吉利拉蒂看到的却是一片在战火中坍塌成断壁残垣的瓦砾废墟。他驾驶着那辆保养得极好的白色老式大众甲壳虫，试图沿着昔日烂熟于心的路线重游旧街。\n\n挡在他面前的有两重障碍：地面上是坑洼与砖石堆砌的绝路，记忆里则是连转弯都已模糊的断层。在地面与心底的双重重建中，导演与流散的昔日邻里共同打捞起一个社区消逝前的微光。",
+      "bio": "胡萨姆·吉利拉蒂（Hussam Jlilaty），叙利亚纪录片导演。《一片天空远远不够》是他的长片首作，以深情的个人视角凝视战后大马士革街区的瓦砾与记忆，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "一辆洁白的老式甲壳虫穿行在战后大马士革的瓦砾之间，用极简而温柔的视觉意象道尽家园损毁后的失落与眷恋。\n\n没有宏大口号，只在街角转弯的记忆误差里流露深沉的哀伤与诗意。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "叙利亚导演胡萨姆·吉利拉蒂重返战后大马士革故里的深情纪录长片首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "战后废墟与家园毁灭",
+        "社区流散创伤"
+      ],
+      "moods": [
+        "催泪",
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：展现战后大马士革坍塌废墟与居民家园失落的创伤记忆；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-one-sky-is-not-enough.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「未来之光」单元并举行世界首映。70分钟的克制篇幅将一座战后社区诠释为承载无数个体微经验的记忆容器。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-outer-heavens",
+      "cn": "天外天",
+      "o": "Outer Heavens",
+      "en": "Outer Heavens",
+      "y": 2027,
+      "c": "爱尔兰",
+      "min": 79,
+      "reg": "eu",
+      "dir": "卡尔文·道尔",
+      "dirO": "Calvin Doyle",
+      "dirLife": "爱尔兰",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在未经雕琢的爱尔兰乡野深处，几位老人在小酒馆里聚会闲谈，悼念日渐老去的乡村社区里相继离世的老友与邻里。某天，他们遇见了刚过世邻人的女儿帕尔姆斯——村里盛传她能与亡灵沟通，令人心生畏惧。\n\n当少女请求老人们帮她再见已故母亲最后一面，最初的猜忌渐渐化作关切与担当。全片以绝美黑白影像在短短三天内独立摄制，在爱尔兰式荒诞幽默与超自然微光之间，温柔凝视哀悼、传统与消逝中的乡村共同体。",
+      "bio": "卡尔文·道尔（Calvin Doyle），爱尔兰独立电影导演。《天外天》是他的长片首作，以仅三天的独立拍摄周期完成极具诗意与诡谲气质的黑白乡村寓言，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "三天拍就的黑白爱尔兰乡村微缩史诗，在老酒客的闲话、亡灵传说与浩瀚星空之间，流露出荒诞而动人的人性微光。\n\n短小凝练，兼具爱尔兰文学式的诙谐与超验诗意。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "独立团队仅用三天拍成的黑白爱尔兰乡村荒诞奇幻首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "亲人离世与哀悼",
+        "超自然招魂元素"
+      ],
+      "moods": [
+        "慢节奏",
+        "黑色幽默",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：围绕衰老社区的丧亲之痛与通灵传说展开，基调温和诡谲；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-outer-heavens.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "全片采用黑白摄影、独立团队仅耗时三天拍摄完成，入选第56届鹿特丹国际电影节「未来之光」单元世界首映。策展团队盛赞其「以惊人的极简经济性拍出深邃的诡异感与宇宙微光」。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-por-arte-de-magia",
+      "cn": "魔术般地",
+      "o": "Por arte de magia",
+      "en": "Por arte de magia",
+      "y": 2027,
+      "c": "哥伦比亚 / 阿根廷 / 乌拉圭",
+      "min": 75,
+      "reg": "la",
+      "dir": "梅丽莎·萨维德拉·吉尔",
+      "dirO": "Melissa Saavedra Gil",
+      "dirLife": "哥伦比亚",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "西班牙语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "1990年代初的哥伦比亚卡利，年仅三岁的梅丽莎遭遇父母惨遭杀害且至今未破的家庭悲剧。多年以后，她以私人家庭档案、亲属的坦诚访谈、自身出镜与旁白，回溯一个幼童如何面对生命中核心人物的骤然消失。\n\n影片并非传统调查纪录片，而是一篇融入风格化伪装与狂欢节面具的迷离散文，直指哥伦比亚那段充斥暴力、体制沉默与有罪不罚的历史如何留下一整代徘徊在疑问与模糊身份中的孤儿。",
+      "bio": "梅丽莎·萨维德拉·吉尔（Melissa Saavedra Gil），哥伦比亚电影人。《魔术般地》是她的自传体长片首作，以超现实表演与私影像探讨哥伦比亚历史暴力创伤，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "当三岁时的灭门惨案只剩下梦魇般的感官碎片，导演选择用面具、伪装与私人档案拼贴出一篇极具艺术勇气的悼亡散文。\n\n将个体家庭创伤与拉美1990年代的集体暴力记忆深沉相连。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（欧洲首映）。",
+        "哥伦比亚导演自传体散文纪录首作，以超现实面具直面1990年代家族暴力创伤。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（欧洲首映）"
+      ],
+      "warnings": [
+        "父母遇害与暴力创伤",
+        "历史有罪不罚与童年哀痛"
+      ],
+      "moods": [
+        "沉重",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：围绕导演童年父母遇害的真实创伤与哥伦比亚暴力史展开；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-por-arte-de-magia.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "哥伦比亚、阿根廷与乌拉圭三国合拍，入选第56届鹿特丹国际电影节「未来之光」单元并举行欧洲首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-rozalina",
+      "cn": "罗扎莉娜",
+      "o": "Rozalina",
+      "en": "Rozalina",
+      "y": 2027,
+      "c": "克罗地亚",
+      "min": 72,
+      "reg": "eu",
+      "dir": "萨沙·波什蒂奇",
+      "dirO": "Saša Poštić",
+      "dirLife": "克罗地亚",
+      "writers": [],
+      "cast": [
+        "埃迪塔·马坦",
+        "佩塔尔·普里比斯拉夫·克尔兹纳里奇"
+      ],
+      "genre": [
+        "剧情",
+        "喜剧"
+      ],
+      "language": "克罗地亚语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "脚蹬红色牛仔靴、顶着一头火红长发、本能抗拒一切权威的中年性工作者罗扎莉娜（埃迪塔·马坦 饰），原本在克罗地亚小城边缘过着特立独行却自得其乐的生活。然而一纸多发性硬化症的诊断，令她陡然生出直面过往的冲动。\n\n挥别爱猫与哥特乐手室友，她一路跌跌撞撞奔赴萨格勒布，寻回几十年前送养的儿子戈尔迪，并说服这位脾气暴躁的年轻人陪自己踏上一场混乱荒诞的公路之旅，去寻找他失联已久的生父。",
+      "bio": "萨沙·波什蒂奇（Saša Poštić），克罗地亚新锐导演。《罗扎莉娜》是其长片首作，以半即兴的朋克粗糙能量入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "72分钟生猛滚烫的克罗地亚朋克公路喜剧，红靴红发的边缘母亲与臭脾气儿子的寻父之旅既荒诞爆笑又意外暖心。\n\n洋溢着「下一秒什么都可能发生」的即兴生命力，宛如巴尔干版的肖恩·贝克。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "充满朋克精神与无浪潮能量的克罗地亚边缘家庭公路喜剧。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "慢性重病诊断",
+        "性工作与边缘生活议题"
+      ],
+      "moods": [
+        "黑色幽默",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及多发性硬化症诊断、性工作者生活与疏离母子关系；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-rozalina.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由埃迪塔·马坦与佩塔尔·普里比斯拉夫·克尔兹纳里奇主演，入选第56届鹿特丹国际电影节「未来之光」单元世界首映。策展团队称其带有无浪潮（No Wave）式的朋克野性与肖恩·贝克般对边缘人物的真挚温情。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-when-ready-the-hay-sings",
+      "cn": "干草熟时自会歌唱",
+      "o": "Quando è pronto, il fieno canta",
+      "en": "When ready, the hay sings",
+      "y": 2027,
+      "c": "意大利",
+      "min": 100,
+      "reg": "eu",
+      "dir": "莱蒂齐娅·布奥索",
+      "dirO": "Letizia Buoso",
+      "dirLife": "意大利",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "意大利语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "在意大利多洛米蒂山脉圣马蒂诺峰脚下的山谷里，导演追寻着未曾言说的家族往事——是什么促使祖母当年离开世代栖居的山地社群远走他乡？2018年席卷阿尔卑斯山林的「瓦亚风暴」（Tempesta Vaia）成为触发点，揭示出家族、物种、过去与当下之间千丝万缕的生态联结。\n\n在气温持续攀升、人类再度滑向战争阴霾的今天，这场山谷寻根宛如一则关于气候与记忆的当代序曲。",
+      "bio": "莱蒂齐娅·布奥索（Letizia Buoso），意大利导演。《干草熟时自会歌唱》是她的长片首作，曾入选2025年米兰电影网络产业日（Milano Film Network Atelier）项目，后入围第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "将阿尔卑斯山谷的家族迁徙记忆与2018年毁灭性飓风的生态伤痕相扣，配以西蒙·费舍尔·特纳的空灵配乐。\n\n适合偏好生态散文、家族寻根与山林诗意影像的观众。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围（国际首映）。",
+        "英国先锋音乐人西蒙·费舍尔·特纳配乐，凝视多洛米蒂山谷的家族与生态记忆。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（国际首映）"
+      ],
+      "warnings": [
+        "极端气候灾害与生态破坏"
+      ],
+      "moods": [
+        "慢节奏",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及自然风暴灾害、生态变迁与家族迁徙记忆；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "pending",
+        "date": null,
+        "festival": null,
+        "festivalEn": null,
+        "kind": "unknown"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-when-ready-the-hay-sings.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由莱蒂齐娅·布奥索与 Headline Production 联合制作，英国先锋作曲家西蒙·费舍尔·特纳（Simon Fisher Turner，曾为德里克·贾曼配乐）操刀音乐。入选第56届鹿特丹国际电影节「未来之光」单元国际首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-the-whole-picture",
+      "cn": "全景图",
+      "o": "Hela Bilden",
+      "en": "The Whole Picture",
+      "y": 2027,
+      "c": "瑞典",
+      "min": 121,
+      "reg": "eu",
+      "dir": "莫妮卡·瓦尔格伦",
+      "dirO": "Monika Wahlgren",
+      "dirLife": "瑞典",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "喜剧",
+        "奇幻"
+      ],
+      "language": "瑞典语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "书店老板阿尔伯特与他的独眼小猫坚决拒绝数字化时代，固守着宁静从容的模拟生活，尽管「数字化局」的狂热官僚无时无刻不想剿灭最后一点抵抗像素世界的火种。\n\n然而阿尔伯特突然生病，被迫直面一套完全由应用程序与机器人驱动的医疗体系——它被切割得如此支离破碎，以至于医生不再把病人当作完整的人，而只剩下「左腿专科」和「右腿专科」……",
+      "bio": "莫妮卡·瓦尔格伦（Monika Wahlgren），瑞典导演与视觉艺术家。《全景图》是其长片首作，以手工奇观美学与幽默讽刺入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "脑洞奇绝又充满手作温度的瑞典反数字极权童话，「左腿专科与右腿专科」的医疗讽刺令人拍案叫绝。\n\n在阴郁的世界里用甜蜜、戏谑与奇思妙想对抗冰冷算法，极具罗伊·安德森与米歇尔·贡德里交汇般的怪诞魅力。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "以手工置景与荒诞喜剧对抗数字极权的瑞典奇想首作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "疾病就医困境与官僚讽刺"
+      ],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：以奇幻喜剧手法讽刺数字官僚与医疗体系异化；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-whole-picture.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「未来之光」单元世界首映。影片用大量奇异的手工戏服与旧物搭建的绚丽场景，以彻底的「模拟手工电影」姿态对抗冰冷的数字极权与僵化的「英雄之旅」套路。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-the-zero",
+      "cn": "零号",
+      "o": "The Zero",
+      "en": "The Zero",
+      "y": 2027,
+      "c": "土耳其",
+      "min": 79,
+      "reg": "me",
+      "dir": "穆斯塔法·埃费尔蒂",
+      "dirO": "Mustafa Efelti",
+      "dirLife": "土耳其",
+      "writers": [],
+      "cast": [
+        "穆斯塔法·埃费尔蒂"
+      ],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "库尔德语 / 土耳其语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "底格里斯河畔的一座库尔德村庄久旱无雨、田地干裂，村民们寄望于孩童们的祈雨仪式。兜售美索不达米亚古泥板的流浪说书人哈蒂洁带着女儿与四只被遗弃的小狗来到村里，九岁女孩齐内收养了其中一只名叫「零号」的小狗。\n\n然而祖父严禁动物进屋。当「零号」突然失踪，齐内决定像古老神话中的女神与女英雄一样，孤身深入令人畏惧、传说有去无回的冥界，直面暗影中的恶魔。",
+      "bio": "穆斯塔法·埃费尔蒂（Mustafa Efelti），库尔德导演与演员。《零号》是他的自导自演长片首作，汲取美索不达米亚古老神话与大地智慧，入选第56届鹿特丹国际电影节「未来之光」单元。",
+      "editorial": "小女孩深入神话冥界营救爱犬——宛如中东版的《千与千寻》与古老美索不达米亚寓言的交汇。\n\n在干旱的底格里斯河畔，以孩童纯真而勇敢的目光照亮父权禁锢与大地生灵的羁绊。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「未来之光」单元入围，世界首映。",
+        "库尔德导演穆斯塔法·埃费尔蒂自导自演长片首作，融合美索不达米亚神话的成长寓言。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 未来之光单元（世界首映）"
+      ],
+      "warnings": [
+        "宠物失踪与神话暗影意象",
+        "父权家庭冲突"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及宠物失踪、干旱困境与神话冥界冒险意象；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-the-zero.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「未来之光」单元世界首映。影片不以决裂姿态否定传统，而是借由古老寓言回溯扎根于土地与非人生命的深层智慧。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-deconstruction",
+      "cn": "解构",
+      "o": "Deconstruction",
+      "en": "Deconstruction",
+      "y": 2027,
+      "c": "巴勒斯坦",
+      "min": null,
+      "reg": "me",
+      "dir": "安娜玛丽·雅西尔",
+      "dirO": "Annemarie Jacir",
+      "dirLife": "巴勒斯坦",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情"
+      ],
+      "language": "阿拉伯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "巴勒斯坦著名女导演安娜玛丽·雅西尔获「离散电影基金」（Displacement Film Fund）第二批十万欧元制作资助完成的全新作品，将于第56届鹿特丹国际电影节举行世界首映。\n\n基金旨在支持流离失所的电影人或深耕离散经验的创作者，以真实而独立的影像语言讲述迁徙、失根与尊严的故事。完整剧情待影展官网进一步公布。",
+      "bio": "安娜玛丽·雅西尔（Annemarie Jacir），巴勒斯坦最具国际影响力的导演、编剧与制片人之一，代表作包括《沧海遗盐》（Salt of This Sea，戛纳一种关注）、《当我看向你时》（When I Saw You，柏林影展）与《必演之婚》（Wajib，洛迦诺影展）。",
+      "editorial": "巴勒斯坦名导安娜玛丽·雅西尔携手鹿特丹离散电影基金的全新力作，延续其对流亡记忆与身份裂痕的深沉凝视。\n\n首届同基金影片曾全数获《纽约客》购入全球发行，本届五部新作备受国际影坛瞩目。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「离散电影基金」第二批资助作品，世界首映。",
+        "巴勒斯坦名导安娜玛丽·雅西尔全新力作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 离散电影基金展映（世界首映）"
+      ],
+      "warnings": [
+        "离散与流亡议题"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未公布，仅知影片属于聚焦流离失所经验的离散电影基金资助项目；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-deconstruction.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由凯特·布兰切特（Cate Blanchett）联合发起并领衔的「离散电影基金」第二批资助项目之一，休伯特·巴尔斯基金担任管理伙伴、联合国难民署（UNHCR）担任战略伙伴，将于2027年鹿特丹国际电影节举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-how-to-ride-a-bike",
+      "cn": "如何骑自行车",
+      "o": "How to Ride a Bike",
+      "en": "How to Ride a Bike",
+      "y": 2027,
+      "c": "美国",
+      "min": null,
+      "reg": "us",
+      "dir": "阮宝",
+      "dirO": "Bao Nguyen",
+      "dirLife": "美国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "越裔美国纪录片导演阮宝获「离散电影基金」第二批十万欧元资助完成的全新作品，将于第56届鹿特丹国际电影节举行世界首映。\n\n作为越南难民后代，阮宝长期关注亚裔离散记忆与身份传承；影片完整剧情待影展官网进一步公布。",
+      "bio": "阮宝（Bao Nguyen），越裔美国导演与制片人，代表作包括李小龙纪录片《似水无形》（Be Water，圣丹斯影展）及大热音乐纪录片《流行乐坛最伟大的夜晚》（The Greatest Night in Pop）。",
+      "editorial": "擅长将个人家族记忆与时代脉搏熔于一炉的导演阮宝，以「学骑自行车」这一亲切日常意象切入离散与成长的命题。\n\n值得期待这位人气纪录片作者更具私密诗意的影展新作。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「离散电影基金」第二批资助作品，世界首映。",
+        "《似水无形》导演阮宝全新作品。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 离散电影基金展映（世界首映）"
+      ],
+      "warnings": [
+        "离散与难民记忆议题"
+      ],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未公布，仅知影片属于离散电影基金资助项目；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-how-to-ride-a-bike.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选凯特·布兰切特发起的「离散电影基金」第二批资助名单，获十万欧元制作拨款，于2027年鹿特丹国际电影节举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-no-ones-land",
+      "cn": "无人之境",
+      "o": "No One's Land",
+      "en": "No One's Land",
+      "y": 2027,
+      "c": "法国 / 柬埔寨",
+      "min": null,
+      "reg": "as",
+      "dir": "潘礼德",
+      "dirO": "Rithy Panh",
+      "dirLife": "柬埔寨 / 法国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "法语 / 高棉语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "柬埔寨大师级导演潘礼德获「离散电影基金」第二批资助打造的全新作品，将于第56届鹿特丹国际电影节举行世界首映。\n\n一生致力于以影像对抗历史遗忘与流亡创伤的潘礼德，此次再探无国界与流离失所的精神境遇。完整官方剧情待影展进一步公布。",
+      "bio": "潘礼德（Rithy Panh），柬埔寨裔法国纪录片大师与导演，代表作《残缺影像》（The Missing Picture）荣获戛纳电影节「一种关注」大奖并获奥斯卡最佳外语片提名，另有《S21：红色高棉杀人机器》《辐射》《与波尔布特会面》等名作。",
+      "editorial": "当代最伟大的历史记忆影像作者之一潘礼德带来世界首映新作，以深沉克制的影像语言再度直面离散与失语。\n\n本届离散电影基金单元最具分量的作者作品之一。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「离散电影基金」第二批资助作品，世界首映。",
+        "《残缺影像》柬埔寨大师潘礼德全新力作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 离散电影基金展映（世界首映）"
+      ],
+      "warnings": [
+        "流亡与历史创伤议题"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未公布，仅知影片属于离散电影基金资助项目；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-no-ones-land.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "法国与柬埔寨合拍，入选凯特·布兰切特发起的「离散电影基金」第二批十万欧元制作资助计划，于2027年鹿特丹国际电影节举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-return-to-sender",
+      "cn": "退回寄件人",
+      "o": "Return to Sender",
+      "en": "Return to Sender",
+      "y": 2027,
+      "c": "巴勒斯坦 / 美国",
+      "min": null,
+      "reg": "me",
+      "dir": "穆罕默德·阿米尔",
+      "dirO": "Mohammed Amer",
+      "dirLife": "巴勒斯坦 / 美国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "剧情",
+        "喜剧"
+      ],
+      "language": "英语 / 阿拉伯语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "为寻找失落与流离失所的意义，为驻外美军巡演的脱口秀喜剧演员穆罕默德直面自己身份认同与无国籍状态的巨大悖论。\n\n仅凭一本难民旅行证件，他穿梭于重重国界、繁琐官僚体制与身份政治的夹缝之间，在笑声与荒诞中追寻自我、家园与归属感。",
+      "bio": "穆罕默德·阿米尔（Mohammed Amer / Mo Amer），巴勒斯坦裔美国知名脱口秀喜剧演员、编剧与导演，自编自演的 Netflix 剧集《阿穆的生存之道》（Mo）荣获皮博迪奖与哥谭奖赞誉。",
+      "editorial": "手持难民旅行证去给美军讲脱口秀——《阿穆的生存之道》主创穆罕默德·阿米尔把自身最荒诞的真实悖论化作锋利幽默的银幕自白。\n\n笑中带泪，以喜剧人的机锋刺破国界与官僚的荒谬。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「离散电影基金」第二批资助作品，世界首映。",
+        "皮博迪奖剧集《阿穆的生存之道》主创穆罕默德·阿米尔执导新作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 离散电影基金展映（世界首映）"
+      ],
+      "warnings": [
+        "无国籍身份与离散困境",
+        "边境官僚与身份冲突"
+      ],
+      "moods": [
+        "黑色幽默",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：涉及无国籍难民身份、边境审查与离散失落感；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-return-to-sender.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「离散电影基金」第二批十万欧元制作资助项目并举行世界首映，以喜剧人独有的反讽视角直击无国籍身份与国界荒诞。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-tracing-broken-lines",
+      "cn": "循迹断线",
+      "o": "Tracing Broken Lines",
+      "en": "Tracing Broken Lines",
+      "y": 2027,
+      "c": "南非 / 南苏丹",
+      "min": null,
+      "reg": "me",
+      "dir": "阿库奥·德·马比奥",
+      "dirO": "Akuol de Mabior",
+      "dirLife": "南苏丹 / 南非",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "南苏丹裔导演阿库奥·德·马比奥获「离散电影基金」第二批十万欧元制作资助完成的全新作品，将于第56届鹿特丹国际电影节举行世界首映。\n\n延续其对南苏丹独立历史、家族记忆与非洲女性离散经验的细腻书写，完整官方剧情待影展进一步公布。",
+      "bio": "阿库奥·德·马比奥（Akuol de Mabior），南苏丹裔导演与制片人，南苏丹国父约翰·加朗之女。其纪录长片首作《回归不易》（No Simple Way Home，2022）曾入选柏林电影节全景单元。",
+      "editorial": "柏林电影节全景单元佳作《回归不易》导演的新作，以深植于自身家族与国家流亡史的视角续写非洲离散叙事。\n\n值得关注的非洲新锐纪录片女性声音。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「离散电影基金」第二批资助作品，世界首映。",
+        "《回归不易》南苏丹导演阿库奥·德·马比奥全新力作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 离散电影基金展映（世界首映）"
+      ],
+      "warnings": [
+        "流亡与家族离散议题"
+      ],
+      "moods": [
+        "沉重",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未公布，仅知影片属于离散电影基金资助项目；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-tracing-broken-lines.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "南非与南苏丹合拍，入选凯特·布兰切特发起的「离散电影基金」第二批资助名单，于2027年鹿特丹国际电影节举行世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-from-inside-out-peter-zumthor",
+      "cn": "由内而外：彼得·卒姆托的建筑",
+      "o": "From Inside Out: The Architecture of Peter Zumthor",
+      "en": "From Inside Out: The Architecture of Peter Zumthor",
+      "y": 2026,
+      "c": "德国 / 瑞士",
+      "min": 114,
+      "reg": "eu",
+      "dir": "维姆·文德斯",
+      "dirO": "Wim Wenders",
+      "dirLife": "德国",
+      "writers": [
+        "维姆·文德斯"
+      ],
+      "cast": [
+        "彼得·卒姆托"
+      ],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "德语 / 瑞士德语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "德国电影大师维姆·文德斯以3D影像凝视普利兹克奖得主、瑞士极简建筑大师彼得·卒姆托的建筑世界。镜头游走于瓦尔斯温泉浴场、科伦巴艺术博物馆、布鲁德·克劳斯田野礼拜堂、挪威女巫纪念馆等代表作之间。\n\n文德斯摒弃线性编年史，转而借由建筑的使用者、工匠、珍贵档案与《柏林苍穹下》式的低语独白，将石材、光影与寂静织成一场可被身体触碰的3D白日梦。",
+      "bio": "维姆·文德斯（Wim Wenders），德国新电影运动核心大师，凭《德州巴黎》获戛纳金棕榈奖、凭《柏林苍穹下》获戛纳最佳导演，近年代表作包括《完美的日子》《安塞尔姆》。自1972年首届鹿特丹国际电影节起便与影展结下逾半世纪深缘。",
+      "editorial": "继《皮娜》《安塞尔姆》后，文德斯再度用3D电影媒介向空间艺术致敬——这一次是石、光与寂静的诗人彼得·卒姆托。\n\n在3D银幕上感受建筑的肌理与空气流动，是不可替代的影院感官仪式。",
+      "highlights": [
+        "第83届威尼斯国际电影节非竞赛单元世界首映，入选第56届鹿特丹「聚光灯」单元。",
+        "维姆·文德斯3D建筑纪录片力作，深度呈现普利兹克奖大师彼得·卒姆托代表作品。"
+      ],
+      "honors": [
+        "入围｜2026 第83届威尼斯国际电影节 非竞赛单元（世界首映）",
+        "入围｜2027 第56届鹿特丹国际电影节 聚光灯单元"
+      ],
+      "warnings": [],
+      "moods": [
+        "慢节奏",
+        "烧脑"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：为沉静舒缓的3D建筑艺术纪录片，目前未见明显敏感内容；没有正式分级，3D观影舒适度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-09-05",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-from-inside-out-peter-zumthor.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由 Road Movies 与 DCM 联合制作，弗朗茨·卢斯蒂格（Franz Lustig）掌镜3D摄影。影片于2026年9月在第83届威尼斯国际电影节非竞赛单元举行世界首映，随后作为大师回归之作入选第56届鹿特丹国际电影节「聚光灯」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-sheep-in-the-box",
+      "cn": "箱中的羊",
+      "o": "箱の中の羊",
+      "en": "Sheep in the Box",
+      "y": 2026,
+      "c": "日本",
+      "min": 126,
+      "reg": "as",
+      "dir": "是枝裕和",
+      "dirO": "Kore-eda Hirokazu",
+      "dirLife": "日本",
+      "writers": [
+        "是枝裕和"
+      ],
+      "cast": [
+        "绫濑遥",
+        "山本大悟",
+        "桑木里梦",
+        "清野菜名",
+        "宽一郎"
+      ],
+      "genre": [
+        "剧情",
+        "科幻",
+        "家庭"
+      ],
+      "language": "日语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "近未来的日本，建筑师音音（绫濑遥 饰）与经营建筑公司的丈夫健介（山本大悟 饰）迎回了一个特殊的「儿子」——依据亡子数据重建的仿生机器人男孩翔。\n\n面对这个既熟悉又陌生的孩子，母亲在愧疚中小心翼翼，父亲却暗自试图借此解开儿子当年离世的谜团；而拥有秘密生活的翔，究竟渴望成为什么？片名源自《小王子》的典故：是枝裕和借此温柔叩问，想象力与爱是否只属于人类。",
+      "bio": "是枝裕和（Kore-eda Hirokazu），日本当代电影大师，凭《小偷家族》荣获戛纳金棕榈奖，代表作还包括《幻之光》《无人知晓》《步履不停》《如父如子》《怪物》等。自1996年长片首作《幻之光》起，他已与鹿特丹相伴三十年。",
+      "editorial": "是枝裕和罕见踏足近未来科幻领域，却依然是他最拿手的家庭羁绊与失落之痛——「仿生儿子」成为照见父母愧疚与人类想象力的温柔镜子。\n\n绫濑遥与小演员的互动细腻动人，既温暖又暗藏令人意想不到的转折。",
+      "highlights": [
+        "2026年戛纳电影节世界首映，入选第56届鹿特丹国际电影节「聚光灯」单元。",
+        "是枝裕和自编自导近未来科幻家庭片，绫濑遥主演。"
+      ],
+      "honors": [
+        "入围｜2026 第79届戛纳国际电影节（世界首映）",
+        "入围｜2027 第56届鹿特丹国际电影节 聚光灯单元"
+      ],
+      "warnings": [
+        "丧子之痛与愧疚心理",
+        "人工智能伦理议题"
+      ],
+      "moods": [
+        "催泪",
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：核心情节围绕夫妻失去幼子后的悲痛与仿生人替代伦理展开；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-05-16",
+        "festival": "第79届戛纳国际电影节",
+        "festivalEn": "79th Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-sheep-in-the-box.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由是枝裕和自编自导自剪，富士电视台、GAGA、东宝与 AOI Pro 联合出品，NEON 负责北美发行。影片于2026年5月16日在第79届戛纳电影节举行世界首映，入选第56届鹿特丹国际电影节「聚光灯」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-bad-lieutenant-tokyo",
+      "cn": "坏中尉：东京",
+      "o": "Bad Lieutenant: Tokyo",
+      "en": "Bad Lieutenant: Tokyo",
+      "y": 2026,
+      "c": "美国 / 日本 / 英国",
+      "min": 108,
+      "reg": "as",
+      "dir": "三池崇史",
+      "dirO": "Miike Takashi",
+      "dirLife": "日本",
+      "writers": [],
+      "cast": [
+        "小栗旬",
+        "莉莉·詹姆斯",
+        "丽芙·摩根"
+      ],
+      "genre": [
+        "犯罪",
+        "惊悚",
+        "黑色喜剧"
+      ],
+      "language": "日语 / 英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "霓虹闪烁的东京暗夜。自从黑道转入地下、失去了施暴的舞台，警官矢吹（小栗旬 饰）便彻底沉沦：对孩子疏于照顾、债台高筑，深陷性、毒品与赌博的泥潭。\n\n当一桩连环杀人案与一起游客失踪案看似产生交集并将他卷入漩涡，这位浑身污垢的黑色反英雄迎来了一次绝地重生的机会——他能否止住坠落，在深渊里寻回最后一丝宽恕？",
+      "bio": "三池崇史（Miike Takashi），日本多产的邪典与类型片大师，代表作包括《切肤之爱》《杀手阿一》《十三刺客》《初恋》等，长期是鹿特丹国际电影节的常客。",
+      "editorial": "继费拉拉与赫尔佐格之后，三池崇史把「坏中尉」搬进东京霓虹暗巷，小栗旬演活了一位颓废迷人的黑色反英雄。\n\n在冷峻犯罪惊悚中混入三池标志性的荒诞怪诞幽默，是夜场观影的过瘾之选。",
+      "highlights": [
+        "2026年多伦多国际电影节世界首映，入选第56届鹿特丹「聚光灯」单元。",
+        "三池崇史执导「坏中尉」系列新作，小栗旬、莉莉·詹姆斯主演。"
+      ],
+      "honors": [
+        "入围｜2026 第51届多伦多国际电影节 特别展映单元（世界首映）",
+        "入围｜2027 第56届鹿特丹国际电影节 聚光灯单元"
+      ],
+      "warnings": [
+        "暴力血腥与连环凶案",
+        "毒品、赌博与成人内容"
+      ],
+      "moods": [
+        "紧张刺激",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：包含连环凶案、血腥暴力、毒品、赌博与成人情色题材；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "第51届多伦多国际电影节",
+        "festivalEn": "51st Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-bad-lieutenant-tokyo.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "继阿贝尔·费拉拉（IFFR 1993）与维尔纳·赫尔佐格（IFFR 2010）之后，三池崇史接棒执导「坏中尉」宇宙新作，由 NEON 出品，小栗旬、莉莉·詹姆斯与丽芙·摩根主演。2026年9月于多伦多国际电影节特别展映单元世界首映，入选第56届鹿特丹「聚光灯」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-verkeerd-verbonden",
+      "cn": "拨错号码：荷兰公用电话亭纪事",
+      "o": "Verkeerd verbonden, een film over telefooncellen in Nederland",
+      "en": "Verkeerd verbonden, een film over telefooncellen in Nederland",
+      "y": 2027,
+      "c": "荷兰",
+      "min": null,
+      "reg": "eu",
+      "dir": "吉兹·拉里维埃",
+      "dirO": "Gyz La Rivière",
+      "dirLife": "荷兰",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "荷兰语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "鹿特丹本土档案艺术家兼导演吉兹·拉里维埃带来关于荷兰公用电话亭消逝史的档案纪录新作，将于第56届鹿特丹国际电影节「港湾」单元举行世界首映。\n\n循着这座港口城市与荷兰街头曾经随处可见的玻璃亭子，影片以幽默敏锐的视觉档案语言，打捞移动通信时代之前的公共空间与城市记忆。",
+      "bio": "吉兹·拉里维埃（Gyz La Rivière），荷兰鹿特丹视觉艺术家与纪录片导演，擅长以海量影像档案与流行文化拼贴书写鹿特丹与荷兰当代城市史，代表作《鹿特丹2040》《新鹿特丹》等多次亮相鹿特丹影展。",
+      "editorial": "鹿特丹本土档案怪才把即将绝迹的街头公用电话亭变成折射半个世纪荷兰社会变迁的微型时间胶囊。\n\n兼具怀旧趣味与城市文化考据，最能感受鹿特丹的在地气质。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「港湾」单元入围，世界首映。",
+        "鹿特丹本土档案艺术家吉兹·拉里维埃新作，打捞荷兰街头电话亭记忆。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [],
+      "moods": [
+        "轻松",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未全部发布，目前所知为关于荷兰公用电话亭的城市档案纪录片；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-verkeerd-verbonden.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "入选第56届鹿特丹国际电影节「港湾」单元世界首映，是鹿特丹本土回归作者的标志性城市档案作品之一。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-cash-value-of-dreams",
+      "cn": "梦的兑现价值",
+      "o": "Cash Value of Dreams",
+      "en": "Cash Value of Dreams",
+      "y": 2027,
+      "c": "美国",
+      "min": null,
+      "reg": "us",
+      "dir": "考特尼·斯蒂芬斯",
+      "dirO": "Courtney Stephens",
+      "dirLife": "美国",
+      "writers": [],
+      "cast": [],
+      "genre": [
+        "纪录片"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "美国散文电影作者考特尼·斯蒂芬斯继2025年鹿特丹广受好评的《约翰·利利与地球巧合控制办公室》后携新作重返「港湾」单元并举行世界首映。\n\n影片延续导演在历史档案、亚文化奇思与视觉诗意之间的独特探索，完整剧情待影展官网进一步公布。",
+      "bio": "考特尼·斯蒂芬斯（Courtney Stephens），美国独立导演与策展人，擅长融汇档案影像、人类学观察与诗意散文，代表作包括《植物标本集》（Terra Femme）与《约翰·利利与地球巧合控制办公室》（IFFR 2025）。",
+      "editorial": "擅长从奇异历史档案与人类精神乌托邦中提炼幽默与哲思的考特尼·斯蒂芬斯再度造访鹿特丹。\n\n散文电影与档案拼贴影迷的必看世界首映。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「港湾」单元入围，世界首映。",
+        "美国散文电影导演考特尼·斯蒂芬斯重返鹿特丹新作。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [],
+      "moods": [
+        "烧脑",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "pending",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "官方完整剧情尚未公布；内容风险与感官刺激待核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-cash-value-of-dreams.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "作为鹿特丹常客的回归世界首映新作，入选第56届鹿特丹国际电影节「港湾」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-spleen",
+      "cn": "忧郁",
+      "o": "Spleen",
+      "en": "Spleen",
+      "y": 2027,
+      "c": "菲律宾 / 法国",
+      "min": null,
+      "reg": "as",
+      "dir": "卡文",
+      "dirO": "Khavn",
+      "dirLife": "菲律宾",
+      "writers": [],
+      "cast": [
+        "德尼·拉旺",
+        "斯利曼·达兹"
+      ],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "无对白（法语字幕卡）",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "菲律宾电影「坏小子」卡文带来前所未见的阿尔贝·加缪《局外人》魔改默片版：法国鬼才演员德尼·拉旺与斯利曼·达兹分饰「局外人」与「阿拉伯人」，在一片被垃圾淹没的废墟中上演超现实法国黑帮片戏仿，并穿插波德莱尔与兰波的诗句字幕卡。\n\n两人一次次残酷地相互杀戮，又一次次死而复生——仿佛呼应古老医学中「脾脏（Spleen）分泌黑胆汁」的隐喻，将忧郁燃成永恒循环的恶意与狂怒。",
+      "bio": "卡文（Khavn / Khavn De La Cruz），菲律宾独立电影先锋、诗人、音乐人与策展人，被誉为「菲律宾数字电影之父」，代表作包括《蒙多马尼拉》《巴朗吉加：嚎叫荒野》等，是鹿特丹国际电影节的标志性常客。",
+      "editorial": "卡文 + 德尼·拉旺 + 加缪《局外人》+ 波德莱尔与兰波诗句的无声超现实黑帮戏仿——堪称本届鹿特丹最具狂野实验气质的迷影奇观！\n\n荒诞、狂暴又充满诗意挑衅，专为敢于拥抱极端先锋影像的观众准备。",
+      "highlights": [
+        "第56届鹿特丹国际电影节「港湾」单元入围，世界首映。",
+        "菲律宾先锋导演卡文执导，德尼·拉旺主演的《局外人》超现实默片改编。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元（世界首映）"
+      ],
+      "warnings": [
+        "反复暴力与杀戮意象",
+        "超现实先锋实验风格"
+      ],
+      "moods": [
+        "烧脑",
+        "黑色幽默"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：包含角色反复互相杀戮的风格化暴力意象与先锋超现实画面；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2027",
+        "festival": "第56届鹿特丹国际电影节",
+        "festivalEn": "56th International Film Festival Rotterdam",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-spleen.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "法国实力派怪才德尼·拉旺（《神圣车行》《新桥恋人》）与斯利曼·达兹领衔主演，以默片字幕卡形式融合加缪、波德莱尔与兰波文本，入选第56届鹿特丹国际电影节「港湾」单元世界首映。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-cameron-winter-carnegie-hall",
+      "cn": "卡梅隆·温特：卡内基音乐厅现场",
+      "o": "Cameron Winter Live at Carnegie Hall",
+      "en": "Cameron Winter Live at Carnegie Hall",
+      "y": 2026,
+      "c": "美国",
+      "min": 76,
+      "reg": "us",
+      "dir": "保罗·托马斯·安德森",
+      "dirO": "Paul Thomas Anderson",
+      "dirLife": "美国",
+      "writers": [],
+      "cast": [
+        "卡梅隆·温特"
+      ],
+      "genre": [
+        "纪录片",
+        "音乐"
+      ],
+      "language": "英语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "一台钢琴、一方舞台、一台摄影机。独立摇滚乐队 Geese 主唱卡梅隆·温特在座无虚席的纽约卡内基音乐厅独坐琴前，用76分钟令人屏息的独奏与谜语般的歌词，将全场观众拉入深邃而滚烫的内心宇宙。\n\n美国电影大师保罗·托马斯·安德森执掌镜头，以克制而极具叙事感的影像语言，随歌曲起伏悄然变换视角，既捕捉台上的孤绝灵魂，也凝视台下听众被音乐击中的瞬间。",
+      "bio": "保罗·托马斯·安德森（Paul Thomas Anderson），美国当代最具影响力的电影大师之一，代表作包括《木兰花》《血色将至》《大师》《魅影缝匠》《甘草披萨》及《一战再战》（One Battle After Another），亦长期与音乐人跨界创作音乐影像。",
+      "editorial": "保罗·托马斯·安德森 + 卡内基音乐厅 + 76分钟极简钢琴独奏——一次把演唱会电影拍成纯粹电影叙事的绝妙示范。\n\n影迷与独立音乐乐迷双厨狂喜的殿堂级银幕现场。",
+      "highlights": [
+        "入选第56届鹿特丹国际电影节「港湾」单元。",
+        "保罗·托马斯·安德森执导，记录 Geese 主唱卡梅隆·温特卡内基音乐厅独奏现场。"
+      ],
+      "honors": [
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元"
+      ],
+      "warnings": [],
+      "moods": [
+        "催泪",
+        "慢节奏"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：为纽约卡内基音乐厅现场钢琴独奏音乐纪录片，目前未见敏感内容；没有正式分级，音量与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "partial",
+        "date": "2026-10",
+        "festival": "北美限定公映",
+        "festivalEn": "North American theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-cameron-winter-carnegie-hall.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由保罗·托马斯·安德森拍摄记录卡梅隆·温特2025年12月卡内基音乐厅独奏音乐会，2026年秋随同名现场专辑公映并获 MUBI 推出35毫米胶片限定展映，入选第56届鹿特丹国际电影节「港湾」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-ladies-and-gentlemen-brian-mulroney",
+      "cn": "女士们先生们，布莱恩·马尔罗尼",
+      "o": "Mesdames et messieurs, Brian Mulroney",
+      "en": "Ladies and Gentlemen, Brian Mulroney",
+      "y": 2026,
+      "c": "加拿大",
+      "min": 105,
+      "reg": "us",
+      "dir": "马修·兰金",
+      "dirO": "Matthew Rankin",
+      "dirLife": "加拿大",
+      "writers": [
+        "马修·兰金"
+      ],
+      "cast": [],
+      "genre": [
+        "纪录片",
+        "喜剧"
+      ],
+      "language": "英语 / 法语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "1984年，出身魁北克小镇的布莱恩·马尔罗尼带领长期在野的加拿大进步保守党横扫全国每一省份，开启了该党历史上最长的执政期。这位温文尔雅、长着一张电影明星脸的第18任加拿大总理背后，究竟隐藏着怎样的政治魔力与时代裂痕？\n\n温尼伯鬼才导演马修·兰金从加拿大国家电影局（NFB）数千小时档案影像中疯狂剪辑拼贴，塞进瓶子里的脑子、桌下调情与漂浮的皮埃尔·特鲁多头像，打造出一部既天马行空又犀利深刻的新奇政治档案纪录片。",
+      "bio": "马修·兰金（Matthew Rankin），加拿大温尼伯导演与编剧，以极具荒诞拼贴美学与历史戏仿著称，代表作《二十世纪》（The Twentieth Century）与《共同语言》（Une langue universelle，戛纳导演双周观众奖、IFFR 2025）。",
+      "editorial": "继爆款怪诞神片《共同语言》之后，马修·兰金把加拿大国家电影局的严肃政治档案玩成了迷幻爆笑的「疯狂政治纪录片」。\n\n即便不熟悉加拿大政坛历史，也能被其天才剪辑与冷面幽默彻底征服。",
+      "highlights": [
+        "2026年多伦多国际电影节世界首映，入选第56届鹿特丹「港湾」单元。",
+        "《共同语言》鬼才导演马修·兰金新作，颠覆传统的迷幻政治档案纪录片。"
+      ],
+      "honors": [
+        "入围｜2026 第51届多伦多国际电影节（世界首映）",
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元"
+      ],
+      "warnings": [
+        "政治讽刺与荒诞拼贴意象"
+      ],
+      "moods": [
+        "黑色幽默",
+        "烧脑",
+        "节奏明快"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：为风格戏谑夸张的政治历史档案纪录片；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-09-15",
+        "festival": "第51届多伦多国际电影节",
+        "festivalEn": "51st Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-ladies-and-gentlemen-brian-mulroney.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "由加拿大国家电影局（NFB / ONF）出品，2026年9月15日于多伦多国际电影节（TIFF）举行世界首映，随后入选第56届鹿特丹国际电影节「港湾」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    },
+    {
+      "id": "iffr27-scherzetto",
+      "cn": "恶作剧",
+      "o": "Scherzetto",
+      "en": "Scherzetto",
+      "y": 2026,
+      "c": "意大利",
+      "min": 105,
+      "reg": "eu",
+      "dir": "马里奥·马尔托内",
+      "dirO": "Mario Martone",
+      "dirLife": "意大利",
+      "writers": [
+        "马里奥·马尔托内",
+        "伊波莉塔·迪马约"
+      ],
+      "cast": [
+        "托尼·塞尔维洛",
+        "洛伦佐·佩罗塔",
+        "塞雷娜·罗西",
+        "莱昂纳多·利迪"
+      ],
+      "genre": [
+        "剧情",
+        "奇幻"
+      ],
+      "language": "意大利语",
+      "r": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "syn": "年逾七旬的知名插画家达尼埃莱（托尼·塞尔维洛 饰）正为亨利·詹姆斯1908年的经典幽灵小说《快乐的角落》绘制新版插画，却被迫回到儿时居住的那不勒斯老宅，帮忙照看四岁的外孙马里奥。\n\n几乎全片都发生在这座既是过往又是当下的老屋之中。面对古灵精怪的小外孙，脾气古怪的老人渐渐被童年的创伤与心魔缠绕，开始追问：我们究竟能否逃离过去的幽灵，抑或终将活成它们？",
+      "bio": "马里奥·马尔托内（Mario Martone），意大利著名电影与戏剧导演，代表作包括《笑之王》《怀旧》《我们相信》《局外人》（Fuori）等，长期以那不勒斯为创作精神故乡，亦是鹿特丹影展常客。",
+      "editorial": "意大利国宝级影帝托尼·塞尔维洛与四岁萌娃在一座幽灵般的那不勒斯老宅里的精彩飙戏。\n\n在亨利·詹姆斯式鬼故事的微凉氛围中，细腻折射老去、记忆与隔代和解。",
+      "highlights": [
+        "第83届威尼斯国际电影节非竞赛单元世界首映，入选第56届鹿特丹「港湾」单元。",
+        "马里奥·马尔托内再度携手影帝托尼·塞尔维洛，改编多梅尼科·斯塔尔诺内小说。"
+      ],
+      "honors": [
+        "入围｜2026 第83届威尼斯国际电影节 非竞赛单元（世界首映）",
+        "入围｜2027 第56届鹿特丹国际电影节 港湾单元"
+      ],
+      "warnings": [
+        "童年创伤与幽灵意象"
+      ],
+      "moods": [
+        "慢节奏",
+        "烧脑",
+        "催泪"
+      ],
+      "contentReview": {
+        "status": "synopsis-reviewed",
+        "checked": "2026-12-17",
+        "sensory": "unverified"
+      },
+      "contentNote": "根据已公布的影片介绍整理：含文学性幽灵意象与老年回望童年创伤的心理压抑；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
+      "worldPremiere": {
+        "status": "verified",
+        "date": "2026-09-10",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-17"
+      },
+      "aspectRatio": {
+        "status": "unannounced",
+        "ratios": []
+      },
+      "medium": "DCP",
+      "poster": "posters/iffr27-scherzetto.jpg",
+      "posterLabel": "影展海报卡",
+      "st": "改编自意大利作家多梅尼科·斯塔尔诺内（Domenico Starnone）同名小说，由 MAD Entertainment 与 Rai Cinema 出品，托尼·塞尔维洛再度携手马里奥·马尔托内。2026年9月10日于第83届威尼斯国际电影节非竞赛单元世界首映，入选第56届鹿特丹「港湾」单元。",
+      "ratingsChecked": "2026-12-17",
+      "ratingStatus": {
+        "douban": "unverified",
+        "imdb": "unverified",
+        "rt": "unverified",
+        "mc": "unverified",
+        "lb": "unverified"
+      }
+    }
+  ],
+  "shows": []
 }
