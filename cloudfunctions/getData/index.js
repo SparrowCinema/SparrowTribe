@@ -214,8 +214,8 @@ async function writeCache(data) {
 
 // 云函数返回值有大小上限（约 1MB），完整数据（含剧情简介等长文）已超过，所以首屏只返回精简版，
 // 长文字段按 PART 部一段，由小程序用 {part:i} 再逐段取回并合并。
-const HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings', 'worldPremiere', 'aspectRatio', 'writers', 'printSource', 'printSourceEn', 'subtitles', 'dirLife', 'metadataChecked', 'ratingChecked', 'posterDb'];
-const EN_HEAVY = HEAVY.concat(['cast']);
+const HEAVY = ['syn', 'bio', 'st', 'honors', 'parts', 'contentNote', 'contentReview', 'editorial', 'highlights', 'links', 'warnings', 'worldPremiere', 'aspectRatio', 'writers', 'printSource', 'printSourceEn', 'subtitles', 'dirLife', 'metadataChecked', 'ratingChecked', 'ratingsChecked', 'ratingStatus', 'posterDb'];
+const EN_HEAVY = HEAVY.concat(['cast', 'language']);
 // 旧版小程序不会再取分段，只认首屏数据：把最常看的剧情简介(syn)、导演介绍(bio)中文部分留在首屏（约 160KB，仍远低于上限），
 // 其余长文只在新版里分段补齐。
 const KEEP_EARLY = ['syn', 'bio'];
@@ -228,11 +228,11 @@ function slim(data) {
   if (data.en && data.en.films) { const ef = {}; Object.keys(data.en.films).forEach(id => { ef[id] = drop(data.en.films[id], EN_HEAVY); }); out.en = Object.assign({}, data.en, { films: ef }); }
   return out;
 }
-// 旧版小程序（v2）英文首屏推迟下发的字段（2026-12-12 加圣丹斯 2027 完整片单后英文首屏到 1049KB，超过 960KB）：
-// 演员表 cast 与片目搜索用的影展名 fx 不进英文首屏，cast 改随长文分段 / 单片长文补齐（小程序 mergeDetail 按 id 合并），
+// 旧版小程序（v2）英文首屏推迟下发的字段（2026-12-12 加圣丹斯 2027 完整片单后英文首屏到 1049KB，2026-12-17 加鹿特丹 2027 完整片单后再补充 language）：
+// 演员表 cast、语言 language 与片目搜索用的影展名 fx 不进英文首屏，cast/language 改随长文分段 / 单片长文补齐（小程序 mergeDetail 按 id 合并），
 // 分段带回 honors 后片目搜索直接用 honors（library.js 在 honors 缺失时才用 fx）。中文首屏、往期包、v3 不变。
-const EN_DEFER = ['cast', 'fx'];
-const DETAIL = HEAVY.concat(['cast']);
+const EN_DEFER = ['cast', 'fx', 'language'];
+const DETAIL = HEAVY.concat(['cast', 'language']);
 function detailPart(data, i, en = true) {
   const d = {}, e = {};
   data.films.slice(i * PART, (i + 1) * PART).forEach(f => { d[f.id] = pick(f, DETAIL); const x = en && data.en && data.en.films && data.en.films[f.id]; if (x) e[f.id] = pick(x, EN_HEAVY); });
