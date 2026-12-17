@@ -39,7 +39,9 @@ const chrome = () => {
 const view = route => { const p = PAL[isDark() ? 'dark' : 'light']; return { ps: ps(route), notice: String(C.notice || ''), dk: isDark(), tpref: T, pmBg: p.page, pmBgt: p.bgt }; };
 // 页面初始数据（app.js 在 Page() 时并进 data）：第一帧就带上暗色变量与底色，不等 onLoad 的 setData。
 // --r / --fr 不放进来，第一帧用 app.wxss 里按屏宽算的默认值，onLoad 后再换成带云端缩放的值（与以前一样）。
-const first = () => { const p = PAL[isDark() ? 'dark' : 'light']; return { ps: isDark() ? DARK : '', pmBg: p.page, pmBgt: p.bgt }; };
+// dk 也放进来：排片 / 专题 / 片目 / 我的顶部的麻雀标志按 dk 选深色版，以前第一帧没有 dk，先画浅色版、onLoad 后再换，
+// 每个标签第一次打开时标志会闪一下（2026-12-17）。
+const first = () => { const p = PAL[isDark() ? 'dark' : 'light']; return { ps: isDark() ? DARK : '', dk: isDark(), pmBg: p.page, pmBgt: p.bgt }; };
 // 已登记的页面定义（app.js 的 Page 包装）；换外观后把它们的初始数据也换掉，之后新开的页面第一帧仍是新外观
 const defs = [];
 const reg = o => { const f = first(); o.data = Object.assign({}, f, o.data || {}); defs.push({ o, f }); };

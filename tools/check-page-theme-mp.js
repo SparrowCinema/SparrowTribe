@@ -9,13 +9,13 @@ global.wx={getStorageSync:k=>store[k],setStorageSync:(k,v)=>store[k]=v,removeSto
   setNavigationBarColor:o=>calls.push(['nav',o.backgroundColor]),setBackgroundColor:o=>calls.push(['bg',o.backgroundColor]),setBackgroundTextStyle:o=>calls.push(['bgt',o.textStyle])};
 const CFG=require(path.join(root,'utils/cfg.js')),TOK=require(path.join(root,'utils/tokens.js'));
 // 1. 系统浅色 + 小程序暗色：初始数据带暗色变量与暗色底色
-const f=CFG.first();a.ok(f.ps.includes(TOK.DARK)&&f.ps.includes('--glass:'),'first frame carries the dark variables');a.equal(f.pmBg,TOK.PAL.dark.page);a.equal(f.pmBgt,TOK.PAL.dark.bgt);
+const f=CFG.first();a.ok(f.ps.includes(TOK.DARK)&&f.ps.includes('--glass:'),'first frame carries the dark variables');a.equal(f.dk,true,'first frame picks the dark brand logos');a.equal(f.pmBg,TOK.PAL.dark.page);a.equal(f.pmBgt,TOK.PAL.dark.bgt);
 a.ok(!/--r:/.test(f.ps),'first frame leaves --r to app.wxss (no size jump)');
 const v=CFG.view('pages/films/films');a.equal(v.pmBg,TOK.PAL.dark.page);a.ok(v.ps.includes(TOK.DARK));
 // 2. reg：页面自己的 data 优先；换外观后新开的页面按新外观
 const o1={data:{x:1}},o2={data:{pmBg:'#123456'}};CFG.reg(o1);CFG.reg(o2);
 a.equal(o1.data.x,1);a.equal(o1.data.pmBg,TOK.PAL.dark.page);a.equal(o2.data.pmBg,'#123456','page own data wins');
-CFG.setTheme('light');a.equal(o1.data.pmBg,TOK.PAL.light.page,'theme switch refreshes registered page defaults');a.equal(o1.data.ps,'');a.equal(o2.data.pmBg,'#123456');
+CFG.setTheme('light');a.equal(o1.data.pmBg,TOK.PAL.light.page,'theme switch refreshes registered page defaults');a.equal(o1.data.dk,false);a.equal(o1.data.ps,'');a.equal(o2.data.pmBg,'#123456');
 CFG.setTheme('dark');a.ok(o1.data.ps.includes(TOK.DARK));
 // 3. app.js 的 Page 包装：注册时 reg，onLoad 就重设原生栏
 const app=fs.readFileSync(root+'/app.js','utf8');a.ok(/CFG\.reg\(o\)/.test(app),'Page wrapper registers initial theme data');
