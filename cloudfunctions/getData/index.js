@@ -247,7 +247,11 @@ function detailPart(data, i, en = true) {
 // 另带 lang：'zh' 时不返回英文层 en（中文界面用不到，约 200KB；切到英文时小程序再按 lang:'en' 取一次，期间用安装包里的英文兜底）。
 // 不带 v 的旧版小程序仍拿到原来的格式，不受影响。
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-const activeIds = data => new Set((data.programmes || []).filter(p => p.ongoing || !p.end || p.end >= todayBJ()).map(p => p.id));
+// 首屏只带进行中、常设和 SOON_DAYS 天内开始的专题；更晚开始的专题和往期一样放进 past，由小程序在后台用 {v:2, prog} 补齐（先沿用本机缓存）。
+// 2026-12-17 导入圣丹斯 2027 全部 590 场后旧版英文首屏到 1012KB（上限 960KB），一个多月后才开始的影展不必挤在首屏。
+const SOON_DAYS = 21;
+const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const activeIds = data => { const t = todayBJ(), soon = addDays(t, SOON_DAYS); return new Set((data.programmes || []).filter(p => p.ongoing || !p.end || (p.end >= t && (!p.start || p.start <= soon))).map(p => p.id)); };
 // 片目搜索影展名（2026-12-01）：honors 是长文、不进首屏，另给一份「年份 影展名」清单 fx 供搜索（规则与 shared/library.js 的 festList 一致）
 const honorBase = h => { const t = String(h == null ? '' : h), i = t.indexOf('｜'); return (i >= 0 ? t.slice(i + 1) : t).trim().split(/\s+[·•]\s+/)[0].trim(); };
 const festList = honors => { const out = []; (honors || []).forEach(h => { const b = honorBase(h); if (b && !out.includes(b)) out.push(b); }); return out; };

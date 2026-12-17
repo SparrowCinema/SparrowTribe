@@ -728,6 +728,7 @@ insert into sparrow_taste.films(id) values
 ('sd27-doc-short-program-1'),
 ('sd27-doc-short-program-2'),
 ('sd27-dogtown-and-z-boys'),
+('sd27-episodic-pilot-showcase'),
 ('sd27-fentanyl-inc'),
 ('sd27-fools-fire'),
 ('sd27-full-moon'),
