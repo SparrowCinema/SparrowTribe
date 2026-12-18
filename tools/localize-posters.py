@@ -101,11 +101,14 @@ def main():
                 print(f'  {fid}: {rel}')
             except Exception as e:  # 下载失败不阻止部署
                 failed += 1
-                if fid in FALLBACK_LABELS and (ROOT / f'posters/{fid}.jpg').is_file():
+                # 外链下载失败时，若本地还留着原来的影展卡片，就退回卡片，避免页面显示一张坏图
+                if (ROOT / f'posters/{fid}.jpg').is_file():
                     updated = json.loads(text)
                     item = next(f for f in updated['films'] if f['id'] == fid)
-                    item.update(poster=f'posters/{fid}.jpg', posterLabel=FALLBACK_LABELS[fid])
-                    text = json.dumps(updated, ensure_ascii=False, indent=1 if fid.startswith('sd27-') else 2) + '\n'
+                    label = FALLBACK_LABELS.get(fid, '官方剧照' if fid.startswith('sd27-') else '影展海报卡')
+                    item.update(poster=f'posters/{fid}.jpg', posterLabel=label)
+                    indent = 1 if text.startswith('{\n "') else 2
+                    text = json.dumps(updated, ensure_ascii=False, indent=indent) + '\n'
                     changed = True
                 print(f'::warning::外链海报未能本地化 {path.name} {fid}: {e}', file=sys.stderr)
         if changed:

@@ -426,7 +426,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt50289088"
+        "imdb": "tt50289088",
+        "lb": "ali-bens-spicy-meats"
       }
     },
     {
@@ -1173,6 +1174,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "i-dont-want-to-go-home-1"
       }
     },
     {
@@ -1319,8 +1323,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-jaguar.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/3/9/5/6/3/1439563-jaguar-1-0-1000-0-1500-crop.jpg?v=cf2d1320a0",
       "st": "影片呼应菲律宾电影大师利诺·布罗卡（Lino Brocka）1979年同名经典《美洲豹》，延续布罗卡与伊斯梅尔·贝尔纳尔的新现实主义批判传统，同时注入凌厉的新黑色电影质感。由菲律宾实力派演员伊利亚·坎拉斯与席德·卢塞罗担纲主演。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -1634,8 +1637,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-raccoon.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/6/8/1/7/8/1168178-raccoon-0-1000-0-1500-crop.jpg?v=838c7305f3",
       "st": "由美国独立喜剧怪才蒂姆·海德克领衔主演，Omnes Films 核心成员卡森·隆德（Carson Lund，曾执导《Eephus》）掌镜夜景摄影，搭配令人不安的合成器配乐，获鹿特丹总监盛赞为「喧闹而怪诞的类型颠覆喜剧」。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -2023,8 +2025,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-all-is-hidden.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://rotterdamfilms.com/wp-content/files_mf/1790873345AllisHiddenposter5.3high.jpg",
       "st": "荷兰、冰岛、波兰与比利时四国合拍，配乐由曾与安德烈·萨金塞夫合作《回归》的作曲家安德烈·杰尔加乔夫（Andrey Dergachev）操刀。影片借私密的家庭戏剧，映射当代欧洲的边境政治与道德责任。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -5604,7 +5605,8 @@
       },
       "poster": "https://m.media-amazon.com/images/M/MV5BMmI0OTUzY2MtMjU0Ni00Mjc3LTgyNjQtOTA4MDU4OTlkZTZmXkEyXkFqcGc@._V1_.jpg",
       "links": {
-        "imdb": "tt35467028"
+        "imdb": "tt35467028",
+        "lb": "aleque-issay"
       }
     },
     {
@@ -5975,8 +5977,7 @@
         "imdb": "tt43637955",
         "lb": "the-arrow-at-rest-at-every-instant-of-its"
       },
-      "poster": "posters/iffr27-the-arrow-at-rest.jpg",
-      "posterLabel": "影展海报卡"
+      "poster": "https://image.tmdb.org/t/p/original/uBjj3IoEhkFJaY2fWd4CvQJqbxV.jpg"
     },
     {
       "id": "iffr27-asta-nilssons-company",
@@ -6425,9 +6426,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "https://hips.hearstapps.com/hmg-prod/images/b526007b-7b74-49be-8b8d-3904684d9622.jpg",
+      "poster": "https://image.tmdb.org/t/p/original/2sapvk8OG1rmaS2PquLnfyoMvOS.jpg",
       "links": {
-        "lb": "chiikawa-the-movie-the-secret-of-the-mermaid"
+        "lb": "chiikawa-the-movie-the-secret-of-the-mermaid",
+        "imdb": "tt39026173"
       }
     },
     {
@@ -7623,7 +7625,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "https://1263469901.rsc.cdn77.org/images/2023/09/04/10503___external_file_3645823907212787171.jpg"
+      "poster": "https://image.tmdb.org/t/p/original/kqd6ABfQ1vv5A3rPVJC7CNBgwp3.jpg",
+      "links": {
+        "imdb": "tt0061879",
+        "lb": "the-end-of-august-at-the-hotel-ozone"
+      }
     },
     {
       "id": "iffr27-esarn-seven",
@@ -7838,8 +7844,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "posters/iffr27-final-transmissions-vol-1.jpg",
-      "posterLabel": "影展海报卡"
+      "poster": "https://image.tmdb.org/t/p/original/pMW0Avi1Vl8XqMBbqdHshRbtflu.jpg"
     },
     {
       "id": "iffr27-final-transmissions-vol-2",
@@ -7906,8 +7911,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "posters/iffr27-final-transmissions-vol-2.jpg",
-      "posterLabel": "影展海报卡"
+      "poster": "https://image.tmdb.org/t/p/original/pMW0Avi1Vl8XqMBbqdHshRbtflu.jpg"
     },
     {
       "id": "iffr27-florante-and-laura",
@@ -11502,7 +11506,7 @@
       "c": "日本",
       "min": 112,
       "reg": "as",
-      "dir": "针生悠司",
+      "dir": "针生悠伺",
       "dirO": "Yuji Hariu",
       "writers": [],
       "cast": [
@@ -11521,7 +11525,7 @@
         null
       ],
       "syn": "冲田律因过往的伤痛失去了归属感，在社会上找不到自己的位置。在与狱中囚犯的相遇和舞蹈中，他慢慢重新与人连接，找回自己。\n\n在这里，舞蹈不只是表演，而是一种身体语言，承载着痛苦、愤怒、孤独，以及被看见、被接纳的渴望。",
-      "bio": "针生悠司（Yuji Hariu），日本导演。",
+      "bio": "针生悠伺（Yuji Hariu），日本导演。",
       "editorial": "和别人跳舞，得先让出一点位置，再等对方跟上。律在监狱里学着重新接近别人，这些看起来很小的动作，恰好发生在一个连行动范围都被严格规定的地方。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
@@ -12485,8 +12489,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "posters/iffr27-the-space-between.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/6/5/4/4/1/1565441-the-space-between-2-0-1000-0-1500-crop.jpg?v=2817e05f68",
       "links": {
         "imdb": "tt39636110",
         "lb": "the-space-between-2"
