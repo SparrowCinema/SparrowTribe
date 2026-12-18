@@ -920,7 +920,7 @@
         "festival": "第56届鹿特丹国际电影节",
         "festivalEn": "56th International Film Festival Rotterdam",
         "kind": "festival",
-        "checked": "2026-12-17"
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -1005,7 +1005,7 @@
         "festival": "第56届鹿特丹国际电影节",
         "festivalEn": "56th International Film Festival Rotterdam",
         "kind": "festival",
-        "checked": "2026-12-17"
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -4763,12 +4763,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：包含连环凶案、血腥暴力、毒品、赌博与成人情色题材；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "partial",
-        "date": "2026-09",
+        "status": "verified",
+        "date": "2026-09-14",
         "festival": "第51届多伦多国际电影节",
         "festivalEn": "51st Toronto International Film Festival",
         "kind": "festival",
-        "checked": "2026-12-17"
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -5064,12 +5064,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：为纽约卡内基音乐厅现场钢琴独奏音乐纪录片，目前未见敏感内容；没有正式分级，音量与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "partial",
-        "date": "2026-10",
-        "festival": "北美限定公映",
-        "festivalEn": "North American theatrical release",
+        "status": "verified",
+        "date": "2026-11-20",
+        "festival": "美国限定院线公映",
+        "festivalEn": "US limited theatrical release",
         "kind": "theatrical",
-        "checked": "2026-12-17"
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -5511,12 +5511,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-03",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -5653,12 +5653,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1974-09-12",
+        "festival": "台湾院线公映",
+        "festivalEn": "Taiwan theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -5798,12 +5798,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2018-01-26",
+        "festival": "第41届哥德堡国际电影节",
+        "festivalEn": "41st Göteborg Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6025,12 +6025,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含失智与失忆；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2005-02-05",
+        "festival": "第28届哥德堡国际电影节",
+        "festivalEn": "28th Göteborg Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6107,12 +6107,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含道德困境、性内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-04",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6256,12 +6256,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含死亡与疾病；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1977-09-23",
+        "festival": "瑞典院线公映",
+        "festivalEn": "Swedish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6405,12 +6405,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-07-24",
+        "festival": "日本院线公映",
+        "festivalEn": "Japanese theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6625,12 +6625,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含恐怖意象；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2020-08-30",
+        "festival": "第24届幻想曲国际电影节",
+        "festivalEn": "24th Fantasia International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6700,12 +6700,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-11-26",
+        "festival": "印度尼西亚院线公映",
+        "festivalEn": "Indonesian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -6931,12 +6931,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含纳粹迫害；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-12-24",
+        "festival": "德国院线公映",
+        "festivalEn": "German theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -7080,12 +7080,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含大量血腥暴力、斩首；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-05-27",
+        "festival": "印度尼西亚院线公映",
+        "festivalEn": "Indonesian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -7152,12 +7152,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-08",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -7300,12 +7300,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含暴力、性别暴力；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-11",
+        "festival": "加拿大院线公映",
+        "festivalEn": "Canadian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -7371,12 +7371,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-05-16",
+        "festival": "第79届戛纳国际电影节",
+        "festivalEn": "79th Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -7450,12 +7450,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含自杀；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "1967-05",
+        "festival": "第20届戛纳国际电影节",
+        "festivalEn": "20th Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8190,12 +8190,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-29",
+        "festival": "第39届东京国际电影节",
+        "festivalEn": "39th Tokyo International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8261,12 +8261,12 @@
       },
       "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-11-05",
+        "festival": "德国院线公映",
+        "festivalEn": "German theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8339,12 +8339,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-23",
+        "festival": "英国院线公映",
+        "festivalEn": "UK theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8416,12 +8416,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含犯罪；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1975-11-16",
+        "festival": "瑞典院线公映",
+        "festivalEn": "Swedish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8787,12 +8787,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含谋杀、针对女性的暴力；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-16",
+        "festival": "西班牙院线公映",
+        "festivalEn": "Spanish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -8939,12 +8939,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含暴力、性暗示；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-05-18",
+        "festival": "第79届戛纳国际电影节",
+        "festivalEn": "79th Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9166,12 +9166,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含吸毒、贫困；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-05-20",
+        "festival": "第79届戛纳国际电影节",
+        "festivalEn": "79th Cannes Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9381,12 +9381,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-05",
+        "festival": "第83届威尼斯国际电影节",
+        "festivalEn": "83rd Venice International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9457,12 +9457,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含极端血腥暴力；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "2026年奇幻电影节",
+        "festivalEn": "2026 Fantastic Fest",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9537,12 +9537,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含枪支；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "第51届多伦多国际电影节",
+        "festivalEn": "51st Toronto International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9615,12 +9615,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含丧亲；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-08-13",
+        "festival": "德国院线公映",
+        "festivalEn": "German theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9692,12 +9692,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-09-16",
+        "festival": "院线公映",
+        "festivalEn": "Theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9836,12 +9836,12 @@
       },
       "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-16",
+        "festival": "比利时首映",
+        "festivalEn": "Belgian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -9915,12 +9915,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含附身、恐怖意象；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-06-11",
+        "festival": "马来西亚院线公映",
+        "festivalEn": "Malaysian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -10213,12 +10213,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-19",
+        "festival": "第21届罗马电影节",
+        "festivalEn": "21st Rome Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -10585,12 +10585,12 @@
       },
       "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1983-05-20",
+        "festival": "瑞典院线公映",
+        "festivalEn": "Swedish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -11165,12 +11165,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-08-27",
+        "festival": "印度尼西亚院线公映",
+        "festivalEn": "Indonesian theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -11246,12 +11246,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含血腥暴力、丧亲；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-09",
+        "festival": "2026年奇幻电影节",
+        "festivalEn": "2026 Fantastic Fest",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -11617,12 +11617,12 @@
       },
       "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1992-10-30",
+        "festival": "芬兰院线公映",
+        "festivalEn": "Finnish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -11774,12 +11774,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含战争暴力；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-27",
+        "festival": "第39届东京国际电影节",
+        "festivalEn": "39th Tokyo International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -11853,12 +11853,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含精神疾病、强烈的声光刺激（未核实）；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-24",
+        "festival": "第21届罗马电影节",
+        "festivalEn": "21st Rome Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12159,12 +12159,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含谋杀、尸体；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-06",
+        "festival": "第28届上海国际电影节",
+        "festivalEn": "28th Shanghai International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12234,12 +12234,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含恐怖意象、儿童处于危险中；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2022-07-25",
+        "festival": "第26届幻想曲国际电影节",
+        "festivalEn": "26th Fantasia International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12390,12 +12390,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含恐怖意象、丧亲；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-11-23",
+        "festival": "第2届多哈电影节",
+        "festivalEn": "2nd Doha Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12618,12 +12618,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含战争；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-05",
+        "festival": "第79届戛纳国际电影节影评人周",
+        "festivalEn": "65th Cannes Critics' Week",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12834,12 +12834,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-08-20",
+        "festival": "德国院线公映",
+        "festivalEn": "German theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -12912,12 +12912,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "2026-10-26",
+        "festival": "第39届东京国际电影节",
+        "festivalEn": "39th Tokyo International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -13141,12 +13141,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "verified",
+        "date": "1970-04-24",
+        "festival": "瑞典院线公映",
+        "festivalEn": "Swedish theatrical release",
+        "kind": "theatrical",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -13371,12 +13371,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：含种族偏见、恐怖意象；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-04",
+        "festival": "2026年俯瞰电影节",
+        "festivalEn": "2026 Overlook Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -13442,12 +13442,12 @@
       },
       "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-10",
+        "festival": "第36届圣彼得堡“致人类”国际电影节",
+        "festivalEn": "36th Message to Man International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
@@ -13665,12 +13665,12 @@
       },
       "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
-        "status": "pending",
-        "date": null,
-        "festival": null,
-        "festivalEn": null,
-        "kind": "unknown",
-        "checked": "2026-12-17"
+        "status": "partial",
+        "date": "2026-07",
+        "festival": "第30届幻想曲国际电影节",
+        "festivalEn": "30th Fantasia International Film Festival",
+        "kind": "festival",
+        "checked": "2026-12-18"
       },
       "aspectRatio": {
         "status": "unannounced",
