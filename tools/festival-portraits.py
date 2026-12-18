@@ -19,6 +19,17 @@ def get(r):
         assert r["id"] in known and known[r["id"]]["o"] == r["name"]
         assert re.fullmatch("[a-z0-9-]+",r["id"])
         url = r["image"]
+        if r.get('profile'):
+            import html
+            assert re.fullmatch(r'https://www.imdb.com/name/nm[0-9]+/?',url)
+            req=urllib.request.Request(url,headers={'User-Agent':'SparrowCinema portrait review','Accept-Language':'en-US'})
+            with urllib.request.build_opener(StaticOnly()).open(req,timeout=10) as page:
+                txt=page.read(1200000).decode("utf8")
+            tag=re.search(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>',txt,re.S)
+            ld=json.loads(tag.group(1))
+            assert ld['@type']=='Person' and ' '.join(html.unescape(ld['name']).split())==' '.join(r['name'].split())
+            url=ld['image']
+            assert url.startswith('https://m.media-amazon.com/images/M/')
         parsed = urllib.parse.urlsplit(url)
         assert parsed.scheme == "https" and parsed.netloc in ALLOWED
         with urllib.request.build_opener(StaticOnly()).open(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=15) as resp:
@@ -61,7 +72,7 @@ def process(r,raw):
     store["photos"].append(dict(id=ident,f=path,w=side,h=side,by=r.get("by",""),lic="",site=r["site"],src=r["src"],sq=1))
     used.add(r['src'])
     print("ADDED",ident)
-ALLOWED = set(["d17mj1ha1c2g57.cloudfront.net","zapdrupalfilesprod.s3.eu-central-1.amazonaws.com","m.media-amazon.com","www.lequipe.fr","www.berlinale-talents.de","cdn.prod.website-files.com","www.archoutloud.com","www.semainedelacritique.com","is1-ssl.mzstatic.com","cdn.adh.reperio.news","dafilms.com","img.festival-cannes.com","cdn-test.poetryfoundation.org","media.diariouno.com.ar","images.nu.nl","miro.medium.com","www.nippon.com","blogscdn.thehut.net","demifilm.id","d1nslcd7m2225b.cloudfront.net","i.vimeocdn.com","hypeabis.id","starbase.nfa.cz","www.lionheartv.net","focus.telerama.fr","www.unitedcharity.de","ikusmiraberriak.eu","filmform.gruppo.fi","screenanarchy.com","taz.de","images.khan.co.kr","sitgesfilmfestival.com","images.squarespace-cdn.com","img.zeit.de","br.web.img3.acsta.net","flxt.tmsimg.com","www.scolar.hu","oe1.orf.at","www.ioncinema.com","cdn.musicbed.com","chickeneggfilms.org","images.ctfassets.net","images.mubicdn.net","d1rzxhvrtciqq1.cloudfront.net","static.filmin.es","images.indianexpress.com","stypendiawarszawy.dwutygodnik.com","metadata-static.plex.tv","resizing.flixster.com","www.allkpop.com","s2-cbn.glbimg.com","ntvb.tmsimg.com","media.press.amazonmgmstudios.com","d11p0alxbet5ud.cloudfront.net","iv1.lisimg.com","br.web.img2.acsta.net","www.nga.gov","d3q27bh1u24u2o.cloudfront.net","medias.unifrance.org","cdn.filmmakermagazine.com","imgengine.khaleejtimes.com","cdn.sanity.io","media.baselineresearch.com","pic0.iqiyipic.com"])
+ALLOWED = set(["m.media-amazon.com","medias.unifrance.org","www.lefilmfrancais.com","screenanarchy.com","images.mubicdn.net","images.entertainment.ie","cdns.klimg.com","pics.filmaffinity.com","image.tmdb.org","m.media-amazon.com","www.centrepompidou.fr","www.ucr.edu","d3q27bh1u24u2o.cloudfront.net","www.witnessme.com","www.college.columbia.edu","chickeneggfilms.org","images.squarespace-cdn.com","images.thebrag.com","www.kviff.com","imgproxy.filmmakers.eu","www.imdb.com"])
 with concurrent.futures.ThreadPoolExecutor(4) as pool:
     for r,raw in zip(rows,pool.map(get,rows)):
         process(r,raw)
