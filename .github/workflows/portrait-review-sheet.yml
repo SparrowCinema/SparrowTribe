@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 20
       - name: Find candidates
-        run: node tools/find-commons-portraits.js --out review-sheets/candidates.json || (mkdir -p review-sheets && node tools/find-commons-portraits.js --out review-sheets/candidates.json)
+        run: mkdir -p review-sheets && node tools/find-commons-portraits.js --out review-sheets/candidates.json
       - name: Build contact sheets
         run: |
           pip install --quiet pillow
