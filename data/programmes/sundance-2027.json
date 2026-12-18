@@ -774,7 +774,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt42208274"
+   },
    "poster": "posters/sd27-20-20.jpg",
    "posterLabel": "官方剧照",
    "min": 99
@@ -859,7 +861,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt40189001",
+    "lb": "the-alchemy-of-being-okay"
+   },
    "poster": "posters/sd27-the-alchemy-of-being-okay.jpg",
    "posterLabel": "官方剧照",
    "min": 107
@@ -1101,7 +1106,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt44566931"
+   },
    "poster": "posters/sd27-here-for-the-weekend.jpg",
    "posterLabel": "官方剧照",
    "min": 106
@@ -1271,7 +1278,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt41743592"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/3/2/0/4/8/1532048-little-one-2-0-1000-0-1500-crop.jpg?v=6092452578",
    "min": 109,
    "stills": [
@@ -1444,7 +1453,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt22807058"
+   },
    "poster": "posters/sd27-thirstygirl.jpg",
    "posterLabel": "官方剧照",
    "min": 97
@@ -1696,7 +1707,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt39486281",
+    "lb": "verano-3"
+   },
    "poster": "posters/sd27-verano.jpg",
    "posterLabel": "官方剧照",
    "min": 110
@@ -2740,7 +2754,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt32546824",
+    "lb": "daughter-of-eden"
+   },
    "poster": "posters/sd27-daughter-of-eden.jpg",
    "posterLabel": "官方剧照"
   },
@@ -3076,7 +3093,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "the-mechanism-2027"
+   },
    "poster": "posters/sd27-the-mechanism.jpg",
    "posterLabel": "官方剧照",
    "min": 120
@@ -3160,7 +3179,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "memorial-3"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/3/0/2/9/9/1630299-memorial-3-0-1000-0-1500-crop.jpg?v=5c7ba7341c",
    "stills": [
     {
@@ -3245,7 +3266,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt52843388"
+   },
    "poster": "posters/sd27-rubberneck.jpg",
    "posterLabel": "官方剧照"
   },
@@ -3329,7 +3352,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt42096850"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/4/5/5/1/1694551-serra-0-1000-0-1500-crop.jpg?v=d356076ebb",
    "stills": [
     {
@@ -3418,7 +3443,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt15005274",
+    "lb": "sitora"
+   },
    "poster": "posters/sd27-sitora.jpg",
    "posterLabel": "官方剧照",
    "min": 98
@@ -3503,7 +3531,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt53210697"
+   },
    "poster": "posters/sd27-something-precious.jpg",
    "posterLabel": "官方剧照",
    "min": 88
@@ -3587,7 +3617,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt32828808",
+    "lb": "violence-violence"
+   },
    "poster": "posters/sd27-violence-violence.jpg",
    "posterLabel": "官方剧照",
    "min": 109
@@ -3732,7 +3765,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt53210729"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/4/5/2/4/1694524-because-the-night-1-0-1000-0-1500-crop.jpg?v=105aa69fae",
    "min": 87,
    "stills": [
@@ -3815,7 +3850,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "blue-sweater-with-a-yellow-hole"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/4/0/4/9/8/1440498-the-blue-sweater-with-a-yellow-hole-0-1000-0-1500-crop.jpg?v=9dbc33d804",
    "min": 136,
    "stills": [
@@ -4346,7 +4383,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "the-storyteller-2027"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/4/5/5/3/1694553-the-storyteller-2027-0-1000-0-1500-crop.jpg?v=a2109f489a",
    "min": 90,
    "stills": [
@@ -4670,7 +4709,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt37762784",
+    "lb": "ded-1"
+   },
    "poster": "posters/sd27-ded.jpg",
    "posterLabel": "官方剧照",
    "min": 105
@@ -5076,7 +5118,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt38891099",
+    "lb": "unknownia"
+   },
    "poster": "posters/sd27-unknownia.jpg",
    "posterLabel": "官方剧照",
    "min": 83
@@ -5238,7 +5283,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt38274563",
+    "lb": "bloodsuckers-2027"
+   },
    "poster": "posters/sd27-bloodsuckers.jpg",
    "posterLabel": "官方剧照",
    "min": 97
@@ -5278,7 +5326,7 @@
     null
    ],
    "syn": "1961 年，一名女子被困在意大利一座偏远的别墅里，被卷入一个由神秘、不死的女人们掌控的世界，那里充满诱惑与暴力。\n\n维基百科将本片列为哥特恐怖片，属吸血鬼题材；奥利维亚·库克饰演萨莉·毕晓普，哈里·劳蒂饰演沃瓦。",
-   "bio": "克洛伊·奥库诺（Chloe Okuno），美国导演、编剧，毕业于加州大学伯克利分校和美国电影学院（AFI，2014）。她的短片《Slut》（2014）获拉斯维加斯国际电影节最佳短片评审团奖，她还编导了恐怖选集片《V/H/S/94》中的段落《Storm Drain》。\n\n她的长片首作《监视者》（Watcher，2022）入围 2022 年圣丹斯电影节美国剧情片竞赛并在此首映。《新娘们》是她执导的第二部长片。",
+   "bio": "克洛伊·奥库诺（Chloe Okuno），美国导演、编剧，毕业于加州大学伯克利分校和美国电影学院（AFI，2014）。她的短片《Slut》（2014）获拉斯维加斯国际电影节最佳短片评审团奖，她还编导了恐怖选集片《V/H/S/94》中的段落《Storm Drain》。\n\n她的长片首作《监视者》（Watcher，2022）入围 2022 年圣丹斯电影节美国剧情片竞赛并在此首映。《新娘们》是她执导的第二部长片。\n\n在《监视者》里，她有意不给部分罗马尼亚语对白配上英文字幕，让观众和初到布加勒斯特的女主角一样，只能从身边人的表情和语气猜测谈话内容。",
    "editorial": "奥库诺的长片首作《监视者》就在圣丹斯首映。这次她把故事放到 1961 年的意大利别墅，拍一部关于诱惑与暴力的吸血鬼片。\n\n别墅把一个女人困住，却也让一群不会衰老的女人拥有自己的领地。站在门的两侧，「永远留在这里」可以是一种许诺，也可以是威胁。",
    "highlights": [
     "2027 圣丹斯电影节午夜单元，世界首映。",
@@ -5323,9 +5371,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
-   "poster": "posters/sd27-brides.jpg",
-   "posterLabel": "官方剧照",
+   "links": {
+    "imdb": "tt34377825"
+   },
+   "poster": "https://m.media-amazon.com/images/M/MV5BMzk4NTU1OGQtNDQ1Zi00ZTQxLWJiMmUtZDc3MGNjYmY5ZjUwXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
    "min": 115
   },
   {
@@ -5410,7 +5459,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt38785942"
+   },
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/1/1/8/4/1451184-crashout-1-0-1000-0-1500-crop.jpg?v=318c62fade",
    "min": 97,
    "stills": [
@@ -5526,8 +5577,8 @@
     null
    ],
    "syn": "1967 年冬天，北极地区一座偏远小镇的居民莫名其妙地开始做同样的、令人不安的夜惊噩梦。影片海报上写着「Bedoven 到底发生了什么？」，配图注明是这座小镇「最后一次有记录的航拍」，雪和黑暗几乎吞没了整个小镇。\n\n影片由克莱尔·库尔特（Clare Coulter）主演，在加拿大的冬天拍摄。乔什·萨弗迪和罗纳德·布朗斯坦通过新公司 Central Pictures 参与制片，A24 负责全球发行。萨弗迪接受采访时说，这部片子改变了「跳吓」的概念。本片入选 2027 年圣丹斯电影节午夜单元。",
-   "bio": "凯尔·爱德华·鲍尔（Kyle Edward Ball）早年经营 YouTube 频道 Bitesized Nightmares，根据网友留言描述的噩梦拍摄短片重现。他的长片首作《斯奇纳马林克》（Skinamarink，2022）在他位于埃德蒙顿的童年老家拍摄，预算约 1.5 万美元，主要靠众筹完成，2022 年在蒙特利尔奇幻电影节首映，后由 IFC Midnight 在北美院线发行、Shudder 上线，票房约 200 万美元。\n\n《梦乡》是他继《斯奇纳马林克》之后的新长片。",
-   "editorial": "《斯奇纳马林克》以极低成本和独特的童年恐惧感获得影评人好评，观众反应则非常两极。这次鲍尔把故事从一个家扩展到 1967 年北极小镇的集体噩梦。\n\n噩梦通常只有做梦的人能作证。一座小镇的人都能说出同一个梦，原本能用来安慰彼此的「我也梦到了」，忽然成了最令人不安的一句话。",
+   "bio": "凯尔·爱德华·鲍尔（Kyle Edward Ball）早年经营 YouTube 频道 Bitesized Nightmares，根据网友留言描述的噩梦拍摄短片重现。他的长片首作《斯金纳马林克》（Skinamarink，2022）在他位于埃德蒙顿的童年老家拍摄，预算约 1.5 万美元，主要靠众筹完成，2022 年在蒙特利尔奇幻电影节首映，后由 IFC Midnight 在北美院线发行、Shudder 上线，票房约 200 万美元。\n\n《梦乡》是他继《斯金纳马林克》之后的新长片。",
+   "editorial": "《斯金纳马林克》以极低成本和独特的童年恐惧感获得影评人好评，观众反应则非常两极。这次鲍尔把故事从一个家扩展到 1967 年北极小镇的集体噩梦。\n\n噩梦通常只有做梦的人能作证。一座小镇的人都能说出同一个梦，原本能用来安慰彼此的「我也梦到了」，忽然成了最令人不安的一句话。",
    "highlights": [
     "2027 圣丹斯电影节午夜单元，世界首映。",
     "《斯奇纳马林克》导演凯尔·爱德华·鲍尔的新长片。",
@@ -5571,7 +5622,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt34346088",
+    "lb": "the-land-of-nod"
+   },
    "min": 94
   },
   {
@@ -5826,7 +5880,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt53228322"
+   },
    "poster": "posters/sd27-salsa-sangre.jpg",
    "posterLabel": "官方剧照",
    "min": 90
@@ -5970,7 +6026,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt11821742",
+    "lb": "the-animated-mind-of-oliver-sacks"
+   },
    "poster": "posters/sd27-the-animated-mind-of-oliver-sacks.jpg",
    "posterLabel": "官方剧照",
    "min": 97
@@ -6196,7 +6255,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt37898908",
+    "lb": "the-chaperones"
+   },
    "poster": "posters/sd27-the-chaperones.jpg",
    "posterLabel": "官方剧照",
    "min": 112
@@ -6276,7 +6338,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt52957441",
+    "lb": "dear-kevin-bacon"
+   },
    "poster": "posters/sd27-dear-kevin-bacon.jpg",
    "posterLabel": "官方剧照",
    "min": 96
@@ -6594,7 +6659,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt10763142"
+   },
    "poster": "posters/sd27-kate-might-die.jpg",
    "posterLabel": "官方剧照",
    "min": 96
@@ -6902,7 +6969,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "the-muff-diving-palace-of-wonder"
+   },
    "poster": "posters/sd27-the-muff-diving-palace-of-wonder.jpg",
    "posterLabel": "官方剧照",
    "min": 85
@@ -7381,7 +7450,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt34771311",
+    "lb": "rubber-hut"
+   },
    "poster": "posters/sd27-rubber-hut.jpg",
    "posterLabel": "官方剧照",
    "min": 90
@@ -7468,7 +7540,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt16912198",
+    "lb": "samo-lives"
+   },
    "poster": "posters/sd27-samo-lives.jpg",
    "posterLabel": "官方剧照",
    "min": 138
@@ -7554,7 +7629,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt39370560"
+   },
    "poster": "posters/sd27-scorn.jpg",
    "posterLabel": "官方剧照",
    "min": 97
@@ -7640,7 +7717,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt39161138",
+    "lb": "shiver-2027-1"
+   },
    "poster": "posters/sd27-shiver.jpg",
    "posterLabel": "官方剧照",
    "min": 119
@@ -7811,7 +7891,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt38162465",
+    "lb": "turpentine"
+   },
    "poster": "posters/sd27-turpentine.jpg",
    "posterLabel": "官方剧照",
    "min": 112
@@ -7888,7 +7971,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt48504576"
+   },
    "poster": "posters/sd27-walk-of-life.jpg",
    "posterLabel": "官方剧照",
    "min": 149
@@ -8191,7 +8276,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt39747609",
+    "lb": "the-worst-1"
+   },
    "poster": "posters/sd27-the-worst.jpg",
    "posterLabel": "官方剧照",
    "min": 99
@@ -8928,7 +9016,7 @@
     "sensory": "unverified"
    },
    "contentNote": "四部试播集合场放映，其中《性同意年龄》涉及性与心理健康议题，《好女儿》涉及照护晚期帕金森病患者；具体画面与声效待核实。",
-   "editorial": "四部试播集一场看完，都是 20 到 40 分钟的首集，适合一次了解今年圣丹斯剧集单元里最独立的几部新作。",
+   "editorial": "四个试播集都把人生的窘境放在第一集。喜剧演员离开舞台，年轻演员面临解约，漫无目的的女人抓住一件怪事，奎因则要照顾病重的父亲。连看时可以把自己放在选剧人的位置上，哪一集结束后，你最想知道这个人明天怎么过？",
    "parts": [
     {
      "cn": "性同意年龄",
@@ -9078,7 +9166,10 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt37748332",
+    "lb": "diamond-2026"
+   },
    "poster": "posters/sd27-diamond.jpg",
    "posterLabel": "官方剧照"
   },
@@ -9157,7 +9248,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt43704509"
+   },
    "poster": "posters/sd27-queer-edward-ii.jpg",
    "posterLabel": "官方剧照"
   },
@@ -9241,7 +9334,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "imdb": "tt22696676"
+   },
    "poster": "posters/sd27-halima.jpg",
    "posterLabel": "官方剧照",
    "min": 70
@@ -9328,7 +9423,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "the-neverending-pillow-fort"
+   },
    "poster": "posters/sd27-the-neverending-pillow-fort.jpg",
    "posterLabel": "官方剧照",
    "min": 85
@@ -9358,7 +9455,7 @@
     null
    ],
    "syn": "1964年，英国一群7岁的孩子在镜头前谈论自己和未来。此后每隔七年，摄制组都回去拜访他们，记录他们的学业、工作、婚姻和家庭，以及阶级出身对人生的影响。\n\n这部长片版是《人生七年》系列的终章。14位受访者如今已到70岁，片中回顾了他们走过的一生，也面对衰老和已经离世的同伴。",
-   "bio": "阿西夫·卡帕迪亚1972年生于伦敦北部，是英国导演，以档案素材构建叙事的纪录片著称。他的首部长片《勇士》（2001）获两项英国电影学院奖；《永远的车神》（2010）获英国电影学院奖最佳纪录片，并获2011年圣丹斯电影节世界电影纪录片观众奖；《艾米》获奥斯卡最佳纪录长片。\n\n他还执导了《马拉多纳》和在威尼斯非竞赛展映的《2073》（2024）。他说《人生七年》是自己最喜欢的纪录片系列，迈克尔·艾普特2021年去世后，由他接手拍摄终章。",
+   "bio": "阿西夫·卡帕迪亚1972年生于伦敦北部，是英国导演，以档案素材构建叙事的纪录片著称。他的首部长片《勇士》（2001）获两项英国电影学院奖；《永远的车神》（2010）获英国电影学院奖最佳纪录片，并获2011年圣丹斯电影节世界电影纪录片观众奖；《艾米》获奥斯卡最佳纪录长片。\n\n他还执导了《马拉多纳》和在威尼斯非竞赛展映的《2073》（2024）。他说《人生七年》是自己最喜欢的纪录片系列，迈克尔·艾普特2021年去世后，由他接手拍摄终章。\n\n制作《艾米》时，卡帕迪亚将采访者的声音铺在旧影像上，让人们多年后的回忆和当时的画面相互印证。接手《人生七年》后，他面对的是一群已经反复观看、评论过自己旧影像的人。",
    "editorial": "《人生七年》从1964年拍到今天，是电视史上最有影响力的纪录片系列之一。\n\n隔七年问一次同样的问题，答案在变，问题本身也会老去。小时候被问将来想做什么的人，到了七十岁，是否还愿意让七岁时说过的一句话替自己的一生开场？",
    "highlights": [
     "2027 圣丹斯电影节「特别放映」单元，长片版世界首映。",
@@ -9404,8 +9501,7 @@
     "lb": "unverified"
    },
    "links": {},
-   "poster": "posters/sd27-70up.jpg",
-   "posterLabel": "官方剧照",
+   "poster": "https://cdn.sheffdocfest.com/sites/default/files/styles/max_2600x2600/public/publication/3d2899dc-66d8-4503-b52e-a0596dbf4c42.png.jpg?itok=KRxfuy4J",
    "min": 123
   },
   {
@@ -9634,7 +9730,9 @@
     "mc": "unverified",
     "lb": "unverified"
    },
-   "links": {},
+   "links": {
+    "lb": "body-in-plural"
+   },
    "poster": "posters/sd27-body-in-plural.jpg",
    "posterLabel": "官方剧照",
    "min": 74
@@ -9838,8 +9936,8 @@
     null
    ],
    "syn": "从芝加哥大学时代满怀憧憬的青春爱恋，到步入成年现实的十年间，三位好友共同经历了爱情、失落与意想不到的情感联结。\n\n本片为 2027 年圣丹斯电影节闭幕片，将于 1 月 29 日在科罗拉多大学麦基礼堂举行世界首映。",
-   "bio": "格雷格·奎达尔（Greg Kwedar），美国导演、编剧与制片人，与克林特·本特利长期搭档创作。前作《监狱剧院》（Sing Sing）获第 97 届奥斯卡三项提名，曾参与编剧、制片《骑师》（Jockey）与《火车梦》（Train Dreams）。",
-   "editorial": "2027 年圣丹斯迁址博尔德首届特别恢复设立的闭幕片单元。格雷格·奎达尔与克林特·本特利继《骑师》《监狱剧院》《火车梦》后再携新作回归，由蕾切尔·布罗斯纳安、查尔斯·梅尔顿与威尔·保尔特演绎横跨十年的青春与成年变奏。",
+   "bio": "格雷格·奎达尔（Greg Kwedar），美国导演、编剧与制片人，与克林特·本特利长期搭档创作。前作《监狱剧院》（Sing Sing）获第 97 届奥斯卡三项提名，曾参与编剧、制片《骑师》（Jockey）与《火车梦》（Train Dreams）。\n\n两人的合作也包括轮换导演的位置。《Transpecos》由奎达尔执导，下一部《骑师》换成本特利执导，到了《监狱剧院》又由奎达尔担任导演。",
+   "editorial": "2027 年圣丹斯迁址博尔德首届特别恢复设立的闭幕片单元。格雷格·奎达尔与克林特·本特利继《骑师》《监狱剧院》《火车梦》后再携新作回归，由蕾切尔·布罗斯纳安、查尔斯·梅尔顿与威尔·保尔特演绎横跨十年的青春与成年变奏。\n\n三位好友的十年，意味着同一段往事至少有三种记法。大学时的一句许诺，对一个人可能早已失效，对另一个人却仍然决定着现在的生活。留意每次时间跳跃之后，谁还沿用上一次见面时的相处方式。",
    "highlights": [
     "2027 年圣丹斯电影节官方闭幕片（首映单元世界首映）。",
     "《监狱剧院》导演格雷格·奎达尔与编剧克林特·本特利再度联手。",
@@ -9874,7 +9972,11 @@
    },
    "poster": "posters/sd27-saturn-return.jpg",
    "posterLabel": "官方剧照",
-   "st": "影片由 Plan B Entertainment 制片（迪·加德纳、杰里米·克莱纳、艾米丽·沃尔夫任制片人），于 2026 年 12 月 17 日由圣丹斯学院正式宣布为 2027 年圣丹斯电影节闭幕片，定于 2027 年 1 月 29 日晚 8 时在科罗拉多大学博尔德分校麦基礼堂举行世界首映，也标志着圣丹斯闭幕片首映档期的正式回归。"
+   "st": "影片由 Plan B Entertainment 制片（迪·加德纳、杰里米·克莱纳、艾米丽·沃尔夫任制片人），于 2026 年 12 月 17 日由圣丹斯学院正式宣布为 2027 年圣丹斯电影节闭幕片，定于 2027 年 1 月 29 日晚 8 时在科罗拉多大学博尔德分校麦基礼堂举行世界首映，也标志着圣丹斯闭幕片首映档期的正式回归。",
+   "links": {
+    "imdb": "tt38134777",
+    "lb": "saturn-return-2"
+   }
   },
   {
    "id": "sd27-new-frontier-short-program",
@@ -9899,7 +10001,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「新前沿短片单元」，共收录 6 部入围短片，包含《i wonder shall i fly》、《I Fear I Dissolve My Voice》、《The Chinese Lady》、《Celestial Attraction》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「新前沿短片单元」合映 6 部新作。",
+   "editorial": "家庭录像、古老的银杏树、被后人视作祖先的器物，在这组作品里都能承担叙述者的角色。它们保存时间的方式各不相同。一段影像可以回放，一棵树却只能继续生长。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（新前沿短片单元）"
    ],
@@ -10016,7 +10118,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「午夜短片单元」，共收录 7 部入围短片，包含《Black Egg》、《Fingerbang》、《Forerunner》、《Bagman》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「午夜短片单元」合映 7 部新作。",
+   "editorial": "观察野生动物的摄像头本来要在无人时工作，模仿喜剧明星的演员则得有人看才算完成工作。把这两个处境放在一起，午夜场最令人不安的问题浮现出来，当表演者和观众都无法确认对方是谁，谁还掌握主动？",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（午夜短片单元）"
    ],
@@ -10144,7 +10246,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「纪录短片单元 2」，共收录 7 部入围短片，包含《New Trees》、《Loud》、《The Death and Life of Martha Roth》、《The Boys Who Never Saw The Snow》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「纪录短片单元 2」合映 7 部新作。",
+   "editorial": "一位父亲拍下儿子最难堪的失败，街头海报则主动邀请陌生人靠近。两种拍摄关系之间隔着一个常被忽略的选择，被记录的人有没有机会说，今天请把摄影机收起来？",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（纪录短片单元 2）"
    ],
@@ -10272,7 +10374,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「纪录短片单元 1」，共收录 4 部入围短片，包含《Florence from Ohio》、《Miner》、《The Battle of Chiaraje》、《A Month in Minnesota》。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「纪录短片单元 1」合映 4 部新作。",
+   "editorial": "从一箱旧录像带到战火之下的工作现场，这组作品把家庭记忆和公共事件放在一起。看旧影像时，可以试着分辨当年按下录制键的人想留下什么，以及今天重新打开它的人究竟在寻找什么。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（纪录短片单元 1）"
    ],
@@ -10367,7 +10469,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「动画短片单元」，共收录 8 部入围短片，包含《PLEASE》、《Uka-uka》、《The Ineffable Hum》、《Intellectual Power》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「动画短片单元」合映 8 部新作。",
+   "editorial": "这组动画里，去看医生和找一只虾做心理咨询都很自然。动画让难以启齿的感觉先获得形状，等到观众接受了这些世界各自的规矩，最荒诞的场面反而可能让人想起一次很平常的谈话。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（动画短片单元）"
    ],
@@ -10506,7 +10608,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 5」，共收录 7 部入围短片，包含《Elderwood》、《A Tenderness》、《Man Made Lake》、《Ephemeral River》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 5」合映 7 部新作。",
+   "editorial": "养老社区、封闭住宅区、高中派对，几道门把人生的不同阶段划成各自的小圈子。连看时可以留意每个人怎么获得入场资格，谁靠邀请，谁靠亲缘，谁已经身在其中却仍然像个外人。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（短片单元 5）"
    ],
@@ -10634,7 +10736,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 4」，共收录 6 部入围短片，包含《Till The Milk Runs Dry》、《Jimmy’s Custom Coffin》、《Untitled Woman》、《Apple Pie》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 4」合映 6 部新作。",
+   "editorial": "吉米想亲自设计自己的葬礼，道恩在自画像课上重新看见自己，克里斯蒂安却要在晚餐桌上证明自己会弹钢琴。三个人都想决定别人怎样记住自己，偏偏都得借助别人的目光。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（短片单元 4）"
    ],
@@ -10751,7 +10853,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 3」，共收录 7 部入围短片，包含《How to Hold Animals》、《And If Thuy Didn’t Exist》、《Donuts》、《Prospect and Refuge》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 3」合映 7 部新作。",
+   "editorial": "一趟去录像店的夜行和一次与偶像的见面，都从对别人的作品着迷开始。放在同一场里，选一部电影、试着写作、向崇拜的人靠近，像是一个观众逐渐想要加入故事的几个阶段。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（短片单元 3）"
    ],
@@ -10879,7 +10981,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 2」，共收录 6 部入围短片，包含《Trimmed》、《Brace Yourself》、《Erresir’》、《Superfake》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 2」合映 6 部新作。",
+   "editorial": "从柏林的舞蹈试镜到一只名牌手袋，这组短片里有许多看得见的愿望。最难辨认的往往是愿望实现之后的那一刻，一个人拿到自己想要的东西，还得继续扮演那个配得上它的人吗？",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（短片单元 2）"
    ],
@@ -10996,7 +11098,7 @@
     null
    ],
    "syn": "2027 年圣丹斯电影节官方短片合辑「短片单元 1」，共收录 6 部入围短片，包含《States》、《God Loves a Terrier》、《Wild Bird》、《Unidentified Objects》 等。",
-   "editorial": "本届圣丹斯从 10,512 部投稿中精选 65 部短片编排为多组专题合辑，本组「短片单元 1」合映 6 部新作。",
+   "editorial": "负担家庭开支的移民、靠另一份工作付账的演员、看到旁人被奉为英雄的男人，都在做着与外界评价不完全相称的事。把这些人物放在一场里看，谁的劳动被看见、谁能得到署名，就成了一条暗线。",
    "honors": [
     "入围｜2027 圣丹斯电影节 短片单元（短片单元 1）"
    ],
