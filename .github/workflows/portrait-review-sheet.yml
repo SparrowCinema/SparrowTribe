@@ -1,0 +1,64 @@
+name: Portrait review sheet (scratch)
+# 临时：把维基共享资源候选头像拼成带编号的对照图，提交回这个分支，便于逐张核对。不合并到 main。
+on:
+  push:
+    branches: [claude/portrait-sheet]
+    paths: [.github/workflows/portrait-review-sheet.yml]
+permissions:
+  contents: write
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Find candidates
+        run: node tools/find-commons-portraits.js --out review-sheets/candidates.json || (mkdir -p review-sheets && node tools/find-commons-portraits.js --out review-sheets/candidates.json)
+      - name: Build contact sheets
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import json, io, urllib.request, time
+          from PIL import Image, ImageDraw, ImageFont
+          d = json.load(open('review-sheets/candidates.json'))
+          rows = d['rows']
+          font = ImageFont.load_default(size=16) if hasattr(ImageFont, 'load_default') else None
+          def get(u):
+              for i in range(3):
+                  try:
+                      r = urllib.request.Request(u, headers={'User-Agent': 'SparrowTribe portrait review (github actions)'})
+                      return Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=30).read())).convert('RGB')
+                  except Exception as e:
+                      time.sleep(2)
+              return None
+          W, H, PER = 220, 260, 10
+          index = []
+          for s in range(0, len(rows), PER):
+              chunk = rows[s:s+PER]
+              cols = max(len(r['options']) for r in chunk)
+              sheet = Image.new('RGB', (40 + cols * W, len(chunk) * (H + 30)), 'white')
+              dr = ImageDraw.Draw(sheet)
+              for ri, r in enumerate(chunk):
+                  y = ri * (H + 30)
+                  dr.text((4, y + 2), f"{s+ri}  {r['id']}  {r.get('o','')}", fill='black', font=font)
+                  for ci, o in enumerate(r['options']):
+                      im = get(o['thumb'])
+                      if im:
+                          im.thumbnail((W - 10, H - 10))
+                          sheet.paste(im, (40 + ci * W, y + 26))
+                      dr.text((40 + ci * W, y + 26), f"{s+ri}.{ci}", fill='red', font=font)
+                      index.append(dict(key=f"{s+ri}.{ci}", id=r['id'], image=o['image'], src=o['src'], lic=o['lic'], size=o['size']))
+              sheet.save(f'review-sheets/sheet-{s//PER:02d}.jpg', quality=80)
+          json.dump(index, open('review-sheets/index.json', 'w'), ensure_ascii=False, indent=1)
+          print(len(rows), 'people', len(index), 'images')
+          PY
+      - name: Commit sheets
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add review-sheets
+          git commit -m "portrait review sheets [skip ci]"
+          git push
