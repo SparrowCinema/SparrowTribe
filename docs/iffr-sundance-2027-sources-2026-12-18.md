@@ -654,3 +654,64 @@
 - https://www.wgfoundation.org/events/all/2026/2/12/beyond-words-2026
 - https://www.imdb.com/news/ni65126675/
 - https://www.samuelgoldwynfilms.com/wp-content/uploads/2016/11/TRANPECOS-PRESS-NOTES-THEATRICAL_web.pdf#page=12
+
+## iffr27-about-horses-wives-and-weapons · 补充资料
+
+- https://www.flandersimage.com/titles/about-horses-wives-and-weapons
+
+## iffr27-alle-wegen-leiden-naar-rieme · 补充资料
+
+- https://www.flandersimage.com/titles/all-roads-lead-to-rieme
+
+## iffr27-dau · 补充资料
+
+- https://www.viennale.at/en/film/dau
+
+## iffr27-gregor · 补充资料
+
+- https://sitgesfilmfestival.com/en/film/2026/gregor
+- https://www.annecyfestival.com/en/the-festival/official-selection/feature-films/2026-feature-films-midnight-specials/gregor
+- https://cineuropa.org/en/film/492736/
+- https://nextfilmdistribution.com/gregor/
+
+## iffr27-head-of-a-woman · 补充资料
+
+- https://www.imdb.com/title/tt0119486/
+- https://www.filminstitutet.se/globalassets/3.-se-och-samtala-om-film/cinemateket_stockholm/2024/vt-24/cinemateket-programtidning-varen-24-webb.pdf#page=60
+- https://www.moviezine.se/movies/en-kvinnas-huvud
+- https://www.imdb.com/title/tt0119486
+
+## iffr27-jean · 补充资料
+
+- https://www.accattonefilms.be/films/jean/
+
+## iffr27-modern-people · 补充资料
+
+- https://www.filminstitutet.se/sv/fa-kunskap-om-film/ta-del-av-filmsamlingarna/filmer/moderna-manniskor/
+- https://www.imdb.com/title/tt0085955/
+- https://www.imdb.com/title/tt0085955
+- https://www.modernamuseet.se/sv/stockholm/utstallningar/marie-louise-ekman/biografi-marie-louise-ekman/
+
+## iffr27-the-most-delicate-flower · 补充资料
+
+- https://www.germanfilmsquarterly.de/upc4_26_4.html
+
+## iffr27-nayttelija · 补充资料
+
+- https://www.ses.fi/company/bufo-oy/
+- https://www.filmfestival.be/en/film/tuhlaajapoika-the-prodigal-son
+
+## iffr27-powder · 补充资料
+
+- https://cineuropa.org/en/film/2084
+
+## iffr27-save-the-last-dance-for-me · 补充资料
+
+- https://bluray.highdefdigest.com/158375/thefilmsofhisayasusatovolume4softskinsavethelastdanceformesurveymapofaparadiselost.html
+- https://www.youtube.com/watch?v=3FZsC2RppEw
+- https://mubi.com/en/us/films/office-lady-rape-disgrace
+- https://videomatica.com/products/films-of-hisayasu-sato-the-volume-4-soft-skin-save-the-last-dance-for-me-survey-map-of-paradise-lost-us-import-blu-ray
+
+## iffr27-les-yeux-fermes · 补充资料
+
+- https://www.velouria-pictures.com/les-yeux-fermes/
