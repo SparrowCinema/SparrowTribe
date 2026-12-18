@@ -83,7 +83,8 @@
         "lb": "unverified"
       },
       "links": {
-        "lb": "in-the-name-of-galeela"
+        "lb": "in-the-name-of-galeela",
+        "imdb": "tt50289086"
       }
     },
     {
@@ -167,7 +168,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt3883738"
+        "imdb": "tt3883738",
+        "lb": "kids-go-free"
       }
     },
     {
@@ -253,7 +255,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt36839935"
+        "imdb": "tt36839935",
+        "lb": "the-muglur"
       }
     },
     {
@@ -338,7 +341,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt31614071"
+        "imdb": "tt31614071",
+        "lb": "portrait-of-a-young-criminal"
       }
     },
     {
@@ -411,8 +415,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-ali-and-bens-spicy-meats.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://m.media-amazon.com/images/M/MV5BYTVkMGRiZGItMzExOS00NmQ1LWE5ZTMtY2RiNTQ1OGU3NjJkXkEyXkFqcGc@._V1_.jpg",
       "st": "影片由 Feisk Productions 制作、Abnormal Studios 负责全球销售。费萨尔·阿齐祖丁同时担任编剧、剪辑与联合摄影（与黄锦添 Wong Kam Thim 合作），布兰登·沈（Brandon Shen）配乐。\n\n鹿特丹策展人评价该片以充满手工趣味的荒诞笑料与重口桥段开场，继而深入「人吃人」世界的道德暗面，辛辣讽刺沉迷于金钱、名声与权力的虚无消费社会——「一道只适合胃口够硬观众的猛料」。",
       "ratingsChecked": "2026-12-06",
       "ratingStatus": {
@@ -512,7 +515,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt50289087"
+        "imdb": "tt50289087",
+        "lb": "karl-marx-luanda"
       }
     },
     {
@@ -589,6 +593,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "the-lapse"
       }
     },
     {
@@ -671,6 +678,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "tehran-the-obscure-atelier-of-desire"
       }
     },
     {
@@ -740,8 +750,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-waiting-room.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://m.media-amazon.com/images/M/MV5BODRmZDA3NzAtODhkYS00Y2RhLWI0ZjAtOGEyNjQ2ZmVjZTIzXkEyXkFqcGc@._V1_.jpg",
       "st": "影片由法国知名独立制片公司 UNITÉ 出品，布鲁诺·纳翁（Bruno Nahon）与托马·莫尔万（Thomas Morvan）制片，戴安娜·赫加齐（Diana Hegazy）掌镜，夏洛特·蒙克·本斯滕（Charlotte Munch Bengsten）剪辑，圣地亚哥·多兰（Santiago Dolan）配乐。\n\n法语原片名《Les témoins》意为「见证者」，与英文片名《Waiting Room》形成双重隐喻，将宏大冲突浓缩为一个家庭在异乡客厅里漫长一年的呼吸与等待。",
       "ratingsChecked": "2026-12-06",
       "ratingStatus": {
@@ -750,6 +759,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt52119748",
+        "lb": "les-temoins"
       }
     },
     {
@@ -838,7 +851,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt29256271"
+        "imdb": "tt29256271",
+        "lb": "yiannis"
       }
     },
     {
@@ -912,8 +926,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-candy-kings.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/8/2/2/8/6/1682286-candy-kings-0-600-0-900-crop.jpg?v=800416c730",
       "st": "由丹麦制片公司 Hyæne Film 制作、Daniel Mühlendorph 制片，Stroud Rohde Pearce 担任摄影，REinvent Yellow 负责国际销售，丹麦院线定档 2027 年 3 月 18 日。\n\n鹿特丹电影节总监瓦尼亚·卡卢杰尔契奇（Vanja Kaludjercic）评价本片「让一桩犯罪故事化作对父爱的温柔凝视」，并将开闭幕片献给从首作起便与鹿特丹一路同行的作者导演。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -924,7 +937,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt39328519"
+        "imdb": "tt39328519",
+        "lb": "candy-kings"
       }
     },
     {
@@ -1007,6 +1021,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt53251985",
+        "lb": "rita-and-wil"
       }
     },
     {
@@ -1229,6 +1247,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt45442459"
       }
     },
     {
@@ -1465,6 +1486,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "manantial"
       }
     },
     {
@@ -1540,6 +1564,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt53313180"
       }
     },
     {
@@ -1698,6 +1725,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "truntum-the-door-that-finally-opened"
       }
     },
     {
@@ -1846,6 +1876,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "the-water-with-a-thousand-arms"
       }
     },
     {
@@ -1920,6 +1953,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt48512237",
+        "lb": "who-stole-my-cross"
       }
     },
     {
@@ -1998,7 +2035,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt4972612"
+        "imdb": "tt4972612",
+        "lb": "all-is-hidden"
       }
     },
     {
@@ -2075,6 +2113,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "all-that-exists"
       }
     },
     {
@@ -2149,6 +2190,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "djambola"
       }
     },
     {
@@ -2229,6 +2273,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "if-on-a-summer-night"
       }
     },
     {
@@ -2387,6 +2434,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt53426373",
+        "lb": "mr-libeskind-close-your-eyes"
       }
     },
     {
@@ -2540,6 +2591,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt53578029"
       }
     },
     {
@@ -2695,6 +2749,7 @@
         "lb": "unverified"
       },
       "links": {
+        "imdb": "tt40623449",
         "lb": "veha"
       }
     },
@@ -2772,6 +2827,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "what-god-thinks-about-animals"
       }
     },
     {
@@ -2847,6 +2905,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "zemfo"
       }
     },
     {
@@ -2922,6 +2983,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "about-colors"
       }
     },
     {
@@ -3062,8 +3126,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-earbug.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/0/5/5/8/2/1505582-earbug-0-600-0-900-crop.jpg?v=6222c8f2a4",
       "st": "在卡夫卡与梵高耳朵的文学艺术互文之间，影片以极富张力的独立动画画风，将半地下室青年创作者的迷茫、异化与艺术野心具象化为一场科幻与现实交融的心灵突围。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -3139,8 +3202,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-jani-be-good.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/2/3/2/8/1282328-jani-be-good-0-600-0-900-crop.jpg?v=fadf325935",
       "st": "入选第56届鹿特丹国际电影节「未来之光」单元并举行欧洲首映。鹿特丹策展团队称其「在欲言又止的家庭摩擦中捕捉到动人温柔，是一部真正意义上的治愈系成长电影」。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -3151,6 +3213,7 @@
         "lb": "unverified"
       },
       "links": {
+        "imdb": "tt39673642",
         "lb": "jani-be-good"
       }
     },
@@ -3311,6 +3374,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "kaktarua"
       }
     },
     {
@@ -3391,6 +3457,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt40572876",
+        "lb": "light-no-light"
       }
     },
     {
@@ -3613,8 +3683,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-one-sky-is-not-enough.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/9/6/0/8/1699608-one-sky-is-not-enough-0-600-0-900-crop.jpg?v=e4afc288f8",
       "st": "入选第56届鹿特丹国际电影节「未来之光」单元并举行世界首映。70分钟的克制篇幅将一座战后社区诠释为承载无数个体微经验的记忆容器。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -3625,7 +3694,8 @@
         "lb": "unverified"
       },
       "links": {
-        "imdb": "tt39705497"
+        "imdb": "tt39705497",
+        "lb": "one-sky-is-not-enough"
       }
     },
     {
@@ -3701,6 +3771,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt43630630",
+        "lb": "outer-heavens"
       }
     },
     {
@@ -3773,6 +3847,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt43747904",
+        "lb": "por-arte-de-magia"
       }
     },
     {
@@ -3851,6 +3929,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "rozalina"
       }
     },
     {
@@ -3923,6 +4004,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "when-ready-the-hay-sings"
       }
     },
     {
@@ -3987,8 +4071,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-the-whole-picture.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/9/6/0/9/1699609-the-whole-picture-0-600-0-900-crop.jpg?v=3cf84b33b1",
       "st": "入选第56届鹿特丹国际电影节「未来之光」单元世界首映。影片用大量奇异的手工戏服与旧物搭建的绚丽场景，以彻底的「模拟手工电影」姿态对抗冰冷的数字极权与僵化的「英雄之旅」套路。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
@@ -3997,6 +4080,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt15211018",
+        "lb": "the-whole-picture"
       }
     },
     {
@@ -4220,6 +4307,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "how-to-ride-a-bike"
       }
     },
     {
@@ -4441,6 +4531,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "lb": "tracing-broken-lines"
       }
     },
     {
@@ -4555,7 +4648,7 @@
         null,
         null,
         null,
-        null
+        3
       ],
       "syn": "近未来的日本，建筑师音音（绫濑遥 饰）与经营建筑公司的丈夫健介（山本大悟 饰）迎回了一个特殊的「儿子」——依据亡子数据重建的仿生机器人男孩翔。\n\n面对这个既熟悉又陌生的孩子，母亲在愧疚中小心翼翼，父亲却暗自试图借此解开儿子当年离世的谜团；而拥有秘密生活的翔，究竟渴望成为什么？片名源自《小王子》的典故：是枝裕和借此温柔叩问，想象力与爱是否只属于人类。",
       "bio": "是枝裕和（Kore-eda Hirokazu），日本当代电影大师，凭《小偷家族》荣获戛纳金棕榈奖，代表作还包括《幻之光》《无人知晓》《步履不停》《如父如子》《怪物》等。自1996年长片首作《幻之光》起，他已与鹿特丹相伴三十年。",
@@ -4598,13 +4691,18 @@
       "medium": "DCP",
       "poster": "https://media.eiga.com/images/buzz/124010/c6f85e6321fd2f84/640.jpg",
       "st": "由是枝裕和自编自导自剪，富士电视台、GAGA、东宝与 AOI Pro 联合出品，NEON 负责北美发行。影片于2026年5月16日在第79届戛纳电影节举行世界首映，入选第56届鹿特丹国际电影节「聚光灯」单元。",
-      "ratingsChecked": "2026-12-17",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
+      },
+      "links": {
+        "imdb": "tt38551209",
+        "lb": "sheep-in-the-box",
+        "douban": "37227467"
       }
     },
     {
@@ -4636,7 +4734,7 @@
         null,
         null,
         null,
-        null
+        3.1
       ],
       "syn": "霓虹闪烁的东京暗夜。自从黑道转入地下、失去了施暴的舞台，警官矢吹（小栗旬 饰）便彻底沉沦：对孩子疏于照顾、债台高筑，深陷性、毒品与赌博的泥潭。\n\n当一桩连环杀人案与一起游客失踪案看似产生交集并将他卷入漩涡，这位浑身污垢的黑色反英雄迎来了一次绝地重生的机会——他能否止住坠落，在深渊里寻回最后一丝宽恕？",
       "bio": "三池崇史（Miike Takashi），日本多产的邪典与类型片大师，代表作包括《切肤之爱》《杀手阿一》《十三刺客》《初恋》等，长期是鹿特丹国际电影节的常客。",
@@ -4678,13 +4776,18 @@
       "medium": "DCP",
       "poster": "https://realsound.jp/wp-content/uploads/2026/08/20260820-blt-01.jpg",
       "st": "继阿贝尔·费拉拉（IFFR 1993）与维尔纳·赫尔佐格（IFFR 2010）之后，三池崇史接棒执导「坏中尉」宇宙新作，由 NEON 出品，小栗旬、莉莉·詹姆斯与丽芙·摩根主演。2026年9月于多伦多国际电影节特别展映单元世界首映，入选第56届鹿特丹「聚光灯」单元。",
-      "ratingsChecked": "2026-12-17",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
+      },
+      "links": {
+        "imdb": "tt36753615",
+        "lb": "bad-lieutenant-tokyo",
+        "douban": "37337288"
       }
     },
     {
@@ -4748,7 +4851,7 @@
       "medium": "DCP",
       "poster": "posters/iffr27-verkeerd-verbonden.jpg",
       "posterLabel": "影展海报卡",
-      "st": "入选第56届鹿特丹国际电影节「港湾」单元世界首映，是鹿特丹本土回归作者的标志性城市档案作品之一。",
+      "st": "入选第56届鹿特丹国际电影节「港湾」单元世界首映，是鹿特丹本土回归作者的标志性城市档案作品之一。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -4817,9 +4920,8 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-cash-value-of-dreams.jpg",
-      "posterLabel": "影展海报卡",
-      "st": "作为鹿特丹常客的回归世界首映新作，入选第56届鹿特丹国际电影节「港湾」单元。",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/5/3/8/3/1695383-cash-value-of-dreams-0-600-0-900-crop.jpg?v=02fd9e0e0a",
+      "st": "作为鹿特丹常客的回归世界首映新作，入选第56届鹿特丹国际电影节「港湾」单元。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -4827,6 +4929,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt53393402",
+        "lb": "cash-value-of-dreams"
       }
     },
     {
@@ -4897,7 +5003,7 @@
       "medium": "DCP",
       "poster": "posters/iffr27-spleen.jpg",
       "posterLabel": "影展海报卡",
-      "st": "法国实力派怪才德尼·拉旺（《神圣车行》《新桥恋人》）与斯利曼·达兹领衔主演，以默片字幕卡形式融合加缪、波德莱尔与兰波文本，入选第56届鹿特丹国际电影节「港湾」单元世界首映。",
+      "st": "法国实力派怪才德尼·拉旺（《神圣车行》《新桥恋人》）与斯利曼·达兹领衔主演，以默片字幕卡形式融合加缪、波德莱尔与兰波文本，入选第56届鹿特丹国际电影节「港湾」单元世界首映。\n\n影片类型涵盖剧情、奇幻。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5006,7 +5112,7 @@
         null,
         null,
         null,
-        null
+        3.7
       ],
       "syn": "1984年，出身魁北克小镇的布莱恩·马尔罗尼带领长期在野的加拿大进步保守党横扫全国每一省份，开启了该党历史上最长的执政期。这位温文尔雅、长着一张电影明星脸的第18任加拿大总理背后，究竟隐藏着怎样的政治魔力与时代裂痕？\n\n温尼伯鬼才导演马修·兰金从加拿大国家电影局（NFB）数千小时档案影像中疯狂剪辑拼贴，塞进瓶子里的脑子、桌下调情与漂浮的皮埃尔·特鲁多头像，打造出一部既天马行空又犀利深刻的新奇政治档案纪录片。",
       "bio": "马修·兰金（Matthew Rankin），加拿大温尼伯导演与编剧，以极具荒诞拼贴美学与历史戏仿著称，代表作《二十世纪》（The Twentieth Century）与《共同语言》（Une langue universelle，戛纳导演双周观众奖、IFFR 2025）。",
@@ -5047,14 +5153,14 @@
       },
       "medium": "DCP",
       "poster": "https://mediaspace.nfb.ca/wp-content/uploads/Poster-ENG-New-NFB-2000x3000-1.jpg",
-      "st": "由加拿大国家电影局（NFB / ONF）出品，2026年9月15日于多伦多国际电影节（TIFF）举行世界首映，随后入选第56届鹿特丹国际电影节「港湾」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "由加拿大国家电影局（NFB / ONF）出品，2026年9月15日于多伦多国际电影节（TIFF）举行世界首映，随后入选第56届鹿特丹国际电影节「港湾」单元。\n\n影片类型涵盖纪录片、喜剧。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
       "links": {
         "imdb": "tt42443155",
@@ -5093,7 +5199,7 @@
         null,
         null,
         null,
-        null
+        3.2
       ],
       "syn": "年逾七旬的知名插画家达尼埃莱（托尼·塞尔维洛 饰）正为亨利·詹姆斯1908年的经典幽灵小说《快乐的角落》绘制新版插画，却被迫回到儿时居住的那不勒斯老宅，帮忙照看四岁的外孙马里奥。\n\n几乎全片都发生在这座既是过往又是当下的老屋之中。面对古灵精怪的小外孙，脾气古怪的老人渐渐被童年的创伤与心魔缠绕，开始追问：我们究竟能否逃离过去的幽灵，抑或终将活成它们？",
       "bio": "马里奥·马尔托内（Mario Martone），意大利著名电影与戏剧导演，代表作包括《笑之王》《怀旧》《我们相信》《局外人》（Fuori）等，长期以那不勒斯为创作精神故乡，亦是鹿特丹影展常客。",
@@ -5133,19 +5239,19 @@
         "ratios": []
       },
       "medium": "DCP",
-      "poster": "posters/iffr27-scherzetto.jpg",
-      "posterLabel": "影展海报卡",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/7/4/7/4/5/1474745-trick-2026-1-0-600-0-900-crop.jpg?v=69ba5c2659",
       "st": "改编自意大利作家多梅尼科·斯塔尔诺内（Domenico Starnone）同名小说，由 MAD Entertainment 与 Rai Cinema 出品，托尼·塞尔维洛再度携手马里奥·马尔托内。2026年9月10日于第83届威尼斯国际电影节非竞赛单元世界首映，入选第56届鹿特丹「港湾」单元。",
-      "ratingsChecked": "2026-12-17",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
       "links": {
-        "imdb": "tt35326815"
+        "imdb": "tt35326815",
+        "lb": "scherzetto"
       }
     },
     {
@@ -5204,7 +5310,7 @@
         "ratios": []
       },
       "medium": "Digital",
-      "st": "阿根廷、智利、墨西哥联合出品，片长115分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行国际首映。",
+      "st": "阿根廷、智利、墨西哥联合出品，片长115分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行国际首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5212,6 +5318,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/5/0/1/3/1525013-what-kind-of-kid-opens-the-door-to-a-vampire-0-600-0-900-crop.jpg?v=9489098068",
+      "links": {
+        "imdb": "tt48334958",
+        "lb": "what-kind-of-kid-opens-the-door-to-a-vampire"
       }
     },
     {
@@ -5270,7 +5381,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "比利时、芬兰联合出品，片长85分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "比利时、芬兰联合出品，片长85分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n电影跟随三位准备服役的年轻人，把征兵制度放进家庭对工作、婚姻与经济保障的期待中。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5278,7 +5389,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "about-horses-wives-and-weapons"
+      },
+      "poster": "posters/iffr27-about-horses-wives-and-weapons.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-after-the-revolution",
@@ -5338,7 +5454,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "英国出品，片长137分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "英国出品，片长137分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5346,7 +5462,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-after-the-revolution.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-al-baraneya",
@@ -5369,11 +5487,11 @@
         null,
         null,
         null,
-        null
+        3.3
       ],
       "syn": "阿什甘·埃尔-哈穆斯的导演首作。在埃及村庄巴拉尼亚，身怀六甲的阿迈勒和表亲、叔伯、父母、祖父母几代人生活在祖传的土地上，靠卖庄稼勉强度日。\n\n一位大地主想买下这片土地，阿迈勒开始重新审视自己的乡村生活。",
       "bio": "阿什甘·埃尔-哈穆斯（Ashgan El-Hamus），埃及导演，出身电影世家，本片为其导演首作。",
-      "editorial": "同一块土地养活几代人，也让每个人都有理由干预别人的生活。阿迈勒即将做母亲，她既要考虑孩子将继承什么，又得面对自己至今无法做主的事情。",
+      "editorial": "导演回到家族的故乡村庄，请村民和亲人出演，拍出一部亲密自然的家庭群像。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
       ],
@@ -5404,16 +5522,18 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "荷兰、埃及、比利时、沙特阿拉伯联合出品，片长84分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "荷兰、埃及、比利时、沙特阿拉伯联合出品，片长84分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/6/1/0/4/0/1361040-al-baraneya-0-600-0-900-crop.jpg?v=6a94a1b8b8",
       "links": {
+        "imdb": "tt38687928",
         "lb": "al-baraneya"
       }
     },
@@ -5473,7 +5593,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "瑞典出品，片长93分钟，将于第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元进行荷兰首映。",
+      "st": "瑞典出品，片长93分钟，将于第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元进行荷兰首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5481,6 +5601,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BMmI0OTUzY2MtMjU0Ni00Mjc3LTgyNjQtOTA4MDU4OTlkZTZmXkEyXkFqcGc@._V1_.jpg",
+      "links": {
+        "imdb": "tt35467028"
       }
     },
     {
@@ -5506,9 +5630,9 @@
         null,
         null
       ],
-      "syn": "少女被恋人欺骗，伤心而死。等她以厉鬼的身份回来，男子以为已经了结的往事才真正开始。影片取材于《聊斋志异》，本届放映数字修复版。",
+      "syn": "富家地主与贫寒女子私通并致其怀孕，却冷酷拒婚。在一个寒夜里，女子与襁褓中的婴儿双双冻死。冤魂不散的母子化作厉鬼归来，向负心人展开步步紧逼的复仇。",
       "bio": "姚凤磐（Yao Feng-pan），台湾导演，1970年代以鬼怪片知名。",
-      "editorial": "一段负心故事，生前由男子决定何时结束，死后却由女子决定何时回来。《聊斋志异》里人鬼往来的规则，给了一个生前无从讨还承诺的人第二次开口的机会。",
+      "editorial": "台湾“鬼片之王”姚凤磐1974年代表作的数字修复版：以古典聊斋式的因果叙事融合阴郁光影与心理惊悚，堪称华语民俗鬼片的重要源头之一。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -5522,10 +5646,10 @@
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
-        "checked": "2026-12-18",
+        "checked": "2026-12-17",
         "sensory": "unverified"
       },
-      "contentNote": "涉及死亡、鬼魂与复仇。根据公开剧情资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -5539,7 +5663,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1974年中国台湾出品，片长90分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "本片由台湾导演姚凤磐于1974年执导，是70年代台湾古典鬼片浪潮的代表作品。此次以数字修复版入选第56届鹿特丹国际电影节「电影重光」单元，让国际观众得以在大银幕重温华语类型片史上的珍贵档案。\n\n影片跳脱纯粹的感官惊吓，借传统民间冤报母题折射阶层压迫与女性困境，在幽暗置景与声效调度中营造出冷冽凄厉的东方哥特美学。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5547,6 +5671,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/6/2/2/126622-all-in-the-dim-cold-night-0-600-0-900-crop.jpg?v=1606c97307",
+      "links": {
+        "imdb": "tt0121975",
+        "lb": "all-in-the-dim-cold-night",
+        "douban": "10439451"
       }
     },
     {
@@ -5605,7 +5735,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "比利时出品，片长78分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "比利时出品，片长78分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n祖孙共同发起拍摄，村民的笑话和歌声也成了记录港区扩张的地方史料。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5613,7 +5743,13 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt50288440",
+        "lb": "all-roads-lead-to-rieme"
+      },
+      "poster": "posters/iffr27-alle-wegen-leiden-naar-rieme.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-amateurs",
@@ -5637,10 +5773,10 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "瑞典小镇为了争取一家德国连锁超市落户，决定拍一部城市宣传片；两个少女却拿起手机，拍下了小镇的另一面。本片入选卡勒·博曼焦点单元。",
-      "bio": "加布里埃拉·皮希勒（Gabriela Pichler），瑞典导演，长片首作《吃饭、睡觉、死亡》曾获威尼斯国际影评人周观众奖。",
+      "bio": "加布里埃拉·皮希勒（Gabriela Pichler，1980–），瑞典电影导演与编剧，毕业于哥德堡大学电影导演学院。她擅长以充满生命力的非职业演员表演与轻快犀利的社会观察，描绘当代瑞典工薪阶层与移民群体的日常。\n\n其长片首作《吃睡死》（2012）在威尼斯国际影评人周首映并横扫瑞典金甲虫奖最佳影片与最佳导演，此后又执导了《业余爱好者》等广受好评的作品。",
       "editorial": "小镇把未来押在一条招商宣传片上，两位少女拿着手机也来取景。同一条街上，谁应该入镜，谁会被请出画面？把两套拍摄标准摆在一起，就能看见一座城怎样挑选自己的居民。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -5672,20 +5808,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2018年瑞典出品，片长100分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "2018年瑞典出品，片长100分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情、喜剧。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/1/2/5/1/6/312516-amateurs-0-600-0-900-crop.jpg?v=8b1607f4d9",
       "links": {
         "imdb": "tt7893992",
-        "lb": "amateurs-2018"
-      },
-      "poster": "https://resizing.flixster.com/683sQBuoCD60Er_GFv-lysc4brg%3D/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2FiZDAyMWQzLWMxYjItNGI3My04YTU4LTZmNGI4OWIzMTY4OC53ZWJw"
+        "lb": "amateurs-2018",
+        "douban": "30128155"
+      }
     },
     {
       "id": "iffr27-any-other-night",
@@ -5717,8 +5854,8 @@
         null
       ],
       "syn": "倒霉事接连发生的一天：乐手梦碎、改开出租车的萨米尔撞坏了车，全城公交罢工让柏林大塞车，晚上的演出又被临时取消。\n\n他开着一辆破旧面包车，载着玛吉穿越柏林，去收拾她崩塌的人生。最糟的一夜能否变成最好的一夜？一部出人意料的“反浪漫”喜剧。",
-      "bio": "米希尔·腾·霍恩（Michiel ten Horn），荷兰导演。\n\n作品横跨电影和剧集，从《Aanmodderfakker》（2014）到《Fabula》（2025），也参与执导了荷兰剧集《Ares》。",
-      "editorial": "罢工让整座柏林慢下来，偏偏一个靠开车谋生、靠演出寄托希望的人最赶时间。交通和音乐都讲究节奏，萨米尔这一天的喜剧感，恰好来自每件事都错了拍。",
+      "bio": "米希尔·腾·霍恩（Michiel ten Horn），荷兰导演。",
+      "editorial": "马尔万·肯扎里与塔蒂亚娜·马斯拉尼搭档的反浪漫喜剧，在鹿特丹世界首映。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元世界首映。"
       ],
@@ -5750,7 +5887,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "荷兰、德国、加拿大联合出品，片长90分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。",
+      "st": "荷兰、德国、加拿大联合出品，片长90分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。\n\n影片类型涵盖喜剧、爱情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5762,7 +5899,9 @@
       "links": {
         "imdb": "tt14658038",
         "lb": "any-other-night"
-      }
+      },
+      "poster": "posters/iffr27-any-other-night.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-the-arrow-at-rest",
@@ -5823,7 +5962,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长81分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
+      "st": "美国出品，片长81分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖喜剧、剧情、实验、奇幻。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5835,7 +5974,9 @@
       "links": {
         "imdb": "tt43637955",
         "lb": "the-arrow-at-rest-at-every-instant-of-its"
-      }
+      },
+      "poster": "posters/iffr27-the-arrow-at-rest.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-asta-nilssons-company",
@@ -5895,7 +6036,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2005年瑞典出品，片长81分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "2005年瑞典出品，片长81分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -5903,6 +6044,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/2/9/0/4/5/329045-asta-nilssons-companion-0-600-0-900-crop.jpg?v=aba9609854",
+      "links": {
+        "imdb": "tt0455079",
+        "lb": "asta-nilssons-sallskap",
+        "douban": "5218766"
       }
     },
     {
@@ -5932,10 +6079,10 @@
         null,
         null,
         null,
-        null
+        2.7
       ],
       "syn": "哲学教授约翰·约里森在一所宁静的文理学院任教，和一位同事恋爱，正在写一本关于斯宾诺莎的书，生活安稳。\n\n富有的父亲去世后，一张旧面孔意外出现，一桩过去的过错开始纠缠他：人真的能改变、过上合乎道德的生活吗？",
-      "bio": "保罗·施拉德（Paul Schrader），美国编剧、导演，编写《出租车司机》《愤怒的公牛》，执导《第一归正会》。",
+      "bio": "保罗·施拉德（Paul Schrader，1946–），美国著名编剧、电影导演与影评人。早年凭借为马丁·斯科塞斯执笔《出租车司机》（1976）、《愤怒的公牛》（1980）等影史经典剧本声名鹊起，同时著有电影理论名著《电影中的超验风格》。\n\n作为导演，他执导了《蓝领》《美国舞男》《三岛由纪夫传》《苦难》《第一归正会》与《算牌人》等作品，以冷峻克制的风格长期探讨孤独、罪疚与救赎母题。",
       "editorial": "一个研究斯宾诺莎的教授，偏在处理父亲遗产时遇上了难以解释的东西。留意他平日用来讲清世界的概念，哪些还能拿来解释自己的欲望。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
@@ -5971,18 +6118,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长94分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "美国出品，片长94分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/3/1/4/2/9/1231429-the-basics-of-philosophy-0-600-0-900-crop.jpg?v=1536cf6a7f",
       "links": {
         "imdb": "tt37279821",
-        "lb": "the-basics-of-philosophy"
+        "lb": "the-basics-of-philosophy",
+        "douban": "37014384"
       }
     },
     {
@@ -6045,7 +6194,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "泰国出品，片长73分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。",
+      "st": "泰国出品，片长73分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。\n\n影片类型涵盖动画、实验、恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6054,6 +6203,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/8/9/8/4/3/1089843-blood-rain-0-600-0-900-crop.jpg?v=d0b21d7cae",
       "links": {
         "lb": "blood-rain-2023"
       }
@@ -6080,10 +6230,10 @@
         null,
         null,
         null,
-        null
+        3.6
       ],
       "syn": "改编自阿斯特丽德·林格伦的同名小说。九岁的卡尔知道自己很快会死于不治的肺病，哥哥为了让他好受些，给他讲死后的世界“南极亚拉”，那里有健康与冒险在等着他。",
-      "bio": "奥勒·海尔波姆（Olle Hellbom），瑞典导演，执导多部阿斯特丽德·林格伦作品改编电影，如《长袜子皮皮》。",
+      "bio": "奥勒·赫尔博姆（Olle Hellbom，1925–1982），瑞典著名电影导演、制片人与编剧，以将儿童文学大师阿斯特丽德·林格伦（Astrid Lindgren）的经典作品搬上银幕而享誉世界。\n\n他执导了《长袜子皮皮》系列、《淘气包埃米尔》《吵闹村的孩子》与《狮心兄弟》等家喻户晓的佳作，以明朗诗意的镜头与对儿童内心世界的真挚尊重，成为北欧家庭与奇幻电影史上的重要人物。",
       "editorial": "哥哥为了安慰将死的弟弟，讲了一个死后仍能冒险的故事。这个设定也给观众出了难题，明知道故事为什么会被讲出来，等到冒险真的开始，还愿不愿意相信它？",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -6117,20 +6267,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1977年瑞典出品，片长106分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1977年瑞典出品，片长106分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖奇幻、冒险。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/5/4/4/2/45442-the-brothers-lionheart-0-600-0-900-crop.jpg?v=97520f0d81",
       "links": {
         "imdb": "tt0075790",
         "lb": "the-brothers-lionheart"
-      },
-      "poster": "https://catalog.cinema-api.com/cf/images/ncg-images/9a962cebf4134451a574041396c5704f.jpg?version=EC8AF84E882D6811CB06CB330CD8945F"
+      }
     },
     {
       "id": "iffr27-cherry-and-virgin",
@@ -6157,10 +6307,10 @@
         null,
         null,
         null,
-        null
+        3.9
       ],
       "syn": "活在黑白世界里、一心扑在创作上的成人漫画家阿辽，因室友患癌离世受到冲击，发誓不要孤独终老，开始尝试约会；喜欢耽美作品的插画师亚美也决定迈进人生的新一页。\n\n川尻将由俏皮又富实验性的长片，动画风格随着人物的经历一起变化。",
-      "bio": "川尻将由（Kawajiri Masanao），日本动画导演。\n\n曾执导《ある日本の絵描き少年》。筹备《樱桃与处女》时，他让不同漫画家分别设计两位主角，保留两种线条之间的差异。",
+      "bio": "川尻将由（Kawajiri Masanao），日本动画导演。",
       "editorial": "两个人都擅长画出想象中的亲密关系，轮到自己约会，连最平常的动作都得重新学。留意阿辽的黑白世界与亚美的创作怎样相遇，画风的距离也是两个人彼此试探的距离。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元欧洲首映。"
@@ -6195,17 +6345,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "日本出品，片长87分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "日本出品，片长87分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。\n\n影片类型涵盖动画、爱情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://d1uzk9o9cg136f.cloudfront.net/f/16781437/rc/2021/04/27/a8b055484b013cefaaa70ed6dcc47d79db4a1572_xlarge.jpg",
-      "posterLabel": "先导海报"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/9/5/5/3/739553-cherry-and-virgin-0-600-0-900-crop.jpg?v=b8f6aeb5ed",
+      "links": {
+        "imdb": "tt14576898",
+        "lb": "cherry-and-virgin"
+      }
     },
     {
       "id": "iffr27-chiikawa-the-movie",
@@ -6263,7 +6416,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "日本出品，片长99分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
+      "st": "日本出品，片长99分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖动画。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6272,10 +6425,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://hips.hearstapps.com/hmg-prod/images/b526007b-7b74-49be-8b8d-3904684d9622.jpg",
       "links": {
         "lb": "chiikawa-the-movie-the-secret-of-the-mermaid"
-      },
-      "poster": "https://hips.hearstapps.com/hmg-prod/images/b526007b-7b74-49be-8b8d-3904684d9622.jpg"
+      }
     },
     {
       "id": "iffr27-city-of-games",
@@ -6333,7 +6486,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "伊朗出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "伊朗出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6341,7 +6494,13 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt53286350",
+        "lb": "city-of-games"
+      },
+      "poster": "posters/iffr27-city-of-games.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-the-collection",
@@ -6400,7 +6559,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "瑞士、法国联合出品，片长70分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "瑞士、法国联合出品，片长70分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n影片类型涵盖纪录片、历史。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6408,7 +6567,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-the-collection.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-come-true",
@@ -6436,10 +6597,10 @@
         null,
         null,
         null,
-        null
+        3
       ],
       "syn": "少女萨拉参加一项睡眠研究，实验技术能把梦中的影像呈现在模拟显示屏上。她不断在梦里看到令人不安的画面，梦境与现实渐渐模糊：我们入睡时，潜意识里潜伏着怎样看不见的恐怖？",
-      "bio": "安东尼·斯科特·伯恩斯（Anthony Scott Burns），加拿大导演、摄影师、作曲人，本片由他自编自导并掌镜。\n\n他还以音乐人身份参与本片配乐，与电子乐组合 Electric Youth 合作，让梦境里难辨来源的声音与他亲自拍摄的画面互相呼应。",
+      "bio": "安东尼·斯科特·伯恩斯（Anthony Scott Burns，1977–），加拿大电影导演、视觉特效师与电子音乐人。他擅长将合成器配乐、复古科幻质感与梦魇般的心理恐怖融为一体。\n\n代表作包括独立科幻惊悚片《我们的房子》（2018）以及备受类型片迷赞誉的睡眠实验恐怖片《成真》（2020），在当代独立奇幻与暗黑科幻影坛独具辨识度。",
       "editorial": "通常，做梦的人醒来后才有机会把梦讲给别人。这里实验人员可以先看见它。银幕前的观众和显示器前的研究者处境相似，都能盯着萨拉最私密的恐惧，却未必有办法叫醒她。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。"
@@ -6474,20 +6635,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2020年加拿大出品，片长105分钟，入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "2020年加拿大出品，片长105分钟，入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。\n\n影片类型涵盖恐怖、科幻。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/5/1/9/1/445191-come-true-0-600-0-900-crop.jpg?v=9d43f1a811",
       "links": {
         "imdb": "tt7026488",
-        "lb": "come-true"
-      },
-      "poster": "https://images.amcsvod.io/4e4302d1f7513ccb_boxart.jpg?auto=format%2Ccompress&crop=edges&fit=crop&h=900&w=600"
+        "lb": "come-true",
+        "douban": "30257430"
+      }
     },
     {
       "id": "iffr27-coming-home",
@@ -6512,7 +6674,7 @@
         null,
         null,
         null,
-        null
+        3.5
       ],
       "syn": "担心儿子前途的律师纳尔逊和在雅加达长大、痴迷音乐的儿子达尼尔做了笔交易：回家族村庄学习巴塔克族传统，并在那里参选，就能换来一大笔零花钱。\n\n在远房表妹乌莉的带领下，达尼尔渐渐爱上自己的根，却可能打乱父亲的计划。一部苦乐参半的成长歌舞片。",
       "bio": "贝内·迪翁·拉贾古古克（Bene Dion Rajagukguk），印度尼西亚编剧、导演、喜剧演员；克里斯托·伊曼纽尔（Kristo Immanuel）联合执导。",
@@ -6548,16 +6710,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚出品，片长114分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "印度尼西亚出品，片长114分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖喜剧、歌舞、爱情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://analisadaily.com/imagesfile/202604/20260417-220238_bakal-ada-judika-inilah-jajaran-pemain-film-pulang-kampung-karya-bene-dion-rajagukguk.jpeg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/1/0/0/4/1461004-pulang-kampung-0-600-0-900-crop.jpg?v=1bfa171d35",
+      "links": {
+        "imdb": "tt39073352",
+        "lb": "pulang-kampung"
+      }
     },
     {
       "id": "iffr27-the-confidant",
@@ -6587,8 +6753,8 @@
         null
       ],
       "syn": "上世纪90年代末，巴斯克分离组织“埃塔”在14个月停火后重整武装、卷土重来。\n\n武装分子伊马诺尔在一次突袭中被捕，资深反恐警官恩里克·帕米斯察觉到这个年轻人正在动摇。影片讲述在错综复杂的政治局势中，最终促成埃塔瓦解的秘密警方行动。",
-      "bio": "丹尼尔·卡尔帕索罗（Daniel Calparsoro），西班牙导演，执导多部动作与犯罪类型片。",
-      "editorial": "一段促成埃塔组织瓦解的秘密警方行动，紧绷的政治惊悚片。",
+      "bio": "丹尼尔·卡尔帕索罗（Daniel Calparsoro，1968–），西班牙著名类型片导演与编剧，被公认为当代西班牙影坛最具节奏掌控力的动作与犯罪惊悚片导演之一。\n\n自90年代凭巴斯克现实题材作品崭露头角以来，他先后执导了《百年宽恕》《惊天大盗》《高速惊魂》等多部高张力商业与社会惊悚佳作。",
+      "editorial": "一场审讯里，警官最关心的也许是伊马诺尔在哪句话前停了一下。年轻人的动摇给了警方一个机会，也把两个人放进同一道难题里：对方说了真话，自己敢拿什么去赌？",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -6622,7 +6788,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "西班牙出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
+      "st": "西班牙出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖惊悚。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6631,7 +6797,9 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/7/5/4/4/0/1575440-el-confidente-0-600-0-900-crop.jpg?v=46c2eda4e6",
       "links": {
+        "imdb": "tt42207522",
         "lb": "the-confidant-2026"
       }
     },
@@ -6656,7 +6824,7 @@
         null,
         null,
         null,
-        null
+        3.5
       ],
       "syn": "被占领的耶路撒冷，60岁的巴勒斯坦人卡迈勒·哈米德每天烤面包、浇花、煮咖啡，日子过得安静。\n\n以色列法院判他偿还亡子瓦埃勒的巨额社保欠款，可瓦埃勒早在二十年前就溺死在红海。为了证明儿子已死，他踏上一段艰难的寻证之旅。",
       "bio": "穆阿亚德·阿拉扬（Muayad Alayan），巴勒斯坦导演，代表作《萨利姆和萨拉事件》。",
@@ -6694,15 +6862,16 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "巴勒斯坦、荷兰、沙特阿拉伯、卡塔尔联合出品，片长110分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "巴勒斯坦、荷兰、沙特阿拉伯、卡塔尔联合出品，片长110分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/2/6/4/7/1602647-conversation-with-the-sea-0-600-0-900-crop.jpg?v=2952438262",
       "links": {
         "imdb": "tt43704159",
         "lb": "conversation-with-the-sea"
@@ -6738,8 +6907,8 @@
         null
       ],
       "syn": "1938年的慕尼黑，著名犹太餐厅“施瓦茨”在十一月大屠杀中被毁，店主倾家荡产。半疯半骗的埃德加想出妙招：开一所烹饪学校，让犹太人学会厨艺，离开德国时好有一技傍身。\n\n报名者蜂拥而至，一切本可顺利，直到几位纳粹高官发现了这里，还喜欢上了它。",
-      "bio": "达尼·列维（Dani Levy），瑞士出生、在德国工作的导演，代表作《一切为了楚克尔！》《我的元首》。",
-      "editorial": "纳粹德国背景下的犹太烹饪学校喜剧，笑中带刺。",
+      "bio": "丹尼·莱维（Dani Levy，1957–），瑞士出生的电影与戏剧导演、编剧兼演员，德国著名制作公司 X Filme Creative Pool 联合创始人之一。\n\n他擅长以轻盈幽默与黑色讽刺触碰犹太身份、德国历史与当代家庭政治，代表作包括横扫德国电影奖的《找寻扎克》（2004）与喜剧片《我的元首》等。",
+      "editorial": "餐厅被毁，厨艺却可以带走。埃德加把灶台变成离境前的课堂，教人怎样在陌生地方谋生。想想一道家常菜从餐馆的菜单走到流亡者的行李里，沿途要失去多少东西。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -6772,7 +6941,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国、奥地利联合出品，片长105分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
+      "st": "德国、奥地利联合出品，片长105分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖剧情、喜剧。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -6780,6 +6949,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/4/6/9/6/0/1346960-kochschule-schwarz-0-600-0-900-crop.jpg?v=79f0a4d7ac",
+      "links": {
+        "imdb": "tt39119853",
+        "lb": "cookery-school-schwarz"
       }
     },
     {
@@ -6804,11 +6978,11 @@
         null,
         null,
         null,
-        null
+        3.8
       ],
       "syn": "刚被甩的奥比在公司被老板嫌弃，正在竞选公职的女友也和他分了手。更糟的是，实验室放出了一个危险莫测的舞者“舞魔”，长得和他一模一样，在城里边跳舞边杀人。一部荒诞到底的恐怖喜剧。",
       "bio": "罗比·拉克利夫（Robby Rackleff）与艾伦·雷斯尼克（Alan Resnick），美国喜剧创作者，来自巴尔的摩创作团体。",
-      "editorial": "一个会杀人的跳舞替身，荒诞到底的恐怖喜剧。",
+      "editorial": "奥比在办公室里连自己的位置都快保不住，另一个长着同一张脸的人却跳着舞占领了街道。每多一个目击者，他就多一分嫌疑。舞步会不会成为他唯一能用来自证清白的东西？",
       "highlights": [
         "第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元荷兰首映。"
       ],
@@ -6841,16 +7015,18 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长97分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "美国出品，片长97分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。\n\n影片类型涵盖喜剧、恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/6/2/7/8/5/862785-dance-freak-0-600-0-900-crop.jpg?v=9e0ed76f34",
       "links": {
+        "imdb": "tt20770996",
         "lb": "dance-freak"
       }
     },
@@ -6876,11 +7052,11 @@
         null,
         null,
         null,
-        null
+        3
       ],
       "syn": "街头木偶艺人达尔索怀孕的妻子达尔西在一场抢劫中遇害，夫妻俩的积蓄也被抢光。为对抗想把村民赶出祖地的黑心开发商，萨满召唤出复仇之灵，附身在达尔西身上让她“复活”，又附身悲痛的丈夫，向所有作恶者复仇。\n\n融合爱情、武打与大量砍头场面的政治恐怖片。",
       "bio": "查尔斯·戈扎利（Charles Gozali），印度尼西亚导演、制片人；伊姆龙·阿伊卡尤（Imron Ayikayu）联合执导。",
-      "editorial": "附身复仇的政治恐怖片，武打与血腥场面都不手软。",
+      "editorial": "达尔索靠牵动木偶谋生。妻子死后，另一股力量借她的身体行动，操纵者和被操纵者的位置突然变得残酷。村庄想要复仇，丈夫想要妻子回来，这两个愿望能否共存？",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元欧洲首映。"
       ],
@@ -6914,16 +7090,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚、马来西亚、印度联合出品，片长101分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "印度尼西亚、马来西亚、印度联合出品，片长101分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。\n\n影片类型涵盖动作、恐怖。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BZjk2MGQwZTgtMmQ4Yi00YWU0LTgxYTUtOGI4NmUzODcxODYxXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/0/0/3/9/1460039-dance-of-the-damned-2026-0-600-0-900-crop.jpg?v=e5cc85fdca",
+      "links": {
+        "imdb": "tt39059815",
+        "lb": "dance-of-the-damned-2026"
+      }
     },
     {
       "id": "iffr27-dau",
@@ -6937,18 +7117,21 @@
       "dir": "伊利亚·赫尔扎诺夫斯基",
       "dirO": "Ilya Khrzhanovsky",
       "writers": [],
-      "genre": [],
+      "genre": [
+        "惊悚",
+        "剧情"
+      ],
       "language": "俄语 / 英语 / 希腊语",
       "r": [
         null,
         null,
         null,
         null,
-        null
+        3.6
       ],
-      "syn": "1928年至1968年，物理学家列夫·朗道参与苏联的原子弹研究。国家安全机构逐渐介入研究所的工作和私人生活，他对科学自由的信念也一步步受到挤压。希腊指挥家特奥多尔·库伦齐斯饰演朗道。",
-      "bio": "伊利亚·赫尔扎诺夫斯基（Ilya Khrzhanovsky），俄罗斯导演，主持大型电影计划“DAU”，代表作《4》。\n\n为拍摄这一系列，他重建了苏联研究所的生活环境，历时四年拍下超过七百小时的35毫米胶片素材。本片从这个庞大的计划中重新理出朗道的个人经历。",
-      "editorial": "一部科学家传记，背后却有一座为拍摄而运转的研究所。可以同时观察两种权力，片中谁在规定科学家的生活，片场又是谁在决定什么算作真实的反应？",
+      "syn": "灵感源自研制苏联原子弹的物理学家群体，影片追踪一位才华横溢的希腊裔物理学家自1928年起在苏联度过的四十年动荡岁月。怀揣探索宇宙法则的理想，道（Dau）被卷入国家机器，参与制造人类历史上最具毁灭性的武器之一。\n\n在封闭的秘密研究所里，科学野心、权力、监视与特权交织。随着自主性被不断侵蚀，他在婚姻之外不断追寻情感越界以求自由，却逐渐迷失自我与爱的能力。影片既是个人追寻自由的亲密肖像，也是一幅以暴力与意识形态筑成的宏大历史壁画。",
+      "bio": "伊利亚·赫尔扎诺夫斯基（Ilya Khrzhanovsky，1975–），俄罗斯裔电影导演、制片人与艺术总监。2005年，其长片首作《4》在第34届鹿特丹国际电影节斩获最高荣誉金虎奖，展现出冷冽而荒诞的影像爆发力。\n\n此后他耗时十余年在乌克兰哈尔科夫搭建巨型片场，发起横跨电影、行为艺术与历史重构的《DAU》系列工程，多部衍生作品相继入围柏林主竞赛单元并引发国际影坛热烈讨论。",
+      "editorial": "伊利亚·赫尔扎诺夫斯基历时十余年打造的庞大《DAU》艺术工程的新篇章，以210分钟的宏大篇幅凝视科学理想与极权体制之间的剧烈碰撞。",
       "highlights": [
         "第56届鹿特丹国际电影节「何为电影？」单元荷兰首映。"
       ],
@@ -6962,10 +7145,10 @@
       ],
       "contentReview": {
         "status": "synopsis-reviewed",
-        "checked": "2026-12-18",
+        "checked": "2026-12-17",
         "sensory": "unverified"
       },
-      "contentNote": "涉及政治压迫与监控。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "根据已公布的影片介绍整理：未见明显敏感内容；没有正式分级，画面强度与感官风险尚未核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -6979,17 +7162,19 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国、法国、瑞典联合出品，片长210分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "作为伊利亚·赫尔扎诺夫斯基跨越电影、装置与沉浸式历史重构的《DAU》系列新作，本片由德国、法国与瑞典联合出品，片长210分钟，入选第56届鹿特丹国际电影节「何为电影？」单元并举行荷兰首映。\n\n赫尔扎诺夫斯基2005年曾凭长片首作《4》斩获鹿特丹金虎奖。二十余年后携《DAU》重返鹿特丹，影片通过极致写实的封闭空间与漫长时间跨度，拷问电影作为历史实验场的边界。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/0/6/0/5/1600605-dau-0-600-0-900-crop.jpg?v=040f05596b",
       "links": {
-        "imdb": "tt43702526"
+        "imdb": "tt43702526",
+        "lb": "dau"
       }
     },
     {
@@ -7048,7 +7233,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "奥地利、日本联合出品，片长99分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "奥地利、日本联合出品，片长99分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7056,7 +7241,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-do.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-dorothy",
@@ -7085,11 +7272,11 @@
         null,
         null,
         null,
-        null
+        4.2
       ],
       "syn": "在野蛮的父权环境中长大的卡尔蒂和苏布，从小结下深厚情谊，成年后一起混迹街头当小混混。\n\n苏布的小姨子多萝西出现后，一场骇人的暴力事件让两人的友谊经受考验。泰米尔导演卡尔蒂克·苏巴拉吉的犯罪情节剧，人物鲜明，反转不断。",
-      "bio": "卡尔蒂克·苏巴拉吉（Karthik Subbaraj），印度泰米尔语导演，代表作《披萨》《吉加坦达》。",
-      "editorial": "泰米尔导演的犯罪情节剧，一段兄弟情在暴力中经受考验。",
+      "bio": "卡蒂克·苏巴拉杰（Karthik Subbaraj，1983–），印度著名导演、编剧与制片人，主要活跃于泰米尔语影坛。他以天马行空的类型混搭、精致配乐调度与凌厉剪辑风格闻名。\n\n从《披萨》（2012）一鸣惊人，到《冷酷之心》《佩塔》《马哈安》与《冷酷之心2》，他在商业娱乐性与作者锐气之间游刃有余，是当代南印度电影的领军人物之一。",
+      "editorial": "卡尔蒂和苏布从小就知道怎样替彼此出头。多萝西出现后，值得盯住的恰是他们最熟练的那种默契。一个人替朋友保守秘密时，代价最终落在谁身上？",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
       ],
@@ -7123,20 +7310,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度出品，片长146分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "印度出品，片长146分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖动作、犯罪、剧情、惊悚。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/0/1/8/9/1450189-dorothy-2026-0-600-0-900-crop.jpg?v=404f54492e",
       "links": {
         "imdb": "tt38915678",
         "lb": "dorothy-2026"
-      },
-      "poster": "https://de.web.img3.acsta.net/img/ac/f7/acf7e4edd01c22b70eed836cfd2df20e.jpg"
+      }
     },
     {
       "id": "iffr27-double-freedom",
@@ -7159,10 +7346,10 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "首作《自由》问世二十五年后，利桑德罗·阿隆索重访那位沉默的伐木工米萨埃尔。他仍在同一片林子里挥着同一把斧子，妹妹米卡埃拉从精神病院出院，打破了他在潘帕斯草原上的孤独生活。\n\n一部关于劳动、自由与责任的影片，背景是紧缩时代的阿根廷。",
-      "bio": "利桑德罗·阿隆索（Lisandro Alonso），阿根廷导演，代表作《自由》《安乐乡》。\n\n早在2001年的《自由》里，他就拍过伐木工米萨埃尔一天的生活。二十五年后，他带着摄影机回到同一个人身边，让两次拍摄之间真实流逝的时间进入续作。",
+      "bio": "利桑德罗·阿隆索（Lisandro Alonso，1975–），阿根廷著名电影导演，“新阿根廷电影”与当代慢电影运动的核心代表人物。他以极简叙事、沉静长镜头与极少对白的观察式美学闻名世界影坛。\n\n从《自由》《逝者》《利物浦》到入围戛纳一种关注并获费比西奖的《安乐乡》，再到《尤里卡》，他的作品游走于纪录与虚构之间，凝视边缘个体在广袤自然与历史遗迹中的孤独行旅。",
       "editorial": "二十五年足够让演员、导演和观众都老去，林子里的劳动却仍然按天计算。看过《自由》的人可以比较同一个身体怎样完成同一道工序，第一次见到米萨埃尔的人则可以从一棵树倒下需要多久看起。",
       "highlights": [
         "第56届鹿特丹国际电影节「何为电影？」单元荷兰首映。"
@@ -7194,20 +7381,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "智利、阿根廷、卢森堡、德国、英国联合出品，片长100分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "智利、阿根廷、卢森堡、德国、英国联合出品，片长100分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「何为电影？」（What Is Cinema Again?）单元，聚焦敢于挑战叙事成规、跨界实验与媒介自反性的先锋影像，邀请观众重新思考电影的边界与可能。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/2/8/2/4/1272824-double-freedom-0-600-0-900-crop.jpg?v=badc933ae8",
       "links": {
         "imdb": "tt33037660",
         "lb": "double-freedom"
-      },
-      "poster": "https://m.media-amazon.com/images/M/MV5BYTM5MmVmYTQtNmUyNS00NjA1LWI1MDItMjdiNzJjYTA3MGE2XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+      }
     },
     {
       "id": "iffr27-elvira-madigan",
@@ -7235,10 +7422,10 @@
         null,
         null,
         null,
-        null
+        3.6
       ],
       "syn": "1889年夏天，陆军中尉西克斯滕·斯帕雷与走钢丝的演员海德维希·延森（艺名艾尔维拉·马迪根）陷入热恋，抛下被他人安排的生活私奔。可一旦被抓，逃兵将面临军事法庭，两人只能不停辗转。\n\n卡勒·博曼担任本片副导演。影片以小团队拍摄，一度风靡全球。",
-      "bio": "波·维德伯格（Bo Widerberg），瑞典导演，代表作《鸳鸯恋》《乔·希尔》。\n\n他在《鸳鸯恋》里把一段十九世纪的真实私奔往事交给年轻演员演绎，饰演女主角的皮娅·德格马克凭本片获得戛纳最佳女演员奖。",
+      "bio": "波·维德伯格（Bo Widerberg，1930–1997），瑞典电影史上最重要的导演、编剧与影评人之一。20世纪60年代，他以犀利笔锋批评瑞典传统影坛的沉闷僵化，倡导贴近现实生活与诗意光影的新电影浪潮。\n\n代表作包括《乌鸦区》《鸳梦重温》《阿达伦骚乱31》《屋顶上的男人》与《教室别恋》，三度获奥斯卡最佳外语片提名，并在戛纳与柏林影展屡获殊荣，对北欧现实主义与类型片均产生深远影响。",
       "editorial": "莫扎特《第二十一钢琴协奏曲》让一个夏日仿佛可以无限延长，两个人随身的钱却在一天天减少。音乐与生活各走一套时间，知道结局也很难抵挡这场私奔的诱惑。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -7273,20 +7460,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1967年瑞典出品，片长91分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1967年瑞典出品，片长91分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情、爱情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/2/3/9/8/22398-elvira-madigan-0-600-0-900-crop.jpg?v=00845cb92c",
       "links": {
+        "imdb": "tt0061620",
         "lb": "elvira-madigan",
-        "imdb": "tt0061620"
-      },
-      "poster": "https://m.media-amazon.com/images/S/pv-target-images/a0cb3b822c5e452c845770b0d6f067b314e4d770c9f8a39d8009dfaa2cee1d30.jpg"
+        "douban": "1292502"
+      }
     },
     {
       "id": "iffr27-en-residence-surveillee",
@@ -7317,7 +7505,7 @@
         null
       ],
       "syn": "一个不具名的非洲国家，掌权者只有头衔和职务，没有名字。总统与外国建立了紧密的贸易关系，政坛的腐败一层层露出来。\n\n维埃拉是撒哈拉以南非洲电影的奠基人之一，长期拍摄纪录短片和新闻片，记录塞内加尔独立和非洲去殖民化。这是他唯一的剧情长片，1981年完成，六年后他去世。",
-      "bio": "保兰·苏马努·维埃拉（Paulin Soumanou Vieyra，1925–1987），撒哈拉以南非洲电影的奠基人之一，长期拍摄纪录片与新闻片。",
+      "bio": "保兰·苏马努·维埃拉（Paulin Soumanou Vieyra，1925–1987），贝宁裔塞内加尔电影导演、制片人与电影史学家，被公认为法语非洲电影的奠基人之一。\n\n1955年，他与同伴在巴黎合作执导的短片《塞纳河上的非洲》成为影史上第一部由非洲人执导的法语电影。此后他移居塞内加尔，创作多部记录独立初期西非社会风貌的纪录与剧情作品，并与乌斯曼·塞姆班密切合作，对非洲民族电影的诞生居功至伟。",
       "editorial": "总统、部长、官员都只有职位。名字消失以后，换一个人坐上同一把椅子，利益和命令会不会照旧流动？这也是这则政治寓言留给观众的辨认游戏。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
@@ -7351,7 +7539,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1981年塞内加尔、法国联合出品，片长102分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "1981年塞内加尔、法国联合出品，片长102分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖喜剧、剧情。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7360,10 +7548,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/9/7/4/5/5/197455-under-house-arrest-0-600-0-900-crop.jpg?v=d320c49398",
       "links": {
+        "imdb": "tt0082326",
         "lb": "under-house-arrest"
-      },
-      "poster": "https://jcctunisie.org/storage/films/9Ep0j8bmNTSy12j1j2wAYGfOtNW85BSM9HI4UlF4.jpg"
+      }
     },
     {
       "id": "iffr27-the-end-of-august-at-the-ozone-hotel",
@@ -7390,7 +7579,7 @@
         null
       ],
       "syn": "文明已经毁灭。一群女人在废土上漫无目的地游荡，寻找能让她们生育、重启人类的男人。她们在一座名叫“臭氧”的破旧旅馆里找到一个，但他年老，对此毫无兴趣。\n\n导演扬·施密特横跨科幻、奇幻、童话和犯罪类型，作品里常带着对当时政治的不动声色的颠覆。",
-      "bio": "扬·施密特（Jan Schmidt，1934–2014），捷克导演，与帕维尔·尤拉切克合导《约瑟夫·基利安》，属捷克新浪潮一代。\n\n两人在这部末世电影里重新分工，由尤拉切克编剧、施密特执导，从荒诞的官僚寓言转向文明消失后的日常生活。",
+      "bio": "扬·施密特（Jan Schmidt，1934–2014），捷克导演，与帕维尔·尤拉切克合导《约瑟夫·基利安》，属捷克新浪潮一代。",
       "editorial": "废墟里最难重建的是代际经验。年长者还记得文明原来的模样，年轻人只能根据眼前的用途理解遗物。看看同一件东西在两代人手里究竟值什么。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
@@ -7425,7 +7614,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1966年捷克斯洛伐克出品，片长78分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "1966年捷克斯洛伐克出品，片长78分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖科幻、剧情。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7497,7 +7686,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "泰国出品，片长118分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "泰国出品，片长118分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖喜剧、犯罪。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7506,7 +7695,9 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/5/6/4/7/1465647-esarn-seven-0-600-0-900-crop.jpg?v=09047e4f5c",
       "links": {
+        "imdb": "tt38935055",
         "lb": "esarn-seven"
       }
     },
@@ -7535,8 +7726,8 @@
         null
       ],
       "syn": "阿波·海基莱是芬兰奥卢大学的一位奇人。他没念过什么书，却当过乡村教师和精神科医生。上世纪60年代初，他在奥卢大学自封教授，开设了自创的学科“正位拓扑学”。\n\n这门学科是对学院体制的戏仿，也因此深受爱戴。影片用极简的方式，让米卡·努奥尤阿一人分饰海基莱和认识他的多个人物。",
-      "bio": "马尔库·珀勒宁（Markku Pölönen），芬兰导演、编剧。",
-      "editorial": "一位自封教授、自创学科的芬兰奇人，用极简方式拍成的传记喜剧。",
+      "bio": "马库·珀勒宁（Markku Pölönen，1957–），芬兰著名电影导演、编剧与剪辑师，也是制片公司 Suomen Filmiteollisuus 的掌门人。他擅长以温暖克制的幽默与深沉乡愁描绘芬兰乡土记忆与战后历史。\n\n代表作包括《幸福之地》《最后的婚礼》《狗爪剪》（2004，横扫芬兰尤西奖最佳影片与最佳导演）等，深受芬兰本土观众与国际影展喜爱。",
+      "editorial": "一个人走进大学，自封教授，再替一门新学问起好名字。接下来他需要的或许只是一排肯坐下来听课的人。海基莱的故事让人想起，课堂里的权威也有听众的一份功劳。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元国际首映。"
       ],
@@ -7567,7 +7758,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "芬兰出品，片长75分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "芬兰出品，片长75分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n影片类型涵盖喜剧、剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7575,6 +7766,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/1/8/3/9/3/1618393-ortotopologian-loputtomat-alkeet-0-600-0-900-crop.jpg?v=cf08f6127c",
+      "links": {
+        "imdb": "tt44125517",
+        "lb": "ortotopologian-loputtomat-alkeet"
       }
     },
     {
@@ -7633,7 +7829,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长85分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行国际首映。",
+      "st": "美国出品，片长85分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行国际首映。\n\n影片类型涵盖恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7641,7 +7837,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-final-transmissions-vol-1.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-final-transmissions-vol-2",
@@ -7699,7 +7897,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长85分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。",
+      "st": "美国出品，片长85分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。\n\n影片类型涵盖恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7707,7 +7905,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-final-transmissions-vol-2.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-florante-and-laura",
@@ -7738,8 +7938,8 @@
         null
       ],
       "syn": "被废黜的阿尔巴尼亚贵族弗洛兰特遍体鳞伤、被缚林中，哀叹心爱的公主劳拉被奸臣阿道夫夺走。同样因爱情被父亲放逐的波斯王子阿拉丁听见了他的哀诉，冒死将他救下。\n\n一个基督徒贵族和一个他从小被教导要仇恨的穆斯林战士，因相似的背叛与心碎结成同盟。影片改编自菲律宾诗人巴拉格塔斯的同名长诗。",
-      "bio": "阿尔文·亚潘（Alvin Yapan），菲律宾导演、小说家，本片由他自编自导。",
-      "editorial": "菲律宾民族史诗长诗的电影改编，基督徒与穆斯林因心碎结盟。",
+      "bio": "阿尔文·亚潘（Alvin Yapan，又名 Vim Yapan），菲律宾电影导演、编剧与文学学者，任教于马尼拉雅典耀大学。他擅长将菲律宾民间神话、魔幻现实主义与社会现实编织在一起，代表作包括《沙之舞》《被诅咒的女人》等，多次在菲律宾本土及国际影展获奖。",
+      "editorial": "弗洛兰特在林中讲述自己的不幸，先听懂他的偏偏是另一国的王子。阿拉丁还没来得及问清彼此的立场，就从一个陌生人的悲叹里听出了自己的遭遇。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -7772,7 +7972,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "菲律宾出品，片长121分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "菲律宾出品，片长121分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖动作、剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7780,6 +7980,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/0/6/4/2/1650642-florante-and-laura-2026-0-600-0-900-crop.jpg?v=7bf8180829",
+      "links": {
+        "lb": "florante-and-laura-2026"
       }
     },
     {
@@ -7806,7 +8010,7 @@
         null,
         null,
         null,
-        null
+        3.2
       ],
       "syn": "20世纪90年代的越南农村，市场经济重新到来，偏远奶牛场的工人沦为老板的雇工。一种神奇的牛奶配方有望改变农场的命运，它来自对一头古巴变异奶牛的秘密实验，喝了这种奶的人会飘起来。\n\n导演的首作，把爱情、喜剧、超现实、情节剧和拳脚混战揉在一起，讲一桩偷奶牛的劫案。",
       "bio": "阮范成达（Nguyen Pham Thanh Dat），越南导演，本片为其长片首作。",
@@ -7844,20 +8048,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "越南出品，片长108分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行国际首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "越南出品，片长108分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行国际首映。\n\n影片类型涵盖动作、喜剧、剧情、爱情。\n\n本片入选第56届鹿特丹国际电影节「何为电影？」（What Is Cinema Again?）单元，聚焦敢于挑战叙事成规、跨界实验与媒介自反性的先锋影像，邀请观众重新思考电影的边界与可能。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/5/5/1/0/0/1555100-flying-cows-0-600-0-900-crop.jpg?v=1bc5ae3dfa",
       "links": {
-        "imdb": "tt38020253"
-      },
-      "poster": "https://kenh14cdn.com/203336854389633024/2026/5/11/teaser-posterbsbdigital2-204404-1778509294804-1778509295304320800128.jpg",
-      "posterLabel": "先导海报"
+        "imdb": "tt38020253",
+        "lb": "flying-cows"
+      }
     },
     {
       "id": "iffr27-forever-city",
@@ -7917,7 +8121,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度出品，片长72分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "印度出品，片长72分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖纪录片、实验、历史。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7925,7 +8129,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "forever-city"
+      },
+      "poster": "posters/iffr27-forever-city.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-fuxi-four-tales-of-feasting",
@@ -7957,7 +8166,7 @@
         null
       ],
       "syn": "从远古神话到近代革命，从一场宴席到下一场，邱炯炯用四个奇幻故事穿行于四川的历史与民间传说。食物把生者与死者、日常与神话连在一起，跨越数百年。\n\n继《椒麻堂会》之后，邱炯炯延续手工感强烈的影像风格，再次深入家乡四川。",
-      "bio": "邱炯炯（Qiu Jiongjiong），中国画家、导演，代表作《椒麻堂会》，获洛迦诺电影节评审团特别奖。",
+      "bio": "邱炯炯（Qiu Jiongjiong，1977–），中国当代艺术家与独立电影导演，生于四川乐山，现工作生活于深圳与北京。他以独树一帜的绘画质感、川剧戏台美学与浓烈黑色幽默闻名当代艺术与独立影坛。\n\n从纪录片《大酒楼》《萱堂闲话录》《痴》到荣获第74届洛迦诺国际电影节评审团特别奖的剧情长片《椒麻堂会》，他以手工搭建的纸板布景与方言狂欢，为20世纪中国民间记忆筑起奇诡丰沛的影像戏台。",
       "editorial": "把四场宴席当作四张座次表来读。谁坐上席，谁在灶边忙，谁端上来的东西最后进了谁的肚子，四川历史里的权力更迭便有了具体的形状和滋味。",
       "highlights": [
         "第56届鹿特丹国际电影节「何为电影？」单元国际首映。"
@@ -7989,7 +8198,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "中国香港、中国台湾、日本、沙特阿拉伯、卡塔尔联合出品，片长135分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行国际首映。",
+      "st": "中国香港、中国台湾、日本、沙特阿拉伯、卡塔尔联合出品，片长135分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行国际首映。\n\n影片类型涵盖剧情、奇幻。\n\n本片入选第56届鹿特丹国际电影节「何为电影？」（What Is Cinema Again?）单元，聚焦敢于挑战叙事成规、跨界实验与媒介自反性的先锋影像，邀请观众重新思考电影的边界与可能。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -7998,7 +8207,9 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/5/6/1/4/1265614-fuxi-four-tales-of-feasting-0-600-0-900-crop.jpg?v=fbe69b317f",
       "links": {
+        "imdb": "tt35683785",
         "lb": "fuxi-four-tales-of-feasting"
       }
     },
@@ -8023,11 +8234,11 @@
         null,
         null,
         null,
-        null
+        3.2
       ],
-      "syn": "汉堡电视塔里，一群年轻人正为通过高中毕业考试而庆祝。法里斯和法拉莎在这场聚会上相遇，两个人都站在离开学校、开始新生活的门槛上。",
-      "bio": "法提赫·阿金（Fatih Akin），德国导演，《勇往直前》获柏林金熊奖，代表作还有《天堂边缘》。\n\n从《莱茵金》到《阿姆鲁姆》，阿金在音乐人生和战时童年之间变换题材。《幽灵之歌》又回到汉堡，从两个年轻人毕业的夜晚讲起。",
-      "editorial": "从汉堡电视塔的毕业聚会开始，整座城市像是都在两个年轻人脚下。毕业把他们推向各自的未来，恰在此时相遇，使一句再平常不过的告别都带着未知的期限。",
+      "syn": "二十岁的法拉莎与法里斯在一场毕业派对上初遇，一眼万年，命运就此改写。然而就在当晚，法拉莎意外离世。\n\n不愿就此分离的她，找到了跨越生死界限的方法：在仅有的四十个夜晚里，她得以潜入法里斯的梦境与他相会。在倒数计时的梦中重逢里，两人的爱意不断生长，直至最后一个夜晚降临。",
+      "bio": "法提赫·阿金（Fatih Akin，1973–），德籍土耳其裔著名电影导演、编剧与制片人，生于汉堡。他的作品以炽热丰沛的情感能量、跨文化身份张力与摇滚乐质感闻名欧洲影坛。\n\n2004年凭《勇往直前》斩获第54届柏林国际电影节金熊奖；2007年凭《天堂边缘》获戛纳最佳编剧奖；此后执导《灵魂厨房》《凭空而来》（金球奖最佳外语片）与《金手套》等作品，是当代德国电影最具国际影响力的作者之一。",
+      "editorial": "法提赫·阿金涉足奇幻爱情题材的新作，以“四十个梦境之夜”的诗意设定，在青春悸动与生死诀别之间展开温柔而灼热的凝视。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
       ],
@@ -8044,7 +8255,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及毕业与情感关系。根据公开剧情资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -8058,20 +8269,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国出品，片长105分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "由德国导演法提赫·阿金执导、德国与意大利联合出品，入选第56届鹿特丹国际电影节「聚光灯」单元。影片融合奇幻与爱情元素，以限定四十夜的梦境相会作为情感容器。\n\n相较阿金过往以凌厉现实质感见长的作品，《幽灵之歌》转向更为抒情与超现实的叙事语汇，探讨失落如何借由梦境与记忆延续生命的温度。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/4/5/6/7/1324567-ghost-song-2026-0-600-0-900-crop.jpg?v=c3f92fe19e",
       "links": {
         "imdb": "tt36501204",
         "lb": "ghost-song-2026"
-      },
-      "poster": "https://cdn.kinocheck.com/i/w%3D1200/5xdakowpd4.jpg"
+      }
     },
     {
       "id": "iffr27-ghosts-the-possession-of-button-house",
@@ -8100,10 +8311,10 @@
         null,
         null,
         null,
-        null
+        3.9
       ],
       "syn": "英剧《古宅老友记》的电影版。巴顿庄园的鬼魂们正在适应没有艾莉森和迈克的生活，可当抗议者阻挠庄园改建酒店的工程时，鬼魂们必须想办法联系上活着的朋友。\n\n少年捉鬼人杰克的出现，也许能让其中一位鬼魂附上他的身。",
-      "bio": "西蒙·海因德（Simon Hynd），英国导演。",
+      "bio": "西蒙·海因德（Simon Hynd，1974–），苏格兰电影与电视导演。他以敏锐的喜剧节奏与温暖的群像调度见长，曾执导荣获英国电视学院奖（BAFTA）最佳喜剧剧集的《鬼屋欢乐送》（Ghosts）及《妈妈们》（Motherland）等高口碑剧集，并执导长片作品。",
       "editorial": "剧集里连接活人与鬼魂的那对夫妻离开了，庄园还在。熟悉剧集的观众可以留意，少了替双方传话的人，一场发生在同一地点的争执，会怎样分裂成两套互不相通的喜剧。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
@@ -8136,15 +8347,16 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "英国出品，片长97分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "英国出品，片长97分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖喜剧。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/0/8/0/4/0/1508040-ghosts-the-possession-of-button-house-0-600-0-900-crop.jpg?v=f421032cea",
       "links": {
         "imdb": "tt40311603",
         "lb": "ghosts-the-possession-of-button-house"
@@ -8175,10 +8387,10 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "一个没有名字、没有过去的男人来到一座海滨小镇，在一家阴森的旅馆当侍者。旅馆里聚着些怪人，其中有个叫“伯爵”的骗子，要把朋友从狱中救出来干一票，正需要一个帮手。\n\n这是罗伊·安德森的第二部剧情长片，也是卡勒·博曼第一次担任制片。媒体期待的是另一部《瑞典爱情故事》，影片上映后遭到猛烈批评，观众也没有走进影院。",
-      "bio": "罗伊·安德森（Roy Andersson），瑞典导演，代表作《瑞典爱情故事》《寒枝雀静》（威尼斯金狮奖）。\n\n拍完写实的长片首作《瑞典爱情故事》，他在第二部长片《吉利亚普》中转向风格化的旅馆空间。直到二十五年后的《二楼传来的歌声》，他才再度推出剧情长片。",
+      "bio": "罗伊·安德森（Roy Andersson，1943–），瑞典当代最具辨识度的电影大师。1970年凭长片首作《瑞典爱情故事》一鸣惊人，经历商业挫败与多年广告创作后，开创出极具个人印记的“固定长镜头＋苍白布景＋荒诞冷幽默”美学体系。\n\n其“生活三部曲”——《二楼传来的歌声》《你还活着》与斩获威尼斯金狮奖的《寒枝雀静》——以及获威尼斯最佳导演银狮奖的《关于无尽》，均与制片人卡勒·博曼紧密合作，在世界影坛独树一帜。",
       "editorial": "与《瑞典爱情故事》连看时，先留意人物有多少活动的空间。上一部里少年还能骑车离开大人，这一次，没有过去的侍者却得在旅馆里一遍遍迎接别人。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -8212,20 +8424,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1975年瑞典出品，片长137分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1975年瑞典出品，片长137分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/7/6/8/2/3/76823-giliap-0-600-0-900-crop.jpg?v=a39ab9cb3b",
       "links": {
+        "imdb": "tt0073045",
         "lb": "giliap",
-        "imdb": "tt0073045"
-      },
-      "poster": "https://m.media-amazon.com/images/M/MV5BZWI1OGZjYTItMmM0YS00NDM0LTg0ZTctYWZlOGI3YTkwMzM0XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+        "douban": "3279657"
+      }
     },
     {
       "id": "iffr27-grandma-and-her-ghosts-2",
@@ -8286,7 +8499,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "中国台湾出品，片长90分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "中国台湾出品，片长90分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖动画、剧情、奇幻。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8294,6 +8507,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/8/1/0/4/0/981040-grandma-and-her-ghosts-2-baby-power-0-600-0-900-crop.jpg?v=11ea8eede4",
+      "links": {
+        "lb": "grandma-and-her-ghosts-2-somewhere-deep-down"
       }
     },
     {
@@ -8321,9 +8538,9 @@
         null,
         null
       ],
-      "syn": "三十多岁的格雷戈尔捡到一块人类头骨碎片，随即卷入富豪和不法商贩纠缠其中的危险事件。随着追查深入，暴力和幻觉越来越难分开。",
-      "bio": "马努·戈麦斯（Manu Gomez），动画导演。\n\n他也从事插画和绘画创作，用五年时间手绘完成这部长片首作。影片曾在安纳西国际动画电影节午夜特别放映单元亮相。",
-      "editorial": "一片头骨需要人替它想象完整的面孔，手绘动画则能把想象立即变成证据。每当出现新的线索，不妨留意画面究竟让案情清楚了一点，还是把人带进格雷戈尔的恐惧里。",
+      "syn": "一块人类头骨碎片的意外现身，将格雷戈尔卷入一场迷幻而危险的惊悚漩涡。在现实与幻觉不断瓦解的边界上，暴力、权力与极端幻想交错滋生，步步吞噬着他的理智与处境。",
+      "bio": "马努·戈麦斯（Manu Gomez），动画导演。",
+      "editorial": "融合惊悚、剧情与动画语汇的异色之作，以一块头骨碎片撬开潜意识与权力暴力的迷宫。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
       ],
@@ -8340,7 +8557,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及人体遗骸、暴力和惊悚情节。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -8354,7 +8571,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "比利时、法国联合出品，片长78分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
+      "st": "本片由马努·戈麦斯执导，融汇惊悚、剧情与动画媒介，入选第56届鹿特丹国际电影节「聚光灯」单元。\n\n影片借助极具冲击力的视觉变形与迷幻节奏，打破写实叙事的常规边界，将心理惊悚推向近乎梦魇的感官体验。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8363,8 +8580,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/7/7/4/7/1547747-gregor-0-600-0-900-crop.jpg?v=6f8a487d0e",
       "links": {
-        "imdb": "tt43597047"
+        "imdb": "tt43597047",
+        "lb": "gregor"
       }
     },
     {
@@ -8423,7 +8642,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "俄罗斯出品，片长230分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "俄罗斯出品，片长230分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8431,7 +8650,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "the-grey-light-or-travel-with-closed-eyes"
+      },
+      "poster": "posters/iffr27-the-grey-light-or-travel-with-closed-eyes.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-happy-laundry",
@@ -8462,7 +8686,7 @@
       ],
       "syn": "卡斯珀诸事不顺：书店倒闭了，女友另有新欢，自家鸡舍的铁丝网上还挂着一只死鸡。一封信给了他重新开始的机会：他在洛杉矶继承了一家自助洗衣店。\n\n他很快发现，洗衣店里还有一群古怪又可爱的街坊，这里慢慢成了他的家。",
       "bio": "蒂莫·雅各布斯（Timo Jacobs），德国演员、导演。",
-      "editorial": "继承了一家洛杉矶洗衣店的德国人，找到了一群古怪街坊。",
+      "editorial": "书店和洗衣店都有人进进出出，洗衣店却多给了陌生人一段不得不等的时间。卡斯珀继承的这点空闲，让街坊有机会从点头之交变成每天都想见到的人。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -8492,7 +8716,7 @@
         "status": "unannounced",
         "ratios": []
       },
-      "st": "德国出品，片长94分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "德国出品，片长94分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8500,7 +8724,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "happy-laundry"
+      },
+      "poster": "posters/iffr27-happy-laundry.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-the-harvester",
@@ -8528,11 +8757,11 @@
         null,
         null,
         null,
-        null
+        3.3
       ],
       "syn": "1876年，卡洛斯战争接近尾声，西班牙巴斯克地区满目疮痍。安赫拉在追查杀害妹妹的凶手。\n\n在内战的混乱中，当局会为众多被杀的女性主持公道，还是安赫拉只能自己动手？一部直指西班牙分裂之痛的时代惊悚片。",
       "bio": "大卫·佩雷斯·萨努多（David Pérez Sañudo），西班牙巴斯克导演。",
-      "editorial": "卡洛斯战争末期的巴斯克时代惊悚片，一名女子追查妹妹的死。",
+      "editorial": "战事将尽，安赫拉却还得让人相信妹妹的死值得单独追查。战争把死者合并成一个数字，她追问的每一个细节都在把其中一个人从数字里找回来。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -8566,19 +8795,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "西班牙、比利时联合出品，片长105分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "西班牙、比利时联合出品，片长105分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖剧情、惊悚。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/8/3/4/5/1258345-the-harvester-2026-0-600-0-900-crop.jpg?v=51dee87f68",
       "links": {
+        "imdb": "tt33296229",
         "lb": "the-harvester-2026"
-      },
-      "poster": "https://img.asmedia.epimg.net/resizer/v2/RKXGNVYFEVBQBGCIU2NLD65PAE.jpg?auth=38036b9bf72482a1ba22978aa5577765847218112f13cfa77327f8b12567a55a&width=1920"
+      }
     },
     {
       "id": "iffr27-head-of-a-woman",
@@ -8603,9 +8833,9 @@
         null,
         null
       ],
-      "syn": "一名年轻女子怀疑自己可能有了身孕。莱娜·贝里把这段尚无定论的等待拍成一场关于自我感知的实验。",
-      "bio": "莱娜·贝里（Lene Berg），挪威艺术家、导演。\n\n《女人的头》是贝里的长片首作，由卡勒·博曼与瓦尔德马尔·贝里恩达尔制片。面对美国电影在瑞典影院的强势地位，团队尝试用不同的叙事方式接近新的观众。",
-      "editorial": "片名把目光引向女人的头脑，故事的起点却是身体里一件还不能确定的事。把注意力放在等待答案的空隙里，悬而未决本身就可以改变她对未来的想象。",
+      "syn": "影片以奥斯卡·王尔德的名句为引子——“世间只有两种悲剧：一是得不到你想要的，二是得到了它”——以克制而锐利的艺术电影手法，剖析欲望、自我投射与女性凝视下的心理张力。",
+      "bio": "莱娜·贝里（Lene Berg，1965–），挪威电影导演与当代视觉艺术家，长期往返于奥斯陆与柏林两地工作。她的跨媒介实践涵盖电影、空间装置、拼贴与文本创作。\n\n她曾执导多部独立长片并在公共空间策划艺术项目，擅长以侦探式档案调查与冷峻反讽拆解政治宣传、性别陈规与叙事权力，作品常年受邀参加威尼斯双年展与国际主要影展。",
+      "editorial": "挪威艺术家兼导演莱娜·贝里1997年的早期代表作，以极简概念与王尔德式的反讽，折射她横跨电影与当代艺术的敏锐视角。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
       ],
@@ -8622,7 +8852,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及可能的怀孕。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -8636,7 +8866,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1997年瑞典出品，片长110分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "本片由挪威导演兼视觉艺术家莱娜·贝里创作于1997年，此次入选第56届鹿特丹国际电影节相关回顾/焦点脉络。\n\n贝里长期往返于奥斯陆与柏林之间，创作涵盖电影、装置、拼贴与文本。这部早期作品已显露出她以观念结构审视权力、性别与叙事成见的鲜明风格。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8645,8 +8875,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/1/2/6/1/461261-en-kvinnas-huvud-0-600-0-900-crop.jpg?v=21dcd68937",
       "links": {
-        "imdb": "tt0119486"
+        "imdb": "tt0119486",
+        "lb": "head-of-a-woman"
       }
     },
     {
@@ -8677,10 +8909,10 @@
         null,
         null,
         null,
-        null
+        2.2
       ],
       "syn": "艾尔住进塔楼酒店，在那里遇见继母多米尼克和网红汉特，同时想着自己的父亲。另一条线在二战后的日本，美军士兵K在一个带着漫画质感的风格化世界里寻找失踪的女儿。\n\n影片在两个世界之间来回漂移，像梦游或出神。故事不是重点，重点是和这些人物待在一起，迷失在他们的空间里。",
-      "bio": "尼古拉斯·温丁·雷弗恩（Nicolas Winding Refn），丹麦导演，凭《亡命驾驶》获戛纳最佳导演。",
+      "bio": "尼古拉斯·温丁·雷弗恩（Nicolas Winding Refn，1970–），丹麦电影导演、编剧与制片人。早年凭硬核犯罪三部曲《末路狂奔》在北欧与国际影坛崭露头角，后执导《布朗森》《日出英烈祠》等极具风格化的作品。\n\n2011年凭《亡命驾驶》摘得第64届戛纳电影节最佳导演奖，此后推出《唯神能恕》《霓虹恶魔》等霓虹迷幻美学代表作，同时热衷于类型片修复与影史档案推广。",
       "editorial": "一条线在塔楼酒店里追索父亲，另一条通往战后的日本。可以先把人物之间的亲缘关系和年代分开记，等某个细节在另一段时空中重现，再判断究竟是谁的过去在影响谁。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
@@ -8715,16 +8947,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "丹麦、英国、美国联合出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "丹麦、英国、美国联合出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖剧情、惊悚。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BM2NlMzRhNWItYzQ4MC00MDIwLWJlNDctMWUzNzYwYzgwZWJhXkEyXkFqcGc%40._V1_.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/4/6/0/5/7/1346057-her-private-hell-2026-0-600-0-900-crop.jpg?v=83981a64b3",
+      "links": {
+        "imdb": "tt36629665",
+        "lb": "her-private-hell-2026",
+        "douban": "36788515"
+      }
     },
     {
       "id": "iffr27-la-hija-del-general",
@@ -8752,7 +8989,7 @@
       ],
       "syn": "墨西哥革命期间，在教堂里护理伤兵的菲德拉遇见了伊格纳西娅。一天，革命要人卡马戈将军受伤的女儿被送了进来，两个截然不同的女人之间生出一段友谊。\n\n导演的第二部长片，不拍宏大的历史画卷，而用歌声、对白和细致的场面调度，为墨西哥革命中无名的女性发声。",
       "bio": "罗德里戈·鲁伊斯·帕特森（Rodrigo Ruiz Patterson），墨西哥导演，本片是他的第二部长片。",
-      "editorial": "为墨西哥革命中的无名女性发声，以歌声和细腻调度见长。",
+      "editorial": "伤兵被送进教堂时，军衔和姓氏也跟着进了门。谁来照顾谁，谁能在忙乱中停下来说几句话？循着女人们的交谈和歌声，革命有了另一套作息。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -8785,7 +9022,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "墨西哥出品，片长94分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "墨西哥出品，片长94分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情、历史。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8793,7 +9030,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-la-hija-del-general.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-house-of-moist",
@@ -8856,7 +9095,7 @@
         "ratios": []
       },
       "medium": "Digital",
-      "st": "斯里兰卡出品，片长65分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行国际首映。",
+      "st": "斯里兰卡出品，片长65分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行国际首映。\n\n影片类型涵盖喜剧、实验、恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -8864,6 +9103,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/4/5/1/0/1484510-gedara-kawuda-house-of-moist-0-600-0-900-crop.jpg?v=03f5a81aea",
+      "links": {
+        "lb": "house-of-moist"
       }
     },
     {
@@ -8893,11 +9136,11 @@
         null,
         null,
         null,
-        null
+        3.7
       ],
       "syn": "希夫、帕特里克、奥利、康纳和里安在英格兰中部的工人阶级社区一起长大。如今三十岁，他们为生计、住房和养孩子发愁，只有里安去了伦敦，找到体面的工作。\n\n里安回来后，往日的秘密和眼下的困境一起浮出水面。影片获得戛纳导演双周观众奖。",
-      "bio": "克里奥·巴纳德（Clio Barnard），英国导演，代表作《自私的巨人》《阿里与艾娃》。\n\n早期作品《树荫》围绕剧作家安德里娅·邓巴的生平展开。巴纳德录下访谈，再请演员对口型重演，让观众同时听见真实证词、看见表演。",
-      "editorial": "克里奥·巴纳德再写英格兰工人阶级，五个三十岁的发小重聚。",
+      "bio": "克里奥·巴纳德（Clio Barnard），英国著名电影导演，擅长在实验纪录片与社会现实主义剧情片之间开辟诗意空间。她的长片首作《乔木》（2010）以对口型实验手法追忆布拉德福德剧作家安德莉亚·邓巴，赢得国际影评界一致盛赞。\n\n此后她执导了《自私的巨人》《暗河》与《阿里与艾娃》等佳作，长期关注英格兰北部工人阶级社区与边缘青年的情感尊严，多次入围戛纳导演双周与英国电影学院奖。",
+      "editorial": "五个老朋友重聚，只有一个人从伦敦回来。过去大家都熟悉的街道，如今有人得算房租，有人只需记得回来的路。一句随口的近况问候，可能比追问旧秘密更难应付。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
       ],
@@ -8931,18 +9174,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "英国出品，片长109分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "英国出品，片长109分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/3/2/4/0/4/1332404-i-see-buildings-fall-like-lightning-0-600-0-900-crop.jpg?v=f3024a3802",
       "links": {
         "imdb": "tt38991615",
-        "lb": "i-see-buildings-fall-like-lightning"
+        "lb": "i-see-buildings-fall-like-lightning",
+        "douban": "37294802"
       }
     },
     {
@@ -9001,7 +9246,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚出品，片长70分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "印度尼西亚出品，片长70分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9009,7 +9254,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "i-want-to-live-ida-farida"
+      },
+      "poster": "posters/iffr27-i-want-to-live-ida-farida.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-i-r-word",
@@ -9067,7 +9317,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "立陶宛出品，片长101分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "立陶宛出品，片长101分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖喜剧。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9075,6 +9325,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/5/3/8/5/1695385-i-r-word-0-600-0-900-crop.jpg?v=2fb9300aea",
+      "links": {
+        "imdb": "tt53252278",
+        "lb": "i-r-word"
       }
     },
     {
@@ -9099,10 +9354,10 @@
         null,
         null,
         null,
-        null
+        3.6
       ],
       "syn": "20世纪70年代初，意大利摄影师在苏联各地拍下60小时纪录素材。洛兹尼察从中剪出三小时，按线性顺序排列，不加任何解说。\n\n影片既呈现这个“帝国”辽阔的地理和多样的民族与生活，也呈现它内部的脆弱。今天看来，令人清醒。",
-      "bio": "谢尔盖·洛兹尼察（Sergei Loznitsa），乌克兰导演，代表作《顿巴斯》《娘子谷》。\n\n他也长期剪辑历史档案。《国家葬礼》从斯大林葬礼的官方影像里寻找集体哀悼的仪式感，《帝国》则把素材换成外国摄影师眼中的苏联。",
+      "bio": "谢尔盖·洛兹尼察（Sergei Loznitsa，1964–），白俄罗斯出生的乌克兰著名电影导演与编剧，早年曾研习应用数学并毕业于莫斯科全俄国立电影学院（VGIK）。\n\n他以两翼并进的创作闻名国际影坛：一方面是《封锁》《广场》《国葬》《基辅审判》等极具历史穿透力的档案纪录片；另一方面是《我的快乐》《在雾中》《温柔女子》《顿巴斯》等冷峻尖锐的剧情长片，多次入围戛纳主竞赛并获戛纳一种关注最佳导演奖。",
       "editorial": "意大利摄影师选择拍什么，数十年后的乌克兰导演决定留下什么。六十小时素材被压到三小时，银幕上的苏联经过了两轮选择。可以观察那些与拍摄者对视的路人，他们也在打量这群远道而来的客人。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
@@ -9134,16 +9389,18 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国、法国、意大利、立陶宛联合出品，片长175分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "德国、法国、意大利、立陶宛联合出品，片长175分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖纪录片、历史。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/7/1/7/4/8/1471748-imperium-3-0-600-0-900-crop.jpg?v=59a044a129",
       "links": {
+        "imdb": "tt37801860",
         "lb": "imperium-2026"
       }
     },
@@ -9171,7 +9428,7 @@
         null,
         null,
         null,
-        null
+        3.2
       ],
       "syn": "冷酷的杀手约翰尼来到一座夏令营，一名少年在血腥的屠杀中挣扎求生。\n\n前作从杀手视角重新讲述砍杀片，续集把舞台搬到夏令营这个砍杀片的经典场景，延续沉浸式的叙事和逼真的实拍特效。",
       "bio": "克里斯·纳什（Chris Nash），加拿大导演，执导恐怖片《暴力本性》；内特·威尔逊（Nate Wilson）联合执导。",
@@ -9208,17 +9465,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "加拿大、美国联合出品，片长89分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "加拿大、美国联合出品，片长89分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖恐怖。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://fr.web.img5.acsta.net/img/1e/86/1e861eebc31129648c07383c60b38e6e.jpg",
-      "posterLabel": "先导海报"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/0/2/2/9/2/1202292-in-a-violent-nature-2-0-600-0-900-crop.jpg?v=983ef478c4",
+      "links": {
+        "imdb": "tt33042320",
+        "lb": "in-a-violent-nature-2"
+      }
     },
     {
       "id": "iffr27-in-alaska",
@@ -9248,7 +9508,7 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "17岁的因纽特少年伍迪一枪误伤了阿拉斯加输油管道，被当成破坏分子，一路向加拿大逃亡。一名强硬的联邦探员紧追不舍。\n\n逃亡途中，他意外找到了母亲一方的根，也开始愈合。一部荷兰与加拿大合拍的追捕惊悚片，也是关于身份和漂泊的沉思。",
       "bio": "亚普·范赫斯登（Jaap van Heusden），荷兰导演；维尼·卡雷塔克（Vinnie Karetak），加拿大因纽特演员、编剧，联合执导。",
@@ -9285,16 +9545,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "荷兰、加拿大联合出品，片长109分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "荷兰、加拿大联合出品，片长109分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖成长、犯罪、剧情、惊悚。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://static.filmvandaag.nl/covers/original/149000/149494.jpg?v=1&width=800"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/1/2/8/1/1601281-in-alaska-0-600-0-900-crop.jpg?v=f6f897cc8c",
+      "links": {
+        "imdb": "tt13153946",
+        "lb": "in-alaska"
+      }
     },
     {
       "id": "iffr27-in-my-mothers-mirror",
@@ -9325,7 +9589,7 @@
         null
       ],
       "syn": "考古与民族学教授乌苏拉·朔伊纳刚失去母亲，得处理母亲留下的遗物，也要面对自己的记忆。她新来的大学助理梅拉妮想帮上忙，方式却时常出人意料。\n\n尤塔·布吕克纳是德国女性电影的代表人物，80年代初曾两度带作品来鹿特丹。几十年后她带着这部主题相近的新作回来。",
-      "bio": "尤塔·布吕克纳（Jutta Brückner），德国女性电影代表人物，代表作《饥饿的年代》。",
+      "bio": "尤塔·布吕克纳（Jutta Brückner，1941–），德国著名电影导演、编剧、制片人与电影理论家，曾长期任教于柏林艺术大学担任叙事电影教授。\n\n1975年至2005年间，她执导了九部聚焦女性主体经验、战后德国历史与日常政治的先锋作品（如《饥饿年代》等），并撰写大量电影理论与评论文章，是德国女性主义作者电影的重要代表。",
       "editorial": "考古学家习惯从遗物推断陌生人的一生。轮到整理母亲的东西，哪些证据值得留下，哪些宁愿从没见过？一项熟练的专业工作突然失去了安全距离。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元国际首映。"
@@ -9359,7 +9623,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "德国出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9368,7 +9632,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "https://www.cinestar.de/media/cache/web_l/media/filmbilder/i/im-spiegel-meiner-mutter/im-spiegel-meiner-mutter-4c93879c648878c32470b529c034a7f3_poster.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/0/5/8/4/5/1205845-in-my-mothers-mirror-0-600-0-900-crop.jpg?v=32da253979",
+      "links": {
+        "imdb": "tt43549791",
+        "lb": "in-my-mothers-mirror"
+      }
     },
     {
       "id": "iffr27-the-intern",
@@ -9397,7 +9665,7 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "退休后孤独的鳏夫基浩，去年轻人善宇创办的时尚创业公司应聘实习生。忙得团团转的善宇起初觉得这个老派的老实习生毫无用处，可在她努力保住公司和生活的过程中，基浩渐渐成了她离不开的人。\n\n这部轻松的翻拍片，用幽默的眼光看韩国白领职场的变化。",
       "bio": "金度英（Kim Do-young），韩国演员、导演，执导《82年生的金智英》。",
@@ -9432,19 +9700,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "韩国出品，片长132分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "韩国出品，片长132分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖喜剧、剧情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/3/5/0/0/9/535009-the-intern-2026-0-600-0-900-crop.jpg?v=e283395b59",
       "links": {
+        "imdb": "tt43741215",
         "lb": "the-intern-2026"
-      },
-      "poster": "https://www.bntnews.co.kr/data/bnt/image/2026/09/04/bnt202609040139.jpg"
+      }
     },
     {
       "id": "iffr27-the-itinerant",
@@ -9503,7 +9772,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "泰国、新加坡联合出品，片长72分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "泰国、新加坡联合出品，片长72分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖纪录片、实验。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9511,7 +9780,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "the-itinerant"
+      },
+      "poster": "posters/iffr27-the-itinerant.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-jean",
@@ -9537,9 +9811,9 @@
         null,
         null
       ],
-      "syn": "十二岁的让住在安特卫普，已经很清楚自己想尽快离开眼下的学校。接下来的八年，他在不同学校和教育分流体系之间辗转。得知目前的课程无法让他取得普通中学文凭后，他决定再次转学。",
-      "bio": "约尔克·范阿尔德（Jolke Van Aerde），比利时导演。\n\n范阿尔德在安特卫普持续跟拍让八年，将同一名学生在不同学校的经历放在一条时间线上。",
-      "editorial": "学校替一个孩子写下的评语，什么时候会变成他介绍自己的语言？八年跟拍让观众有机会反复听让谈起自己，分辨哪些判断来自亲身经历，哪些是旁人说得太多的话。",
+      "syn": "历经八年跟拍，影片为成长于安特卫普的少年让·切谢尔斯基绘就一幅亲密而真挚的成长肖像。在一次次转学与不同教育分流轨道的切换中，让努力在一个从小便定义他的体制里寻找容身之处。\n\n十二岁时，他便以惊人的成熟与清醒谈论自身处境；随着年岁渐长，改变的迫切感愈发强烈。因在现有轨道中无法获得常规中学文凭，他决定再次转学。这段跨越八年的旅程，深刻揭示了教育体制的语言与期待如何悄然塑形一个年轻人对自我与社会位置的认知。",
+      "bio": "约尔克·范阿尔德（Jolke Van Aerde），比利时导演。",
+      "editorial": "耗时八年完成的比利时成长观察纪录片：没有居高临下的说教，而是以平视与耐心记录一个少年在教育分流体系中的自我突围。",
       "highlights": [
         "第56届鹿特丹国际电影节「何为电影？」单元国际首映。"
       ],
@@ -9556,7 +9830,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及青少年成长与教育压力。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -9570,7 +9844,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "比利时出品，片长93分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行国际首映。",
+      "st": "由约尔克·范阿尔德执导的比利时纪录片，历经八年持续跟拍，入选第56届鹿特丹国际电影节「港湾」单元。\n\n影片以克制而细腻的长期观察法，将欧洲当代教育分流制度对青少年身份认同的隐性塑造，浓缩进一个具体而鲜活的个体成长轨迹之中。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9579,6 +9853,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/2/0/9/1/1652091-jean-2026-0-600-0-900-crop.jpg?v=b174cb9f68",
       "links": {
         "imdb": "tt46212547",
         "lb": "jean-2026"
@@ -9610,11 +9885,11 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "梅洛和孩子们住在林中一座偏僻的农场，靠手语交流。母亲死后，她不愿继承家族世代供养的“魔仆”，一个邪恶的精灵，直到它威胁要附身她的女儿，才不得不接受。\n\n起初，魔仆替她解决了所有家务难题，还变出一个“完美”的她。可当它开始威胁家人，梅洛必须找回内心的力量，打破诅咒。",
       "bio": "沙米尔·奥斯曼（Shamyl Othman），马来西亚导演。",
-      "editorial": "马来民间“魔仆”传说里的家庭恐怖片，一家人以手语交流。",
+      "editorial": "一家人靠手语维系日常，孩子必须看得见母亲才能读懂她的警告。林中农场一旦出现危险，谁站在谁的视线里，就和那个代代相传的精灵一样令人紧张。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元欧洲首映。"
       ],
@@ -9648,20 +9923,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "马来西亚出品，片长118分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "马来西亚出品，片长118分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。\n\n影片类型涵盖剧情、恐怖。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/2/6/8/2/0/1426820-khadam-0-600-0-900-crop.jpg?v=da32b2be54",
       "links": {
         "imdb": "tt38267329",
         "lb": "khadam"
-      },
-      "poster": "https://m.media-amazon.com/images/M/MV5BZTk0NjQwYjYtM2NkNS00OGQ0LWI2MTAtYjFjMGMxYTIwNTAxXkEyXkFqcGc%40._V1_.jpg"
+      }
     },
     {
       "id": "iffr27-the-king-of-winds",
@@ -9688,7 +9963,7 @@
       ],
       "syn": "在伊朗霍尔木兹岛，人们世代相信一种随风而来、附身于人的精灵“扎尔”。他们不驱赶它，而是让被附身的人与它和解，进而安慰和引导社群里的其他人。\n\n影片深入这个紧密的岛屿社群，记录这些维系社会秩序的古老传统，以及它们正在面临的混乱与消失。",
       "bio": "法里博尔兹·索尔查伊·阿哈宁（Fariborz Sorchai Ahanin）与贝赫纳姆·塔吉米尔·里亚希（Behnam Tajmir Riahi）合作执导。",
-      "editorial": "走进霍尔木兹岛与“风之精灵”共处的古老传统。",
+      "editorial": "岛上的人相信，风带来精灵，受它折磨的人也可能学会安抚别人。顺着这层关系看仪式，会发现一个人的痛苦怎样渐渐变成社群愿意托付给他的本领。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元国际首映。"
       ],
@@ -9719,7 +9994,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "伊朗出品，片长83分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "伊朗出品，片长83分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9727,7 +10002,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "the-king-of-winds"
+      },
+      "poster": "posters/iffr27-the-king-of-winds.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-the-last-days-of-rabbit-hayes",
@@ -9792,7 +10072,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "爱尔兰、荷兰、英国联合出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。",
+      "st": "爱尔兰、荷兰、英国联合出品，片长110分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9800,7 +10080,13 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt38754895",
+        "lb": "the-last-days-of-rabbit-hayes"
+      },
+      "poster": "posters/iffr27-the-last-days-of-rabbit-hayes.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-lion-queen",
@@ -9831,7 +10117,7 @@
       ],
       "syn": "年轻设计师欣在时尚界前途正好，挚爱的父亲却突然离世，他毕生投入的泰国华人舞狮队面临解散。\n\n面对老师傅和守旧派的质疑，欣决心延续父亲的事业，把当代设计眼光和传统的血性结合起来，重新想象舞狮队的样子。",
       "bio": "空克里·特里威蒙（Khomkrit Treewimol），泰国导演。",
-      "editorial": "年轻设计师接手父亲的泰国华人舞狮队，传统与当代的碰撞。",
+      "editorial": "欣能替醒狮设计一副新面孔，却还得让一群跟随父亲多年的老师傅愿意把它舞起来。看她怎样把图纸上的想法交给一双双熟练的手，便能理解接班有多难。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元世界首映。"
       ],
@@ -9864,7 +10150,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "泰国出品，片长120分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。",
+      "st": "泰国出品，片长120分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。\n\n影片类型涵盖成长。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9873,6 +10159,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/1/8/2/3/1601823-lion-queen-2027-0-600-0-900-crop.jpg?v=3fdfe2849f",
       "links": {
         "lb": "lion-queen-2027"
       }
@@ -9903,7 +10190,7 @@
       ],
       "syn": "黑手乐队（Mano Negra）1987至1994年活跃于法国，带着浓厚的西班牙和拉美血统，把朋克、斯卡的冲劲和萨尔萨、弗拉门戈、山区摇滚、雷鬼、嘻哈、阿尔及利亚籁乐混在一起，主唱马努·乔用多种语言写词。\n\n这部资料片从乐队在巴黎地铁和街头演出讲起，回顾这支乐队的历程，也留下一个时代的生动切面。",
       "bio": "大卫·杜弗雷纳（David Dufresne），法国记者、作家、纪录片导演，代表作《暴力垄断》。",
-      "editorial": "黑手乐队的资料纪录片，从巴黎地铁一路唱到世界。",
+      "editorial": "听黑手乐队时，可以挑一件乐器跟到底。等朋克的冲劲撞上萨尔萨或雷鬼，刚才带头的声音会退到哪儿去？一支乐队的混杂身世，藏在每次交出节拍的瞬间。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
       ],
@@ -9934,7 +10221,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "法国出品，片长112分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
+      "st": "法国出品，片长112分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。\n\n影片类型涵盖纪录片、音乐。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -9942,7 +10229,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "make-some-noise-mano-negra"
+      },
+      "poster": "posters/iffr27-make-some-noise-mano-negra.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-la-mancha",
@@ -10003,7 +10295,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "阿根廷、墨西哥联合出品，片长74分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。",
+      "st": "阿根廷、墨西哥联合出品，片长74分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行荷兰首映。\n\n影片类型涵盖实验、恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10012,7 +10304,9 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/5/5/8/5/1525585-youre-it-2026-0-600-0-900-crop.jpg?v=9cbd826899",
       "links": {
+        "imdb": "tt42058962",
         "lb": "youre-it-2026"
       }
     },
@@ -10081,7 +10375,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "乌拉圭、阿根廷、西班牙联合出品，片长96分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "乌拉圭、阿根廷、西班牙联合出品，片长96分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖犯罪、历史、惊悚。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10089,6 +10383,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "links": {
+        "imdb": "tt34579709",
+        "lb": "matarifes-hunger-for-change"
       },
       "poster": "https://www.fondosdeincentivocultural.gub.uy/innovaportal/file/7033/1/afiche_page-0001.jpg"
     },
@@ -10150,7 +10448,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2010年瑞典、挪威联合出品，片长97分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "2010年瑞典、挪威联合出品，片长97分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖纪录片、剧情、实验。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10159,6 +10457,7 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/0/2/2/7/80227-maybe-tomorrow-0-600-0-900-crop.jpg?v=8922a25d7b",
       "links": {
         "imdb": "tt1836832",
         "lb": "maybe-tomorrow"
@@ -10190,7 +10489,7 @@
       ],
       "syn": "一个宇宙存在进入地球轨道，带来名为“星杀”的感染。这种感染会伤人、吸食电力、操纵录制的影像，美国中西部的小镇接连陷入危险，人类命运岌岌可危。\n\n在中西部橙色的落日里，偏远小镇的人们在宇宙力量面前渺小如蚁，奋力求生。",
       "bio": "艾丹·奇克（Aidan Chick），美国独立导演。",
-      "editorial": "中西部橙色落日下的宇宙感染，低成本科幻恐怖片。",
+      "editorial": "小镇遭到袭击，本来可以靠录像把消息送出去。偏偏感染既吸食电力，又能篡改影像。屏幕每闪一次，观众都得重新判断，眼前是谁发来的消息。",
       "highlights": [
         "第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元世界首映。"
       ],
@@ -10223,7 +10522,7 @@
         "ratios": []
       },
       "medium": "Digital",
-      "st": "美国出品，片长96分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。",
+      "st": "美国出品，片长96分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。\n\n影片类型涵盖科幻、恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10231,7 +10530,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "midwest-angelica-landfall"
+      },
+      "poster": "posters/iffr27-midwest-angelica-landfall.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-modern-people",
@@ -10256,9 +10560,9 @@
         null,
         null
       ],
-      "syn": "一群性情古怪的人聚在一起过圣诞节。随着节日里的种种琐事铺开，维持整洁和喜庆的努力逐渐显得荒唐。",
-      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman），瑞典艺术家、导演，曾任瑞典皇家剧院总监。",
-      "editorial": "埃克曼把节日聚会排成一幅幅舞台画。人人都知道理想的圣诞节该长什么样，越努力把自己安放在那幅画里，越容易暴露出彼此生活中难以调和的地方。",
+      "syn": "一部辛辣荒诞的瑞典讽刺喜剧，彻底颠覆温馨祥和的圣诞节神话。在宛如舞台活人画般的荒诞场景中，一群古怪离奇的人物轮番登场——其中包括一位有疯狂洁癖的矮人——在节日的伪饰之下暴露出令人啼笑皆非的现代焦虑与虚伪。",
+      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman，1944–），瑞典著名画家、雕塑家、电影导演与剧场管理者，曾任斯德哥尔摩皇家美术学院院长及瑞典皇家戏剧院艺术总监。\n\n自20世纪70年代起，她与制片人卡勒·博曼合作推出多部风格鲜明的超现实荒诞喜剧与实验长片，将波普艺术色彩、剧场活人画与锋利的性别及社会讽刺融为一体，是北欧先锋艺术电影的标志性人物。",
+      "editorial": "瑞典艺术家兼导演玛丽-路易丝·埃克曼1983年的超现实讽刺名作，亦是制片人卡勒·博曼焦点专题的重要拼图。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
       ],
@@ -10275,7 +10579,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及家庭与节庆冲突。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -10289,7 +10593,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1983年瑞典出品，片长100分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "本片由瑞典画家、雕塑家兼电影导演玛丽-路易丝·埃克曼执导于1983年，作为「焦点：卡勒·博曼」专题片目亮相第56届鹿特丹国际电影节。\n\n埃克曼标志性的波普色彩、戏剧化静态构图与犀利反讽在片中展露无遗，呈现了卡勒·博曼数十年来所扶植的瑞典先锋作者电影生态。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10298,7 +10602,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
-      "poster": "https://images.static-bluray.com/products/20/154511_1_large.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/9/0/7/97907-moderna-manniskor-0-600-0-900-crop.jpg?v=4bc46925af",
+      "links": {
+        "imdb": "tt0085955",
+        "lb": "modern-people-1983"
+      }
     },
     {
       "id": "iffr27-the-most-delicate-flower",
@@ -10323,9 +10631,9 @@
         null,
         null
       ],
-      "syn": "五个年龄不同的男人在各自家里承担起照护工作。伴侣出门打拼、负担开支，他们洗衣、照顾孩子、陪伴老人，也要应付外界的成见和自己心里的别扭。",
-      "bio": "佐拉·鲁克斯（Zora Rux），德国导演。\n\n曾在柏林德国电影电视学院学习导演，并获奖学金赴纽约哥伦比亚大学学习。《最娇嫩的花》是她的第二部长片。",
-      "editorial": "家务做完，留下的往往是一个看不出有人干过活的房间。五个家庭并排出现，重复的劳动才有了刻度。爱一个人需要多少时间，在这里可以从一天洗了几次衣服算起。",
+      "syn": "五位不同年龄的男性在亲密关系中主动承担起照护者的角色，而他们的女性伴侣则投身职场、撑起家庭经济。在隐而不见的私人居所里，这些男人洗衣、育儿、照料长辈，将温柔与关怀化作日常。\n\n然而，这种以照护为核心的男性气质，也让他们不得不直面来自社会成见、性别期待与内心深处的重重挣扎。",
+      "bio": "佐拉·鲁克斯（Zora Rux），德国导演。",
+      "editorial": "将镜头探入隐蔽的家庭日常，以五位“全职照护男性”的真实处境，细腻叩问当代性别分工与男性气质的重塑。",
       "highlights": [
         "第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元世界首映。"
       ],
@@ -10342,7 +10650,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及家庭分工与照护。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "partial",
         "date": "2027",
@@ -10356,7 +10664,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国出品，片长83分钟，将于第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元进行世界首映。",
+      "st": "由佐拉·鲁克斯执导，入选第56届鹿特丹国际电影节「港湾」单元。\n\n影片避开宏大口号，将目光聚焦于洗衣、育儿与陪伴长辈等细碎家务劳动，在温柔克制的叙事里呈现当代家庭权力结构与情感劳动的微妙转向。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10364,7 +10672,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "the-most-delicate-flower"
+      },
+      "poster": "posters/iffr27-the-most-delicate-flower.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-el-mundo-es-nuestro",
@@ -10395,7 +10708,7 @@
       ],
       "syn": "洛伦萨离开亚松森朝不保夕的生活，带着家人在巴拉圭乡间的库鲁瓜蒂落脚，和邻居、土地建立起深厚的联系，找到了归属和尊严。可驱逐的威胁让寻找家园变成了生存之战。\n\n阿根廷导演弗朗西斯科·马尔克斯把神话与历史融在一起，用时间旅行、幽灵士兵和通灵恍惚，把19世纪的战争和今天的土地纠纷连成一线。",
       "bio": "弗朗西斯科·马尔克斯（Francisco Márquez），阿根廷导演。",
-      "editorial": "神话与历史交织，一个巴拉圭乡村家庭为家园而战。",
+      "editorial": "洛伦萨一家先搬进一块土地，再花时间和邻居建立起生活。等驱逐令逼近，收拾行李只需要几小时，能在别处重新找到这样一群人却需要多少年？",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -10429,7 +10742,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "阿根廷、巴西、巴拉圭、西班牙、法国联合出品，片长104分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "阿根廷、巴西、巴拉圭、西班牙、法国联合出品，片长104分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10437,7 +10750,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-el-mundo-es-nuestro.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-my-beautiful-teacher",
@@ -10500,7 +10815,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1979年印度尼西亚出品，片长133分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "1979年印度尼西亚出品，片长133分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖喜剧、剧情。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10508,7 +10823,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt2079509"
+      },
+      "poster": "posters/iffr27-my-beautiful-teacher.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-nayttelija",
@@ -10523,7 +10843,7 @@
       "dirO": "Veikko Aaltonen",
       "writers": [],
       "genre": [
-        "剧情"
+        "纪录片"
       ],
       "language": "芬兰语",
       "r": [
@@ -10534,7 +10854,7 @@
         null
       ],
       "syn": "芬兰演员埃斯科·萨尔米宁回忆自己的舞台生涯，也谈谢幕之后的生活。导演循着他的讲述，追问一个人怎样成为演员，以及长年的表演又怎样改变了这个人。",
-      "bio": "韦科·阿尔托宁（Veikko Aaltonen），芬兰导演、剪辑师。\n\n阿尔托宁亲自编写这部纪录片。片中的埃斯科·萨尔米宁也曾出演他1992年执导的《浪子》。",
+      "bio": "韦科·阿尔托宁（Veikko Aaltonen，1955–），芬兰著名电影导演、剪辑师、音效师、编剧与演员。早年长期担任拉乌尼·莫尔贝里与考里斯马基兄弟等芬兰名导的剪辑与音效合作者，深谙北欧电影的冷峻叙事。\n\n作为导演，他凭《浪子》（1992）与《我们的父亲》（1993）等尖锐直视社会边缘与人性暗面的作品屡获芬兰尤西奖肯定，是20世纪90年代芬兰现实主义影坛的中坚力量。",
       "editorial": "与同一导演的《浪子》连看，萨尔米宁的身份发生了一次转换。先看他怎样进入一个虚构角色，再听他为自己选择讲述一生的语气，便能体会演员面对纪录片摄影机时的微妙处境。",
       "highlights": [
         "第56届鹿特丹国际电影节「电影重光」单元世界首映。"
@@ -10566,7 +10886,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "芬兰出品，片长80分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "芬兰出品，片长80分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n阿尔托宁亲自编写这部纪录片。受访者埃斯科·萨尔米宁也曾出演他在1992年执导的《浪子》。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10574,7 +10894,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-nayttelija.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-night-shift",
@@ -10604,7 +10926,7 @@
       ],
       "syn": "犹他州某处的寒夜，暴风雪将至，一家小医院的病人和医护很快就出不去了。偏偏这时外星人入侵，而且来者不善，要把地球人撕成碎片。\n\n艺术家导演把医院日间剧、超低成本科幻和砍杀恐怖片混在一起，每个角色都由一位维也纳艺术家扮演，借此拆解这些类型的套路。",
       "bio": "斯科特·克利福德·埃文斯（Scott Clifford Evans），常驻维也纳的艺术家、导演。",
-      "editorial": "维也纳艺术家们扮演的外星人入侵医院剧，拆解类型片套路。",
+      "editorial": "暴风雪把小医院封成一个密室，外星人也挤了进来。医院日间剧里的老规矩忽然变得很好笑，病人和医生还有一肚子私事要谈，门外的怪物可不会等下一集。",
       "highlights": [
         "第56届鹿特丹国际电影节「电影重光」单元世界首映。"
       ],
@@ -10637,7 +10959,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "奥地利出品，片长112分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "奥地利出品，片长112分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖喜剧、剧情、恐怖、科幻。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10645,7 +10967,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-night-shift.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-ocean-cantos-i-x",
@@ -10672,7 +10996,7 @@
         null
       ],
       "syn": "一组持续进行的短片研究，在加州太平洋海岸和西班牙北部的大西洋海岸拍摄，记录海浪、洋流和水流动的纹理。\n\n兹德拉维奇把画面构图和海的声音结合在一起，呈现海洋巨大的力量、变化的节奏和多变的情绪。",
-      "bio": "安德烈·兹德拉维奇（Andrej Zdravič），斯洛文尼亚电影人、声音与影像艺术家。",
+      "bio": "安德烈·兹德拉维奇（Andrej Zdravič，1952–），斯洛文尼亚独立实验电影导演、声音与新媒体艺术家。早年先后在卢布尔雅那、阿尔及尔与美国纽约州立大学布法罗分校研习媒体艺术（1975年获学士、1980年获硕士学位）。\n\n数十年来，他专注以胶片、录像与沉浸式多屏装置捕捉自然界的微细律动——河流、风声、云雾与地质时间——被誉为“自然的诗人”，作品长期在世界各地美术馆与实验影展展出，本届鹿特丹特设其个人焦点专题。",
       "editorial": "太平洋与大西洋相隔万里，海浪却能提供一把共同的尺子。试着选定一次浪涌，从声音出现到水面退去，比较十段作品怎样处理同一种永远无法精确重演的运动。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：安德烈·兹德拉维奇」单元。"
@@ -10704,7 +11028,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2017年斯洛文尼亚出品，片长84分钟，入选第56届鹿特丹国际电影节「焦点：安德烈·兹德拉维奇」单元。",
+      "st": "2017年斯洛文尼亚出品，片长84分钟，入选第56届鹿特丹国际电影节「焦点：安德烈·兹德拉维奇」单元。\n\n影片类型涵盖实验、纪录片。\n\n本片入选第56届鹿特丹国际电影节「焦点：安德烈·兹德拉维奇」个人回顾专题，呈现这位斯洛文尼亚实验电影与声音艺术家以胶片和声音凝视自然律动与地质时间的独特美学。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10712,7 +11036,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-ocean-cantos-i-x.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-once-upon-a-time-at-the-cinematheque",
@@ -10770,7 +11096,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "巴西出品，片长62分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行国际首映。",
+      "st": "巴西出品，片长62分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行国际首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -10778,7 +11104,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "once-upon-a-time-at-the-cinematheque"
+      },
+      "poster": "posters/iffr27-once-upon-a-time-at-the-cinematheque.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-operation-pickpocket-party",
@@ -10807,7 +11138,7 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "雅加达再怎么不景气，潮流音乐节从不缺人，扒手也从不缺目标。为了替母亲还债，金盆洗手的扒手伊贾尔重操旧业，召集新老朋友干最后一票。\n\n下手的地点是雅加达最大的音乐节之一，一部满是欢快歌舞和笑料的劫案喜剧。",
       "bio": "埃迪·克莫德（Edy Khemod），印度尼西亚导演、音乐人。",
@@ -10842,20 +11173,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚出品，片长113分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "印度尼西亚出品，片长113分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖喜剧、歌舞、爱情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/1/6/6/2/6/1416626-operasi-pesta-copet-0-600-0-900-crop.jpg?v=e99f0977f9",
       "links": {
         "imdb": "tt38201949",
         "lb": "operation-pickpocket-party"
-      },
-      "poster": "https://cloud.jpnn.com/photo/arsip/normal/2026/07/03/official-poster-film-operasi-pesta-copet-foto-dok-imajinari-cvb0.jpg"
+      }
     },
     {
       "id": "iffr27-pathetic-fallacy",
@@ -10885,11 +11216,11 @@
         null,
         null,
         null,
-        null
+        3.4
       ],
       "syn": "临终前，艾瑞丝让丈夫阿舍答应，在她最后时刻为她朗读一段冥想引导词。时候到了，阿舍却哽住了，引她走向光明的段落没念完，那本古怪的书也没读完。\n\n悲痛欲绝的阿舍宁愿死去的是自己，这个愿望把他带进迷幻的恐怖世界。一部霓虹、血浆和怪异合成器歌曲交织的歌舞砍杀片。",
       "bio": "亚当·埃及·莫蒂默（Adam Egypt Mortimer），美国导演，代表作《丹尼尔不存在》。",
-      "editorial": "霓虹、血浆和合成器歌曲交织的歌舞砍杀片。",
+      "editorial": "阿舍只答应了一件很小的事，把几行字念完。偏偏悲伤最先夺走了他的声音。那段没能读完的引导词从此悬在两人之间，像一句永远等不到句号的告别。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
       ],
@@ -10922,16 +11253,18 @@
         "status": "unannounced",
         "ratios": []
       },
-      "st": "美国出品，片长98分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "美国出品，片长98分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖恐怖、歌舞。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/8/8/8/5/1518885-pathetic-fallacy-0-600-0-900-crop.jpg?v=874b673019",
       "links": {
+        "imdb": "tt37501355",
         "lb": "pathetic-fallacy"
       }
     },
@@ -10964,7 +11297,7 @@
       ],
       "syn": "雷克雅未克城市剧院首演之夜，年迈的女明星英格丽德迎来一位远道而来的访客，服装设计师莉芙则识破了年长情人卡里的背叛。\n\n剧院后台像一只19世纪的光学玩具“万象镜”，光线不同，看到的东西也不同。背叛、复仇、往事重现接连而来，第三幕更是出人意料。",
       "bio": "格雷姆·梅利（Graeme Maley），在冰岛工作的戏剧与电影导演。",
-      "editorial": "剧院首演之夜的背叛与复仇，第三幕出人意料。",
+      "editorial": "首演之夜，台上的戏有开场时间，后台的背叛和重逢却随时可能发生。片名那件光学玩具给了观众一个提示，同一个人，换个角度或换一道光，就会露出另一幅面孔。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -10997,7 +11330,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "冰岛出品，片长70分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "冰岛出品，片长70分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11007,8 +11340,11 @@
         "lb": "unverified"
       },
       "links": {
+        "imdb": "tt37673534",
         "lb": "polyorama"
-      }
+      },
+      "poster": "posters/iffr27-polyorama.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-powder",
@@ -11033,9 +11369,9 @@
         null,
         null
       ],
-      "syn": "在一座名叫「鳄鱼」的小剧场里，一群以剧场为业的人共同撑起了日常运转。玛丽-路易丝·埃克曼把故事交给这群同事，让观众从他们的工作里认识这座剧场。",
-      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman），瑞典艺术家、导演，曾任瑞典皇家剧院总监。",
-      "editorial": "与《现代人》对照，一部把家庭节庆排成舞台画，另一部走进真正的剧场。演员什么时候开始工作，什么时候才算卸下角色？片名里的脂粉给了一个有趣的观察起点。",
+      "syn": "一座小剧团在新剧排练期间骤然沦为自尊与虚荣的战场。电视台摄制组恰逢其时进驻拍摄广告，焦头烂额的女导演竭力想让演员们进入状态，却无人肯乖乖配合。\n\n两位男主角明争暗斗只为抢占更多镜头，令女主角恼火不已；而在后台一角，剧团的化妆师心里早已盘算着一套属于自己的计划。",
+      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman，1944–），瑞典著名画家、雕塑家、电影导演与剧场管理者，曾任斯德哥尔摩皇家美术学院院长及瑞典皇家戏剧院艺术总监。\n\n自20世纪70年代起，她与制片人卡勒·博曼合作推出多部风格鲜明的超现实荒诞喜剧与实验长片，将波普艺术色彩、剧场活人画与锋利的性别及社会讽刺融为一体，是北欧先锋艺术电影的标志性人物。",
+      "editorial": "玛丽-路易丝·埃克曼2001年的后台群像喜剧，将剧场排练厅化作荒诞众生相的微缩舞台，笑声背后满是对艺术圈虚荣心的精准解剖。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
       ],
@@ -11052,7 +11388,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及剧场工作与人际关系。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -11066,7 +11402,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2001年瑞典出品，片长90分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "本片由玛丽-路易丝·埃克曼执导于2001年，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」专题。\n\n影片延续埃克曼对剧场与表演机制的迷恋，通过密集的后台冲突与黑色幽默，勾勒出创作现场既荒谬又迷人的群体生态。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11075,8 +11411,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/4/4/154144-powder-0-600-0-900-crop.jpg?v=48e72105c7",
       "links": {
-        "lb": "powder-2001"
+        "imdb": "tt0269742",
+        "lb": "powder-2001",
+        "douban": "5138068"
       }
     },
     {
@@ -11101,11 +11440,11 @@
         null,
         null,
         null,
-        null
+        3.3
       ],
       "syn": "普勒姆从小在黑帮“叔叔们”身边长大，觉得他们比自己那位运气不好却从不放弃的二手车商父亲帕瑟特酷多了。长大后他去看望董叔，才知道父亲的真实往事。\n\n为了养家，帕瑟特被卷进无情的地下世界；一次出于善意的举动惹怒了黑帮老大，他只能带着妻儿逃亡。",
       "bio": "孔吉·科梅西里（Kongkiat Komesiri），泰国导演、编剧。",
-      "editorial": "儿子才知道父亲的往事，一部泰国黑帮动作剧情片。",
+      "editorial": "小时候的普勒姆觉得黑帮叔叔们气派，卖二手车的父亲总显得倒霉。如今他偏要从最崇拜的叔叔口中，重新认识那个最熟悉的人。讲故事的人也得修正自己当年的英雄榜。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -11139,16 +11478,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "泰国出品，片长149分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "泰国出品，片长149分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖动作、剧情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://static.thairath.co.th/media/Dtbezn3nNUxytg04ayyh96uM8b2MIeply3Nomibgmk3XLw.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/6/6/5/9/1516659-prasert-2026-0-600-0-900-crop.jpg?v=287ec47d1d",
+      "links": {
+        "imdb": "tt51595691",
+        "lb": "prasert"
+      }
     },
     {
       "id": "iffr27-prism",
@@ -11179,7 +11522,7 @@
       ],
       "syn": "冲田律因过往的伤痛失去了归属感，在社会上找不到自己的位置。在与狱中囚犯的相遇和舞蹈中，他慢慢重新与人连接，找回自己。\n\n在这里，舞蹈不只是表演，而是一种身体语言，承载着痛苦、愤怒、孤独，以及被看见、被接纳的渴望。",
       "bio": "针生悠司（Yuji Hariu），日本导演。",
-      "editorial": "舞蹈作为身体语言，让一个失去归属的人重新与人连接。",
+      "editorial": "和别人跳舞，得先让出一点位置，再等对方跟上。律在监狱里学着重新接近别人，这些看起来很小的动作，恰好发生在一个连行动范围都被严格规定的地方。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -11212,7 +11555,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "日本出品，片长112分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "日本出品，片长112分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11220,6 +11563,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/8/6/5/2/3/1686523-prism-2027-0-600-0-900-crop.jpg?v=ada955168f",
+      "links": {
+        "lb": "prism-2027"
       }
     },
     {
@@ -11243,11 +11590,11 @@
         null,
         null,
         null,
-        null
+        3.5
       ],
-      "syn": "埃萨刚刚出狱，却被卷进一段以暴力和支配为筹码的关系。监狱之外，另一套更难辨认的规则开始控制他的生活。本届以35毫米胶片放映。",
-      "bio": "韦科·阿尔托宁（Veikko Aaltonen），芬兰导演、剪辑师。",
-      "editorial": "埃萨离开监狱后，控制他的力量也换了形式。牢门有明确的内外之分，私人关系里的服从却可能以报酬、承诺甚至自愿的面貌出现。",
+      "syn": "刚刚刑满出狱的小混混埃萨重操旧业，靠街头抢劫勉强糊口。某天，精神科医生林德斯特伦突然按响了他的门铃，提出一个极其怪异的请求——雇佣埃萨来虐待自己。\n\n急需用钱的埃萨答应了这桩交易，却浑然不知医生看似古怪的要求背后，隐藏着远比表面更危险的图谋。",
+      "bio": "韦科·阿尔托宁（Veikko Aaltonen，1955–），芬兰著名电影导演、剪辑师、音效师、编剧与演员。早年长期担任拉乌尼·莫尔贝里与考里斯马基兄弟等芬兰名导的剪辑与音效合作者，深谙北欧电影的冷峻叙事。\n\n作为导演，他凭《浪子》（1992）与《我们的父亲》（1993）等尖锐直视社会边缘与人性暗面的作品屡获芬兰尤西奖肯定，是20世纪90年代芬兰现实主义影坛的中坚力量。",
+      "editorial": "芬兰导演韦科·阿尔托宁1992年的冷峻心理犯罪片，以一桩扭曲的雇佣契约层层剥开权力操控与阶级深渊。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -11264,7 +11611,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及暴力与心理操控。根据公开剧情资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -11278,15 +11625,16 @@
         "ratios": []
       },
       "medium": "35mm",
-      "st": "1992年芬兰出品，片长97分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "本片由芬兰导演韦科·阿尔托宁执导于1992年（曾获芬兰尤西奖最佳影片等重要荣誉），入选第56届鹿特丹国际电影节「电影重光」单元。\n\n阿尔托宁与阿基·考里斯马基等芬兰新浪潮影人渊源深厚，本片以冷冽克制的北欧黑色美学，构建出令人不寒而栗的施虐与受虐权力反转。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/2/0/0/0/4/220004-the-prodigal-son-1992-0-600-0-900-crop.jpg?v=480f215cac",
       "links": {
         "imdb": "tt0105651",
         "lb": "the-prodigal-son-1992"
@@ -11322,7 +11670,7 @@
       ],
       "syn": "大学教授米里亚姆和学生搞起了婚外情，搞砸后只能靠一辆保时捷找点安慰；更年期的维拉怒气冲冲，不知该气丈夫、工作还是别的；莉芙临近50岁生日，肉毒杆菌打坏了；婚姻咨询师安妮最懂婚姻的坑，丈夫却体贴到连出轨都祝福。\n\n四个中年女人的生活一团糟，一部尖刻的德国喜剧。",
       "bio": "索尼娅·海斯（Sonja Heiss），德国导演、作家，代表作《海蒂·施耐德卡住了》。",
-      "editorial": "四个中年女人的生活一团糟，尖刻好笑的德国喜剧。",
+      "editorial": "一辆保时捷、一次失败的美容注射、满腔找不到对象的怒气，三个女人各有一套应付中年危机的办法。喜剧最狠的一笔，是连发脾气之前都得先腾出时间弄清自己到底在气谁。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -11355,7 +11703,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国出品，片长112分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
+      "st": "德国出品，片长112分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖喜剧。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11364,10 +11712,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/5/9/0/1/1305901-komplizinnen-vernunft-ist-keine-losung-0-600-0-900-crop.jpg?v=e90d396fad",
       "links": {
+        "imdb": "tt43716390",
         "lb": "raging-moms"
-      },
-      "poster": "https://img.tvspielfilm.de/d6/46/2a/6abb8714207c32108a2a46d6.jpeg?im=Resize%2Cwidth%3D600"
+      }
     },
     {
       "id": "iffr27-red-before-dawn",
@@ -11399,8 +11748,8 @@
         null
       ],
       "syn": "1946年的苏门答腊。地质学家弗兰斯·巴克受托把矿产情报送给新宣布成立的印度尼西亚共和国临时首都日惹的军官。\n\n这位印荷混血的科学家和一群反殖民的工人一起，穿越四分五裂的国土：卷土重来的殖民军、自由战士和各方势力彼此撕扯。猜疑和无谓的暴力一路相随，他们的旅程与新生共和国的命运越缠越紧。",
-      "bio": "嘉林·努格罗霍（Garin Nugroho），印度尼西亚导演，代表作《爪哇歌剧》《我身体的记忆》。\n\n他曾将《罗摩衍那》的故事移入爪哇，在《爪哇歌剧》中以歌唱和舞蹈讲述欲望与冲突。",
-      "editorial": "印尼独立战争中的一段穿越国土之旅，嘉林·努格罗霍的历史剧情片。",
+      "bio": "加林·努格罗霍（Garin Nugroho，1961–），印度尼西亚最具国际影响力的当代电影大师之一，被誉为印尼新电影运动的先驱。自1991年长片首作《面包片上的爱》起，他以富有诗意与政治隐喻的影像语言记录印尼的多元文化与历史变迁。\n\n代表作包括《枕上的叶子》《爪哇歌剧》《盲人的眼睛》与《我身体的记忆》等，作品频频亮相戛纳、威尼斯、柏林与鹿特丹等国际顶级影展。",
+      "editorial": "巴克带着矿产情报穿过苏门答腊。地质学家读地图时看见的是地下的资源，同行的工人还知道开采它们要付出什么。独立之初，谁能读到这份情报就关系到谁能支配土地。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元欧洲首映。"
       ],
@@ -11433,7 +11782,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚出品，片长115分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
+      "st": "印度尼西亚出品，片长115分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖剧情、历史。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11442,11 +11791,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/3/9/5/1/0/1639510-red-before-dawn-0-600-0-900-crop.jpg?v=d6931f45fc",
       "links": {
         "imdb": "tt46657536",
         "lb": "red-before-dawn"
-      },
-      "poster": "https://cdn.medcom.id/dynamic/content/2026/10/02/1845812/KPTZMioywA.jpg?w=1024"
+      }
     },
     {
       "id": "iffr27-riverrun",
@@ -11478,7 +11827,7 @@
       ],
       "syn": "音乐人露西·H饱受幻视、解离和极端感官过载的折磨。在治疗师克鲁兹医生的建议下，她来到偏远乡间一座神秘的疗养所，接受一系列实验性治疗，还遇见了一个有魅力的流浪者托尼。\n\n是梦还是妄想？视觉艺术家菲利普·帕雷诺的长片，带观众一起重新审视自我和现实。",
       "bio": "菲利普·帕雷诺（Philippe Parreno），法国视觉艺术家，曾与道格拉斯·戈登合导《齐达内：21世纪肖像》。",
-      "editorial": "视觉艺术家帕雷诺的长片，在梦与妄想之间重新审视自我。",
+      "editorial": "露西靠听觉做音乐，也被过量的感官刺激折磨。疗养所里一个细微的声响，对她究竟是可以拿来创作的素材、需要报告的症状，还是危险的预兆？",
       "highlights": [
         "第56届鹿特丹国际电影节「何为电影？」单元荷兰首映。"
       ],
@@ -11512,7 +11861,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国、法国、西班牙联合出品，片长96分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行荷兰首映。",
+      "st": "美国、法国、西班牙联合出品，片长96分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「何为电影？」（What Is Cinema Again?）单元，聚焦敢于挑战叙事成规、跨界实验与媒介自反性的先锋影像，邀请观众重新思考电影的边界与可能。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11521,9 +11870,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/9/3/6/5/0/1493650-riverrun-2026-0-600-0-900-crop.jpg?v=0022fbbadb",
       "links": {
         "imdb": "tt39229635",
-        "lb": "riverrun-1"
+        "lb": "riverrun-2026"
       }
     },
     {
@@ -11538,18 +11888,21 @@
       "dir": "佐藤寿保",
       "dirO": "Sato Hisayasu",
       "writers": [],
-      "genre": [],
+      "genre": [
+        "犯罪",
+        "剧情"
+      ],
       "language": "日语",
       "r": [
         null,
         null,
         null,
         null,
-        null
+        3.5
       ],
-      "syn": "两位曾经学习电影的年轻人离开学校，面对谋生的压力和陷入困境的亲密关系。录像窥视与性工作逐渐进入他们的生活，也改变了两人观看彼此的方式。",
+      "syn": "改编自一对日本大学生企图殉情自杀以终结绝望恋情的真实事件。以激进实验风格著称的日本粉红电影导演佐藤寿保，将这段宿命般哀伤的青春悲剧推向极致的压抑与冷峻。\n\n更为震撼的是，佐藤寿保在叙事中直接嵌入了这对恋人现实中拍摄的8毫米实验电影残片，令虚构与真实、影像记忆与死亡气息彼此渗透，直击人心。",
       "bio": "佐藤寿保（Sato Hisayasu），日本粉红电影导演。",
-      "editorial": "佐藤寿保把学习拍电影的经验写进角色处境。摄影机既是谋生的工具，也能把亲密关系变成可以反复观看的影像。谁掌握开关，谁能要求停拍，成为人物之间最直接的权力问题。",
+      "editorial": "日本“粉红四天王”之一佐藤寿保1986年的异色杰作，将真实恋人的8毫米遗作织入虚构叙事，在残酷青春与实验影像间留下震颤余韵。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -11566,7 +11919,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及性工作、窥视与成人内容。根据公开资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -11580,14 +11933,19 @@
         "ratios": []
       },
       "medium": "Digital",
-      "st": "1986年日本出品，片长60分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "本片由日本导演佐藤寿保执导于1986年，入选第56届鹿特丹国际电影节「电影重光」单元。佐藤寿保以在低成本粉红电影框架内进行激进形式实验而闻名国际影坛。\n\n影片打破类型片常规，通过将当事人真实的8毫米胶片影像并置于剧情之中，对影像的伦理、媒介的幽灵性与青春虚无做出了令人难忘的回应。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/6/4/3/1/246431-save-the-last-dance-for-me-1986-0-10-0-15-crop-resize600.jpg?v=b1d1d41242",
+      "links": {
+        "imdb": "tt0291396",
+        "lb": "save-the-last-dance-for-me-1986"
       }
     },
     {
@@ -11619,7 +11977,7 @@
         null
       ],
       "syn": "在妻子眼里，丈夫一无是处。一通辱骂之后，她把他绑起来离家而去。丈夫挣脱后打电话给朋友商量，朋友却一头雾水，丈夫干脆穿上妻子的睡袍，把两人的问题演了一遍。等妻子带着一位精神科医生朋友回来……\n\n埃克曼最极简的作品之一：一个场景，四位当时瑞典最好的演员，直探婚姻的深渊。",
-      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman），瑞典艺术家、导演，曾任瑞典皇家剧院总监。",
+      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman，1944–），瑞典著名画家、雕塑家、电影导演与剧场管理者，曾任斯德哥尔摩皇家美术学院院长及瑞典皇家戏剧院艺术总监。\n\n自20世纪70年代起，她与制片人卡勒·博曼合作推出多部风格鲜明的超现实荒诞喜剧与实验长片，将波普艺术色彩、剧场活人画与锋利的性别及社会讽刺融为一体，是北欧先锋艺术电影的标志性人物。",
       "editorial": "丈夫被绑住，妻子离开，婚姻里谁有行动自由一下变得清清楚楚。把这出黑色喜剧与同名的博曼纪录片对照，还可以看看同一个片名怎样容纳两种截然不同的亲密关系。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -11653,7 +12011,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1990年瑞典出品，片长79分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "1990年瑞典出品，片长79分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11662,7 +12020,9 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/9/1/0/97910-the-secret-friend-0-600-0-900-crop.jpg?v=76b326a34a",
       "links": {
+        "imdb": "tt0099759",
         "lb": "the-secret-friend-1990"
       }
     },
@@ -11729,7 +12089,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "瑞典出品，片长105分钟，将于第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元进行世界首映。",
+      "st": "瑞典出品，片长105分钟，将于第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11737,7 +12097,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-the-secret-friend-2027.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-secret-in-the-box",
@@ -11805,7 +12167,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "中国香港出品，片长117分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。",
+      "st": "中国香港出品，片长117分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。\n\n影片类型涵盖犯罪、剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11813,6 +12175,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/1/4/7/0/5/1214705-secret-in-the-box-0-600-0-900-crop.jpg?v=fdaa5b5a4e",
+      "links": {
+        "imdb": "tt32825328",
+        "lb": "secret-in-the-box",
+        "douban": "36913004"
       }
     },
     {
@@ -11836,10 +12204,10 @@
         null,
         null,
         null,
-        null
+        2.8
       ],
       "syn": "一对年幼的兄妹半夜醒来，发现父亲不见了，家里的门窗也都消失了。一个不祥的存在把他们困在屋里，曾经安全的家变得面目全非。\n\n随着时间过去，他们意识到自己已与外界隔绝，生活变成了一场活生生的噩梦。",
-      "bio": "凯尔·爱德华·鲍尔（Kyle Edward Ball），加拿大导演，本片为其长片首作。\n\n他曾在网上征集陌生人的噩梦，拍成 Bitesized Nightmares 系列短片。《斯金纳马林克》回到他在埃德蒙顿长大的房子拍摄，后续长片《梦乡》则把恐惧的范围扩展到一座北极小镇。",
+      "bio": "凯尔·爱德华·鲍尔（Kyle Edward Ball），加拿大独立电影导演、编剧与剪辑师。早年在 YouTube 频道“Bitesized Nightmares”上将网友投稿的童年噩梦视觉化，逐渐打磨出极具催眠感的低保真模拟恐怖语言。\n\n2022年，他以极低预算完成长片首作《鬼屋魔影》（Skinamarink），凭借颗粒噪点、固定低角度构图与令人窒息的声景引发全球现象级讨论，成为当代“模拟噩梦（Analog Horror）”风潮的代表导演。",
       "editorial": "门窗消失之后，观众仍会本能地在黑暗中寻找门框和窗沿。一次次辨认失败，连最熟悉的家都失去了方向。与圣丹斯的《梦乡》连看，还能追踪鲍尔怎样把一对兄妹的恐惧扩大到整座小镇。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。"
@@ -11874,20 +12242,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "加拿大出品，片长100分钟，入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "加拿大出品，片长100分钟，入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元。\n\n影片类型涵盖恐怖。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/9/5/1/3/0/895130-skinamarink-0-600-0-900-crop.jpg?v=fa79a136c6",
       "links": {
         "imdb": "tt21307994",
-        "lb": "skinamarink"
-      },
-      "poster": "https://images.amcsvod.io/4354bb4fd6970549_boxart.jpg?auto=format%2Ccompress&crop=edges&fit=crop&h=900&w=600"
+        "lb": "skinamarink",
+        "douban": "36015603"
+      }
     },
     {
       "id": "iffr27-someones-at-the-door",
@@ -11919,7 +12288,7 @@
       ],
       "syn": "艾丽西娅突然登门拜访老朋友马里亚内拉，一次寻常的见面很快变成一场毫不留情的对决：外遇的猜疑、失踪的丈夫、连环杀手在逃的传闻，接连浮出水面。\n\n一部两位演员撑起的紧张室内惊悚片，性嫉妒和积怨让这场猫鼠游戏层层反转。",
       "bio": "阿德里安·加西亚·博利亚诺（Adrián García Bogliano），阿根廷导演，代表作《魔鬼来了》。",
-      "editorial": "两位演员撑起的室内惊悚片，猫鼠游戏层层反转。",
+      "editorial": "两个老朋友隔着一道门，开门原本只是举手之劳。等失踪的丈夫和在逃凶手都被谈起，再回想最初那声招呼，谁更有理由想把门锁上？",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -11952,7 +12321,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "墨西哥出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "墨西哥出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖剧情、惊悚。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -11960,7 +12329,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-someones-at-the-door.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-soulala",
@@ -11993,7 +12364,7 @@
       ],
       "syn": "“你不理会恐惧，它最后就会缠住你。”孤儿院的老教师对胡萨姆说。刚结婚、即将当父亲的胡萨姆接到母亲的电话：父亲去世了。他已经和母亲疏远多年。\n\n影片把熟悉的恐怖片套路和沙特本地色彩结合，随着主人公在身体和心理上退回童年的恐惧与绝望，噩梦般的画面越来越压迫。",
       "bio": "希沙姆·法基（Hisham Fqih），沙特阿拉伯导演。",
-      "editorial": "把恐怖片套路和沙特本土色彩结合的心理恐怖片。",
+      "editorial": "一通报丧电话让胡萨姆同时站在三个位置上。他刚做丈夫，即将做父亲，又突然得回去做那个离家多年的儿子。孤儿院老师的警告也有了新的听众。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元欧洲首映。"
       ],
@@ -12027,7 +12398,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "约旦、沙特阿拉伯联合出品，片长103分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。",
+      "st": "约旦、沙特阿拉伯联合出品，片长103分钟，将于第56届鹿特丹国际电影节「港湾」单元进行欧洲首映。\n\n影片类型涵盖剧情、奇幻、恐怖。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12036,8 +12407,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/6/5/3/0/7/1565307-soulala-2026-0-600-0-900-crop.jpg?v=005072c3b9",
       "links": {
-        "imdb": "tt38793509"
+        "imdb": "tt38793509",
+        "lb": "soulala-2026"
       }
     },
     {
@@ -12103,7 +12476,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长82分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。",
+      "st": "美国出品，片长82分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。\n\n影片类型涵盖剧情、恐怖、惊悚。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12112,6 +12485,8 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "posters/iffr27-the-space-between.jpg",
+      "posterLabel": "影展海报卡",
       "links": {
         "imdb": "tt39636110",
         "lb": "the-space-between-2"
@@ -12178,7 +12553,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "加拿大出品，片长60分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "加拿大出品，片长60分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖实验、奇幻、历史、科幻。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12186,7 +12561,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-the-star-rover.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-the-station",
@@ -12213,7 +12590,7 @@
         null,
         null,
         null,
-        null
+        3.5
       ],
       "syn": "战火中的也门小城，有一座只对女性开放的加油站，不许男人、武器和政治进门。女人们在这里聚会、说笑、做买卖。\n\n可这座避风港能撑多久？纪录片导演萨拉·伊沙克的首部剧情长片。",
       "bio": "萨拉·伊沙克（Sara Ishaq），也门-苏格兰导演，纪录短片《尊严无墙》获奥斯卡提名，本片为其首部剧情长片。",
@@ -12250,20 +12627,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "也门、约旦、法国、德国、荷兰、挪威、卡塔尔联合出品，片长112分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "也门、约旦、法国、德国、荷兰、挪威、卡塔尔联合出品，片长112分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/0/4/7/6/5/1404765-the-station-2026-0-600-0-900-crop.jpg?v=093c5e7c5e",
       "links": {
         "imdb": "tt19516714",
         "lb": "the-station-2026"
-      },
-      "poster": "https://images.squarespace-cdn.com/content/v1/6167e91472a48e60c7e371cf/1634292823889-ID0A2CH3R0MNIPB0KS5M/THE%2BSTATION_COVER.jpg"
+      }
     },
     {
       "id": "iffr27-stilleben",
@@ -12289,8 +12666,8 @@
         null
       ],
       "syn": "看服装，这是几百年前的某个星期天。人们消磨时光，说个不停，不总是讲得通，却带着近乎荒唐的自信。一个小女孩看着这一切，不明白大人们在玩什么游戏。\n\n在一个完全剧场化的世界里，埃克曼毫不留情地嘲弄家庭生活和它的种种仪式，超现实而风格化。",
-      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman），瑞典艺术家、导演，曾任瑞典皇家剧院总监。",
-      "editorial": "埃克曼在剧场化的世界里嘲弄家庭生活的种种仪式。",
+      "bio": "玛丽-路易丝·埃克曼（Marie-Louise Ekman，1944–），瑞典著名画家、雕塑家、电影导演与剧场管理者，曾任斯德哥尔摩皇家美术学院院长及瑞典皇家戏剧院艺术总监。\n\n自20世纪70年代起，她与制片人卡勒·博曼合作推出多部风格鲜明的超现实荒诞喜剧与实验长片，将波普艺术色彩、剧场活人画与锋利的性别及社会讽刺融为一体，是北欧先锋艺术电影的标志性人物。",
+      "editorial": "片名叫《静物》，画里的人却一直在说话。小女孩听不懂大人的游戏，观众倒可以跟她站在一起，看看一句毫无道理的话，要用多笃定的语气才能让满屋人点头。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
       ],
@@ -12321,7 +12698,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1985年瑞典出品，片长110分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
+      "st": "1985年瑞典出品，片长110分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12330,10 +12707,11 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/1/2/2/0/161220-stilleben-0-600-0-900-crop.jpg?v=e9f3cd51d4",
       "links": {
+        "imdb": "tt0090076",
         "lb": "stilleben"
-      },
-      "poster": "https://m.media-amazon.com/images/M/MV5BNTczMDNhMDQtYjY1Mi00OWZmLTk0YzEtMWVlYjVlYWIyZGE5XkEyXkFqcGc%40._V1_.jpg"
+      }
     },
     {
       "id": "iffr27-stratum",
@@ -12393,7 +12771,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "塞尔维亚、科索沃、土耳其联合出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "塞尔维亚、科索沃、土耳其联合出品，片长95分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12401,7 +12779,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-stratum.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-a-stroll-to-syracuse",
@@ -12428,11 +12808,11 @@
         null,
         null,
         null,
-        null
+        3.3
       ],
       "syn": "保罗·戈姆皮茨是波罗的海游船上的侍者，他有个梦想：像1802年的冒险作家约翰·戈特弗里德·佐伊默那样，去爱奥尼亚海岸，去西西里的叙拉古。问题是，身为东德普通公民，他不能合法地出境。\n\n他并不想叛逃，只想去走这一趟。故事基本属实。",
       "bio": "拉尔斯·耶森（Lars Jessen），德国导演。",
-      "editorial": "一个东德侍者想合法地去西西里走一趟，故事基本属实。",
+      "editorial": "保罗想仿照两百年前的游记走到西西里，最难解释的却是自己还想回来。边境把一趟往返旅行拆成了两个政治问题，离开意味着什么，回来又能证明什么？",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元国际首映。"
       ],
@@ -12463,19 +12843,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "德国出品，片长97分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "德国出品，片长97分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行国际首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/9/2/2/6/4/1292264-a-stroll-to-syracuse-2026-0-600-0-900-crop.jpg?v=c7b61661ea",
       "links": {
-        "lb": "a-stroll-to-syracuse-2026"
-      },
-      "poster": "https://images.justwatch.com/poster/347496889/s718/spaziergang-nach-syrakus-2026-1.jpg"
+        "imdb": "tt43598697",
+        "lb": "a-stroll-to-syracuse"
+      }
     },
     {
       "id": "iffr27-sukiyaki",
@@ -12540,7 +12921,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "日本出品，片长155分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。",
+      "st": "日本出品，片长155分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行欧洲首映。\n\n影片类型涵盖剧情、音乐、传记。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12548,6 +12929,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/9/0/0/3/5/1490035-sukiyaki-2026-0-600-0-900-crop.jpg?v=0bd3501c79",
+      "links": {
+        "imdb": "tt44939485",
+        "lb": "sukiyaki-2026"
       }
     },
     {
@@ -12575,10 +12961,10 @@
         null,
         null,
         null,
-        null
+        3.2
       ],
       "syn": "一个寒冷的冬日，汉斯从慕尼黑的监狱获释。他甩掉来接他去见老同伙的车，在街头游荡，随后飞往柏林，想摆脱过去。\n\n文德斯自信的长片首作，对当时流行文化的批判和对公路片元素的热爱，定义了他此后十年的作品。",
-      "bio": "维姆·文德斯（Wim Wenders），德国导演，代表作《德州巴黎》《柏林苍穹下》《完美的日子》。\n\n《城市之夏》是他在慕尼黑电视与电影学院的毕业作品。摄影罗比·穆勒和剪辑彼得·普日戈达已经在这部早期作品中与他合作。",
+      "bio": "维姆·文德斯（Wim Wenders，1945–），德国电影大师、剧作家与摄影师，20世纪70年代“新德国电影”运动的核心旗手。他的公路片与城市诗学深刻塑造了战后欧洲现代电影的面貌。\n\n代表作包括《爱丽丝城市漫游记》《巴黎，德州》（戛纳金棕榈奖）、《柏林苍穹下》（戛纳最佳导演奖）、《事物的状态》（威尼斯金狮奖）以及纪录片《乐满哈瓦那》《皮娜》与近作《完美的日子》，并获颁柏林电影节荣誉金熊奖。",
       "editorial": "文德斯把电影学院毕业作品献给英国乐队奇想合唱团。片名许诺了城市的夏天，开场却是一个刚出狱的人走进冬日慕尼黑。音乐里的远方和眼前的街道，从一开始就不在同一个季节。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「特别放映」单元。"
@@ -12610,20 +12996,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1971年西德出品，片长116分钟，入选第56届鹿特丹国际电影节「特别放映」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1971年西德出品，片长116分钟，入选第56届鹿特丹国际电影节「特别放映」单元。\n\n影片类型涵盖剧情。\n\n本片作为第56届鹿特丹国际电影节「特别放映」片目亮相，以独特的策划视角与银幕仪式感呈现值得特别关注的影像作品。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/1/5/6/6/6/215666-summer-in-the-city-0-600-0-900-crop.jpg?v=e26b6aa5a2",
       "links": {
         "imdb": "tt0066421",
         "lb": "summer-in-the-city"
-      },
-      "poster": "https://m.media-amazon.com/images/M/MV5BMTM5MjQ3ODQ1M15BMl5BanBnXkFtZTcwNzUyMDYyMQ%40%40._V1_FMjpg_UX1000_.jpg"
+      }
     },
     {
       "id": "iffr27-the-swamp-of-the-firebird",
@@ -12653,7 +13039,7 @@
       ],
       "syn": "凤恩是住在偏远海岛上的年轻女子，岛上的小社群认定巫女的女儿受了诅咒。一个外来者来到岛上并对她产生兴趣，两个世界、两套信仰从此碰撞。\n\n动作片名导郑昌和1979至1985年经营的和丰电影公司共出品13部影片，韩国电影资料馆等机构计划全部修复，这部是第一部。",
       "bio": "高应浩（Ko Eung-ho），韩国导演。",
-      "editorial": "1983年韩国影片，和丰电影公司13部作品修复计划的第一部。",
+      "editorial": "外来者眼里，凤恩是一个刚刚认识的年轻女人。岛民却从她出生起就认定自己知道她的命运。两种目光争着替她解释一生，给她自己留下了多少说话的机会？",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -12686,7 +13072,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1983年韩国出品，片长88分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "1983年韩国出品，片长88分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12694,7 +13080,13 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt3428548",
+        "lb": "the-swamp-of-the-firebird"
+      },
+      "poster": "posters/iffr27-the-swamp-of-the-firebird.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-a-swedish-love-story",
@@ -12722,10 +13114,10 @@
         null,
         null,
         null,
-        null
+        3.7
       ],
       "syn": "安妮卡和佩尔在养老院初次相见，佩尔的父母在那里探望他有些失意的祖父。一个眼神变成了少年的初恋，佩尔找遍斯德哥尔摩，终于在迪斯科舞厅找到了她。可他们的父母早已不觉得生活美好，两家人共度一个漫长的夜晚……\n\n罗伊·安德森的剧情长片首作，叫好又叫座，此后他再没拍过这种贴近日常的写实风格。",
-      "bio": "罗伊·安德森（Roy Andersson），瑞典导演，代表作《瑞典爱情故事》《寒枝雀静》（威尼斯金狮奖）。\n\n从初恋题材的长片首作《瑞典爱情故事》，到第二部长片《吉利亚普》，他的兴趣逐渐从街头流动的青春转向局促室内的人际关系。两部作品都入选本届卡勒·博曼焦点单元。",
+      "bio": "罗伊·安德森（Roy Andersson，1943–），瑞典当代最具辨识度的电影大师。1970年凭长片首作《瑞典爱情故事》一鸣惊人，经历商业挫败与多年广告创作后，开创出极具个人印记的“固定长镜头＋苍白布景＋荒诞冷幽默”美学体系。\n\n其“生活三部曲”——《二楼传来的歌声》《你还活着》与斩获威尼斯金狮奖的《寒枝雀静》——以及获威尼斯最佳导演银狮奖的《关于无尽》，均与制片人卡勒·博曼紧密合作，在世界影坛独树一帜。",
       "editorial": "两个少年在养老院相遇，爱情刚起步，衰老已经在场。安德森把成年人也留在这段初恋周围，让观众同时看见少年眼里的无限可能，以及他们最不愿意活成的模样。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。"
@@ -12758,19 +13150,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1969年瑞典出品，片长119分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1969年瑞典出品，片长119分钟，入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」单元。\n\n影片类型涵盖剧情、爱情。\n\n本片入选第56届鹿特丹国际电影节「焦点：卡勒·博曼」回顾专题。该专题致敬瑞典传奇制片人卡勒·博曼（Kalle Boman）半个世纪以来对北欧作者电影的深耕——从罗伊·安德森、波·维德伯格到玛丽-路易丝·埃克曼与新一代瑞典导演，勾勒出瑞典电影最自由大胆的创作谱系。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/1/2/8/7/31287-a-swedish-love-story-0-600-0-900-crop.jpg?v=498a10c964",
       "links": {
-        "lb": "a-swedish-love-story"
-      },
-      "poster": "https://images.ctfassets.net/22n7d68fswlw/QwxjaOsRB0QYRqpqXgj4O/20e75f2114a2afa7882c7d18aa0a958a/poster_a_swedish__love_story.jpg"
+        "imdb": "tt0065955",
+        "lb": "a-swedish-love-story",
+        "douban": "1463934"
+      }
     },
     {
       "id": "iffr27-tale-of-rose",
@@ -12803,7 +13197,7 @@
       ],
       "syn": "古典音乐一直是罗丝的志向。可刚二十出头，她已经当了母亲，在荷兰的不幸婚姻里日渐枯萎。回到印尼让她看到希望，她在刚独立的国家成了电台明星。\n\n成名路上，她一次次越过婚姻、母职与欲望的社会规范。一部华丽的音乐传记片，借一个女人对自由与自主的追寻，描绘一个年轻国家的诞生。",
       "bio": "拉兹卡·罗比·埃坦托（Razka Robby Ertanto），印度尼西亚导演。",
-      "editorial": "一个女人追寻自由的音乐传记片，映照年轻国家的诞生。",
+      "editorial": "在荷兰的家里，罗丝很难为音乐留出位置。回到印尼，电台却能把她的声音送进千家万户。顺着声音走过的路，能听出一个年轻母亲怎样在独立初期的国家找到公众。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元世界首映。"
       ],
@@ -12834,7 +13228,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚、法国联合出品，片长107分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。",
+      "st": "印度尼西亚、法国联合出品，片长107分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行世界首映。\n\n影片类型涵盖剧情、历史、歌舞。\n\n本片入选第56届鹿特丹国际电影节「聚光灯」（Limelight）单元，汇聚来自全球各大影展的年度话题佳作、名导新作与兼具艺术分量与观赏性的银幕焦点。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -12842,7 +13236,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "tale-of-rose"
+      },
+      "poster": "posters/iffr27-tale-of-rose.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-tehran-has-no-more-pomegranates",
@@ -12865,11 +13264,11 @@
         null,
         null,
         null,
-        null
+        3.5
       ],
-      "syn": "马苏德·巴赫希翻出德黑兰的旧影像，把政治事件、街道的扩张和城市处理不完的垃圾剪进同一部带有音乐与讽刺意味的城市史。镜头从外国政要到访转向普通人每天要穿过的街道，追问曾以石榴闻名的地方怎样长成今天的首都。",
-      "bio": "马苏德·巴赫希（Massoud Bakhshi），伊朗导演，《雅尔达，宽恕之夜》获圣丹斯世界剧情片评审团大奖。",
-      "editorial": "把一座首都的历史剪成一首不断变调的歌，外交访问、革命、垃圾和交通便可以出现在同一条时间线上。笑声往往来自史料之间的接缝，宏大的城市理想下一秒就遇上日常生活的麻烦。",
+      "syn": "一部以机智反讽与历史纵深勾勒伊朗首都前世今生的城市纪录片：从19世纪中叶卡扎尔王朝时期的小村庄，到如今人口膨胀、矛盾丛生的现代大都市，镜头在珍贵档案影像、街头观察与黑色幽默之间穿梭。\n\n昔日满城石榴园的诗意记忆早已远去，取而代之的是拥堵、污染与高速现代化的荒诞日常，呈现出既深情又犀利的德黑兰城市肖像。",
+      "bio": "马苏德·巴赫希（Massoud Bakhshi，1972–），伊朗电影导演、编剧与制片人，曾任影评人与纪录片创作者。他早年凭机敏讽刺的城市纪录片《德黑兰再无石榴》（2007）在国际影展备受瞩目。\n\n转战剧情长片后，其作品《一个受尊敬的家庭》（2012）入围戛纳导演双周，《雅尔达，宽恕之夜》（2019）更摘得圣丹斯电影节世界剧情片评审团大奖，以犀利的社会洞察著称。",
+      "editorial": "伊朗导演马苏德·巴赫希2007年的口碑纪录片，以辛辣诙谐的语调与丰富档案拼贴，为德黑兰写下一封笑中带泪的城市变迁史。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -12886,7 +13285,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及政治动荡与社会变迁。根据公开剧情资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -12900,16 +13299,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "2007年伊朗出品，片长67分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "本片由伊朗导演马苏德·巴赫希执导于2007年，入选第56届鹿特丹国际电影节「电影重光」单元。影片以轻盈而尖锐的讽刺笔触梳理德黑兰百余年的城市演化史。\n\n在大量珍贵历史胶片与当代街头纪实的对照中，巴赫希既追忆了逐渐消逝的传统生活肌理，也以机敏的幽默感直面当代都市困境。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
-      "poster": "https://m.media-amazon.com/images/M/MV5BNDdkMTk3YjQtNmEwMS00ZDlhLTg4MTAtZGNjNjA1OTVhYjliXkEyXkFqcGc%40._V1_.jpg"
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/8/3/3/8/1/383381-tehran-has-no-more-pomegrenates--0-600-0-900-crop.jpg?v=39223a77aa",
+      "links": {
+        "imdb": "tt1512884",
+        "lb": "tehran-has-no-more-pomegrenates"
+      }
     },
     {
       "id": "iffr27-trauma-or-monsters-all",
@@ -12939,11 +13342,11 @@
         null,
         null,
         null,
-        null
+        3.3
       ],
       "syn": "作家卡桑德拉来到宁静的小镇塔尔博特瀑布，想安心写完乔治·华盛顿·卡弗的传记。可和邻居的一次不安的相遇，以及关于新家过往的阴森传闻，打破了她的平静。\n\n是妄想，还是预感？她越陷越深，也激起了新邻居的偏见和猜疑。一部氛围浓郁的复古恐怖片。",
-      "bio": "拉里·费森登（Larry Fessenden），美国独立恐怖片导演、演员，创办 Glass Eye Pix。",
-      "editorial": "氛围浓郁的复古恐怖片，一位作家的不安与邻居的偏见。",
+      "bio": "拉里·费森登（Larry Fessenden，1963–），美国独立恐怖电影导演、编剧、演员与制片人，独立电影公司 Glass Eye Pix 创始人。他以低成本作者恐怖片与对生态焦虑、古典怪兽神话的现代转译闻名影坛。\n\n他不仅执导了《习惯》《温迪戈》《最后的冬天》《堕落》等作品，还扶持了蒂·韦斯特、吉姆·米可等众多当代独立恐怖片新锐，是美国独立恐怖圈的灵魂人物。",
+      "editorial": "卡桑德拉靠考证别人的生平写作，搬进新家却只能从邻居的只言片语里拼凑房子的过去。研究传记时追根究底是美德，轮到自己的住处，这个习惯可能让人彻夜难眠。",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元荷兰首映。"
       ],
@@ -12977,16 +13380,18 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "美国出品，片长119分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "美国出品，片长119分钟，将于第56届鹿特丹国际电影节「港湾」单元进行荷兰首映。\n\n影片类型涵盖喜剧、剧情、恐怖。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/0/0/6/9/5/1400695-trauma-or-monsters-all-0-600-0-900-crop.jpg?v=cf38806e8e",
       "links": {
+        "imdb": "tt37808582",
         "lb": "trauma-or-monsters-all"
       }
     },
@@ -13014,8 +13419,8 @@
         null
       ],
       "syn": "胡齐耶夫2003年开始拍这部影片，2019年去世时仍未完成，版权纠纷也让它几乎没有完成的可能。但他晚年一直在剪辑，如今在朋友和仰慕者的帮助下终于完成。\n\n影片描绘两位伟大的作家，尊重又不失调侃，体谅他们的小虚荣、小愚蠢和忧惧。场面调度优雅清晰，细节丰富。",
-      "bio": "马连·胡齐耶夫（Marlen Khutsiev，1925–2019），苏联导演，代表作《我二十岁》《七月雨》。",
-      "editorial": "胡齐耶夫生前未完成的遗作，终于由友人完成。",
+      "bio": "马尔连·胡茨耶夫（Marlen Khutsiev，1925–2019），格鲁吉亚裔苏联电影大师、编剧与电影教育家，20世纪60年代苏联“解冻时期”电影美学的代表人物。\n\n他执导的《扎列奇纳亚街的春天》《我二十岁》（又称《伊里奇之门》，曾获威尼斯评委会特别奖）与《七月雨》以轻盈自由的纪实街头摄影与诗意青春气息，深刻影响了苏联与欧洲现代电影。",
+      "editorial": "两位大作家在银幕上也会虚荣、迟疑、犯傻。想到导演晚年仍在反复剪辑这些小事，影片又多出一层时间，朋友们最终替他完成了那场他自己没能看完的谈话。",
       "highlights": [
         "入选第56届鹿特丹国际电影节「电影重光」单元。"
       ],
@@ -13046,7 +13451,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "俄罗斯出品，片长126分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
+      "st": "俄罗斯出品，片长126分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13054,6 +13459,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/0/3/8/2/1650382-unfading-1-0-600-0-900-crop.jpg?v=12d07d428b",
+      "links": {
+        "imdb": "tt36592769",
+        "lb": "unfading-dawn"
       }
     },
     {
@@ -13118,7 +13528,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "巴西出品，片长73分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。",
+      "st": "巴西出品，片长73分钟，将于第56届鹿特丹国际电影节「港湾」单元进行国际首映。\n\n影片类型涵盖同性、科幻。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13126,6 +13536,10 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/9/6/6/3/9/1696639-the-valley-2-0-600-0-900-crop.jpg?v=b0191e82a4",
+      "links": {
+        "lb": "o-vale-uma-pornochanchada-triste"
       }
     },
     {
@@ -13157,7 +13571,7 @@
       ],
       "syn": "一个活了两百年的吸血鬼在现代世界游荡，细数她有过的情人。如果有永恒的时间去反省自己的错误，你会怎么做？\n\n影片抛开叙事规则，用超现实手法剖析她破碎的心智，热烈的激情和玩闹的混乱交织在一起。",
       "bio": "塔马埃·加拉特吉（Tamae Garateguy），阿根廷导演。",
-      "editorial": "一个两百岁吸血鬼细数情人的超现实恐怖片。",
+      "editorial": "活过两百年，意味着有足够的时间把每一段爱情翻来覆去想许多遍。听她数起旧情人，渐渐会好奇，记忆里活得最久的究竟是某个人，还是当初犯下的一个错误？",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -13191,7 +13605,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "阿根廷、法国、巴西联合出品，片长93分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "阿根廷、法国、巴西联合出品，片长93分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖恐怖、科幻。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13199,7 +13613,9 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "poster": "posters/iffr27-vampira.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-village-of-eight-gravestones",
@@ -13213,18 +13629,21 @@
       "dir": "清水崇",
       "dirO": "Takashi Shimizu",
       "writers": [],
-      "genre": [],
+      "genre": [
+        "恐怖",
+        "悬疑"
+      ],
       "language": "日语",
       "r": [
         null,
         null,
         null,
         null,
-        null
+        3.2
       ],
-      "syn": "金田一耕助走进背负着落武者传说的八墓村。接连发生的死亡让村民重新想起古老的诅咒，侦探则要从家族关系与村庄旧事中寻找凶案的线索。清水崇改编自横沟正史同名小说。",
-      "bio": "清水崇（Takashi Shimizu），日本恐怖片导演，代表作《咒怨》。\n\n此次改编横沟正史的金田一耕助系列，他也参与编剧，将自己熟悉的诅咒题材带进一桩乡村连环案件。",
-      "editorial": "横沟正史笔下的金田一耕助靠推理还原因果，清水崇擅长让诅咒在空间里久久不散。谜底能够解释谁动了手，却未必能让人走出村庄时就放下恐惧。",
+      "syn": "求职碰壁、感情空白的大学生井川辰弥突然接到母亲去世的噩耗。为追寻身世之谜，他踏入深藏冈山县群山之中的“八墓村”，并在那里结识了神秘莫测的侦探金田一耕助。\n\n尘封的家族记忆与古老怨念随之苏醒。正当身为名门多治见家巨额遗产继承人的辰弥归来之际，村中接连发生诡异命案。美艳寡妇、双胞胎姑婆与行迹诡谲的村民交错登场，他与金田一耕助一步步逼近村史深处无人知晓的骇人真相。",
+      "bio": "清水崇（Takashi Shimizu，1972–），日本著名恐怖片导演、编剧与制片人，生于群马县。2000年前后凭低成本录像带电影《咒怨》一举开创独特的非线性怨灵叙事，随后执导院线版及好莱坞翻拍版《不死咒怨》，成为“日式恐怖（J-Horror）”席卷全球的领军人物。\n\n此后他陆续执导了《轮回》《犬鸣村》《树海村》等恐怖悬疑作品，持续深耕日本民俗怪谈与幽闭空间惊悚美学。",
+      "editorial": "“日式恐怖大师”清水崇全新演绎横沟正史经典推理名作，在冈山深山的阴郁古宅与连环惨案中重启金田一耕助的哥特悬疑世界。",
       "highlights": [
         "第56届鹿特丹国际电影节「聚光灯」单元荷兰首映。"
       ],
@@ -13241,7 +13660,7 @@
         "checked": "2026-12-18",
         "sensory": "unverified"
       },
-      "contentNote": "涉及连环凶案与诅咒传说。根据公开剧情资料整理，具体画面及感官刺激强度待核实。",
+      "contentNote": "官方影片简介尚未公布，内容风险与感官刺激待核实。 以下提示非完整审片结论。",
       "worldPremiere": {
         "status": "pending",
         "date": null,
@@ -13255,20 +13674,20 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "日本出品，片长117分钟，将于第56届鹿特丹国际电影节「聚光灯」单元进行荷兰首映。",
-      "ratingsChecked": "2026-12-17",
+      "st": "本片由以《咒怨》系列闻名的日本恐怖片导演清水崇执导，改编自横沟正史脍炙人口的推理经典《八墓村》，入选第56届鹿特丹国际电影节「聚光灯」单元。\n\n清水崇将自身擅长的怨念氛围与空间压迫感注入传统本格推理与家族秘史之中，为这部多次搬上银幕的日本文化IP注入当代恐怖美学的新质感。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/8/4/4/0/1/1584401-the-village-of-eight-gravestones-0-600-0-900-crop.jpg?v=7308ba6812",
       "links": {
         "imdb": "tt43647979",
         "lb": "village-of-eight-gravestones-2026"
-      },
-      "poster": "https://media.eiga.com/images/buzz/127097/35f5c9a98cb60b9c.jpg"
+      }
     },
     {
       "id": "iffr27-vincent",
@@ -13295,7 +13714,7 @@
         null,
         null,
         null,
-        null
+        3.6
       ],
       "syn": "随着约翰·赫特朗读文森特·梵高1872至1890年写给弟弟提奥的书信，保罗·考克斯把重演、画作和历史地点的探访交织在一起，深入这位画家受伤的灵魂。\n\n生于荷兰的澳大利亚导演考克斯是70至90年代的边缘大师，这部影片也带着他自己的影子。",
       "bio": "保罗·考克斯（Paul Cox，1940–2016），生于荷兰的澳大利亚导演，代表作《花样男人》。",
@@ -13332,19 +13751,21 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "1987年澳大利亚出品，片长105分钟，入选第56届鹿特丹国际电影节「电影重光」单元。",
-      "ratingsChecked": "2026-12-17",
+      "st": "1987年澳大利亚出品，片长105分钟，入选第56届鹿特丹国际电影节「电影重光」单元。\n\n影片类型涵盖纪录片、实验。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
+      "ratingsChecked": "2026-12-18",
       "ratingStatus": {
         "douban": "unverified",
         "imdb": "unverified",
         "rt": "unverified",
         "mc": "unverified",
-        "lb": "unverified"
+        "lb": "verified"
       },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/6/9/1/4/96914-vincent-0-600-0-900-crop.jpg?v=2a6c70a237",
       "links": {
-        "lb": "vincent-1987"
-      },
-      "poster": "https://fr.web.img4.acsta.net/pictures/14/04/11/10/21/098376.jpg"
+        "imdb": "tt0094269",
+        "lb": "vincent-1987",
+        "douban": "1469497"
+      }
     },
     {
       "id": "iffr27-war-of-the-worlds",
@@ -13406,7 +13827,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "匈牙利出品，片长60分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "匈牙利出品，片长60分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖纪录片、实验、科幻。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13414,6 +13835,11 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
+      },
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/5/9/8/1/1605981-war-of-the-worlds-1-0-600-0-900-crop.jpg?v=1dfa100442",
+      "links": {
+        "imdb": "tt43644054",
+        "lb": "w-a-r-o-f-t-h-e-w-o-r-l-d-s"
       }
     },
     {
@@ -13428,7 +13854,10 @@
       "dir": "丹特·尼尔森·罗德奎斯特",
       "dirO": "Dante Nelson Rådqvist",
       "writers": [],
-      "genre": [],
+      "genre": [
+        "动画",
+        "惊悚"
+      ],
       "language": "英语",
       "r": [
         null,
@@ -13470,7 +13899,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "瑞典出品，片长70分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。",
+      "st": "瑞典出品，片长70分钟，将于第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」单元进行世界首映。\n\n影片类型涵盖动画、惊悚。\n\n本片入选第56届鹿特丹国际电影节「焦点：模拟噩梦 2.0」专题。该专题聚焦录像带、CRT显像管、低保真监控与早期互联网影像所孕育的当代“模拟恐怖”美学，探讨粗糙媒介材质如何唤醒潜藏在日常屏幕背后的诡谲不安。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13478,7 +13907,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "watching-somebody-watching-me"
+      },
+      "poster": "posters/iffr27-watching-somebody-watching-me.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-whats-unsaid-in-jogja",
@@ -13508,7 +13942,7 @@
       ],
       "syn": "“家人就是那些你离了会过得更好的人。”伊万在新加坡结婚前，去日惹看望舅舅乔，乔粗声粗气却心思细腻。这个家族在许多事上意见不合，成员散居亚洲和欧洲，彼此的怨气都没说出口。\n\n常驻鹿特丹的导演祖尔·宋吉特，细腻地描绘代际与文化传统之间的差异。",
       "bio": "祖尔·宋吉特（Dzul Sungit），常驻鹿特丹的导演。",
-      "editorial": "婚前探亲引出一家人没说出口的怨气，细腻的家庭剧。",
+      "editorial": "婚礼还没举行，伊万先去日惹看舅舅。家人散居两洲，一句挖苦听上去究竟有几分关心，得靠多年的相处才能翻译。乔和外甥见面的这几天，正好让人补上这门功课。",
       "highlights": [
         "第56届鹿特丹国际电影节「鹿特丹本土」单元世界首映。"
       ],
@@ -13539,7 +13973,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度尼西亚、新加坡、荷兰联合出品，片长93分钟，将于第56届鹿特丹国际电影节「鹿特丹本土」单元进行世界首映。",
+      "st": "印度尼西亚、新加坡、荷兰联合出品，片长93分钟，将于第56届鹿特丹国际电影节「鹿特丹本土」单元进行世界首映。\n\n影片类型涵盖剧情。\n\n本片入选第56届鹿特丹国际电影节「鹿特丹本土」（RTM）单元，聚焦扎根鹿特丹及荷兰本土的独立创作者与城市影像脉动。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13547,7 +13981,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "whats-unsaid-in-jogja"
+      },
+      "poster": "posters/iffr27-whats-unsaid-in-jogja.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-when-the-clouds-pass",
@@ -13605,7 +14044,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "印度出品，片长89分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "印度出品，片长89分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13613,7 +14052,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "when-the-clouds-pass"
+      },
+      "poster": "posters/iffr27-when-the-clouds-pass.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-while-im-sitting-still",
@@ -13671,7 +14115,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "奥地利出品，片长86分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。",
+      "st": "奥地利出品，片长86分钟，将于第56届鹿特丹国际电影节「电影重光」单元进行世界首映。\n\n影片类型涵盖纪录片。\n\n本片入选第56届鹿特丹国际电影节「电影重光」（Cinema Regained）单元。该单元致力于发掘与修复世界各地被遗忘或重新发现的影史珍品，在当代银幕语境中重新激活经典与档案影像的生命力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13679,7 +14123,12 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "lb": "while-im-sitting-still"
+      },
+      "poster": "posters/iffr27-while-im-sitting-still.jpg",
+      "posterLabel": "影展海报卡"
     },
     {
       "id": "iffr27-woman-bites-dog",
@@ -13708,7 +14157,7 @@
       ],
       "syn": "夏禾是住在马德里乌塞拉区的年轻中国女人，百无聊赖，疏离一切，只爱流浪狗，对家人在内的其他人都漠不关心。两个西班牙电影人把她从壳里引了出来，她想为自己照顾的流浪狗做点什么，他们却另有目的。\n\n一部包在讽刺喜剧惊悚外壳里的极简实验片，大胆切换多种风格和格式。",
       "bio": "阿尔曼德·罗维拉（Armand Rovira），西班牙导演。",
-      "editorial": "讽刺喜剧惊悚外壳下的极简实验片，风格格式不断切换。",
+      "editorial": "夏禾愿意让两名电影人靠近，是因为他们也许能帮到流浪狗。等影像一次次换了模样，可以跟着她算一笔账，谁得到了想拍的电影，谁兑现了对狗的承诺？",
       "highlights": [
         "第56届鹿特丹国际电影节「港湾」单元世界首映。"
       ],
@@ -13741,7 +14190,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "西班牙、德国联合出品，片长78分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。",
+      "st": "西班牙、德国联合出品，片长78分钟，将于第56届鹿特丹国际电影节「港湾」单元进行世界首映。\n\n影片类型涵盖喜剧、犯罪、实验。\n\n本片入选第56届鹿特丹国际电影节核心全景单元「港湾」（Harbour），囊括来自世界各地多元语境下的当代作者长片，展现今日世界电影广阔的题材视野与叙事活力。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13750,8 +14199,10 @@
         "mc": "unverified",
         "lb": "unverified"
       },
+      "poster": "https://m.media-amazon.com/images/M/MV5BZjMxMGRkZTUtYzNkYy00OWM1LTk0ZjUtMzUwNTEzOTg5MTU4XkEyXkFqcGc@._V1_.jpg",
       "links": {
-        "imdb": "tt21880670"
+        "imdb": "tt21880670",
+        "lb": "woman-bites-dog"
       }
     },
     {
@@ -13766,7 +14217,9 @@
       "dir": "朱利安·法罗",
       "dirO": "Julien Faraut",
       "writers": [],
-      "genre": [],
+      "genre": [
+        "纪录片"
+      ],
       "language": "英语、法语、德语",
       "r": [
         null,
@@ -13808,7 +14261,7 @@
         "ratios": []
       },
       "medium": "DCP",
-      "st": "法国、加拿大联合出品，片长103分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行世界首映。",
+      "st": "法国、加拿大联合出品，片长103分钟，将于第56届鹿特丹国际电影节「何为电影？」单元进行世界首映。\n\n从训练用的活动影像到运动员脑中的预演，法罗把体育训练史与电影早期对人体运动的研究联系起来。",
       "ratingsChecked": "2026-12-17",
       "ratingStatus": {
         "douban": "unverified",
@@ -13816,7 +14269,13 @@
         "rt": "unverified",
         "mc": "unverified",
         "lb": "unverified"
-      }
+      },
+      "links": {
+        "imdb": "tt38794321",
+        "lb": "with-your-eyes-closed"
+      },
+      "poster": "posters/iffr27-les-yeux-fermes.jpg",
+      "posterLabel": "影展海报卡"
     }
   ],
   "shows": []

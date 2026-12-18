@@ -51,9 +51,18 @@ def save(data, dest):
     im.save(dest, 'JPEG', quality=86, optimize=True, progressive=True)
 
 
+# Keep the existing local cards when a replacement cannot be downloaded.
+FALLBACK_LABELS = {
+    'iffr27-chiikawa-the-movie': '影展海报卡',
+    'iffr27-the-end-of-august-at-the-ozone-hotel': '影展海报卡',
+    'iffr27-matarifes': '影展海报卡',
+    'sd27-brides': '官方剧照',
+    'sd27-70up': '官方剧照',
+}
+
+
 def main():
     done = failed = 0
-    missing = set()
     for path in sorted(PROG.glob('*.json')):
         text = path.read_text(encoding='utf-8')
         data = json.loads(text)
@@ -92,23 +101,16 @@ def main():
                 print(f'  {fid}: {rel}')
             except Exception as e:  # 下载失败不阻止部署
                 failed += 1
-                if fid in ('sd27-brides', 'sd27-70up') and (ROOT / f'posters/{fid}.jpg').is_file():
+                if fid in FALLBACK_LABELS and (ROOT / f'posters/{fid}.jpg').is_file():
                     updated = json.loads(text)
                     item = next(f for f in updated['films'] if f['id'] == fid)
-                    item.update(poster=f'posters/{fid}.jpg', posterLabel='官方剧照')
-                    text = json.dumps(updated, ensure_ascii=False, indent=1) + '\n'
+                    item.update(poster=f'posters/{fid}.jpg', posterLabel=FALLBACK_LABELS[fid])
+                    text = json.dumps(updated, ensure_ascii=False, indent=1 if fid.startswith('sd27-') else 2) + '\n'
                     changed = True
-                elif path.name == 'iffr-2027.json':
-                    missing.add(fid)
                 print(f'::warning::外链海报未能本地化 {path.name} {fid}: {e}', file=sys.stderr)
         if changed:
             json.loads(text)  # 确认改完仍是合法 JSON
             path.write_text(text, encoding='utf-8')
-    try:
-        import iffr_artwork
-        iffr_artwork.fill(ROOT, save, UA, missing)
-    except Exception as exc:
-        print(f'::warning::IFFR 影展配图未完成: {exc}', file=sys.stderr)
     print(f'外链海报本地化：{done} 张成功，{failed} 张失败')
 
 
