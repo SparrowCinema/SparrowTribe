@@ -83,11 +83,9 @@
     <view wx:if="{{accN || onlyAccess}}" class="ctx-chip {{onlyAccess?'on':''}}" bindtap="toggleAccess"><text>{{L.t(i,'无障碍场次')}}</text><text class="ctx-n mono">{{accN}}</text></view>
   </view>
 
-  <view wx:if="{{loadState==='loading'}}" class="g-empty card"><text class="b">{{i.__en?'Loading latest schedules…':'正在加载最新排片…'}}</text><text class="muted small">{{i.__en?'Syncing film festivals and cinema listings':'正在同步影展与院线排片，请稍候'}}</text></view>
-  <view wx:elif="{{loadState==='error'}}" class="g-empty card"><text class="b">{{i.__en?'Couldn’t load schedules':'排片加载失败'}}</text><text class="muted small">{{i.__en?'Check your connection and try again':'请检查网络后重试'}}</text><view class="ta on" style="margin-top:calc(20 * var(--r));display:inline-block" bindtap="retryLoad">{{i.__en?'Retry':'重新加载'}}</view></view>
-  <view wx:elif="{{empty}}" class="g-empty card"><text class="b">{{empty}}</text><text class="muted small">{{onlyMine ? L.t(i,'关掉「只看我的排片」，在排片表点色块右上角的 + 加入') : L.t(i,'排片公布后会更新到这里')}}</text></view>
+  <view wx:if="{{empty}}" class="g-empty card"><text class="b">{{empty}}</text><text class="muted small">{{onlyMine ? L.t(i,'关掉「只看我的排片」，在排片表点色块右上角的 + 加入') : L.t(i,'排片公布后会更新到这里')}}</text></view>
 
-  <block wx:if="{{!empty && !loadState}}">
+  <block wx:if="{{!empty}}">
     <!-- 日期条 -->
     <scroll-view scroll-x class="dstrip" enhanced show-scrollbar="{{false}}" scroll-into-view="{{scrollInto}}" scroll-with-animation>
       <view class="drow">
