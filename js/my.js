@@ -210,7 +210,7 @@ function myPage(){const list=selectedRows(),st=planStats(list),next=list.find(s=
  const syncSub=bh.codeWarning?tr('同步码尚未确认保存 · 点击保存'):bh.backupWarning?tr('建议备份 · 支持 Letterboxd / 豆瓣 CSV'):tr('同步、私密笔记加密与 Letterboxd 互通');
  const sync=`<details class="menu-disclosure sync-disclosure"><summary class="my-entry">${menuIcon('sync')}<span class="menu-copy"><b>个人档案云端同步${bh.level!=='good'?'<i class="my-dot" aria-hidden="true"></i>':''}</b><small>${esc(syncSub)}</small></span><span class="me-go" aria-hidden="true">›</span></summary><section class="menu-body sync-card" id="sync-card">${syncCardHTML()}${profileCareHTML()}</section></details>`;
  const guide=menuRowHTML('guide','观影护照使用指南','排片、护照、典藏票根、同步，一页看懂','data-tab="guide"');
- const about=menuLinkHTML('about','关于麻雀观影护照','选片、排片、盖章与典藏票根，一页介绍','about/');
+ const about=menuLinkHTML('about','关于麻雀观影护照','选片、排片、盖章与典藏票根，一页介绍',LANG==='en'?'about/en.html':'about/');
  const feedback=feedbackHTML().replace('class="guide-card fb-card"','class="menu-disclosure guide-card fb-card"').replace('<summary>影展合作&反馈与纠错</summary>',`<summary class="my-entry">${menuIcon('feedback')}<span class="menu-copy"><b>影展合作&反馈与纠错</b><small>影展合作 · 排片问题与使用建议</small></span><span class="me-go" aria-hidden="true">›</span></summary>`);
  main.innerHTML='<section class="view gut my-dashboard"><div class="my-page-head"><h1 class="sec">我的</h1><p>带着日程出发，带着电影回来。</p></div>'+
  /* 「我的」分三段：护照（默认展开，是这页的主角）→ 我的电影 → 设置与帮助 */
