@@ -196,6 +196,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
     <view class="fr-item" hover-class="hv" wx:for="{{friends}}" wx:key="u" data-v="{{item.u}}" bindtap="copyContact"><image class="fr-mark" src="{{item.img}}" mode="aspectFill" /><view class="fl-t"><text class="fl-n">{{L.t(i,item.n)}}</text><text class="fl-g">{{L.t(i,item.g)}}</text><text class="fl-d">{{L.t(i,item.d)}}</text></view><text class="fb-go">{{L.t(i,'复制')}}</text></view>
   </view>
  </view>
+ <view wx:if="{{mpVer}}" class="mp-ver mono">{{mpVer}}</view>
 </view>
 
 <view wx:if="{{rcOpen}}" class="rc-mask" bindtap="closeRecap">

@@ -483,3 +483,4 @@
 
 /* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
+.mp-ver { margin: calc(36 * var(--r)) 0 calc(12 * var(--r)); text-align: center; font-size: var(--t-xs); color: var(--muted); opacity: .72; letter-spacing: calc(1 * var(--r)); }
