@@ -30,6 +30,8 @@
     <navigator class="pill" hover-class="hv" url="/packages/festival/calendar?mode=choose">{{en?'Make a recap':'做一份影展总结'}} <text>›</text></navigator>
     <view class="pill sub-cal" hover-class="hv" bindtap="subAll">{{L.t(i,'订阅全部专题日历')}} <text>›</text></view>
   </view>
+  <view wx:if="{{loadState==='loading'}}" class="load-banner card"><text class="b">{{i.__en?'Loading all festivals & programmes…':'正在加载全部影展与院线专题…'}}</text><text class="muted small">{{i.__en?'Syncing latest catalogue, just a moment':'正在同步最新专题与排片，请稍候'}}</text></view>
+  <view wx:elif="{{loadState==='error'}}" class="load-banner card" hover-class="hv" bindtap="retryLoad"><text class="b">{{i.__en?'Couldn’t load programmes · Tap to retry':'专题加载失败 · 点此重新加载'}}</text><text class="muted small">{{i.__en?'Check your connection and try again':'请检查网络后点击重试'}}</text></view>
 
   <block wx:if="{{live.length}}">
     <view class="blockh">{{L.t(i,'进行中')}} <text class="en">{{live.length}} · NOW ON</text></view>
