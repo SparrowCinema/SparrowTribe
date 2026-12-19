@@ -55,7 +55,7 @@ Page({
       const items = open ? g.items.slice(0, lim) : [];
       return { year: g.year, label: g.year === '其他' ? t('其他') : (I.isEn() ? g.year : g.year + ' 年'), meta: t(g.items.length + ' 个专题'), open, items, rest: Math.max(0, g.items.length - items.length) };
     }) : [];
-    const booting = app.globalData.source === 'local' && !!data.minimal;
+    const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
     const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
     this.setData({ loadState, live, soon, past, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, total: list.length, subline: t('影展、院线新片与艺术影院 · ' + (live.length + soon.length) + ' 个进行中或即将开始'), liveH: t('进行中') + ' ', pastN: t(past.length + ' 个已结束') + ' · ' + t('按书脊横向浏览') });
   },
