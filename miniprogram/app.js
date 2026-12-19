@@ -10,7 +10,7 @@ const Scale = require('./utils/catalog-scale.js');
 // 启动数据：安装包里的兜底数据（只含进行中 / 即将开始的专题）；本机有更新的缓存（上次联网取到的完整片目）时优先用缓存
 const BUNDLED = require('./data/data.js');
 let CACHED = false;
-const LOCAL = Screenings.apply((() => { const c = DataCache.load(BUNDLED); CACHED = !!c; return c ? Object.assign({}, BUNDLED, c, { reg: BUNDLED.reg }) : BUNDLED; })());
+const LOCAL = Screenings.apply((() => { const c = DataCache.load(BUNDLED); CACHED = !!c; return c ? Object.assign({}, BUNDLED, c, { reg: BUNDLED.reg, minimal: 0 }) : BUNDLED; })());
 sortShows(LOCAL.shows); // 安装包兜底数据按专题文件顺序排列，启动时与联网数据一样按日期时间排序（影片页场次依赖此顺序）
 const plan = require('./utils/plan.js');
 const watched = require('./utils/watched.js');
@@ -36,7 +36,7 @@ App({
   onShow(o) { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } try { require('./utils/addtip.js').scene(o && o.scene); } catch (e) { } }, // 从「我的小程序」打开说明已添加（utils/addtip.js）
   onHide() { try { require('./utils/stats.js').flush(); } catch (e) { } },
   // full：片库是否完整（本机缓存是往期专题补齐后才写的；往期专题补齐后置为 true）。典藏票根的封版与满贯只在完整时判断
-  globalData: { data: LOCAL, source: 'local', raw: LOCAL, full: CACHED, guide: null },
+  globalData: { data: LOCAL, source: 'local', raw: LOCAL, full: CACHED, guide: null, loading: !CACHED, loadErr: false },
   // 使用手册：getData 返回网站 data/guide.json（改手册不用重新上传小程序），存本机 sk-guide-v1 供下次离线打开；都没有时用分包里的兜底
   setGuide(g) { if (!g || !Array.isArray(g.chapters) || !g.chapters.length) return; this.globalData.guide = g; try { wx.setStorageSync('sk-guide-v1', g); } catch (e) { } },
   guideLatest() { const g = this.globalData.guide; return g && Array.isArray(g.news) ? g.news.filter(n => n && n.d && n.only !== 'web').reduce((m, n) => (n.d > m ? n.d : m), '') : ''; },
@@ -55,6 +55,8 @@ App({
       plan.syncFromCloud();
       watched.syncFromCloud();
       sync.init();community.init();sync.onStatus(()=>{if(sync.status.state==='ok'){community.changed();community.flush();}});
+    } else {
+      this.globalData.loading = false;
     }
   },
 
@@ -63,6 +65,10 @@ App({
     if (force) { // 强制刷新云端缓存（只刷新、返回很小），完成后再用普通请求读取，不再循环刷新
       wx.cloud.callFunction({ name: 'getData', data: { refresh: true, quiet: true } }).then(() => this.loadRemote(false, true)).catch(() => {});
       return;
+    }
+    if (this.globalData.source === 'local' && !this.globalData.full) {
+      this.globalData.loading = true; this.globalData.loadErr = false;
+      this._waiters.forEach(fn => fn(this.globalData.data));
     }
     const lang = I.isEn() ? 'en' : 'zh';
     const token = this._scaleToken = (this._scaleToken || 0) + 1;
@@ -74,11 +80,17 @@ App({
   // Old cloud deployment and old static site remain usable during a staged rollout.
   loadLegacy(lang, noRefresh) {
     this._scaleVersion = ''; this._detailReq = {};
+    const fail = () => {
+      if (this.globalData.source === 'local' && !this.globalData.full) {
+        this.globalData.loading = false; this.globalData.loadErr = true;
+        this._waiters.forEach(fn => fn(this.globalData.data));
+      }
+    };
     // v2：首屏只要当期专题、不带长文；中文界面不要英文层（详见 cloudfunctions/getData 的 v2 说明）。云函数还没重新部署时返回旧格式，照旧处理。
     wx.cloud.callFunction({ name: 'getData', data: { v: 2, lang } }).then(res => {
       const r = res.result || {};
       if (r.guide) this.setGuide(r.guide);
-      if (r.v2) { if (r.config) CFG.set(r.config); this.applyV2(r, lang); return; }
+      if (r.v2) { if (r.config) CFG.set(r.config); if (r.films && r.films.length && r.shows && r.shows.length) { this.applyV2(r, lang); return; } fail(); return; }
       // 云端缓存超过 3 分钟：再单独请求一次强制刷新（失败不影响当前数据）
       if (!noRefresh && r.source === 'cache' && r.cachedAt && Date.now() - r.cachedAt > 180000) setTimeout(() => this.loadRemote(true), 300);
       if (r.config) CFG.set(r.config);
@@ -88,13 +100,15 @@ App({
         this.globalData.data = withEnded(I.localize(this.globalData.raw));
         this.globalData.source = 'cloud';
         this.globalData.full = true;
+        this.globalData.loading = false;
+        this.globalData.loadErr = false;
         DataCache.save(r);
         try { require('./utils/planchange.js').track(this.globalData.data); } catch (e) { }
         try { watched.migrate(this.globalData.raw.aliases); } catch (e) { }
         this._waiters.forEach(fn => fn(this.globalData.data));
         if (r.lean && r.detailParts) this.loadDetail(r.detailParts, r.en);
-      }
-    }).catch(() => {});
+      } else { fail(); }
+    }).catch(fail);
   },
 
   // V3: first load the metadata and current catalogue, then fill the compact historical index.
@@ -106,12 +120,13 @@ App({
     if (!Scale.validManifest(m)) return false;
     if (this._scaleToken !== token) return true;
     const prev = this.globalData.raw || LOCAL;
-    // 导演人物表（people）是 2026-12-12 起随清单下发的：旧版代码存的本机缓存版本号相同但没有人物表时，照常重新读一遍
-    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang && Array.isArray(prev.people)) {
+    // 导演人物表（people）是 2026-12-12 起随清单下发的：旧版代码存的本机缓存版本号相同但没有人物表（或为空数组）时，照常重新读一遍
+    if (this.globalData.full && prev.scaleVersion===m.version && prev.scaleLang===lang && Array.isArray(prev.people) && prev.people.length > 0) {
       this._scaleVersion=m.version; this._enLang=lang;
       if(lang==='en'&&prev.scaleEN){this._en=prev.scaleEN;I.setEN(this._en);}
       if(prev.guide)this.setGuide(prev.guide); if(prev.config)CFG.set(prev.config);
       this.globalData.source='cloud';
+      this.globalData.loading=false; this.globalData.loadErr=false;
       this.globalData.data=withEnded(I.localize(prev));
       this._waiters.forEach(fn=>fn(this.globalData.data));
       return true;
@@ -133,7 +148,7 @@ App({
       if(en)I.setEN(en);
       const raw = Screenings.apply(Object.assign({},LOCAL,d,{en:undefined,films,shows:sortShows(shows.slice()),reg:LOCAL.reg,
         scaleVersion:complete?m.version:'',scaleLang:lang,scaleEN:en}));
-      this.globalData.raw=raw; this.globalData.data=withEnded(I.localize(raw));this.globalData.source='cloud';this.globalData.full=complete;
+      this.globalData.raw=raw; this.globalData.data=withEnded(I.localize(raw));this.globalData.source='cloud';this.globalData.full=complete;this.globalData.loading=false;this.globalData.loadErr=false;
       if(d.guide)this.setGuide(d.guide); if(d.config)CFG.set(d.config);
       try{watched.migrate(raw.aliases);}catch(e){}
       if(complete){
@@ -157,6 +172,7 @@ App({
   // v2 首屏：把当期专题的影片与场次叠加到已有数据上（往期专题先沿用本机缓存 / 上次的数据），再在后台逐个补齐往期专题，最后取长文
   applyV2(r, lang) {
     if (!(r.films && r.films.length && r.shows && r.shows.length)) return;
+    this.globalData.loading = false; this.globalData.loadErr = false;
     const prev = this.globalData.raw || LOCAL, act = new Set(r.active || []);
     // 本机缓存里的旧影片：已改名合并的旧 id（aliases 的键）和当期专题里已被删掉的影片都不再沿用，否则同一部片会在专题里出现两次
     const gone = new Set(Object.keys(r.aliases || prev.aliases || {})), fresh = new Set(r.films.map(f => f.id));
