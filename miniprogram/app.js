@@ -10,7 +10,7 @@ const Scale = require('./utils/catalog-scale.js');
 // 启动数据：安装包里的兜底数据（只含进行中 / 即将开始的专题）；本机有更新的缓存（上次联网取到的完整片目）时优先用缓存
 const BUNDLED = require('./data/data.js');
 let CACHED = false;
-const LOCAL = Screenings.apply((() => { const c = DataCache.load(BUNDLED); CACHED = !!c; return c ? Object.assign({}, BUNDLED, c, { reg: BUNDLED.reg }) : BUNDLED; })());
+const LOCAL = Screenings.apply((() => { const c = DataCache.load(BUNDLED); CACHED = !!c; return c ? Object.assign({}, BUNDLED, c, { reg: BUNDLED.reg, minimal: 0 }) : BUNDLED; })());
 sortShows(LOCAL.shows); // 安装包兜底数据按专题文件顺序排列，启动时与联网数据一样按日期时间排序（影片页场次依赖此顺序）
 const plan = require('./utils/plan.js');
 const watched = require('./utils/watched.js');
@@ -66,7 +66,7 @@ App({
       wx.cloud.callFunction({ name: 'getData', data: { refresh: true, quiet: true } }).then(() => this.loadRemote(false, true)).catch(() => {});
       return;
     }
-    if (this.globalData.source === 'local') {
+    if (this.globalData.source === 'local' && !this.globalData.full) {
       this.globalData.loading = true; this.globalData.loadErr = false;
       this._waiters.forEach(fn => fn(this.globalData.data));
     }
@@ -81,7 +81,7 @@ App({
   loadLegacy(lang, noRefresh) {
     this._scaleVersion = ''; this._detailReq = {};
     const fail = () => {
-      if (this.globalData.source === 'local') {
+      if (this.globalData.source === 'local' && !this.globalData.full) {
         this.globalData.loading = false; this.globalData.loadErr = true;
         this._waiters.forEach(fn => fn(this.globalData.data));
       }

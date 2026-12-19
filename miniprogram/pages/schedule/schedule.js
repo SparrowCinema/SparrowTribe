@@ -207,7 +207,7 @@ Page({
     // 横向位置 ttLeft 只在换日期时归零（新时刻表从最左开始）。平时刷新（点 + 加入 / 移出、数据更新）不能带上它：
     // setData 里只要有 scroll-left，小程序就会按这个值重新定位，用户手动滑到的位置会被拉回去（2026-12-01 修复）
     if (day !== this._ttDay) { this._ttDay = day; if (this.data.ttLeft) this.setData({ ttLeft: 0 }); }
-    const booting = app.globalData.source === 'local' && !!data.minimal;
+    const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
     const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
     this.setData({
       loadState,
