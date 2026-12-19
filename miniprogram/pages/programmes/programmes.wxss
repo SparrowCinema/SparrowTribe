@@ -71,6 +71,4 @@
 
 /* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
-.load-banner { display: flex; flex-direction: column; gap: calc(8 * var(--r)); margin: calc(20 * var(--r)) 0 calc(24 * var(--r)); padding: calc(26 * var(--r)) calc(28 * var(--r)); text-align: center; }
-.load-banner .b { font-size: var(--t-m); font-weight: 700; color: var(--fg); }
 
