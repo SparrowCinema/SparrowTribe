@@ -89,7 +89,7 @@ const docPage = ({ L, kind, id, ttl, desc, img, body, ld, hash }) => {
   const app = SITE + 'index.html?' + (lang(L) ? 'lang=en&' : '') + 'go=' + hash.slice(1) + hash;
   return `<!doctype html><html lang="${lang(L) ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(ttl)} | ${name}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="zh-Hans" href="${zh}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="x-default" href="${zh}">
+<link rel="alternate" hreflang="zh-Hans" href="${zh}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="x-default" href="${en}">
 <meta property="og:site_name" content="${name}"><meta property="og:type" content="${kind === 'film' ? 'video.movie' : 'website'}"><meta property="og:title" content="${esc(ttl)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${img ? `<meta property="og:image" content="${esc(img)}">` : ''}
 <link rel="icon" type="image/png" sizes="32x32" href="${SITE}icons/favicon-32.png?v=5">
 ${ld ? `<script type="application/ld+json">${ldJSON(ld)}</script>` : ''}
@@ -152,7 +152,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ''}${list.length ? `<h2>${lang(L) ? 'Films' :
 // ---------- 站点地图（搜索引擎用，robots.txt 里登记；每个网址带中英文 hreflang）----------
 {
   const day = new Date().toISOString().slice(0, 10);
-  const alt = (k, id) => `<xhtml:link rel="alternate" hreflang="zh-Hans" href="${docURL(k, id, 'zh')}"/><xhtml:link rel="alternate" hreflang="en" href="${docURL(k, id, 'en')}"/><xhtml:link rel="alternate" hreflang="x-default" href="${docURL(k, id, 'zh')}"/>`;
+  const alt = (k, id) => `<xhtml:link rel="alternate" hreflang="zh-Hans" href="${docURL(k, id, 'zh')}"/><xhtml:link rel="alternate" hreflang="en" href="${docURL(k, id, 'en')}"/><xhtml:link rel="alternate" hreflang="x-default" href="${docURL(k, id, 'en')}"/>`;
   const rows = [`  <url><loc>${SITE}</loc><lastmod>${day}</lastmod></url>`];
   docUrls.forEach(([k, id]) => { for (const L of ['zh', 'en']) rows.push(`  <url><loc>${docURL(k, id, L)}</loc><lastmod>${day}</lastmod>${alt(k, id)}</url>`); });
   out('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows.join('\n') + '\n</urlset>\n');
