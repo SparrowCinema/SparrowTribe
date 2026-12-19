@@ -207,7 +207,10 @@ Page({
     // 横向位置 ttLeft 只在换日期时归零（新时刻表从最左开始）。平时刷新（点 + 加入 / 移出、数据更新）不能带上它：
     // setData 里只要有 scroll-left，小程序就会按这个值重新定位，用户手动滑到的位置会被拉回去（2026-12-01 修复）
     if (day !== this._ttDay) { this._ttDay = day; if (this.data.ttLeft) this.setData({ ttLeft: 0 }); }
+    const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
+    const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
     this.setData({
+      loadState,
       city,
       venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, /* 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 */ progs, venues, myToday, justEnded, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
       myTodayDay: nkey.replace('/', '/') + ' ' + U.wk(nkey), myTodayRange: myToday.length ? myToday[0].t + ' – ' + myToday[myToday.length - 1].end : '',
@@ -224,6 +227,7 @@ Page({
       scrollInto: 'd' + (ds.indexOf(day) > 1 ? ds.indexOf(day) - 1 : 0)
     });
   },
+  retryLoad() { app.loadRemote(); },
 
   selectorOptions(type, query) {
     const data=app.globalData.data, idx=U.index(data), q=(query||'').trim().toLowerCase();let rows;
