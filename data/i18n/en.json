@@ -34916,6 +34916,7 @@
     },
     "sundance-2027": {
       "name": "2027 Sundance Film Festival",
+      "cover": "programmes/sundance-2027-en.jpg",
       "sub": "Boulder, Colorado Debut",
       "kind": "Festival",
       "period": "Jan 21 – 31, 2027",
@@ -34944,6 +34945,7 @@
     },
     "iffr-2027": {
       "name": "2027 IFFR Rotterdam",
+      "cover": "programmes/iffr-2027-en.jpg",
       "sub": "56th International Film Festival Rotterdam",
       "kind": "Festival",
       "period": "Jan 28 – Feb 7, 2027",
