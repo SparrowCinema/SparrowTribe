@@ -150,13 +150,12 @@ async function makeRecap(wall){const list=wall?wall.list:recapScope();if(!list.l
   catch(err){toast('图片生成失败，请稍后再试');return false;}finally{recapBusy=false;}}
 
 /* ---- 观影护照使用指南 + 数据更新时间 ---- */
-/* 影展合作&反馈与纠错：邮箱用 mailto 并预填主题；微信号点按复制（国际通用写法：Email / WeChat ID） */
-const FB_MAIL='2165.yan@gmail.com',FB_WX='BFAFILM';
+/* 影展合作&反馈与纠错：邮箱用 mailto 并预填主题 */
+const FB_MAIL='2165.yan@gmail.com';
 function miniHTML(){return `<details class="menu-disclosure guide-card mini-card" id="mini-card"><summary class="my-entry">${menuIcon('mini')}<span class="menu-copy"><b>观影护照小程序</b><small>微信里更适配 · 可同步个人云档案</small></span><span class="me-go" aria-hidden="true">›</span></summary><div class="mini-body"><img src="brand/miniprogram-code.jpg" width="112" height="112" alt="观影护照微信小程序码" loading="lazy"><div><p>在微信里长按识别小程序码，或用微信扫一扫打开。</p><p>微信里使用更适配，也可以同步个人云档案。小程序内的排片更新比网页稍慢，以网页为准。</p></div></div></details>`;}
 function feedbackHTML(){const sub=encodeURIComponent('麻雀观影护照 · 影展合作&反馈与纠错');
   return '<details class="guide-card fb-card" id="fb-card"><summary>影展合作&反馈与纠错</summary><div class="fb-body"><p>影展、放映合作，或排片、片名、人名、功能有问题？欢迎告诉我们，附上截图和页面名称会更快处理。</p>'+
-  '<a class="fb-row" href="mailto:'+FB_MAIL+'?subject='+sub+'"><span class="fb-k">Email</span><b translate="no">'+FB_MAIL+'</b><span class="fb-go" aria-hidden="true">↗</span></a>'+
-  '<button class="fb-row" type="button" data-copy="'+FB_WX+'"><span class="fb-k">WeChat</span><b translate="no">'+FB_WX+'</b><span class="fb-go">复制</span></button></div></details>';}
+  '<a class="fb-row" href="mailto:'+FB_MAIL+'?subject='+sub+'"><span class="fb-k">Email</span><b translate="no">'+FB_MAIL+'</b><span class="fb-go" aria-hidden="true">↗</span></a></div></details>';}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy;try{await navigator.clipboard.writeText(v);}catch{const i=document.createElement('textarea');i.value=v;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch{}i.remove();}toast('已复制：'+v);});
 const FRIEND_LINKS=[{img:'brand/friend-michelin.png',m:'M',n:'全球米其林餐厅名录',g:'去全球看电影，别忘了顺路吃点美食。',d:'收录全球米其林餐厅，可标记想去、记录去过，让每座城市的电影与美味同行。',u:'https://michelin.sparrowcinema.org/'}];
 function friendHTML(){return `<details class="menu-disclosure guide-card friend-card" id="friend-card"><summary class="my-entry">${menuIcon('link')}<span class="menu-copy"><b>友情链接</b><small>${FRIEND_LINKS.length} 个伙伴站点 · 更多陆续加入</small></span><span class="me-go" aria-hidden="true">›</span></summary><div class="friend-body">`+FRIEND_LINKS.map(x=>'<a class="friend-item" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img class="fi-mark fi-img" src="'+x.img+'" alt="" width="42" height="42" loading="lazy">':'<span class="fi-mark" aria-hidden="true">'+esc(x.m||x.n.slice(0,1))+'</span>')+'<span class="fi-t"><b>'+esc(x.n)+'</b>'+(x.g?'<em class="fi-g">'+esc(x.g)+'</em>':'')+'<small>'+esc(x.d)+'</small></span><span class="fb-go" aria-hidden="true">↗</span></a>').join('')+'</div></details>';}
