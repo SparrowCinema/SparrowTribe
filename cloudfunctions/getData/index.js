@@ -329,10 +329,69 @@ async function diagnose(context) {
   return out;
 }
 
+// v3 分页缓存（2026-12-19）：manifest 缓存 3 分钟（网站连不上时兜底返回旧 manifest），不可变的 meta-i / page-i 写入云数据库 cache 集合并做容器内存缓存，
+// 避免新用户首次打开连续 9 次直连 GitHub Pages 超时导致首页空白或回落到不含导演人物表的 v2 接口。
+const V3_MANIFEST_TTL = 180000;
+const MEM_V3 = new Map();
+function memV3Set(p, data) {
+  if (MEM_V3.size >= 64) MEM_V3.delete(MEM_V3.keys().next().value);
+  MEM_V3.set(p, { data, at: Date.now() });
+}
+function v3DocId(p) {
+  if (p === 'data/scale/manifest.json') return 'v3_manifest';
+  const m = /^data\/scale\/([a-f0-9]{24})\/(meta|page)-(\d+)\.json$/.exec(p);
+  return m ? 'v3_' + m[1] + '_' + m[2] + '_' + m[3] : '';
+}
+async function readV3(p, forceRefresh = false) {
+  const isManifest = p === 'data/scale/manifest.json';
+  if (!forceRefresh && MEM_V3.has(p)) {
+    const hit = MEM_V3.get(p);
+    if (!isManifest || Date.now() - hit.at < V3_MANIFEST_TTL) return hit.data;
+  }
+  const docId = v3DocId(p);
+  let dbHit = null;
+  if (docId) {
+    try {
+      const r = await db.collection('cache').doc(docId).get();
+      if (r.data && typeof r.data.json === 'string') dbHit = { data: JSON.parse(r.data.json), at: r.data.at || 0 };
+    } catch (e) {}
+    if (!forceRefresh && dbHit && (!isManifest || Date.now() - dbHit.at < V3_MANIFEST_TTL)) {
+      memV3Set(p, dbHit.data);
+      return dbHit.data;
+    }
+  }
+  try {
+    const fresh = await getJSON(SITE + p, 5000, 2, 3500);
+    memV3Set(p, fresh);
+    if (docId) {
+      const doc = { json: JSON.stringify(fresh), at: Date.now() };
+      await db.collection('cache').doc(docId).set({ data: doc }).catch(async () => {
+        try { await db.createCollection('cache'); } catch (e2) {}
+        await db.collection('cache').doc(docId).set({ data: doc }).catch(() => {});
+      });
+    }
+    return fresh;
+  } catch (e) {
+    if (dbHit) { memV3Set(p, dbHit.data); return dbHit.data; }
+    throw e;
+  }
+}
+async function warmV3() {
+  const m = await readV3('data/scale/manifest.json', true);
+  if (!m || m.scale !== 3 || !/^[a-f0-9]{24}$/.test(m.version)) return;
+  const base = 'data/scale/' + m.version + '/';
+  const paths = [];
+  for (let i = 0; i < (m.metaPages || 0); i++) paths.push(base + 'meta-' + i + '.json');
+  for (let i = 0; i < (m.pageCount || 0); i++) paths.push(base + 'page-' + i + '.json');
+  for (let i = 0; i < paths.length; i += 3) {
+    await Promise.all(paths.slice(i, i + 3).map(p => readV3(p).catch(() => {})));
+  }
+}
+
 exports.main = async (event, context) => {
-  // v3 requests read only an immutable public catalogue page or one film, never the legacy full cache.
+  // v3 requests read immutable public catalogue pages with Cloud DB cache, never the legacy full cache.
   if (event && +event.v === 3) {
-    try { return await within(Scale.serve(event, p => getJSON(SITE + p, 5000, 2, 3500)), budget(context, 10000)); }
+    try { return await within(Scale.serve(event, p => readV3(p)), budget(context, 10000)); }
     catch (e) { console.warn('v3 catalogue:', e && e.message); return { ok:false, scale:3, error:'catalogue unavailable' }; }
   }
   if (event && event.diag === true) return diagnose(context);
@@ -349,6 +408,7 @@ exports.main = async (event, context) => {
     console.log('读取网站，时限', ms + 'ms', isTimer ? '（定时触发）' : '');
     const data = await within(fromSite(ms, cached && cached.data), ms);
     try { await writeCache(data); } catch (e) { console.error('缓存写入失败', e && e.message); }
+    try { await within(warmV3(), 8000); } catch (e) { console.warn('v3 预热失败', e && e.message); }
     console.log('网站数据已更新到缓存', data.films.length + ' 部', data.shows.length + ' 场');
     // quiet：只刷新缓存、返回很小的结果（小程序随后再用普通请求读缓存；排查问题时也用它）
     return isTimer || (event && event.quiet) ? { ok: true, films: data.films.length, shows: data.shows.length, at: Date.now() } : shape(data, event);
