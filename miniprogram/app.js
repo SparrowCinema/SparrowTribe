@@ -66,8 +66,9 @@ App({
       wx.cloud.callFunction({ name: 'getData', data: { refresh: true, quiet: true } }).then(() => this.loadRemote(false, true)).catch(() => {});
       return;
     }
-    if (this.globalData.source === 'local' && !this.globalData.full) {
-      this.globalData.loading = true; this.globalData.loadErr = false;
+    this.globalData.loadErr = false;
+    if (this.globalData.source === 'local' || !this.globalData.full) {
+      this.globalData.loading = true;
       this._waiters.forEach(fn => fn(this.globalData.data));
     }
     const lang = I.isEn() ? 'en' : 'zh';
@@ -81,7 +82,7 @@ App({
   loadLegacy(lang, noRefresh) {
     this._scaleVersion = ''; this._detailReq = {};
     const fail = () => {
-      if (this.globalData.source === 'local' && !this.globalData.full) {
+      if (this.globalData.source === 'local' || !this.globalData.full) {
         this.globalData.loading = false; this.globalData.loadErr = true;
         this._waiters.forEach(fn => fn(this.globalData.data));
       }
@@ -164,8 +165,13 @@ App({
     apply(false,[...current.values()],oldShows.concat(d.shows));
     // Background pages contain search/list fields only, not synopses or director essays.
     Scale.readPhase(m,'page',m.initialPages,m.pageCount,request,rows=>Scale.addPage(d,rows)).then(()=>{
-      if(this._scaleToken===token&&Scale.complete(m,d))apply(true,d.films,d.shows);
-    }).catch(()=>{}); // Keep the last good cache; retry on next launch.
+      if(this._scaleToken===token){
+        if(Scale.complete(m,d))apply(true,d.films,d.shows);
+        else if(!this.globalData.full){this.globalData.loadErr=true;this._waiters.forEach(fn=>fn(this.globalData.data));}
+      }
+    }).catch(()=>{
+      if(this._scaleToken===token&&!this.globalData.full){this.globalData.loadErr=true;this._waiters.forEach(fn=>fn(this.globalData.data));}
+    }); // Keep the last good cache; retry on next launch.
     return true;
   },
 
@@ -196,7 +202,7 @@ App({
   },
   // 往期专题：每次取一个专题（单个专题远小于云函数返回上限），两个一组并行
   loadPast(ids, lang) {
-    if (!ids.length) { this.globalData.full = true; return Promise.resolve(); }
+    if (!ids.length) { this.globalData.full = true; this._waiters.forEach(fn => fn(this.globalData.data)); return Promise.resolve(); }
     const raw = this.globalData.raw;
     const one = id => wx.cloud.callFunction({ name: 'getData', data: { v: 2, prog: id, lang } }).then(res => {
       const r = res.result || {}; if (!r.ok || !r.films) return;

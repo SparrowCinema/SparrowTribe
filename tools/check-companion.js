@@ -79,3 +79,5 @@ require('./check-domain-move.js'); // 换域名搬家（docs/domain-move.md）
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'assign-sids.js'), '--check'], { stdio: 'inherit' });
 
 require('./check-mini-studio.js');
+require('./check-mp-cold-start.js');
+

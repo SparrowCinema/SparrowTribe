@@ -239,6 +239,32 @@
     </view>
   </view>
 </view>
+<view wx:elif="{{filmState === 'loading'}}" class="wrap fd-state">
+  <view class="fd-st-card card">
+    <text class="fd-st-title">{{i.__en ? 'Loading film details…' : '正在加载影片信息…'}}</text>
+    <text class="fd-st-sub">{{i.__en ? 'Syncing the latest catalogue and schedules, just a moment' : '正在同步最新片库与排片，请稍候'}}</text>
+  </view>
+</view>
+<view wx:elif="{{filmState === 'error'}}" class="wrap fd-state">
+  <view class="fd-st-card card">
+    <text class="fd-st-title">{{i.__en ? 'Couldn’t load this film' : '影片加载失败'}}</text>
+    <text class="fd-st-sub">{{i.__en ? 'Check your connection and try again' : '请检查网络后重试'}}</text>
+    <view class="fd-st-acts">
+      <view class="fd-st-btn" hover-class="hv" bindtap="retryLoad">{{i.__en ? 'Retry' : '重新加载'}}</view>
+      <view class="fd-st-btn ghost" hover-class="hv" bindtap="toFilms">{{i.__en ? 'Browse films' : '去片目看看'}}</view>
+    </view>
+  </view>
+</view>
+<view wx:elif="{{filmState === 'none'}}" class="wrap fd-state">
+  <view class="fd-st-card card">
+    <text class="fd-st-title">{{i.__en ? 'Film not found' : '没有找到这部影片'}}</text>
+    <text class="fd-st-sub">{{i.__en ? 'This link may be outdated or the film is not in the catalogue' : '链接可能已过期，或影片尚未收录'}}</text>
+    <view class="fd-st-acts">
+      <view class="fd-st-btn" hover-class="hv" bindtap="toFilms">{{i.__en ? 'Browse films' : '去片目看看'}}</view>
+      <view class="fd-st-btn ghost" hover-class="hv" bindtap="toSchedule">{{i.__en ? 'Schedules' : '看排片'}}</view>
+    </view>
+  </view>
+</view>
 <view class="to-top {{topOn ? 'show' : ''}}" hover-class="to-top-hv" bindtap="toTop"><view class="tt-arr" /></view>
 
 <page-container show="{{tsShow || lgShow || ntShow}}" position="bottom" round="{{true}}" z-index="1200" custom-style="background:transparent" overlay-style="background:rgba(24,16,8,0.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)" bind:afterleave="sheetLeave">

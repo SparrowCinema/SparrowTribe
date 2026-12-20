@@ -10,17 +10,45 @@ const SM = require('../../utils/share-make.js');
 const HT = require('../../utils/hometip.js');
 const Stats = require('../../utils/stats.js');
 Page({
-  data: { i: {}, evGroups: [], evN: 0, evOpen: false, juryGroups: [], juryN: 0, jurySub: '', juryOpen: false, venueN: 0, venueSub: '', secNote: null, p: null, films: [], gone: [], goneOpen: undefined, stats: {}, section: "", sections: [], selOpen: false, selRows: [], selQuery: "", selTitle: "", selPlaceholder: "", sectionName: "", sectionN: 0, moods: [], moodChips: [] },
+  data: { i: {}, progState: '', evGroups: [], evN: 0, evOpen: false, juryGroups: [], juryN: 0, jurySub: '', juryOpen: false, venueN: 0, venueSub: '', secNote: null, p: null, films: [], gone: [], goneOpen: undefined, stats: {}, section: "", sections: [], selOpen: false, selRows: [], selQuery: "", selTitle: "", selPlaceholder: "", sectionName: "", sectionN: 0, moods: [], moodChips: [] },
   onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).programmes || []).map(x => x.id)) || 'style-kaleidoscope'; this.off = app.onData(() => this.build()); this.build(); },
   homeTipGo() { HT.home(); },
   homeTipClose() { HT.close(this); },
-  onUnload() { clearTimeout(this._homeTipT); this.off && this.off(); },
+  clearWait() { if (this._waitT && typeof clearTimeout === 'function') clearTimeout(this._waitT); this._waitT = 0; },
+  startWait() {
+    if (this._waitT || typeof setTimeout !== 'function') return;
+    this._waitT = setTimeout(() => {
+      this._waitT = 0;
+      if (this.data.progState === 'loading') this.setData({ progState: 'error' });
+    }, 15000);
+  },
+  retryLoad() {
+    this.clearWait();
+    this.setData({ progState: 'loading' });
+    this.startWait();
+    if (typeof app.loadRemote === 'function') app.loadRemote();
+  },
+  toProgrammes() { wx.switchTab({ url: '/pages/programmes/programmes' }); },
+  onUnload() { this.clearWait(); if (typeof clearTimeout === 'function') clearTimeout(this._homeTipT); this.off && this.off(); },
   build() {
-    const data = app.globalData.data, idx = U.index(data);
+    const gd = app.globalData || {}, data = gd.data, idx = U.index(data);
     if (this.id && !idx.PG[this.id]) { const hit = Object.keys(idx.PG).find(k => k.startsWith(this.id)); if (hit) this.id = hit; }
     if (this._statted !== this.id && idx.PG[this.id]) { this._statted = this.id; Stats.stat('pv', 'prog'); Stats.stat('prog', this.id); }
     const p = idx.PG[this.id];
-    if (!p) return;
+    if (!p) {
+      const hasCloud = typeof wx !== 'undefined' && !!wx.cloud;
+      const waiting = !!this.id && !gd.loadErr && (gd.loading || gd.full === false || (gd.source === 'local' && (!!data.minimal || hasCloud)));
+      if (waiting) {
+        if (this.data.progState !== 'loading') this.setData({ progState: 'loading' });
+        this.startWait();
+      } else {
+        this.clearWait();
+        const st = this.id && gd.loadErr ? 'error' : 'none';
+        if (this.data.progState !== st) this.setData({ progState: st });
+      }
+      return;
+    }
+    this.clearWait();
     wx.setNavigationBarTitle({ title: p.name });
     this.buildEvents(p);
     const en = I.isEn();
@@ -62,7 +90,7 @@ Page({
     const films = all.filter(f => !f.gone).sort((x, y) => (x.at === y.at ? 0 : x.at < y.at ? -1 : 1) || x.cn.localeCompare(y.cn, I.isEn() ? 'en' : 'zh'));
     const gone = all.filter(f => f.gone).sort((x, y) => y.lastAt - x.lastAt || x.cn.localeCompare(y.cn, I.isEn() ? 'en' : 'zh'));
     const st = U.progInfo(p, data, idx).status;
-    this.setData({ studio: Scope.eligible(p), edition: Scope.isEdition(p), family:p.id.replace(/-20\d\d$/,''), juryGroups, juryN, jurySub, venueN: venues.length, venueSub, secNote: secNote && secNote.intro ? secNote : null, sectionName: this.data.section ? t(this.data.section) : t('全部单元'), sectionN: secPool.length, moodChips, sections: [{name:t("全部单元"),value:""},...Array.from(new Set(Object.values(p.sections||{}))).map(n=>({name:t(n),value:n}))], p: Object.assign({}, p, { cover: /^(https?:|\/|$)/.test(p.cover || '') ? p.cover : 'https://sparrowcinema.org/' + p.cover, periodT: t(p.period), status: st, statusText: t(p.ongoing && st === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[st]) }), upN: t(films.length + ' 部'), goneN: t(gone.length + ' 部'), films, gone, goneOpen: this.data.goneOpen === undefined ? !films.length : this.data.goneOpen, stats: { f: base.length, s: shows.length, d: new Set(shows.map(s => U.showIso(s))).size, h: new Set(shows.map(s => s.v + s.h)).size } });
+    this.setData({ progState: '', studio: Scope.eligible(p), edition: Scope.isEdition(p), family:p.id.replace(/-20\d\d$/,''), juryGroups, juryN, jurySub, venueN: venues.length, venueSub, secNote: secNote && secNote.intro ? secNote : null, sectionName: this.data.section ? t(this.data.section) : t('全部单元'), sectionN: secPool.length, moodChips, sections: [{name:t("全部单元"),value:""},...Array.from(new Set(Object.values(p.sections||{}))).map(n=>({name:t(n),value:n}))], p: Object.assign({}, p, { cover: /^(https?:|\/|$)/.test(p.cover || '') ? p.cover : 'https://sparrowcinema.org/' + p.cover, periodT: t(p.period), status: st, statusText: t(p.ongoing && st === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[st]) }), upN: t(films.length + ' 部'), goneN: t(gone.length + ' 部'), films, gone, goneOpen: this.data.goneOpen === undefined ? !films.length : this.data.goneOpen, stats: { f: base.length, s: shows.length, d: new Set(shows.map(s => U.showIso(s))).size, h: new Set(shows.map(s => s.v + s.h)).size } });
   },
   toggleJury() { this.setData({ juryOpen: !this.data.juryOpen }); },
   openVenues() { wx.navigateTo({ url: '/pages/venues/venues?id=' + this.id }); },

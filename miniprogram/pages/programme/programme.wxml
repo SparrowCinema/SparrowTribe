@@ -74,6 +74,31 @@
     </view>
   </view>
 </view>
+<view wx:elif="{{progState === 'loading'}}" class="wrap pg-state">
+  <view class="pg-st-card card">
+    <text class="pg-st-title">{{i.__en ? 'Loading programme…' : '正在加载专题信息…'}}</text>
+    <text class="pg-st-sub">{{i.__en ? 'Syncing the latest festivals and schedules, just a moment' : '正在同步最新专题与排片，请稍候'}}</text>
+  </view>
+</view>
+<view wx:elif="{{progState === 'error'}}" class="wrap pg-state">
+  <view class="pg-st-card card">
+    <text class="pg-st-title">{{i.__en ? 'Couldn’t load this programme' : '专题加载失败'}}</text>
+    <text class="pg-st-sub">{{i.__en ? 'Check your connection and try again' : '请检查网络后重试'}}</text>
+    <view class="pg-st-acts">
+      <view class="pg-st-btn" hover-class="hv" bindtap="retryLoad">{{i.__en ? 'Retry' : '重新加载'}}</view>
+      <view class="pg-st-btn ghost" hover-class="hv" bindtap="toProgrammes">{{i.__en ? 'All programmes' : '查看全部专题'}}</view>
+    </view>
+  </view>
+</view>
+<view wx:elif="{{progState === 'none'}}" class="wrap pg-state">
+  <view class="pg-st-card card">
+    <text class="pg-st-title">{{i.__en ? 'Programme not found' : '没有找到这个专题'}}</text>
+    <text class="pg-st-sub">{{i.__en ? 'This link may be outdated or the programme is not available' : '链接可能已过期，或专题尚未收录'}}</text>
+    <view class="pg-st-acts">
+      <view class="pg-st-btn" hover-class="hv" bindtap="toProgrammes">{{i.__en ? 'All programmes' : '查看全部专题'}}</view>
+    </view>
+  </view>
+</view>
 <!-- 底部悬浮按钮只在影展结束后出现（做总结）；闭幕前不放，我的排片在底部「我的」里 -->
 <view wx:if="{{studio && p.status==='ended'}}" class="festival-bar">
   <navigator class="fb-btn primary" url="/packages/festival/studio?id={{p.id}}">{{i.__en?'Make a festival recap':'做影展总结'}}</navigator>

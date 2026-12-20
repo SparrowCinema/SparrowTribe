@@ -138,3 +138,13 @@ page .mood-chips .chip.hv { transform: scale(.96); }
 .fb-btn{flex:none;text-align:center;padding:18rpx 48rpx;border-radius:999px;font-size:26rpx;font-weight:700;background:var(--bg);color:var(--fg);border:1rpx solid var(--line)}
 .fb-btn.primary{background:var(--accent-fill,var(--accent));color:var(--on-accent,#fffaf0);border-color:transparent}
 .fb-sep{width:2rpx;height:36rpx;background:var(--line);flex:none}
+
+/* 独立专题页冷启动加载中 / 加载失败 / 未找到状态卡 */
+.pg-state { padding: calc(120 * var(--r)) calc(32 * var(--r)) calc(80 * var(--r)); }
+.pg-st-card { padding: calc(52 * var(--r)) calc(36 * var(--r)); text-align: center; display: flex; flex-direction: column; align-items: center; gap: calc(16 * var(--r)); }
+.pg-st-title { font-size: var(--t-l); font-weight: 700; color: var(--fg); line-height: 1.45; }
+.pg-st-sub { font-size: var(--t-s); color: var(--muted); line-height: 1.7; max-width: calc(520 * var(--r)); }
+.pg-st-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(18 * var(--r)); margin-top: calc(16 * var(--r)); }
+.pg-st-btn { padding: calc(18 * var(--r)) calc(38 * var(--r)); border-radius: 999px; background: var(--accent-fill, var(--accent)); color: var(--on-accent, #fffaf0); font-size: var(--t-m); font-weight: 600; border: calc(2 * var(--r)) solid transparent; }
+.pg-st-btn.ghost { background: var(--bg); color: var(--fg); border-color: var(--line); }
+
