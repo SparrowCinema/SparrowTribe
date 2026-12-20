@@ -38,10 +38,25 @@ const Remind = require('../../utils/remind.js');
 Page({
   onPageScroll(e) { T.scroll(this, e); },
   toTop() { T.go(); },
-  data: { i: {}, f: null, open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false, imgs: [] }, ntImgMax: NI.MAX, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
-  onLoad(q) { this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build();this.loadCommunity(); },
-  loadCommunity(){C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
+  data: { i: {}, f: null, filmState: '', open: false, fs: 1, tsShow: false, tsRow: {}, lgShow: false, ntShow: false, ntKb: 0, nt: { text: '', tb: false, rc: false, has: false, encrypted: false, imgs: [] }, ntImgMax: NI.MAX, noteRow: {}, lg: { shows: [], fmt: { cols: [[], []], val: [0, 0] }, stars: [0, 0, 0, 0, 0] } },
+  onLoad(q) { this._loaded = 1; this.setData({ i: I.dict() }); HT.show(this); this.id = SM.fromScene(q, ((app.globalData.data || {}).films || []).map(x => x.id)); this.off1 = app.onData(() => this.build()); this.off2 = plan.onChange(() => this.build()); this.off3 = W.onChange(() => this.buildMine()); this.off4 = Notes.onChange(() => this.buildMine()); this.offC=C.subscribe(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel()}));this.build(); },
+  loadCommunity(){if(!this.id)return;C.read([this.id]).then(()=>this.setData({community:C.model(this.id,I.isEn()),tsRow:this.tsRowModel(),communityError:false})).catch(()=>this.setData({communityError:true}));},
   withdrawCommunity(){C.withdraw(this.id);},
+  clearWait() { if (this._waitT && typeof clearTimeout === 'function') clearTimeout(this._waitT); this._waitT = 0; },
+  startWait() {
+    if (this._waitT || typeof setTimeout !== 'function') return;
+    this._waitT = setTimeout(() => {
+      this._waitT = 0;
+      if (this.data.filmState === 'loading') this.setData({ filmState: 'error' });
+    }, 15000);
+  },
+  retryLoad() {
+    this.clearWait();
+    this.setData({ filmState: 'loading' });
+    this.startWait();
+    if (typeof app.loadRemote === 'function') app.loadRemote();
+  },
+  toFilms() { wx.switchTab({ url: '/pages/films/films' }); },
   // 我的海报（2026-11-23）：资料里有 2 张以上的图时点大海报选一张，只改本人的影片页、海报墙、观影总账长图和典藏票根默认票面图
   ppOpen() {
     const f = app.globalData.data && U.index(app.globalData.data).F[this.id]; if (!f) return;
@@ -56,20 +71,37 @@ Page({
   toggleGone() { this.setData({ goneOpen: !this.data.goneOpen }); },
   homeTipGo() { HT.home(); },
   homeTipClose() { HT.close(this); },
-  onUnload() { Fx.leave(this); clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
+  onUnload() { this.clearWait(); Fx.leave(this); if (typeof clearTimeout === 'function') clearTimeout(this._homeTipT); this.offC&&this.offC();this.off1 && this.off1(); this.off2 && this.off2(); this.off3 && this.off3(); this.off4 && this.off4(); },
   build() {
-    const data = app.globalData.data, idx = U.index(data);
+    const gd = app.globalData || {}, data = gd.data, idx = U.index(data);
+    if (this.id && data.aliases && data.aliases[this.id]) this.id = data.aliases[this.id];
     if (this.id && !idx.F[this.id]) { const hit = Object.keys(idx.F).find(k => k.startsWith(this.id)); if (hit) this.id = hit; } // 扫码 scene 只含 id 前 32 字符
-    const dp = app.ensureDetail && app.ensureDetail(this.id); // 长文还没取到时单独取这一部
-    if (dp && !this._dlWait) { this._dlWait = 1; this.setData({ detailLoading: true }); dp.then(() => { this._dlWait = 0; this.setData({ detailLoading: false }); }); }
+    const isWaiting = () => {
+      const hasCloud = typeof wx !== 'undefined' && !!wx.cloud;
+      return !!this.id && !gd.loadErr && (gd.loading || gd.full === false || (gd.source === 'local' && (!!data.minimal || hasCloud)));
+    };
+    const showMissing = () => {
+      if (isWaiting()) {
+        if (this.data.filmState !== 'loading') this.setData({ filmState: 'loading' });
+        this.startWait();
+      } else {
+        this.clearWait();
+        const st = this.id && gd.loadErr ? 'error' : 'none';
+        if (this.data.filmState !== st) this.setData({ filmState: st });
+      }
+    };
     const parts = idx.F[this.id]?.screeningParts;
     if (parts?.length) {
       const id = parts[parts.length - 1];
-      if (!idx.F[id]) return;
+      if (!idx.F[id]) { showMissing(); return; }
       this.id = id;
     }
     const f = idx.F[this.id];
-    if (!f) { wx.showToast({ title: t('没有找到这部影片'), icon: 'none' }); return; }
+    if (!f) { showMissing(); return; }
+    this.clearWait();
+    const dp = app.ensureDetail && app.ensureDetail(this.id); // 长文还没取到时单独取这一部
+    if (dp && !this._dlWait) { this._dlWait = 1; this.setData({ detailLoading: true }); dp.then(() => { this._dlWait = 0; this.setData({ detailLoading: false }); }); }
+    if (this._loaded && this._commId !== f.id) { this._commId = f.id; this.loadCommunity(); }
     wx.setNavigationBarTitle({ title: f.cn });
     const picked = plan.get(), p = idx.progOf(f);
     const allShows = data.shows.filter(s => s.id === f.id), multi = idx.progsOf(f).length > 1;
@@ -142,6 +174,7 @@ Page({
     { const was = {}; (this.data.tickets || []).forEach(x => { if (x.src) was[x.url] = x.src; }); tks.forEach(x => { x.src = was[x.url] || ''; }); }
     this.localTickets(tks);
     this.setData({
+      filmState: '',
       tickets: tks,
       f: {
         id: f.id, ev: !!f.ev, ended: !!f.ended, cn: f.cn, cnDb: (!I.isEn() && f.cnDb && f.cnDb !== f.cn) ? f.cnDb : '',warnings:f.warnings||[],contentNote:f.contentNote||t('具体内容尚待核实，不代表没有敏感内容或适合所有年龄。'),sensory:f.contentReview?.sensory==='flashing', en: f.en || f.o, minText: t(f.min ? f.min + ' 分钟' : '片长待定'), release: t(f.release || ''), o: f.o !== f.cn && f.o !== (f.en || f.o) ? f.o : '', y: f.y, c: t(f.c), min: f.min, lang: t(f.language),
