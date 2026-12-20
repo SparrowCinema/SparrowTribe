@@ -9860,7 +9860,13 @@
         }
       ],
       "ratingChecked": "2026-12-20",
-      "metadataChecked": "2026-12-20"
+      "metadataChecked": "2026-12-20",
+      "screeningNotes": {
+        "12/31-22:16-hz-xflh-qibao-dolby": "跨年仪式蹦迪场，有倒计时",
+        "12/31-22:16-hz-mixc-yaao-dolby": "跨年仪式蹦迪场，有倒计时 · 加赠万象独家画面典藏明信片",
+        "1/1-19:00-hz-xflh-qibao-dolby": "元旦仪式蹦迪场，新年High唱",
+        "1/1-19:00-hz-mixc-yaao-dolby": "加赠万象独家画面典藏明信片"
+      }
     }
   ],
   "shows": [
@@ -10895,6 +10901,22 @@
       "hz-hy-binkang",
       "imax",
       "s2qk7k3op"
+    ],
+    [
+      "12/31",
+      "22:16",
+      "mayday-5525-encore-of-yesterday-2026",
+      "hz-xflh-qibao",
+      "dolby",
+      "s17iatova"
+    ],
+    [
+      "12/31",
+      "22:16",
+      "mayday-5525-encore-of-yesterday-2026",
+      "hz-mixc-yaao",
+      "dolby",
+      "s14h8bosq"
     ]
   ]
 }
