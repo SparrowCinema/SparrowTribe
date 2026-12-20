@@ -511,7 +511,8 @@
     {
       "id": "dune-part-three",
       "screeningNotes": {
-        "12/31-21:50-hz-xflh-qibao-imax": "跨年特别场"
+        "12/31-21:50-hz-xflh-qibao-imax": "跨年特别场",
+        "12/31-21:29-hz-hy-binkang-imax": "跨年仪式场，有零点倒计时和特别周边"
       },
       "cn": "沙丘3",
       "o": "Dune: Part Three",
@@ -10715,6 +10716,14 @@
       "hz-wanda-gongshu",
       "imax",
       "szhybmmag"
+    ],
+    [
+      "12/31",
+      "21:29",
+      "dune-part-three",
+      "hz-hy-binkang",
+      "imax",
+      "s2qk7k3op"
     ]
   ]
 }
