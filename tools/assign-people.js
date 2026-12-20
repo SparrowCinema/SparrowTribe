@@ -54,7 +54,7 @@ function run() {
     const c = P.cnKey(d.cn), e = P.enKey(d.o);
     const byC = c && idx.byCn[c], byE = e && idx.byEn[e];
     let id = P.idOf(d, idx), p = id && idx.byId[id];
-    if (p && !byC && byE) { // 只有外文名对上
+    if (!byC && byE) { // 只有外文名对上
       const other = idx.byId[byE];
       if (eastAsian(d.cn) && eastAsian(other.cn) && P.cnKey(other.cn) !== c && !(other.alt || []).some(n => P.cnKey(n) === c)) {
         p = create(d, '外文名同「' + other.cn + ' ' + (other.o || '') + '」（' + other.id + '），中文名不同：' + d.cn + '（' + d.film + '）');

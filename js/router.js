@@ -284,6 +284,7 @@ async function refreshProgrammeData(){
  if(document.querySelector("dialog[open],.img-sheet")||document.activeElement?.matches("input,textarea,select"))return;
  dataRefreshBusy=true;lastDataCheck=Date.now();
  try{const changed=await loadData();if(changed){
+  if(typeof resetPeople==="function")resetPeople();
   const h=location.hash.slice(1)||"schedule";if(h==="export"||h.startsWith("share=")||h==="group"||h.startsWith("group="))return;
   idleRerender(()=>{if((location.hash.slice(1)||"schedule")!==h)return;
   rememberView(h);const expanded=[...document.querySelectorAll("details[open]")].map(el=>el.className);

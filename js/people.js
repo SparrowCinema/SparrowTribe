@@ -3,16 +3,20 @@
    打开影片页或导演页时按导演名字对上。影片页里的导演名字（导演介绍卡片、影片信息）对上编号后可以点，进到这一页。
    编剧、主演、出镜里的名字是人物表里已有的人时也可以点（2026-12-12），这一页另列这些影片。
    英文版影片的 dir 已换成英文，中文原名留在 dirZh（js/i18n.js），对编号仍按中文名，和 tools/check-people.js 的规则一致。 */
-let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",PEOPLE_PHOTOS={},PEOPLE_PROFILES={};
+let PEOPLE_IDX=null,PEOPLE_LOAD=null,PEOPLE_FILMS=null,PEOPLE_KEY="",PEOPLE_VER="",PEOPLE_PHOTOS={},PEOPLE_PROFILES={};
+function resetPeople(){PEOPLE_IDX=null;PEOPLE_LOAD=null;PEOPLE_FILMS=null;PEOPLE_CREDITS=null;PEOPLE_IDS=new Map();PEOPLE_KEY="";PEOPLE_CREDITS_KEY="";PEOPLE_IDS_KEY="";PEOPLE_VER="";}
+function peopleQuery(){return typeof dataSignature==="string"&&dataSignature.startsWith("v:")?"?v="+encodeURIComponent(dataSignature.slice(2)):"";}
 function loadPeople(){
-  if(PEOPLE_IDX)return Promise.resolve(PEOPLE_IDX);
+  const ver=typeof dataSignature==="string"?dataSignature:"";
+  if(PEOPLE_IDX&&PEOPLE_VER===ver)return Promise.resolve(PEOPLE_IDX);
   if(typeof SparrowPeople==="undefined")return Promise.resolve(null);
-  /* 导演头像署名（data/people-photos.json，2026-12-12）和人物表一起取；头像没取到不影响导演页 */
-  if(!PEOPLE_LOAD)PEOPLE_LOAD=Promise.all([fetch("data/people.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();}),
-    fetch("data/people-photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
-    fetch("data/people-profiles.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
-    .then(([j,ph,profiles])=>{PEOPLE_PROFILES=profiles.profiles||{};PEOPLE_PHOTOS={};((ph&&ph.photos)||[]).forEach(x=>{if(x&&x.id&&x.f)PEOPLE_PHOTOS[x.id]=x;});PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;return PEOPLE_IDX;})
-    .catch(e=>{console.warn("导演资料未加载",e);PEOPLE_LOAD=null;return null;});
+  if(PEOPLE_VER!==ver){PEOPLE_LOAD=null;}
+  /* 导演头像署名（data/people-photos.json，2026-12-12）和人物表一起取；带上当前数据版本参数，避免新片上线后仍命中旧缓存；头像没取到不影响导演页 */
+  if(!PEOPLE_LOAD){const q=peopleQuery();PEOPLE_VER=ver;PEOPLE_LOAD=Promise.all([fetch("data/people.json"+q,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("people.json "+r.status);return r.json();}),
+    fetch("data/people-photos.json"+q,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch("data/people-profiles.json"+q,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+    .then(([j,ph,profiles])=>{PEOPLE_PROFILES=profiles.profiles||{};PEOPLE_PHOTOS={};((ph&&ph.photos)||[]).forEach(x=>{if(x&&x.id&&x.f)PEOPLE_PHOTOS[x.id]=x;});PEOPLE_IDX=SparrowPeople.index(j);PEOPLE_FILMS=null;PEOPLE_CREDITS=null;PEOPLE_IDS=new Map();return PEOPLE_IDX;})
+    .catch(e=>{console.warn("导演资料未加载",e);PEOPLE_LOAD=null;return null;});}
   return PEOPLE_LOAD;
 }
 const PEOPLE_SPLIT_SHOWN=/\s*(?:\/|、|，|,|＆|&|\s+and\s+)\s*/;
