@@ -270,6 +270,7 @@
 {"id":"hoshi-mamoru","f":"people/hoshi-mamoru.jpg","w":320,"h":320,"by":"","lic":"","site":"MUBI","src":"https://mubi.com/en/cast/mamoru-hoshi","sq":1},
 {"id":"hou-hsiao-hsien","f":"people/hou-hsiao-hsien.jpg","w":237,"h":237,"by":"張皓安","lic":"Public domain","licUrl":"","src":"https://commons.wikimedia.org/wiki/File:%E4%BE%AF%E5%AD%9D%E8%B3%A2%E7%8D%B2%E7%AC%AC42%E5%B1%86%E9%87%91%E9%A6%AC%E3%80%8C%E5%B9%B4%E5%BA%A6%E6%9C%80%E4%BD%B3%E8%87%BA%E7%81%A3%E9%9B%BB%E5%BD%B1%E5%B7%A5%E4%BD%9C%E8%80%85%E7%8D%8E%E3%80%8D.jpg","qid":"Q435626","sq":1},
 {"id":"hsu-kun-hua","f":"people/hsu-kun-hua.jpg","w":320,"h":320,"by":"","lic":"","site":"MUBI","src":"https://mubi.com/en/cast/hsu-kun-hua","sq":1},
+{"id":"huang-heyu","f":"people/huang-heyu.jpg","w":320,"h":320,"by":"","lic":"","site":"豆瓣","siteEn":"Douban","src":"https://movie.douban.com/subject/37215145/","sq":1},
 {"id":"huang-zuolin","f":"people/huang-zuolin.jpg","w":220,"h":220,"by":"","lic":"Public domain","licUrl":"","src":"https://commons.wikimedia.org/wiki/File:Huang_Zuolin.jpg","sq":1},
 {"id":"hur-jin-ho","f":"people/hur-jin-ho.jpg","w":320,"h":320,"by":"JoshPopov","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:TIFF-2026-THE-ASSASSINS-HUR-JIN-HO-01.png","qid":"Q487607","sq":1},
 {"id":"ian-de-la-rosa","f":"people/ian-de-la-rosa.jpg","w":320,"h":320,"by":"Pedro J Pacheco","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:M%C3%A1laga_Film_Festival_2026_-_Ian_de_la_Rosa_(cropped).jpg","qid":"Q110813279","sq":1},
@@ -679,5 +680,6 @@
 {"id":"zheng-junli","f":"people/zheng-junli.jpg","w":228,"h":228,"by":"","lic":"Public domain","licUrl":"","src":"https://commons.wikimedia.org/wiki/File:Zheng_Junli_01.jpg","qid":"Q197624","sq":1},
 {"id":"zhong-kaifeng","f":"people/zhong-kaifeng.jpg","w":308,"h":308,"by":"Runawaymo","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","src":"https://commons.wikimedia.org/wiki/File:Zhong_Kaifeng_at_2026_Shanghai_International_Film_Festival_01_(cropped).jpg","qid":"Q140370011","sq":1},
 {"id":"zhou-lidong","f":"people/zhou-lidong.jpg","w":136,"h":136,"by":"","lic":"","site":"第八届海南岛国际电影节手册","siteEn":"8th HIIFF Booklet","ref":"第八届海南岛国际电影节官方手册 第 59 页","sq":1},
+{"id":"zou-jing-2","f":"people/zou-jing-2.jpg","w":320,"h":320,"by":"","lic":"","site":"豆瓣","siteEn":"Douban","src":"https://movie.douban.com/subject/37215145/","sq":1},
 {"id":"zsuzsanna-kreif","f":"people/zsuzsanna-kreif.jpg","w":283,"h":283,"by":"","lic":"","site":"La Semaine de la Critique","src":"https://www.semainedelacritique.com/en/directors/zsuzsanna--kreif","sq":1}
 ]}
