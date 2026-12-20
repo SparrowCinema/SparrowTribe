@@ -19,6 +19,7 @@ assert.equal(P.enKey('Ruben Östlund'), P.enKey('Ostlund Ruben'));
 assert.equal(P.enKey('许鞍华'), '', '中文写法不当外文名比');
 const demo = P.index([{ id: 'wang-jing', cn: '王晶', o: 'Wong Jing' }, { id: 'wang-jing-2', cn: '王京', o: 'Wong Jing' }, { id: 'agnes-varda', cn: '阿涅斯·瓦尔达', o: 'Agnès Varda', alt: ['安妮华达'] }]);
 assert.equal(P.idOf({ cn: '王京', o: 'WONG Jing' }, demo), 'wang-jing-2', '外文同名的两个人按中文名分开');
+assert.equal(P.idOf({ cn: '邹靖', o: 'Zou Jing' }, P.index([{ id: 'zou-jing', cn: '邹静', o: 'ZOU Jing' }])), '', '人物表未更新时，不同汉字的中日韩同名拼音绝不能跨人误配');
 assert.equal(P.idOf({ cn: '安妮华达', o: 'Agnès VARDA' }, demo), 'agnes-varda', '其他译法对到同一人');
 assert.equal(P.idOf({ cn: '阿涅斯瓦尔达', o: '' }, demo), 'agnes-varda');
 assert.equal(P.idOf({ cn: '新人', o: 'Somebody New' }, demo), '');

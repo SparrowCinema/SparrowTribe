@@ -58,6 +58,9 @@
     return { byCn: byCn, byEn: byEn, byId: byId, people: people };
   }
 
+  var EAST_ASIAN = /^[㐀-鿿぀-ヿ가-힯]{1,4}$/;
+  function eastAsian(s) { return EAST_ASIAN.test(String(s == null ? '' : s).replace(/\s/g, '')); }
+
   // 一位导演对应的编号：先按中文名找，同名时用外文名确认；中文名没有再按外文名找。找不到返回 ''。
   function idOf(d, idx) {
     var c = cnKey(d.cn), e = enKey(d.o);
@@ -67,6 +70,11 @@
       if (owns(idx.byId[a], e, enKey)) return a;
       if (owns(idx.byId[b], c, cnKey)) return b;
       return a;
+    }
+    if (!a && b && c) {
+      // 仅靠外文名命中时：双方都是不同汉字的中日韩人名（如「邹靖」与「邹静」同拼 Zou Jing），绝不能跨人误配（哪怕人物表缓存尚未更新）
+      var other = idx.byId[b];
+      if (other && eastAsian(d.cn) && eastAsian(other.cn) && cnKey(other.cn) !== c && !owns(other, c, cnKey)) return '';
     }
     return a || b || '';
   }
