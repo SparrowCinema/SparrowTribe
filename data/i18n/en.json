@@ -1,5 +1,7 @@
 {
   "exact": {
+    "网页宽屏排片展开显示": "Wider desktop schedule view",
+    "宽屏排片": "Wide desktop schedule",
     "标题栏往上滑变成磨砂玻璃": "Frosted-glass title bar",
     "标题栏": "Title bar",
     "影展里的按钮换成透明玻璃": "Festival buttons, now in glass",
@@ -36232,6 +36234,8 @@
     }
   },
   "ui": {
+    "电脑宽屏打开网页版时，顶栏左右通栏并去掉两侧竖框线；排片页的时间表、日期条和筛选栏随窗口展宽，多厅影展一屏能看更多影厅，减少横向滚动。片目、专题、影片详情和我的页面继续保持 1240px 居中版心。": "On wide desktop screens, the web top bar now runs full width without side frame borders, and the schedule page expands its timetable, date strip and filters to fit more auditoriums at once with less horizontal scrolling. Films, Programmes, film pages and My keep their centred 1240px measure.",
+    "电脑宽屏下排片页自动展宽，多厅与多日影展一屏能看更多影厅和日期，其他阅读页仍保持居中版心。": "On wide desktop screens, the schedule expands to show more auditoriums and dates at once, while other reading pages stay centred.",
     "「专题」「片目」「我的」三页，在页面顶部时标题栏和页面同色；往上滑以后，标题栏变成磨砂玻璃，下面的内容隐约透过来，底边慢慢淡出，没有分隔线。浅色、暗色都跟着「我的 › 外观」。": "On Programmes, Films and My, the title bar matches the page while you're at the top. Scroll up and it turns into frosted glass: the content shows faintly through, the bottom edge fades out, and there's no divider line. Light and dark follow My › Appearance.",
     "「专题」「片目」「我的」往上滑时，顶部标题栏变成磨砂玻璃，内容从下面隐约透过来。": "On Programmes, Films and My, the title bar turns into frosted glass as you scroll up, with the content showing faintly through.",
     "影展总结、影展日历和「我的影展档案」里的分段切换、本届 / 别处、排序按钮和城市胶囊，换成和底栏一样的透明玻璃，点选时有一块玻璃滑到选中的那一项。「上一步」「看印页」「另存一张长图」原来是浅底白字，现在改成深色字，看得清了。": "Segmented switches, Here / Elsewhere toggles, ranking buttons and city pills in festival recaps, the festival calendar and My festival archive now use the same clear glass as the tab bar, with a glass lens that slides to your choice. Back, Route card and Also save as one long image used to be white text on a light background; they now use dark text and are easy to read.",

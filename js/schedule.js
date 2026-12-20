@@ -283,6 +283,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-mine-only]");if(!b)return;onlyMine=!onlyMine;try{localStorage.setItem('sparrow-only-mine',onlyMine?'1':'0');}catch{}const y=window.scrollY;schedule();window.scrollTo(0,y);
 });
 function schedule(){
+  main.parentElement?.classList.add("is-schedule");
   cityDefault();
   const basePool = SH.filter(x=>selHas(vfilt,x.v)&&selHas(cityFilt,VN[x.v]?.city)&&inProg(x)&&!isPast(x)&&(!onlyMine||picked.has(keyOf(x))));
   const restN = basePool.filter(x=>SparrowScreenings.isRestricted(x,F[x.id])).length;
