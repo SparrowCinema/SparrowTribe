@@ -33998,7 +33998,13 @@
         "loud live concert audio and fireworks effects"
       ],
       "editorial": "Tailor-made for Mayday fans and anyone looking to ring in the New Year with a stadium-scale sing-along in cinemas. Viewers prioritizing immersion and acoustic punch should consider IMAX, Dolby Cinema, or SCREENX screenings; because of intense stage lasers, strobes, and high-volume concert sound, light- or sound-sensitive viewers should check the content note.",
-      "contentNote": "Based on the published synopsis, trailers, and release materials, this stadium concert documentary contains extensive stage lighting, flashing lasers, fireworks, and loud live music (rated General Audience in Taiwan). Not reviewed in full; exact flash frequency and sound levels of the Mainland theatrical cut remain unverified and do not replace an official rating."
+      "contentNote": "Based on the published synopsis, trailers, and release materials, this stadium concert documentary contains extensive stage lighting, flashing lasers, fireworks, and loud live music (rated General Audience in Taiwan). Not reviewed in full; exact flash frequency and sound levels of the Mainland theatrical cut remain unverified and do not replace an official rating.",
+      "screeningNotes": {
+        "12/31-22:16-hz-xflh-qibao-dolby": "New Year's Eve dance party with countdown",
+        "12/31-22:16-hz-mixc-yaao-dolby": "New Year's Eve dance party with countdown · Includes a collectible postcard featuring an exclusive MIXC image",
+        "1/1-19:00-hz-xflh-qibao-dolby": "New Year's Day dance party and sing-along",
+        "1/1-19:00-hz-mixc-yaao-dolby": "Includes a collectible postcard featuring an exclusive MIXC image"
+      }
     }
   },
   "programmes": {
@@ -35076,6 +35082,10 @@
         "imax": {
           "short": "Dual-projector IMAX",
           "name": "Dual-projector IMAX Hall"
+        },
+        "dolby": {
+          "short": "Dolby Giant Screen",
+          "name": "Premium Dolby Giant Screen Hall"
         }
       }
     },

@@ -3195,13 +3195,19 @@
       "brand": "杭州幸福蓝海国际影城",
       "store": "七堡花园城IMAX店",
       "fmt": [
-        "IMAX"
+        "IMAX",
+        "杜比巨幕"
       ],
       "halls": [
         {
           "id": "imax",
           "short": "IMAX双机厅",
           "name": "IMAX双机厅"
+        },
+        {
+          "id": "dolby",
+          "short": "杜比巨幕顶配厅",
+          "name": "杜比巨幕顶配厅"
         }
       ],
       "city": "杭州",
