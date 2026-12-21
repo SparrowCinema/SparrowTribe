@@ -12,10 +12,11 @@ let ticketPosterPrefs=TicketArt.readPoster(readTicketPreference);
 let ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);
 let ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();
 let ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);
-let ticketViewPref=(()=>{try{const v=localStorage.getItem(TICKET_VIEW_KEY);return v==="books"||v==="timeline"?v:"";}catch{return "";}})();
-let ticketOpenBook="";
+let ticketViewPref=(()=>{try{const v=localStorage.getItem(TICKET_VIEW_KEY);return ["books","timeline","years","months"].includes(v)?v:"";}catch{return "";}})();
+let ticketPathSteps=[],ticketSplit="flat",ticketPage=null;
+const ticketCovers=(()=>{try{return JSON.parse(localStorage.getItem(TA.COVER_KEY))||{};}catch{return {};}})();
+function ticketResetBooks(){ticketPathSteps=[];ticketSplit="flat";}
 const ticketAlbumView=tickets=>TA.resolveAlbumView(tickets,ticketViewPref);
-const ticketBookRows=(rows,bookId)=>!bookId?rows:rows.filter(r=>(String(r.programme||"").trim()||TA.LOOSE_BOOK)===bookId);
 // 手绘风格与票面版式随个人档案云端同步：记下修改时间，ticketArtRev 让同步发现有改动
 let ticketArtRev=0;
 function ticketMarkArt(filmId){TicketArt.markArt(readTicketPreference,(k,v)=>localStorage.setItem(k,v),filmId);ticketArtRev++;}
@@ -281,7 +282,7 @@ function ticketPendingNow(){const {pending}=ticketAll();return ticketQ.film?pend
 // 影片页「已盖章 › 查看典藏票根」：打开票根册，只看这部电影（其他筛选和搜索清空）
 let ticketFilmJump=false,ticketJumpKey="";
 /* key：同时直接打开这一张票根（海报墙点「票根」），返回时停在只看这部电影的收藏册 */
-function ticketOpenFilm(id,key){ticketJumpKey=key||"";ticketClearFacets();ticketQ.text="";ticketQ.year="";ticketQ.film=id;ticketOpenBook="";ticketDraft=null;ticketMode="album";ticketPick=null;ticketFilmJump=true;
+function ticketOpenFilm(id,key){ticketJumpKey=key||"";ticketClearFacets();ticketQ.text="";ticketQ.year="";ticketQ.film=id;ticketResetBooks();ticketDraft=null;ticketMode="album";ticketPick=null;ticketFilmJump=true;
   if(location.hash==="#ticket-wall"){ticketFilmJump=false;ticketWallPage();}else location.hash="#ticket-wall";}
 function ticketWallPage(){
   ticketAll();
@@ -332,12 +333,12 @@ function ticketShown(){
   ticketQ.badge=ticketQ.badge.filter(v=>all.badge.some(x=>x.value===v));
   return {tickets,all,shown:TE.filterTickets(tickets,ticketQ)};
 }
-function ticketBookTitle(book){return book.programme||tr("我的散票集");}
+function ticketBookTitle(book){return TA.label(book,tr,LANG==="en");}
 function ticketBookHTML(book){
-  const title=ticketBookTitle(book),range=TA.bookRange(book),badges=TA.bookBadges(book,tr);
+  const title=ticketBookTitle(book),range=book.kind==="books"?TA.bookRange(book):"",badges=TA.bookBadges(book,tr);
   const s=book.swatch,covers=book.covers;
   return `<button type="button" class="ticket-book" data-ticket-book="${esc(book.id)}" style="--bd:${s.dark};--bm:${s.mid};--ba:${s.accent};--bb:${s.bright}" aria-label="${esc(title+"，"+book.count+" "+tr("张票根"))}">
-    <span class="ticket-book-stage" aria-hidden="true"><span class="ticket-book-fan" data-n="${covers.length}">${covers.map(r=>{const c=TE.swatch(r);return `<span class="ticket-book-card" data-key="${esc(r.key)}" data-w="150" style="--sw:${c.stock};--sa:${c.accent}"><img alt="" decoding="async"></span>`;}).join("")}</span></span>
+    <span class="ticket-book-stage" aria-hidden="true">${book.kind==="books"?"":'<span class="ticket-gilt">'+esc(book.id==="undated"?"◆":book.id.replace("-"," / "))+'</span>'}<span class="ticket-book-fan" data-n="${covers.length}">${covers.map(r=>{const c=TE.swatch(r);return `<span class="ticket-book-card" data-key="${esc(r.key)}" data-w="150" style="--sw:${c.stock};--sa:${c.accent}"><img alt="" decoding="async"></span>`;}).join("")}</span></span>
     <span class="ticket-book-meta">
       <b class="ticket-book-title">${esc(title)}</b>
       <span class="ticket-book-sub"><span>${book.count} ${ticketDict("张票根")}</span>${range?`<i>·</i><span>${esc(range)}</span>`:""}</span>
@@ -346,12 +347,13 @@ function ticketBookHTML(book){
   </button>`;
 }
 function ticketBookHeadHTML(book){
-  const title=ticketBookTitle(book),range=TA.bookRange(book),badges=TA.bookBadges(book,tr),s=book.swatch;
+  const title=TA.heading(ticketPage,tr,LANG==="en"),range=TA.bookRange(book),badges=TA.bookBadges(book,tr),s=book.swatch;
   return `<div class="ticket-book-head" style="--ba:${s.accent}">
-    <div class="ticket-book-nav"><button type="button" class="text-button ticket-book-back" data-ticket-action="book-back">‹ ${ticketDict("全部专题册")}</button>
+    <div class="ticket-book-nav"><button type="button" class="text-button ticket-book-back" data-ticket-action="book-back">‹ ${ticketDict(ticketPage.parent?"返回上一级":book.kind==="books"?"全部专题册":"时间成册")}</button>
       <button type="button" class="secondary-button ticket-export-btn" data-ticket-action="book-export">${ticketDict("导出本册票根墙")}</button></div>
     <div class="ticket-book-info">
       <h2>${esc(title)}</h2>
+      <label class="ticket-cover-pick">${ticketDict("更换封面")}<select name="ticket-cover">${TA.choices(ticketPage,tr).map((v,i)=>`<option value="${i}"${i===book.coverIndex?" selected":""}>${esc(v)}</option>`).join("")}</select></label>
       <p><span>${book.count} ${ticketDict("张票根")}</span>${range?`<i>·</i><span>${esc(range)}</span>`:""}${badges.map(b=>`<em data-b="${b.k}">${esc(b.t)}</em>`).join("")}</p>
     </div>
   </div>`;
@@ -359,12 +361,11 @@ function ticketBookHeadHTML(book){
 function ticketPaintList(){
   const box=main.querySelector("#ticket-list");if(!box)return;
   const {tickets}=ticketAll(),pending=ticketPendingNow(),{shown}=ticketShown(),n=ticketActiveCount();
-  const viewMode=ticketAlbumView(tickets),books=TA.groupByProgramme(shown,TE.swatch);
-  if(ticketOpenBook&&!books.some(b=>b.id===ticketOpenBook))ticketOpenBook="";
-  const openBook=viewMode==="books"&&ticketOpenBook?books.find(b=>b.id===ticketOpenBook):null;
-  const searching=!!(ticketQ.text.trim()||ticketQ.film||ticketPick);
-  const showShelf=viewMode==="books"&&!openBook&&!searching;
-  const activeRows=openBook?openBook.rows:shown;
+  const viewMode=ticketAlbumView(tickets),searching=!!(ticketQ.text.trim()||ticketQ.film||ticketPick);
+  ticketPage=TA.browse(shown,viewMode,ticketPathSteps,ticketSplit,searching,TE.swatch,ticketCovers);
+  const {current:openBook,books,shelf:showShelf,rows:activeRows,options,kind}=ticketPage;
+  ticketPathSteps=ticketPage.path;ticketSplit=ticketPage.split;
+  const splitHTML=options.length?`<div class="ticket-periods">${options.map(k=>`<button type="button" data-ticket-split="${k}" aria-pressed="${k===kind}">${ticketDict(k==="years"?"按年度":k==="months"?"按月份":"全部展开")}</button>`).join("")}</div>`:"";
   const groups=TE.groupByMonth(activeRows);
   const filterValue=n?(LANG==="en"?n+" selected":`已选 ${n} 项`):tr("全部");
   const cells=[["filter","筛选",filterValue,!!n],["year","年份",ticketQ.year||tr("全部年份"),!!ticketQ.year],["density","显示",tr(TICKET_DENS.find(x=>x[0]===ticketDensity)[1]),false],["layout","票面版式",tr(TicketArt.layouts.find(l=>l.id===ticketLayout).label),ticketLayout!==TicketArt.normalizeLayout()]];
@@ -373,28 +374,30 @@ function ticketPaintList(){
     cells.push(["art-style","手绘风格",tr(ticketPosterLabel(current.s)),current.s!=="original"]);
   }else cells.push(["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]);
   const count=showShelf
-    ?`${books.length} ${tr("个专题册")} · ${shown.length} ${tr("张票根")}`
+    ?`${books.length} ${tr(kind==="books"?"个专题册":"本收藏册")} · ${activeRows.length} ${tr("张票根")}`
     :openBook
       ?`${openBook.count} ${tr("张票根")}`
       :(shown.length===tickets.length?`${tickets.length} ${tr("张票根")}`:`${shown.length} / ${tickets.length} ${tr("张票根")}`);
-  const orderHint=showShelf?ticketDict("按最近观影排列"):(viewMode==="books"&&searching?ticketDict("跨全册匹配"):ticketDict("按观影日期排列"));
+  const orderHint=showShelf?ticketDict("按最近观影排列"):(viewMode!=="timeline"&&searching?ticketDict("跨全册匹配"):ticketDict("按观影日期排列"));
   const bodyHTML=!shown.length
     ?`<div class="empty-plan"><h3>${ticketDict("所选条件下暂无票根")}</h3><button type="button" class="secondary-button" data-ticket-action="clear-all">${ticketDict("清除筛选")}</button></div>`
     :showShelf
       ?`<div class="ticket-shelf" role="list">${books.map(b=>ticketBookHTML(b)).join("")}</div>`
-      :`${openBook?ticketBookHeadHTML(openBook):""}<div class="ticket-album" data-density="${ticketDensity}">${openBook&&groups.length===1?`<div class="ticket-grid">${activeRows.map(row=>ticketDensity==="spine"?ticketSpineHTML(row):ticketTileHTML(row)).join("")}</div>`:groups.map(g=>ticketMonthHTML(g)).join("")}</div>`;
+      :`<div class="ticket-album" data-density="${ticketDensity}">${openBook&&groups.length===1?`<div class="ticket-grid">${activeRows.map(row=>ticketDensity==="spine"?ticketSpineHTML(row):ticketTileHTML(row)).join("")}</div>`:groups.map(g=>ticketMonthHTML(g)).join("")}</div>`;
   box.innerHTML=`<div class="schedule-filterbar poster-wall-filterbar ticket-style-filterbar" aria-label="${ticketDict("票根筛选")}">${cells.map(([key,label,value,active])=>`<button type="button" class="schedule-filter${active?" active":""}" data-ticket-filter="${key}" aria-haspopup="dialog" aria-label="${esc(tr(label)+"："+value)}"><span><small>${ticketDict(label)}</small><b>${esc(value)}</b></span>${filterChevron}</button>`).join("")}</div>
     ${ticketLayout==="poster"?ticketPowerHTML():""}
     <div class="ticket-view-bar">
       <div class="ticket-view-seg" role="tablist" aria-label="${ticketDict("浏览方式")}">
         <button type="button" role="tab" data-ticket-view="books" aria-selected="${viewMode==="books"}">${ticketDict("专题成册")}</button>
-        <button type="button" role="tab" data-ticket-view="timeline" aria-selected="${viewMode==="timeline"}">${ticketDict("按月时间轴")}</button>
+        <button type="button" role="tab" data-ticket-view="time" aria-selected="${viewMode==="years"||viewMode==="months"}">${ticketDict("时间成册")}</button>
+        <button type="button" role="tab" data-ticket-view="timeline" aria-selected="${viewMode==="timeline"}">${ticketDict("全部票根")}</button>
       </div>
       <div class="ticket-view-tools">
         <label class="pw-score-toggle"><input type="checkbox" data-ticket-back${ticketSide==="back"?" checked":""}>${ticketDict("看背面")}</label>
         <button type="button" class="secondary-button ticket-export-btn" data-ticket-action="export-open"${activeRows.length?"":" disabled"}>${ticketDict("导出票根墙")}</button>
       </div>
     </div>
+    ${openBook?ticketBookHeadHTML(openBook):""}${splitHTML}
     <p class="pw-hint pw-count ticket-count-line" role="status">${esc(count)}${LANG==="en"?", ":"，"}${orderHint}</p>
     ${pending.length?`<div class="ticket-todo"><span><b>${pending.length}</b> ${ticketDict("部电影还没做成票根")}</span><span><button type="button" class="text-button" data-ticket-action="make-all">${ticketDict("一键生成")}</button><i aria-hidden="true">·</i><button type="button" class="text-button" data-ticket-action="pending">${ticketDict("逐张挑选")} ›</button></span></div>`:""}
     ${n?`<div class="ticket-chips">${ticketQ.film?`<button type="button" data-ticket-facet="film" data-value="${esc(ticketQ.film)}" aria-label="${ticketDict("移除筛选")}">《${esc(ticketFilmName())}》 ×</button>`:""}${TE.FACETS.flatMap(k=>ticketQ[k].map(v=>`<button type="button" data-ticket-facet="${k}" data-value="${esc(v)}" aria-label="${ticketDict("移除筛选")} ${esc(v)}">${esc(v)} ×</button>`)).join("")}${ticketQ.badge.map(v=>`<button type="button" data-ticket-facet="badge" data-value="${esc(v)}" aria-label="${ticketDict("移除筛选")} ${esc(ticketBadgeName(v))}">${esc(ticketBadgeName(v))} ×</button>`).join("")}<button type="button" class="text-button" data-ticket-action="clear">${ticketDict("清除筛选")}</button></div>`:""}
@@ -509,7 +512,7 @@ function ticketOpenFilter(kind){
 
 // ——— 导出弹层 ———
 function ticketExportBody(){
-  const o=ticketExportOpen||{},counts=TE.facetCounts(ticketAll().tickets),shown=ticketShown().shown;
+  const o=ticketExportOpen||{},counts=TE.facetCounts(ticketAll().tickets),shown=ticketPage?.rows||ticketShown().shown;
   const year=o.year||counts.year[0]?.value||"",prog=o.prog||counts.programme[0]?.value||"",kind=o.kind||"current";
   const rows=ticketExportRows(),parts=Math.ceil(rows.length/TE.MOSAIC_MAX),part=Math.min(o.part||0,Math.max(0,parts-1));
   const opt=(v,name,sub,extra="")=>`<div class="ticket-ex-opt">${ticketOptionRow("data-ticket-kind",v,name,sub,kind===v)}${kind===v?extra:""}</div>`;
@@ -981,17 +984,14 @@ function ticketExportRows(){
   if(o.kind==="year")return TE.filterTickets(tickets,{year:o.year||counts.year[0]?.value});
   if(o.kind==="prog")return TE.filterTickets(tickets,{programme:[o.prog||counts.programme[0]?.value]});
   if(o.kind==="pick")return tickets.filter(row=>ticketPick?.has(row.key));
-  const filtered=TE.filterTickets(tickets,ticketQ);
-  return ticketAlbumView(tickets)==="books"&&ticketOpenBook&&!ticketQ.text.trim()&&!ticketQ.film?ticketBookRows(filtered,ticketOpenBook):filtered;
+  return ticketPage?.rows||TE.filterTickets(tickets,ticketQ);
 }
 function ticketExportTitle(){
   const {tickets}=ticketAll(),o=ticketExportOpen||{},counts=TE.facetCounts(tickets);
   if(o.kind==="year")return (o.year||counts.year[0]?.value)+" "+tr("年度票根墙");
   if(o.kind==="prog")return (o.prog||counts.programme[0]?.value)+tr("票根墙");
   if(o.kind==="pick")return tr("精选票根墙");
-  if(ticketAlbumView(tickets)==="books"&&ticketOpenBook&&!ticketQ.text.trim()&&!ticketQ.film){
-    return (ticketOpenBook===TA.LOOSE_BOOK?tr("我的散票集"):ticketOpenBook)+tr("票根墙");
-  }
+  if(ticketPage?.current)return TA.heading(ticketPage,tr,LANG==="en")+tr("票根墙");
   return tr("我的典藏票根册");
 }
 async function ticketExport(button,single,mode){
@@ -1009,6 +1009,7 @@ async function ticketExport(button,single,mode){
     caption=[`${all.length} ${tr("张票根")}`,tr(side==="front"?"正面":"背面"),parts>1?`${part+1} / ${parts}`:""].filter(Boolean).join(" · ");
   }
   if(!shown.length)return;
+  const book=!single&&ticketExportOpen?.kind==="current"&&ticketPage?.current;
   shown=shown.map(row=>ticketRenderRow(row));
   button.disabled=true;const label=button.textContent;button.textContent=tr("正在生成图片");
   try{
@@ -1018,7 +1019,14 @@ async function ticketExport(button,single,mode){
     const canvas=ticketCanvas(layout.width,layout.height),ctx=canvas.getContext("2d");
     if(both)TE.drawShowcase(ctx,shown[0],images[0],ticketCanvas);
     else if(single){const rect={x:0,y:0,w:layout.width,h:layout.height};TE.draw(ctx,shown[0],side,images[0],rect,ticketCanvas);TE.bakeSheen(ctx,shown[0],side,rect,ticketCanvas,side==="front"&&!!images[0],-.62,side==="front"?images[0]:null);}
-    else TE.drawWall(ctx,shown,side,images,caption,ticketCanvas,title);
+    else {
+      TE.drawWall(ctx,shown,side,images,caption,ticketCanvas,title);
+      if(book){
+        const cover=ticketRenderRow(book.covers[0]),i=shown.findIndex(r=>r.key===cover.key);
+        const image=i>=0?images[i]:side==="front"?await ticketPoster(cover,true):null;
+        TA.coverBand(ctx,layout.width,book,title.slice(0,-tr("票根墙").length),caption,rect=>TE.draw(ctx,cover,side,image,rect,ticketCanvas));
+      }
+    }
     // 密排拼图像素多，用 JPEG（底色不透明，几 MB 以内，方便发微信）；单张和 12 张以内保持 PNG
     const jpeg=both||(!single&&shown.length>12);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,jpeg?"image/jpeg":"image/png",.9));
@@ -1071,6 +1079,12 @@ document.addEventListener("keydown",e=>{
 });
 function ticketChange(event){
   const t=event.target,{name,value}=t;
+  if(name==="ticket-cover"&&ticketPage?.current){
+    const key=ticketPage.current.coverKey,row=ticketPage.rows[Number(value)-1];
+    if(row)ticketCovers[key]=row.key;else delete ticketCovers[key];
+    try{localStorage.setItem(TA.COVER_KEY,JSON.stringify(ticketCovers));}catch{toast(tr("保存失败"));}
+    ticketPaintList();return;
+  }
   if(name==="poster-strength"){
     const key=ticketDraft?.row.key,{s,p}=TicketArt.posterFor(ticketPosterPrefs,key);
     const ok=ticketPosterSave(key,s,+value);
@@ -1290,16 +1304,25 @@ function ticketClick(e){
   if(filmButton){ticketBegin(filmButton.dataset.ticketFilmId);return;}
   const pend=e.target.closest("[data-ticket-pending]");
   if(pend){const item=ticketAll().pending.find(x=>x.key===pend.dataset.ticketPending);if(item)ticketOpenViewing(item);return;}
+  const split=e.target.closest("[data-ticket-split]");
+  if(split){
+    ticketSplit=split.dataset.ticketSplit;
+    if(!ticketPathSteps.length){
+      ticketViewPref=ticketSplit;
+      try{localStorage.setItem(TICKET_VIEW_KEY,ticketSplit);}catch{}
+    }
+    ticketPaintList();return;
+  }
   const viewBtn=e.target.closest("[data-ticket-view]");
   if(viewBtn){
-    const next=viewBtn.dataset.ticketView==="books"?"books":"timeline";
-    ticketViewPref=next;ticketOpenBook="";
+    const v=viewBtn.dataset.ticketView,next=v==="time"?(ticketViewPref==="months"?"months":"years"):v;
+    ticketViewPref=next;ticketResetBooks();
     try{localStorage.setItem(TICKET_VIEW_KEY,next);}catch{}
     ticketPaintList();return;
   }
   const bookBtn=e.target.closest("[data-ticket-book]");
   if(bookBtn){
-    ticketOpenBook=bookBtn.dataset.ticketBook||"";
+    ticketPathSteps.push({kind:ticketPage.kind,id:bookBtn.dataset.ticketBook});ticketSplit="flat";
     ticketPaintList();
     window.scrollTo({top:0,behavior:"instant"});return;
   }
@@ -1330,10 +1353,10 @@ function ticketClick(e){
     case "pending-more":ticketPendingShown+=TICKET_PENDING_STEP;ticketRender();break;
     case "make-all":ticketMakeAll();break;
     case "cancel":ticketBackToAlbum();break;
-    case "book-back":ticketOpenBook="";ticketPaintList();window.scrollTo({top:0,behavior:"instant"});break;
+    case "book-back":ticketSplit=ticketPathSteps.pop()?.kind||"flat";ticketPaintList();window.scrollTo({top:0,behavior:"instant"});break;
     case "book-export":ticketExportOpen={kind:"current"};ticketOpenExport();break;
-    case "clear":ticketClearFacets();ticketOpenBook="";ticketPaintList();break;
-    case "clear-all":ticketClearFacets();ticketOpenBook="";ticketQ.text="";ticketQ.year="";{const q=main.querySelector("#ticket-find");if(q)q.value="";}ticketPaintList();break;
+    case "clear":ticketClearFacets();ticketResetBooks();ticketPaintList();break;
+    case "clear-all":ticketClearFacets();ticketResetBooks();ticketQ.text="";ticketQ.year="";{const q=main.querySelector("#ticket-find");if(q)q.value="";}ticketPaintList();break;
     case "export-open":ticketOpenExport();break;
     case "pick-export":ticketExportOpen={kind:"pick"};ticketExport(b,false).finally(()=>{ticketExportOpen=false;});break;
     case "pick-cancel":ticketPick=null;ticketPaintList();break;

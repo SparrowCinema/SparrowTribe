@@ -581,6 +581,23 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
     mk(4,'','2026-12-21'),
     mk(5,'2025金马影展','2025-11-18',{autographs:[{name:'导演'}]})
   ];
+  const rows=sample.concat(mk(6,'2026院线新片','2026-11-01'),mk(7,'2026院线新片','2025-11-01'),mk(8,'',''));
+  const topic={kind:'books',id:'2026院线新片'},year={kind:'years',id:'2026'},month={kind:'months',id:'2026-12'};
+  const browse=(path,split,search=false,covers={})=>TA.browse(rows,'books',path,split,search,T.swatch,covers);
+  assert.deepEqual(browse([{kind:'books',id:sample[0].programme}]).options,[]);
+  assert.deepEqual(browse([topic]).options,['flat','years','months']);
+  assert.deepEqual(browse([topic],'years').books.map(b=>b.count),[2,1]);
+  assert.deepEqual(browse([topic,year],'months').books.map(b=>b.id),['2026-12','2026-11']);
+  const dec=browse([topic,year,month]);
+  assert.deepEqual(dec.rows,[sample[2]]);
+  assert.equal(dec.current.coverKey,browse([topic,month]).current.coverKey);
+  assert.equal(browse([topic,year,month],'flat',true).rows.length,rows.length);
+  const all=TA.browse(rows,'years',[],'flat',false,T.swatch);
+  assert.deepEqual(all.books.map(b=>b.id),['2026','2025','undated']);
+  assert.equal(all.books.reduce((n,b)=>n+b.count,0),rows.length);
+  const custom=browse([topic],'flat',false,{[browse([topic]).current.coverKey]:rows[6].key});
+  assert.equal(custom.current.covers[0],rows[6]);
+  assert.equal(TA.resolveAlbumView(rows,'months'),'months');
   const books=TA.groupByProgramme(sample,T.swatch);
   assert.deepStrictEqual(books.map(b=>b.id),['2026院线新片','2026海南岛国际电影节','2025金马影展',TA.LOOSE_BOOK],'named books sorted by lastDate desc, loose tickets last');
   const hn=books.find(b=>b.id==='2026海南岛国际电影节');

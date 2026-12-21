@@ -67,3 +67,18 @@ page.inputQuery({detail:{value:b.cn}});while(timers.length)timers.shift()();
 assert.equal(page.data.showShelf,false,'searching in books mode shows flat matches across all albums');
 assert(page.data.total>=1,'cross-album search returns matches');
 console.log('PASS: mini program ticket book — search box on the page, collectible filter group, single-film entry from the film page.');
+
+page.clearAll();
+const tap=v=>({currentTarget:{dataset:{v}}});
+page.setViewMode(tap('time'));
+assert.equal(page.data.viewMode,'years');
+page.splitBook(tap('months'));
+assert.equal(store['sk-ticket-view'],'months');
+const decBook=page.data.books[0];
+page.openBookTap({currentTarget:{dataset:{id:decBook.id}}});
+assert.equal(page.exRows().length,decBook.count);
+page.chooseCover({detail:{value:1}});
+assert.equal(page.data.openBook.coverIndex,1);
+page.closeBook();
+assert.equal(page.data.books[0].covers[0].k,page._built.tickets[0].key);
+assert.equal(page.data.showShelf,true);

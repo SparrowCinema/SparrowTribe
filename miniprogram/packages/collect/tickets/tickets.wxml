@@ -26,13 +26,27 @@
       <view class="tk-vbar">
         <view class="tk-vseg" role="tablist">
           <view class="tk-vtab {{viewMode==='books'?'on':''}}" data-v="books" bindtap="setViewMode" role="tab" aria-selected="{{viewMode==='books'}}">{{L.t(i,'专题成册')}}</view>
-          <view class="tk-vtab {{viewMode==='timeline'?'on':''}}" data-v="timeline" bindtap="setViewMode" role="tab" aria-selected="{{viewMode==='timeline'}}">{{L.t(i,'按月时间轴')}}</view>
+          <view class="tk-vtab {{viewMode==='years'||viewMode==='months'?'on':''}}" data-v="time" bindtap="setViewMode" role="tab" aria-selected="{{viewMode==='years'||viewMode==='months'}}">{{L.t(i,'时间成册')}}</view>
+          <view class="tk-vtab {{viewMode==='timeline'?'on':''}}" data-v="timeline" bindtap="setViewMode" role="tab" aria-selected="{{viewMode==='timeline'}}">{{L.t(i,'全部票根')}}</view>
         </view>
         <view class="tk-vtools">
           <view class="wall-score {{!front?'on':''}}" bindtap="flipWall" role="checkbox" aria-checked="{{!front}}"><text class="wall-check">{{front?'':'✓'}}</text>{{L.t(i,'看背面')}}</view>
           <button class="wall-export" bindtap="toggleExport">{{L.t(i,'导出票根墙')}}</button>
         </view>
       </view>
+      <view wx:if="{{openBook}}" class="tk-bhead" style="border-left-color:{{openBook.accent}}">
+        <view class="tk-bnav">
+          <text class="tk-link" bindtap="closeBook" role="button">‹ {{openBook.back}}</text>
+          <button class="wall-export tk-bexp" bindtap="exportBook">{{L.t(i,'导出本册票根墙')}}</button>
+        </view>
+        <text class="tk-bhtitle">{{openBook.title}}</text>
+        <picker range="{{coverChoices}}" value="{{openBook.coverIndex}}" bindchange="chooseCover"><view class="tk-coverpick">{{L.t(i,'更换封面')}} · {{coverChoices[openBook.coverIndex]}} ⌄</view></picker>
+        <view class="tk-bhmeta">
+          <text class="tk-bsub">{{openBook.count}} {{L.t(i,'张票根')}}{{openBook.range?' · '+openBook.range:''}}</text>
+          <text wx:for="{{openBook.badges}}" wx:for-item="bg" wx:key="k" class="tk-bb tk-bb-{{bg.k}}">{{bg.t}}</text>
+        </view>
+      </view>
+      <view wx:if="{{periods.length}}" class="tk-periods"><view wx:for="{{periods}}" wx:key="v" bindtap="splitBook" data-v="{{item.v}}" class="tk-period {{period===item.v?'on':''}}" role="button" aria-pressed="{{period===item.v}}">{{item.label}}</view></view>
       <text class="tk-cline">{{countLine}}</text>
     </block>
     <view wx:if="{{sum.pending}}" class="tk-todo">
@@ -46,6 +60,7 @@
     <view wx:elif="{{showShelf}}" class="tk-shelf">
       <view wx:for="{{books}}" wx:for-item="b" wx:key="id" class="tk-book" style="border-left-color:{{b.accent}}" data-id="{{b.id}}" bindtap="openBookTap" role="button" aria-label="{{b.title}}">
         <view class="tk-bstage" style="background:radial-gradient(ellipse at 50% 24%,{{b.mid}},{{b.dark}} 84%)">
+          <text wx:if="{{b.gilt}}" class="tk-gilt">{{b.gilt}}</text>
           <view class="tk-bfan tk-bf-{{b.covers.length}}">
             <view wx:for="{{b.covers}}" wx:for-item="c" wx:for-index="ci" wx:key="k" class="tk-bc tk-bc-{{ci}} {{c.img?'ready':''}}" style="background:{{c.sb}};border-top-color:{{c.sa}}">
               <image wx:if="{{c.img}}" class="tk-bc-img" src="{{c.img}}" mode="aspectFill" />
@@ -62,17 +77,6 @@
       </view>
     </view>
     <view wx:else class="tk-list tk-d-{{density}}">
-      <view wx:if="{{openBook}}" class="tk-bhead" style="border-left-color:{{openBook.accent}}">
-        <view class="tk-bnav">
-          <text class="tk-link" bindtap="closeBook" role="button">‹ {{L.t(i,'全部专题册')}}</text>
-          <button class="wall-export tk-bexp" bindtap="exportBook">{{L.t(i,'导出本册票根墙')}}</button>
-        </view>
-        <text class="tk-bhtitle">{{openBook.title}}</text>
-        <view class="tk-bhmeta">
-          <text class="tk-bsub">{{openBook.count}} {{L.t(i,'张票根')}}{{openBook.range?' · '+openBook.range:''}}</text>
-          <text wx:for="{{openBook.badges}}" wx:for-item="bg" wx:key="k" class="tk-bb tk-bb-{{bg.k}}">{{bg.t}}</text>
-        </view>
-      </view>
       <view wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="id" class="tk-month">
         <view wx:if="{{!singleMonth}}" class="tk-mh"><text>{{g.title}}</text><text class="tk-mn">{{g.n}} {{L.t(i,'张票根')}}</text></view>
         <view class="tk-grid">

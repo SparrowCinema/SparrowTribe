@@ -250,3 +250,12 @@
 .tk-bhtitle{font-family:"Songti SC",serif;font-size:calc(30 * var(--fr));font-weight:700;line-height:1.3;color:var(--fg)}
 @media(min-width:700px){.tk-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+.tk-periods{display:flex;gap:calc(28 * var(--r));flex-wrap:wrap}
+.tk-period{padding:calc(16 * var(--r)) 0;font-size:var(--t-m);color:var(--muted);border-bottom:calc(3 * var(--r)) solid transparent}
+.tk-period.on{color:var(--accent);border-color:currentColor;font-weight:700}
+.tk-coverpick{color:var(--accent);padding:calc(12 * var(--r)) 0;font-size:var(--t-s);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tk-gilt{position:absolute;z-index:4;left:5%;bottom:7%;background:linear-gradient(120deg,#efd5a2,#c89f60,#f1ddb6);color:#342317;box-shadow:0 2px 6px #0005;padding:calc(7 * var(--r)) calc(15 * var(--r));letter-spacing:.12em;font-size:var(--t-xs);font-weight:700}
+.tk-vseg{max-width:100%;box-sizing:border-box}
+.tk-vtab{padding:calc(14 * var(--r)) calc(15 * var(--r));white-space:normal;text-align:center}
+.tk-bnav{flex-wrap:wrap}
