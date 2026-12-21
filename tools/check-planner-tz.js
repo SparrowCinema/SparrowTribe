@@ -126,6 +126,15 @@ const ctx = {
 // 4a. 同影院 + 映后 40 分钟提醒：A 14:00-15:40（含映后至 16:20），B 16:00 开场 → 间隔 20 分钟本够换厅，但留步映后会重叠！
 const sA = { d: '11/20', t: '14:00', id: 'a', v: 'v1', h: 'h1' };
 const sB = { d: '11/20', t: '16:00', id: 'b', v: 'v1', h: 'h2' };
+// A roadshow on one date must not extend other screenings of the same film.
+{
+  const sh = {d:'12/25',t:'19:30',v:'sh-grand-cinema',h:'luxe',id:'film'};
+  const key = '12/25-19:30-sh-grand-cinema-luxe';
+  const film = {min:127,qaShowKey:key,qaStart:'21:37',qaEnd:'22:20',qaGuest:'Guests',screeningNotes:{[key]:'映后活动 · 上海路演'}};
+  const context = {F:{film}};
+  assert.strictEqual(P.postMinOf(sh, context), 43);
+  assert.strictEqual(P.postMinOf({...sh,d:'11/6',t:'14:00'}, context), 0);
+}
 const trSameQa = P.transfer(sA, sB, ctx);
 assert.strictEqual(trSameQa.kind, 'same');
 assert.strictEqual(trSameQa.gap, 20);
