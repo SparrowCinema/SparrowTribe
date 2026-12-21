@@ -143,7 +143,7 @@
   function postMinOf(s, ctx) {
     const f = ctx && ctx.F && ctx.F[s.id];
     if (!f) return 0;
-    const qa = qaOf(f);
+    const qa = !f.qaShowKey || f.qaShowKey === getKey(s, ctx) ? qaOf(f) : null;
     if (qa) {
       const endM = toMin(s.t) + getDur(s, ctx);
       return Math.max(0, qa.end - endM);
