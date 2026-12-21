@@ -335,6 +335,37 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   pickTicket(classicPage,'');await flush();
   assert.equal(classicPage._layout,'classic');
   pickAlbum('poster');
+  // 全画幅与经典纸质分开记忆，单张拖动会固定当前风格，跟随收藏册会清除覆盖。
+  for(const view of [wxml,tixWxml]){
+    assert.match(view,/bindchange="pickPoster"/);
+    assert.match(view,/min="0" max="100"[^>]*bindchange="changePower"/);
+  }
+  const selectPoster=(p,list,id)=>p.pickPoster({detail:{value:list.findIndex(x=>x.id===id)}});
+  const strength=(p,value,type='change')=>p.changePower({type,detail:{value}});
+  album._rev=require("../miniprogram/utils/ticketstore").rev();
+  album.onShow();
+  assert.equal(album.renderRow(page2._draft).artStyle,'original');
+  selectPoster(album,Art.posterStyles,'crayon');strength(album,70);
+  const single={...options,data:JSON.parse(JSON.stringify(options.data)),setData:page.setData};
+  single.onLoad({key:encodeURIComponent(saved[0])});await flush();
+  assert.equal(single.renderRow().artStyle,'crayon');
+  assert.equal(single.renderRow().artStrength,70);
+  const before=single.data.frontImg;
+  strength(single,37,'changing');await flush();
+  assert.equal(single.renderRow().artStrength,37);
+  assert.equal(Art.posterChoice(Art.readPoster(wx.getStorageSync),saved[0]),null);
+  strength(single,0);await flush();
+  assert.equal(single.renderRow().artStrength,0);assert.notEqual(single.data.frontImg,before);
+  selectPoster(single,Art.posterOptions,'projector');strength(single,100);await flush();
+  album._rev=require("../miniprogram/utils/ticketstore").rev();
+  album.onShow();
+  assert.equal(album.renderRow(single._draft).artStyle,'projector');
+  assert.equal(album.renderRow(single._draft).artStrength,100);
+  assert.equal(album.renderRow({...single._draft,key:saved[0]+'|2'}).artStyle,'crayon');
+  selectPoster(single,Art.posterOptions,'original');await flush();assert.equal(single.data.filtered,false);
+  selectPoster(single,Art.posterOptions,'');await flush();
+  assert.equal(single.renderRow().artStrength,70);assert.equal(single.renderRow().artStyle,'crayon');
+  assert.equal(store[Art.storageKey],'memphis');
   page2.remove();assert(store['sk-tickets-v2'][saved[0]].del);
   // 从详情页保存回来：收藏册原地刷新，保留已加载的张数和滚动位置（不重置回前 48 张，否则会回到错位的地方）
   const scrolls=[];wx.pageScrollTo=o=>scrolls.push(o.scrollTop);

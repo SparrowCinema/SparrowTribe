@@ -38,7 +38,7 @@ async function poster(node,row,small){
   return (await image(node,t))||(t!==row.art?await image(node,row.art):null);
 }
 function canvas(page,id){return new Promise(resolve=>wx.createSelectorQuery().in(page).select('#'+id).fields({node:true}).exec(result=>resolve(result?.[0]?.node||null)));}
-const sigOf=(row,side,w,style,layout,holder)=>[row.key,side,w,layout||Art.normalizeLayout(),side==='front'?style:'',layout==='poster'?holder||'':'',R.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,R.collectSig(row)].join('¦');
+const sigOf=(row,side,w)=>[row.key,side,w,row.layout,side==='front'?row.artStyle:'',side==='front'?row.artStrength:'',row.layout==='poster'?row.holder||'':'',R.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,R.collectSig(row)].join('¦');
 const monthTitle=(g,en)=>g.id==='undated'?I.tr('日期待定'):en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][g.month-1]} ${g.year}`:`${g.year}年${g.month}月`;
 
 Page({
@@ -49,12 +49,13 @@ Page({
     // 从影片页「已盖章 › 查看典藏票根」进来：只看这部电影
     if(params.film)this._q.film=decodeURIComponent(params.film);
     this._pick=null;this._queue=[];this._busy=false;this._imgPatch={};this._limit=STEP;
+    this._posterPrefs=Art.readPoster(readArtPreference);
     this._filmStyles=Art.readFilmStyles(readArtPreference);
     this._keyLayouts=Art.readTicketLayouts(readArtPreference);
     let density='m',artStyle=Art.normalize(),layout=Art.normalizeLayout();
     try{density=wx.getStorageSync(DENS)||'m';artStyle=Art.normalize(wx.getStorageSync(Art.storageKey));layout=Art.normalizeLayout(wx.getStorageSync(Art.layoutStorageKey));}catch(e){}
     density=TILE_W[density]||density==='spine'?density:'m';
-    CFG.bind(this);this.setData({i:I.dict(),density,densLabels:DENS_OPT.map(x=>I.tr(x[1])),densIndex:DENS_OPT.findIndex(x=>x[0]===density),
+    CFG.bind(this);this.setData({i:I.dict(),...this.posterState(),density,densLabels:DENS_OPT.map(x=>I.tr(x[1])),densIndex:DENS_OPT.findIndex(x=>x[0]===density),
       layout,layoutLabels:Art.layouts.map(l=>I.tr(l.label)),layoutIndex:Art.layouts.findIndex(l=>l.id===layout),
       artStyle,artStyleLabels:Art.styles.map(style=>I.tr(style.label)),artStyleIndex:Art.styles.findIndex(style=>style.id===artStyle)});wx.setNavigationBarTitle({title:I.tr('我的典藏票根册')});
     this.load();
@@ -79,10 +80,13 @@ Page({
       const keyLayouts=Art.readTicketLayouts(readArtPreference);
       const keyLayoutsChanged=keyLayouts.size!==prevKeyLayouts.size||[...keyLayouts].some(([k,value])=>prevKeyLayouts.get(k)!==value);
       this._keyLayouts=keyLayouts;
-      if(filmStylesChanged||keyLayoutsChanged)this._imgPatch={};
+      const prefs=Art.readPoster(readArtPreference);
+      const posterChanged=JSON.stringify(prefs)!==JSON.stringify(this._posterPrefs||{});
+      if(posterChanged){this._posterPrefs=prefs;this.setData(this.posterState());}
+      if(filmStylesChanged||keyLayoutsChanged||posterChanged)this._imgPatch={};
       if(this.data.mode==='album'){
         if(this._rev!==Tix.rev())this.refreshAlbum();
-        else if(styleChanged||filmStylesChanged||layoutChanged||keyLayoutsChanged)this.paint(false);
+        else if(styleChanged||filmStylesChanged||layoutChanged||keyLayoutsChanged||posterChanged)this.paint(false);
       }
     }
     if(this._shownOnce)this.fxSync();
@@ -158,10 +162,15 @@ Page({
   styleFor(row){return this._filmStyles.get(row.filmId)||this.data.artStyle;},
   layoutFor(row){return (this._keyLayouts&&row&&row.key&&this._keyLayouts.get(row.key))||this.data.layout||Art.normalizeLayout();},
   holderName(){return typeof W.holder==='function'?W.holder():'';},
+  renderRow(row){
+    const layout=this.layoutFor(row);
+    const art=layout==='poster'?Art.posterFields(this._posterPrefs,row.key):{artStyle:this.styleFor(row)};
+    return {...row,...art,layout,holder:this.holderName()};
+  },
   item(r){
     const c=R.swatch(r),p=!!(this._pick&&this._pick.has(r.key));
     const side=this.data.front?'front':'back',w=TILE_W[this.data.density]||TILE_W.m;
-    return {k:r.key,t:r.title,img:paths.get(sigOf(r,side,w,this.styleFor(r),this.layoutFor(r),this.holderName()))||'',sw:c.mid,sa:c.accent,sb:c.stock,d:[r.date.replace(/-/g,'.'),r.time].filter(Boolean).join(' '),m:[r.venue,r.programme].filter(Boolean).join(' · '),p};
+    return {k:r.key,t:r.title,img:paths.get(sigOf(this.renderRow(r),side,w))||'',sw:c.mid,sa:c.accent,sb:c.stock,d:[r.date.replace(/-/g,'.'),r.time].filter(Boolean).join(' '),m:[r.venue,r.programme].filter(Boolean).join(' · '),p};
   },
   // ——— 逐张画票面（一块隐藏画布 → 临时图片） ———
   queueAll(turn){
@@ -175,14 +184,14 @@ Page({
       while(node&&this._ready&&this._queue.length){
         const job=this._queue.shift();if(job.turn!==this._render)continue;
         const row=this._byKey.get(job.k);if(!row)continue;
-        const side=this.data.front?'front':'back',w=TILE_W[this.data.density]||TILE_W.m,artStyle=this.styleFor(row),layout=this.layoutFor(row),holder=this.holderName(),sig=sigOf(row,side,w,artStyle,layout,holder);
+        const side=this.data.front?'front':'back',w=TILE_W[this.data.density]||TILE_W.m,styled=this.renderRow(row),sig=sigOf(styled,side,w);
         let path=paths.get(sig);
         if(!path){
           const h=Math.round(w*R.H/R.W);node.width=w;node.height=h;
           const ctx=node.getContext('2d'),rect={x:0,y:0,w,h};
           const art=side==='front'?await poster(node,row,true):null;
           if(job.turn!==this._render)continue;
-          ctx.clearRect(0,0,w,h);R.draw(ctx,{...row,artStyle,layout,holder},side,art,rect,stock);
+          ctx.clearRect(0,0,w,h);R.draw(ctx,styled,side,art,rect,stock);
           path=await new Promise(resolve=>wx.canvasToTempFilePath({canvas:node,fileType:'png',success:r=>resolve(r.tempFilePath),fail:()=>resolve('')},this));
           if(path)paths.set(sig,path);
         }
@@ -205,6 +214,26 @@ Page({
   applyLayout(layout){
     this._imgPatch={};
     this.setData({layout,layoutIndex:Art.layouts.findIndex(l=>l.id===layout),front:true});
+  },
+  posterState(){
+    const {s,p}=Art.posterFor(this._posterPrefs);
+    return {posterLabels:Art.posterStyles.map(o=>I.tr(o.label)),posterIndex:Art.posterStyles.findIndex(o=>o.id===s),posterPower:p,powerLabel:p};
+  },
+  pickPoster(e){
+    const style=Art.posterStyles[Number(e.detail.value)];
+    if(style)this.savePoster(style.id,Art.posterFor(this._posterPrefs).p);
+  },
+  changePower(e){
+    const p=Number(e.detail.value);
+    if(e.type==='changing'){this.setData({powerLabel:p});return;}
+    this.savePoster(Art.posterFor(this._posterPrefs).s,p);
+  },
+  savePoster(style,power){
+    const prefs=Art.savePoster(readArtPreference,(k,v)=>wx.setStorageSync(k,v),'',style,power);
+    if(!prefs){this.setData(this.posterState());say('票根保存失败，请检查本机存储');return;}
+    this._posterPrefs=prefs;this._imgPatch={};Tix.nudge();
+    this.setData({...this.posterState(),front:true});
+    this.paint(false);
   },
   pickArtStyle(e){
     const artStyleIndex=Number(e.detail.value),style=Art.styles[artStyleIndex];
@@ -323,8 +352,7 @@ Page({
       caption=[`${all.length} ${I.tr('张票根')}`,I.tr(side==='front'?'正面':'背面'),parts>1?`${part+1} / ${parts}`:''].filter(Boolean).join(' · ');
     }
     if(!rows.length)return;
-    const holder=this.holderName();
-    rows=rows.map(row=>({...row,artStyle:this.styleFor(row),layout:this.layoutFor(row),holder}));
+    rows=rows.map(row=>this.renderRow(row));
     this.setData({loading:true});wx.showLoading({title:I.tr('正在生成图片'),mask:true});
     try{
       const node=await canvas(this,'ticket-export-canvas');

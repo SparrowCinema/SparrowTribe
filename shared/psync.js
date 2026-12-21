@@ -51,6 +51,37 @@
   }
   // 票根手绘风格与票面版式（2026-11-21 / 2026-12-21）：d＝收藏册默认风格，f＝按影片单独选的风格；可选 ld＝默认票面版式，lk＝按票根键单独选的版式
   var ART_STYLE = /^[a-z][a-z-]{1,23}$/, ART_LAYOUT = /^(classic|poster)$/;
+  // Full-bleed filters are independent of classic per-film art. Style and strength
+  // travel together; clearing a ticket override must survive an offline merge.
+  function cleanPoster(raw) {
+    var out = {}, pk = {};
+    function entry(e) {
+      if (!e || typeof e !== 'object') return null;
+      if (e.del) return { del: 1, t: num(e.t) };
+      if (typeof e.s !== 'string' || !ART_STYLE.test(e.s) || !Number.isInteger(e.p) || e.p < 0 || e.p > 100) return null;
+      return { s: e.s, p: e.p, t: num(e.t) };
+    }
+    var d = entry(raw && raw.pd);
+    if (d) out.pd = d;
+    if (raw && raw.pk && typeof raw.pk === 'object') {
+      Object.keys(raw.pk).slice(0,12000).forEach(function(k) {
+        if (!TIX_KEY.test(k)) return;
+        var e = entry(raw.pk[k]); if (e) pk[k] = e;
+      });
+      if (Object.keys(pk).length) out.pk = pk;
+    }
+    return out;
+  }
+  function mergePoster(a,b) {
+    a = cleanPoster(a); b = cleanPoster(b);
+    function newer(x,y) { return !x || (y && y.t > x.t) ? y : x; }
+    if (b.pd) a.pd = newer(a.pd,b.pd);
+    if (b.pk) {
+      if (!a.pk) a.pk = {};
+      Object.keys(b.pk).forEach(function(k){ a.pk[k] = newer(a.pk[k],b.pk[k]); });
+    }
+    return a;
+  }
   function cleanArt(raw) {
     var out = { d: { s: '', t: 0 }, f: {} };
     if (!raw || typeof raw !== 'object') return out;
@@ -61,6 +92,7 @@
       if (e.del) out.f[id] = { del: 1, t: num(e.t) };
       else if (ART_STYLE.test(String(e.s || ''))) out.f[id] = { s: e.s, t: num(e.t) };
     });
+    Object.assign(out,cleanPoster(raw));
     if (raw.ld && typeof raw.ld === 'object') {
       var ls = ART_LAYOUT.test(String(raw.ld.s || '')) ? raw.ld.s : '', lt = num(raw.ld.t);
       if (ls || lt) out.ld = { s: ls, t: lt };
@@ -81,6 +113,7 @@
     a = cleanArt(a); b = cleanArt(b);
     var out = { d: b.d.t > a.d.t ? b.d : a.d, f: {} };
     Object.keys(a.f).concat(Object.keys(b.f)).forEach(function (id) { var x = a.f[id], y = b.f[id]; out.f[id] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    Object.assign(out,mergePoster(a,b));
     var ald = a.ld || { s: '', t: 0 }, bld = b.ld || { s: '', t: 0 }, mld = bld.t > ald.t ? bld : ald;
     if (mld.s || mld.t) out.ld = mld;
     var alk = a.lk || {}, blk = b.lk || {}, mlk = {};
@@ -289,6 +322,6 @@
     return out;
   }
   var same = function (a, b) { return JSON.stringify(clean(a)) === JSON.stringify(clean(b)); };
-  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
+  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanPoster: cleanPoster, mergePoster: mergePoster, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowSync = api;
 })(typeof window !== 'undefined' ? window : this);
