@@ -200,7 +200,10 @@
         "ratios": []
       },
       "screeningNotes": {
-        "12/25-19:30-sh-grand-cinema-luxe": "映后活动 · 上海路演 · 仅此一场 · 路演出席嘉宾：陈可辛、周迅、王骁 · 交流时间：21:37–22:20"
+        "12/25-19:30-sh-grand-cinema-luxe": "映后活动 · 上海路演 · 仅此一场 · 路演出席嘉宾：陈可辛、周迅、王骁 · 交流时间：21:37–22:20",
+        "12/24-19:30-premiere-hall-7-laser": "杭州点映场",
+        "12/25-19:30-premiere-hall-7-laser": "杭州点映场",
+        "12/26-19:20-premiere-hall-7-laser": "杭州点映场"
       },
       "qaShowKey": "12/25-19:30-sh-grand-cinema-luxe",
       "qaStart": "21:37",
