@@ -393,10 +393,11 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
   T.drawShowcase(fake(2160,2700).getContext(),pending,null,fake);assert(calls.some(c=>c[0]==='fillText'&&c[1][0]==='发行序号待发放'),'pending text');
   assert.equal(T.SHOW_W*1800,T.SHOW_H*1440,'4:5');
 }
-// 票面版式（2026-12-21）：经典纸质（默认）/ 全画幅典藏（全出血海报 + 持票人 + 2×3 制式点亮），支持全局与单张切换并随档案同步
+// 票面版式（2026-12-21）：经典纸质 / 默认全画幅典藏（全出血海报 + 持票人 + 2×3 制式点亮），支持全局与单张切换并随档案同步
 {
-  assert.deepStrictEqual(Sketch.layouts.map(x=>x.id),['classic','poster']);
-  assert.equal(Sketch.normalizeLayout('unknown'),'classic');
+  assert.deepStrictEqual(Sketch.layouts.map(x=>x.id),['poster','classic']);
+  for (const v of [undefined,null,'','unknown']) assert.equal(Sketch.normalizeLayout(v),'poster');
+  assert.equal(Sketch.normalizeLayout('classic'),'classic');
   assert.equal(Sketch.normalizeLayout('poster'),'poster');
   const mem=()=>{const m=new Map();return {read:k=>m.has(k)?m.get(k):null,write:(k,v)=>m.set(k,v),m};};
   const A=mem(),B=mem();
@@ -426,7 +427,22 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
   const rest=Backup.restore({},Backup.encode(pLay,300),400);
   assert.equal(rest.art.ld.s,'poster');assert.equal(rest.art.ld.t,400);assert.equal(rest.art.lk['b|2026-10-20'].s,'poster');
   const wiped=Backup.empty(pLay,500);assert.equal(wiped.art.ld.s,'');assert.deepStrictEqual(wiped.art.lk['b|2026-10-20'],{del:1,t:500});
+  B.write(Sketch.layoutStorageKey,'classic');Sketch.markLayout(B.read,B.write,null,450);
+  assert.equal(Sketch.applyArt(B.read,B.write,wiped.art),true);
+  assert.equal(Sketch.normalizeLayout(B.read(Sketch.layoutStorageKey)),'poster');
+  assert.equal(Sketch.artSnapshot(B.read).ld.s,'','a reset must not turn into an explicit preference');
+  assert.equal(Sketch.applyArt(B.read,B.write,wiped.art),false);
   // 放映制式点亮判定
+  const lit=(format,hall='')=>T.posterFormatMatches({format,hall}).filter(s=>s.on).map(s=>[s.label,s.sub]);
+  assert.deepStrictEqual(lit('2K修复','4K激光厅'),[['2K','RESTORED']]);
+  assert.deepStrictEqual(lit('修复版'),[['RESTORED','']]);
+  assert.deepStrictEqual(lit('杜比全景声厅'),[['Dolby','ATMOS']]);
+  assert.deepStrictEqual(lit('IMAX 数字'),[['IMAX','']]);
+  assert.deepStrictEqual(lit('DCP'),[['DCP','']]);
+  assert.deepStrictEqual(lit('胶片','4K激光厅'),[['FILM','']]);
+  assert.deepStrictEqual(lit('3D','CINITY LED'),[['3D',''],['CINITY','']]);
+  assert.deepStrictEqual(lit('IMAX 15/70'),[['IMAX','70MM'],['70MM','']]);
+  assert.deepStrictEqual(lit(''),[]);
   const m1=T.posterFormatMatches({format:'IMAX 4K修复',hall:'5号Dolby Cinema 杜比影院厅'});
   assert(m1.find(x=>x.id==='uhd').on&&m1.find(x=>x.id==='uhd').sub==='RESTORED');
   assert(m1.find(x=>x.id==='imax').on&&m1.find(x=>x.id==='dolby').on&&!m1.find(x=>x.id==='film').on);

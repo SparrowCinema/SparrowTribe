@@ -9,14 +9,14 @@ const TicketArt=window.SparrowTicketSketch;
 let ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();
 const readTicketPreference=key=>localStorage.getItem(key);
 let ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);
-let ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return "classic";}})();
+let ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();
 let ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);
 // 手绘风格与票面版式随个人档案云端同步：记下修改时间，ticketArtRev 让同步发现有改动
 let ticketArtRev=0;
 function ticketMarkArt(filmId){TicketArt.markArt(readTicketPreference,(k,v)=>localStorage.setItem(k,v),filmId);ticketArtRev++;}
 function ticketMarkLayout(ticketKey){TicketArt.markLayout(readTicketPreference,(k,v)=>localStorage.setItem(k,v),ticketKey);ticketArtRev++;}
 // 云端合并后刷新内存里的风格与版式设置
-function ticketArtReload(){ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return "classic";}})();ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);ticketArtRev++;}
+function ticketArtReload(){ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);ticketArtRev++;}
 const ticketStyleFor=row=>ticketFilmStyles.get(row.filmId)||ticketArtStyle;
 const ticketLayoutFor=row=>(row&&row.key&&ticketKeyLayouts.get(row.key))||ticketLayout;
 const ticketHolder=()=>typeof holderName==="function"?holderName():"";
@@ -215,7 +215,7 @@ async function ticketFonts(rows){
   jobs.push(title);
   await Promise.race([Promise.all(jobs).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 }
-const ticketSig=(row,side,w,style,layout,holder)=>[row.key,side,w,layout||"classic",side==="front"?style:"",layout==="poster"?holder||"":"",TE.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,row.city,TE.collectSig(row)].join("¦");
+const ticketSig=(row,side,w,style,layout,holder)=>[row.key,side,w,TicketArt.normalizeLayout(layout),side==="front"?style:"",layout==="poster"?holder||"":"",TE.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,row.city,TE.collectSig(row)].join("¦");
 async function ticketTileURL(row,side,w){
   const styled=ticketRenderRow(row),sig=ticketSig(row,side,w,styled.artStyle,styled.layout,styled.holder);
   if(ticketURLs.has(sig)){const url=ticketURLs.get(sig);ticketURLs.delete(sig);ticketURLs.set(sig,url);return url;}
@@ -310,9 +310,10 @@ function ticketPaintList(){
   const box=main.querySelector("#ticket-list");if(!box)return;
   const {tickets}=ticketAll(),pending=ticketPendingNow(),{shown}=ticketShown(),groups=TE.groupByMonth(shown),n=ticketActiveCount();
   const filterValue=n?(LANG==="en"?n+" selected":`已选 ${n} 项`):tr("全部");
-  const cells=[["filter","筛选",filterValue,!!n],["year","年份",ticketQ.year||tr("全部年份"),!!ticketQ.year],["density","显示",tr(TICKET_DENS.find(x=>x[0]===ticketDensity)[1]),false],["layout","票面版式",tr(TicketArt.layouts.find(l=>l.id===ticketLayout).label),ticketLayout!=="classic"],["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]];
+  const cells=[["filter","筛选",filterValue,!!n],["year","年份",ticketQ.year||tr("全部年份"),!!ticketQ.year],["density","显示",tr(TICKET_DENS.find(x=>x[0]===ticketDensity)[1]),false],["layout","票面版式",tr(TicketArt.layouts.find(l=>l.id===ticketLayout).label),ticketLayout!==TicketArt.normalizeLayout()]];
+  if(ticketLayout==="classic")cells.push(["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]);
   const count=shown.length===tickets.length?`${tickets.length} ${tr("张票根")}`:`${shown.length} / ${tickets.length} ${tr("张票根")}`;
-  box.innerHTML=`<div class="schedule-filterbar poster-wall-filterbar ticket-style-filterbar" aria-label="${ticketDict("票根筛选")}">${cells.map(([key,label,value,active])=>`<button type="button" class="schedule-filter${active?" active":""}" data-ticket-filter="${key}" aria-haspopup="dialog" aria-label="${esc(tr(label)+"："+value)}"><span><small>${ticketDict(label)}</small><b>${esc(value)}</b></span>${filterChevron}</button>`).join("")}</div>
+  box.innerHTML=`<div class="schedule-filterbar poster-wall-filterbar ticket-style-filterbar${ticketLayout==="poster"?" ticket-full":""}" aria-label="${ticketDict("票根筛选")}">${cells.map(([key,label,value,active])=>`<button type="button" class="schedule-filter${active?" active":""}" data-ticket-filter="${key}" aria-haspopup="dialog" aria-label="${esc(tr(label)+"："+value)}"><span><small>${ticketDict(label)}</small><b>${esc(value)}</b></span>${filterChevron}</button>`).join("")}</div>
     <div class="pw-actions"><p class="pw-hint pw-count" role="status">${esc(count)}${LANG==="en"?", ":"，"}${ticketDict("按观影日期排列")}</p>
       <label class="pw-score-toggle"><input type="checkbox" data-ticket-back${ticketSide==="back"?" checked":""}>${ticketDict("看背面")}</label>
       <button type="button" class="secondary-button ticket-export-btn" data-ticket-action="export-open"${shown.length?"":" disabled"}>${ticketDict("导出票根墙")}</button></div>
@@ -486,8 +487,8 @@ function ticketDialogClick(e,d){
     }
     const next=TicketArt.normalizeLayout(choice);
     if(next===ticketLayout)return;
+    try{localStorage.setItem(TicketArt.layoutStorageKey,next);}catch{toast(tr("票根保存失败，请检查本机存储"));return;}
     ticketLayout=next;ticketSide="front";
-    try{localStorage.setItem(TicketArt.layoutStorageKey,next);}catch{}
     ticketMarkLayout(null);
     ticketPaintList();
     return;
@@ -802,6 +803,8 @@ function ticketDrawEditor(){
   if(!ticketDraft)return;
   const card=main.querySelector(".ticket-flip");if(!card)return;
   const styled=ticketRenderRow(ticketDraft.row);
+  const styleButton=main.querySelector('.te-tools [data-ticket-filter="art-style"]');
+  if(styleButton)styleButton.hidden=styled.layout==="poster";
   const shine=TE.shineOf(styled.look.finish);
   card.dataset.shine=shine.kind;card.dataset.layout=styled.layout;card.style.setProperty("--metal-highlight",shine.highlight+"af");card.style.setProperty("--edge",TE.edgeOf(styled));
   const craftBox=main.querySelector("#te-craft");if(craftBox)craftBox.innerHTML=ticketCraftHTML(styled);

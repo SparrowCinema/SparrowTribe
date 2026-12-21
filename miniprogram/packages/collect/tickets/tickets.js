@@ -38,7 +38,7 @@ async function poster(node,row,small){
   return (await image(node,t))||(t!==row.art?await image(node,row.art):null);
 }
 function canvas(page,id){return new Promise(resolve=>wx.createSelectorQuery().in(page).select('#'+id).fields({node:true}).exec(result=>resolve(result?.[0]?.node||null)));}
-const sigOf=(row,side,w,style,layout,holder)=>[row.key,side,w,layout||'classic',side==='front'?style:'',layout==='poster'?holder||'':'',R.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,R.collectSig(row)].join('¦');
+const sigOf=(row,side,w,style,layout,holder)=>[row.key,side,w,layout||Art.normalizeLayout(),side==='front'?style:'',layout==='poster'?holder||'':'',R.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,R.collectSig(row)].join('¦');
 const monthTitle=(g,en)=>g.id==='undated'?I.tr('日期待定'):en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][g.month-1]} ${g.year}`:`${g.year}年${g.month}月`;
 
 Page({
@@ -156,7 +156,7 @@ Page({
     this.setData(patch,()=>{this.fxSync();done&&done();if(turn===this._render&&this.data.density!=='spine')this.queueAll(turn);});
   },
   styleFor(row){return this._filmStyles.get(row.filmId)||this.data.artStyle;},
-  layoutFor(row){return (this._keyLayouts&&row&&row.key&&this._keyLayouts.get(row.key))||this.data.layout||'classic';},
+  layoutFor(row){return (this._keyLayouts&&row&&row.key&&this._keyLayouts.get(row.key))||this.data.layout||Art.normalizeLayout();},
   holderName(){return typeof W.holder==='function'?W.holder():'';},
   item(r){
     const c=R.swatch(r),p=!!(this._pick&&this._pick.has(r.key));
@@ -197,7 +197,7 @@ Page({
   pickLayout(e){
     const layoutIndex=Number(e.detail.value),lay=Art.layouts[layoutIndex];
     if(!lay||lay.id===this.data.layout)return;
-    try{wx.setStorageSync(Art.layoutStorageKey,lay.id);}catch(_){}
+    try{wx.setStorageSync(Art.layoutStorageKey,lay.id);}catch(_){wx.showToast({title:I.tr('票根保存失败，请检查本机存储'),icon:'none'});return;}
     Art.markLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),null);Tix.nudge();
     this.applyLayout(lay.id);
     this.paint(false);

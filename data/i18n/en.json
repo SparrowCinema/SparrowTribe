@@ -38717,7 +38717,9 @@
     "全出血海报渐变、持票人与放映制式点亮": "Full-bleed poster fade, ticket holder name & screening format badges",
     "当前票根为「全画幅典藏」版式，手绘风格仅在「经典纸质」版式生效": "This ticket uses Full-bleed edition; hand-drawn styles apply to Classic paper only.",
     "典藏票根新增「全画幅典藏」版式": "New Full-bleed Edition for Collector Tickets",
-    "典藏票根册与票根详情页新增「票面版式」切换：除默认「经典纸质」外，可选「全画幅典藏」——全出血海报自然融进采样氛围渐变，搭配烫印片名、护照持票人名与放映制式点亮。支持全局默认或单张单独切换，并随个人档案同步，不影响原有纸质版式习惯。": "Switch Ticket layout in your Ticket Book or on any single ticket: alongside the default Classic paper stub, choose Full-bleed edition for an edge-to-edge poster melting into a sampled ambient gradient, foil title, passport holder name, and lit screening-format badges. Supports global or per-ticket switching and syncs with your profile.",
-    "可在票根册或单张详情里切换「经典纸质」与「全画幅典藏」；「全画幅典藏」采用全出血海报渐隐、持票人与放映制式点亮，默认保持经典纸质不变。": "Switch between Classic paper and Full-bleed edition globally in the Ticket Book or per ticket. Full-bleed edition features an edge-to-edge poster fade, holder name, and lit format badges; Classic paper remains the default."
+    "典藏票根册和单张票根都可以切换「经典纸质」与「全画幅典藏」，版式选择随个人档案同步。": "Switch between Classic paper and Full-bleed edition for the book or individual tickets. Your choices sync with your profile.",
+    "票根册默认使用「全画幅典藏」。在「票面版式」里可为整册切换到「经典纸质」，也可以只改单张。选「跟随收藏册」可取消单张设置。手绘风格只在经典纸质版式下显示。": "The Ticket Book defaults to Full-bleed edition. Change Ticket layout for the whole book or one ticket. Choose Follow album to clear an individual choice. Hand-drawn styles appear only in Classic paper.",
+    "票根册默认使用「全画幅典藏」": "Full-bleed edition is now the default",
+    "未选过版式的票根会用整张海报作票面。日期和影院分两行显示，2K 修复和杜比全景声等标记也更准确了。已经选过的版式会保留。": "Tickets use the full poster unless you chose another layout. Date and cinema now appear on separate lines, and badges distinguish formats such as restored 2K and Dolby Atmos. Your saved choices are preserved."
   }
 }
