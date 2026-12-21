@@ -1306,7 +1306,16 @@ function hexRgba(hex,a) {
   return `rgba(${r},${g},${b},${a})`;
 }
 const ATM_CACHE=typeof WeakMap==="function"?new WeakMap():null;
-function samplePosterAtmosphere(image,crop,createCanvas,pal) {
+// 同一个已裁切的滤镜图层用于海报和取色，强度只影响合成，保留原图分辨率。
+function blendPoster(ctx,layer,power,w,h) {
+  if (!layer) return;
+  ctx.save();
+  try {
+    ctx.globalAlpha=power/100;
+    ctx.drawImage(layer,0,0,w,h);
+  } finally {ctx.restore();}
+}
+function samplePosterAtmosphere(image,crop,createCanvas,pal,layer,power) {
   const [,dark,mid,edge,bright]=pal;
   const fallback=()=>{
     const dh=rgbToHsl(parseInt(mid.slice(1,3),16),parseInt(mid.slice(3,5),16),parseInt(mid.slice(5,7),16));
@@ -1318,14 +1327,16 @@ function samplePosterAtmosphere(image,crop,createCanvas,pal) {
     };
   };
   if (!image || !createCanvas) return fallback();
-  const ck=String(crop??50)+"|"+mid; // 0 是有效裁切，黑白海报还会用到底箔配色
+  const source=layer||image;
+  const ck=String(crop??50)+"|"+mid+"|"+(layer?power:0); // 0 是有效裁切，黑白海报还会用到底箔配色
   if (ATM_CACHE) {
-    const byCrop=ATM_CACHE.get(image);
+    const byCrop=ATM_CACHE.get(source);
     if (byCrop && byCrop.has(ck)) return byCrop.get(ck);
   }
   try {
     const sw=20,sh=Math.round(sw*POSTER_ART.h/POSTER_ART.w),cv=createCanvas(sw,sh),c=cv.getContext("2d");
     cropCover(c,image,crop??50,{x:0,y:0,w:sw,h:sh});
+    blendPoster(c,layer,power,sw,sh);
     const d=c.getImageData(0,0,sw,sh).data;
     let lr=0,lg=0,lb=0,ln=0,rr=0,rg=0,rb=0,rn=0;
     let bestScore=-1,bestRgb=[180,126,56];
@@ -1353,7 +1364,7 @@ function samplePosterAtmosphere(image,crop,createCanvas,pal) {
       glowB:hslToHex(hSec,Math.max(.20,Math.min(.52,hR[1]*.9+.14)),.24),
       rim:hslToHex(hMain,Math.max(.26,Math.min(.52,hBest[1]*.7+.18)),.78)
     };
-    if (ATM_CACHE) {let byCrop=ATM_CACHE.get(image);if (!byCrop){byCrop=new Map();ATM_CACHE.set(image,byCrop);}byCrop.set(ck,res);}
+    if (ATM_CACHE) {let byCrop=ATM_CACHE.get(source);if (!byCrop){byCrop=new Map();ATM_CACHE.set(source,byCrop);}byCrop.set(ck,res);}
     return res;
   } catch (error) {return fallback();}
 }
@@ -1503,12 +1514,17 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
   const {palette,finish,texture}=record.look;
   const craft=parseCraft(record.look.craft);
   const pal=palettes[palette],[,dark,,,bright]=pal;
-  const atm=isMask?{deep:dark,glowA:dark,glowB:dark,rim:bright}:samplePosterAtmosphere(image,record.crop,createCanvas,pal);
+  const power=record.artStrength??55;
+  // 不对烫印蒙版、无海报、原图或零强度做像素转换。
+  const layer=!isMask&&image&&power>0&&Sketch?.styles.some(o=>o.id===record.artStyle)
+    ?Sketch.drawingFor(image,record.crop,POSTER_ART,createCanvas,cropCover,rect.w/W,record.artStyle):null;
+  const atm=isMask?{deep:dark,glowA:dark,glowB:dark,rim:bright}:samplePosterAtmosphere(image,record.crop,createCanvas,pal,layer,power);
   // 1. 深色基底 + 全出血海报
   if (!isMask) {
     surface.fillStyle=atm.deep;surface.fillRect(0,0,W,H);
     if (image) {
       cropCover(surface,image,record.crop,POSTER_ART);
+      blendPoster(surface,layer,power,W,POSTER_ART.h);
     } else {
       const fb=surface.createRadialGradient(W/2,210,20,W/2,260,340);
       fb.addColorStop(0,atm.glowA);fb.addColorStop(1,atm.deep);

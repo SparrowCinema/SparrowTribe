@@ -38360,7 +38360,7 @@
     "款式由这次观影决定，第一次打开会翻面揭晓；少数会开出「隐藏款」。": "Each ticket's design is set by the viewing and revealed with a flip the first time you open it; a few are Hidden editions.",
     "拍纸质票或选电子票截图，自动填好日期、影院、座位等；认不准可以试「AI 识票」。": "Snap a paper ticket or pick a screenshot to fill in date, cinema, seat and more; try AI scan if it gets things wrong.",
     "拖动票根 360° 转动，看烫印反光；轻点翻面。": "Drag to spin the ticket and watch the foil catch the light; tap to flip.",
-    "票面可以换成老电视、胶片、VHS 等风格，也能调整裁切。": "Restyle the poster as old TV, film, VHS and more, and adjust the crop.",
+    "全画幅默认显示原图。打开「手绘风格」可选 12 种滤镜，首次强度为 55%，可以在 0% 到 100% 之间调整。拖动单张票根的滑杆会单独保存这张票的风格和强度。选「跟随收藏册」可恢复全册设置。拖动「裁切」可调整画面位置。": "Full-bleed tickets use the original poster by default. Choose one of 12 filters under Artwork style. Strength starts at 55% and ranges from 0% to 100%. Adjusting the slider on a ticket saves its own style and strength. Choose Use album style to follow the book again. Drag Crop to reposition the image.",
     "背面有典藏编号和「本片第几张」；放映结束一段时间后封版，写上总数。": "The back carries a collector number and which copy it is for the film; after the run ends, the edition closes and the total is added.",
     "影展期间看的票根带「影展限定」章；集齐一个影展或单元，得烫金满贯章。": "Tickets from festival dates get a Festival limited stamp; collect a whole festival or section for a gold set badge.",
     "在放映现场扫主办方的签到码，自动盖章、出票根并标「现场认证」；映后嘉宾的签名也会出现在票面上。": "Scan the organiser's check-in code at the screening to stamp, make the ticket and mark it Checked in on site; guest signatures appear on the front.",
@@ -38718,8 +38718,11 @@
     "当前票根为「全画幅典藏」版式，手绘风格仅在「经典纸质」版式生效": "This ticket uses Full-bleed edition; hand-drawn styles apply to Classic paper only.",
     "典藏票根新增「全画幅典藏」版式": "New Full-bleed Edition for Collector Tickets",
     "典藏票根册和单张票根都可以切换「经典纸质」与「全画幅典藏」，版式选择随个人档案同步。": "Switch between Classic paper and Full-bleed edition for the book or individual tickets. Your choices sync with your profile.",
-    "票根册默认使用「全画幅典藏」。在「票面版式」里可为整册切换到「经典纸质」，也可以只改单张。选「跟随收藏册」可取消单张设置。手绘风格只在经典纸质版式下显示。": "The Ticket Book defaults to Full-bleed edition. Change Ticket layout for the whole book or one ticket. Choose Follow album to clear an individual choice. Hand-drawn styles appear only in Classic paper.",
+    "票根册默认使用「全画幅典藏」。在「票面版式」里可以为整册或单张选择「经典纸质」。单张选「跟随收藏册」可恢复整册的版式。": "Full-bleed edition is the default. Choose Classic paper in Ticket layout for your book or a single ticket. Select Use album style to restore the book layout.",
     "票根册默认使用「全画幅典藏」": "Full-bleed edition is now the default",
-    "未选过版式的票根会用整张海报作票面。日期和影院分两行显示，2K 修复和杜比全景声等标记也更准确了。已经选过的版式会保留。": "Tickets use the full poster unless you chose another layout. Date and cinema now appear on separate lines, and badges distinguish formats such as restored 2K and Dolby Atmos. Your saved choices are preserved."
+    "未选过版式的票根会用整张海报作票面。日期和影院分两行显示，2K 修复和杜比全景声等标记也更准确了。已经选过的版式会保留。": "Tickets use the full poster unless you chose another layout. Date and cinema now appear on separate lines, and badges distinguish formats such as restored 2K and Dolby Atmos. Your saved choices are preserved.",
+    "滤镜强度": "Filter strength",
+    "全画幅票根可以调滤镜了": "Filters for full-bleed tickets",
+    "默认显示原图。在「手绘风格」里选一种风格，再拖动滑杆调节强度。可以整册一起换，也可以只改一张。": "The original poster is shown by default. Pick an artwork style and drag the slider to adjust its strength for the book or a single ticket."
   }
 }

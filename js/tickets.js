@@ -8,6 +8,7 @@ const ticketArtworkEngine=window.SparrowTickets,TE=ticketArtworkEngine;
 const TicketArt=window.SparrowTicketSketch;
 let ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();
 const readTicketPreference=key=>localStorage.getItem(key);
+let ticketPosterPrefs=TicketArt.readPoster(readTicketPreference);
 let ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);
 let ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();
 let ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);
@@ -16,11 +17,32 @@ let ticketArtRev=0;
 function ticketMarkArt(filmId){TicketArt.markArt(readTicketPreference,(k,v)=>localStorage.setItem(k,v),filmId);ticketArtRev++;}
 function ticketMarkLayout(ticketKey){TicketArt.markLayout(readTicketPreference,(k,v)=>localStorage.setItem(k,v),ticketKey);ticketArtRev++;}
 // 云端合并后刷新内存里的风格与版式设置
-function ticketArtReload(){ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);ticketArtRev++;}
+function ticketArtReload(){ticketPosterPrefs=TicketArt.readPoster(readTicketPreference);ticketArtStyle=(()=>{try{return TicketArt.normalize(localStorage.getItem(TicketArt.storageKey));}catch{return TicketArt.normalize();}})();ticketFilmStyles=TicketArt.readFilmStyles(readTicketPreference);ticketLayout=(()=>{try{return TicketArt.normalizeLayout(localStorage.getItem(TicketArt.layoutStorageKey));}catch{return TicketArt.normalizeLayout();}})();ticketKeyLayouts=TicketArt.readTicketLayouts(readTicketPreference);ticketArtRev++;}
 const ticketStyleFor=row=>ticketFilmStyles.get(row.filmId)||ticketArtStyle;
 const ticketLayoutFor=row=>(row&&row.key&&ticketKeyLayouts.get(row.key))||ticketLayout;
 const ticketHolder=()=>typeof holderName==="function"?holderName():"";
-const ticketRenderRow=row=>({...row,artStyle:ticketStyleFor(row),layout:ticketLayoutFor(row),holder:ticketHolder()});
+function ticketRenderRow(row){
+  const layout=ticketLayoutFor(row);
+  const art=layout==="poster"?TicketArt.posterFields(ticketPosterPrefs,row.key):{artStyle:ticketStyleFor(row)};
+  return {...row,...art,layout,holder:ticketHolder()};
+}
+const ticketPosterLabel=id=>TicketArt.posterStyles.find(o=>o.id===id).label;
+function ticketPosterSave(key,style,power,from){
+  const prefs=TicketArt.savePoster(readTicketPreference,(k,v)=>localStorage.setItem(k,v),key,style,power,from);
+  if(!prefs){toast(tr("票根保存失败，请检查本机存储"));return false;}
+  ticketPosterPrefs=prefs;ticketArtRev++;return true;
+}
+function ticketPowerHTML(key){
+  const {s,p}=TicketArt.posterFor(ticketPosterPrefs,key);
+  if(s==="original")return "";
+  return `<label class="ticket-power"><span>${ticketDict("滤镜强度")}</span><input type="range" name="poster-strength" min="0" max="100" step="1" value="${p}" aria-label="${ticketDict("滤镜强度")}"><output>${p}%</output></label>`;
+}
+function ticketUpdatePosterTools(){
+  const row=ticketDraft.row,poster=ticketLayoutFor(row)==="poster";
+  const label=main.querySelector("#te-style-label"),box=main.querySelector("#te-power");
+  if(label)label.textContent=tr(poster?ticketPosterLabel(TicketArt.posterFor(ticketPosterPrefs,row.key).s):"手绘风格");
+  if(box)box.innerHTML=poster?ticketPowerHTML(row.key):"";
+}
 const TICKET_W={l:320,m:200,s:130},TICKET_PICK_MAX=24,TICKET_PENDING_STEP=60;
 let ticketStoreCache=null,ticketRev=0,ticketData=null,ticketDataRev=-1,ticketByKey=new Map();
 let ticketQ={text:"",year:"",film:"",programme:[],city:[],venue:[],format:[],badge:[]},ticketSide="front",ticketDraft=null,ticketMode="album";
@@ -215,9 +237,9 @@ async function ticketFonts(rows){
   jobs.push(title);
   await Promise.race([Promise.all(jobs).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 }
-const ticketSig=(row,side,w,style,layout,holder)=>[row.key,side,w,TicketArt.normalizeLayout(layout),side==="front"?style:"",layout==="poster"?holder||"":"",TE.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,row.city,TE.collectSig(row)].join("¦");
+const ticketSig=(row,side,w,style,layout,holder,power)=>[row.key,side,w,TicketArt.normalizeLayout(layout),side==="front"?style:"",side==="front"?power:"",layout==="poster"?holder||"":"",TE.lookSig(row.look),row.crop,row.art,row.time,row.venue,row.hall,row.seat,row.format,row.title,row.programme,row.city,TE.collectSig(row)].join("¦");
 async function ticketTileURL(row,side,w){
-  const styled=ticketRenderRow(row),sig=ticketSig(row,side,w,styled.artStyle,styled.layout,styled.holder);
+  const styled=ticketRenderRow(row),sig=ticketSig(row,side,w,styled.artStyle,styled.layout,styled.holder,styled.artStrength);
   if(ticketURLs.has(sig)){const url=ticketURLs.get(sig);ticketURLs.delete(sig);ticketURLs.set(sig,url);return url;}
   const [image]=await Promise.all([side==="front"?ticketPoster(row,true):null,ticketFonts([row])]);
   const h=Math.round(w*TE.H/TE.W),canvas=ticketCanvas(w,h);
@@ -311,9 +333,13 @@ function ticketPaintList(){
   const {tickets}=ticketAll(),pending=ticketPendingNow(),{shown}=ticketShown(),groups=TE.groupByMonth(shown),n=ticketActiveCount();
   const filterValue=n?(LANG==="en"?n+" selected":`已选 ${n} 项`):tr("全部");
   const cells=[["filter","筛选",filterValue,!!n],["year","年份",ticketQ.year||tr("全部年份"),!!ticketQ.year],["density","显示",tr(TICKET_DENS.find(x=>x[0]===ticketDensity)[1]),false],["layout","票面版式",tr(TicketArt.layouts.find(l=>l.id===ticketLayout).label),ticketLayout!==TicketArt.normalizeLayout()]];
-  if(ticketLayout==="classic")cells.push(["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]);
+  if(ticketLayout==="poster"){
+    const current=TicketArt.posterFor(ticketPosterPrefs);
+    cells.push(["art-style","手绘风格",tr(ticketPosterLabel(current.s)),current.s!=="original"]);
+  }else cells.push(["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]);
   const count=shown.length===tickets.length?`${tickets.length} ${tr("张票根")}`:`${shown.length} / ${tickets.length} ${tr("张票根")}`;
-  box.innerHTML=`<div class="schedule-filterbar poster-wall-filterbar ticket-style-filterbar${ticketLayout==="poster"?" ticket-full":""}" aria-label="${ticketDict("票根筛选")}">${cells.map(([key,label,value,active])=>`<button type="button" class="schedule-filter${active?" active":""}" data-ticket-filter="${key}" aria-haspopup="dialog" aria-label="${esc(tr(label)+"："+value)}"><span><small>${ticketDict(label)}</small><b>${esc(value)}</b></span>${filterChevron}</button>`).join("")}</div>
+  box.innerHTML=`<div class="schedule-filterbar poster-wall-filterbar ticket-style-filterbar" aria-label="${ticketDict("票根筛选")}">${cells.map(([key,label,value,active])=>`<button type="button" class="schedule-filter${active?" active":""}" data-ticket-filter="${key}" aria-haspopup="dialog" aria-label="${esc(tr(label)+"："+value)}"><span><small>${ticketDict(label)}</small><b>${esc(value)}</b></span>${filterChevron}</button>`).join("")}</div>
+    ${ticketLayout==="poster"?ticketPowerHTML():""}
     <div class="pw-actions"><p class="pw-hint pw-count" role="status">${esc(count)}${LANG==="en"?", ":"，"}${ticketDict("按观影日期排列")}</p>
       <label class="pw-score-toggle"><input type="checkbox" data-ticket-back${ticketSide==="back"?" checked":""}>${ticketDict("看背面")}</label>
       <button type="button" class="secondary-button ticket-export-btn" data-ticket-action="export-open"${shown.length?"":" disabled"}>${ticketDict("导出票根墙")}</button></div>
@@ -403,10 +429,13 @@ function ticketOpenFilter(kind){
     return;
   }
   if(kind==="art-style"){
-    const options=ticketDraft?TicketArt.filmStyleOptions:TicketArt.styles;
-    const selected=ticketDraft?ticketFilmStyles.get(ticketDraft.row.filmId)||"":ticketArtStyle;
-    const posterNote=ticketDraft&&ticketLayoutFor(ticketDraft.row)==="poster"?`<p class="selector-empty te-art-note">${ticketDict("当前票根为「全画幅典藏」版式，手绘风格仅在「经典纸质」版式生效")}</p>`:"";
-    ticketDialog("art-style",ticketDict("手绘风格"),`<div class="selector-results" role="listbox">${options.map(({id,label})=>ticketOptionRow("data-ticket-art-style",id,tr(label),"",selected===id)).join("")}</div>${posterNote}`);
+    const row=ticketDraft?.row,poster=ticketLayoutFor(row)==="poster";
+    const options=poster?(row?TicketArt.posterOptions:TicketArt.posterStyles):(row?TicketArt.filmStyleOptions:TicketArt.styles);
+    const selected=poster?(row?TicketArt.posterChoice(ticketPosterPrefs,row.key)?.s||"":TicketArt.posterFor(ticketPosterPrefs).s)
+      :(row?ticketFilmStyles.get(row.filmId)||"":ticketArtStyle);
+    const album=TicketArt.posterFor(ticketPosterPrefs);
+    const follow=tr(ticketPosterLabel(album.s))+(album.s==="original"?"":" · "+album.p+"%");
+    ticketDialog("art-style",ticketDict("手绘风格"),`<div class="selector-results" role="listbox">${options.map(({id,label})=>ticketOptionRow("data-ticket-art-style",id,tr(label),poster&&!id?follow:"",selected===id)).join("")}</div>`);
     return;
   }
   const {tickets,all}=ticketShown();
@@ -497,6 +526,15 @@ function ticketDialogClick(e,d){
   if(art&&kind==="art-style"){
     const choice=art.dataset.ticketArtStyle;
     d.close();
+    if(ticketLayoutFor(ticketDraft?.row)==="poster"){
+      const key=ticketDraft?.row.key,current=TicketArt.posterFor(ticketPosterPrefs,key);
+      if(!ticketPosterSave(key,choice,current.p))return;
+      if(ticketDraft){
+        ticketFlipTo("front");ticketUpdatePosterTools();
+        ticketRenderCard(main.querySelector("#ticket-preview-front"),ticketDraft.row,"front");
+      }else{ticketSide="front";ticketPaintList();}
+      return;
+    }
     if(ticketDraft){
       const row=ticketDraft.row;
       if(choice===(ticketFilmStyles.get(row.filmId)||""))return;
@@ -666,7 +704,8 @@ function ticketEditor(row){
       <div class="te-tools">${/* 正面 / 背面：轻点票根翻面、拖动 360° 转动已经够用，这里换成票面图像与版式（2026-11-23 / 2026-12-21） */""}
         ${assets.length?`<button type="button" class="te-style" data-ticket-filter="art-pick" aria-haspopup="dialog"><svg class="te-brush" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.6"/><circle cx="6" cy="6.4" r="1.3"/><path d="m2.6 12.4 3.6-3.6 2.6 2.4 1.8-1.6 2.9 2.7"/></svg>${ticketDict("票面图像")}<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>`:""}
         <button type="button" class="te-style" data-ticket-filter="layout" aria-haspopup="dialog"><svg class="te-brush" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="1.8" width="10" height="12.4" rx="2"/><path d="M3 10.2h10"/></svg>${ticketDict("票面版式")}${filterChevron}</button>
-        <button type="button" class="te-style" data-ticket-filter="art-style" aria-haspopup="dialog"><svg class="te-brush" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 7 9"/><path d="M7 9c-1.6-.4-3 .6-3.2 2.2-.1 1-.6 1.7-1.3 2.1 2.6.6 5.4-.4 5.4-3"/></svg>${ticketDict("手绘风格")}${filterChevron}</button></div>
+        <button type="button" class="te-style" data-ticket-filter="art-style" aria-label="${ticketDict("手绘风格")}" aria-haspopup="dialog"><svg class="te-brush" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 7 9"/><path d="M7 9c-1.6-.4-3 .6-3.2 2.2-.1 1-.6 1.7-1.3 2.1 2.6.6 5.4-.4 5.4-3"/></svg><span id="te-style-label">${ticketDict("手绘风格")}</span>${filterChevron}</button></div>
+      <div id="te-power"></div>
       <div class="te-craft" id="te-craft">${ticketCraftHTML(row)}</div>
       <button type="button" class="te-reset" data-ticket-action="reset" hidden>${ticketDict("恢复盲盒款")}</button></div>
     <div class="te-body">
@@ -803,21 +842,21 @@ function ticketDrawEditor(){
   if(!ticketDraft)return;
   const card=main.querySelector(".ticket-flip");if(!card)return;
   const styled=ticketRenderRow(ticketDraft.row);
-  const styleButton=main.querySelector('.te-tools [data-ticket-filter="art-style"]');
-  if(styleButton)styleButton.hidden=styled.layout==="poster";
+  ticketUpdatePosterTools();
   const shine=TE.shineOf(styled.look.finish);
   card.dataset.shine=shine.kind;card.dataset.layout=styled.layout;card.style.setProperty("--metal-highlight",shine.highlight+"af");card.style.setProperty("--edge",TE.edgeOf(styled));
   const craftBox=main.querySelector("#te-craft");if(craftBox)craftBox.innerHTML=ticketCraftHTML(styled);
   const reset=main.querySelector(".te-reset");if(reset)reset.hidden=TE.lookSig(ticketDraft.row.look)===TE.lookSig(TE.sanitize({...ticketDraft.row,look:null}).look);
   for(const side of ["front","back"])ticketRenderCard(main.querySelector("#ticket-preview-"+side),ticketDraft.row,side);
 }
-async function ticketRenderCard(canvas,row,side){
+async function ticketRenderCard(canvas,row,side,previewPower){
   const rendering=(canvas.ticketPainting||0)+1;canvas.ticketPainting=rendering;
   const styled=ticketRenderRow(row);
-  const draw=image=>{const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);TE.draw(ctx,styled,side,image,{x:0,y:0,w:canvas.width,h:canvas.height},ticketCanvas);ticketFxMask(canvas,styled,side,image);};
+  if(previewPower!==undefined)styled.artStrength=previewPower;
+  const draw=image=>{const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);TE.draw(ctx,styled,side,image,{x:0,y:0,w:canvas.width,h:canvas.height},ticketCanvas);if(previewPower===undefined)ticketFxMask(canvas,styled,side,image);};
   await ticketFonts([row]);if(!canvas.isConnected||canvas.ticketPainting!==rendering)return;
-  draw(null);
-  if(side==="front"&&row.art){const image=await ticketPoster(row,false);if(canvas.isConnected&&canvas.ticketPainting===rendering&&image)draw(image);}
+  const image=side==="front"&&row.art?await ticketPoster(row,false):null;
+  if(canvas.isConnected&&canvas.ticketPainting===rendering)draw(image);
 }
 // 工艺反光层（只在详情页用）：正面最多五层（底箔 + 最多两项增效 + 海报隐形工艺 + 副券隐形防伪光油与盲压暗记），背面最多四层。
 function ticketFxMask(canvas,row,side,image){
@@ -844,7 +883,7 @@ function ticketFxMask(canvas,row,side,image){
 function ticketSave(stay){
   const d=ticketDraft,row=TE.sanitize({...d.row});
   if(!row.date){toast(tr("请填写放映日期"));return;}
-  const wasExisting=!!d.original,wasLinked=!!d.row.linked;
+  const wasExisting=!!d.original,wasLinked=!!d.row.linked,oldKey=d.row.key;
   let key=d.row.key,stamped=false;
   // 和护照同步：给还没盖章的电影做票根，同时在护照里盖章（观影日期＝票根日期）
   const rec=watched[row.filmId];
@@ -870,6 +909,8 @@ function ticketSave(stay){
     }
   }
   if(!ticketSet(changes))return;
+  const filter=TicketArt.posterChoice(ticketPosterPrefs,oldKey);
+  if(oldKey!==key&&filter)ticketPosterSave(key,filter.s,filter.p,oldKey);
   // 保存后保留在票根详情页，方便继续核对、翻面观摩或直接导出，不再自动退回收藏册
   d.original=key;d.row.key=key;d.artSig=ticketArtSig(d.row);
   clearTimeout(ticketSearchTimer);
@@ -939,6 +980,17 @@ async function ticketExport(button,single,mode){
 // ——— 事件 ———
 function ticketInput(event){
   const t=event.target;
+  if(t.name==="poster-strength"){
+    t.nextElementSibling.textContent=t.value+"%";
+    if(ticketDraft){
+      if(ticketDraft.side!=="front")ticketFlipTo("front");
+      cancelAnimationFrame(ticketDraft.powerFrame);
+      ticketDraft.powerFrame=requestAnimationFrame(()=>{
+        if(t.isConnected&&ticketDraft)ticketRenderCard(main.querySelector("#ticket-preview-front"),ticketDraft.row,"front",+t.value);
+      });
+    }
+    return;
+  }
   if(t.id==="ticket-find"){clearTimeout(ticketSearchTimer);ticketSearchTimer=setTimeout(()=>{ticketQ.text=t.value;ticketPaintList();},160);return;}
   if(t.id==="ticket-search")ticketSearch(t.value);
   else if(t.name==="crop"&&ticketDraft){ticketDraft.row.crop=Number(t.value);if(ticketDraft.side!=="front")ticketFlipTo("front");ticketDrawEditor();ticketArtSaveState();}
@@ -963,6 +1015,20 @@ document.addEventListener("keydown",e=>{
 });
 function ticketChange(event){
   const t=event.target,{name,value}=t;
+  if(name==="poster-strength"){
+    const key=ticketDraft?.row.key,{s,p}=TicketArt.posterFor(ticketPosterPrefs,key);
+    const ok=ticketPosterSave(key,s,+value);
+    if(!ok){t.value=p;t.nextElementSibling.textContent=p+"%";}
+    if(ticketDraft){
+      cancelAnimationFrame(ticketDraft.powerFrame);
+      ticketFlipTo("front");
+      ticketRenderCard(main.querySelector("#ticket-preview-front"),ticketDraft.row,"front");
+    }else if(ok){
+      ticketSide="front";ticketPaintList();
+      main.querySelector('[name="poster-strength"]')?.focus({preventScroll:true});
+    }
+    return;
+  }
   if(t.id==="te-ocr-file"){
     const f=t.files&&t.files[0];t.value="";
     if(f){

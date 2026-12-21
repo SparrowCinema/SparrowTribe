@@ -177,7 +177,12 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
 .te-seg button:hover{color:var(--fg)}
 .te-seg button[aria-selected=true]{background:var(--surface);color:var(--fg);box-shadow:0 2px 8px -3px rgba(60,40,20,.35)}
 .te-style{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:39px;box-sizing:border-box;border:1px solid var(--line-soft,var(--line));border-radius:999px;background:var(--surface);color:var(--fg);padding:0 14px 0 12px;font:600 .82rem var(--f-body,inherit);letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 8px -4px rgba(60,40,20,.3);transition:box-shadow .2s,border-color .2s}
-.te-style[hidden]{display:none}
+.ticket-page .ticket-power{display:flex;gap:12px;align-items:center;font-size:var(--t-s);color:var(--muted);min-height:36px}
+.ticket-power input{flex:1;min-width:0;accent-color:var(--accent);margin:0;cursor:pointer}
+.ticket-power output{font-variant-numeric:tabular-nums;min-width:4ch;text-align:right;color:var(--fg)}
+#ticket-list>.ticket-power{max-width:420px;margin:12px 0 0 auto}
+#te-power{width:100%;max-width:340px}
+#te-power:empty{display:none}
 .te-style:hover{border-color:var(--line);box-shadow:0 4px 12px -5px rgba(60,40,20,.38)}
 .te-style:focus-visible,.te-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .te-art-opt img{width:44px;height:62px;object-fit:cover;border-radius:4px;flex:none;margin-right:12px;background:var(--line)}
@@ -252,17 +257,12 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
 .ticket-page .te-art-save{flex:none;border:0;border-radius:999px;padding:6px 14px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
 .ticket-page .te-art-save:disabled{background:var(--line);color:var(--muted);cursor:default}
 .schedule-filterbar.ticket-style-filterbar{grid-template-columns:repeat(5,minmax(0,1fr))}
-.schedule-filterbar.ticket-style-filterbar.ticket-full{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ticket-style-filterbar [data-ticket-filter="art-style"] b,.ticket-style-filterbar [data-ticket-filter="layout"] b{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:560px){
   .schedule-filterbar.ticket-style-filterbar{grid-template-columns:repeat(6,minmax(0,1fr))}
   .ticket-style-filterbar .schedule-filter:nth-child(-n+3){grid-column:span 2}
   .ticket-style-filterbar .schedule-filter:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line-soft,var(--line))}
   .ticket-style-filterbar .schedule-filter:nth-child(4){border-left:0}
-  .schedule-filterbar.ticket-style-filterbar.ticket-full{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ticket-style-filterbar.ticket-full .schedule-filter:nth-child(n){grid-column:span 1}
-  .ticket-style-filterbar.ticket-full .schedule-filter:nth-child(3){border-left:0;border-top:1px solid var(--line-soft,var(--line))}
-  .ticket-style-filterbar.ticket-full .schedule-filter:nth-child(4){border-left:1px solid var(--line-soft,var(--line))}
 }
 @media(max-width:400px){.ticket-style-filterbar .schedule-filter{padding-inline:7px;gap:3px}.ticket-style-filterbar .schedule-filter svg{width:10px;height:10px}}
 /* 全画幅典藏版式：圆角与缺口在 68% 处，3D 侧边纸厚与高光随之对齐 */
