@@ -31,7 +31,7 @@ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.ge
 const artworkUrl=src=>/^(posters|images)\//i.test(src||'')?SITE+src:src;
 // 票面改动（裁切 / 配图）的指纹：和上次保存时不同才点亮「保存」
 const artSig=d=>[d.crop,d.art].join('|');
-const sigOf=(row,side)=>[side,side==='front'?row.artStyle:'',R.lookSig(row.look),row.crop,row.art,row.title,row.subtitle,row.date,row.time,row.venue,row.hall,row.city,row.seat,row.format,row.programme,row.section,R.collectSig(row)].join('¦');
+const sigOf=(row,side)=>[side,row.layout||'classic',side==='front'?row.artStyle:'',row.layout==='poster'?row.holder||'':'',R.lookSig(row.look),row.crop,row.art,row.title,row.subtitle,row.date,row.time,row.venue,row.hall,row.city,row.seat,row.format,row.programme,row.section,R.collectSig(row)].join('¦');
 function canvas(page,id){return new Promise(resolve=>wx.createSelectorQuery().in(page).select('#'+id).fields({node:true}).exec(r=>resolve(r&&r[0]&&r[0].node||null)));}
 function image(node,src){
   return new Promise(resolve=>{
@@ -44,8 +44,8 @@ function image(node,src){
 }
 
 Page({
-  data:{i:{},ps:'',ok:false,draft:{},seatMode:'num',seatRow:'',seatCol:'',seatLetters:R.SEAT_LETTERS,seatPresets:R.SEAT_PRESETS,seatLetterIdx:0,seatColFocus:false,front:true,frontImg:'',backImg:'',turnReq:{side:'front',n:0},tiltReq:{n:0},edge:'',shine:'metal',fx:'none',layersF:[],layersB:[],craftChips:[],custom:false,revealing:false,
-    arts:[],artIndex:0,artStyleLabels:[],artStyleIndex:0,shows:[],showIdx:-1,existing:false,linked:false,loading:false,busy:true,artDirty:false,ocrBusy:false,ocrMode:'wx',ocrTone:'',ocrMsg:'',ocrCanRetryAi:false},
+  data:{i:{},ps:'',ok:false,draft:{},seatMode:'num',seatRow:'',seatCol:'',seatLetters:R.SEAT_LETTERS,seatPresets:R.SEAT_PRESETS,seatLetterIdx:0,seatColFocus:false,front:true,frontImg:'',backImg:'',turnReq:{side:'front',n:0},tiltReq:{n:0},edge:'',shine:'metal',fx:'none',layoutMode:'classic',layersF:[],layersB:[],craftChips:[],custom:false,revealing:false,
+    arts:[],artIndex:0,layoutLabels:[],layoutIndex:0,artStyleLabels:[],artStyleIndex:0,shows:[],showIdx:-1,existing:false,linked:false,loading:false,busy:true,artDirty:false,ocrBusy:false,ocrMode:'wx',ocrTone:'',ocrMsg:'',ocrCanRetryAi:false},
   seatStateOf(seat){
     const sp=R.parseSeat(seat);
     const idx=sp.mode==='alpha'?Math.max(0,R.SEAT_LETTERS.indexOf(sp.row)):0;
@@ -53,9 +53,10 @@ Page({
   },
   onLoad(q){
     this._albumArtStyle=Art.normalize();
-    try{this._albumArtStyle=Art.normalize(readArtPreference(Art.storageKey));}catch(_){}
+    this._albumLayout=Art.normalizeLayout();
+    try{this._albumArtStyle=Art.normalize(readArtPreference(Art.storageKey));this._albumLayout=Art.normalizeLayout(readArtPreference(Art.layoutStorageKey));}catch(_){}
     this._ready=true;this._turn=0;this._cache=new Map();this._lastOcrImg=null;
-    CFG.bind(this);this.setData({i:I.dict(),artStyleLabels:Art.filmStyleOptions.map(style=>I.tr(style.label))});
+    CFG.bind(this);this.setData({i:I.dict(),layoutLabels:Art.ticketLayoutOptions.map(o=>I.tr(o.label)),artStyleLabels:Art.filmStyleOptions.map(style=>I.tr(style.label))});
     this.data_=app.globalData.data;this.idx=U.index(this.data_);this.base=Tix.baseFor(this.data_,this.idx);
     const key=q.key?decodeURIComponent(q.key):'',film=q.film?decodeURIComponent(q.film):'';
     const built=Tix.build(this.data_,this.idx),views=Tix.viewings(this.idx);
@@ -117,6 +118,8 @@ Page({
     this._reveal=revealedSet()[row.key]?'':'pending';
     const style=Art.readFilmStyles(readArtPreference).get(row.filmId)||'';
     this._artStyle=style||this._albumArtStyle;
+    const lay=Art.readTicketLayouts(readArtPreference).get(row.key)||'';
+    this._layout=lay||this._albumLayout;
     this._artSaved=this._original?artSig(row):'';
     this._art=[...(row.arts||[])].map(artworkUrl);
     if(row.art&&!this._art.includes(row.art))this._art.unshift(row.art);
@@ -124,6 +127,7 @@ Page({
     this._shows=(this.data_.shows||[]).filter(x=>x.id===row.filmId).map(x=>{const v=this.idx.VN[x.v];return {date:iso(U.showDate(x)),time:x.t,venue:(v&&v.name)||'',hall:this.idx.hallName(x)||'',city:(v&&v.city)||''};})
       .filter(x=>!row.linked||x.date===row.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
     this.setData({ok:true,draft:row,...this.seatStateOf(row.seat),seatColFocus:false,existing:!!this._original,artDirty:!this._original,linked:!!row.linked,
+      layoutMode:this._layout,layoutIndex:Art.ticketLayoutOptions.findIndex(option=>option.id===lay),
       artStyleIndex:Art.filmStyleOptions.findIndex(option=>option.id===style),
       arts:this._art.map((a,i)=>{const l=MyP.label(this.idx.F[row.filmId],a)||'海报 '+(i+1);return /^海报 \d+$/.test(l)?I.tr('海报')+' '+l.slice(3):I.tr(l);}),artIndex:Math.max(0,this._art.indexOf(row.art)),
       shows:this._shows.map(x=>`${x.date.slice(5).replace('-','/')} ${x.time} · ${x.venue}${x.hall?' '+x.hall:''}`),showIdx:this.showIndex(),
@@ -131,10 +135,11 @@ Page({
       shine:R.shineOf(row.look.finish).kind},()=>this.renderFaces());
   },
   showIndex(){const d=this._draft;return this._shows.findIndex(x=>x.date===d.date&&x.time===d.time&&x.venue===d.venue);},
+  renderRow(){return {...this._draft,artStyle:this._artStyle,layout:this._layout,holder:typeof W.holder==='function'?W.holder():''};},
   // ——— 预览：画成图片 ———
   // fast：拖动裁切时用，导出一张较小的图（编码快很多），松手后再画清晰的
   async faceImage(node,side,turn,fast){
-    const row={...this._draft,artStyle:this._artStyle},sig=sigOf(row,side)+(fast?'¦fast':'');
+    const row=this.renderRow(),sig=sigOf(row,side)+(fast?'¦fast':'');
     if(this._cache.has(sig))return this._cache.get(sig);
     let art=null;
     if(side==='front'&&row.art){
@@ -154,7 +159,7 @@ Page({
   // 工艺反光层：每面最多四层——底箔反光、最多两项烫印增效（同一张工艺遮罩）、隐形底纹（正面在海报上、遮罩从海报算出；背面铺满背面）。
   // 遮罩画在隐藏画布上转成 data URI 给 .te-fx 当 mask-image；尺寸小即可（210px 宽）
   async fxLayers(node,side,turn){
-    const row={...this._draft,artStyle:this._artStyle},base=R.fxOf(row.look.finish),extras=R.parseCraft(row.look.craft).foil.filter(fx=>fx!==base);
+    const row=this.renderRow(),base=R.fxOf(row.look.finish),extras=R.parseCraft(row.look.craft).foil.filter(fx=>fx!==base);
     const sig=sigOf(row,side)+'¦fx';
     if(this._cache.has(sig))return this._cache.get(sig);
     const art=side==='front'&&row.art?await this._artImage:null;
@@ -198,11 +203,12 @@ Page({
       if(turn!==this._turn||!this._ready)return;
       if(path)this.setData({[side==='front'?'frontImg':'backImg']:path});
     }
-    const {kind,fx}=R.shineOf(this._draft.look.finish);
+    const styled=this.renderRow();
+    const {kind,fx}=R.shineOf(styled.look.finish);
     const layersF=await this.fxLayers(node,'front',turn),layersB=await this.fxLayers(node,'back',turn);
     if(turn!==this._turn||!this._ready)return;
     const custom=R.lookSig(this._draft.look)!==R.lookSig(R.sanitize({...this._draft,look:null}).look);
-    const patch={busy:false,shine:kind,fx,layersF,layersB,craftChips:R.craftSpec(this._draft,I.tr).chips,custom,edge:R.edgeOf(this._draft),turnReq:{...this.data.turnReq,kind,fx}};
+    const patch={busy:false,shine:kind,fx,layoutMode:this._layout,layersF,layersB,craftChips:R.craftSpec(styled,I.tr).chips,custom,edge:R.edgeOf(styled),turnReq:{...this.data.turnReq,kind,fx}};
     if(this._reveal==='pending'){
       this._reveal='running';this._turnN=(this._turnN||0)+1;patch.turnReq={side:'back',n:this._turnN,kind,fx,snap:1};patch.front=false;
       const key=this._draft.key;
@@ -382,6 +388,18 @@ Page({
       }
     }).catch(()=>fail('',mode==='wx'&&!!this._lastOcrImg));
   },
+  pickLayout(e){
+    const layoutIndex=Number(e.detail.value),option=Art.ticketLayoutOptions[layoutIndex];
+    if(!option||layoutIndex===this.data.layoutIndex)return;
+    if(!Art.saveTicketLayout(readArtPreference,(key,value)=>wx.setStorageSync(key,value),this._draft.key,option.id)){
+      say('票根保存失败，请检查本机存储');return;
+    }
+    Art.markLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),this._draft.key);Tix.nudge();
+    this._layout=option.id||this._albumLayout;
+    this.setData({layoutIndex,layoutMode:this._layout});
+    if(!this.data.front)this.turnTo('front');
+    this.renderFaces('front');
+  },
   pickArtStyle(e){
     const artStyleIndex=Number(e.detail.value),style=Art.filmStyleOptions[artStyleIndex];
     if(!style||artStyleIndex===this.data.artStyleIndex)return;
@@ -413,7 +431,14 @@ Page({
     if(!d.linked){const p=R.parseKey(key);if(!p||p.date!==row.date)key=Tix.freeKey(row.filmId,row.date,this.idx,this._original);if(!key){say('这一天的票根已经太多了');return;}}
     const base=this.base(row.filmId,d.linked?this._view:null,row.date);
     const changes={[key]:base?R.entryFrom({...row,id:key},{...base,id:key}):{t:Date.now(),...(R.serialValid(row.serial)?{n:row.serial}:{})}};
-    if(this._original&&this._original!==key)changes[this._original]={del:1,t:Date.now()};
+    if(this._original&&this._original!==key){
+      changes[this._original]={del:1,t:Date.now()};
+      const oldLay=Art.readTicketLayouts(readArtPreference).get(this._original);
+      if(oldLay){
+        if(Art.saveTicketLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),key,oldLay))Art.markLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),key);
+        if(Art.saveTicketLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),this._original,''))Art.markLayout(readArtPreference,(k,v)=>wx.setStorageSync(k,v),this._original);
+      }
+    }
     if(!Tix.set(changes,this.data_,this.idx))return;
     // 保存后保留在票根详情页，方便继续核对、翻面或直接导出，不再自动退回收藏册
     this._original=key;this._draft.key=key;this._artSaved=artSig(this._draft);
@@ -443,7 +468,7 @@ Page({
         try{await Tix.issueNow();}catch(e){}
         const e=Tix.all()[this._original];if(e&&e.q)this._draft.issue=e.q;
       }
-      const row={...this._draft,look:{...this._draft.look},artStyle:this._artStyle};
+      const row={...this._draft,look:{...this._draft.look},artStyle:this._artStyle,layout:this._layout,holder:typeof W.holder==='function'?W.holder():''};
       const node=await canvas(this,'te-export');if(!node)throw Error('canvas');
       const [art]=await Promise.all([side==='front'||both?image(node,row.art):null,TitleFont.ready()]);
       if(both){node.width=1440;node.height=Math.round(1440*R.SHOW_H/R.SHOW_W);R.drawShowcase(node.getContext('2d'),row,art,stock,{width:1440});}

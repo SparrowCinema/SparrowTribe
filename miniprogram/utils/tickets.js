@@ -8,7 +8,10 @@
 "use strict";
 
 const W=420, H=864, TEAR=698, TEETH=17, DEPTH=8, NOTCH=11;
+const POSTER_TEAR=588, POSTER_RADIUS=28, POSTER_NOTCH_D=17, POSTER_NOTCH_R=10;
 const SOURCE={x:24,y:94,w:372,h:330};
+const POSTER_ART={x:0,y:0,w:W,h:524};
+const isPosterLayout=record=>!!(record&&(record.layout==="poster"||record.frontLayout==="poster"));
 // 与网站整体视觉一致：标题 Noto Serif SC（黑体粗度）、正文 Noto Sans SC、数字 IBM Plex Mono、英文片名 Barlow。
 // 网页画之前会等这些字体载入（js/tickets.js 的 ticketFonts）；小程序与没有网络时退回系统宋体 / 苹方。
 const SANS='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
@@ -269,8 +272,37 @@ function teeth(surface, y, direction, inset) {
   surface.lineTo(direction > 0 ? W : 0,y);
 }
 
-function frame(surface) {
+function ticketPath(surface, layout="classic", inset=0) {
   surface.beginPath();
+  if (layout==="poster") {
+    const x0=inset, y0=inset, x1=W-inset, y1=H-inset;
+    const r=Math.max(4,POSTER_RADIUS-inset);
+    const ny=POSTER_TEAR, nd=POSTER_NOTCH_D, nh=POSTER_NOTCH_R+inset, f=5;
+    const rx=x1-nd+nh, lx=x0+nd-nh;
+    surface.moveTo(x0+r,y0);
+    surface.lineTo(x1-r,y0);
+    surface.arcTo(x1,y0,x1,y0+r,r);
+    surface.lineTo(x1,ny-nh-f);
+    surface.quadraticCurveTo(x1,ny-nh,x1-f,ny-nh);
+    surface.lineTo(rx,ny-nh);
+    surface.arc(rx,ny,nh,-Math.PI/2,Math.PI/2,true);
+    surface.lineTo(x1-f,ny+nh);
+    surface.quadraticCurveTo(x1,ny+nh,x1,ny+nh+f);
+    surface.lineTo(x1,y1-r);
+    surface.arcTo(x1,y1,x1-r,y1,r);
+    surface.lineTo(x0+r,y1);
+    surface.arcTo(x0,y1,x0,y1-r,r);
+    surface.lineTo(x0,ny+nh+f);
+    surface.quadraticCurveTo(x0,ny+nh,x0+f,ny+nh);
+    surface.lineTo(lx,ny+nh);
+    surface.arc(lx,ny,nh,Math.PI/2,-Math.PI/2,true);
+    surface.lineTo(x0+f,ny-nh);
+    surface.quadraticCurveTo(x0,ny-nh,x0,ny-nh-f);
+    surface.lineTo(x0,y0+r);
+    surface.arcTo(x0,y0,x0+r,y0,r);
+    surface.closePath();
+    return;
+  }
   surface.moveTo(0,0);
   teeth(surface,0,1,DEPTH);
   surface.lineTo(W,TEAR-NOTCH);
@@ -280,6 +312,10 @@ function frame(surface) {
   surface.lineTo(0,TEAR+NOTCH);
   surface.arc(0,TEAR,NOTCH,Math.PI/2,-Math.PI/2,true);
   surface.closePath();
+}
+
+function frame(surface, layout="classic") {
+  ticketPath(surface,layout,0);
   surface.clip();
 }
 
@@ -938,7 +974,7 @@ function groupByMonth(rows) {
 }
 const swatch=row=>{const p=palettes[row.look?.palette]||palettes.ink;return {dark:p[1],mid:p[2],bright:p[4],stock:p[5],accent:p[7]};};
 // 360° 展示时票根侧面（纸边）的颜色：纸色略压暗，像卡纸的切边
-const edgeOf=row=>{const s=swatch(row);return HEX.test(s.stock)&&HEX.test(s.dark)?mixHex(s.dark,s.stock,.22):"#d8cdb8";};
+const edgeOf=row=>{const s=swatch(row);if(isPosterLayout(row))return HEX.test(s.dark)?mixHex(s.dark,"#0b0a09",.72):"#1b1815";return HEX.test(s.stock)&&HEX.test(s.dark)?mixHex(s.dark,s.stock,.22):"#d8cdb8";};
 
 function text(surface,StringValue,x,y,opts={}) {
   const {font=SANS,align="left",ink="#26241f",weight=500,max=364}=opts;
@@ -1248,20 +1284,337 @@ function previewSheen(surface,metal,side,light) {
   }
 }
 
+// ——— 全画幅典藏版式（2026-12-21）：全出血海报 + 采样氛围渐变 + 持票人与放映制式点亮 ———
+function rgbToHsl(r,g,b) {
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2;
+  if (max===min) return [0,0,l];
+  const d=max-min,s=l>.5?d/(2-max-min):d/(max+min);
+  const h=max===r?(g-b)/d+(g<b?6:0):max===g?(b-r)/d+2:(r-g)/d+4;
+  return [h*60,s,l];
+}
+function hslToHex(h,s,l) {
+  h=((h%360)+360)%360;s=Math.max(0,Math.min(1,s));l=Math.max(0,Math.min(1,l));
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  let r=0,g=0,b=0;
+  if (h<60){r=c;g=x;}else if (h<120){r=x;g=c;}else if (h<180){g=c;b=x;}else if (h<240){g=x;b=c;}else if (h<300){r=x;b=c;}else{r=c;b=x;}
+  return "#"+[r+m,g+m,b+m].map(v=>Math.round(Math.max(0,Math.min(255,v*255))).toString(16).padStart(2,"0")).join("");
+}
+function hexRgba(hex,a) {
+  if (!HEX.test(hex)) return `rgba(20,17,14,${a})`;
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+const ATM_CACHE=typeof WeakMap==="function"?new WeakMap():null;
+function samplePosterAtmosphere(image,crop,createCanvas,pal) {
+  const [,dark,mid,edge,bright]=pal;
+  const fallback=()=>{
+    const dh=rgbToHsl(parseInt(mid.slice(1,3),16),parseInt(mid.slice(3,5),16),parseInt(mid.slice(5,7),16));
+    return {
+      deep:mixHex(edge,"#0a0908",.62),
+      glowA:hslToHex(dh[0],Math.max(.34,Math.min(.62,dh[1]*1.15)),.36),
+      glowB:hslToHex(dh[0]+28,Math.max(.22,Math.min(.48,dh[1])),.24),
+      rim:mixHex(bright,"#f8e2b2",.55)
+    };
+  };
+  if (!image || !createCanvas) return fallback();
+  const ck=Math.round(crop||50);
+  if (ATM_CACHE) {
+    const byCrop=ATM_CACHE.get(image);
+    if (byCrop && byCrop.has(ck)) return byCrop.get(ck);
+  }
+  try {
+    const sw=20,sh=24,cv=createCanvas(sw,sh),c=cv.getContext("2d");
+    cropCover(c,image,crop,{x:0,y:0,w:sw,h:sh});
+    const d=c.getImageData(0,0,sw,sh).data;
+    let lr=0,lg=0,lb=0,ln=0,rr=0,rg=0,rb=0,rn=0;
+    let bestScore=-1,bestRgb=[180,126,56];
+    for (let y=2;y<sh;y++) for (let x=0;x<sw;x++) {
+      const i=(y*sw+x)*4,a=d[i+3];if (a<20) continue;
+      const r=d[i],g=d[i+1],b=d[i+2];
+      const [,s,l]=rgbToHsl(r,g,b);
+      const score=s*(1-Math.abs(l-.48)*1.5)*(y>=10?1.35:1);
+      if (score>bestScore){bestScore=score;bestRgb=[r,g,b];}
+      if (y>=13) {
+        if (x<sw/2){lr+=r;lg+=g;lb+=b;ln++;}
+        else {rr+=r;rg+=g;rb+=b;rn++;}
+      }
+    }
+    if (!ln && !rn) return fallback();
+    const avgL=ln?[lr/ln,lg/ln,lb/ln]:bestRgb,avgR=rn?[rr/rn,rg/rn,rb/rn]:avgL;
+    const hBest=rgbToHsl(...bestRgb),hL=rgbToHsl(...avgL),hR=rgbToHsl(...avgR);
+    const hasChroma=bestScore>.16;
+    const hMain=hasChroma?hBest[0]:rgbToHsl(parseInt(mid.slice(1,3),16),parseInt(mid.slice(3,5),16),parseInt(mid.slice(5,7),16))[0];
+    const hSec=hR[1]>.14?hR[0]:(hMain+34)%360;
+    const hBase=hL[1]>.12?hL[0]:hMain;
+    const res={
+      deep:hslToHex(hBase,Math.max(.14,Math.min(.42,hL[1]*.85+.12)),.09),
+      glowA:hslToHex(hMain,Math.max(.34,Math.min(.68,hasChroma?hBest[1]*1.05:.38)),.37),
+      glowB:hslToHex(hSec,Math.max(.20,Math.min(.52,hR[1]*.9+.14)),.24),
+      rim:hslToHex(hMain,Math.max(.26,Math.min(.52,hBest[1]*.7+.18)),.78)
+    };
+    if (ATM_CACHE) {let byCrop=ATM_CACHE.get(image);if (!byCrop){byCrop=new Map();ATM_CACHE.set(image,byCrop);}byCrop.set(ck,res);}
+    return res;
+  } catch (error) {return fallback();}
+}
+// 放映制式点亮判定：同时检视本场放映版本与影厅名（如 4K修复 + 杜比影院厅可同时点亮 4K 与 Dolby）
+function posterFormatMatches(record) {
+  const fmt=String((record&&record.format)||""),hall=String((record&&record.hall)||""),all=(fmt+" "+hall).trim();
+  const is2k=/\b2K\b/i.test(all);
+  const std=/\b2[DK]\b|DCP|普通|数字/i.test(all) && !/\b4K\b/i.test(fmt);
+  const uhd=/\b4K\b|修复|重制|RESTOR|UHD/i.test(all);
+  const restored=/修复|重制|RESTOR/i.test(all);
+  const imax=/IMAX/i.test(all);
+  const imaxSub=/IMAX.*70\s*MM|70\s*MM.*IMAX/i.test(all)?"70MM":/IMAX\s*GT/i.test(all)?"GT":/激光/i.test(all)?"LASER":"";
+  const dolby=/DOLBY|杜比|ATMOS|全景声/i.test(all);
+  const plf=/CINITY|巨幕|CGS|4DX|SCREENX|REALD|ONYX|LED|LUXE|PRIME|LARGE\s*FORMAT|PLF|HDR/i.test(all);
+  const plfLabel=/CINITY/i.test(all)?"CINITY":"LARGE FORMAT";
+  const film=/70\s*MM|35\s*MM|16\s*MM|胶片|FILM\s*PRINT|NITRATE/i.test(all);
+  const filmLabel=/70\s*MM/i.test(all)?"70MM":/16\s*MM/i.test(all)?"16MM":"35MM";
+  return [
+    {id:"std",on:std,label:is2k?"2K":"2D",sub:""},
+    {id:"uhd",on:uhd,label:"4K",sub:restored?"RESTORED":""},
+    {id:"imax",on:imax,label:"IMAX",sub:imaxSub},
+    {id:"dolby",on:dolby,label:"Dolby",sub:"CINEMA"},
+    {id:"plf",on:plf,label:plfLabel,sub:""},
+    {id:"film",on:film,label:filmLabel,sub:""}
+  ];
+}
+function drawPosterFormats(surface,record,finish,atm) {
+  const isMask=surface.__foilMask===true;
+  const slots=posterFormatMatches(record);
+  const cols=[88,210,332],rows=[702,764];
+  const dimText="rgba(255,244,224,.74)",dimSub="rgba(255,244,224,.56)",dimRing="rgba(255,232,188,.36)";
+  slots.forEach((slot,idx)=>{
+    const cx=cols[idx%3],cy=rows[Math.floor(idx/3)];
+    const dy=cy-19;
+    surface.save();
+    // 顶部圆形点亮指示器
+    if (slot.on) {
+      if (!isMask) {
+        const halo=surface.createRadialGradient(cx,dy,1,cx,dy,17);
+        halo.addColorStop(0,"rgba(255,222,140,.52)");halo.addColorStop(.55,"rgba(244,194,92,.18)");halo.addColorStop(1,"rgba(244,194,92,0)");
+        surface.fillStyle=halo;surface.beginPath();surface.arc(cx,dy,17,0,Math.PI*2);surface.fill();
+      }
+      const litFoil=foilGradient(surface,cx-10,dy-10,cx+10,dy+10,finish==="blind"||finish==="matte"?"gold":finish);
+      surface.strokeStyle=litFoil;surface.lineWidth=1.15;
+      surface.beginPath();surface.arc(cx,dy,7.5,0,Math.PI*2);surface.stroke();
+      surface.fillStyle=isMask?litFoil:"#fff5d6";
+      surface.beginPath();surface.arc(cx,dy,4.2,0,Math.PI*2);surface.fill();
+    } else if (!isMask) {
+      surface.strokeStyle=dimRing;surface.lineWidth=.95;
+      surface.beginPath();surface.arc(cx,dy,7.2,0,Math.PI*2);surface.stroke();
+    }
+    const fg=slot.on?foilGradient(surface,cx-42,cy-6,cx+42,cy+18,finish==="blind"||finish==="matte"?"gold":finish):dimText;
+    const fgSolid=slot.on?"#fff8e6":dimText;
+    if (!slot.on && isMask){surface.restore();return;}
+    surface.fillStyle=isMask?fg:fgSolid;
+    surface.strokeStyle=isMask?fg:fgSolid;
+    surface.textAlign="center";surface.textBaseline="alphabetic";
+    if (slot.id==="std" || slot.id==="uhd") {
+      surface.font=`800 17px ${LATIN}`;
+      surface.fillText(slot.label,cx,cy+7);
+      if (slot.sub) {
+        surface.font=`700 7.5px ${LATIN}`;
+        surface.fillStyle=isMask?fg:(slot.on?"#f6dc9c":dimSub);
+        surface.fillText(slot.sub,cx,cy+17);
+      }
+    } else if (slot.id==="imax") {
+      surface.font=`700 15.5px ${LATIN}`;
+      const sp="letterSpacing" in surface;if (sp) surface.letterSpacing="2.4px";
+      surface.fillText("IMAX",cx+1,cy+7);
+      if (sp) surface.letterSpacing="0px";
+      if (slot.sub) {
+        surface.font=`700 8px ${LATIN}`;
+        surface.fillStyle=isMask?fg:(slot.on?"#f6dc9c":dimSub);
+        surface.fillText(slot.sub,cx,cy+17);
+      }
+    } else if (slot.id==="dolby") {
+      // 经典双 D 几何图标 + Dolby CINEMA
+      const ix=cx-24,iy=cy-4.5;
+      surface.beginPath();surface.moveTo(ix,iy);surface.lineTo(ix+2.2,iy);surface.arc(ix+2.2,iy+4.5,4.5,-Math.PI/2,Math.PI/2,false);surface.lineTo(ix,iy+9);surface.closePath();surface.fill();
+      surface.beginPath();surface.moveTo(ix+12,iy);surface.lineTo(ix+9.8,iy);surface.arc(ix+9.8,iy+4.5,4.5,-Math.PI/2,Math.PI/2,true);surface.lineTo(ix+12,iy+9);surface.closePath();surface.fill();
+      surface.textAlign="left";surface.font=`700 11.5px ${LATIN}`;surface.fillText("Dolby",ix+15.5,cy+4.5);
+      surface.textAlign="center";surface.font=`600 7.5px ${LATIN}`;
+      surface.fillStyle=isMask?fg:(slot.on?"#f6dc9c":dimSub);
+      surface.fillText("CINEMA",cx+2,cy+15.5);
+    } else if (slot.id==="plf") {
+      const bw=slot.label==="CINITY"?52:68,bh=17,bx=cx-bw/2,by=cy-6;
+      surface.lineWidth=1;
+      surface.beginPath();if (surface.roundRect) surface.roundRect(bx,by,bw,bh,3); else surface.rect(bx,by,bw,bh);
+      if (slot.on && !isMask){surface.fillStyle=hexRgba(atm.rim,.18);surface.fill();}
+      surface.stroke();
+      surface.fillStyle=isMask?fg:fgSolid;
+      surface.font=`800 ${slot.label==="CINITY"?10.5:8.2}px ${LATIN}`;
+      surface.fillText(slot.label,cx,cy+5.5);
+    } else if (slot.id==="film") {
+      surface.font=`800 14.5px ${MONO}`;
+      surface.fillText(slot.label,cx,cy+6.5);
+      surface.lineWidth=1.1;
+      surface.beginPath();surface.moveTo(cx-24,cy+11);surface.lineTo(cx+24,cy+11);surface.stroke();
+    }
+    surface.restore();
+  });
+}
+function drawPosterTitle(surface,title,subtitle,x,y,finish,atm) {
+  const isMask=surface.__foilMask===true;
+  const value=String(title||"").replace(/\s+/gu," ").trim();
+  if (!value) return;
+  const max=356;
+  let size=42;
+  surface.save();
+  surface.textAlign="center";surface.textBaseline="alphabetic";
+  surface.font=`${TITLE_WEIGHT} ${size}px ${TITLE}`;
+  const measured=surface.measureText(value).width;
+  if (measured>max) size=Math.max(22,size*max/measured);
+  surface.font=`${TITLE_WEIGHT} ${size}px ${TITLE}`;
+  const half=Math.min(max,surface.measureText(value).width)/2+8;
+  const foil=foilGradient(surface,x-half,y-size,x+half,y+8,finish==="blind"||finish==="matte"?"gold":finish);
+  if (!isMask) {
+    surface.save();
+    surface.shadowColor="rgba(0,0,0,.78)";surface.shadowBlur=18;surface.shadowOffsetY=4;
+    surface.fillStyle=hexRgba(atm.deep,.85);
+    surface.fillText(value,x,y,max);
+    surface.restore();
+    // 亮金属质感文字：上暖白、下底箔色调，暗底上通透锐利
+    const lum=surface.createLinearGradient(x-half,y-size,x+half,y+4);
+    lum.addColorStop(0,"#fffbf0");lum.addColorStop(.45,mixHex("#fff6df",atm.rim,.45));lum.addColorStop(1,"#fff3d4");
+    surface.fillStyle=lum;surface.fillText(value,x,y,max);
+    surface.save();surface.globalAlpha=.42;surface.fillStyle=foil;surface.fillText(value,x,y,max);surface.restore();
+  } else {
+    surface.fillStyle=foil;surface.fillText(value,x,y,max);
+  }
+  if (subtitle && subtitle.toLowerCase()!==value.toLowerCase()) {
+    if (!isMask) {
+      text(surface,subtitle.toUpperCase(),x,y+30,{size:11.2,weight:600,font:LATIN,spacing:2.8,align:"center",ink:"rgba(255,244,224,.78)",max:344});
+    }
+  }
+  surface.restore();
+}
+function drawPosterFront(surface,record,image,rect,createCanvas) {
+  const isMask=surface.__foilMask===true;
+  const {palette,finish,texture}=record.look;
+  const craft=parseCraft(record.look.craft);
+  const pal=palettes[palette],[,dark,,,bright]=pal;
+  const atm=isMask?{deep:dark,glowA:dark,glowB:dark,rim:bright}:samplePosterAtmosphere(image,record.crop,createCanvas,pal);
+  // 1. 深色基底 + 全出血海报
+  if (!isMask) {
+    surface.fillStyle=atm.deep;surface.fillRect(0,0,W,H);
+    if (image) {
+      cropCover(surface,image,record.crop,POSTER_ART);
+    } else {
+      const fb=surface.createRadialGradient(W/2,210,20,W/2,260,340);
+      fb.addColorStop(0,atm.glowA);fb.addColorStop(1,atm.deep);
+      surface.fillStyle=fb;surface.fillRect(0,0,W,POSTER_ART.h);
+      surface.strokeStyle=hexRgba(atm.rim,.18);surface.lineWidth=.9;
+      for (let i=0;i<5;i++) surface.strokeRect(32+i*12,48+i*12,W-64-i*24,350-i*24);
+    }
+    // 顶部轻暗角（保文字/徽章清晰，不压暗人像中心）
+    const topVig=surface.createLinearGradient(0,0,0,92);
+    topVig.addColorStop(0,"rgba(8,7,6,.52)");topVig.addColorStop(1,"rgba(8,7,6,0)");
+    surface.fillStyle=topVig;surface.fillRect(0,0,W,92);
+    // 海报下缘无缝渐隐融进副券氛围色
+    const melt=surface.createLinearGradient(0,250,0,H);
+    melt.addColorStop(0,hexRgba(atm.deep,0));
+    melt.addColorStop(.26,hexRgba(atm.deep,.42));
+    melt.addColorStop(.43,hexRgba(atm.deep,.92));
+    melt.addColorStop(.54,atm.deep);
+    melt.addColorStop(.78,mixHex(atm.glowA,atm.deep,.46));
+    melt.addColorStop(1,mixHex(atm.glowA,atm.deep,.62));
+    surface.fillStyle=melt;surface.fillRect(0,250,W,H-250);
+    // 沙丘感双色调氛围光晕：左下主光晕 + 右上副色调，通透有层次
+    const g1=surface.createRadialGradient(W*.28,H*.86,12,W*.32,H*.84,310);
+    g1.addColorStop(0,hexRgba(atm.glowA,.72));g1.addColorStop(.6,hexRgba(atm.glowA,.24));g1.addColorStop(1,hexRgba(atm.glowA,0));
+    surface.fillStyle=g1;surface.fillRect(0,POSTER_TEAR-90,W,H-POSTER_TEAR+90);
+    const g2=surface.createRadialGradient(W*.92,POSTER_TEAR+24,10,W*.86,POSTER_TEAR+36,240);
+    g2.addColorStop(0,hexRgba(atm.glowB,.62));g2.addColorStop(1,hexRgba(atm.glowB,0));
+    surface.fillStyle=g2;surface.fillRect(0,POSTER_TEAR-120,W,360);
+    // 副券区极克制的纸面微肌理，保留手感不显脏
+    surface.save();
+    surface.beginPath();surface.rect(0,POSTER_TEAR-12,W,H-POSTER_TEAR+12);surface.clip();
+    surface.globalAlpha=.18;paintPaper(surface,texture,createCanvas);
+    surface.restore();
+  }
+  // 2. 顶部极简徽标与典藏章
+  const tagline=headTag(record);
+  if (tagline) {
+    text(surface,tagline,W-22,34,{size:10.5,weight:700,align:"right",ink:foilGradient(surface,W-120,24,W-22,38,record.slam?"gold":finish)});
+  } else if (!isMask) {
+    text(surface,"SPARROW PASSPORT",W-22,33,{size:8.5,weight:600,font:MONO,spacing:1.6,align:"right",ink:"rgba(255,244,224,.55)"});
+  }
+  if (record.hidden) drawHiddenTag(surface,18,16,dark);
+  drawAutographs(surface,record,24,282,W-48,142);
+  if (record.limited) drawLimitedSeal(surface,record,W-48,402,dark);
+  // 3. 片名（烫印流光）与英文副标题
+  drawPosterTitle(surface,record.title,record.subtitle,W/2,474,finish,atm);
+  // 4. 缺口上方微缩场次栏（呼应纪念票底部出品信息行）
+  const dateStr=[record.date.replace(/-/g,"."),record.time].filter(Boolean).join(" · ") || "日期待定";
+  const placeStr=[record.city,record.venue].filter(Boolean).join(" · ") || "影院未填";
+  text(surface,dateStr,24,554,{size:10.5,weight:600,font:MONO,max:165,ink:craft.vde?foilGradient(surface,24,542,186,558,finish):"rgba(255,244,224,.72)"});
+  if (!isMask) {
+    text(surface,placeStr,W-24,554,{size:10.5,weight:500,font:SANS,align:"right",max:200,ink:"rgba(255,244,224,.72)"});
+  }
+  // 缺口之间的极细虚线撕痕
+  if (!isMask) {
+    surface.save();
+    surface.strokeStyle=hexRgba(atm.rim,.22);surface.lineWidth=.8;surface.setLineDash([4,5]);
+    surface.beginPath();surface.moveTo(POSTER_NOTCH_D+10,POSTER_TEAR);surface.lineTo(W-POSTER_NOTCH_D-10,POSTER_TEAR);surface.stroke();
+    surface.restore();
+  }
+  // 5. 缺口下方副券：TICKET HOLDER + 2×3 放映制式点亮阵 + 厅座/专题尾注
+  if (!isMask) {
+    text(surface,"TICKET HOLDER",W/2,624,{size:8.5,weight:600,font:LATIN,spacing:2.4,align:"center",ink:"rgba(255,244,224,.50)",max:300});
+  }
+  const holderText=String(record.holder||"").trim() || "SPARROW PASS";
+  const holderLatin=/^[\x20-\x7e]+$/.test(holderText);
+  if (!isMask) {
+    text(surface,holderLatin?holderText.toUpperCase():holderText,W/2,651,{size:holderLatin?15.5:16,weight:600,font:holderLatin?LATIN:SERIF,spacing:holderLatin?3.6:2.2,align:"center",ink:"#fff6e4",max:330});
+  }
+  drawPosterFormats(surface,record,finish,atm);
+  if (!isMask) {
+    const footMeta=[record.hall,record.seat,record.programme].filter(Boolean).join(" · ");
+    if (footMeta) text(surface,footMeta,W/2,818,{size:10,weight:500,font:SANS,align:"center",ink:"rgba(255,244,224,.72)",max:348});
+    text(surface,"SPARROW CINEMA",W/2,842,{size:8,weight:600,font:MONO,spacing:2,align:"center",ink:"rgba(255,244,224,.45)",max:300});
+  }
+  if (record.slam && !isMask) drawDrySeal(surface,W-36,H-36,atm.rim,"#000000");
+  // 6. 沿圆角与缺口贴合的细腻流光内描边（自动进入 foilMask，转动时泛起边缘光）
+  surface.save();
+  ticketPath(surface,"poster",1.1);
+  surface.strokeStyle=foilGradient(surface,0,0,W,H,finish==="blind"||finish==="matte"?"gold":finish);
+  surface.lineWidth=1.15;surface.globalAlpha=isMask?.85:.42;
+  surface.stroke();
+  surface.restore();
+  if (!isMask) {
+    surface.save();
+    surface.strokeStyle=hexRgba(atm.rim,.16);surface.lineWidth=.7;
+    surface.beginPath();
+    if (surface.roundRect) surface.roundRect(14,POSTER_TEAR+14,W-28,H-POSTER_TEAR-28,16);
+    else surface.rect(14,POSTER_TEAR+14,W-28,H-POSTER_TEAR-28);
+    surface.stroke();
+    surface.restore();
+  }
+}
+
 function draw(surface,record,side,image,rect,createCanvas,light) {
   const {palette,finish,texture,motif}=record.look;
   const craft=parseCraft(record.look.craft);
   const [,dark,mid,edge,bright,stock,stub,accent]=palettes[palette];
   const metal=finishes[finish];
+  const posterMode=isPosterLayout(record),layout=posterMode?"poster":"classic";
   surface.save();surface.translate(rect.x,rect.y);surface.scale(rect.w/W,rect.h/H);
-  frame(surface);
+  frame(surface,layout);
   if (side==="back") {
     const background=surface.createLinearGradient(0,60,W,790);
     background.addColorStop(0,dark);background.addColorStop(.45,mid);background.addColorStop(1,edge);
     surface.fillStyle=background;surface.fillRect(0,0,W,H);
     paper(surface,texture,"back",createCanvas);
     surface.strokeStyle=foilGradient(surface,20,620,390,226,finish);surface.lineWidth=.85;
-    surface.strokeRect(15,22,W-30,H-44);surface.strokeRect(20,28,W-40,H-56);
+    if (posterMode && surface.roundRect) {
+      surface.beginPath();surface.roundRect(15,18,W-30,H-36,20);surface.stroke();
+      surface.beginPath();surface.roundRect(21,24,W-42,H-48,15);surface.stroke();
+    } else {
+      surface.strokeRect(15,22,W-30,H-44);surface.strokeRect(20,28,W-40,H-56);
+    }
     text(surface,"麻雀观影护照",35,57,{size:13,weight:700,ink:bright});
     const tagline=headTag(record);
     text(surface,tagline||"收藏票根",W-35,57,{size:12,align:"right",ink:tagline?foilGradient(surface,W-130,47,W-35,60,record.slam?"gold":finish):bright,weight:tagline?700:400});
@@ -1300,6 +1653,8 @@ function draw(surface,record,side,image,rect,createCanvas,light) {
     text(surface,[record.date.replace(/-/g,"."),record.city].filter(Boolean).join(" · "),W/2,795,{...centre,size:12,font:MONO,ink:craft.vde?foilGradient(surface,110,783,310,798,finish):bright});
     if (craft.braille) drawBraille(surface,"SPARROW",W/2,808);
     text(surface,"SPARROW CINEMA",W/2,craft.braille?825:820,{...centre,size:10,font:MONO});
+  } else if (posterMode) {
+    drawPosterFront(surface,record,image,rect,createCanvas);
   } else {
     surface.fillStyle=stock;surface.fillRect(0,0,W,H);
     surface.fillStyle=stub;surface.fillRect(0,TEAR,W,H-TEAR);
@@ -1762,11 +2117,14 @@ function artMaskCanvas(record,image,kind,createCanvas,mw) {
 function artMask(record,image,createCanvas,w) {
   const kind=parseCraft(record.look?.craft).art;
   if (!kind || !image) return null;
-  const mw=Math.round(w*SOURCE.w/W),mask=artMaskCanvas(record,image,kind,createCanvas,Math.max(40,mw));
+  const posterMode=isPosterLayout(record),box=posterMode?POSTER_ART:SOURCE;
+  const mw=Math.round(w*box.w/W),mask=artMaskCanvas(record,image,kind,createCanvas,Math.max(40,mw));
   if (!mask) return null;
   let full;
   try {full=createCanvas(w,Math.round(w*H/W));} catch (error) {return null;}
-  const k=w/W;full.getContext("2d").drawImage(mask,SOURCE.x*k,SOURCE.y*k,SOURCE.w*k,SOURCE.h*k);
+  const k=w/W,m=full.getContext("2d");
+  if (posterMode) {m.save();m.scale(k,k);frame(m,"poster");m.drawImage(mask,box.x,box.y,box.w,box.h);m.restore();}
+  else m.drawImage(mask,box.x*k,box.y*k,box.w*k,box.h*k);
   full.fx=ART_FX[mask.kind];
   return full;
 }
@@ -1776,19 +2134,21 @@ function stubMask(record,createCanvas,w) {
   const h=Math.round(w*H/W),k=w/W;let full;
   try {full=createCanvas(w,h);} catch (error) {return null;}
   const m=full.getContext("2d"),{id:kind}=stubCraft(record),{id:bmark}=blindMarkOf(record);
+  const posterMode=isPosterLayout(record),tearY=posterMode?POSTER_TEAR:TEAR;
   const rand=seeded(hashAppearance("stubmask|"+((record && (record.id||record.key))||"")));
   m.save();m.scale(k,k);
-  frame(m);
-  // 1 信息区无色盲压暗记的侧光微亮
-  m.save();m.strokeStyle="#fff";m.globalAlpha=.72;paintBlindMarkShape(m,bmark);m.restore();
+  frame(m,posterMode?"poster":"classic");
+  // 1 信息区无色盲压暗记的侧光微亮（仅经典纸质版式）
+  if (!posterMode) {m.save();m.strokeStyle="#fff";m.globalAlpha=.72;paintBlindMarkShape(m,bmark);m.restore();}
   // 2 副券区隐形防伪光油（只在撕线以下，不干扰影厅/座位/版本正文）
   m.save();
-  m.beginPath();m.rect(14,TEAR+4,W-28,H-TEAR-14);m.clip();
+  m.beginPath();m.rect(14,tearY+4,W-28,H-tearY-14);m.clip();
   m.strokeStyle="#fff";m.fillStyle="#fff";m.lineCap="round";
   if (kind==="guilloche") {
     m.lineWidth=.95;
-    for (let row=0;row<6;row++) {
-      const y0=TEAR+16+row*25,amp=4.2+(row%2)*1.6,ph=row*.9+rand()*2;
+    for (let row=0;row<9;row++) {
+      const y0=tearY+16+row*25,amp=4.2+(row%2)*1.6,ph=row*.9+rand()*2;
+      if (y0>H-8) break;
       m.globalAlpha=.68;m.beginPath();
       for (let x=14;x<=W-14;x+=4) {
         const y=y0+Math.sin(x/22+ph)*amp+Math.cos(x/11-ph)*amp*.35;
@@ -1797,17 +2157,17 @@ function stubMask(record,createCanvas,w) {
       m.stroke();
     }
   } else if (kind==="micro") {
-    m.save();m.translate(W/2,TEAR+(H-TEAR)/2);m.rotate(-Math.PI*.06);
+    m.save();m.translate(W/2,tearY+(H-tearY)/2);m.rotate(-Math.PI*.06);
     m.font=`600 9.5px ${MONO}`;m.textAlign="center";m.textBaseline="middle";m.globalAlpha=.74;
     const word="SPARROW · CINEMA · ARCHIVE",gap=195;
-    for (let y=-90,row=0;y<=90;y+=24,row++) for (let x=-260+(row%2)*96;x<=260;x+=gap) m.fillText(word,x,y);
+    for (let y=-130,row=0;y<=130;y+=24,row++) for (let x=-260+(row%2)*96;x<=260;x+=gap) m.fillText(word,x,y);
     m.restore();
   } else if (kind==="wave") {
     m.lineWidth=1.05;m.globalAlpha=.66;
-    for (const cx of [0,W]) for (let r=24;r<220;r+=11) {m.beginPath();m.arc(cx,TEAR,r,0,Math.PI);m.stroke();}
+    for (const cx of [0,W]) for (let r=24;r<280;r+=11) {m.beginPath();m.arc(cx,tearY,r,0,Math.PI);m.stroke();}
   } else {
     m.lineWidth=.85;m.globalAlpha=.62;
-    for (let x=-180;x<W+180;x+=9) {m.beginPath();m.moveTo(x,TEAR+2);m.lineTo(x+170,H);m.stroke();}
+    for (let x=-220;x<W+220;x+=9) {m.beginPath();m.moveTo(x,tearY+2);m.lineTo(x+260,H);m.stroke();}
   }
   m.restore();
   m.restore();
@@ -1828,6 +2188,7 @@ function backMask(record,createCanvas,w) {
   try {full=createCanvas(w,h);} catch (error) {return null;}
   const m=full.getContext("2d"),rand=seeded(hashAppearance("back|"+(record.id||record.key||"")+kind));
   m.save();m.scale(k,k);
+  if (isPosterLayout(record)) {frame(m,"poster");}
   m.beginPath();m.rect(20,18,W-40,H-36);m.clip();
   m.fillStyle="#fff";m.strokeStyle="#fff";
   const cx=W/2,cy=283;
@@ -2197,19 +2558,30 @@ function drawShowcase(surface,record,art,createCanvas,opts={}) {
   const out=opts.width||SHOW_W,k=out/SHOW_W;
   surface.save();surface.scale(k,k);
   showcaseBackdrop(surface,record,art,createCanvas);
+  const posterMode=isPosterLayout(record),layout=posterMode?"poster":"classic";
   const th=1500,tw=th*W/H,gap=70,top=300,rects=[{x:SHOW_W/2-tw-gap/2,y:top,w:tw,h:th,side:"front"},{x:SHOW_W/2+gap/2,y:top,w:tw,h:th,side:"back"}];
   for (const r of rects) {
     // 阴影：先画一块同形状的纸，阴影落在底图上
     surface.save();surface.translate(r.x,r.y);surface.scale(r.w/W,r.h/H);
     surface.shadowColor="rgba(0,0,0,.5)";surface.shadowBlur=60/(r.w/W);surface.shadowOffsetY=30/(r.h/H);
-    frame(surface);surface.fillStyle="#000";surface.fillRect(0,0,W,H);surface.restore();
+    frame(surface,layout);surface.fillStyle="#000";surface.fillRect(0,0,W,H);surface.restore();
     const hasArt=r.side==="front" && !!art;
     draw(surface,record,r.side,r.side==="front"?art:null,{x:r.x,y:r.y,w:r.w,h:r.h},createCanvas);
     bakeSheen(surface,record,r.side,{x:r.x,y:r.y,w:r.w,h:r.h},createCanvas,hasArt,-.62,r.side==="front"?art:null);
   }
-  // 撕线缺口处重画底图（缺口在票根坐标 (0,TEAR) 与 (W,TEAR)，半径 NOTCH）
+  // 撕线缺口处重画底图（经典版式在 TEAR，全画幅版式在 POSTER_TEAR）
   surface.save();surface.beginPath();
-  for (const r of rects) for (const nx of [0,W]) {const sc=r.w/W;surface.moveTo(r.x+nx*sc+NOTCH*sc,r.y+TEAR*sc);surface.arc(r.x+nx*sc,r.y+TEAR*sc,NOTCH*sc,0,Math.PI*2);}
+  for (const r of rects) {
+    const sc=r.w/W;
+    if (posterMode) {
+      const ny=r.y+POSTER_TEAR*sc,nh=POSTER_NOTCH_R*sc,nd=POSTER_NOTCH_D*sc;
+      const lx=r.x+nd-nh,rx=r.x+r.w-nd+nh;
+      surface.moveTo(r.x-2,ny-nh);surface.lineTo(lx,ny-nh);surface.arc(lx,ny,nh,-Math.PI/2,Math.PI/2,false);surface.lineTo(r.x-2,ny+nh);surface.closePath();
+      surface.moveTo(r.x+r.w+2,ny-nh);surface.lineTo(rx,ny-nh);surface.arc(rx,ny,nh,-Math.PI/2,Math.PI/2,true);surface.lineTo(r.x+r.w+2,ny+nh);surface.closePath();
+    } else {
+      for (const nx of [0,W]) {surface.moveTo(r.x+nx*sc+NOTCH*sc,r.y+TEAR*sc);surface.arc(r.x+nx*sc,r.y+TEAR*sc,NOTCH*sc,0,Math.PI*2);}
+    }
+  }
   surface.clip();showcaseBackdrop(surface,record,art,createCanvas);surface.restore();
   // 文字
   const L=150,R=SHOW_W-150,y0=1960,white=a=>`rgba(255,255,255,${a})`;
@@ -2298,7 +2670,13 @@ function drawWall(surface,records,side,images,caption,createCanvas,title,maxWidt
     const rect=rects[i];
     surface.save();
     surface.shadowColor="#0b0e0b99";surface.shadowBlur=22;surface.shadowOffsetY=11;
-    surface.fillStyle="#222721";surface.fillRect(rect.x+1,rect.y+4,rect.w-2,rect.h-8);
+    surface.fillStyle="#222721";
+    if (isPosterLayout(record)) {
+      surface.translate(rect.x,rect.y);surface.scale(rect.w/W,rect.h/H);
+      ticketPath(surface,"poster",1);surface.fill();
+    } else {
+      surface.fillRect(rect.x+1,rect.y+4,rect.w-2,rect.h-8);
+    }
     surface.restore();
     draw(surface,record,side,images[i],rect,createCanvas);
   });
@@ -2380,6 +2758,6 @@ function applySeatPreset(current,preset,tr=x=>x) {
 }
 
 const shineOf=key=>{const f=finishes[key]||finishes.matte;return {kind:f.kind,fx:fxOf(key),highlight:f.stops[f.stops.length-2]};};
-return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,WALL_HONORS,wallHonors,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
+return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,POSTER_TEAR,isPosterLayout,posterFormatMatches,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,WALL_HONORS,wallHonors,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
   ticketKey,parseKey,cleanStore,mergeStore,packLook,unpackLook,normArt,viewings,build,reconcile,draft,entryFrom,migrateV1,filterTickets,facetCounts,groupByMonth,swatch};
 });

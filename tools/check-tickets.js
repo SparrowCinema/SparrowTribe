@@ -393,6 +393,61 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
   T.drawShowcase(fake(2160,2700).getContext(),pending,null,fake);assert(calls.some(c=>c[0]==='fillText'&&c[1][0]==='发行序号待发放'),'pending text');
   assert.equal(T.SHOW_W*1800,T.SHOW_H*1440,'4:5');
 }
+// 票面版式（2026-12-21）：经典纸质（默认）/ 全画幅典藏（全出血海报 + 持票人 + 2×3 制式点亮），支持全局与单张切换并随档案同步
+{
+  assert.deepStrictEqual(Sketch.layouts.map(x=>x.id),['classic','poster']);
+  assert.equal(Sketch.normalizeLayout('unknown'),'classic');
+  assert.equal(Sketch.normalizeLayout('poster'),'poster');
+  const mem=()=>{const m=new Map();return {read:k=>m.has(k)?m.get(k):null,write:(k,v)=>m.set(k,v),m};};
+  const A=mem(),B=mem();
+  // 未设置过版式时，artSnapshot 不写入 ld / lk，保持旧档案兼容
+  assert.equal('ld' in Sketch.artSnapshot(A.read),false);
+  assert.equal('lk' in Sketch.artSnapshot(A.read),false);
+  A.write(Sketch.layoutStorageKey,'poster');Sketch.markLayout(A.read,A.write,null,200);
+  Sketch.saveTicketLayout(A.read,A.write,'a|2026-11-08','classic');Sketch.markLayout(A.read,A.write,'a|2026-11-08',210);
+  Sketch.saveTicketLayout(B.read,B.write,'b|2026-10-20','poster');Sketch.markLayout(B.read,B.write,'b|2026-10-20',220);
+  const merged=S.mergeArt(Sketch.artSnapshot(A.read),Sketch.artSnapshot(B.read));
+  assert.equal(merged.ld.s,'poster','newer album layout wins');
+  assert.equal(merged.lk['a|2026-11-08'].s,'classic');
+  assert.equal(merged.lk['b|2026-10-20'].s,'poster');
+  assert.equal(Sketch.applyArt(B.read,B.write,merged),true);
+  assert.equal(B.read(Sketch.layoutStorageKey),'poster');
+  assert.equal(Sketch.readTicketLayouts(B.read).get('a|2026-11-08'),'classic');
+  assert.equal(Sketch.applyArt(B.read,B.write,merged),false,'second layout apply is idempotent');
+  // 清除单张覆盖 → 删除标记同步到另一台设备
+  Sketch.saveTicketLayout(A.read,A.write,'a|2026-11-08','');Sketch.markLayout(A.read,A.write,'a|2026-11-08',250);
+  const mergedDel=S.mergeArt(Sketch.artSnapshot(B.read),Sketch.artSnapshot(A.read));
+  assert.deepStrictEqual(mergedDel.lk['a|2026-11-08'],{del:1,t:250});
+  assert.equal(Sketch.applyArt(B.read,B.write,mergedDel),true);
+  assert.equal(Sketch.readTicketLayouts(B.read).has('a|2026-11-08'),false);
+  // 备份恢复与清空保留 ld / lk
+  const Backup=require('../shared/profile-backup.js');
+  const pLay={v:1,watched:{},holder:{n:'',t:0},photo:{d:'',t:0},picks:{k:[],t:0},art:Sketch.artSnapshot(B.read)};
+  const rest=Backup.restore({},Backup.encode(pLay,300),400);
+  assert.equal(rest.art.ld.s,'poster');assert.equal(rest.art.ld.t,400);assert.equal(rest.art.lk['b|2026-10-20'].s,'poster');
+  const wiped=Backup.empty(pLay,500);assert.equal(wiped.art.ld.s,'');assert.deepStrictEqual(wiped.art.lk['b|2026-10-20'],{del:1,t:500});
+  // 放映制式点亮判定
+  const m1=T.posterFormatMatches({format:'IMAX 4K修复',hall:'5号Dolby Cinema 杜比影院厅'});
+  assert(m1.find(x=>x.id==='uhd').on&&m1.find(x=>x.id==='uhd').sub==='RESTORED');
+  assert(m1.find(x=>x.id==='imax').on&&m1.find(x=>x.id==='dolby').on&&!m1.find(x=>x.id==='film').on);
+  const m2=T.posterFormatMatches({format:'70mm胶片',hall:'1号厅'});
+  assert(m2.find(x=>x.id==='film').on&&m2.find(x=>x.id==='film').label==='70MM');
+  // 全画幅典藏绘制（正反面 + 合成图 + 票根墙 + 工艺遮罩不报错）
+  const calls=[];
+  const fake=(w,h)=>{const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:(k==='canvas'?{width:w,height:h}:k==='measureText'?(t=>({width:String(t).length*10})):k==='createLinearGradient'||k==='createRadialGradient'||k==='createPattern'?(()=>({addColorStop(){}})):k==='getImageData'?(()=>({data:new Uint8ClampedArray(4*w*h)})):(...a)=>{calls.push([k,a]);}),set:(o,k,v)=>{o[k]=v;return true;}});return {width:w,height:h,getContext:()=>ctx};};
+  const vbP=(id,view,date)=>({filmId:id,title:'沙丘3',subtitle:'Dune: Part Three',programmeId:'p',programme:'2026院线新片',date,time:'19:30',venue:'杭州百美汇',hall:'IMAX厅',city:'杭州',format:'IMAX 4K',art:'',arts:[]});
+  const kP='dune3|2026-12-21',rP={...T.build([{key:kP,filmId:'dune3',view:{d:'2026-12-21',r:0,k:''}}],{[kP]:{t:1,q:9}},vbP).tickets[0],layout:'poster',holder:'YAN'};
+  assert.equal(T.isPosterLayout(rP),true);
+  assert.notEqual(T.edgeOf(rP),T.edgeOf({...rP,layout:'classic'}),'poster layout uses dark card edge');
+  T.draw(fake(420,864).getContext(),rP,'front',null,{x:0,y:0,w:420,h:864},fake);
+  const pTexts=calls.filter(c=>c[0]==='fillText').map(c=>String(c[1][0]));
+  assert(pTexts.includes('TICKET HOLDER')&&pTexts.includes('YAN')&&pTexts.includes('IMAX')&&pTexts.includes('沙丘3'),'poster front draws title, holder, and format badges');
+  T.draw(fake(420,864).getContext(),rP,'back',null,{x:0,y:0,w:420,h:864},fake);
+  T.drawShowcase(fake(1440,1800).getContext(),rP,null,fake,{width:1440});
+  T.drawWall(fake(940,1800).getContext(),[rP],'front',[null],'',fake);
+  assert(T.stubMask(rP,fake,210),'stubMask works on poster layout');
+  assert(T.backMask(rP,fake,210),'backMask works on poster layout');
+}
 // 大票根墙 / 密排拼图的画布尺寸不超过 iOS 约 1670 万像素上限
 for(const n of [1,4,12,13,48,96,180]){const l=T.wallLayout(n);assert(l.width*l.height<16.7e6,'canvas '+n);assert.equal(l.rects.length,n);}
 assert(T.wallLayout(180,1440).width<=1440);

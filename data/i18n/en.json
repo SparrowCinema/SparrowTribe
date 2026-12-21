@@ -366,7 +366,10 @@
     "专题或影展日历选一届，选片、排名、出图，自动保存。在「我的 › 我的影展档案」点城市查片和盖章，断网可看印页。逐届云备份不含照片，恢复后请保存到本机。": "Pick an edition, select films, rank and export. Recaps auto-save. In My › My festival archive, tap cities for films and stamps, or see the route card offline. Cloud backups omit photos. Save locally after restoring.",
     "在专题内点「做一份影展总结」，选片、排名、出图。别处看过只计入片单进度。记录自动保存在本机，备份不含照片。在「我的 › 我的影展档案」按城市查片和盖章，足迹按影展开幕日排序。": "Select, rank and export from a programme. Other viewings count toward coverage only. Recaps save locally. Backups omit photos. My › My festival archive shows films and stamps by city, ordered by festival opening date.",
     "短片单元": "Short Film Program",
-    "路演与映后交流": "Roadshows and post-screening discussions"
+    "路演与映后交流": "Roadshows and post-screening discussions",
+    "票面版式": "Ticket layout",
+    "经典纸质": "Classic paper",
+    "全画幅典藏": "Full-bleed edition"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -38705,6 +38708,16 @@
     "澳大利亚": "Australia",
     "巴勒斯坦": "Palestine",
     "新版小程序的影片页会按场次列出路演和映后嘉宾。未公布交流时间时，放映时间会单独标明。": "The updated mini program lists roadshow and discussion guests by screening. Screening times are labeled separately when discussion times are pending.",
-    "在影片页「映后交流」查看场次备注里的嘉宾和影院。标有「放映」的时间为电影开场时间，交流时间待定时请留意主办方通知。": "Check the post-screening section on the film page for guests and venues. Screening times refer to the film. Check with the organizer for discussion times marked TBA."
+    "在影片页「映后交流」查看场次备注里的嘉宾和影院。标有「放映」的时间为电影开场时间，交流时间待定时请留意主办方通知。": "Check the post-screening section on the film page for guests and venues. Screening times refer to the film. Check with the organizer for discussion times marked TBA.",
+    "票面版式": "Ticket layout",
+    "经典纸质": "Classic paper",
+    "全画幅典藏": "Full-bleed edition",
+    "跟随票根册全局设置": "Follow album default",
+    "波浪齿纸质票根，支持手绘与复古风格": "Classic scalloped paper stub with retro & hand-drawn styles",
+    "全出血海报渐变、持票人与放映制式点亮": "Full-bleed poster fade, ticket holder name & screening format badges",
+    "当前票根为「全画幅典藏」版式，手绘风格仅在「经典纸质」版式生效": "This ticket uses Full-bleed edition; hand-drawn styles apply to Classic paper only.",
+    "典藏票根新增「全画幅典藏」版式": "New Full-bleed Edition for Collector Tickets",
+    "典藏票根册与票根详情页新增「票面版式」切换：除默认「经典纸质」外，可选「全画幅典藏」——全出血海报自然融进采样氛围渐变，搭配烫印片名、护照持票人名与放映制式点亮。支持全局默认或单张单独切换，并随个人档案同步，不影响原有纸质版式习惯。": "Switch Ticket layout in your Ticket Book or on any single ticket: alongside the default Classic paper stub, choose Full-bleed edition for an edge-to-edge poster melting into a sampled ambient gradient, foil title, passport holder name, and lit screening-format badges. Supports global or per-ticket switching and syncs with your profile.",
+    "可在票根册或单张详情里切换「经典纸质」与「全画幅典藏」；「全画幅典藏」采用全出血海报渐隐、持票人与放映制式点亮，默认保持经典纸质不变。": "Switch between Classic paper and Full-bleed edition globally in the Ticket Book or per ticket. Full-bleed edition features an edge-to-edge poster fade, holder name, and lit format badges; Classic paper remains the default."
   }
 }

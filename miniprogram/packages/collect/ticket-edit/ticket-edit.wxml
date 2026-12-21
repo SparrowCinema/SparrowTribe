@@ -4,7 +4,7 @@
 <view wx:if="{{ok}}" class="wrap te-page">
   <view class="te-stage">
     <!-- 360° 转动：左右随便转、上下最多 65°，松手转回最近的正面或背面，轻点翻面（turn.wxs 在视图层跟手） -->
-    <view id="te-card" class="te-card3d {{revealing?'te-reveal':''}}" data-shine="{{shine}}" data-fx="{{fx}}" turn="{{turnReq}}" change:turn="{{T.request}}" tilt="{{tiltReq}}" change:tilt="{{T.tilt}}"
+    <view id="te-card" class="te-card3d {{revealing?'te-reveal':''}} {{layoutMode==='poster'?'te-layout-poster':''}}" data-shine="{{shine}}" data-fx="{{fx}}" turn="{{turnReq}}" change:turn="{{T.request}}" tilt="{{tiltReq}}" change:tilt="{{T.tilt}}"
       bindtouchstart="{{T.start}}" catchtouchmove="{{T.move}}" bindtouchend="{{T.end}}" bindtouchcancel="{{T.end}}"
       aria-role="button" aria-label="{{L.t(i,'翻面')}}">
       <view class="te-rot" style="--edge:{{edge}}">
@@ -30,11 +30,14 @@
       <view class="te-art-save {{artDirty?'':'off'}}" hover-class="{{artDirty?'te-hv':'none'}}" bindtap="saveHere" role="button" aria-disabled="{{!artDirty}}">{{L.t(i,'保存')}}</view>
     </view>
     <view class="te-tools">
-      <!-- 正面 / 背面：轻点票根翻面、拖动 360° 转动已经够用，这里换成票面图像（2026-11-23） -->
+      <!-- 正面 / 背面：轻点票根翻面、拖动 360° 转动已经够用，这里换成票面图像与版式（2026-11-23 / 2026-12-21） -->
       <picker wx:if="{{arts.length>1}}" mode="selector" range="{{arts}}" value="{{artIndex}}" bindchange="chooseArt">
         <view class="te-style" hover-class="te-hv" role="button">{{L.t(i,'票面图像')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
       </picker>
       <view wx:elif="{{arts.length}}" class="te-style" hover-class="te-hv" role="button" bindtap="artOnly">{{L.t(i,'票面图像')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
+      <picker mode="selector" range="{{layoutLabels}}" value="{{layoutIndex}}" bindchange="pickLayout">
+        <view class="te-style" hover-class="te-hv" role="button">{{L.t(i,'票面版式')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
+      </picker>
       <picker mode="selector" range="{{artStyleLabels}}" value="{{artStyleIndex}}" bindchange="pickArtStyle">
         <view class="te-style" hover-class="te-hv" role="button">{{L.t(i,'手绘风格')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
       </picker>

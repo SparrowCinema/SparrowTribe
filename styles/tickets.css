@@ -250,9 +250,19 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
 .ticket-page .te-row select.te-in{appearance:none;-webkit-appearance:none;padding-right:16px;background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 6px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,var(--muted) 50%) right 1px center/5px 5px no-repeat;text-overflow:ellipsis}
 .ticket-page .te-art-save{flex:none;border:0;border-radius:999px;padding:6px 14px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
 .ticket-page .te-art-save:disabled{background:var(--line);color:var(--muted);cursor:default}
-.schedule-filterbar.ticket-style-filterbar{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ticket-style-filterbar [data-ticket-filter="art-style"] b{white-space:normal;overflow-wrap:anywhere}
+.schedule-filterbar.ticket-style-filterbar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ticket-style-filterbar [data-ticket-filter="art-style"] b,.ticket-style-filterbar [data-ticket-filter="layout"] b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .schedule-filterbar.ticket-style-filterbar{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ticket-style-filterbar .schedule-filter:nth-child(-n+3){grid-column:span 2}
+  .ticket-style-filterbar .schedule-filter:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line-soft,var(--line))}
+  .ticket-style-filterbar .schedule-filter:nth-child(4){border-left:0}
+}
 @media(max-width:400px){.ticket-style-filterbar .schedule-filter{padding-inline:7px;gap:3px}.ticket-style-filterbar .schedule-filter svg{width:10px;height:10px}}
+/* 全画幅典藏版式：圆角与缺口在 68% 处，3D 侧边纸厚与高光随之对齐 */
+.ticket-flip[data-layout=poster] .ticket-edge.te-l1,.ticket-flip[data-layout=poster] .ticket-edge.te-r1{top:3.3%;height:63.1%}
+.ticket-flip[data-layout=poster] .ticket-edge.te-l2,.ticket-flip[data-layout=poster] .ticket-edge.te-r2{top:69.6%;height:27.1%}
+.ticket-flip[data-layout=poster][data-shine=spectrum] .ticket-front::after{inset:1% 1%;border-radius:6.5%/3.2%}
 /* 首页「排片表」右侧现场签到快捷入口 + 网页扫码弹窗（2026-11-28） */
 .sched-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
 .sched-head .sec{margin:0}
