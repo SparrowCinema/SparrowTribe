@@ -38,7 +38,7 @@
       <picker mode="selector" range="{{layoutLabels}}" value="{{layoutIndex}}" bindchange="pickLayout">
         <view class="te-style" hover-class="te-hv" role="button">{{L.t(i,'票面版式')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
       </picker>
-      <picker mode="selector" range="{{artStyleLabels}}" value="{{artStyleIndex}}" bindchange="pickArtStyle">
+      <picker wx:if="{{layoutMode==='classic'}}" mode="selector" range="{{artStyleLabels}}" value="{{artStyleIndex}}" bindchange="pickArtStyle">
         <view class="te-style" hover-class="te-hv" role="button">{{L.t(i,'手绘风格')}}<text class="te-style-chevron" aria-hidden="true">⌄</text></view>
       </picker>
     </view>

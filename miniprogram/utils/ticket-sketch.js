@@ -53,15 +53,15 @@
       return overrides;
     }catch(_){return null;}
   }
-  // 票面版式（2026-12-21）：经典纸质（默认，不影响老用户）/ 全画幅典藏（全出血海报 + 氛围渐变 + 持票人与放映制式点亮）
+  // 票面版式（2026-12-21）：经典纸质 / 全画幅典藏（默认）（全出血海报 + 氛围渐变 + 持票人与放映制式点亮）
   const layouts=[
-    {id:"classic",label:"经典纸质"},
-    {id:"poster",label:"全画幅典藏"}
+    {id:"poster",label:"全画幅典藏"},
+    {id:"classic",label:"经典纸质"}
   ];
   const layoutStorageKey="sparrow-ticket-layout";
   const ticketLayoutStorageKey="sparrow-ticket-layout-by-key";
   const layoutMetaKey="sparrow-ticket-layout-meta";
-  const normalizeLayout=value=>value==="poster"?"poster":"classic";
+  const normalizeLayout=value=>value==="classic"?"classic":"poster";
   const ticketLayoutOptions=[{id:"",label:"跟随收藏册"},...layouts];
   const ticketKeyPattern=/^[\w-]{1,80}\|\d{4}-\d{2}-\d{2}(\|[2-9])?$/;
 
@@ -136,7 +136,7 @@
       if(+rld.t>lm.d&&typeof rld.s==="string"){
         const s=(rld.s==="classic"||rld.s==="poster")?rld.s:"";
         const curLd=(local.ld&&local.ld.s)||"";
-        if(s!==curLd){write(layoutStorageKey,s||"classic");lChanged=true;}
+        if(s!==curLd){write(layoutStorageKey,s);lChanged=true;}
         lm.d=+rld.t;
       }
       const rlk=remote.lk&&typeof remote.lk==="object"?remote.lk:{};

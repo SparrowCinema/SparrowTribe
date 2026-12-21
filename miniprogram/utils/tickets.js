@@ -1318,14 +1318,14 @@ function samplePosterAtmosphere(image,crop,createCanvas,pal) {
     };
   };
   if (!image || !createCanvas) return fallback();
-  const ck=Math.round(crop||50);
+  const ck=String(crop??50)+"|"+mid; // 0 是有效裁切，黑白海报还会用到底箔配色
   if (ATM_CACHE) {
     const byCrop=ATM_CACHE.get(image);
     if (byCrop && byCrop.has(ck)) return byCrop.get(ck);
   }
   try {
-    const sw=20,sh=24,cv=createCanvas(sw,sh),c=cv.getContext("2d");
-    cropCover(c,image,crop,{x:0,y:0,w:sw,h:sh});
+    const sw=20,sh=Math.round(sw*POSTER_ART.h/POSTER_ART.w),cv=createCanvas(sw,sh),c=cv.getContext("2d");
+    cropCover(c,image,crop??50,{x:0,y:0,w:sw,h:sh});
     const d=c.getImageData(0,0,sw,sh).data;
     let lr=0,lg=0,lb=0,ln=0,rr=0,rg=0,rb=0,rn=0;
     let bestScore=-1,bestRgb=[180,126,56];
@@ -1360,31 +1360,38 @@ function samplePosterAtmosphere(image,crop,createCanvas,pal) {
 // 放映制式点亮判定：同时检视本场放映版本与影厅名（如 4K修复 + 杜比影院厅可同时点亮 4K 与 Dolby）
 function posterFormatMatches(record) {
   const fmt=String((record&&record.format)||""),hall=String((record&&record.hall)||""),all=(fmt+" "+hall).trim();
-  const is2k=/\b2K\b/i.test(all);
-  const std=/\b2[DK]\b|DCP|普通|数字/i.test(all) && !/\b4K\b/i.test(fmt);
-  const uhd=/\b4K\b|修复|重制|RESTOR|UHD/i.test(all);
-  const restored=/修复|重制|RESTOR/i.test(all);
+  // 片源标注优先于影厅设备。普通数字、DCP、修复字样本身不能证明分辨率。
+  const resolution=s=>(s.match(/(?:^|[^\d])([24])\s*K(?![A-Z])/i)||[])[1];
+  const restored=/修复|重制|RESTOR|REMASTER/i.test(fmt);
+  const k=resolution(fmt)||(!fmt&&resolution(hall));
+  const stereo=/\b3D\b|立体/i.test(fmt);
+  const dcp=/\bDCP\b/i.test(fmt),flat=/\b2D\b/i.test(fmt);
+  const std=k==="2"||stereo||flat||(dcp&&!k);
+  const stdLabel=k==="2"?"2K":stereo?"3D":flat?"2D":!k&&dcp?"DCP":!k&&restored?"RESTORED":"2D";
   const imax=/IMAX/i.test(all);
-  const imaxSub=/IMAX.*70\s*MM|70\s*MM.*IMAX/i.test(all)?"70MM":/IMAX\s*GT/i.test(all)?"GT":/激光/i.test(all)?"LASER":"";
-  const dolby=/DOLBY|杜比|ATMOS|全景声/i.test(all);
-  const plf=/CINITY|巨幕|CGS|4DX|SCREENX|REALD|ONYX|LED|LUXE|PRIME|LARGE\s*FORMAT|PLF|HDR/i.test(all);
-  const plfLabel=/CINITY/i.test(all)?"CINITY":"LARGE FORMAT";
-  const film=/70\s*MM|35\s*MM|16\s*MM|胶片|FILM\s*PRINT|NITRATE/i.test(all);
-  const filmLabel=/70\s*MM/i.test(all)?"70MM":/16\s*MM/i.test(all)?"16MM":"35MM";
+  const gauge=(all.match(/(?:^|[^\d])(70|35|16)\s*MM/i)||[])[1]||(/15\s*\/\s*70/.test(all)?"70":"");
+  const imaxSub=!imax?"":gauge==="70"?"70MM":/IMAX\s*GT/i.test(all)?"GT":/激光|LASER/i.test(all)?"LASER":"";
+  const cinema=/DOLBY\s*CINEMA|杜比影院/i.test(all);
+  const atmos=/ATMOS|全景声/i.test(all),vision=/VISION|视界/i.test(all);
+  const dolby=cinema||/DOLBY|杜比|ATMOS/i.test(all);
+  const dolbySub=cinema||!dolby?"CINEMA":vision&&atmos?"V+A":atmos?"ATMOS":vision?"VISION":"";
+  const special=(all.match(/CINITY|4DX|SCREENX|ONYX|LED|CGS|LUXE|DMAX|MX4D/i)||[])[0];
+  const plf=!!special||/巨幕|PRIME|LARGE\s*FORMAT|PLF/i.test(all);
+  const film=!!gauge||/胶片|FILM\s*PRINT|NITRATE/i.test(all);
   return [
-    {id:"std",on:std,label:is2k?"2K":"2D",sub:""},
-    {id:"uhd",on:uhd,label:"4K",sub:restored?"RESTORED":""},
+    {id:"std",on:std||(restored&&!k),label:stdLabel,sub:restored&&k!=="4"&&std?"RESTORED":""},
+    {id:"uhd",on:k==="4",label:"4K",sub:restored&&k==="4"?"RESTORED":""},
     {id:"imax",on:imax,label:"IMAX",sub:imaxSub},
-    {id:"dolby",on:dolby,label:"Dolby",sub:"CINEMA"},
-    {id:"plf",on:plf,label:plfLabel,sub:""},
-    {id:"film",on:film,label:filmLabel,sub:""}
+    {id:"dolby",on:dolby,label:"Dolby",sub:dolbySub},
+    {id:"plf",on:plf,label:special?special.toUpperCase():"LARGE FORMAT",sub:""},
+    {id:"film",on:film,label:gauge?gauge+"MM":film?"FILM":"35MM",sub:""}
   ];
 }
 function drawPosterFormats(surface,record,finish,atm) {
   const isMask=surface.__foilMask===true;
   const slots=posterFormatMatches(record);
   const cols=[88,210,332],rows=[702,764];
-  const dimText="rgba(255,244,224,.74)",dimSub="rgba(255,244,224,.56)",dimRing="rgba(255,232,188,.36)";
+  const dimText="rgba(255,244,224,.46)",dimSub="rgba(255,244,224,.40)",dimRing="rgba(255,232,188,.27)";
   slots.forEach((slot,idx)=>{
     const cx=cols[idx%3],cy=rows[Math.floor(idx/3)];
     const dy=cy-19;
@@ -1412,8 +1419,8 @@ function drawPosterFormats(surface,record,finish,atm) {
     surface.strokeStyle=isMask?fg:fgSolid;
     surface.textAlign="center";surface.textBaseline="alphabetic";
     if (slot.id==="std" || slot.id==="uhd") {
-      surface.font=`800 17px ${LATIN}`;
-      surface.fillText(slot.label,cx,cy+7);
+      surface.font=`800 ${slot.label.length>4?13:17}px ${LATIN}`;
+      surface.fillText(slot.label,cx,cy+7,100);
       if (slot.sub) {
         surface.font=`700 7.5px ${LATIN}`;
         surface.fillStyle=isMask?fg:(slot.on?"#f6dc9c":dimSub);
@@ -1437,16 +1444,16 @@ function drawPosterFormats(surface,record,finish,atm) {
       surface.textAlign="left";surface.font=`700 11.5px ${LATIN}`;surface.fillText("Dolby",ix+15.5,cy+4.5);
       surface.textAlign="center";surface.font=`600 7.5px ${LATIN}`;
       surface.fillStyle=isMask?fg:(slot.on?"#f6dc9c":dimSub);
-      surface.fillText("CINEMA",cx+2,cy+15.5);
+      if (slot.sub) surface.fillText(slot.sub,cx+2,cy+15.5);
     } else if (slot.id==="plf") {
-      const bw=slot.label==="CINITY"?52:68,bh=17,bx=cx-bw/2,by=cy-6;
+      const bw=slot.label==="LARGE FORMAT"?85:65,bh=19,bx=cx-bw/2,by=cy-6;
       surface.lineWidth=1;
       surface.beginPath();if (surface.roundRect) surface.roundRect(bx,by,bw,bh,3); else surface.rect(bx,by,bw,bh);
       if (slot.on && !isMask){surface.fillStyle=hexRgba(atm.rim,.18);surface.fill();}
       surface.stroke();
       surface.fillStyle=isMask?fg:fgSolid;
-      surface.font=`800 ${slot.label==="CINITY"?10.5:8.2}px ${LATIN}`;
-      surface.fillText(slot.label,cx,cy+5.5);
+      surface.font=`800 ${slot.label==="LARGE FORMAT"?9:11}px ${LATIN}`;
+      surface.fillText(slot.label,cx,cy+6.5,bw-6);
     } else if (slot.id==="film") {
       surface.font=`800 14.5px ${MONO}`;
       surface.fillText(slot.label,cx,cy+6.5);
@@ -1516,19 +1523,19 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
     // 海报下缘无缝渐隐融进副券氛围色
     const melt=surface.createLinearGradient(0,250,0,H);
     melt.addColorStop(0,hexRgba(atm.deep,0));
-    melt.addColorStop(.26,hexRgba(atm.deep,.42));
-    melt.addColorStop(.43,hexRgba(atm.deep,.92));
-    melt.addColorStop(.54,atm.deep);
+    melt.addColorStop(.26,hexRgba(atm.deep,.52));
+    melt.addColorStop(.37,hexRgba(atm.deep,.94));
+    melt.addColorStop((POSTER_ART.h-250)/(H-250),atm.deep);
     melt.addColorStop(.78,mixHex(atm.glowA,atm.deep,.46));
     melt.addColorStop(1,mixHex(atm.glowA,atm.deep,.62));
     surface.fillStyle=melt;surface.fillRect(0,250,W,H-250);
     // 沙丘感双色调氛围光晕：左下主光晕 + 右上副色调，通透有层次
     const g1=surface.createRadialGradient(W*.28,H*.86,12,W*.32,H*.84,310);
     g1.addColorStop(0,hexRgba(atm.glowA,.72));g1.addColorStop(.6,hexRgba(atm.glowA,.24));g1.addColorStop(1,hexRgba(atm.glowA,0));
-    surface.fillStyle=g1;surface.fillRect(0,POSTER_TEAR-90,W,H-POSTER_TEAR+90);
+    surface.fillStyle=g1;surface.fillRect(0,0,W,H);
     const g2=surface.createRadialGradient(W*.92,POSTER_TEAR+24,10,W*.86,POSTER_TEAR+36,240);
     g2.addColorStop(0,hexRgba(atm.glowB,.62));g2.addColorStop(1,hexRgba(atm.glowB,0));
-    surface.fillStyle=g2;surface.fillRect(0,POSTER_TEAR-120,W,360);
+    surface.fillStyle=g2;surface.fillRect(0,0,W,H);
     // 副券区极克制的纸面微肌理，保留手感不显脏
     surface.save();
     surface.beginPath();surface.rect(0,POSTER_TEAR-12,W,H-POSTER_TEAR+12);surface.clip();
@@ -1547,12 +1554,12 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
   if (record.limited) drawLimitedSeal(surface,record,W-48,402,dark);
   // 3. 片名（烫印流光）与英文副标题
   drawPosterTitle(surface,record.title,record.subtitle,W/2,474,finish,atm);
-  // 4. 缺口上方微缩场次栏（呼应纪念票底部出品信息行）
+  // 4. 场次分行，长影院名独占一行，避免和日期挤在一起。
   const dateStr=[record.date.replace(/-/g,"."),record.time].filter(Boolean).join(" · ") || "日期待定";
   const placeStr=[record.city,record.venue].filter(Boolean).join(" · ") || "影院未填";
-  text(surface,dateStr,24,554,{size:10.5,weight:600,font:MONO,max:165,ink:craft.vde?foilGradient(surface,24,542,186,558,finish):"rgba(255,244,224,.72)"});
+  text(surface,dateStr,W/2,536,{size:16,weight:600,font:MONO,align:"center",max:354,ink:craft.vde?foilGradient(surface,100,520,320,538,finish):"#fff6e4"});
   if (!isMask) {
-    text(surface,placeStr,W-24,554,{size:10.5,weight:500,font:SANS,align:"right",max:200,ink:"rgba(255,244,224,.72)"});
+    text(surface,placeStr,W/2,562,{size:14,weight:500,font:SANS,align:"center",max:364,ink:"rgba(255,244,224,.92)"});
   }
   // 缺口之间的极细虚线撕痕
   if (!isMask) {
@@ -1573,7 +1580,7 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
   drawPosterFormats(surface,record,finish,atm);
   if (!isMask) {
     const footMeta=[record.hall,record.seat,record.programme].filter(Boolean).join(" · ");
-    if (footMeta) text(surface,footMeta,W/2,818,{size:10,weight:500,font:SANS,align:"center",ink:"rgba(255,244,224,.72)",max:348});
+    if (footMeta) text(surface,footMeta,W/2,817,{size:13,weight:500,font:SANS,align:"center",ink:"rgba(255,244,224,.9)",max:record.slam?288:356});
     text(surface,"SPARROW CINEMA",W/2,842,{size:8,weight:600,font:MONO,spacing:2,align:"center",ink:"rgba(255,244,224,.45)",max:300});
   }
   if (record.slam && !isMask) drawDrySeal(surface,W-36,H-36,atm.rim,"#000000");

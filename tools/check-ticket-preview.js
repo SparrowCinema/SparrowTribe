@@ -140,6 +140,9 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
 (async()=>{
   // 没有观影记录：新建手工票根，正反面都画成图片
   page.onLoad({film:film.id});await flush();
+  assert.equal(page._layout,'poster','fresh editor follows the poster default');
+  assert(files.get(page.data.frontImg).includes('TICKET HOLDER'));
+  assert.equal(store[Art.layoutStorageKey],undefined,'opening a ticket leaves the global preference unset');
   assert.equal(page._artStyle,'watercolor');
   assert(page.data.ok&&!page.data.existing&&!page.data.linked);
   assert(/纪念票根|影展限定|隐藏款|满贯典藏/.test(files.get(page.data.frontImg)),'front face rendered to an image'); // 表头随典藏玩法变化（2026-11-22）
@@ -153,6 +156,8 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   assert.equal(page.data.custom,false,'blind-box look needs no restore button');
   assert(!('craft' in page.data),'no craft text line on the ticket page (removed 2026-11-22)');
   // 翻面：页面发转动请求（序号递增），视图层转完回报正反面
+  const pickTicket=(p,id)=>p.pickLayout({detail:{value:String(Art.ticketLayoutOptions.findIndex(o=>o.id===id))}});
+  pickTicket(page,'classic');await flush();
   const n0=page.data.turnReq.n;page.flip();assert.equal(page.data.turnReq.side,'back');assert.equal(page.data.turnReq.n,n0+1);
   await flush();assert.equal(page.data.front,false);assert.match(page.data.edge,/^#[0-9a-f]{6}$/,'paper edge colour comes from the palette');
   // 只为这部影片保存手绘风格，单独重画配图，翻到正面。
@@ -194,6 +199,9 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   assert.equal(album.styleFor({filmId:film.id}),'pop-dots');
   assert.equal(album.styleFor({filmId:otherFilm.id}),'memphis');
   assert(album.painted,'the album refreshes even when no ticket record changed');
+  pickTicket(page,'');await flush();
+  album.onShow();
+  assert.equal(album.layoutFor(page._draft),'poster');
   // 在背面拖动裁切会翻回正面
   page.flip();await flush();
   page.changeField({currentTarget:{dataset:{field:'crop'}},detail:{value:20}});await flush();
@@ -295,7 +303,7 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   const page3={...options,data:JSON.parse(JSON.stringify(options.data)),setData:page.setData};
   page3.onLoad({key:encodeURIComponent(saved[0])});await flush();assert.equal(page3.data.draft.crop,83);
   await page2.exportAs('front');await flush();
-  const HEAD=/^(纪念票根|收藏票根|影展限定|隐藏款 · 1\/1|满贯典藏)$/;
+  const HEAD=/^(SPARROW PASSPORT|纪念票根|收藏票根|影展限定|隐藏款 · 1\/1|满贯典藏)$/;
   assert(exporter.ctx.labels.some(t=>HEAD.test(t)),'front header');
   // 正反面合成（默认）：同一块导出画布画成 4:5 的片名海报，两面都在
   exporter.ctx.labels.length=0;await page2.exportAs('both');await flush();
@@ -305,17 +313,28 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   assert.equal(page2._artStyle,'memphis');
   assert.equal(Art.readFilmStyles(wx.getStorageSync).has(film.id),false);
   assert.equal(store[Art.storageKey],'memphis');
-  // 票面版式（2026-12-21）：支持单张切换与全局默认切换，不影响经典纸质默认习惯
+  // 单张版式可以覆盖全册，也可以清除覆盖、恢复跟随。
   assert.match(wxml,/<picker[^>]*range="{{layoutLabels}}"[^>]*bindchange="pickLayout"/,'ticket details offer layout switcher');
   assert.match(tixWxml,/bindchange="pickLayout"/,'the album offers global layout switcher');
-  assert.equal(page2._layout,'classic','default ticket layout stays classic');
-  page2.pickLayout({detail:{value:String(Art.ticketLayoutOptions.findIndex(o=>o.id==='poster'))}});await flush();
-  assert.equal(page2._layout,'poster');assert.equal(page2.data.layoutMode,'poster');
-  assert(files.get(page2.data.frontImg).includes('TICKET HOLDER'),'full-bleed poster layout renders holder block');
-  assert.equal(Art.readTicketLayouts(wx.getStorageSync).get(page2._draft.key),'poster');
-  page2.pickLayout({detail:{value:'0'}});await flush();
-  assert.equal(page2._layout,'classic','clearing per-ticket layout falls back to album default');
+  assert.equal(page2._layout,'poster');
+  pickTicket(page2,'classic');await flush();
+  assert.equal(page2.data.layoutMode,'classic');
+  assert(!files.get(page2.data.frontImg).includes('TICKET HOLDER'));
+  assert.equal(Art.readTicketLayouts(wx.getStorageSync).get(page2._draft.key),'classic');
+  pickTicket(page2,'');await flush();
+  assert.equal(page2._layout,'poster');
+  assert(files.get(page2.data.frontImg).includes('TICKET HOLDER'));
   assert.equal(Art.readTicketLayouts(wx.getStorageSync).has(page2._draft.key),false);
+  const pickAlbum=id=>album.pickLayout({detail:{value:String(Art.layouts.findIndex(o=>o.id===id))}});
+  pickAlbum('classic');
+  const classicPage={...options,data:JSON.parse(JSON.stringify(options.data)),setData:page.setData};
+  classicPage.onLoad({key:encodeURIComponent(saved[0])});await flush();
+  assert.equal(classicPage._layout,'classic','explicit album choice survives reopening');
+  pickTicket(classicPage,'poster');await flush();
+  assert.equal(classicPage._layout,'poster');
+  pickTicket(classicPage,'');await flush();
+  assert.equal(classicPage._layout,'classic');
+  pickAlbum('poster');
   page2.remove();assert(store['sk-tickets-v2'][saved[0]].del);
   // 从详情页保存回来：收藏册原地刷新，保留已加载的张数和滚动位置（不重置回前 48 张，否则会回到错位的地方）
   const scrolls=[];wx.pageScrollTo=o=>scrolls.push(o.scrollTop);
