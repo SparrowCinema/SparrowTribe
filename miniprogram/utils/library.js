@@ -144,7 +144,7 @@
   return showsOf(f,ctx).filter(s=>has(ctx.programme,ctx.showProgramme(s))&&has(ctx.city,ctx.cityOfShow&&ctx.cityOfShow(s)));
  }
  function hasQaShow(f,shows,ctx){
-  return shows.some(s=>QA_RE.test((f.screeningNotes||{})[ctx.keyOf(s)]||'')||!!(f.qaGuest&&minutes(f.qaEnd)>minutes(f.qaStart)));
+  return shows.some(s=>QA_RE.test((f.screeningNotes||{})[ctx.keyOf(s)]||'')||!!((!f.qaShowKey||f.qaShowKey===ctx.keyOf(s))&&f.qaGuest&&minutes(f.qaEnd)>minutes(f.qaStart)));
  }
  function hasSubtitleMachine(f,shows,ctx){
   if(SUB_RE.test(String(f.subtitles||'')))return true;
