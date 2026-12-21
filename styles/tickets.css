@@ -366,3 +366,19 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
   .ticket-book-info h2{font-size:1.05rem}
 }
 @media(prefers-reduced-motion:reduce){.ticket-book,.ticket-book-card,.ticket-book-card img{transition:none}}
+
+/* Calendar volumes */
+.ticket-periods{display:flex;gap:18px;margin:8px 0;flex-wrap:wrap}
+.ticket-periods button{color:var(--muted);font-size:var(--t-m);padding:9px 2px;border-bottom:2px solid transparent}
+.ticket-periods button[aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:700}
+.ticket-cover-pick{display:flex;align-items:center;gap:8px;font-size:var(--t-s);color:var(--muted);margin:6px 0}
+.ticket-cover-pick select{min-width:0;max-width:60%;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px;font:inherit;text-overflow:ellipsis}
+.ticket-gilt{position:absolute;z-index:4;left:5%;bottom:7%;background:linear-gradient(120deg,#efd5a2,#c89f60,#f1ddb6);color:#342317;box-shadow:0 2px 6px #0005,inset 0 0 0 2px #efdbb388;padding:4px 10px;letter-spacing:.12em;font:700 12px Georgia,serif}
+.ticket-book-info h2{overflow-wrap:anywhere}
+.ticket-book{box-shadow:inset 4px 0 8px #24120619,0 2px var(--surface),0 3px var(--line),0 5px var(--surface),0 6px var(--line),0 9px 18px -9px #24120666}
+@media(max-width:540px){
+  .ticket-view-seg{max-width:100%;box-sizing:border-box}
+  .ticket-view-seg button{padding:9px 8px;font-size:12px;white-space:normal}
+  .ticket-book-nav{flex-wrap:wrap}
+  .ticket-periods{gap:12px}
+}

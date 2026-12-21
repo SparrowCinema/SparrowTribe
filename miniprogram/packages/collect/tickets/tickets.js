@@ -50,14 +50,15 @@ Page({
     this._ready=true;this._render=0;this._draft=null;this._original='';this._q={text:'',year:'',film:'',programme:[],city:[],venue:[],format:[],badge:[]};
     // 从影片页「已盖章 › 查看典藏票根」进来：只看这部电影
     if(params.film)this._q.film=decodeURIComponent(params.film);
-    this._pick=null;this._queue=[];this._busy=false;this._imgPatch={};this._limit=STEP;this._openBook='';this._viewPref='';
+    this._pick=null;this._queue=[];this._busy=false;this._imgPatch={};this._limit=STEP;this._path=[];this._split='flat';this._viewPref='';this._covers={};
+    try{this._covers=wx.getStorageSync(Albums.COVER_KEY)||{};}catch(_){}
     this._posterPrefs=Art.readPoster(readArtPreference);
     this._filmStyles=Art.readFilmStyles(readArtPreference);
     this._keyLayouts=Art.readTicketLayouts(readArtPreference);
     let density='m',artStyle=Art.normalize(),layout=Art.normalizeLayout();
     try{
       density=wx.getStorageSync(DENS)||'m';artStyle=Art.normalize(wx.getStorageSync(Art.storageKey));layout=Art.normalizeLayout(wx.getStorageSync(Art.layoutStorageKey));
-      const vp=wx.getStorageSync(VIEW_KEY);if(vp==='books'||vp==='timeline')this._viewPref=vp;
+      const vp=wx.getStorageSync(VIEW_KEY);if(['years','months','timeline','books'].includes(vp))this._viewPref=vp;
     }catch(e){}
     density=TILE_W[density]||density==='spine'?density:'m';
     CFG.bind(this);this.setData({i:I.dict(),...this.posterState(),density,densLabels:DENS_OPT.map(x=>I.tr(x[1])),densIndex:DENS_OPT.findIndex(x=>x[0]===density),
@@ -135,26 +136,25 @@ Page({
     const counts=R.facetCounts(tickets,q),yearN={};counts.year.forEach(y=>{yearN[y.value]=y.count;});
     const rows=R.filterTickets(tickets,q);
     const viewMode=Albums.resolveAlbumView(tickets,this._viewPref||'');
-    const rawBooks=Albums.groupByProgramme(rows,R.swatch);
-    if(this._openBook&&!rawBooks.some(b=>b.id===this._openBook))this._openBook='';
-    const openBookObj=viewMode==='books'&&this._openBook?rawBooks.find(b=>b.id===this._openBook):null;
     const searching=!!(q.text.trim()||q.film||this._pick);
-    const showShelf=viewMode==='books'&&!openBookObj&&!searching&&rows.length>0;
-    const activeRows=openBookObj?openBookObj.rows:rows;
+    const page=Albums.browse(rows,viewMode,this._path,this._split,searching,R.swatch,this._covers);
+    const {current:openBookObj,shelf:showShelf,rows:activeRows,books:rawBooks,kind}=page;
+    this._page=page;this._path=page.path;this._split=page.split;
     this._rows=activeRows;
     const en=I.lang&&I.lang()==='en',sep=en?', ':'，';
     const countText=showShelf
-      ?`${rawBooks.length} ${I.tr('个专题册')} · ${rows.length} ${I.tr('张票根')}`
+      ?`${rawBooks.length} ${I.tr(kind==='books'?'个专题册':'本收藏册')} · ${activeRows.length} ${I.tr('张票根')}`
       :openBookObj
         ?`${openBookObj.count} ${I.tr('张票根')}`
         :(rows.length===tickets.length?`${tickets.length} ${I.tr('张票根')}`:`${rows.length} / ${tickets.length} ${I.tr('张票根')}`);
-    const orderHint=showShelf?I.tr('按最近观影排列'):(viewMode==='books'&&searching?I.tr('跨全册匹配'):I.tr('按观影日期排列'));
-    const openBook=openBookObj?{id:openBookObj.id,title:openBookObj.programme||I.tr('我的散票集'),count:openBookObj.count,range:Albums.bookRange(openBookObj),accent:openBookObj.swatch.accent,badges:Albums.bookBadges(openBookObj,I.tr)}:null;
-    const patch={viewMode,showShelf,openBook,countLine:countText+sep+orderHint,total:activeRows.length,all:tickets.length};
+    const orderHint=showShelf?I.tr('按最近观影排列'):(viewMode!=='timeline'&&searching?I.tr('跨全册匹配'):I.tr('按观影日期排列'));
+    const openBook=openBookObj?{id:openBookObj.id,title:Albums.heading(page,I.tr,en),back:I.tr(page.parent?'返回上一级':openBookObj.kind==='books'?'全部专题册':'时间成册'),coverIndex:openBookObj.coverIndex,count:openBookObj.count,range:Albums.bookRange(openBookObj),accent:openBookObj.swatch.accent,badges:Albums.bookBadges(openBookObj,I.tr)}:null;
+    const periods=page.options.map(v=>({v,label:I.tr(v==='years'?'按年度':v==='months'?'按月份':'全部展开')}));
+    const patch={periods,period:kind,coverChoices:Albums.choices(page,I.tr),viewMode,showShelf,openBook,countLine:countText+sep+orderHint,total:activeRows.length,all:tickets.length};
     if(showShelf){
       const side=this.data.front?'front':'back';
       patch.books=rawBooks.map(b=>({
-        id:b.id,title:b.programme||I.tr('我的散票集'),count:b.count,range:Albums.bookRange(b),
+        id:b.id,title:Albums.label(b,I.tr,en),count:b.count,range:b.kind==='books'?Albums.bookRange(b):'',gilt:b.kind==='books'?'':b.id==='undated'?'◆':b.id.replace('-',' / '),
         dark:b.swatch.dark,mid:b.swatch.mid,accent:b.swatch.accent,badges:Albums.bookBadges(b,I.tr),
         covers:b.covers.map(r=>{const c=R.swatch(r);return {k:r.key,img:paths.get(sigOf(this.renderRow(r),side,COVER_W))||'',sb:c.stock,sa:c.accent};})
       }));
@@ -166,7 +166,7 @@ Page({
       const groups=R.groupByMonth(shownRows).map(g=>({id:g.id,title:monthTitle(g,en),n:monthN[g.id],items:g.rows.map(r=>this.item(r))}));
       patch.books=[];patch.shown=shownRows.length;patch.more=activeRows.length>shownRows.length;patch.singleMonth=!!(openBookObj&&groups.length===1);
       // 触底加载：前面的票根不变，只把新增的写进 setData，避免越滚越慢
-      const sig=JSON.stringify([q,viewMode,this._openBook,this.data.density,this.data.front,this.data.artStyle,this.data.layout,this._rev]),prev=this.data.groups;
+      const sig=JSON.stringify([q,viewMode,this._path,this.data.density,this.data.front,this.data.artStyle,this.data.layout,this._rev]),prev=this.data.groups;
       // 保存回来（append==='keep'）：分组和张数都没变时，只更新改过的那几张，不整列重建——整列重建时图片重新加载、页面变矮，滚动位置会被压回去
       const same=append==='keep'&&prev.length===groups.length&&groups.every((g,gi)=>prev[gi].id===g.id&&prev[gi].items.length===g.items.length&&g.items.every((it,ii)=>prev[gi].items[ii].k===it.k));
       if(same){
@@ -240,17 +240,31 @@ Page({
   flushSoon(){if(this._flushT)return;this._flushT=setTimeout(()=>{this._flushT=0;const p=this._imgPatch;this._imgPatch={};if(this._ready&&Object.keys(p).length)this.setData(p);},120);},
   // ——— 工具条 ———
   setViewMode(e){
-    const next=e.currentTarget.dataset.v==='books'?'books':'timeline';
-    this._viewPref=next;this._openBook='';this._limit=STEP;
+    const v=e.currentTarget.dataset.v,next=v==='time'?(this._viewPref==='months'?'months':'years'):v;
+    this._viewPref=next;this._path=[];this._split='flat';this._limit=STEP;
     try{wx.setStorageSync(VIEW_KEY,next);}catch(_){}
     this.paint(false);
   },
   openBookTap(e){
-    this._openBook=e.currentTarget.dataset.id||'';this._limit=STEP;
+    this._path.push({kind:this._page.kind,id:e.currentTarget.dataset.id});this._split='flat';this._limit=STEP;
     this.paint(false);wx.pageScrollTo({scrollTop:0,duration:0});
   },
+  splitBook(e){
+    this._split=e.currentTarget.dataset.v;
+    if(!this._path.length){
+      this._viewPref=this._split;
+      try{wx.setStorageSync(VIEW_KEY,this._viewPref);}catch(_){}
+    }
+    this._limit=STEP;this.paint(false);
+  },
+  chooseCover(e){
+    const key=this._page.current.coverKey,row=this._rows[Number(e.detail.value)-1];
+    if(row)this._covers[key]=row.key;else delete this._covers[key];
+    try{wx.setStorageSync(Albums.COVER_KEY,this._covers);}catch(_){say('保存失败');}
+    this.paint(false);
+  },
   closeBook(){
-    this._openBook='';this._limit=STEP;
+    const step=this._path.pop();this._split=step?step.kind:'flat';this._limit=STEP;
     this.paint(false);wx.pageScrollTo({scrollTop:0,duration:0});
   },
   exportBook(){this.toggleExport();},
@@ -304,9 +318,9 @@ Page({
   stopMove(){},
   pickYearIdx(e){const n=Number(e.detail.value);this._q.year=n?this._years[n-1]:'';this._limit=STEP;this.paint(false);},
   pickDens(e){const d=DENS_OPT[Number(e.detail.value)][0];try{wx.setStorageSync(DENS,d);}catch(_){}this.setData({density:d,densIndex:Number(e.detail.value)});this.paint(false);},
-  clearAll(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];this._q.film='';this._q.text='';this._q.year='';this._openBook='';this._limit=STEP;this.paint(false);},
+  clearAll(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];this._q.film='';this._q.text='';this._q.year='';this._path=[];this._split='flat';this._limit=STEP;this.paint(false);},
   toggleFacet(e){const {k,v}=e.currentTarget.dataset;if(k==='film'){this._q.film='';this.album();return;}const l=this._q[k];this._q[k]=l.includes(v)?l.filter(x=>x!==v):[...l,v];this._limit=STEP;this.paint(false);},
-  clearFacets(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];const film=this._q.film;this._q.film='';this._openBook='';if(film){this._limit=STEP;this.album();return;}this._limit=STEP;this.paint(false);},
+  clearFacets(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];const film=this._q.film;this._q.film='';this._path=[];this._split='flat';if(film){this._limit=STEP;this.album();return;}this._limit=STEP;this.paint(false);},
   setDensity(e){const d=e.currentTarget.dataset.v;try{wx.setStorageSync(DENS,d);}catch(_){}this.setData({density:d});this.paint(false);},
   flipWall(){this.setData({front:!this.data.front});this.paint(false);},
   // 现场认证（2026-11-22 / 2026-11-27 兼容小程序码与网页码）：扫放映现场屏幕上的签到码
@@ -405,6 +419,7 @@ Page({
       caption=[`${all.length} ${I.tr('张票根')}`,I.tr(side==='front'?'正面':'背面'),parts>1?`${part+1} / ${parts}`:''].filter(Boolean).join(' · ');
     }
     if(!rows.length)return;
+    const book=!single&&ex.kind==='current'&&this._page.current;
     rows=rows.map(row=>this.renderRow(row));
     this.setData({loading:true});wx.showLoading({title:I.tr('正在生成图片'),mask:true});
     try{
@@ -415,7 +430,14 @@ Page({
       node.width=layout.width;node.height=layout.height;
       const ctx=node.getContext('2d');
       if(single)R.draw(ctx,rows[0],side,images[0],{x:0,y:0,w:node.width,h:node.height},stock);
-      else R.drawWall(ctx,rows,side,images,caption,stock,title,1440);
+      else {
+        R.drawWall(ctx,rows,side,images,caption,stock,title,1440);
+        if(book){
+          const cover=this.renderRow(book.covers[0]),i=rows.findIndex(r=>r.key===cover.key);
+          const image=i>=0?images[i]:side==='front'?await poster(node,cover,true):null;
+          Albums.coverBand(ctx,node.width,book,title.slice(0,-I.tr('票根墙').length),caption,rect=>R.draw(ctx,cover,side,image,rect,stock));
+        }
+      }
       const jpg=!single&&rows.length>12;
       const file=await new Promise((resolve,reject)=>wx.canvasToTempFilePath({canvas:node,fileType:jpg?'jpg':'png',quality:.9,success:r=>resolve(r.tempFilePath),fail:reject},this));
       if(this._ready){
