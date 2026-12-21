@@ -88,6 +88,8 @@
 .te-edge{position:absolute;width:3px;margin-left:-1.5px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.18) 50%,rgba(0,0,0,.28)),var(--edge,#d8cdb8);transform:rotateY(90deg)}
 .te-l1,.te-r1{top:.9%;height:78.6%}
 .te-l2,.te-r2{top:82.1%;height:17%}
+.te-layout-poster .te-l1,.te-layout-poster .te-r1{top:3.3%;height:63.1%}
+.te-layout-poster .te-l2,.te-layout-poster .te-r2{top:69.6%;height:27.1%}
 .te-l1,.te-l2{left:0}
 /* 拆盲盒：翻到正面时工艺层整片流过一遍光（动画优先于 turn.wxs 写入的行内透明度） */
 @keyframes teReveal{0%{opacity:0;background-position:0% 0%}40%{opacity:.85}100%{opacity:0;background-position:100% 100%}}

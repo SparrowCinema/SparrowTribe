@@ -50,8 +50,8 @@
     Object.keys(raw).slice(0, 12000).forEach(function (k) { if (!TIX_KEY.test(k)) return; var e = cleanTixEntry(raw[k]); if (e) out[k] = e; });
     return out;
   }
-  // 票根手绘风格（2026-11-21）：d＝收藏册默认风格，f＝按影片单独选的风格；风格名由客户端 ticket-sketch.js 校验和换算，这里只检查格式
-  var ART_STYLE = /^[a-z][a-z-]{1,23}$/;
+  // 票根手绘风格与票面版式（2026-11-21 / 2026-12-21）：d＝收藏册默认风格，f＝按影片单独选的风格；可选 ld＝默认票面版式，lk＝按票根键单独选的版式
+  var ART_STYLE = /^[a-z][a-z-]{1,23}$/, ART_LAYOUT = /^(classic|poster)$/;
   function cleanArt(raw) {
     var out = { d: { s: '', t: 0 }, f: {} };
     if (!raw || typeof raw !== 'object') return out;
@@ -62,12 +62,31 @@
       if (e.del) out.f[id] = { del: 1, t: num(e.t) };
       else if (ART_STYLE.test(String(e.s || ''))) out.f[id] = { s: e.s, t: num(e.t) };
     });
+    if (raw.ld && typeof raw.ld === 'object') {
+      var ls = ART_LAYOUT.test(String(raw.ld.s || '')) ? raw.ld.s : '', lt = num(raw.ld.t);
+      if (ls || lt) out.ld = { s: ls, t: lt };
+    }
+    var lk = raw.lk && typeof raw.lk === 'object' ? raw.lk : null;
+    if (lk) {
+      var outLk = {};
+      Object.keys(lk).slice(0, 12000).forEach(function (k) {
+        var e = lk[k]; if (!TIX_KEY.test(k) || !e || typeof e !== 'object') return;
+        if (e.del) outLk[k] = { del: 1, t: num(e.t) };
+        else if (ART_LAYOUT.test(String(e.s || ''))) outLk[k] = { s: e.s, t: num(e.t) };
+      });
+      if (Object.keys(outLk).length) out.lk = outLk;
+    }
     return out;
   }
   function mergeArt(a, b) {
     a = cleanArt(a); b = cleanArt(b);
     var out = { d: b.d.t > a.d.t ? b.d : a.d, f: {} };
     Object.keys(a.f).concat(Object.keys(b.f)).forEach(function (id) { var x = a.f[id], y = b.f[id]; out.f[id] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    var ald = a.ld || { s: '', t: 0 }, bld = b.ld || { s: '', t: 0 }, mld = bld.t > ald.t ? bld : ald;
+    if (mld.s || mld.t) out.ld = mld;
+    var alk = a.lk || {}, blk = b.lk || {}, mlk = {};
+    Object.keys(alk).concat(Object.keys(blk)).forEach(function (k) { var x = alk[k], y = blk[k]; mlk[k] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    if (Object.keys(mlk).length) out.lk = mlk;
     return out;
   }
   // 同一张票根取较新的一份；典藏编号 n、发行序号 q 一旦有了就不能被丢掉（2026-11-22）：

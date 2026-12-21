@@ -53,6 +53,42 @@
       return overrides;
     }catch(_){return null;}
   }
+  // 票面版式（2026-12-21）：经典纸质（默认，不影响老用户）/ 全画幅典藏（全出血海报 + 氛围渐变 + 持票人与放映制式点亮）
+  const layouts=[
+    {id:"classic",label:"经典纸质"},
+    {id:"poster",label:"全画幅典藏"}
+  ];
+  const layoutStorageKey="sparrow-ticket-layout";
+  const ticketLayoutStorageKey="sparrow-ticket-layout-by-key";
+  const layoutMetaKey="sparrow-ticket-layout-meta";
+  const normalizeLayout=value=>value==="poster"?"poster":"classic";
+  const ticketLayoutOptions=[{id:"",label:"跟随收藏册"},...layouts];
+  const ticketKeyPattern=/^[\w-]{1,80}\|\d{4}-\d{2}-\d{2}(\|[2-9])?$/;
+
+  function parseTicketLayouts(raw){
+    try{
+      const values=JSON.parse(raw||"{}");
+      if(!values||typeof values!=="object"||Array.isArray(values))return new Map();
+      return new Map(Object.entries(values).filter(([key,layout])=>ticketKeyPattern.test(key)&&(layout==="classic"||layout==="poster")));
+    }catch(_){return new Map();}
+  }
+  function readTicketLayouts(read){
+    try{return parseTicketLayouts(read(ticketLayoutStorageKey));}catch(_){return new Map();}
+  }
+  function saveTicketLayout(read,write,ticketKey,layout){
+    if(typeof ticketKey!=="string"||!ticketKeyPattern.test(ticketKey)||(layout!==""&&layout!=="classic"&&layout!=="poster"))return null;
+    try{
+      const overrides=parseTicketLayouts(read(ticketLayoutStorageKey));
+      if(layout)overrides.set(ticketKey,layout);
+      else overrides.delete(ticketKey);
+      write(ticketLayoutStorageKey,JSON.stringify(Object.fromEntries(overrides)));
+      return overrides;
+    }catch(_){return null;}
+  }
+  function readLayoutMeta(read){try{const m=JSON.parse(read(layoutMetaKey)||"{}");return {d:+m.d||0,k:m.k&&typeof m.k==="object"&&!Array.isArray(m.k)?m.k:{}};}catch(_){return {d:0,k:{}};}}
+  function markLayout(read,write,ticketKey,at){
+    try{const m=readLayoutMeta(read),t=Math.max(at||Date.now(),(ticketKey?+m.k[ticketKey]||0:m.d)+1);if(ticketKey)m.k[ticketKey]=t;else m.d=t;write(layoutMetaKey,JSON.stringify(m));return true;}catch(_){return false;}
+  }
   // 云端同步（2026-11-21）：两个风格设置各自记一个修改时间（META_KEY），随个人档案的 art 字段同步，合并时逐项取较新的
   const metaKey="sparrow-ticket-art-meta";
   function readMeta(read){try{const m=JSON.parse(read(metaKey)||"{}");return {d:+m.d||0,f:m.f&&typeof m.f==="object"&&!Array.isArray(m.f)?m.f:{}};}catch(_){return {d:0,f:{}};}}
@@ -65,9 +101,17 @@
     try{const d=read(storageKey);if(d&&normalize(d)===d)out.d.s=d;}catch(_){}
     films.forEach((s,id)=>{out.f[id]={s,t:+m.f[id]||0};});
     Object.keys(m.f).forEach(id=>{if(!films.has(id)&&filmIdPattern.test(id))out.f[id]={del:1,t:+m.f[id]||0};});
+    // 票面版式（可选字段，未改过时不写入，保持旧档案结构不变）
+    const lm=readLayoutMeta(read),tLayouts=readTicketLayouts(read);
+    let ld="";try{const v=read(layoutStorageKey);if(v==="classic"||v==="poster")ld=v;}catch(_){}
+    if(ld||lm.d)out.ld={s:ld,t:lm.d};
+    const lk={};
+    tLayouts.forEach((s,k)=>{lk[k]={s,t:+lm.k[k]||0};});
+    Object.keys(lm.k).forEach(k=>{if(!tLayouts.has(k)&&ticketKeyPattern.test(k))lk[k]={del:1,t:+lm.k[k]||0};});
+    if(Object.keys(lk).length)out.lk=lk;
     return out;
   }
-  // 把云端的风格设置合进本机：逐项取较新的；返回是否有变化
+  // 把云端的风格与版式设置合进本机：逐项取较新的；返回是否有变化
   function applyArt(read,write,remote){
     if(!remote||typeof remote!=="object")return false;
     try{
@@ -87,7 +131,24 @@
       });
       if(changed)write(filmStorageKey,JSON.stringify(Object.fromEntries(films)));
       write(metaKey,JSON.stringify(m));
-      return changed;
+      const lm=readLayoutMeta(read),tLayouts=readTicketLayouts(read);let lChanged=false,lkChanged=false;
+      const rld=remote.ld||{};
+      if(+rld.t>lm.d&&typeof rld.s==="string"){
+        const s=(rld.s==="classic"||rld.s==="poster")?rld.s:"";
+        const curLd=(local.ld&&local.ld.s)||"";
+        if(s!==curLd){write(layoutStorageKey,s||"classic");lChanged=true;}
+        lm.d=+rld.t;
+      }
+      const rlk=remote.lk&&typeof remote.lk==="object"?remote.lk:{};
+      Object.keys(rlk).forEach(k=>{
+        const e=rlk[k];if(!ticketKeyPattern.test(k)||!e||!(+e.t>(+lm.k[k]||0)))return;
+        if(e.del){if(tLayouts.delete(k)){lChanged=true;lkChanged=true;}}
+        else if(e.s==="classic"||e.s==="poster"){if(tLayouts.get(k)!==e.s){tLayouts.set(k,e.s);lChanged=true;lkChanged=true;}}
+        lm.k[k]=+e.t;
+      });
+      if(lkChanged)write(ticketLayoutStorageKey,JSON.stringify(Object.fromEntries(tLayouts)));
+      if(lm.d||Object.keys(lm.k).length)write(layoutMetaKey,JSON.stringify(lm));
+      return changed||lChanged;
     }catch(_){return false;}
   }
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -690,5 +751,6 @@
     }
   }
 
-  return {styles,storageKey,normalize,filmStyleOptions,readFilmStyles,saveFilmStyle,markArt,artSnapshot,applyArt,stylize,paint};
+  return {styles,storageKey,normalize,filmStyleOptions,readFilmStyles,saveFilmStyle,markArt,artSnapshot,applyArt,stylize,paint,
+    layouts,layoutStorageKey,ticketLayoutStorageKey,normalizeLayout,ticketLayoutOptions,readTicketLayouts,saveTicketLayout,markLayout};
 });
