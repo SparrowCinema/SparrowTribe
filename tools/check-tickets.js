@@ -463,6 +463,47 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
   T.drawWall(fake(940,1800).getContext(),[rP],'front',[null],'',fake);
   assert(T.stubMask(rP,fake,210),'stubMask works on poster layout');
   assert(T.backMask(rP,fake,210),'backMask works on poster layout');
+  // 全画幅工艺对齐与升级回归（2026-12-21）：
+  // 1) artMask 按 POSTER_ART（420×524）比例取样，避免以经典 SOURCE（372×330）拉伸偏移，并在下缘做 destination-in 渐隐
+  {
+    const created=[], ops=[], comp=[];
+    const probeFake=(w,h)=>{
+      created.push([w,h]);
+      const ctx=new Proxy({},{
+        get:(o,k)=>k in o?o[k]:(k==='canvas'?{width:w,height:h}:k==='measureText'?(t=>({width:String(t).length*10})):k==='createLinearGradient'||k==='createRadialGradient'||k==='createPattern'?(()=>({addColorStop(){}})):k==='getImageData'?(()=>({data:new Uint8ClampedArray(4*w*h)})):k==='createImageData'?(()=>({data:new Uint8ClampedArray(4*w*h)})):(...a)=>{ops.push([w,h,k,a]);}),
+        set:(o,k,v)=>{o[k]=v;if(k==='globalCompositeOperation')comp.push(v);return true;}
+      });
+      return {width:w,height:h,getContext:()=>ctx};
+    };
+    const img={naturalWidth:600,naturalHeight:900,width:600,height:900};
+    const recRim={...rP,look:{...rP.look,craft:'-r'}};
+    const pm=T.artMask(recRim,img,probeFake,210);
+    assert(pm&&pm.fx==='a-rim','poster artMask returns rim mask');
+    assert(created.some(([w,h])=>w===210&&h===262),'poster artMask samples POSTER_ART aspect 210x262 (not classic SOURCE)');
+    assert(ops.some(([, ,k,a])=>k==='drawImage'&&a[0]===img&&a[7]===420&&a[8]===524),'poster artMask crops poster into POSTER_ART 420x524');
+    assert(comp.includes('destination-in'),'poster artMask applies lower fade mask');
+    // 经典模式仍按 SOURCE（372×330）取样，互不干扰
+    created.length=0;ops.length=0;
+    const cm=T.artMask({...recRim,layout:'classic'},img,probeFake,210);
+    assert(cm&&cm.fx==='a-rim','classic artMask returns rim mask');
+    assert(created.some(([w,h])=>w===186&&h===165),'classic artMask samples SOURCE aspect 186x165');
+    // stubMask / backMask 在全画幅下使用圆角内框裁切
+    ops.length=0;
+    T.stubMask(recRim,probeFake,210);
+    assert(ops.some(([,,k,a])=>k==='roundRect'&&a[0]===15&&a[1]===T.POSTER_TEAR+15&&a[4]===15),'poster stubMask clips inside rounded inner stub frame');
+    ops.length=0;
+    T.backMask(recRim,probeFake,210);
+    assert(ops.some(([,,k,a])=>k==='roundRect'&&a[0]===20&&a[1]===18&&a[4]===18),'poster backMask clips inside rounded back frame');
+  }
+  // 2) 全画幅制式专属工艺（胶片 / 巨幕 / 修复）均进入 foilMask，且带光预览不报错
+  for (const [fmt,hall] of [['35mm 胶片','1号厅'],['IMAX','IMAX厅'],['4K修复','艺术厅']]) {
+    const recF={...rP,format:fmt,hall};
+    assert(T.formatCraft(recF),'formatCraft detected for '+fmt);
+    calls.length=0;
+    assert.equal(T.foilMask(fake(210,432).getContext(),recF,'front',{x:0,y:0,w:210,h:432},fake,true),true,'poster foilMask succeeds for '+fmt);
+    assert(calls.some(c=>c[0]==='stroke'||c[0]==='fill'),'poster foilMask draws foil geometry for '+fmt);
+    T.draw(fake(420,864).getContext(),recF,'front',null,{x:0,y:0,w:420,h:864},fake,{x:.4,y:.3});
+  }
 }
 // 大票根墙 / 密排拼图的画布尺寸不超过 iOS 约 1670 万像素上限
 for(const n of [1,4,12,13,48,96,180]){const l=T.wallLayout(n);assert(l.width*l.height<16.7e6,'canvas '+n);assert.equal(l.rects.length,n);}

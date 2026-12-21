@@ -268,7 +268,7 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
 /* 全画幅典藏版式：圆角与缺口在 68% 处，3D 侧边纸厚与高光随之对齐 */
 .ticket-flip[data-layout=poster] .ticket-edge.te-l1,.ticket-flip[data-layout=poster] .ticket-edge.te-r1{top:3.3%;height:63.1%}
 .ticket-flip[data-layout=poster] .ticket-edge.te-l2,.ticket-flip[data-layout=poster] .ticket-edge.te-r2{top:69.6%;height:27.1%}
-.ticket-flip[data-layout=poster][data-shine=spectrum] .ticket-front::after{inset:1% 1%;border-radius:6.5%/3.2%}
+.ticket-flip[data-layout=poster][data-shine=spectrum] .ticket-front::after{inset:1.5% 2%;border:0;border-image:none;border-radius:6.5%/3.2%;background:radial-gradient(ellipse at var(--gx,42%) var(--gy,35%),var(--metal-highlight,#ffe1ac8c),transparent 48%);opacity:.14}
 /* 首页「排片表」右侧现场签到快捷入口 + 网页扫码弹窗（2026-11-28） */
 .sched-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
 .sched-head .sec{margin:0}

@@ -1258,7 +1258,7 @@ function paper(surface,key,side,createCanvas) {
 }
 
 // Draw the light into the preview so it follows the card even on native canvases.
-function previewSheen(surface,metal,side,light) {
+function previewSheen(surface,metal,side,light,posterMode=false) {
   const bright=metal.stops[metal.stops.length-2];
   const spectrum=metal.kind==="spectrum";
   const soft=metal.kind==="soft";
@@ -1269,16 +1269,16 @@ function previewSheen(surface,metal,side,light) {
   surface.fillStyle=fill;
   surface.fillRect(0,0,W,H);
   if (soft) return;
-  const start=side==="front"?SOURCE.x:63;
-  const end=side==="front"?SOURCE.x+SOURCE.w:W-63;
+  const start=side==="front"?(posterMode?8:SOURCE.x):63;
+  const end=side==="front"?(posterMode?W-8:SOURCE.x+SOURCE.w):W-63;
   const band=surface.createLinearGradient(start,y-115,end,y+115);
   band.addColorStop(0,metal.stops[0]+"88");
   band.addColorStop(Math.max(.08,Math.min(.92,light.x)),bright+"ff");
   band.addColorStop(1,metal.stops[metal.stops.length-1]+"99");
   surface.strokeStyle=band;surface.lineWidth=spectrum?3.3:2.3;
   if (side==="front") {
-    const {x,y,w,h}=SOURCE;
-    surface.strokeRect(x-1,y-1,w+2,h+2);
+    if (posterMode) {ticketPath(surface,"poster",1.1);surface.stroke();}
+    else {const {x,y,w,h}=SOURCE;surface.strokeRect(x-1,y-1,w+2,h+2);}
   } else {
     surface.beginPath();surface.arc(W/2,283,149,0,Math.PI*2);surface.stroke();
   }
@@ -1498,6 +1498,111 @@ function drawPosterTitle(surface,title,subtitle,x,y,finish,atm) {
   }
   surface.restore();
 }
+// 全画幅典藏专属工艺（2026-12-21 升级）：凹压撕线 + 缺口微压边、副券微浮雕盲压暗记、制式专属烫印工艺（胶片齿孔 / 巨幕棱镜弧角 / 修复银盐微刻）
+function drawPosterTearPerforation(surface,atm) {
+  if (surface.__foilMask===true) return;
+  surface.save();
+  for (let px=POSTER_NOTCH_D+10;px<=W-POSTER_NOTCH_D-14;px+=9.5) {
+    const pw=4.8,ph=1.5;
+    surface.fillStyle="rgba(0,0,0,.52)";
+    surface.beginPath();if (surface.roundRect) surface.roundRect(px,POSTER_TEAR-.95,pw,ph,.75); else surface.rect(px,POSTER_TEAR-.95,pw,ph);surface.fill();
+    surface.fillStyle=hexRgba(atm.rim,.38);
+    surface.fillRect(px+.3,POSTER_TEAR+.7,pw-.6,.75);
+  }
+  // 胶囊缺口内缘微光压痕（圆心与 ticketPath 缺口同心，半径略大 1.2px 落在票面内侧）
+  const ny=POSTER_TEAR,nd=POSTER_NOTCH_D,nr=POSTER_NOTCH_R,rx=W-nd+nr,lx=nd-nr;
+  surface.strokeStyle=hexRgba(atm.rim,.26);surface.lineWidth=.8;
+  surface.beginPath();surface.arc(lx,ny,nr+1.2,-Math.PI/2,Math.PI/2,false);surface.stroke();
+  surface.beginPath();surface.arc(rx,ny,nr+1.2,-Math.PI/2,Math.PI/2,true);surface.stroke();
+  surface.restore();
+}
+function paintPosterBlindMarkShape(ctx,kind) {
+  ctx.lineCap="round";ctx.lineJoin="round";
+  if (kind==="aperture") {
+    const cx=366,cy=634,r=16;
+    ctx.lineWidth=1.05;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=.7;ctx.beginPath();ctx.arc(cx,cy,r*.46,0,Math.PI*2);ctx.stroke();
+    for (let i=0;i<6;i++) {
+      const a=i*Math.PI/3,a2=a+Math.PI/2.4;
+      ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*.46,cy+Math.sin(a)*r*.46);ctx.lineTo(cx+Math.cos(a2)*r*.96,cy+Math.sin(a2)*r*.96);ctx.stroke();
+    }
+  } else if (kind==="scale") {
+    ctx.lineWidth=.8;
+    ctx.beginPath();ctx.moveTo(394,624);ctx.lineTo(394,782);ctx.stroke();
+    for (let i=0,y=624;y<=782;y+=6,i++) {
+      const len=i%4===0?7.5:i%2===0?4.5:2.5;
+      ctx.beginPath();ctx.moveTo(394-len,y);ctx.lineTo(394,y);ctx.stroke();
+    }
+  } else if (kind==="seal") {
+    const cx=366,cy=634;
+    ctx.lineWidth=1.05;ctx.beginPath();ctx.arc(cx,cy,15.5,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=.65;ctx.beginPath();ctx.arc(cx,cy,11.5,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=.8;
+    for (let i=0;i<4;i++) {const a=i*Math.PI/2;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*2.5,cy+Math.sin(a)*2.5);ctx.lineTo(cx+Math.cos(a)*7.5,cy+Math.sin(a)*7.5);ctx.stroke();}
+  } else {
+    ctx.lineWidth=1;
+    const x1=346,y1=622,x2=386,y2=646,arm=6.5;
+    for (const [cx,cy,sx,sy] of [[x1,y1,1,1],[x2,y1,-1,1],[x1,y2,1,-1],[x2,y2,-1,-1]]) {
+      ctx.beginPath();ctx.moveTo(cx+sx*arm,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+sy*arm);ctx.stroke();
+    }
+    ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(363,634);ctx.lineTo(369,634);ctx.moveTo(366,631);ctx.lineTo(366,637);ctx.stroke();
+  }
+}
+function drawPosterBlindMark(surface,record,atm) {
+  if (surface.__foilMask===true) return;
+  const {id}=blindMarkOf(record);
+  surface.save();
+  surface.save();surface.translate(-.65,-.65);surface.strokeStyle=hexRgba(atm.rim,.26);paintPosterBlindMarkShape(surface,id);surface.restore();
+  surface.save();surface.translate(.75,.85);surface.strokeStyle="rgba(0,0,0,.42)";paintPosterBlindMarkShape(surface,id);surface.restore();
+  surface.restore();
+}
+function drawPosterFormatCraft(surface,record,finish) {
+  const fc=formatCraft(record);
+  if (!fc) return;
+  const isMask=surface.__foilMask===true;
+  surface.save();
+  if (fc.id==="film") {
+    // 胶片场：海报极窄暗边内侧压一列半透烫银胶片齿孔（自动进入 foilMask 转动反光）
+    const foil=foilGradient(surface,6,40,W-6,410,"silver");
+    surface.fillStyle=foil;surface.strokeStyle=foil;surface.globalAlpha=isMask?.92:.58;
+    for (let py=48;py<=394;py+=26) {
+      for (const px of [7.5,W-12]) {
+        surface.beginPath();
+        if (surface.roundRect) surface.roundRect(px,py,4.5,8.5,1.2); else surface.rect(px,py,4.5,8.5);
+        surface.fill();
+      }
+    }
+  } else if (fc.id==="plf") {
+    // 巨幕场：贴合圆角轮廓的钴蓝棱镜折光弧角（上下四角，转动泛起冷蓝棱光）
+    const foil=foilGradient(surface,0,0,W,H,"cobalt");
+    surface.strokeStyle=foil;surface.lineWidth=1.85;surface.lineCap="round";surface.globalAlpha=isMask?.95:.78;
+    const o=8.5,r=POSTER_RADIUS-o,arm=16;
+    for (const [cx,cy,sx,sy,a1,a2] of [
+      [o+r,o+r,-1,-1,Math.PI,Math.PI*1.5],
+      [W-o-r,o+r,1,-1,-Math.PI/2,0],
+      [W-o-r,H-o-r,1,1,0,Math.PI/2],
+      [o+r,H-o-r,-1,1,Math.PI/2,Math.PI]
+    ]) {
+      surface.beginPath();
+      surface.arc(cx,cy,r,a1,a2);
+      surface.stroke();
+      surface.beginPath();
+      surface.moveTo(cx+sx*r,cy);surface.lineTo(cx+sx*r,cy-sy*arm);
+      surface.moveTo(cx,cy+sy*r);surface.lineTo(cx-sx*arm,cy+sy*r);
+      surface.stroke();
+    }
+  } else if (fc.id==="restored") {
+    // 修复版：四角银盐微刻取景角线 + 定位微星点
+    const foil=foilGradient(surface,16,16,W-16,H-16,finish==="blind"||finish==="matte"?"pearl":finish);
+    surface.strokeStyle=foil;surface.fillStyle=foil;surface.lineWidth=.95;surface.globalAlpha=isMask?.9:.68;
+    const m=18,arm=11;
+    for (const [cx,cy,sx,sy] of [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]]) {
+      surface.beginPath();surface.moveTo(cx+sx*arm,cy);surface.lineTo(cx,cy);surface.lineTo(cx,cy+sy*arm);surface.stroke();
+      surface.beginPath();surface.arc(cx+sx*3.2,cy+sy*3.2,1.15,0,Math.PI*2);surface.fill();
+    }
+  }
+  surface.restore();
+}
 function drawPosterFront(surface,record,image,rect,createCanvas) {
   const isMask=surface.__foilMask===true;
   const {palette,finish,texture}=record.look;
@@ -1542,7 +1647,8 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
     surface.globalAlpha=.18;paintPaper(surface,texture,createCanvas);
     surface.restore();
   }
-  // 2. 顶部极简徽标与典藏章
+  // 2. 制式专属烫印工艺 + 顶部极简徽标与典藏章
+  drawPosterFormatCraft(surface,record,finish);
   const tagline=headTag(record);
   if (tagline) {
     text(surface,tagline,W-22,34,{size:10.5,weight:700,align:"right",ink:foilGradient(surface,W-120,24,W-22,38,record.slam?"gold":finish)});
@@ -1561,16 +1667,16 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
   if (!isMask) {
     text(surface,placeStr,W/2,562,{size:14,weight:500,font:SANS,align:"center",max:364,ink:"rgba(255,244,224,.92)"});
   }
-  // 缺口之间的极细虚线撕痕
-  if (!isMask) {
-    surface.save();
-    surface.strokeStyle=hexRgba(atm.rim,.22);surface.lineWidth=.8;surface.setLineDash([4,5]);
-    surface.beginPath();surface.moveTo(POSTER_NOTCH_D+10,POSTER_TEAR);surface.lineTo(W-POSTER_NOTCH_D-10,POSTER_TEAR);surface.stroke();
-    surface.restore();
-  }
-  // 5. 缺口下方副券：TICKET HOLDER + 2×3 放映制式点亮阵 + 厅座/专题尾注
+  // 立体凹压撕线 + 缺口微压边
+  drawPosterTearPerforation(surface,atm);
+  // 5. 缺口下方副券：微浮雕盲压暗记 + TICKET HOLDER + 2×3 放映制式点亮阵 + 厅座/专题尾注
+  drawPosterBlindMark(surface,record,atm);
   if (!isMask) {
     text(surface,"TICKET HOLDER",W/2,624,{size:8.5,weight:600,font:LATIN,spacing:2.4,align:"center",ink:"rgba(255,244,224,.50)",max:300});
+    surface.save();
+    surface.strokeStyle=hexRgba(atm.rim,.22);surface.lineWidth=.7;
+    surface.beginPath();surface.moveTo(W/2-78,621);surface.lineTo(W/2-54,621);surface.moveTo(W/2+54,621);surface.lineTo(W/2+78,621);surface.stroke();
+    surface.restore();
   }
   const holderText=String(record.holder||"").trim() || "SPARROW PASS";
   const holderLatin=/^[\x20-\x7e]+$/.test(holderText);
@@ -1593,7 +1699,7 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
   surface.restore();
   if (!isMask) {
     surface.save();
-    surface.strokeStyle=hexRgba(atm.rim,.16);surface.lineWidth=.7;
+    surface.strokeStyle=hexRgba(atm.rim,.18);surface.lineWidth=.75;
     surface.beginPath();
     if (surface.roundRect) surface.roundRect(14,POSTER_TEAR+14,W-28,H-POSTER_TEAR-28,16);
     else surface.rect(14,POSTER_TEAR+14,W-28,H-POSTER_TEAR-28);
@@ -1617,8 +1723,8 @@ function draw(surface,record,side,image,rect,createCanvas,light) {
     paper(surface,texture,"back",createCanvas);
     surface.strokeStyle=foilGradient(surface,20,620,390,226,finish);surface.lineWidth=.85;
     if (posterMode && surface.roundRect) {
-      surface.beginPath();surface.roundRect(15,18,W-30,H-36,20);surface.stroke();
-      surface.beginPath();surface.roundRect(21,24,W-42,H-48,15);surface.stroke();
+      surface.beginPath();surface.roundRect(20,18,W-40,H-36,18);surface.stroke();
+      surface.beginPath();surface.roundRect(25,23,W-50,H-46,14);surface.stroke();
     } else {
       surface.strokeRect(15,22,W-30,H-44);surface.strokeRect(20,28,W-40,H-56);
     }
@@ -1645,7 +1751,7 @@ function draw(surface,record,side,image,rect,createCanvas,light) {
     rule(surface,601,bright+"75",59,W-59);
     text(surface,record.title,W/2,record.note?644:652,{...centre,size:21,weight:650,max:331});
     if (record.note) text(surface,"“"+String(record.note).replace(/\s+/g," ").trim()+"”",W/2,676,{...centre,size:11.5,weight:400,font:SERIF,max:336,ink:bright+"c8"});
-    rule(surface,TEAR,bright+"6b",24,W-24,true);
+    rule(surface,TEAR,bright+"6b",posterMode?30:24,W-(posterMode?30:24),true);
     // 撕线下方（2026-11-22 改版）：左边发行序号（封版后带总数）与本场序号，右边验真二维码，底部日期城市、盲文、SPARROW CINEMA。
     // 内框线在 y=836 / 842，最后一行要在 828 以上，不能压到框线
     const ed=editionLines(record),qr=record.issue ? qrFor(record.serial) : null,lx=36,maxw=qr?262:W-72;
@@ -1726,7 +1832,7 @@ function draw(surface,record,side,image,rect,createCanvas,light) {
       text(surface,"SPARROW CINEMA",W/2,821,{size:10,font:MONO,align:"center",ink:accent});
     }
   }
-  if (light) previewSheen(surface,metal,side,light);
+  if (light) previewSheen(surface,metal,side,light,posterMode);
   surface.restore();
   if (!surface.__foilMask && createCanvas && rect.w>=CRAFT_MIN && foilLayers(record.look).length) foilTexture(surface,record,side,rect,createCanvas,!!image);
 }
@@ -2010,8 +2116,8 @@ function paintPattern(m,kind,w,h,rand,u,gap=1) { // gap：间距倍数，背面�
     for (let y=u;y<h;y+=fh+gx) for (let x=u;x<w;x+=fw+gx) {m.beginPath();(m.roundRect?m.roundRect(x,y,fw,fh,u*.9):m.rect(x,y,fw,fh));m.stroke();}
   }
 }
-function artMaskCanvas(record,image,kind,createCanvas,mw) {
-  const mh=Math.max(1,Math.round(mw*SOURCE.h/SOURCE.w)),rand=seeded(hashAppearance("art|"+(record.id||record.key||"")+kind));
+function artMaskCanvas(record,image,kind,createCanvas,mw,box=SOURCE) {
+  const mh=Math.max(1,Math.round(mw*box.h/box.w)),rand=seeded(hashAppearance("art|"+(record.id||record.key||"")+kind));
   let mask;
   try {mask=createCanvas(mw,mh);} catch (error) {return null;}
   const m=mask.getContext("2d");
@@ -2020,7 +2126,7 @@ function artMaskCanvas(record,image,kind,createCanvas,mw) {
   if (!geometric) {
     try {
       const probe=createCanvas(mw,mh),p=probe.getContext("2d");
-      p.save();p.scale(mw/SOURCE.w,mh/SOURCE.h);p.translate(-SOURCE.x,-SOURCE.y);cropCover(p,image,record.crop);p.restore();
+      p.save();p.scale(mw/box.w,mh/box.h);p.translate(-box.x,-box.y);cropCover(p,image,record.crop,box);p.restore();
       const data=p.getImageData(0,0,mw,mh).data;L=new Float32Array(mw*mh);
       for (let i=0;i<L.length;i++) L[i]=(data[i*4]*.299+data[i*4+1]*.587+data[i*4+2]*.114)/255;
     } catch (error) {L=null;}
@@ -2125,17 +2231,24 @@ function artMask(record,image,createCanvas,w) {
   const kind=parseCraft(record.look?.craft).art;
   if (!kind || !image) return null;
   const posterMode=isPosterLayout(record),box=posterMode?POSTER_ART:SOURCE;
-  const mw=Math.round(w*box.w/W),mask=artMaskCanvas(record,image,kind,createCanvas,Math.max(40,mw));
+  const mw=Math.round(w*box.w/W),mask=artMaskCanvas(record,image,kind,createCanvas,Math.max(40,mw),box);
   if (!mask) return null;
   let full;
   try {full=createCanvas(w,Math.round(w*H/W));} catch (error) {return null;}
   const k=w/W,m=full.getContext("2d");
-  if (posterMode) {m.save();m.scale(k,k);frame(m,"poster");m.drawImage(mask,box.x,box.y,box.w,box.h);m.restore();}
-  else m.drawImage(mask,box.x*k,box.y*k,box.w*k,box.h*k);
+  if (posterMode) {
+    m.save();m.scale(k,k);frame(m,"poster");m.drawImage(mask,box.x,box.y,box.w,box.h);
+    // 海报下缘随渐隐区自然淡出，在片名（y=474）之前完全融隐，避免压字或生硬截断
+    m.globalCompositeOperation="destination-in";
+    const fade=m.createLinearGradient(0,0,0,box.h);
+    fade.addColorStop(0,"#fff");fade.addColorStop(.58,"#fff");fade.addColorStop(.74,"rgba(255,255,255,.32)");fade.addColorStop(.86,"rgba(255,255,255,0)");fade.addColorStop(1,"rgba(255,255,255,0)");
+    m.fillStyle=fade;m.fillRect(0,0,W,box.h);
+    m.restore();
+  } else m.drawImage(mask,box.x*k,box.y*k,box.w*k,box.h*k);
   full.fx=ART_FX[mask.kind];
   return full;
 }
-// 副券隐形防伪光油 + 信息区无色盲压暗记遮罩（2026-11-28）：静止时不可见，转动或导出烘焙时在撕线下方与盲压暗记处泛起克制的透明亮油/珠光微光
+// 副券隐形防伪光油 + 信息区无色盲压暗记遮罩（2026-11-28 / 2026-12-21 全画幅圆角内框对齐）：静止时不可见，转动或导出烘焙时泛起克制的透明亮油/珠光微光
 function stubMask(record,createCanvas,w) {
   if (!createCanvas) return null;
   const h=Math.round(w*H/W),k=w/W;let full;
@@ -2145,11 +2258,19 @@ function stubMask(record,createCanvas,w) {
   const rand=seeded(hashAppearance("stubmask|"+((record && (record.id||record.key))||"")));
   m.save();m.scale(k,k);
   frame(m,posterMode?"poster":"classic");
-  // 1 信息区无色盲压暗记的侧光微亮（仅经典纸质版式）
-  if (!posterMode) {m.save();m.strokeStyle="#fff";m.globalAlpha=.72;paintBlindMarkShape(m,bmark);m.restore();}
-  // 2 副券区隐形防伪光油（只在撕线以下，不干扰影厅/座位/版本正文）
+  // 1 信息区无色盲压暗记的侧光微亮（经典与全画幅各自按版式定位）
+  m.save();m.strokeStyle="#fff";m.globalAlpha=posterMode?.64:.72;
+  if (posterMode) paintPosterBlindMarkShape(m,bmark);
+  else paintBlindMarkShape(m,bmark);
+  m.restore();
+  // 2 副券区隐形防伪光油（全画幅严格贴合副券圆角内框，不越界、不漏缺口线头）
   m.save();
-  m.beginPath();m.rect(14,tearY+4,W-28,H-tearY-14);m.clip();
+  m.beginPath();
+  if (posterMode) {
+    if (m.roundRect) m.roundRect(15,POSTER_TEAR+15,W-30,H-POSTER_TEAR-30,15);
+    else m.rect(15,POSTER_TEAR+15,W-30,H-POSTER_TEAR-30);
+  } else m.rect(14,TEAR+4,W-28,H-TEAR-14);
+  m.clip();
   m.strokeStyle="#fff";m.fillStyle="#fff";m.lineCap="round";
   if (kind==="guilloche") {
     m.lineWidth=.95;
@@ -2194,9 +2315,13 @@ function backMask(record,createCanvas,w) {
   const h=Math.round(w*H/W),k=w/W;let full;
   try {full=createCanvas(w,h);} catch (error) {return null;}
   const m=full.getContext("2d"),rand=seeded(hashAppearance("back|"+(record.id||record.key||"")+kind));
+  const posterMode=isPosterLayout(record);
   m.save();m.scale(k,k);
-  if (isPosterLayout(record)) {frame(m,"poster");}
-  m.beginPath();m.rect(20,18,W-40,H-36);m.clip();
+  if (posterMode) {frame(m,"poster");}
+  m.beginPath();
+  if (posterMode && m.roundRect) m.roundRect(20,18,W-40,H-36,18);
+  else m.rect(20,18,W-40,H-36);
+  m.clip();
   m.fillStyle="#fff";m.strokeStyle="#fff";
   const cx=W/2,cy=283;
   if (kind==="uv") {
