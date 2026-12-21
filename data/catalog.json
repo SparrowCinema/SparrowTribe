@@ -5601,6 +5601,29 @@
       ],
       "tz": "Europe/Amsterdam",
       "transit": "有轨电车 8 路至 Museumpark 站，或从 Beurs 站步行约 6 分钟"
+    },
+    {
+      "id": "sh-grand-cinema",
+      "short": "大光明·南京西路",
+      "name": "大光明电影院（南京西路店）",
+      "brand": "大光明电影院",
+      "store": "南京西路店",
+      "fmt": [
+        "LUXE"
+      ],
+      "halls": [
+        {
+          "id": "luxe",
+          "short": "LUXE千人厅",
+          "name": "LUXE千人厅"
+        }
+      ],
+      "city": "上海",
+      "geo": [
+        31.233175,
+        121.470894
+      ],
+      "addr": "上海市黄浦区南京西路216号"
     }
   ],
   "reg": {
