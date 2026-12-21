@@ -165,8 +165,12 @@ Page({
     const D = this.data.dense ? DENS.dense : DENS.std, K = D.K;
     this.ttCtx = null;
     if (dl.length) {
+      const qaForShow = s => {
+        const f = idx.F[s.id];
+        return f.qaShowKey && f.qaShowKey !== U.keyOf(s) ? null : U.qaOf(f);
+      };
       const postM = (U.Planner && U.Planner.POST_MIN) || 40;
-      let S = Math.min(...dl.map(s => U.toMin(s.t))), E = Math.max(...dl.map(s => Math.max(U.toMin(s.t) + U.durationOf(s, idx) + (U.showView(s, idx, data, picked).ev ? postM : 0), (U.qaOf(idx.F[s.id]) || {}).end || 0)));
+      let S = Math.min(...dl.map(s => U.toMin(s.t))), E = Math.max(...dl.map(s => Math.max(U.toMin(s.t) + U.durationOf(s, idx) + (U.showView(s, idx, data, picked).ev ? postM : 0), (qaForShow(s) || {}).end || 0)));
       // Only show the current-time marker inside the screening window (in the festival's local timezone).
       const dayTz = tzForList(dl), todayKey = U.TZ.nowParts(Date.now(), dayTz).dayKey, isToday = todayKey === day;
       // Leave 30–59 minutes before the first screening.
@@ -181,7 +185,7 @@ Page({
         if (!hs.length) return;
         const qas = [];
         cols.push({ key: v.id + h.id, vn: vShort(v), hn: hShort(h), qas, blocks: hs.map(s => {
-          const vw = U.showView(s, idx, data, picked), st = U.toMin(s.t), qa = U.qaOf(idx.F[s.id]);
+          const vw = U.showView(s, idx, data, picked), st = U.toMin(s.t), qa = qaForShow(s);
           if (qa) qas.push({ key: vw.key + '-qa', nm: '映后交流', id: s.id, top: PAD + Math.round((qa.start - S) * K), h: Math.max(D.qaH, Math.round((qa.end - qa.start) * K) - 6), label: qa.label });
           else if (vw.ev) { const pe = st + U.durationOf(s, idx), nx = Math.min(Infinity, ...hs.map(y => U.toMin(y.t)).filter(m => m > st)), pm = nx - pe >= postM ? postM : Math.min(30, nx - pe); if (pm >= 10) qas.push({ key: vw.key + '-post', nm: '映后', id: s.id, top: PAD + Math.round((pe - S) * K), h: Math.round(pm * K) - 6, label: U.fmt(pe) + '–' + U.fmt(pe + pm) }); }
           return Object.assign(vw, { top: PAD + Math.round((st - S) * K), h: Math.max(D.minH, Math.round(U.durationOf(s, idx) * K) - 6) });
