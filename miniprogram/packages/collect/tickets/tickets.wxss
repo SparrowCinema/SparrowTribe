@@ -215,3 +215,38 @@
 .poster-power{display:flex;align-items:center;gap:calc(14 * var(--r));font-size:var(--t-s);color:var(--muted);width:100%;max-width:420px;margin:calc(16 * var(--r)) 0 0 auto}
 .poster-power slider{flex:1;min-width:0;margin:0 calc(12 * var(--r))}
 .power-value{min-width:calc(64 * var(--r));text-align:right;color:var(--fg)}
+/* 专题票根收藏册书架与视图切换（2026-12-21） */
+.tk-vbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:calc(16 * var(--r));padding:calc(22 * var(--r)) 0 calc(10 * var(--r))}
+.tk-vseg{display:inline-flex;align-items:center;padding:calc(5 * var(--r));border:calc(1 * var(--r)) solid var(--line);border-radius:999px;background:var(--surface)}
+.tk-vtab{padding:calc(10 * var(--r)) calc(22 * var(--r));border-radius:999px;font-size:calc(21 * var(--fr));font-weight:600;line-height:1.25;color:var(--muted);white-space:nowrap}
+.tk-vtab.on{background:var(--fg);color:var(--bg)}
+.tk-vtools{display:flex;align-items:center;gap:calc(16 * var(--r));margin-left:auto}
+.tk-vtools .wall-score{margin:0;flex:none;white-space:nowrap}
+.tk-vtools .wall-export,.tk-bexp{flex:none;width:auto!important;margin:0!important;padding:calc(12 * var(--r)) calc(26 * var(--r))!important;border-radius:999px!important;background:#a66e3d!important;border:0!important;color:#fff!important;font-size:calc(21 * var(--fr))!important;font-weight:700;line-height:1.3!important}
+.tk-vtools .wall-export::after,.tk-bexp::after{border:0}
+.tk-cline{display:block;font-size:calc(18 * var(--fr));color:var(--muted);margin:0 0 calc(18 * var(--r))}
+.tk-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20 * var(--r)) calc(18 * var(--r));padding:calc(4 * var(--r)) 0 calc(16 * var(--r))}
+.tk-book{display:flex;flex-direction:column;border:calc(1 * var(--r)) solid var(--line);border-left:calc(8 * var(--r)) solid var(--accent);border-radius:calc(10 * var(--r)) calc(24 * var(--r)) calc(24 * var(--r)) calc(10 * var(--r));background:var(--surface);overflow:hidden;box-shadow:0 calc(8 * var(--r)) calc(24 * var(--r)) rgba(28,20,12,.14)}
+.tk-bstage{position:relative;width:100%;height:calc(248 * var(--r));overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tk-bfan{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.tk-bc{position:absolute;width:calc(104 * var(--r));height:calc(214 * var(--r));border-radius:calc(8 * var(--r));border-top:calc(5 * var(--r)) solid;box-shadow:0 calc(10 * var(--r)) calc(20 * var(--r)) rgba(0,0,0,.42);overflow:hidden;transform-origin:50% 82%}
+.tk-bc.ready{background:transparent!important;border-top-width:0}
+.tk-bc-img{display:block;width:100%;height:100%}
+.tk-bf-1 .tk-bc-0{width:calc(112 * var(--r));height:calc(230 * var(--r));z-index:2;transform:translateY(2%)}
+.tk-bf-2 .tk-bc-0{z-index:2;transform:translate(16%,2%) rotate(6deg)}
+.tk-bf-2 .tk-bc-1{z-index:1;transform:translate(-18%,4%) rotate(-8deg) scale(.94)}
+.tk-bf-3 .tk-bc-0{z-index:3;transform:translateY(1%) scale(1.02)}
+.tk-bf-3 .tk-bc-1{z-index:2;transform:translate(-40%,6%) rotate(-11deg) scale(.92)}
+.tk-bf-3 .tk-bc-2{z-index:1;transform:translate(40%,6%) rotate(11deg) scale(.92)}
+.tk-bmeta{display:flex;flex-direction:column;gap:calc(8 * var(--r));padding:calc(18 * var(--r)) calc(18 * var(--r)) calc(20 * var(--r))}
+.tk-btitle{font-family:"Songti SC",serif;font-size:calc(24 * var(--fr));font-weight:700;line-height:1.35;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk-bsub{font-size:calc(19 * var(--fr));color:var(--muted);line-height:1.35}
+.tk-bbadges,.tk-bhmeta{display:flex;flex-wrap:wrap;align-items:center;gap:calc(8 * var(--r))}
+.tk-bb{font-size:calc(17 * var(--fr));font-weight:700;line-height:1.25;padding:calc(4 * var(--r)) calc(12 * var(--r));border-radius:999px;background:rgba(142,42,34,.1);color:var(--accent);border:calc(1 * var(--r)) solid rgba(142,42,34,.28)}
+.tk-bb-slam{background:rgba(200,134,42,.14);color:#a86b18;border-color:rgba(200,134,42,.38)}
+.tk-bb-checkin{background:rgba(47,111,108,.12);color:var(--teal);border-color:rgba(47,111,108,.35)}
+.tk-bhead{margin:calc(4 * var(--r)) 0 calc(20 * var(--r));padding:calc(22 * var(--r)) calc(24 * var(--r));border:calc(1 * var(--r)) solid var(--line);border-left:calc(8 * var(--r)) solid var(--accent);border-radius:calc(12 * var(--r)) calc(24 * var(--r)) calc(24 * var(--r)) calc(12 * var(--r));background:var(--surface);display:flex;flex-direction:column;gap:calc(12 * var(--r))}
+.tk-bnav{display:flex;align-items:center;justify-content:space-between;gap:calc(16 * var(--r))}
+.tk-bhtitle{font-family:"Songti SC",serif;font-size:calc(30 * var(--fr));font-weight:700;line-height:1.3;color:var(--fg)}
+@media(min-width:700px){.tk-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+

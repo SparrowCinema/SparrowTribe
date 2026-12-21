@@ -2,6 +2,7 @@
 // 票根 = 某一次观影的皮肤（utils/ticketstore.js）；按年 → 月连续滚动，先给 48 张、触底再补；
 // 票面由页面里一块隐藏画布逐张画成图片（只画已加载的部分），缓存在本次打开期间；书脊模式不画图。
 const R=require('../../../utils/tickets.js');
+const Albums=require('../utils/ticket-albums.js');
 // 票根背面验真二维码（2026-11-22）
 try{R.setQR(require('../utils/qrcode.js').matrix);}catch(e){}
 const TitleFont=require('../utils/ticket-font.js');
@@ -14,7 +15,7 @@ const I=require('../../../utils/i18n.js');
 const CFG=require('../../../utils/cfg.js');
 const Fx=require('../../../utils/fx.js'); // 空状态胶片盘小动画
 const app=getApp();
-const DENS='sk-ticket-density',DENS_OPT=[['l','大图'],['m','中图'],['s','小图'],['spine','书脊']],STEP=48,PICK_MAX=24,PEND_STEP=60,TILE_W={l:300,m:200,s:130};
+const DENS='sk-ticket-density',VIEW_KEY='sk-ticket-view',DENS_OPT=[['l','大图'],['m','中图'],['s','小图'],['spine','书脊']],STEP=48,PICK_MAX=24,PEND_STEP=60,TILE_W={l:300,m:200,s:130},COVER_W=140;
 const say=phrase=>wx.showToast({title:I.tr(phrase),icon:'none'});
 const stock=(w,h)=>wx.createOffscreenCanvas({type:'2d',width:w,height:h});
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -43,17 +44,21 @@ const monthTitle=(g,en)=>g.id==='undated'?I.tr('日期待定'):en?`${['Jan','Feb
 
 Page({
   data:{i:{},ps:'',mode:'album',sum:{n:0,pending:0},query:'',text:'',years:[],year:'',facetsOpen:false,facets:[],chips:[],activeN:0,
+    viewMode:'timeline',showShelf:false,books:[],openBook:null,singleMonth:false,countLine:'',
     density:'m',densLabels:[],densIndex:1,layout:Art.normalizeLayout(),layoutLabels:[],layoutIndex:0,artStyle:Art.normalize(),artStyleLabels:[],artStyleIndex:0,yearLabels:[],yearIndex:0,filterLabel:'',front:true,groups:[],shown:0,total:0,all:0,more:false,pick:false,pickN:0,exportOpen:false,ex:{},pending:[],pendingMore:0,results:[],loading:false},
   onLoad(params){
     this._ready=true;this._render=0;this._draft=null;this._original='';this._q={text:'',year:'',film:'',programme:[],city:[],venue:[],format:[],badge:[]};
     // 从影片页「已盖章 › 查看典藏票根」进来：只看这部电影
     if(params.film)this._q.film=decodeURIComponent(params.film);
-    this._pick=null;this._queue=[];this._busy=false;this._imgPatch={};this._limit=STEP;
+    this._pick=null;this._queue=[];this._busy=false;this._imgPatch={};this._limit=STEP;this._openBook='';this._viewPref='';
     this._posterPrefs=Art.readPoster(readArtPreference);
     this._filmStyles=Art.readFilmStyles(readArtPreference);
     this._keyLayouts=Art.readTicketLayouts(readArtPreference);
     let density='m',artStyle=Art.normalize(),layout=Art.normalizeLayout();
-    try{density=wx.getStorageSync(DENS)||'m';artStyle=Art.normalize(wx.getStorageSync(Art.storageKey));layout=Art.normalizeLayout(wx.getStorageSync(Art.layoutStorageKey));}catch(e){}
+    try{
+      density=wx.getStorageSync(DENS)||'m';artStyle=Art.normalize(wx.getStorageSync(Art.storageKey));layout=Art.normalizeLayout(wx.getStorageSync(Art.layoutStorageKey));
+      const vp=wx.getStorageSync(VIEW_KEY);if(vp==='books'||vp==='timeline')this._viewPref=vp;
+    }catch(e){}
     density=TILE_W[density]||density==='spine'?density:'m';
     CFG.bind(this);this.setData({i:I.dict(),...this.posterState(),density,densLabels:DENS_OPT.map(x=>I.tr(x[1])),densIndex:DENS_OPT.findIndex(x=>x[0]===density),
       layout,layoutLabels:Art.layouts.map(l=>I.tr(l.label)),layoutIndex:Art.layouts.findIndex(l=>l.id===layout),
@@ -97,7 +102,7 @@ Page({
   fxSync(){if(this.data.mode==='album'&&!this.data.all)Fx.loop(this,'reel');else Fx.stop(this);},
   onUnload(){Fx.leave(this);this._ready=false;this._render++;this.__cfgOff?.();this._agOff?.();},
   onPageScroll(e){this._scrollTop=e.scrollTop;},
-  onReachBottom(){if(this.data.mode==='album'&&this.data.more){this._limit+=STEP;this.paint('more');}},
+  onReachBottom(){if(this.data.mode==='album'&&!this.data.showShelf&&this.data.more){this._limit+=STEP;this.paint('more');}},
   load(){
     this.data_=app.globalData.data;this.idx=U.index(this.data_);
     this._built=Tix.build(this.data_,this.idx);this._rev=Tix.rev();
@@ -111,7 +116,7 @@ Page({
     this.setData({mode:'album',sum:{n:tickets.length,pending:pending.length}});
     this.paint(false);
   },
-  // 从票根详情保存 / 删除回来：原地刷新，保留已加载的张数、筛选和滚动位置（不再像 album() 那样把列表重置回前 48 张，导致回到错位的地方）
+  // 从票根详情保存 / 删除回来：原地刷新，保留已加载的张数、筛选、打开的专题册和滚动位置
   refreshAlbum(){
     const top=this._scrollTop||0,limit=Math.max(this._limit||STEP,this.data.shown||0,STEP),opened=this._opened;
     this.load();this._draft=null;this._limit=limit;
@@ -128,24 +133,52 @@ Page({
     R.FACETS.forEach(k=>{q[k]=q[k].filter(v=>all[k].some(x=>x.value===v));});
     q.badge=q.badge.filter(v=>all.badge.some(x=>x.value===v));
     const counts=R.facetCounts(tickets,q),yearN={};counts.year.forEach(y=>{yearN[y.value]=y.count;});
-    const rows=R.filterTickets(tickets,q);this._rows=rows;
-    const shownRows=rows.slice(0,this._limit),en=I.lang&&I.lang()==='en',monthN={};
-    rows.forEach(r=>{const id=r.date.slice(0,7)||'undated';monthN[id]=(monthN[id]||0)+1;});
-    const groups=R.groupByMonth(shownRows).map(g=>({id:g.id,title:monthTitle(g,en),n:monthN[g.id],items:g.rows.map(r=>this.item(r))}));
-    const patch={shown:shownRows.length,total:rows.length,all:tickets.length,more:rows.length>shownRows.length};
-    // 触底加载：前面的票根不变，只把新增的写进 setData，避免越滚越慢
-    const sig=JSON.stringify([q,this.data.density,this.data.front,this.data.artStyle,this.data.layout,this._rev]),prev=this.data.groups;
-    // 保存回来（append==='keep'）：分组和张数都没变时，只更新改过的那几张，不整列重建——整列重建时图片重新加载、页面变矮，滚动位置会被压回去
-    const same=append==='keep'&&prev.length===groups.length&&groups.every((g,gi)=>prev[gi].id===g.id&&prev[gi].items.length===g.items.length&&g.items.every((it,ii)=>prev[gi].items[ii].k===it.k));
-    if(same){
-      groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{const old=prev[gi].items[ii];if(JSON.stringify(old)!==JSON.stringify(it))patch[`groups[${gi}].items[${ii}]`]=it;}));
-      groups.forEach((g,gi)=>{if(prev[gi].n!==g.n)patch[`groups[${gi}].n`]=g.n;});
-    }else if(append==='more'&&sig===this._sig&&prev.length){
-      groups.forEach((g,gi)=>{const old=prev[gi];
-        if(!old||old.id!==g.id){patch[`groups[${gi}]`]=g;return;}
-        for(let ii=old.items.length;ii<g.items.length;ii++)patch[`groups[${gi}].items[${ii}]`]=g.items[ii];});
-    }else patch.groups=groups;
-    this._sig=sig;
+    const rows=R.filterTickets(tickets,q);
+    const viewMode=Albums.resolveAlbumView(tickets,this._viewPref||'');
+    const rawBooks=Albums.groupByProgramme(rows,R.swatch);
+    if(this._openBook&&!rawBooks.some(b=>b.id===this._openBook))this._openBook='';
+    const openBookObj=viewMode==='books'&&this._openBook?rawBooks.find(b=>b.id===this._openBook):null;
+    const searching=!!(q.text.trim()||q.film||this._pick);
+    const showShelf=viewMode==='books'&&!openBookObj&&!searching&&rows.length>0;
+    const activeRows=openBookObj?openBookObj.rows:rows;
+    this._rows=activeRows;
+    const en=I.lang&&I.lang()==='en',sep=en?', ':'，';
+    const countText=showShelf
+      ?`${rawBooks.length} ${I.tr('个专题册')} · ${rows.length} ${I.tr('张票根')}`
+      :openBookObj
+        ?`${openBookObj.count} ${I.tr('张票根')}`
+        :(rows.length===tickets.length?`${tickets.length} ${I.tr('张票根')}`:`${rows.length} / ${tickets.length} ${I.tr('张票根')}`);
+    const orderHint=showShelf?I.tr('按最近观影排列'):(viewMode==='books'&&searching?I.tr('跨全册匹配'):I.tr('按观影日期排列'));
+    const openBook=openBookObj?{id:openBookObj.id,title:openBookObj.programme||I.tr('我的散票集'),count:openBookObj.count,range:Albums.bookRange(openBookObj),accent:openBookObj.swatch.accent,badges:Albums.bookBadges(openBookObj,I.tr)}:null;
+    const patch={viewMode,showShelf,openBook,countLine:countText+sep+orderHint,total:activeRows.length,all:tickets.length};
+    if(showShelf){
+      const side=this.data.front?'front':'back';
+      patch.books=rawBooks.map(b=>({
+        id:b.id,title:b.programme||I.tr('我的散票集'),count:b.count,range:Albums.bookRange(b),
+        dark:b.swatch.dark,mid:b.swatch.mid,accent:b.swatch.accent,badges:Albums.bookBadges(b,I.tr),
+        covers:b.covers.map(r=>{const c=R.swatch(r);return {k:r.key,img:paths.get(sigOf(this.renderRow(r),side,COVER_W))||'',sb:c.stock,sa:c.accent};})
+      }));
+      patch.groups=[];patch.shown=activeRows.length;patch.more=false;patch.singleMonth=false;
+      this._sig='';
+    }else{
+      const shownRows=activeRows.slice(0,this._limit),monthN={};
+      activeRows.forEach(r=>{const id=r.date.slice(0,7)||'undated';monthN[id]=(monthN[id]||0)+1;});
+      const groups=R.groupByMonth(shownRows).map(g=>({id:g.id,title:monthTitle(g,en),n:monthN[g.id],items:g.rows.map(r=>this.item(r))}));
+      patch.books=[];patch.shown=shownRows.length;patch.more=activeRows.length>shownRows.length;patch.singleMonth=!!(openBookObj&&groups.length===1);
+      // 触底加载：前面的票根不变，只把新增的写进 setData，避免越滚越慢
+      const sig=JSON.stringify([q,viewMode,this._openBook,this.data.density,this.data.front,this.data.artStyle,this.data.layout,this._rev]),prev=this.data.groups;
+      // 保存回来（append==='keep'）：分组和张数都没变时，只更新改过的那几张，不整列重建——整列重建时图片重新加载、页面变矮，滚动位置会被压回去
+      const same=append==='keep'&&prev.length===groups.length&&groups.every((g,gi)=>prev[gi].id===g.id&&prev[gi].items.length===g.items.length&&g.items.every((it,ii)=>prev[gi].items[ii].k===it.k));
+      if(same){
+        groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{const old=prev[gi].items[ii];if(JSON.stringify(old)!==JSON.stringify(it))patch[`groups[${gi}].items[${ii}]`]=it;}));
+        groups.forEach((g,gi)=>{if(prev[gi].n!==g.n)patch[`groups[${gi}].n`]=g.n;});
+      }else if(append==='more'&&sig===this._sig&&prev.length){
+        groups.forEach((g,gi)=>{const old=prev[gi];
+          if(!old||old.id!==g.id){patch[`groups[${gi}]`]=g;return;}
+          for(let ii=old.items.length;ii<g.items.length;ii++)patch[`groups[${gi}].items[${ii}]`]=g.items[ii];});
+      }else patch.groups=groups;
+      this._sig=sig;
+    }
     if(!append||append==='keep'){
       const activeN=R.FACETS.reduce((n,k)=>n+q[k].length,0)+q.badge.length+(q.film?1:0),film=q.film&&(this.data_.films||[]).find(f=>f.id===q.film);
       this._years=all.year.map(y=>y.value);
@@ -157,7 +190,7 @@ Page({
         chips:(q.film?[{k:'film',v:q.film,t:'《'+(film?(I.isEn()&&film.en?film.en:film.cn):q.film)+'》'}]:[]).concat(R.FACETS.flatMap(k=>q[k].map(v=>({k,v,t:v}))),q.badge.map(v=>({k:'badge',v,t:I.tr((R.BADGES.find(b=>b[0]===v)||[v,v])[1])}))),activeN});
     }
     const turn=++this._render;this._queue=[];
-    this.setData(patch,()=>{this.fxSync();done&&done();if(turn===this._render&&this.data.density!=='spine')this.queueAll(turn);});
+    this.setData(patch,()=>{this.fxSync();done&&done();if(turn===this._render&&(this.data.showShelf||this.data.density!=='spine'))this.queueAll(turn);});
   },
   styleFor(row){return this._filmStyles.get(row.filmId)||this.data.artStyle;},
   layoutFor(row){return (this._keyLayouts&&row&&row.key&&this._keyLayouts.get(row.key))||this.data.layout||Art.normalizeLayout();},
@@ -174,7 +207,12 @@ Page({
   },
   // ——— 逐张画票面（一块隐藏画布 → 临时图片） ———
   queueAll(turn){
-    this.data.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{if(!it.img)this._queue.push({k:it.k,gi,ii,turn});}));
+    if(this.data.showShelf){
+      (this.data.books||[]).forEach((b,bi)=>b.covers.forEach((c,ci)=>{if(!c.img)this._queue.push({k:c.k,pathKey:`books[${bi}].covers[${ci}].img`,w:COVER_W,turn});}));
+    }else{
+      const w=TILE_W[this.data.density]||TILE_W.m;
+      this.data.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{if(!it.img)this._queue.push({k:it.k,pathKey:`groups[${gi}].items[${ii}].img`,w,turn});}));
+    }
     this.pump();
   },
   async pump(){
@@ -184,7 +222,7 @@ Page({
       while(node&&this._ready&&this._queue.length){
         const job=this._queue.shift();if(job.turn!==this._render)continue;
         const row=this._byKey.get(job.k);if(!row)continue;
-        const side=this.data.front?'front':'back',w=TILE_W[this.data.density]||TILE_W.m,styled=this.renderRow(row),sig=sigOf(styled,side,w);
+        const side=this.data.front?'front':'back',w=job.w||TILE_W[this.data.density]||TILE_W.m,styled=this.renderRow(row),sig=sigOf(styled,side,w);
         let path=paths.get(sig);
         if(!path){
           const h=Math.round(w*R.H/R.W);node.width=w;node.height=h;
@@ -195,12 +233,27 @@ Page({
           path=await new Promise(resolve=>wx.canvasToTempFilePath({canvas:node,fileType:'png',success:r=>resolve(r.tempFilePath),fail:()=>resolve('')},this));
           if(path)paths.set(sig,path);
         }
-        if(path&&job.turn===this._render){this._imgPatch[`groups[${job.gi}].items[${job.ii}].img`]=path;this.flushSoon();}
+        if(path&&job.turn===this._render){this._imgPatch[job.pathKey]=path;this.flushSoon();}
       }
     }finally{this._busy=false;}
   },
   flushSoon(){if(this._flushT)return;this._flushT=setTimeout(()=>{this._flushT=0;const p=this._imgPatch;this._imgPatch={};if(this._ready&&Object.keys(p).length)this.setData(p);},120);},
   // ——— 工具条 ———
+  setViewMode(e){
+    const next=e.currentTarget.dataset.v==='books'?'books':'timeline';
+    this._viewPref=next;this._openBook='';this._limit=STEP;
+    try{wx.setStorageSync(VIEW_KEY,next);}catch(_){}
+    this.paint(false);
+  },
+  openBookTap(e){
+    this._openBook=e.currentTarget.dataset.id||'';this._limit=STEP;
+    this.paint(false);wx.pageScrollTo({scrollTop:0,duration:0});
+  },
+  closeBook(){
+    this._openBook='';this._limit=STEP;
+    this.paint(false);wx.pageScrollTo({scrollTop:0,duration:0});
+  },
+  exportBook(){this.toggleExport();},
   inputQuery(e){const v=e.detail.value;clearTimeout(this._qt);this._qt=setTimeout(()=>{this._q.text=v;this._limit=STEP;this.paint(false);},200);},
   pickYear(e){this._q.year=e.currentTarget.dataset.v;this._limit=STEP;this.paint(false);},
   pickLayout(e){
@@ -251,9 +304,9 @@ Page({
   stopMove(){},
   pickYearIdx(e){const n=Number(e.detail.value);this._q.year=n?this._years[n-1]:'';this._limit=STEP;this.paint(false);},
   pickDens(e){const d=DENS_OPT[Number(e.detail.value)][0];try{wx.setStorageSync(DENS,d);}catch(_){}this.setData({density:d,densIndex:Number(e.detail.value)});this.paint(false);},
-  clearAll(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];this._q.film='';this._q.text='';this._q.year='';this._limit=STEP;this.paint(false);},
+  clearAll(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];this._q.film='';this._q.text='';this._q.year='';this._openBook='';this._limit=STEP;this.paint(false);},
   toggleFacet(e){const {k,v}=e.currentTarget.dataset;if(k==='film'){this._q.film='';this.album();return;}const l=this._q[k];this._q[k]=l.includes(v)?l.filter(x=>x!==v):[...l,v];this._limit=STEP;this.paint(false);},
-  clearFacets(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];const film=this._q.film;this._q.film='';if(film){this._limit=STEP;this.album();return;}this._limit=STEP;this.paint(false);},
+  clearFacets(){R.FACETS.forEach(k=>{this._q[k]=[];});this._q.badge=[];const film=this._q.film;this._q.film='';this._openBook='';if(film){this._limit=STEP;this.album();return;}this._limit=STEP;this.paint(false);},
   setDensity(e){const d=e.currentTarget.dataset.v;try{wx.setStorageSync(DENS,d);}catch(_){}this.setData({density:d});this.paint(false);},
   flipWall(){this.setData({front:!this.data.front});this.paint(false);},
   // 现场认证（2026-11-22 / 2026-11-27 兼容小程序码与网页码）：扫放映现场屏幕上的签到码
@@ -348,7 +401,7 @@ Page({
     else{
       const all=this.exRows();parts=Math.max(1,Math.ceil(all.length/R.MOSAIC_MAX));part=Math.min(ex.part||0,parts-1);
       rows=all.slice(part*R.MOSAIC_MAX,(part+1)*R.MOSAIC_MAX);
-      title=ex.kind==='year'?this._exYears[ex.y]+' '+I.tr('年度票根墙'):ex.kind==='prog'?this._exProgs[ex.p]+I.tr('票根墙'):ex.kind==='pick'?I.tr('精选票根墙'):title;
+      title=ex.kind==='year'?this._exYears[ex.y]+' '+I.tr('年度票根墙'):ex.kind==='prog'?this._exProgs[ex.p]+I.tr('票根墙'):ex.kind==='pick'?I.tr('精选票根墙'):(this.data.openBook?this.data.openBook.title+I.tr('票根墙'):title);
       caption=[`${all.length} ${I.tr('张票根')}`,I.tr(side==='front'?'正面':'背面'),parts>1?`${part+1} / ${parts}`:''].filter(Boolean).join(' · ');
     }
     if(!rows.length)return;

@@ -570,6 +570,34 @@ const fullBytes=Buffer.byteLength(JSON.stringify(bigStore));assert(fullBytes<600
     T.draw(fake(420,864).getContext(),recF,'front',null,{x:0,y:0,w:420,h:864},fake,{x:.4,y:.3});
   }
 }
+// 专题票根收藏册（2026-12-21）：按专题归册、最近观影排前、无专题散票置尾、>=24 张且 >=3 专题时自适应默认成册，手动偏好优先
+{
+  const TA=require('../shared/ticket-albums.js');
+  const mk=(i,prog,date,extra={})=>({key:`f${i}|${date}`,filmId:`f${i}`,title:`片${i}`,programme:prog,programmeId:prog?`p-${prog}`:'',date,art:extra.art??`posters/${i}.jpg`,look:{palette:'ink',finish:'gold',texture:'linen',motif:'sunburst',craft:''},...extra});
+  const sample=[
+    mk(1,'2026海南岛国际电影节','2026-12-12',{slam:'programme',art:''}),
+    mk(2,'2026海南岛国际电影节','2026-12-10',{hidden:true}),
+    mk(3,'2026院线新片','2026-12-20',{checkedIn:1}),
+    mk(4,'','2026-12-21'),
+    mk(5,'2025金马影展','2025-11-18',{autographs:[{name:'导演'}]})
+  ];
+  const books=TA.groupByProgramme(sample,T.swatch);
+  assert.deepStrictEqual(books.map(b=>b.id),['2026院线新片','2026海南岛国际电影节','2025金马影展',TA.LOOSE_BOOK],'named books sorted by lastDate desc, loose tickets last');
+  const hn=books.find(b=>b.id==='2026海南岛国际电影节');
+  assert.equal(hn.count,2);assert.equal(hn.firstDate,'2026-12-10');assert.equal(hn.lastDate,'2026-12-12');
+  assert.equal(hn.badges.slam,1);assert.equal(hn.badges.hidden,1);
+  assert.equal(hn.covers[0].filmId,'f2','cover selection prefers tickets with artwork first');
+  assert.equal(TA.bookRange(hn),'2026.12');
+  assert.deepStrictEqual(TA.bookBadges(hn).map(x=>x.k),['slam','hidden']);
+  // 自适应默认规则（方案 A）：<24 张或 <3 专题默认时间轴；>=24 张且 >=3 专题默认专题成册；显式偏好始终生效
+  assert.equal(TA.resolveAlbumView(sample,''),'timeline','small collection defaults to timeline');
+  const twoProgs=Array.from({length:24},(_,i)=>mk(i,i%2?'A':'B','2026-12-01'));
+  assert.equal(TA.resolveAlbumView(twoProgs,''),'timeline','24 tickets across only 2 programmes stays timeline');
+  const threeProgs=Array.from({length:24},(_,i)=>mk(i,['A','B','C'][i%3],'2026-12-01'));
+  assert.equal(TA.resolveAlbumView(threeProgs,''),'books','24 tickets across 3 programmes auto-switches to books');
+  assert.equal(TA.resolveAlbumView(threeProgs,'timeline'),'timeline','explicit timeline pref overrides auto books');
+  assert.equal(TA.resolveAlbumView(sample,'books'),'books','explicit books pref overrides small-collection default');
+}
 // 大票根墙 / 密排拼图的画布尺寸不超过 iOS 约 1670 万像素上限
 for(const n of [1,4,12,13,48,96,180]){const l=T.wallLayout(n);assert(l.width*l.height<16.7e6,'canvas '+n);assert.equal(l.rects.length,n);}
 assert(T.wallLayout(180,1440).width<=1440);
