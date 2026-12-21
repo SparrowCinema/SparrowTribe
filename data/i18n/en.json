@@ -2523,7 +2523,10 @@
       ],
       "contentNote": "Available story information indicates: Illness, treatment or care; Ageing and care. Detailed depiction and intensity have not been verified; consider your individual needs.",
       "dirLife": "1962– · Hong Kong",
-      "release": "Mainland China release date TBA"
+      "release": "Mainland China release: January 8, 2027",
+      "screeningNotes": {
+        "12/25-19:30-sh-grand-cinema-luxe": "Shanghai roadshow · One screening only · Guests: Peter Chan Ho-Sun, Zhou Xun and Wang Xiao"
+      }
     },
     "gr26-003": {
       "title": "When the Bottle Turns",
@@ -36310,6 +36313,18 @@
       "brand": "CU Boulder",
       "store": "Old Main",
       "transit": "On the CU Boulder campus, adjacent to Macky Auditorium and Roe Green Theatre"
+    },
+    "sh-grand-cinema": {
+      "name": "Grand Cinema (West Nanjing Road)",
+      "short": "Grand Cinema · West Nanjing Rd",
+      "brand": "Grand Cinema",
+      "store": "West Nanjing Road",
+      "halls": {
+        "luxe": {
+          "short": "LUXE",
+          "name": "LUXE 1,000-seat Auditorium"
+        }
+      }
     }
   },
   "ui": {
