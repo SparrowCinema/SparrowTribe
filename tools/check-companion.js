@@ -13,6 +13,7 @@ for(const dir of ['shared','miniprogram/pages/film','miniprogram/pages/films','m
 assert.equal(fs.readFileSync(path.join(root,'shared/profile-backup.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/profile-backup.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/tickets.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/tickets.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/ticket-sketch.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/ticket-sketch.js'),'utf8'));
+assert(fs.readFileSync(path.join(root,'miniprogram/packages/collect/utils/ticket-albums.js'),'utf8').endsWith(fs.readFileSync(path.join(root,'shared/ticket-albums.js'),'utf8')));
 assert.equal(fs.readFileSync(path.join(root,'shared/tz.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/tz.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/tz.js'),'utf8'),fs.readFileSync(path.join(root,'cloudfunctions/remind/tz.js'),'utf8'));
 assert.equal(fs.readFileSync(path.join(root,'shared/planner.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/planner.js'),'utf8'));

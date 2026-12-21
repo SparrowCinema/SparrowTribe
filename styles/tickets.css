@@ -312,7 +312,57 @@ html.ticket-style-dialog-open{overflow:hidden;overscroll-behavior:none;scrollbar
 .te-seat-chip{padding:4px 9px;border:1px solid var(--line-soft,var(--line));border-radius:999px;background:var(--bg);color:var(--muted);font:500 .72rem var(--f-body,inherit);line-height:1.25;cursor:pointer}
 .te-seat-chip:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
 @media(max-width:380px){.te-seat-n{width:42px;height:32px;font-size:.84rem}.te-seat-alpha{width:48px}.te-seat-quick{gap:4px}.te-seat-mode{padding:4px 6px}}
-
-
-
-
+/* 专题票根收藏册书架与视图切换（2026-12-21） */
+.ticket-view-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:14px 0 8px}
+.ticket-view-seg{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.ticket-view-seg button{border:0;border-radius:999px;padding:6px 14px;background:transparent;color:var(--muted);font:600 .8rem var(--f-body,inherit);line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+.ticket-view-seg button:hover{color:var(--fg)}
+.ticket-view-seg button[aria-selected=true]{background:var(--fg);color:var(--bg);box-shadow:0 2px 8px -3px rgba(40,28,16,.35)}
+.ticket-view-seg button:focus-visible,.ticket-book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ticket-view-tools{display:flex;align-items:center;gap:12px;margin-left:auto}
+.ticket-view-tools .ticket-export-btn,.ticket-book-nav .ticket-export-btn{flex:none;width:auto;min-height:0;padding:8px 16px;border-radius:99px;background:#a66e3d;border:1px solid #a66e3d;color:#fff;font-size:11.5px;font-weight:700;line-height:1.3}
+.ticket-view-tools .ticket-export-btn:disabled{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.ticket-count-line{margin:0 0 12px}
+.ticket-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:18px 16px;padding:4px 0 12px}
+.ticket-book{position:relative;display:flex;flex-direction:column;padding:0;margin:0;text-align:left;border:1px solid var(--line);border-left:5px solid var(--ba,var(--accent));border-radius:6px 15px 15px 6px;background:var(--surface);color:var(--fg);overflow:hidden;cursor:pointer;box-shadow:0 6px 20px -10px rgba(28,20,12,.22),inset 5px 0 10px -6px rgba(0,0,0,.22);transition:transform .2s cubic-bezier(.22,.8,.32,1),box-shadow .2s,border-color .2s}
+.ticket-book:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(28,20,12,.32),inset 5px 0 10px -6px rgba(0,0,0,.25);border-color:color-mix(in srgb,var(--ba,var(--accent)) 55%,var(--line))}
+.ticket-book:active{transform:translateY(-1px)}
+.ticket-book-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/13;overflow:hidden;background:radial-gradient(ellipse at 50% 24%,var(--bm,#3d362e),var(--bd,#1b1713) 84%)}
+.ticket-book-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 8px 0 14px -8px rgba(0,0,0,.55),inset 0 -18px 24px -16px rgba(0,0,0,.45)}
+.ticket-book-fan{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.ticket-book-card{position:absolute;width:36%;aspect-ratio:420/864;border-radius:5px;background:var(--sw,#efe6d5);border-top:3px solid var(--sa,#8e2a22);box-shadow:0 8px 18px rgba(0,0,0,.44);overflow:hidden;transform-origin:50% 82%;transition:transform .26s cubic-bezier(.22,.8,.32,1)}
+.ticket-book-card img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s}
+.ticket-book-card.ready{background:transparent;border-top:0}
+.ticket-book-card.ready img{opacity:1}
+.ticket-book-fan[data-n="1"] .ticket-book-card:nth-child(1){width:39%;z-index:2;transform:translateY(2%) rotate(0deg)}
+.ticket-book-fan[data-n="2"] .ticket-book-card:nth-child(1){z-index:2;transform:translate(16%,2%) rotate(6deg)}
+.ticket-book-fan[data-n="2"] .ticket-book-card:nth-child(2){z-index:1;transform:translate(-18%,4%) rotate(-8deg) scale(.94)}
+.ticket-book-fan[data-n="3"] .ticket-book-card:nth-child(1){z-index:3;transform:translateY(1%) rotate(0deg) scale(1.02)}
+.ticket-book-fan[data-n="3"] .ticket-book-card:nth-child(2){z-index:2;transform:translate(-40%,6%) rotate(-11deg) scale(.92)}
+.ticket-book-fan[data-n="3"] .ticket-book-card:nth-child(3){z-index:1;transform:translate(40%,6%) rotate(11deg) scale(.92)}
+.ticket-book:hover .ticket-book-fan[data-n="3"] .ticket-book-card:nth-child(2){transform:translate(-45%,5%) rotate(-13deg) scale(.93)}
+.ticket-book:hover .ticket-book-fan[data-n="3"] .ticket-book-card:nth-child(3){transform:translate(45%,5%) rotate(13deg) scale(.93)}
+.ticket-book-meta{display:flex;flex-direction:column;gap:5px;padding:12px 13px 13px;min-width:0}
+.ticket-book-title{font:700 .95rem/1.35 var(--f-display,serif);color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ticket-book-sub{display:flex;align-items:center;gap:5px;font:500 .76rem/1.3 var(--f-mono,var(--f-body,inherit));color:var(--muted);font-variant-numeric:tabular-nums}
+.ticket-book-sub i{font-style:normal;opacity:.55}
+.ticket-book-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.ticket-book-badges em,.ticket-book-info em{font-style:normal;font-size:.68rem;font-weight:700;line-height:1.2;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 11%,var(--bg));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+.ticket-book-badges em[data-b=slam],.ticket-book-info em[data-b=slam]{background:color-mix(in srgb,#c8862a 14%,var(--bg));color:#a86b18;border-color:color-mix(in srgb,#c8862a 38%,var(--line))}
+.ticket-book-badges em[data-b=checkin],.ticket-book-info em[data-b=checkin]{background:color-mix(in srgb,var(--teal) 12%,var(--bg));color:var(--teal);border-color:color-mix(in srgb,var(--teal) 35%,var(--line))}
+.ticket-book-head{margin:2px 0 14px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--ba,var(--accent));border-radius:8px 16px 16px 8px;background:var(--surface);display:grid;gap:10px}
+.ticket-book-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ticket-book-back{padding:0;font-size:.84rem;font-weight:700;color:var(--accent)}
+.ticket-book-info h2{margin:0;font:800 1.18rem/1.3 var(--f-display,serif);color:var(--fg)}
+.ticket-book-info p{margin:5px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--muted)}
+.ticket-book-info p i{font-style:normal;opacity:.55}
+@media(max-width:560px){
+  .ticket-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .ticket-book-meta{padding:10px 10px 11px}
+  .ticket-book-title{font-size:.86rem}
+  .ticket-book-sub{font-size:.7rem}
+  .ticket-view-seg button{padding:6px 11px;font-size:.76rem}
+  .ticket-book-head{padding:12px 13px}
+  .ticket-book-info h2{font-size:1.05rem}
+}
+@media(prefers-reduced-motion:reduce){.ticket-book,.ticket-book-card,.ticket-book-card img{transition:none}}
