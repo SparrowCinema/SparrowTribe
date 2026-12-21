@@ -19,6 +19,17 @@ const G = require('../../utils/growth.js');
 const I = require('../../utils/i18n.js');
 const TKI = require('../../utils/tkimg.js');
 const t = I.tr;
+
+// 仅用于影片页展示。路演不一定在映后，不能把放映时间当作交流时间。
+function talkRows(shows, en) {
+  return shows.filter(s => s.ev || /路演|映后(?:活动|交流|见面会|谈|座谈|分享|互动|对谈)|\broadshow\b|post[- ]screening|\bQ&A\b/i.test(s.note || '')).map(s => ({
+    key: s.key,
+    screening: [en ? 'Screening' : '放映', s.d, s.t, s.venue, s.hall].filter(Boolean).join(' '),
+    detail: s.note,
+    pending: /\d{1,2}[:：]\d{2}/.test(s.note) ? '' : (en ? 'Discussion time TBA' : '交流时间待定')
+  }));
+}
+
 const app = getApp();
 const RT = [['豆瓣', 10], ['IMDb', 10], ['烂番茄', 100], ['MTC', 100], ['Letterboxd', 5]];
 
@@ -120,6 +131,7 @@ Page({
     this._sf = { shows: shows.slice(), dates: sfDates, vs: sfVs, dLabel, vLabel, cities: sfCities };
     if (sfShow || sfSt.mine) shows.splice(0, shows.length, ...shows.filter(x => (!sfSt.mine || x.picked) && (!sfShow || ((!sfSt.d.length || sfSt.d.includes(x.sd)) && (!sfSt.v.length || sfSt.v.includes(x.vid))))));
     // 场次折叠（与网站 showFoldHTML 一致）：筛选后仍多于 4 场时只显示前 3 场，其余收进「展开其余 N 场」；展开状态记在 this.shOpen
+    const talks = U.qaOf(f) ? [] : talkRows(shows, I.isEn());
     const SH_FOLD = 4, SH_SHOW = 3, shRest = shows.length > SH_FOLD ? shows.slice(SH_SHOW) : [], shLast = shRest[shRest.length - 1];
     const shMore = { fold: shRest.length > 0, open: !!this.shOpen, show: SH_SHOW, txt: I.isEn() ? 'Show ' + shRest.length + ' more screening' + (shRest.length === 1 ? '' : 's') : '展开其余 ' + shRest.length + ' 场',
       lessTxt: I.isEn() ? 'Show only the next ' + SH_SHOW : '只看最近 ' + SH_SHOW + ' 场', span: shLast ? (shRest[0].sd !== shLast.sd ? shRest[0].sd + '–' + shLast.sd : shLast.sd) : '' };
@@ -186,6 +198,7 @@ Page({
         honors: (f.honors || []).map(honor),
         gifts: (f.gifts || []).map((g, k) => ({ k, label: t(g.label || ''), items: (g.items || []).map(t) }))
       },
+      talks,
       qa: (q => q ? { label: f.qaStart + ' – ' + f.qaEnd, guest: t(f.qaGuest) } : null)(U.qaOf(f)),
       sfAll: showsAllN, cnt: !allShows.length && screeningGroups.length ? t('联映场次') : !showsAllN && f.ended ? t('已下映') : sf.active && shows.length !== showsAllN ? t(shows.length + ' / ' + showsAllN + ' 场') : t(showsAllN + ' 场'), sf,
       shows, shMore, goneShows, goneN: t(goneShows.length + ' 场'), goneOpen: this.data.goneOpen === undefined ? !showsAllN : this.data.goneOpen, ratings, credits, nav, screeningGroups, splitScreening: !!f.screeningParts?.length, parts: (f.parts || []).map((m, i) => { const en = I.isEn(); const linked = idx.F[f.screeningParts?.[i]]; return { id: linked?.id || '', aspect: AspectRatio.format(linked?.aspectRatio ? linked : m, en).split('\n').join(' / '), n: en ? m.en : m.cn, sub: [en ? m.cn : m.en, m.y, m.min ? m.min + t('分钟') : '', m.c].filter(Boolean).join(' · '), dir: (en && m.dirO) || m.dir || '', dirs: Dirs.partLinks(m, data), src: (en && m.printSourceEn) || m.printSource || '', syn: (en ? m.synEn : m.syn) || '', bio:(en?m.bioEn:m.bio)||'', honors: (m.honors || []).map(honor) }; }), ended: allShows.length > 0 && !showsAllN
