@@ -107,14 +107,7 @@
 .wf-top{grid-column:span 2}
 .wf-bot{grid-column:span 3;border-top:calc(1 * var(--r)) solid var(--line)}
 .wf-bot-first{border-left:0}
-.wall-filters.wf-full{grid-template-columns:repeat(2,minmax(0,1fr))}
-.wf-full .wf-top,.wf-full .wf-bot{grid-column:span 1}
-@media(max-width:599px){
-  .wf-full .wf-top:nth-child(3){border-left:0;border-top:calc(1 * var(--r)) solid var(--line)}
-  .wf-full .wf-bot-first{border-left:calc(1 * var(--r)) solid var(--line)}
-}
 @media(min-width:600px){
-  .wall-filters.wf-full{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wall-filters{grid-template-columns:repeat(5,minmax(0,1fr))}
   .wf-top,.wf-bot{grid-column:span 1;border-top:0}
   .wf-bot-first{border-left:calc(1 * var(--r)) solid var(--line)}
@@ -218,3 +211,7 @@
 .tk-pickbar, .al-pickbar { background: var(--glass); border: 1px solid var(--glass-rim); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 var(--glass-hi), 0 calc(14 * var(--r)) calc(36 * var(--r)) calc(-10 * var(--r)) var(--glass-shade); }
 /* 月份吸顶标题：液态玻璃（与网站 .ticket-month-h 一致），滚过去的票根在下面透出模糊 */
 .tk-mh { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+
+.poster-power{display:flex;align-items:center;gap:calc(14 * var(--r));font-size:var(--t-s);color:var(--muted);width:100%;max-width:420px;margin:calc(16 * var(--r)) 0 0 auto}
+.poster-power slider{flex:1;min-width:0;margin:0 calc(12 * var(--r))}
+.power-value{min-width:calc(64 * var(--r));text-align:right;color:var(--fg)}

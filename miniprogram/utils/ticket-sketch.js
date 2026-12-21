@@ -1,8 +1,8 @@
 /* Hand-drawn artwork treatments shared by the ticket album and exports. */
 (function(root,factory){
-  if(typeof module==="object"&&module.exports) module.exports=factory();
-  else root.SparrowTicketSketch=factory();
-})(typeof self==="undefined"?this:self,function(){
+  if(typeof module==="object"&&module.exports) module.exports=factory(require("./psync.js"));
+  else root.SparrowTicketSketch=factory(root.SparrowSync);
+})(typeof self==="undefined"?this:self,function(Sync){
   "use strict";
 
   const PAPER=[249,241,224];
@@ -65,6 +65,43 @@
   const ticketLayoutOptions=[{id:"",label:"跟随收藏册"},...layouts];
   const ticketKeyPattern=/^[\w-]{1,80}\|\d{4}-\d{2}-\d{2}(\|[2-9])?$/;
 
+  // 全画幅的收藏册设置与单张覆盖共用一个原子写入，旧纸质风格保持独立。
+  const posterStorageKey="sparrow-ticket-poster-filters-v1";
+  const posterStyles=[{id:"original",label:"原图"},...styles];
+  const posterOptions=[{id:"",label:"跟随收藏册"},...posterStyles];
+  const posterDefault={s:"original",p:55};
+  function readPoster(read){
+    try{return Sync.cleanPoster(JSON.parse(read(posterStorageKey)||"{}"));}catch(_){return {};}
+  }
+  function posterChoice(state,key){
+    const e=key?state?.pk?.[key]:state?.pd;
+    return e&&!e.del&&posterStyles.some(o=>o.id===e.s)?e:null;
+  }
+  function posterFor(state,key){
+    return posterChoice(state,key)||posterChoice(state)||posterDefault;
+  }
+  function posterFields(state,key){
+    const {s,p}=posterFor(state,key);
+    return {artStyle:s,artStrength:p};
+  }
+  function savePoster(read,write,key,style,power,from){
+    if((key&&!ticketKeyPattern.test(key))||(from&&!ticketKeyPattern.test(from)))return null;
+    if(style!==""&&!posterStyles.some(o=>o.id===style))return null;
+    if(!Number.isFinite(power))return null;
+    try{
+      const state=Sync.cleanPoster(JSON.parse(read(posterStorageKey)||"{}"));
+      const prev=key?state.pk?.[key]:state.pd;
+      const t=Math.max(Date.now(),(prev?.t||0)+1,(state.pk?.[from]?.t||0)+1);
+      const next=style?{s:style,p:Math.max(0,Math.min(100,Math.round(power))),t}:{del:1,t};
+      if(key){
+        if(!state.pk)state.pk={};
+        state.pk[key]=next;
+        if(from&&from!==key)state.pk[from]={del:1,t};
+      }else state.pd=next;
+      write(posterStorageKey,JSON.stringify(state));
+      return state;
+    }catch(_){return null;}
+  }
   function parseTicketLayouts(raw){
     try{
       const values=JSON.parse(raw||"{}");
@@ -109,6 +146,7 @@
     tLayouts.forEach((s,k)=>{lk[k]={s,t:+lm.k[k]||0};});
     Object.keys(lm.k).forEach(k=>{if(!tLayouts.has(k)&&ticketKeyPattern.test(k))lk[k]={del:1,t:+lm.k[k]||0};});
     if(Object.keys(lk).length)out.lk=lk;
+    Object.assign(out,readPoster(read));
     return out;
   }
   // 把云端的风格与版式设置合进本机：逐项取较新的；返回是否有变化
@@ -148,6 +186,12 @@
       });
       if(lkChanged)write(ticketLayoutStorageKey,JSON.stringify(Object.fromEntries(tLayouts)));
       if(lm.d||Object.keys(lm.k).length)write(layoutMetaKey,JSON.stringify(lm));
+      if(remote.pd||remote.pk){
+        const old=Sync.cleanPoster(local),next=Sync.mergePoster(old,remote);
+        if(JSON.stringify(old)!==JSON.stringify(next)){
+          write(posterStorageKey,JSON.stringify(next));changed=true;
+        }
+      }
       return changed||lChanged;
     }catch(_){return false;}
   }
@@ -717,15 +761,15 @@
     text("SP",width-Math.round(width*.07)-dot*11,height-Math.round(height*.05)-dot*7);
     return out;
   }
-  function paint(surface,image,crop,frame,createCanvas,cropCover,ticketScale=1,styleId){
+  function drawingFor(image,crop,frame,createCanvas,cropCover,ticketScale=1,styleId){
     if(!createCanvas)return false;
     try{
       let cache=imageCache.get(image);
       if(!cache){cache=new Map();imageCache.set(image,cache);}
-      const {x,y,w,h}=frame;
+      const {w,h}=frame;
       const width=Math.min(w,ticketScale>=.7?w:ticketScale>=.36?220:120);
       const height=Math.max(1,Math.round(width*h/w));
-      const style=normalize(styleId),key=style+":"+width+":"+crop;
+      const style=normalize(styleId),key=style+":"+width+"x"+height+":"+crop;
       let drawing=cache.get(key);
       if(!drawing){
         // 童趣蜡笔、卡通要保留人物轮廓，取样更细（其余风格保持原来的粗取样）
@@ -743,7 +787,14 @@
         if(cache.size===2)cache.delete(cache.keys().next().value);
         cache.set(key,drawing);
       }
-      surface.drawImage(drawing,x,y,w,h);
+      return drawing;
+    }catch(_){return null;}
+  }
+  function paint(surface,image,crop,frame,createCanvas,cropCover,ticketScale=1,styleId){
+    const drawing=drawingFor(image,crop,frame,createCanvas,cropCover,ticketScale,styleId);
+    if(!drawing)return false;
+    try{
+      surface.drawImage(drawing,frame.x,frame.y,frame.w,frame.h);
       return true;
     }catch(_){
       // A cross-origin or unsupported canvas still gets a usable original image.
@@ -752,5 +803,6 @@
   }
 
   return {styles,storageKey,normalize,filmStyleOptions,readFilmStyles,saveFilmStyle,markArt,artSnapshot,applyArt,stylize,paint,
+    posterStorageKey,posterStyles,posterOptions,readPoster,posterChoice,posterFor,posterFields,savePoster,drawingFor,
     layouts,layoutStorageKey,ticketLayoutStorageKey,normalizeLayout,ticketLayoutOptions,readTicketLayouts,saveTicketLayout,markLayout};
 });

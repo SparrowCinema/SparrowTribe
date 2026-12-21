@@ -10,12 +10,18 @@
   <block wx:if="{{mode==='album'}}">
     <block wx:if="{{all}}">
       <view class="library-search tk-find"><text>⌕</text><input type="text" confirm-type="search" placeholder="{{L.t(i,'搜片名、导演、影院、专题、编号')}}" value="{{text}}" bindinput="inputQuery" /></view>
-      <view class="wall-filters {{layout==='poster'?'wf-full':''}}" aria-label="{{L.t(i,'票根筛选')}}">
+      <view class="wall-filters" aria-label="{{L.t(i,'票根筛选')}}">
         <view class="wall-filter wf-top {{activeN?'active':''}}" bindtap="toggleFacets" role="button"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'筛选')}}</text><text class="wall-value">{{filterLabel}}</text></view><text class="wall-chevron">⌄</text></view>
         <picker class="wall-picker wf-top" range="{{yearLabels}}" value="{{yearIndex}}" bindchange="pickYearIdx"><view class="wall-filter {{yearIndex?'active':''}}"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'年份')}}</text><text class="wall-value">{{yearLabels[yearIndex]}}</text></view><text class="wall-chevron">⌄</text></view></picker>
         <picker class="wall-picker wf-top" range="{{densLabels}}" value="{{densIndex}}" bindchange="pickDens"><view class="wall-filter"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'显示')}}</text><text class="wall-value">{{densLabels[densIndex]}}</text></view><text class="wall-chevron">⌄</text></view></picker>
         <picker class="wall-picker wf-bot wf-bot-first" range="{{layoutLabels}}" value="{{layoutIndex}}" bindchange="pickLayout"><view class="wall-filter {{layout==='classic'?'active':''}}"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'票面版式')}}</text><text class="wall-value">{{layoutLabels[layoutIndex]}}</text></view><text class="wall-chevron">⌄</text></view></picker>
         <picker wx:if="{{layout==='classic'}}" class="wall-picker wf-bot" range="{{artStyleLabels}}" value="{{artStyleIndex}}" bindchange="pickArtStyle"><view class="wall-filter"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'手绘风格')}}</text><text class="wall-value">{{artStyleLabels[artStyleIndex]}}</text></view><text class="wall-chevron">⌄</text></view></picker>
+        <picker wx:if="{{layout==='poster'}}" class="wall-picker wf-bot" range="{{posterLabels}}" value="{{posterIndex}}" bindchange="pickPoster"><view class="wall-filter {{posterIndex?'active':''}}"><view class="wall-filter-copy"><text class="wall-label">{{L.t(i,'手绘风格')}}</text><text class="wall-value">{{posterLabels[posterIndex]}}</text></view><text class="wall-chevron">⌄</text></view></picker>
+      </view>
+      <view wx:if="{{layout==='poster'&&posterIndex>0}}" class="poster-power">
+        <text>{{L.t(i,'滤镜强度')}}</text>
+        <slider min="0" max="100" step="1" value="{{posterPower}}" block-size="18" activeColor="#a66e3d" bindchanging="changePower" bindchange="changePower" aria-label="{{L.t(i,'滤镜强度')}}" />
+        <text class="power-value">{{powerLabel}}%</text>
       </view>
       <view class="wall-toolbar">
         <text class="wall-count">{{total===all?total+' '+L.t(i,'张票根'):total+' / '+all+' '+L.t(i,'张票根')}}{{i.__en?', ':'，'}}{{L.t(i,'按观影日期排列')}}</text>

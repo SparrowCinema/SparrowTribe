@@ -291,6 +291,71 @@ try{
   assert.equal(calls[1].scale,130/T.W);
 }finally{Sketch.paint=abovePaint;}
 
+// 全画幅滤镜按观影键保存，允许只为同片的一场保留原图。
+{
+  const mem=()=>{const map=new Map();return {read:k=>map.get(k),write:(k,v)=>map.set(k,v)};};
+  const a=mem(),b=mem(),key='a|2026-11-08',repeat=key+'|2';
+  const save=(k,s,p,from)=>Sketch.savePoster(a.read,a.write,k,s,p,from);
+  const fields=k=>Sketch.posterFields(Sketch.readPoster(a.read),k);
+  a.write(Sketch.storageKey,'vhs');
+  assert.equal(Sketch.posterStyles.length,13);
+  assert.deepStrictEqual(fields(key),{artStyle:'original',artStrength:55});
+  assert(!('pd' in Sketch.artSnapshot(a.read)));
+  assert(!save('bad-key','crayon',56)&&!save(key,'bad-style',20));
+  save('','crayon',55);save(key,'original',55);
+  assert.equal(fields(key).artStyle,'original');assert.equal(fields(repeat).artStyle,'crayon');
+  save(repeat,'projector',0);
+  assert.deepStrictEqual(fields(repeat),{artStyle:'projector',artStrength:0});
+  const old=Sketch.artSnapshot(a.read);
+  save(key,'',55);save('','watercolor',100);
+  assert.deepStrictEqual(fields(key),{artStyle:'watercolor',artStrength:100});
+  assert.equal(fields(repeat).artStrength,0);
+  assert.equal(a.read(Sketch.storageKey),'vhs');
+  const merged=S.mergeArt(old,Sketch.artSnapshot(a.read));
+  assert.equal(merged.pk[key].del,1);assert.equal(merged.pk[repeat].p,0);
+  assert(Sketch.applyArt(b.read,b.write,merged));
+  assert(!Sketch.applyArt(b.read,b.write,merged));
+  assert.deepStrictEqual(Sketch.posterFields(Sketch.readPoster(b.read),repeat),fields(repeat));
+  const at=Date.now()+1000,restored=B.restore({},B.encode({art:merged}),at);
+  assert.equal(restored.art.pd.t,at);assert.equal(restored.art.pk[repeat].t,at);
+  const wiped=B.empty(restored,at+1);
+  assert(Sketch.applyArt(b.read,b.write,wiped.art));
+  assert.equal(Sketch.posterFor(Sketch.readPoster(b.read),repeat).s,'original');
+  save('a|2026-11-09','projector',0,repeat);
+  assert.equal(fields(repeat).artStyle,'watercolor');assert.equal(fields('a|2026-11-09').artStrength,0);
+  assert.deepStrictEqual(S.cleanPoster({pd:{s:'vhs',p:101},pk:{bad:{s:'ccd',p:50}}}),{});
+}
+// 蒙版、原图、背面和零强度均不生成滤镜图层。共享缓存必须区分两种票面比例。
+{
+  const old=Sketch.drawingFor,layer={},painted=[];
+  const probe=new Proxy(context,{get(target,k){
+    if(k==='drawImage')return src=>{if(src===layer)painted.push(target.globalAlpha);};
+    return target[k];
+  }});
+  const filtered={...artRow,layout:'poster',artStyle:'crayon',artStrength:55};
+  let n=0;
+  try{
+    Sketch.drawingFor=()=>{n++;return layer;};
+    const rect={x:0,y:0,w:420,h:864};
+    T.draw(probe,{...filtered,artStyle:'original'},'front',image,rect);
+    T.draw(probe,{...filtered,artStrength:0},'front',image,rect);
+    T.draw(probe,filtered,'back',image,rect);
+    T.draw(probe,filtered,'front',null,rect);
+    assert.equal(n,0);
+    T.draw(probe,filtered,'front',image,rect);
+    T.drawWall(probe,[{...filtered,artStrength:100}],'front',[image],'');
+    assert.deepStrictEqual(painted,[.55,1]);
+  }finally{Sketch.drawingFor=old;}
+  const cv=(width,height)=>({width,height,getContext:()=>({
+    getImageData:()=>({data:new Uint8ClampedArray(width*height*4).fill(127)}),
+    createImageData:()=>({data:new Uint8ClampedArray(width*height*4)}),putImageData(){}
+  })});
+  const drawLayer=(w,h)=>Sketch.drawingFor(image,50,{w,h},cv,()=>{},.4,'crayon');
+  assert.equal(drawLayer(372,330).height,195);
+  assert.equal(drawLayer(420,524).height,274);
+  assert.equal(drawLayer(420,524),drawLayer(420,524));
+}
+
 // 规模：5000 张一键生成后的存储大小与推导耗时（小程序单个存储项上限 1MB）
 const many={},manyFilms={};
 for(let i=0;i<5000;i++){const id='film-'+(i%900),d='20'+(20+(i%9))+'-'+String(1+i%12).padStart(2,'0')+'-'+String(1+i%28).padStart(2,'0');manyFilms[id]=1;many[id]=many[id]||{d,r:0,k:'',t:1,v:[]};many[id].v.push({d,r:0,k:''});}

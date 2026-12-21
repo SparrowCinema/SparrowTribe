@@ -132,3 +132,7 @@
 @media(min-width:700px){.te-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:calc(36 * var(--r));align-items:start}.te-stage{grid-row:1 / span 7;position:sticky;top:calc(20 * var(--r))}.te-heading,.te-sec,.te-sec-row,.te-ocr-status,.te-card,.te-acts{grid-column:2}}
 .te-art-save{flex:none;padding:calc(8 * var(--r)) calc(22 * var(--r));border-radius:999px;background:var(--accent);color:#fff;font-size:calc(20 * var(--fr));font-weight:700}
 .te-art-save.off{background:var(--line);color:var(--muted)}
+
+.poster-power{display:flex;align-items:center;gap:calc(14 * var(--r));font-size:var(--t-s);color:var(--muted);width:100%;max-width:340px}
+.poster-power slider{flex:1;min-width:0;margin:0 calc(12 * var(--r))}
+.power-value{min-width:calc(64 * var(--r));text-align:right;color:var(--fg)}
