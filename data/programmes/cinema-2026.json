@@ -628,7 +628,9 @@
       "screeningNotes": {
         "12/19-16:10-hz-cgv-olympic-dolby": "CGV工艺海报场",
         "12/18-10:00-hz-hy-binkang-imax": "开业特惠 39.9元",
-        "12/27-15:25-hz-cgv-olympic-4dx": "次周4DX海报场 · CGV-CA工艺双面海报"
+        "12/27-15:25-hz-cgv-olympic-4dx": "次周4DX海报场 · CGV-CA工艺双面海报",
+        "12/26-16:20-hz-mixc-yaao-dolby": "加赠万象次周独家工艺海报，其余周边同首周",
+        "12/27-16:20-hz-mixc-yaao-dolby": "加赠万象次周独家工艺海报，其余周边同首周"
       },
       "ticket": "tickets/avengers-doomsday.png",
       "ticketPlatform": "微信",
@@ -10957,6 +10959,30 @@
       "premiere",
       "hall-7-laser",
       "s2adnd2rq"
+    ],
+    [
+      "12/26",
+      "18:30",
+      "gr26-023",
+      "hz-mixc-yaao",
+      "hall-5-laser",
+      "s20kn9ti7"
+    ],
+    [
+      "12/26",
+      "16:20",
+      "avengers-doomsday",
+      "hz-mixc-yaao",
+      "dolby",
+      "s143ihq6g"
+    ],
+    [
+      "12/27",
+      "16:20",
+      "avengers-doomsday",
+      "hz-mixc-yaao",
+      "dolby",
+      "s5clz1wuk"
     ]
   ]
 }
