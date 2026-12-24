@@ -179,14 +179,14 @@ const renders=Sketch.styles.map(({id})=>{
   assert.deepStrictEqual(painted,Sketch.stylize(patch,12,8,48,32,id));
   return Buffer.from(painted).toString('base64');
 });
-assert.equal(Sketch.normalize('unknown'),'crt');
+assert.equal(Sketch.normalize('unknown'),'crayon');
 assert.equal(new Set(renders).size,Sketch.styles.length,'each style has distinct pixels');
 const doodle=Sketch.stylize(patch,12,8,48,32,'doodle');
 const hasInk=doodle.some((value,i)=>i%4===0&&value<40&&doodle[i+1]<40&&doodle[i+2]<40);
 assert(hasInk,'comic panel outlines strongly contrasting colors');
-assert.deepStrictEqual(Sketch.styles.map(x=>x.id),['crt','projector','vhs','news-dots','crayon','kid-crayon','doodle','watercolor','pop-dots','memphis','cmyk-dots','ccd']);
+assert.deepStrictEqual(Sketch.styles.map(x=>x.id),['crayon','crt','projector','vhs','news-dots','kid-crayon','doodle','watercolor','pop-dots','memphis','cmyk-dots','ccd']);
 // 已删除的风格换成相近的一款
-assert.deepStrictEqual(['woodcut','blue-ink','cartoon','nope'].map(Sketch.normalize),['crayon','watercolor','pop-dots','crt']);
+assert.deepStrictEqual(['woodcut','blue-ink','cartoon','nope'].map(Sketch.normalize),['crayon','watercolor','pop-dots','crayon']);
 assert.equal(Sketch.readFilmStyles(()=>JSON.stringify({'old-film':'cartoon'})).get('old-film'),'pop-dots');
 // 影片的覆盖值与收藏册默认分开，清除覆盖后重新使用默认值。
 const artStorage=new Map([[Sketch.storageKey,'watercolor']]);
@@ -299,11 +299,11 @@ try{
   const fields=k=>Sketch.posterFields(Sketch.readPoster(a.read),k);
   a.write(Sketch.storageKey,'vhs');
   assert.equal(Sketch.posterStyles.length,13);
-  assert.deepStrictEqual(fields(key),{artStyle:'original',artStrength:55});
+  assert.deepStrictEqual(fields(key),{artStyle:'crayon',artStrength:55});
   assert(!('pd' in Sketch.artSnapshot(a.read)));
   assert(!save('bad-key','crayon',56)&&!save(key,'bad-style',20));
-  save('','crayon',55);save(key,'original',55);
-  assert.equal(fields(key).artStyle,'original');assert.equal(fields(repeat).artStyle,'crayon');
+  save('','doodle',55);save(key,'original',55);
+  assert.equal(fields(key).artStyle,'original');assert.equal(fields(repeat).artStyle,'doodle');
   save(repeat,'projector',0);
   assert.deepStrictEqual(fields(repeat),{artStyle:'projector',artStrength:0});
   const old=Sketch.artSnapshot(a.read);
@@ -320,7 +320,7 @@ try{
   assert.equal(restored.art.pd.t,at);assert.equal(restored.art.pk[repeat].t,at);
   const wiped=B.empty(restored,at+1);
   assert(Sketch.applyArt(b.read,b.write,wiped.art));
-  assert.equal(Sketch.posterFor(Sketch.readPoster(b.read),repeat).s,'original');
+  assert.equal(Sketch.posterFor(Sketch.readPoster(b.read),repeat).s,'crayon');
   save('a|2026-11-09','projector',0,repeat);
   assert.equal(fields(repeat).artStyle,'watercolor');assert.equal(fields('a|2026-11-09').artStrength,0);
   assert.deepStrictEqual(S.cleanPoster({pd:{s:'vhs',p:101},pk:{bad:{s:'ccd',p:50}}}),{});

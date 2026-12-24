@@ -371,7 +371,7 @@ function ticketPaintList(){
   const cells=[["filter","筛选",filterValue,!!n],["year","年份",ticketQ.year||tr("全部年份"),!!ticketQ.year],["density","显示",tr(TICKET_DENS.find(x=>x[0]===ticketDensity)[1]),false],["layout","票面版式",tr(TicketArt.layouts.find(l=>l.id===ticketLayout).label),ticketLayout!==TicketArt.normalizeLayout()]];
   if(ticketLayout==="poster"){
     const current=TicketArt.posterFor(ticketPosterPrefs);
-    cells.push(["art-style","手绘风格",tr(ticketPosterLabel(current.s)),current.s!=="original"]);
+    cells.push(["art-style","手绘风格",tr(ticketPosterLabel(current.s)),current.s!==TicketArt.posterDefault.s]);
   }else cells.push(["art-style","手绘风格",tr(TicketArt.styles.find(style=>style.id===ticketArtStyle).label),false]);
   const count=showShelf
     ?`${books.length} ${tr(kind==="books"?"个专题册":"本收藏册")} · ${activeRows.length} ${tr("张票根")}`

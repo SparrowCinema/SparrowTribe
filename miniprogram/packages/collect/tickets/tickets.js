@@ -284,7 +284,7 @@ Page({
   },
   posterState(){
     const {s,p}=Art.posterFor(this._posterPrefs);
-    return {posterLabels:Art.posterStyles.map(o=>I.tr(o.label)),posterIndex:Art.posterStyles.findIndex(o=>o.id===s),posterPower:p,powerLabel:p};
+    return {posterLabels:Art.posterStyles.map(o=>I.tr(o.label)),posterIndex:Art.posterStyles.findIndex(o=>o.id===s),posterActive:s!==Art.posterDefault.s,posterPower:p,powerLabel:p};
   },
   pickPoster(e){
     const style=Art.posterStyles[Number(e.detail.value)];

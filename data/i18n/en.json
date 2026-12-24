@@ -38446,7 +38446,6 @@
     "款式由这次观影决定，第一次打开会翻面揭晓；少数会开出「隐藏款」。": "Each ticket's design is set by the viewing and revealed with a flip the first time you open it; a few are Hidden editions.",
     "拍纸质票或选电子票截图，自动填好日期、影院、座位等；认不准可以试「AI 识票」。": "Snap a paper ticket or pick a screenshot to fill in date, cinema, seat and more; try AI scan if it gets things wrong.",
     "拖动票根 360° 转动，看烫印反光；轻点翻面。": "Drag to spin the ticket and watch the foil catch the light; tap to flip.",
-    "全画幅默认显示原图。打开「手绘风格」可选 12 种滤镜，首次强度为 55%，可以在 0% 到 100% 之间调整。拖动单张票根的滑杆会单独保存这张票的风格和强度。选「跟随收藏册」可恢复全册设置。拖动「裁切」可调整画面位置。": "Full-bleed tickets use the original poster by default. Choose one of 12 filters under Artwork style. Strength starts at 55% and ranges from 0% to 100%. Adjusting the slider on a ticket saves its own style and strength. Choose Use album style to follow the book again. Drag Crop to reposition the image.",
     "背面有典藏编号和「本片第几张」；放映结束一段时间后封版，写上总数。": "The back carries a collector number and which copy it is for the film; after the run ends, the edition closes and the total is added.",
     "影展期间看的票根带「影展限定」章；集齐一个影展或单元，得烫金满贯章。": "Tickets from festival dates get a Festival limited stamp; collect a whole festival or section for a gold set badge.",
     "在放映现场扫主办方的签到码，自动盖章、出票根并标「现场认证」；映后嘉宾的签名也会出现在票面上。": "Scan the organiser's check-in code at the screening to stamp, make the ticket and mark it Checked in on site; guest signatures appear on the front.",
@@ -38821,6 +38820,9 @@
     "导出本册票根墙": "Export album wall",
     "票根册支持按专题成册": "Collector tickets grouped by programme",
     "票根达到 24 张且跨 3 个专题后自动按专题收成收藏册，也可随时在顶部切换「专题成册 / 按月时间轴」并记住偏好；搜片名时仍跨全册查找。": "At 24+ tickets across 3+ programmes, tickets group into programme albums automatically. Switch between By programme and Timeline anytime; search always spans all albums.",
-    "顶部可切换「专题成册」与「按月时间轴」并记住选择；票根满 24 张且跨 3 个专题后自动成册。点开任意专题册可单独翻看或导出该专题票根墙，顶部搜索框始终跨全册查找。": "Switch between By programme and Timeline at the top (your choice is remembered); at 24+ tickets across 3+ programmes, albums open by default. Open any album to browse or export its wall, while search spans all tickets."
+    "顶部可切换「专题成册」与「按月时间轴」并记住选择；票根满 24 张且跨 3 个专题后自动成册。点开任意专题册可单独翻看或导出该专题票根墙，顶部搜索框始终跨全册查找。": "Switch between By programme and Timeline at the top (your choice is remembered); at 24+ tickets across 3+ programmes, albums open by default. Open any album to browse or export its wall, while search spans all tickets.",
+    "典藏票根默认使用「蜡笔乱涂」": "Crayon scribble is the default ticket style",
+    "未选过风格的票根默认使用「蜡笔乱涂」（全画幅强度 55%），可在「手绘风格」随时切回原图或其他风格，已选设置不变。": "Tickets without a saved style default to Crayon scribble (55% in Full-bleed). Switch to Original or other styles anytime; saved choices stay.",
+    "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe."
   }
 }
