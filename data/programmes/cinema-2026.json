@@ -514,6 +514,17 @@
         "12/31-21:50-hz-xflh-qibao-imax": "跨年特别场",
         "12/31-21:29-hz-hy-binkang-imax": "跨年仪式场，有零点倒计时和特别周边"
       },
+      "ticket": "tickets/dune-part-three.png",
+      "ticketPlatform": "微信",
+      "ticketLabel": "报名",
+      "tickets": [
+        {
+          "prog": "cinema-2027",
+          "ticket": "tickets/dune-part-three.png",
+          "ticketPlatform": "微信",
+          "ticketLabel": "报名"
+        }
+      ],
       "cn": "沙丘3",
       "o": "Dune: Part Three",
       "en": "Dune: Part Three",
