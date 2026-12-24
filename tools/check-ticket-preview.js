@@ -344,8 +344,13 @@ const flush=async()=>{for(let n=0;n<20;n++){await new Promise(r=>setImmediate(r)
   const strength=(p,value,type='change')=>p.changePower({type,detail:{value}});
   album._rev=require("../miniprogram/utils/ticketstore").rev();
   album.onShow();
-  assert.equal(album.renderRow(page2._draft).artStyle,'original');
+  assert.equal(album.renderRow(page2._draft).artStyle,'crayon');
+  assert.equal(album.renderRow(page2._draft).artStrength,55);
+  assert.equal(album.posterState().posterActive,false);
+  selectPoster(album,Art.posterStyles,'original');
+  assert.equal(album.data.posterActive,true);
   selectPoster(album,Art.posterStyles,'crayon');strength(album,70);
+  assert.equal(album.data.posterActive,false);
   const single={...options,data:JSON.parse(JSON.stringify(options.data)),setData:page.setData};
   single.onLoad({key:encodeURIComponent(saved[0])});await flush();
   assert.equal(single.renderRow().artStyle,'crayon');

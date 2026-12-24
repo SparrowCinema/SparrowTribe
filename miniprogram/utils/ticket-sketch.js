@@ -8,13 +8,13 @@
   const PAPER=[249,241,224];
   const INK=[45,36,34];
   // 2026-11-21：去掉木刻版画、蓝墨速写、卡通漫画；新增波普网点、孟菲斯涂鸦。旧的选择会换成相近的一款（ALIAS）。
-  // 2026-11-22：默认改为老电视，其后是胶片放映、VHS 录像带（没选过风格的票根用第一款）
+  // 2026-12-24：经典纸质与全画幅典藏默认均改为蜡笔乱涂（没选过风格的经典纸质票根用第一款）
   const styles=[
+    {id:"crayon",label:"蜡笔乱涂"},
     {id:"crt",label:"老电视"},
     {id:"projector",label:"胶片放映"},
     {id:"vhs",label:"VHS 录像带"},
     {id:"news-dots",label:"报纸网点"},
-    {id:"crayon",label:"蜡笔乱涂"},
     {id:"kid-crayon",label:"童趣蜡笔"},
     {id:"doodle",label:"彩色涂鸦"},
     {id:"watercolor",label:"淡彩水彩"},
@@ -69,7 +69,7 @@
   const posterStorageKey="sparrow-ticket-poster-filters-v1";
   const posterStyles=[{id:"original",label:"原图"},...styles];
   const posterOptions=[{id:"",label:"跟随收藏册"},...posterStyles];
-  const posterDefault={s:"original",p:55};
+  const posterDefault={s:"crayon",p:55};
   function readPoster(read){
     try{return Sync.cleanPoster(JSON.parse(read(posterStorageKey)||"{}"));}catch(_){return {};}
   }
@@ -803,6 +803,6 @@
   }
 
   return {styles,storageKey,normalize,filmStyleOptions,readFilmStyles,saveFilmStyle,markArt,artSnapshot,applyArt,stylize,paint,
-    posterStorageKey,posterStyles,posterOptions,readPoster,posterChoice,posterFor,posterFields,savePoster,drawingFor,
+    posterStorageKey,posterStyles,posterOptions,posterDefault,readPoster,posterChoice,posterFor,posterFields,savePoster,drawingFor,
     layouts,layoutStorageKey,ticketLayoutStorageKey,normalizeLayout,ticketLayoutOptions,readTicketLayouts,saveTicketLayout,markLayout};
 });
