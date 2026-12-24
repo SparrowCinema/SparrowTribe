@@ -11,8 +11,9 @@ const detail=load('film');detail.buildMine=()=>{};detail.fitHero=()=>{};
 // 造一部 7 场、一部 4 场的未来影片
 const [big,small]=data.films.filter(f=>f.min&&!f.ev).slice(0,2),v=data.venues[0];
 data.shows=data.shows.filter(s=>s.id!==big.id&&s.id!==small.id);
-for(let i=0;i<7;i++)data.shows.push({id:big.id,p:big.prog,d:'12/'+(24+Math.floor(i/2)),t:(10+i)+':00',v:v.id,h:v.halls[0].id});
-for(let i=0;i<4;i++)data.shows.push({id:small.id,p:small.prog,d:'12/28',t:(10+i*3)+':00',v:v.id,h:v.halls[0].id});
+const futY=new Date().getUTCFullYear()+1;
+for(let i=0;i<7;i++)data.shows.push({id:big.id,p:big.prog,year:futY,d:'12/'+(24+Math.floor(i/2)),t:(10+i)+':00',v:v.id,h:v.halls[0].id});
+for(let i=0;i<4;i++)data.shows.push({id:small.id,p:small.prog,year:futY,d:'12/28',t:(10+i*3)+':00',v:v.id,h:v.halls[0].id});
 detail.id=big.id;detail.build();let m=detail.data.shMore;
 assert.equal(detail.data.shows.length,7);assert.equal(m.fold,true);assert.equal(m.open,false);assert.equal(m.show,3);assert.equal(m.txt,'展开其余 4 场');assert.equal(m.span,'12/25–12/27');
 detail.shOpen=true;detail.build();assert.equal(detail.data.shMore.open,true);
