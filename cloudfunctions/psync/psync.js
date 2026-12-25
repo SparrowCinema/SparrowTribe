@@ -322,7 +322,9 @@
     out.picks = { k: filterPicks(out.picks.k, out.arch), t: out.picks.t };
     return out;
   }
-  var same = function (a, b) { return JSON.stringify(clean(a)) === JSON.stringify(clean(b)); };
+  // 键序无关比对（避免 Postgres jsonb 重排键序导致重复 mg_push）
+  function sk(_,v){if(v&&typeof v==='object'&&!Array.isArray(v)){var o={},ks=Object.keys(v).sort();for(var i=0;i<ks.length;i++)o[ks[i]]=v[ks[i]];return o;}return v;}
+  var same=function(a,b){return JSON.stringify(clean(a),sk)===JSON.stringify(clean(b),sk);};
   var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanPoster: cleanPoster, mergePoster: mergePoster, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowSync = api;
 })(typeof window !== 'undefined' ? window : this);

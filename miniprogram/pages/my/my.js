@@ -146,14 +146,15 @@ Page({
     const sub = health.codeWarning ? t('同步码尚未确认保存 · 建议复制保管') : health.backupWarning ? (line ? line + ' · ' + t('建议本地备份') : t('建议导出一次本地备份')) : '';
     this.setData({ sy: { wx: !!(st && st.wx), on: !!(st && st.code), state: s.state, line, sub, health, hasPass: !!Notes.pass(), notesCount: Notes.activeCount(), lockedCount: Notes.lockedCount(), code: st ? st.code : '', shown: st && st.code ? (rev ? st.code : st.code.slice(0, 7) + '-••••-••••-••••-••••-' + st.code.slice(-4)) : '', rev: !!rev } });
   },
-  syStart() { wx.showLoading({ title: t('同步中…'), mask: true }); SY.start().then(() => { wx.hideLoading(); this._syShow = true; this.buildSync(); wx.showToast({ title: t('已开启同步，请保存好同步码'), icon: 'none', duration: 2500 }); }).catch(e => { wx.hideLoading(); this.buildSync(); wx.showToast({ title: t('同步失败：') + ((e && e.message) || ''), icon: 'none' }); }); },
+  syFail(e, load) { if (load) wx.hideLoading(); this.buildSync(); wx.showToast({ title: t('同步失败：') + SY.friendly(e, 1), icon: 'none' }); },
+  syStart() { wx.showLoading({ title: t('同步中…'), mask: true }); SY.start().then(() => { wx.hideLoading(); this._syShow = true; this.buildSync(); wx.showToast({ title: t('已开启同步，请保存好同步码'), icon: 'none', duration: 2500 }); }).catch(e => this.syFail(e, 1)); },
   syJoin() {
     wx.showModal({ title: t('输入同步码'), editable: true, placeholderText: 'SP-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX', confirmText: t('连接'), success: r => {
       if (!r.confirm) return;
       const norm = SY.normalize(r.content);
       if (!norm) return wx.showToast({ title: t('同步码格式不对，请检查'), icon: 'none' });
       wx.showLoading({ title: t('同步中…'), mask: true });
-      SY.join(norm).then(() => { Notes.markCodeSaved(norm); wx.hideLoading(); this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: t('已连接，记录已合并'), icon: 'none' }); }).catch(e => { wx.hideLoading(); this.buildSync(); wx.showToast({ title: t('同步失败：') + ((e && e.message) || ''), icon: 'none' }); });
+      SY.join(norm).then(() => { Notes.markCodeSaved(norm); wx.hideLoading(); this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: t('已连接，记录已合并'), icon: 'none' }); }).catch(e => this.syFail(e, 1));
     } });
   },
   // 扫码连接网站：扫网站「个人档案云端同步」里的二维码，改用网站的同步码并合并两边记录（本微信同时绑定到这串码）
@@ -165,11 +166,11 @@ Page({
       wx.showModal({ title: t('连接网站档案'), content: t('小程序和网站的看过记录、评分、照片和个人排片会合并成一份，之后两边自动同步。'), confirmText: t('连接'), success: m => {
         if (!m.confirm) return;
         wx.showLoading({ title: t('同步中…'), mask: true });
-        SY.join(code).then(() => { Notes.markCodeSaved(code); Stats.stat('sync_link', 'scan'); wx.hideLoading(); this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: t('已连接，记录已合并'), icon: 'none' }); }).catch(e => { wx.hideLoading(); this.buildSync(); wx.showToast({ title: t('同步失败：') + ((e && e.message) || ''), icon: 'none' }); });
+        SY.join(code).then(() => { Notes.markCodeSaved(code); Stats.stat('sync_link', 'scan'); wx.hideLoading(); this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: t('已连接，记录已合并'), icon: 'none' }); }).catch(e => this.syFail(e, 1));
       } });
     } });
   },
-  syNow() { SY.sync().then(r => { this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: r && r.changed ? t('已同步，并合并了其他设备的更改') : t('已同步'), icon: 'none' }); }).catch(e => { this.buildSync(); wx.showToast({ title: t('同步失败：') + ((e && e.message) || ''), icon: 'none' }); }); },
+  syNow() { SY.sync().then(r => { this.build(); this.buildPassport(); this.buildSync(); wx.showToast({ title: r && r.changed ? t('已同步，并合并了其他设备的更改') : t('已同步'), icon: 'none' }); }).catch(e => this.syFail(e)); },
   syReveal() { this._syShow = !this._syShow; this.buildSync(); },
   syCopy() { const st = SY.state(); if (st && st.code) wx.setClipboardData({ data: st.code, success: () => { Notes.markCodeSaved(st.code); this.buildSync(); wx.showToast({ title: t('同步码已复制并标记为已保存'), icon: 'none' }); } }); },
   syMarkSaved() { const st = SY.state(); if (st && st.code) { Notes.markCodeSaved(st.code); this.buildSync(); wx.showToast({ title: t('已标记为妥善保存'), icon: 'none' }); } },

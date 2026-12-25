@@ -27,5 +27,53 @@ const Client=require('../shared/taste-client.js');
   // 社区已排队签名持久化（网站与小程序）
   assert(/sk-taste-observed-v1/.test(fs.readFileSync(path.join(__dirname,'../miniprogram/utils/community.js'),'utf8')),'mini keeps observed votes');
   assert(/sparrow-taste-observed-v1/.test(fs.readFileSync(path.join(__dirname,'../js/sync.js'),'utf8')),'web keeps observed votes');
-  console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches.');
+
+  // ——— 3. PostgreSQL jsonb 键序重排不触发误判不同（无改动同步不再重复 mg_push） ———
+  const S=require('../shared/psync.js');
+  const pgJsonb=v=>{
+    if(Array.isArray(v))return v.map(pgJsonb);
+    if(v&&typeof v==='object'){
+      const out={};
+      Object.keys(v).sort((a,b)=>a.length-b.length||(a<b?-1:a>b?1:0)).forEach(k=>{out[k]=pgJsonb(v[k]);});
+      return out;
+    }
+    return v;
+  };
+  const profile=S.clean({
+    v:1,
+    watched:{
+      'very-long-film-id-alpha':{d:'2026-12-20',r:9,k:'',t:100,fun:4,bore:1,tasteAt:{fun:100,bore:100}},
+      'ab':{d:'2026-12-21',r:8,k:'',t:200}
+    },
+    holder:{n:'麻雀',t:50},
+    photo:{d:'',t:0},
+    picks:{k:['12/25-19:00-v1-h1','12/26-14:00-v2-h2'],t:60},
+    want:{'long-want-id':{t:30,p:1},'x':{t:40}},
+    tix:{
+      'very-long-film-id-alpha|2026-12-20':{t:100,st:'5排6座'},
+      'ab|2026-12-21':{t:200,sk:1}
+    },
+    art:{
+      d:{s:'crayon',t:10},
+      f:{'very-long-film-id-alpha':{s:'crt',t:11},'ab':{s:'vhs',t:12}},
+      ld:{s:'poster',t:15},
+      lk:{'very-long-film-id-alpha|2026-12-20':{s:'classic',t:16},'ab|2026-12-21':{s:'poster',t:17}},
+      pd:{s:'crayon',p:55,t:18},
+      pk:{'very-long-film-id-alpha|2026-12-20':{s:'crt',p:70,t:19},'ab|2026-12-21':{s:'original',p:55,t:20}}
+    }
+  });
+  const remoteFromPg=pgJsonb(profile);
+  assert.equal(S.same(profile,remoteFromPg),true,'same() ignores Postgres jsonb object key reordering');
+  assert.equal(S.same(S.merge(profile,remoteFromPg),remoteFromPg),true,'no-op merge equals Postgres jsonb remote (skips mg_push)');
+  // 数组顺序差异和值差异仍须判为不同
+  const reorderedPicks=Object.assign({},profile,{picks:{k:profile.picks.k.slice().reverse(),t:60}});
+  assert.equal(S.same(profile,reorderedPicks),false,'same() preserves array order');
+  const changedRating=Object.assign({},profile,{watched:Object.assign({},profile.watched,{ab:{d:'2026-12-21',r:7,k:'',t:200}})});
+  assert.equal(S.same(profile,changedRating),false,'same() detects real value changes');
+
+  // ——— 4. 小程序 -501003 配额超限报错转成可读提示 ———
+  assert(/-501003/.test(src)&&/配额已用尽或套餐到期/.test(src),'sync.js translates -501003 quota errors');
+  assert(/SY\.friendly/.test(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/my/my.js'),'utf8')),'my.js uses SY.friendly for error toasts');
+
+  console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches; jsonb key-order same(); -501003 friendly hint.');
 })().catch(e=>{console.error(e);process.exit(1);});

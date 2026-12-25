@@ -66,9 +66,11 @@ function apply(d) {
 }
 
 // 云函数报错原文很长且看不懂，转成一句人话（完整原文仍在控制台）
-function friendly(m) {
-  m = String(m || ''); try { console.warn('[sync]', m); } catch (e) { }
+function friendly(m, silent) {
+  if (m && typeof m === 'object') m = m.message || m.errMsg || '';
+  m = String(m || ''); if (!silent) { try { console.warn('[sync]', m); } catch (e) { } }
   if (/FUNCTION_NOT_FOUND|-501000|FunctionName/.test(m)) return '云函数 psync 还没部署到当前云环境（需在开发者工具里上传并部署）';
+  if (/-501003|LimitExceeded|exceed request/i.test(m)) return '云开发配额已用尽或套餐到期，请检查云开发控制台';
   if (/-501007|INVALID_ENV|env not exist|-501001/.test(m)) return '云开发环境不可用，请检查环境 ID';
   if (/timeout|time out|-504003|-501002/i.test(m)) return '网络超时，稍后再试';
   return m.length > 60 ? m.slice(0, 60) + '…' : m;
@@ -91,7 +93,7 @@ function run() {
     }
     setState(Object.assign({}, st, { rev: r.rev, at: Date.now() }));
     status.state = 'ok'; status.msg = ''; status.at = Date.now(); emit(); return r;
-  }).catch(e => { status.state = 'error'; status.msg = friendly((e && (e.message || e.errMsg)) || String(e)); emit(); throw e; });
+  }).catch(e => { status.state = 'error'; status.msg = friendly(e); emit(); throw e; });
 }
 // 同步进行中本机又有改动（dirty）：这一轮结束后再同步一次，避免改动被正在进行的这一轮吞掉
 function sync() { if(clearing)return Promise.resolve();if (busy) return busy; busy = run().finally(() => { busy = null; if (dirty && !clearing) { dirty = false; clearTimeout(timer); timer = setTimeout(quiet, 1500); } }); return busy; }
@@ -123,4 +125,4 @@ function stale() { const st = state(); return !!(st && st.code && Date.now() - (
 
 async function restore(value){if(busy)await busy;const next=Backup.restore(snapshot(false),value);apply(next);changed();}
 async function clearCloud(){if(clearing)return;if(busy)await busy;await sync();clearing=true;clearTimeout(timer);try{const st=state();if(!st?.code)throw new Error('No sync code');const empty=Backup.empty(snapshot(true)),r=await call({action:'sync',code:st.code,state:empty});if(!r.ok)throw new Error('Cloud clear failed');stop();}finally{clearing=false;}}
-module.exports = { fromScan, snapshot,restore,clearCloud,state, status, onStatus, sync, quiet, syncBeforeVote, start, join, stop, init, stale, normalize: S.normalize };
+module.exports = { fromScan, snapshot,restore,clearCloud,state, status, onStatus, sync, quiet, syncBeforeVote, start, join, stop, init, stale, friendly, normalize: S.normalize };
