@@ -11020,9 +11020,10 @@
         "Family conflict, including arguments between mother and son"
       ],
       "contentNote": "Checked against the official synopsis and festival materials: the film records daily life during 2022 travel restrictions, the director’s arguments with his mother and anxiety during the creative process. No official classification or scene-by-scene review of the mainland release has been obtained, and sensory elements such as flashing images or sudden loud sounds remain unverified. These topic notes are not an official rating.",
-      "qaGuest": "Director Zhu Xin and cast members (post-screening Q&A)",
+      "qaGuest": "Dec 27, 15:30 screening · Zheying Shidai Cinema (Xiguang Laser IMAX)\nRoadshow guests: Zhu Xin (director), Wang Lili (producer)",
       "screeningNotes": {
-        "11/29-15:30-hz-woodywood-cinity-led": "Post-screening event · Director: Zhu Xin; Cast: cast members (subject to who actually attends) · Roadshow screening · Check-in 15:00–15:30 · Post-screening Q&A 17:10–17:30"
+        "11/29-15:30-hz-woodywood-cinity-led": "Post-screening event · Director: Zhu Xin; Cast: cast members (subject to who actually attends) · Roadshow screening · Check-in 15:00–15:30 · Post-screening Q&A 17:10–17:30",
+        "12/27-15:30-hz-zy-xiguang-hall-tba": "Post-screening event · Hangzhou roadshow · Guests: Director Zhu Xin, Producer Wang Lili · Q&A 17:07–17:47 (40 min)"
       }
     },
     "24-flavors": {
@@ -35258,6 +35259,10 @@
         "hall-8": {
           "short": "Hall 8",
           "name": "Hall 8 (3F)"
+        },
+        "hall-tba": {
+          "short": "TBA",
+          "name": "Hall TBA"
         },
         "imax": {
           "short": "Laser IMAX CoLA",
