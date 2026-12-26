@@ -4240,13 +4240,13 @@
       "version": "",
       "poster": "posters/a-song-river.jpg",
       "ticket": "tickets/a-song-river.png",
-      "qaShowKey": "12/27-15:30-hz-zy-xiguang-hall-tba",
-      "qaStart": "17:07",
-      "qaEnd": "17:47",
-      "qaGuest": "12月27日 15:30 放映 · 浙影时代影城（西广激光IMAX店）\n路演出席嘉宾：祝新（导演）、王丽丽（制片人）",
+      "qaShowKey": "12/27-15:00-hz-zy-xiguang-hall-tba",
+      "qaStart": "16:37",
+      "qaEnd": "17:17",
+      "qaGuest": "12月27日 15:00 放映 · 浙影时代影城（西广激光IMAX店）\n路演出席嘉宾：祝新（导演）、王丽丽（制片人）",
       "screeningNotes": {
         "11/29-15:30-hz-woodywood-cinity-led": "映后活动 · 导演：祝新；演员：主创演员（以实际到场为准） · 路演场 · 签到15:00–15:30 · 映后见面会17:10–17:30",
-        "12/27-15:30-hz-zy-xiguang-hall-tba": "映后活动 · 杭州路演 · 出席嘉宾：导演祝新、制片人王丽丽 · 交流时间：17:07–17:47（40分钟）"
+        "12/27-15:00-hz-zy-xiguang-hall-tba": "映后活动 · 杭州路演 · 出席嘉宾：导演祝新、制片人王丽丽 · 交流时间：16:37–17:17（40分钟）"
       },
       "links": {
         "douban": "36941224",
@@ -11007,7 +11007,7 @@
     ],
     [
       "12/27",
-      "15:30",
+      "15:00",
       "a-song-river",
       "hz-zy-xiguang",
       "hall-tba",
