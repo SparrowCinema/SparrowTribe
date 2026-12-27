@@ -30,27 +30,31 @@ function toggle(k) { const s = get(); if (s.has(k)) { s.delete(k); unremind(k); 
 function add(k) { const s = get(); if (!k || s.has(k)) return false; s.add(k); touch(); save(); return true; }
 function addMany(keys) { const s = get(); keys.forEach(k => s.add(k)); touch(); save(); }
 function remove(k) { get().delete(k); unremind(k); touch(); save(); }
-// 整理排片（2026-12-02）：一次移出多场（只移出当前专题 / 已散场的场次），撤销时用 addMany 加回
+// 一次移出多场，撤销时用 addMany 加回
 function removeMany(keys) { const s = get(), removed = (keys || []).filter(k => s.has(k)); if (!removed.length) return 0; removed.forEach(k => s.delete(k)); unremindMany(removed); touch(); save(); return removed.length; }
 function clear() { const s = get(), removed = [...s]; s.clear(); unremindMany(removed); touch(); save(); }
-// 场次改期后整体换成新场次（utils/planchange.js）：和用户自己改一样更新修改时间，其他设备随同步一起更新
+// 场次改期后整体换新场次，并更新修改时间随同步更新
 function migrate(keys) { const prev = get(), next = new Set(keys || []), removed = [...prev].filter(k => !next.has(k)); cache = next; unremindMany(removed); touch(); save(); }
 function replace(keys) { const prev = get(), next = new Set(keys || []), removed = [...prev].filter(k => !next.has(k)); cache = next; unremindMany(removed); save(true); }
 function onChange(fn) { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; }
 
-// 旧版按 openid 的排片备份（plan 云函数）。现在个人排片随同步码档案（utils/sync.js）同步，删除也能同步；
-// 这里以前是「云端与本地取并集」，网站上或别的设备上移出的场次会被旧备份加回来（2026-11-22 修复）。
-// 现在只在本机还没有排片、也没有连上同步码时（换手机且没开同步）才用旧备份找回。
+// 旧版 openid 排片备份：只在本机无排片、未连同步码时找回（取并集会把已移出场次加回来，2026-11-22）
 function syncFromCloud() {
-  wx.cloud.callFunction({ name: 'plan', data: { action: 'get' } }).then(res => {
-    const remote = (res.result && res.result.keys) || [];
-    let code = ''; try { code = (wx.getStorageSync('sk-sync') || {}).code || ''; } catch (e) { }
-    if (code || get().size || !remote.length) return;
+  // 调用前判断：有同步码/本机有排片时不付云调用；需要时与 watched 共用 planGet
+  let code = ''; try { code = (wx.getStorageSync('sk-sync') || {}).code || ''; } catch (e) { }
+  if (code || get().size) return Promise.resolve(false);
+  return require('./cloudquota.js').planGet().then(result => {
+    if (!result) return false;
+    const remote = result.keys || [];
+    // 应用前再确认一次（请求在路上时可能刚连同步码/加排片）
+    let code2 = ''; try { code2 = (wx.getStorageSync('sk-sync') || {}).code || ''; } catch (e) { }
+    if (code2 || get().size || !remote.length) return false;
     let keep = remote;
     try { const Arch = require('./archstore.js'); keep = Arch.A.filterPicks(remote, Arch.all()); } catch (e) { }
-    if (!keep.length) return;
+    if (!keep.length) return false;
     cache = new Set(keep); save(false);
-  }).catch(() => {});
+    return true;
+  }).catch(() => false);
 }
 
 module.exports = { get, toggle, add, addMany, remove, removeMany, clear, replace, migrate, onChange, syncFromCloud };

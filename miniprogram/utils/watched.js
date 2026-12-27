@@ -31,7 +31,7 @@ function migrate(aliases) {
 function remove(id) { all()[id] = { del: 1, t: Math.max(Date.now(), (Number(all()[id]?.t)||0)+1) }; save(); }
 function onChange(fn) { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; }
 
-// 默认观影日期：优先已放映的个人排片场次，其次本片最近一场已放映场次，否则今天
+// 默认观影日期：优先已放映的个人排片，其次最近已放映场次，否则今天
 function guess(id, data, idx, picked) {
   const past = data.shows.filter(s => s.id === id && U.ended(s, idx)).sort((a, b) => U.showDate(a) - U.showDate(b));
   const mine = past.filter(s => picked && picked.has(U.keyOf(s))), s = (mine.length ? mine : past).slice(-1)[0];
@@ -47,7 +47,7 @@ function entries(data, idx) {
     return { id, f: idx.F[id], rec, s, venue: s ? vShort(idx.VN[s.v]) : '', venueFull: s ? idx.venueName(s) : '' };
   }).sort((a, b) => a.rec.d.localeCompare(b.rec.d) || (a.s && b.s ? U.showDate(a.s) - U.showDate(b.s) : 0) || a.id.localeCompare(b.id));
 }
-// 盖章算进哪些专题：按每次观影绑定的场次或观影日期判断（与网站 watchProgs 同一套，见 shared/recap.js 的 watchProgrammes）
+// 盖章算进哪些专题（与网站 watchProgs 同一套，见 shared/recap.js）
 function watchOpts(e, data, idx) {
   return { main: idx.progOf(e.f), progs: idx.progsOf(e.f).map(x => x.p), showOf: v => showOf(v, data), progOfShow: s => U.progForShow(s, idx),
     showsOnDay: v => data.shows.filter(s => s.id === e.id && iso(U.showDate(s)) === v.d) };
@@ -59,7 +59,7 @@ function progsOf(e, data, idx) {
   }
   return e._pg;
 }
-// 按专题筛选用（海报墙、观影总账，与网站 watchedProgs 一致）：只算对得上的专题，对不上的不算进任何专题；keep 只看满足条件的那几次观影（所选年份 / 月份）
+// 按专题筛选（与网站 watchedProgs 一致）：只算对得上的专题；keep 只看所选时段内的观影
 function watchedIn(e, data, idx, keep) {
   const G = require('./growth.js'), R = require('./recap.js'), vs = G.views(e.rec);
   return R.watchedIn(keep ? vs.filter(keep) : vs, watchOpts(e, data, idx));
@@ -75,15 +75,17 @@ function setPhoto(v, quiet) { try { wx.setStorageSync(PHOTO, v || ''); if (!quie
 function holder() { try { return wx.getStorageSync(HOLDER) || ''; } catch (e) { return ''; } }
 function setHolder(v, quiet) { try { wx.setStorageSync(HOLDER, String(v || '').trim().slice(0, 20)); if (!quiet) touch('holder'); } catch (e) { } }
 
-// 启动时与云端合并：同一部影片取更新时间较新的那条
+// 启动合并云端记录（取较新者）；与 plan.js 共用 planGet，退避期内不拉取
 function syncFromCloud() {
-  wx.cloud.callFunction({ name: 'plan', data: { action: 'get' } }).then(res => {
-    const remote = (res.result && res.result.watched) || {}, c = all();
+  return require('./cloudquota.js').planGet().then(result => {
+    if (!result) return false;
+    const remote = result.watched || {}, c = all();
     let changed = false;
     Object.keys(remote).forEach(id => { const r=remote[id],local=c[id];if(!r||!(r.d||r.del))return;const merged=Taste.mergeFields(local||{},r,!local||(r.t||0)>(local.t||0)?r:local);if(JSON.stringify(merged)!==JSON.stringify(local)){c[id]=merged;changed=true;} });
     const localNewer = Object.keys(c).some(id => !remote[id] || (c[id].t || 0) > (remote[id].t || 0));
     if (changed || localNewer) save(localNewer); else listeners.forEach(fn => fn(cache));
-  }).catch(() => { });
+    return true;
+  }).catch(() => false);
 }
 
 module.exports = { migrate, all, get, set, setMany, remove, onChange, guess, showOf, entries, progsOf, watchedIn, iso, vShort, holder, setHolder, photo, setPhoto, meta, touch, setMeta, replaceAll, syncFromCloud };
