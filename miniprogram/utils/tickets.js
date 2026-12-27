@@ -141,7 +141,7 @@ function inferFamily(name) {
   if (/院线|公映/.test(name)) return "cinema";
   return "theme";
 }
-// 转动时的工艺效果：镭射 holo（彩虹流动）、全息纹理 cast、水晶 crystal、金属 sweep（光带扫过）、闪粉 glitter、亮釉 gloss、立体光油 sense；哑光 none
+// 转动工艺效果：镭射、全息、水晶、金属、闪粉、亮釉、立体光油；哑光 none
 const fxOf=key=>{const f=finishes[key];return !f?"none":f.fx||(f.kind==="spectrum"?"holo":f.kind==="metal"?"sweep":key==="varnish"?"gloss":"none");};
 // 用烫印渐变画的东西都记下来，画「工艺遮罩」时只留这些（见 foilMask）
 const FOIL=typeof WeakSet==="function"?new WeakSet():null;
@@ -333,7 +333,7 @@ function defaults(record) {
   const family=families[preset.family] || families[inferFamily(record.programme)];
   const key="sparrow-collectible-1|"+record.programmeId;
   const palette=preset.palette || pick(family.palette,key);
-  // 盲盒：专题指定的底箔 / 纸张只占四成，其余从同家族里按搭配规则抽，同一专题的票根也各不相同；配色与纹样仍按专题固定（专题的识别感）
+  // 盲盒：专题指定底箔/纸张只占四成，其余按搭配规则抽；配色与纹样按专题固定
   const often=(value,salt)=>value && hashAppearance(key+"|"+record.id+"|"+salt)%10<4 ? value : null;
   return {
     palette,
@@ -346,7 +346,7 @@ const options={finish:finishes,texture:papers,palette:palettes,motif:motifs};
 
 // ——— 工艺组合（2026-11-22，参考视高迪 Scodix 全套数字增效）———
 // 一张票根 = 烫印底箔（finish）+ 0–2 种烫印增效 + 1 种海报画面增效 + 盲文 / 可变数据烫印两个开关。
-// 编码 craft = "<烫印增效字母>-<海报字母>[<背面字母>]<开关>"，如 "gs-uaBv"：闪粉 + 立体光油；海报隐形高光UV；背面隐形菱格纹；盲文；日期可变数据烫印。
+// 编码 craft = "<烫印增效>-<海报>[<背面>]<开关>"，如 "gs-uaBv"：闪粉+立体光油；海报隐形UV；背面菱格纹；盲文；日期烫印。
 // 背面字母省略时（2026-11-22 之前的编码）背面跟海报同一个字母。2026-11-22 起海报与背面各自独立抽，25 × 25 种隐形组合。
 // 默认按票根 id 稳定随机（同一张票根永远一样），「随机换一款」会一起换；改过的存在票根的 x 字段（shared/psync.js）。
 // 组合数：11 种烫印增效 × 7 种海报增效 × 4 种开关 = 308 种，再乘 17 种底箔、各家族的配色 / 纸张 / 纹样。
@@ -542,7 +542,7 @@ function applyIssue(store,items,results,now) {
   for (const it of items||[]) {
     const e=store[it.key], r=got.get(it.s);
     if (!r || !e || e.del || entrySerial(it.key,e)!==it.s) continue;
-    // 不改修改时间：编号是按「票根键 + 保存时间」推算的，时间不变，就算旧版代码把 n / q 清掉，推算出来的还是同一个编号、领到的还是同一个号；
+    // 不改修改时间：编号按「票根键 + 保存时间」推算，时间不变则编号不变；
     // 序号靠同步合并时补齐缺失字段传到别的设备（shared/psync.js 的 mergeTix）
     const next={...e,n:it.s};
     if (!e.q) next.q=r.no;
@@ -680,9 +680,9 @@ function applyCheckin(entry,key,result) {
 }
 
 // ——— 映后嘉宾签名（2026-11-23）：只有在这一场现场认证过的票根，服务器才给签名（backend/tickets-autograph-v1.sql）———
-// 签名笔画：[[x,y,x,y,…], …]，坐标 0–1000 × 0–500（签名板 2:1）。缓存按「影片|场次」存在本机，不随档案同步，每台设备凭典藏编号自取。
+// 签名笔画 [[x,y,…],…]，坐标 0–1000 × 0–500。缓存按「影片|场次」存本机，不随档案同步。
 const autographKey=row=>row && row.checkedIn && row.showId ? row.filmId+"|"+row.showId : "";
-// 需要向服务器取签名的票根（最多 50 张）：没取过；取过但还没有签名时，签到 24 小时内隔 5 分钟复查（映后嘉宾刚签完），1–30 天内隔 6 小时复查；已有签名的 3 天复查一次（主办方可能改）
+// 待取签名的票根（最多 50 张）：未取过；空结果签到 24h 内隔 5 分钟、1–30 天隔 6 小时复查；已有签名 3 天复查
 function pendingAutograph(rows,cache,now) {
   const t=now||Date.now(),out=[],seen=new Set();
   for (const row of rows||[]) {
@@ -714,21 +714,35 @@ function attachAutographs(rows,cache) {
 // 收藏册缩略图缓存要跟着这些字段变（发号、封版、本场序号、现场认证、满贯、隐藏款、限定、签名）
 const collectSig=row=>[row.issue||0,row.edition,row.showNo||0,row.checkedIn?1:0,row.slam||"",row.hidden?1:0,row.limited?1:0,
   (row.autographs||[]).map(g=>g.name+":"+g.st.reduce((n,s)=>n+s.length,0)).join(",")].join("·");
-// 签名的位置：海报下半部分偏左（右下角留给影展限定章），1 位一块，2 位左右并排，3–4 位两行
-function autographBoxes(n,x,y,w,h) {
+// 签名位置：经典版式在海报下半部偏左；全画幅改到上部中央放大（2026-12-27，下半部会压片名），带轻微倾斜
+function autographBoxes(n,x,y,w,h,poster) {
   if (!n) return [];
+  if (poster) {
+    if (n===1) return [{x:40,y:118,w:340,h:170,r:-3}];
+    if (n===2) return [{x:26,y:92,w:272,h:136,r:-4},{x:122,y:208,w:272,h:136,r:-2}];
+    return [0,1,2,3].slice(0,n).map(i=>({x:18+(i%2)*188,y:102+Math.floor(i/2)*112,w:196,h:98,r:[-3,-1,-2,-4][i]}));
+  }
   if (n===1) return [{x:x+w*.05,y:y+h*.58,w:w*.62,h:w*.31}];
   if (n===2) return [{x:x+w*.03,y:y+h*.64,w:w*.44,h:w*.22},{x:x+w*.38,y:y+h*.74,w:w*.44,h:w*.22}];
   const bw=w*.4,bh=bw/2;
   return [0,1,2,3].slice(0,n).map(i=>({x:x+w*.04+(i%2)*w*.36,y:y+h*.5+Math.floor(i/2)*bh*1.05+(i%2)*bh*.25,w:bw,h:bh}));
 }
-// 一笔一笔描出签名：中点二次曲线平滑；笔速慢的地方粗、快的地方细（像油漆笔）。三层：暗影 → 暖金底色 → 烫印高光（转动时反光）
-function drawAutographs(surface,record,x,y,w,h) {
+// 描签名：中点二次曲线平滑，笔速慢处粗、快处细；暗影 → 暖金 → 烫印高光三层
+function drawAutographs(surface,record,x,y,w,h,poster) {
   const list=record.autographs||[];if (!list.length) return;
-  const boxes=autographBoxes(list.length,x,y,w,h);
+  const boxes=autographBoxes(list.length,x,y,w,h,poster);
   surface.save();surface.lineCap="round";surface.lineJoin="round";
   list.forEach((g,gi)=>{
     const b=boxes[gi],sx=b.w/1000,sy=b.h/500,lw=Math.max(1.4,b.w/78);
+    surface.save();
+    if (b.r) {surface.translate(b.x+b.w/2,b.y+b.h/2);surface.rotate(b.r*Math.PI/180);surface.translate(-(b.x+b.w/2),-(b.y+b.h/2));}
+    // 全画幅签名背后的暗晕（工艺遮罩里不画）
+    if (poster && surface.__foilMask!==true) {
+      const cx=b.x+b.w/2,cy=b.y+b.h/2,glow=surface.createRadialGradient(cx,cy,4,cx,cy,b.w*.58);
+      glow.addColorStop(0,"rgba(5,8,14,.42)");glow.addColorStop(1,"rgba(5,8,14,0)");
+      surface.save();surface.translate(cx,cy);surface.scale(1,b.h/b.w);surface.translate(-cx,-cy);
+      surface.fillStyle=glow;surface.beginPath();surface.arc(cx,cy,b.w*.58,0,Math.PI*2);surface.fill();surface.restore();
+    }
     const P=(st,i)=>[b.x+st[i]*sx,b.y+st[i+1]*sy];
     // 每一笔拆成若干段：段的起止是相邻两点的中点，控制点是原始点；线宽按这一段的长度（笔速）变化
     const segs=[];
@@ -746,6 +760,7 @@ function drawAutographs(surface,record,x,y,w,h) {
     pass("rgba(20,14,8,.45)",1.35,.8,1);
     pass("#c9a04e",1,0,0);
     pass(foilGradient(surface,b.x,b.y,b.x+b.w,b.y+b.h,"gold"),.62,-.25,-.3);
+    surface.restore();
   });
   surface.restore();
 }
@@ -1509,7 +1524,7 @@ function drawPosterTitle(surface,title,subtitle,x,y,finish,atm) {
   }
   surface.restore();
 }
-// 全画幅典藏专属工艺（2026-12-21 升级）：凹压撕线 + 缺口微压边、副券微浮雕盲压暗记、制式专属烫印工艺（胶片齿孔 / 巨幕棱镜弧角 / 修复银盐微刻）
+// 全画幅专属工艺：凹压撕线、副券盲压暗记、制式专属烫印
 function drawPosterTearPerforation(surface,atm) {
   if (surface.__foilMask===true) return;
   surface.save();
@@ -1672,7 +1687,7 @@ function drawPosterFront(surface,record,image,rect,createCanvas) {
     text(surface,"SPARROW PASSPORT",W-22,33,{size:8.5,weight:600,font:MONO,spacing:1.6,align:"right",ink:"rgba(255,244,224,.55)"});
   }
   if (record.hidden) drawHiddenTag(surface,18,16,dark);
-  drawAutographs(surface,record,24,282,W-48,142);
+  drawAutographs(surface,record,0,0,W,POSTER_ART.h,true);
   if (record.limited) drawLimitedSeal(surface,record,W-48,402,dark);
   // 3. 片名（烫印流光）与英文副标题
   drawPosterTitle(surface,record.title,record.subtitle,W/2,474,finish,atm);
@@ -2065,7 +2080,7 @@ function craftTexture(ctx,fx,rand,box={x:0,y:0,w:W,h:H},cx=W*.5,cy=H*.36) {
 // 隐形珠光＝中高调区域的柔和珠光；隐形扭索纹＝钞票式的玫瑰曲线防伪纹；亮哑对比纹＝细密的亮油网点（像亮哑对比的透明光油）；
 // 隐形镭射彩虹＝整幅海报流过彩虹；隐形像素镭射＝细方格光栅；隐形同心波纹＝从一点荡开的细环（2026-11-22 新增，转动时最容易看出来）；
 // 隐形莫尔纹＝两组细线的干涉条纹；隐形光栅变色＝竖向细光栅；隐形星芒＝最亮处的十字星芒；隐形猫眼光＝随角度滑动的细亮带。
-// 编码字母沿用（u r o k b d），已保存的组合照常有效，只是效果换成隐形的。遮罩从海报取样（artMask），只给网页 / 小程序转动时的反光层用。
+// 编码字母沿用（u r o k b d），已保存组合照常有效；遮罩从海报取样（artMask）。
 const ART_FX={uv:"a-gloss",rim:"a-rim",holo:"a-holo",sparkle:"a-pearl",band:"a-guilloche",dust:"a-matte",rainbow:"a-rainbow",pixel:"a-holo",ripple:"a-holo",moire:"a-holo",lenticular:"a-rainbow",glint:"a-gloss",cateye:"a-cateye",argyle:"a-guilloche",cloud:"a-holo",meander:"a-rim",perf:"a-guilloche",firework:"a-holo",honeycomb:"a-holo",caustic:"a-pearl",beam:"a-cateye",diag:"a-rainbow",contour:"a-pearl",postmark:"a-rim",frames:"a-guilloche"};
 // 新增的 12 种隐形纹样（2026-11-22）：海报和背面共用，画在 (0,0,w,h) 里，白色＝反光范围
 const PATTERNS=["argyle","cloud","meander","perf","firework","honeycomb","caustic","beam","diag","contour","postmark","frames"];
@@ -2264,7 +2279,7 @@ function artMask(record,image,createCanvas,w) {
   full.fx=ART_FX[mask.kind];
   return full;
 }
-// 副券隐形防伪光油 + 信息区无色盲压暗记遮罩（2026-11-28 / 2026-12-21 全画幅圆角内框对齐）：静止时不可见，转动或导出烘焙时泛起克制的透明亮油/珠光微光
+// 副券隐形防伪光油 + 信息区盲压暗记遮罩：静止不可见，转动/导出时泛起微光
 function stubMask(record,createCanvas,w) {
   if (!createCanvas) return null;
   const h=Math.round(w*H/W),k=w/W;let full;
@@ -2509,7 +2524,7 @@ function drawBraille(surface,word,x,y) {
 }
 
 // ——— 背面原创文字徽记（不使用任何影展官方 LOGO）———
-// 专题名环绕成纪念章，中间是届数、年份和星；三种章形按专题固定（圆章 / 月桂章 / 八角章）。全部用烫印渐变画，所以会跟着工艺反光。
+// 专题名环绕成纪念章，中间是届数/年份/星；章形按专题固定，烫印渐变绘制。
 function arcText(surface,value,radius,bottom,size,maxAngle,font) {
   let chars=[...value];
   surface.font=`700 ${size}px ${font}`;
@@ -2831,7 +2846,7 @@ function drawWall(surface,records,side,images,caption,createCanvas,title,maxWidt
   return layout;
 }
 
-// 座位快捷输入解析与合成（2026-11-28）：支持全球主流影院规则——数字排（5排8座）、字母排（G排12座 / AA-LL）、国际排座文案（Row/Rang/Reihe/Fila、繁体號）与自定义/无固定座预设
+// 座位快捷输入解析与合成（2026-11-28）：数字排、字母排、国际排座文案与
 const SEAT_LETTERS=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ","AA","BB","CC","DD","EE","FF","GG","HH","JJ","KK","LL"];
 const SEAT_PRESETS=[
   {t:"一楼",k:"pre",g:"floor"},
@@ -2906,6 +2921,6 @@ function applySeatPreset(current,preset,tr=x=>x) {
 }
 
 const shineOf=key=>{const f=finishes[key]||finishes.matte;return {kind:f.kind,fx:fxOf(key),highlight:f.stops[f.stops.length-2]};};
-return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,POSTER_TEAR,isPosterLayout,posterFormatMatches,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,WALL_HONORS,wallHonors,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
+return {autographKey,pendingAutograph,applyAutograph,attachAutographs,collectSig,guestLine,drawAutographs,autographBoxes,checkinURL,checkinParse,checkinScene,checkinSceneParse,checkinPlan,applyCheckin,isHidden,HIDDEN_RATE,editionClose,EDITION_GRACE,pendingEdition,applyEdition,decorate,setQR,verifyURL,editionLines,badgesOf,drawShowcase,bakeSheen,SHOW_W,SHOW_H,serialOf,serialValid,formatSerial,entrySerial,pendingIssue,applyIssue,issueText,ISSUE_BATCH,W,H,POSTER_TEAR,isPosterLayout,posterFormatMatches,TITLE_FAMILY,edgeOf,foilMask,fxOf,artMask,stubMask,backMask,parseCraft,formatCraft,stubCraft,blindMarkOf,craftLabel,craftSpec,lookSig,foilLayers,WALL_PAGE,MOSAIC_MAX,FACETS,BADGES,badgeKeys,WALL_HONORS,wallHonors,options:labelOptions(),sanitize,read,sorted,defaults,randomLook,shineOf,draw,wallLayout,drawWall,SEAT_LETTERS,SEAT_PRESETS,parseSeat,composeSeat,applySeatPreset,
   ticketKey,parseKey,cleanStore,mergeStore,packLook,unpackLook,normArt,viewings,build,reconcile,draft,entryFrom,migrateV1,filterTickets,facetCounts,groupByMonth,swatch};
 });
