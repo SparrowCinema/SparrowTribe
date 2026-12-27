@@ -23,7 +23,7 @@ const Client=require('../shared/taste-client.js');
   const src=fs.readFileSync(path.join(__dirname,'../miniprogram/utils/sync.js'),'utf8');
   assert(/ECHO_MAX\s*=\s*2/.test(src),'echo cap defined');
   assert(/if \(\+\+echo <= ECHO_MAX\) dirty = true;/.test(src),'cloud-differs resync is capped');
-  assert(/function changed\(\) \{ if \(applying\|\|clearing\) return; echo = 0;/.test(src),'real local change resets the cap');
+  assert(/function changed\(\) \{ if \(applying\|\|clearing\|\|Quota\.inBackoff\(\)\) return; echo = 0;/.test(src),'real local change resets the cap (outside quota backoff)');
   // 社区已排队签名持久化（网站与小程序）
   assert(/sk-taste-observed-v1/.test(fs.readFileSync(path.join(__dirname,'../miniprogram/utils/community.js'),'utf8')),'mini keeps observed votes');
   assert(/sparrow-taste-observed-v1/.test(fs.readFileSync(path.join(__dirname,'../js/sync.js'),'utf8')),'web keeps observed votes');
@@ -72,8 +72,34 @@ const Client=require('../shared/taste-client.js');
   assert.equal(S.same(profile,changedRating),false,'same() detects real value changes');
 
   // ——— 4. 小程序 -501003 配额超限报错转成可读提示 ———
-  assert(/-501003/.test(src)&&/配额已用尽或套餐到期/.test(src),'sync.js translates -501003 quota errors');
+  assert(/isQuotaError/.test(src)&&/云同步配额已用完，稍后再试；本机记录已保存/.test(src),'sync.js translates -501003 quota errors');
   assert(/SY\.friendly/.test(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/my/my.js'),'utf8')),'my.js uses SY.friendly for error toasts');
 
-  console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches; jsonb key-order same(); -501003 friendly hint.');
+  // ——— 5. 配额保护：plan action=get 合并为一次、调用前判断、-501003 退避（2026-12-26） ———
+  let planCalls=0; const qStore={}, prevWx=global.wx;
+  global.wx={getStorageSync:k=>qStore[k],setStorageSync:(k,v)=>{qStore[k]=v;},removeStorageSync:k=>{delete qStore[k];},
+    cloud:{callFunction:async()=>{planCalls++;return {result:{keys:['k1'],watched:{f1:{d:'2026-12-20',t:1}}}};}}};
+  delete require.cache[require.resolve('../miniprogram/utils/cloudquota.js')];
+  const Q=require('../miniprogram/utils/cloudquota.js');
+  assert(Q.BACKOFF_MS>=30*60*1000,'quota backoff is at least 30 minutes');
+  assert(Q.isQuotaError({errMsg:'cloud.callFunction:fail Error: errCode: -501003 exceed request limit'}),'recognizes -501003');
+  assert(!Q.isQuotaError(new Error('network timeout')),'non-quota errors do not trigger backoff');
+  const pair=await Promise.all([Q.planGet(),Q.planGet()]);
+  assert.equal(planCalls,1,'plan/watched share one action=get request');
+  assert(pair[0]===pair[1]&&pair[0].keys[0]==='k1'&&pair[0].watched.f1,'shared result carries keys and watched');
+  assert.equal(Q.noteQuotaError(new Error('errCode: -501003 exceed request limit')),true,'quota error starts backoff');
+  assert(Q.inBackoff(),'in backoff after quota error');
+  assert.equal(await Q.planGet(),null,'planGet is skipped during backoff');
+  assert.equal(planCalls,1,'no extra cloud call during backoff');
+  Q.clearBackoff(); assert(!Q.inBackoff(),'manual success path can clear backoff');
+  const planSrc=fs.readFileSync(path.join(__dirname,'../miniprogram/utils/plan.js'),'utf8');
+  const watchedSrc=fs.readFileSync(path.join(__dirname,'../miniprogram/utils/watched.js'),'utf8');
+  assert(planSrc.indexOf('if (code || get().size)')<planSrc.indexOf('planGet()'),'plan checks sync code/local picks before calling');
+  assert(!/callFunction\(\{ name: 'plan', data: \{ action: 'get'/.test(planSrc+watchedSrc),'plan/watched no longer call action=get directly');
+  assert(/planGet\(\)/.test(watchedSrc),'watched uses shared planGet');
+  assert(/sync\(true\)/.test(src)&&/Quota\.inBackoff\(\)/.test(src),'auto sync respects quota backoff');
+  assert(/function sync\(auto\)/.test(src),'manual sync remains available during backoff');
+  if(prevWx===undefined)delete global.wx;else global.wx=prevWx; // 不污染 check-companion 后续检查
+
+  console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches; jsonb key-order same(); -501003 friendly hint; shared plan get + quota backoff.');
 })().catch(e=>{console.error(e);process.exit(1);});
