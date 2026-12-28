@@ -565,8 +565,8 @@ function buildAnnualTop10Prompt(summaryJson: string, lang: 'zh' | 'en'): string 
       '3. persona: punchy 3–6 word screen persona title (no quotes, no period).',
       '4. tags: exactly 3 crisp cinephile tags (2–3 words each, no # prefix).',
       '5. top1Note: 1 sharp sentence (16–32 words) on what putting their #1 film at the top reveals about them (or their signature pick if unordered).',
-      '6. summary: 80–120 words in 1–2 crisp paragraphs naming 2–4 films from the JSON, highlighting a surprising contrast or recurring obsession, ending on a quotable line.',
-      '7. tagline: 1 ultra-quotable subtitle line (6–12 words, max 36 chars if short) suitable as a poster subtitle.',
+      '6. summary: 140–190 words in 2 crisp paragraphs (separated by a blank line) naming 4–6 films from the JSON, weaving together directors, eras, theatrical vs festival contrasts, and recurring obsessions, ending on a sharp quotable line.',
+      '7. tagline: 1 ultra-quotable subtitle line (6–12 words) suitable as a poster subtitle.',
       '',
       'Best 10 JSON:',
       summaryJson,
@@ -584,7 +584,7 @@ function buildAnnualTop10Prompt(summaryJson: string, lang: 'zh' | 'en'): string 
     '3. persona：4–10 字的「2026 年度银幕人格」头衔，有反差感或画面感（如「在废土里找浪漫的人」「硬核类型片里的温柔逃兵」），不带引号和句号。',
     '4. tags：恰好 3 个鲜活的口味标签（每个 3–6 字，不带 # 号）。',
     '5. top1Note：1 句针对第 1 名（或不分先后时的代表片）的专属判词（24–52 字），点出把这部片放进榜首意味着什么。',
-    '6. summary：95–150 字，分 1–2 段（可用换行分隔），点名片单里 2–4 部具体影片，串起导演/年代/影展或类型反差，结尾留一句干净利落的金句。',
+    '6. summary：180–240 字，分 2 段（用换行分段），点名片单里 4–6 部具体影片，把榜首、腰部到片尾的导演/年代/院线与影展反差聊透，有画面感和轻调侃，结尾留一句干净利落的金句。',
     '7. tagline：1 句适合直接印在 3:4 年度十佳海报上的副标题金句（10–22 字，不带引号）。',
     '',
     '2026 年度十佳片单（JSON）：',
@@ -656,7 +656,7 @@ async function handleAnnualTop10(
     model,
     [{ text: buildAnnualTop10Prompt(summaryJson, lang) }],
     schema,
-    1400,
+    1800,
     'low',
   );
   if (!res.ok) {
@@ -667,12 +667,13 @@ async function handleAnnualTop10(
 
   const parsed = res.data;
   const rawTags = Array.isArray(parsed.tags) ? parsed.tags : [];
+  const isEn = lang === 'en';
   const review = {
-    persona: clampStr(parsed.persona, 36),
-    tags: rawTags.map((t) => clampStr(String(t || '').replace(/^#/, ''), 16)).filter(Boolean).slice(0, 3),
-    top1Note: clampStr(parsed.top1Note, 120),
-    summary: clampMultiline(parsed.summary, 520),
-    tagline: clampStr(parsed.tagline, 36),
+    persona: clampStr(parsed.persona, isEn ? 64 : 36),
+    tags: rawTags.map((t) => clampStr(String(t || '').replace(/^#/, ''), isEn ? 36 : 16)).filter(Boolean).slice(0, 3),
+    top1Note: clampStr(parsed.top1Note, isEn ? 220 : 120),
+    summary: clampMultiline(parsed.summary, isEn ? 1200 : 720),
+    tagline: clampStr(parsed.tagline, isEn ? 80 : 36),
   };
   if (!review.summary || !review.persona) {
     return jsonResp({ ok: false, reason: 'invalid_response' }, 502, origin);
