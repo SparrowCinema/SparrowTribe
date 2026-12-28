@@ -243,7 +243,84 @@ assert.equal(restoredBK.at['2026'].j.title, '我的 2026 银幕十佳');
 const clearedBK = BK.empty(restoredBK, 5000);
 assert.equal(clearedBK.at['2026'].del, 1);
 
-console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, ' + browseProgs.length + ' festival tabs (incl. psiff-2027), 4-stage entries, full draft psync & backup, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
+// 11c. Verify 2026 Year-End Review payload, normalization, cache/quota, long & review poster canvas, and zero-"AI" wording
+const filmMap = Object.fromEntries(fullData.films.map(f => [f.id, f]));
+const tooFewPayload = AV.buildReviewPayload({ picks: draftA.picks.slice(0, 2) }, filmMap, { pools });
+assert.equal(tooFewPayload, null, 'review payload requires at least 3 picks');
+const rvPayload = AV.buildReviewPayload(draftA, filmMap, { pools, en: false });
+assert(rvPayload && rvPayload.topFilms.length === 3, 'review payload builds 3 topFilms');
+assert.equal(rvPayload.stats.customCount, 1);
+const fp1 = AV.reviewFingerprint(rvPayload);
+assert(fp1.startsWith('ar1-'), 'reviewFingerprint has ar1- prefix');
+const rvPayload2 = AV.buildReviewPayload(draftB, filmMap, { pools, en: false });
+assert.notEqual(fp1, AV.reviewFingerprint(rvPayload2), 'fingerprint changes when order changes');
+
+const normNative = AV.normalizeReview({
+  persona: '银幕时间拾荒者',
+  tags: ['#长镜头', '荒诞诗意', '大银幕美学'],
+  summary: '第一段总评。\n\n第二段总评。',
+  top1Note: '《沙丘3》把史诗压进每一次呼吸。',
+  tagline: '这一年，在黑暗里重新认出了时间'
+}, false);
+assert.equal(normNative.persona, '银幕时间拾荒者');
+assert.deepStrictEqual(normNative.tags, ['长镜头', '荒诞诗意', '大银幕美学']);
+assert(normNative.top1Note.includes('沙丘3'));
+assert.equal(normNative.tagline, '这一年，在黑暗里重新认出了时间');
+
+const normFallback = AV.normalizeReview({
+  headline: '夜场漫游者',
+  tags: ['慢镜头', '冷幽默'],
+  commentary: '来自画像接口的兼容总评。',
+  nextHint: '把银幕光留给慢热的故事'
+}, false);
+assert.equal(normFallback.persona, '夜场漫游者');
+assert.equal(normFallback.summary, '来自画像接口的兼容总评。');
+assert.equal(normFallback.tagline, '把银幕光留给慢热的故事');
+
+const memStore = {};
+const mGet = k => (Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null);
+const mSet = (k, v) => { memStore[k] = String(v); };
+assert.equal(AV.readReviewCache(mGet, 'rv', fp1), null);
+AV.writeReviewCache(mGet, mSet, 'rv', fp1, normNative);
+assert.equal(AV.readReviewCache(mGet, 'rv', fp1).review.persona, '银幕时间拾荒者');
+
+const t0 = 1800000000000;
+assert.equal(AV.checkReviewQuota(mGet, 'q', t0).ok, true);
+for (let k = 0; k < 3; k++) AV.recordReviewQuota(mGet, mSet, 'q', t0 + k * 1000);
+const qBlocked = AV.checkReviewQuota(mGet, 'q', t0 + 5000);
+assert.equal(qBlocked.ok, false);
+assert.equal(qBlocked.scope, 'hour');
+assert(!/\bAI\b|人工智能/i.test(AV.formatReviewQuotaMsg(qBlocked, false)), 'quota message must not contain AI wording');
+assert(!/\bAI\b|人工智能/i.test(AV.formatReviewQuotaMsg(qBlocked, true)), 'EN quota message must not contain AI wording');
+
+for (const theme of Object.keys(AP.THEMES)) {
+  const rvOpts = {
+    layout: 'tiers', theme, title: '我的 2026 年度十佳', subtitle: normNative.tagline,
+    holder: '麻雀影迷', voted: true, showRank: true, showBonus: true,
+    items: [{ id: 'a', title: '测试影片', dir: '导演', y: '2026', blurb: '真好看' }],
+    bonus: [{ id: 'z', title: '特别提及片' }],
+    review: normNative
+  };
+  AP.drawReviewCard(mockCtx, rvOpts);
+  const lh = AP.longPosterHeight(mockCtx, rvOpts);
+  assert(lh > AP.H, 'longPosterHeight must exceed standard 3:4 height when review is present');
+  AP.drawLongPoster(mockCtx, rvOpts);
+}
+
+// Zero-"AI" wording guard across all annual Top 10 user-facing files
+for (const rel of [
+  'shared/annual-vote.js',
+  'shared/annual-poster.js',
+  'js/annual-top10.js',
+  'miniprogram/packages/share/top10-2026/top10-2026.wxml',
+  'miniprogram/packages/share/top10-2026/top10-2026.js'
+]) {
+  const src = fs.readFileSync(path.join(root, rel), 'utf8');
+  assert(!/人工智能/.test(src), rel + ' must not contain 人工智能');
+  assert(!/['"`][^'"`\n]*\bAI\b[^'"`\n]*['"`]/.test(src), rel + ' must not contain AI in user-facing strings');
+}
+
+console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, ' + browseProgs.length + ' festival tabs (incl. psiff-2027), 4-stage entries, full draft psync & backup, year-end review + long/review canvas, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
 
 // 12. Force full replacement to exercise the scroll fallback in the actual render
 // and click handlers with scrollers that, like fresh DOM nodes, always start at 0.

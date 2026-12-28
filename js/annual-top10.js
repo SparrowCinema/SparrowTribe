@@ -5,6 +5,8 @@
    - 影展片与手填片：保留选片与海报展示，仅进个人十佳海报，不计入官方总榜。 */
 const AT_DRAFT_KEY = 'sparrow-annual-top10-2026-v1';
 const AT_RECEIPT_KEY = 'sparrow-annual-receipt-2026-v1';
+const AT_REV_CACHE_KEY = 'sparrow-annual-review-2026-v1';
+const AT_REV_QUOTA_KEY = 'sparrow-annual-review-rl-v1';
 
 let atDraft = null;
 let atReceipt = null;
@@ -15,12 +17,16 @@ let atState = {
   q: '',
   expanded: false,
   dockTab: 'layout',    // 'layout' | 'theme' | 'display' | 'text'
+  previewMode: 'poster', // 'poster' | 'long' | 'review'
   swapIdx: -1,
   bonusQ: '',
   lens: 'main',         // 'main' | 'rerelease' | 'consensus' | 'firsts' | 'bonus'
   busy: false,
   msg: '',
   msgErr: false,
+  revBusy: false,
+  revMsg: '',
+  revErr: false,
   remote: null,
   remoteLoadedAt: 0,
   exportBusy: false
@@ -235,6 +241,112 @@ function atLoadImage(src) {
   return p;
 }
 
+function atRevGet(k) {
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+function atRevSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+
+function atCurrentReview() {
+  const AV = window.SparrowAnnualVote;
+  if (!AV || typeof AV.buildReviewPayload !== 'function') return { payload: null, fp: '', review: null };
+  const d = atLoadDraft();
+  const payload = AV.buildReviewPayload(d, F, { pools: atPools(), en: LANG === 'en' });
+  if (!payload) return { payload: null, fp: '', review: null };
+  const fp = AV.reviewFingerprint(payload);
+  const hit = AV.readReviewCache(atRevGet, AT_REV_CACHE_KEY, fp);
+  return { payload, fp, review: hit && hit.review ? hit.review : null };
+}
+
+async function atCallReviewEndpoint(payload) {
+  const endpoint = (typeof SB_API === 'string' && SB_API)
+    ? SB_API.replace(/\/rest\/v1\/rpc\/?$/, '/functions/v1/smooth-processor')
+    : '';
+  if (!endpoint || typeof SB_KEY !== 'string' || !SB_KEY) {
+    throw new Error(tr('当前环境暂不支持在线生成评语'));
+  }
+  const headers = {
+    'Content-Type': 'application/json',
+    apikey: SB_KEY,
+    Authorization: 'Bearer ' + SB_KEY
+  };
+  const post = async action => {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(Object.assign({}, payload, { action }))
+    });
+    const j = await res.json().catch(() => ({}));
+    return { status: res.status, ok: res.ok, data: j };
+  };
+  let r = await post('annual_top10');
+  if (!r.ok && r.status === 400 && r.data && r.data.reason === 'unsupported_action') {
+    r = await post('taste_portrait');
+  }
+  return r;
+}
+
+async function atGenerateReview(force) {
+  const AV = window.SparrowAnnualVote;
+  if (!AV || atState.revBusy) return;
+  const en = LANG === 'en';
+  const cur = atCurrentReview();
+  if (!cur.payload) {
+    toast(tr('请先选择至少 3 部影片，再生成你的 2026 年度评语'));
+    return;
+  }
+  if (!force && cur.review) {
+    atState.previewMode = 'long';
+    atRender();
+    return;
+  }
+  const q = AV.checkReviewQuota(atRevGet, AT_REV_QUOTA_KEY);
+  if (!q.ok) {
+    atState.revMsg = AV.formatReviewQuotaMsg(q, en);
+    atState.revErr = true;
+    atRender();
+    return;
+  }
+  atState.revBusy = true;
+  atState.revMsg = tr('正在梳理你的 2026 年度片单与银幕人格…');
+  atState.revErr = false;
+  atRender();
+  try {
+    const r = await atCallReviewEndpoint(cur.payload);
+    if (!r.ok || !r.data || !r.data.ok) {
+      if (r.status === 429 || (r.data && r.data.reason === 'rate_limited')) {
+        throw new Error(tr('当前生成人数较多，请稍后再试'));
+      }
+      throw new Error((r.data && r.data.message) || tr('年度评语生成失败，请稍后重试'));
+    }
+    const normalized = AV.normalizeReview(r.data.review || r.data.portrait, en);
+    if (!normalized) throw new Error(tr('年度评语解析失败，请稍后重试'));
+    AV.writeReviewCache(atRevGet, atRevSet, AT_REV_CACHE_KEY, cur.fp, normalized);
+    AV.recordReviewQuota(atRevGet, atRevSet, AT_REV_QUOTA_KEY);
+    atState.previewMode = 'long';
+    atState.revMsg = '';
+    atState.revErr = false;
+    toast(tr('已生成 2026 年度观影评语与银幕人格'));
+  } catch (err) {
+    atState.revMsg = (err && err.message) || tr('暂时无法生成年度评语，请稍后重试');
+    atState.revErr = true;
+  } finally {
+    atState.revBusy = false;
+    atRender();
+  }
+}
+
+function atApplyReviewTagline() {
+  const cur = atCurrentReview();
+  if (!cur.review || !cur.review.tagline) return;
+  const d = atLoadDraft();
+  d.subtitle = cur.review.tagline.slice(0, LANG === 'en' ? 80 : 36);
+  atSaveDraft();
+  atRender();
+  toast(tr('已填入海报副标题'));
+}
+
 async function atPaintCanvas(canvasEl, overrideOpts) {
   const AP = window.SparrowAnnualPoster;
   if (!AP || !canvasEl) return;
@@ -262,6 +374,10 @@ async function atPaintCanvas(canvasEl, overrideOpts) {
   const qr = typeof qrMatrix === 'function' ? qrMatrix('https://sparrowcinema.org/#top10-2026') : null;
   const receipt = atLoadReceipt();
   const holder = d.showHolder ? (typeof holderName === 'function' ? holderName() : '') : '';
+  const curRev = atCurrentReview();
+  const review = (overrideOpts && 'review' in overrideOpts) ? overrideOpts.review : curRev.review;
+  const reqMode = (overrideOpts && overrideOpts.mode) || (review ? atState.previewMode : 'poster');
+  const mode = review ? reqMode : 'poster';
 
   const opts = Object.assign({
     layout: d.layout || 'tiers',
@@ -275,15 +391,29 @@ async function atPaintCanvas(canvasEl, overrideOpts) {
     voted: !!(receipt && receipt.updatedAt),
     items,
     bonus,
+    review,
     qr,
     en
   }, overrideOpts || {});
 
-  const w = AP.W, h = AP.H;
+  const w = AP.W;
+  let h = AP.H;
+  const ctx = canvasEl.getContext('2d');
+  if (mode === 'long' && review && typeof AP.longPosterHeight === 'function') {
+    h = AP.longPosterHeight(ctx, opts);
+  }
   if (canvasEl.width !== w) canvasEl.width = w;
   if (canvasEl.height !== h) canvasEl.height = h;
-  const ctx = canvasEl.getContext('2d');
-  AP.draw(ctx, opts);
+  const wrap = !overrideOpts && canvasEl.closest ? canvasEl.closest('.at-canvas-wrap') : null;
+  if (wrap) wrap.classList.toggle('is-long', mode === 'long' && !!review);
+
+  if (mode === 'review' && review && typeof AP.drawReviewCard === 'function') {
+    AP.drawReviewCard(ctx, opts);
+  } else if (mode === 'long' && review && typeof AP.drawLongPoster === 'function') {
+    AP.drawLongPoster(ctx, opts);
+  } else {
+    AP.draw(ctx, opts);
+  }
 }
 
 async function atFetchRemote(force) {
@@ -565,28 +695,46 @@ function atOpenDuelDialog() {
   dlg.showModal();
 }
 
-async function atExportPosterPNG() {
+async function atExportPosterPNG(mode) {
   const d = atLoadDraft();
   if (!d.picks.length) { toast(tr('请先选择至少 1 部影片')); return; }
+  const curRev = atCurrentReview();
+  const exportMode = (mode === 'long' || mode === 'review') && curRev.review ? mode : 'poster';
+  const fileMap = {
+    poster: 'sparrow-best10-2026.png',
+    long: 'sparrow-best10-2026-long.png',
+    review: 'sparrow-best10-2026-review.png'
+  };
+  const titleMap = {
+    poster: tr('我的 2026 年度十佳'),
+    long: tr('我的 2026 年度十佳与评语长图'),
+    review: tr('我的 2026 年度观影鉴片签')
+  };
+  const toastMap = {
+    poster: tr('已下载 3:4 年度十佳高清海报'),
+    long: tr('已下载完整长图（十佳 + 评语）'),
+    review: tr('已下载 3:4 年度观影鉴片签')
+  };
   atState.exportBusy = true;
   atRender();
   try {
     const cv = document.createElement('canvas');
-    await atPaintCanvas(cv, {});
+    await atPaintCanvas(cv, { mode: exportMode, review: curRev.review });
     const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
     if (!blob) throw new Error('export failed');
     const url = URL.createObjectURL(blob);
+    const fname = fileMap[exportMode];
     if (typeof showImgSheet === 'function' && /iPhone|iPad|MicroMessenger/i.test(navigator.userAgent)) {
-      showImgSheet(url, 'sparrow-best10-2026.png', tr('我的 2026 年度十佳'));
+      showImgSheet(url, fname, titleMap[exportMode]);
     } else {
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'sparrow-best10-2026.png';
+      a.download = fname;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      toast(tr('已下载 2026 年度十佳高清海报'));
+      toast(toastMap[exportMode]);
     }
   } catch (e) {
     toast(tr('海报生成失败，请稍后重试'));
@@ -829,6 +977,50 @@ function atStudioHTML() {
     '</div>';
   }).join('');
 
+  const curRev = atCurrentReview();
+  const rev = curRev.review;
+  const activePvMode = rev ? atState.previewMode : 'poster';
+  const pvModes = [
+    ['poster', tr('3:4 十佳海报')],
+    ['long', tr('完整长图')],
+    ['review', tr('3:4 鉴片签')]
+  ];
+  const pvTabsHTML = '<div class="at-pv-tabs" role="tablist" aria-label="' + esc(tr('海报预览模式')) + '"' + (rev ? '' : ' hidden') + '>' +
+    pvModes.map(([m, lab]) =>
+      '<button type="button" role="tab" data-at-pv-mode="' + m + '" aria-selected="' + (activePvMode === m) + '">' + esc(lab) + '</button>'
+    ).join('') + '</div>';
+
+  const canGenRev = d.picks.length >= (AV.REVIEW_MIN_FILMS || 3);
+  const revCardHTML = '<section class="at-rev-card" aria-label="' + esc(tr('2026 年度观影评语与银幕人格')) + '">' +
+    '<div class="at-rev-head">' +
+      '<h3>✦ ' + esc(tr('2026 年度观影评语与银幕人格')) + '</h3>' +
+      (rev
+        ? '<button type="button" class="at-tool-btn" data-at-rev-regen' + (atState.revBusy ? ' disabled' : '') + '>' + esc(atState.revBusy ? tr('生成中…') : tr('重新生成')) + '</button>'
+        : '<span class="at-rev-req">' + esc(canGenRev ? tr('已就绪') : tr('满 3 部即可生成')) + '</span>') +
+    '</div>' +
+    (rev
+      ? '<div class="at-rev-body">' +
+          '<div class="at-rev-persona">' + esc(rev.persona) + '</div>' +
+          (rev.tags && rev.tags.length
+            ? '<div class="at-rev-tags">' + rev.tags.map(tg => '<span class="at-rev-tag">#' + esc(tg) + '</span>').join('') + '</div>'
+            : '') +
+          (rev.top1Note ? '<div class="at-rev-top1"><b>' + esc(tr('榜首判词')) + '</b><span>' + esc(rev.top1Note) + '</span></div>' : '') +
+          '<div class="at-rev-sum">' + String(rev.summary || '').split(/\n+/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+          (rev.tagline
+            ? '<div class="at-rev-quote"><span>「' + esc(rev.tagline) + '」</span>' +
+              '<button type="button" class="at-tool-btn" data-at-rev-tagline>' + esc(tr('填入海报副标题')) + '</button></div>'
+            : '') +
+          '<p class="at-hint" style="margin:0">' + esc(tr('可在上方切换预览，导出「完整长图」，或导出「3:4 十佳海报 + 3:4 鉴片签」双图发小红书 / 朋友圈。')) + '</p>' +
+        '</div>'
+      : '<div class="at-rev-empty">' +
+          '<p class="at-hint" style="margin:0">' + esc(tr('根据你挑选的 2026 年度片单，自动提炼你的银幕人格、观影关键词、榜首判词与年度总评，可直接合成进完整长图或 3:4 鉴片签。')) + '</p>' +
+          '<button type="button" class="at-rev-go" data-at-rev-gen' + (!canGenRev || atState.revBusy ? ' disabled' : '') + '>' +
+            esc(atState.revBusy ? tr('正在生成年度评语…') : tr('✦ 生成我的年度评语')) +
+          '</button>' +
+        '</div>') +
+    (atState.revMsg ? '<p class="at-status-msg' + (atState.revErr ? ' err' : '') + '" role="status">' + esc(atState.revMsg) + '</p>' : '') +
+  '</section>';
+
   const voteTitle = phase === 'voting'
     ? (receipt && receipt.updatedAt ? tr('已计入 2026 观众总榜 · 封票前可更新') : tr('提交参与 2026 观影护照年度十佳投票'))
     : phase === 'counting'
@@ -844,7 +1036,8 @@ function atStudioHTML() {
   const rightHTML =
     '<section class="at-stage" id="at-stage" aria-label="' + esc(tr('海报预览与投票提交')) + '">' +
       '<div class="at-canvas-card">' +
-        '<div class="at-canvas-wrap"><canvas id="at-canvas" width="1200" height="1600"></canvas></div>' +
+        pvTabsHTML +
+        '<div class="at-canvas-wrap' + (activePvMode === 'long' && rev ? ' is-long' : '') + '"><canvas id="at-canvas" width="1200" height="1600"></canvas></div>' +
         '<div class="at-rank-tools">' +
           '<div class="at-rank-tools-l">' +
             '<button type="button" class="at-tool-btn teal" data-at-duel' + (d.picks.length < 3 ? ' disabled' : '') + '>⚔️ ' + esc(tr('帮我排个序（两两 PK）')) + '</button>' +
@@ -855,6 +1048,7 @@ function atStudioHTML() {
         '<div class="at-rank-list">' + rankRows + '</div>' +
       '</div>' +
       atStyleDockHTML(d) +
+      revCardHTML +
       '<section class="at-action-card">' +
         '<div class="at-vote-box">' +
           '<h3>' + esc(voteTitle) + '</h3>' +
@@ -866,10 +1060,21 @@ function atStudioHTML() {
             : '') +
           (atState.msg ? '<p class="at-status-msg' + (atState.msgErr ? ' err' : '') + '" role="status">' + esc(atState.msg) + '</p>' : '') +
         '</div>' +
-        '<div class="at-btn-row">' +
-          '<button type="button" class="secondary-button" data-at-export' + (!d.picks.length || atState.exportBusy ? ' disabled' : '') + '>' + esc(atState.exportBusy ? tr('生成中…') : tr('导出高清海报 PNG')) + '</button>' +
-          '<button type="button" class="secondary-button" data-at-copy-txt' + (!d.picks.length ? ' disabled' : '') + '>' + esc(tr('复制纯文本片单')) + '</button>' +
-        '</div>' +
+        (rev
+          ? '<div class="at-btn-row">' +
+              '<button type="button" class="secondary-button at-btn-emph" data-at-export="long"' + (!d.picks.length || atState.exportBusy ? ' disabled' : '') + '>' + esc(atState.exportBusy ? tr('生成中…') : tr('导出完整长图（十佳 + 评语）')) + '</button>' +
+            '</div>' +
+            '<div class="at-btn-row">' +
+              '<button type="button" class="secondary-button" data-at-export="poster"' + (!d.picks.length || atState.exportBusy ? ' disabled' : '') + '>' + esc(tr('导出 3:4 十佳海报')) + '</button>' +
+              '<button type="button" class="secondary-button" data-at-export="review"' + (!d.picks.length || atState.exportBusy ? ' disabled' : '') + '>' + esc(tr('导出 3:4 鉴片签')) + '</button>' +
+            '</div>' +
+            '<div class="at-btn-row">' +
+              '<button type="button" class="secondary-button" data-at-copy-txt' + (!d.picks.length ? ' disabled' : '') + '>' + esc(tr('复制纯文本片单')) + '</button>' +
+            '</div>'
+          : '<div class="at-btn-row">' +
+              '<button type="button" class="secondary-button" data-at-export="poster"' + (!d.picks.length || atState.exportBusy ? ' disabled' : '') + '>' + esc(atState.exportBusy ? tr('生成中…') : tr('导出高清海报 PNG')) + '</button>' +
+              '<button type="button" class="secondary-button" data-at-copy-txt' + (!d.picks.length ? ' disabled' : '') + '>' + esc(tr('复制纯文本片单')) + '</button>' +
+            '</div>') +
         (unwatchedN > 0
           ? '<div class="at-watched-nudge"><span>' + esc(tr('有 ' + unwatchedN + ' 部已选影片尚未在护照里标记「看过」')) + '</span>' +
             '<button type="button" class="text-button" data-at-mark-watched>' + esc(tr('顺手存入我的 2026 观影护照')) + ' ›</button></div>'
@@ -1014,8 +1219,8 @@ function atUpdateStudio(html, studio) {
   }
   for (const selector of [
     '.at-hero', '.at-choices', '.at-dockbar', '#at-bonus summary small',
-    '.at-bonus-chips', '.at-bonus-results', '.at-rank-tools', '.at-rank-list',
-    '.at-dock', '.at-action-card'
+    '.at-bonus-chips', '.at-bonus-results', '.at-pv-tabs', '.at-rank-tools', '.at-rank-list',
+    '.at-dock', '.at-rev-card', '.at-action-card'
   ]) {
     const current = main.querySelector(selector);
     const fresh = next.querySelector(selector);
@@ -1418,8 +1623,15 @@ document.addEventListener('click', e => {
     atSaveDraft(); atRender(); return;
   }
 
+  const pvm = t.closest('[data-at-pv-mode]');
+  if (pvm) { atState.previewMode = pvm.dataset.atPvMode || 'poster'; atRender(); return; }
+  if (t.closest('[data-at-rev-gen]')) { atGenerateReview(false); return; }
+  if (t.closest('[data-at-rev-regen]')) { atGenerateReview(true); return; }
+  if (t.closest('[data-at-rev-tagline]')) { atApplyReviewTagline(); return; }
+
   if (t.closest('[data-at-submit]')) { atSubmitBallot(); return; }
-  if (t.closest('[data-at-export]')) { atExportPosterPNG(); return; }
+  const exp = t.closest('[data-at-export]');
+  if (exp) { atExportPosterPNG(exp.dataset.atExport || 'poster'); return; }
   if (t.closest('[data-at-copy-txt]')) { atCopyTextList(); return; }
   if (t.closest('[data-at-mark-watched]')) { atMarkPickedWatched(); return; }
 

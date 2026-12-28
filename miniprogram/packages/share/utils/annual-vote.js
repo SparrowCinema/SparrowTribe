@@ -680,6 +680,216 @@
     return lines.join('\n');
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. 2026 年度观影评语与银幕人格（纯摘要构造、缓存指纹、结构归一化与限流）
+  //    不含同步码、私密笔记或隐私数据；UI 文案不出现「AI」字眼。
+  // ---------------------------------------------------------------------------
+  const REVIEW_MIN_FILMS = 3;
+  const REVIEW_HOUR_LIMIT = 3;
+  const REVIEW_DAY_LIMIT = 5;
+  const REVIEW_HOUR_MS = 60 * 60 * 1000;
+  const REVIEW_DAY_MS = 24 * 60 * 60 * 1000;
+  const REVIEW_CACHE_MAX = 8;
+
+  function rvClamp(s, n) {
+    return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  }
+  function rvMultiline(s, n) {
+    return String(s || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+  }
+  function rvFnv1a(str, seed) {
+    let h = seed >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function buildReviewPayload(draft, filmMap, opts) {
+    const d = draft || {};
+    const o = opts || {};
+    const en = !!o.en;
+    const pools = o.pools || { mainIds: new Set(), rereleaseIds: new Set() };
+    const picks = Array.isArray(d.picks) ? d.picks.slice(0, 10) : [];
+    const bonus = Array.isArray(d.bonus) ? d.bonus.slice(0, 3) : [];
+    const blurbs = d.blurbs && typeof d.blurbs === 'object' ? d.blurbs : {};
+
+    let mainCount = 0, rereleaseCount = 0, festivalCount = 0, customCount = 0;
+    const dirCnt = {}, genreCnt = {}, moodCnt = {}, years = [];
+
+    const topFilms = picks.map((it, idx) => {
+      if (!it || !it.id) return null;
+      const isCustom = !!it.custom;
+      const f = !isCustom && filmMap ? filmMap[it.id] : null;
+      const title = isCustom
+        ? rvClamp(it.cn || it.id, 60)
+        : rvClamp(f ? (en ? (f.en || f.cn) : f.cn) : it.id, 60);
+      if (!title) return null;
+
+      let pool = 'festival';
+      if (isCustom) { pool = 'custom'; customCount++; }
+      else if (pools.mainIds && pools.mainIds.has(it.id)) { pool = 'main'; mainCount++; }
+      else if (pools.rereleaseIds && pools.rereleaseIds.has(it.id)) { pool = 'rerelease'; rereleaseCount++; }
+      else { pool = 'festival'; festivalCount++; }
+
+      const out = { rk: idx + 1, t: title, pool };
+      const y = isCustom ? rvClamp(it.y, 8) : (f && f.y ? rvClamp(String(f.y), 8) : '');
+      const dir = isCustom ? rvClamp(it.dir, 36) : (f && f.dir ? rvClamp(f.dir, 36) : '');
+      if (y) {
+        out.y = y;
+        const yn = parseInt(y, 10);
+        if (yn >= 1900 && yn <= 2099) years.push(yn);
+      }
+      if (dir) {
+        out.d = dir;
+        dir.split(/\s*[\/、,，]\s*/).filter(Boolean).forEach(nm => { dirCnt[nm] = (dirCnt[nm] || 0) + 1; });
+      }
+      if (f && f.c) out.c = rvClamp(f.c, 28);
+      if (f && f.genre) {
+        const gs = Array.isArray(f.genre) ? f.genre : String(f.genre).split(/\s*[\/、,，]\s*/);
+        const cleanG = gs.map(x => rvClamp(x, 16)).filter(Boolean);
+        if (cleanG.length) {
+          out.g = cleanG.slice(0, 3).join('/');
+          cleanG.forEach(g => { genreCnt[g] = (genreCnt[g] || 0) + 1; });
+        }
+      }
+      if (f && Array.isArray(f.moods) && f.moods.length) {
+        out.m = f.moods.slice(0, 3).map(x => rvClamp(x, 16)).filter(Boolean);
+        out.m.forEach(m => { moodCnt[m] = (moodCnt[m] || 0) + 1; });
+      }
+      const b = rvClamp(blurbs[it.id] || '', 40);
+      if (b) out.blurb = b;
+      return out;
+    }).filter(Boolean);
+
+    if (topFilms.length < REVIEW_MIN_FILMS) return null;
+
+    const bonusTitles = bonus.map(it => {
+      if (!it || !it.id) return '';
+      if (it.custom) return rvClamp(it.cn || it.id, 60);
+      const f = filmMap ? filmMap[it.id] : null;
+      return rvClamp(f ? (en ? (f.en || f.cn) : f.cn) : it.id, 60);
+    }).filter(Boolean);
+
+    const topK = (obj, k) => Object.keys(obj)
+      .sort((a, b) => obj[b] - obj[a])
+      .slice(0, k)
+      .map(name => ({ name, n: obj[name] }));
+
+    const yearSpan = years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : Math.min(...years) + '–' + Math.max(...years)) : '';
+
+    return {
+      lang: en ? 'en' : 'zh',
+      scope: en ? 'My 2026 Best 10 List' : '我的 2026 年度十佳片单',
+      watchedCount: topFilms.length,
+      unordered: !!d.unordered,
+      topFilms,
+      bonus: bonusTitles,
+      stats: {
+        total: topFilms.length,
+        mainCount,
+        rereleaseCount,
+        festivalCount,
+        customCount,
+        yearSpan,
+        topDirectors: topK(dirCnt, 4),
+        topGenres: topK(genreCnt, 4),
+        topMoods: topK(moodCnt, 4)
+      }
+    };
+  }
+
+  function reviewFingerprint(payload) {
+    if (!payload || !Array.isArray(payload.topFilms)) return '';
+    const sig = JSON.stringify([
+      payload.lang || 'zh',
+      !!payload.unordered,
+      payload.topFilms.map(f => [f.rk, f.t, f.pool, f.blurb || '']),
+      payload.bonus || []
+    ]);
+    return 'ar1-' + rvFnv1a(sig, 2166136261).toString(36) + '-' + rvFnv1a(sig, 33554467).toString(36);
+  }
+
+  function normalizeReview(raw, en) {
+    if (!raw || typeof raw !== 'object') return null;
+    const persona = rvClamp(raw.persona || raw.headline, en ? 64 : 36);
+    const summary = rvMultiline(raw.summary || raw.commentary, en ? 1000 : 520);
+    if (!summary && !persona) return null;
+    const rawTags = Array.isArray(raw.tags) ? raw.tags : [];
+    const tags = rawTags.map(x => rvClamp(String(x || '').replace(/^#/, ''), en ? 36 : 16)).filter(Boolean).slice(0, 3);
+    const top1Note = rvClamp(raw.top1Note || '', en ? 220 : 120);
+    let tagline = rvClamp(raw.tagline || raw.nextHint || '', en ? 80 : 36);
+    if (!tagline && persona) tagline = persona.slice(0, en ? 64 : 28);
+    return {
+      persona: persona || (en ? '2026 Screen Wanderer' : '2026 银幕漫游者'),
+      tags,
+      summary,
+      top1Note,
+      tagline
+    };
+  }
+
+  function readReviewCache(getFn, key, fp) {
+    try {
+      const obj = JSON.parse(getFn(key) || 'null');
+      if (!obj || typeof obj !== 'object') return null;
+      const hit = obj[fp];
+      if (!hit || !hit.review) return null;
+      return hit;
+    } catch (e) { return null; }
+  }
+
+  function writeReviewCache(getFn, setFn, key, fp, review) {
+    if (!fp || !review) return false;
+    try {
+      let obj = {};
+      try { const prev = JSON.parse(getFn(key) || 'null'); if (prev && typeof prev === 'object') obj = prev; } catch (e) {}
+      obj[fp] = { review, at: Date.now() };
+      const ks = Object.keys(obj).sort((a, b) => (obj[b].at || 0) - (obj[a].at || 0));
+      if (ks.length > REVIEW_CACHE_MAX) ks.slice(REVIEW_CACHE_MAX).forEach(k => { delete obj[k]; });
+      setFn(key, JSON.stringify(obj));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function checkReviewQuota(getFn, key, nowMs) {
+    const t = typeof nowMs === 'number' ? nowMs : Date.now();
+    let ts = [];
+    try {
+      const raw = JSON.parse(getFn(key) || '[]');
+      if (Array.isArray(raw)) ts = raw.filter(x => Number.isFinite(x) && x > t - REVIEW_DAY_MS);
+    } catch (e) {}
+    const hr = ts.filter(x => x > t - REVIEW_HOUR_MS);
+    if (hr.length >= REVIEW_HOUR_LIMIT) {
+      return { ok: false, scope: 'hour', retryAfterSec: Math.max(60, Math.ceil((hr[0] + REVIEW_HOUR_MS - t) / 1000)), limit: REVIEW_HOUR_LIMIT };
+    }
+    if (ts.length >= REVIEW_DAY_LIMIT) {
+      return { ok: false, scope: 'day', retryAfterSec: Math.max(60, Math.ceil((ts[0] + REVIEW_DAY_MS - t) / 1000)), limit: REVIEW_DAY_LIMIT };
+    }
+    return { ok: true, remainDay: REVIEW_DAY_LIMIT - ts.length };
+  }
+
+  function recordReviewQuota(getFn, setFn, key, nowMs) {
+    const t = typeof nowMs === 'number' ? nowMs : Date.now();
+    let ts = [];
+    try {
+      const raw = JSON.parse(getFn(key) || '[]');
+      if (Array.isArray(raw)) ts = raw.filter(x => Number.isFinite(x) && x > t - REVIEW_DAY_MS);
+    } catch (e) {}
+    ts.push(t);
+    try { setFn(key, JSON.stringify(ts.slice(-12))); } catch (e) {}
+  }
+
+  function formatReviewQuotaMsg(q, en) {
+    if (!q || q.ok) return '';
+    const mins = Math.max(1, Math.ceil((q.retryAfterSec || 60) / 60));
+    if (q.scope === 'day') {
+      return en ? 'Daily generation limit reached. Please try again tomorrow.' : '今日生成次数已达上限，明天再试。';
+    }
+    return en ? ('Generated frequently — try again in about ' + mins + ' min.') : ('生成较频繁，约 ' + mins + ' 分钟后再试。');
+  }
+
   const api = {
     YEAR,
     WEIGHTS,
@@ -694,6 +904,7 @@
     ARCHIVE_AT,
     EXTRA_BROWSE_PROGS,
     BONUS_KINDS,
+    REVIEW_MIN_FILMS,
     pollWindow,
     phaseOf,
     entryMeta,
@@ -716,7 +927,15 @@
     ballotSimilarity,
     findTasteTwins,
     createDuelSorter,
-    formatTextList
+    formatTextList,
+    buildReviewPayload,
+    reviewFingerprint,
+    normalizeReview,
+    readReviewCache,
+    writeReviewCache,
+    checkReviewQuota,
+    recordReviewQuota,
+    formatReviewQuotaMsg
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -112,6 +112,14 @@ Page({
     exportBusy: false,
     previewUrl: '',
     previewBusy: false,
+    previewMode: 'poster',
+    previewIsLong: false,
+    review: null,
+    reviewParas: [],
+    canGenRev: false,
+    revBusy: false,
+    revMsg: '',
+    revErr: false,
     voteTitle: '',
     voteDesc: '',
     statusMsg: '',
@@ -452,6 +460,11 @@ Page({
       }
     }
 
+    const curRev = this._currentReview(idx, pools);
+    const review = curRev.review;
+    const reviewParas = review && review.summary ? String(review.summary).split(/\n+/).filter(Boolean) : [];
+    const activePvMode = review ? this.data.previewMode : 'poster';
+
     this.setData({
       phase,
       phaseDesc,
@@ -475,6 +488,10 @@ Page({
       subtitle: d.subtitle || '',
       top1Blurb: top1Id ? ((d.blurbs && d.blurbs[top1Id]) || '') : '',
       canSubmit: official.canSubmit,
+      review,
+      reviewParas,
+      canGenRev: d.picks.length >= (AV.REVIEW_MIN_FILMS || 3),
+      previewIsLong: activePvMode === 'long' && !!review,
       voteTitle,
       voteDesc,
       unwatchedN,
@@ -773,6 +790,78 @@ Page({
     wx.setClipboardData({ data: txt });
   },
 
+  _currentReview(idxOpt, poolsOpt) {
+    if (!AV || typeof AV.buildReviewPayload !== 'function') return { payload: null, fp: '', review: null };
+    const ctx = (idxOpt && poolsOpt) ? { idx: idxOpt, pools: poolsOpt } : this._ctx();
+    const payload = AV.buildReviewPayload(this._draft, ctx.idx.F, { pools: ctx.pools, en: I.isEn() });
+    if (!payload) return { payload: null, fp: '', review: null };
+    const fp = AV.reviewFingerprint(payload);
+    const hit = AV.readReviewCache(revGet, REV_CACHE_KEY, fp);
+    return { payload, fp, review: hit && hit.review ? hit.review : null };
+  },
+
+  setPreviewMode(e) {
+    const m = e.currentTarget.dataset.m || 'poster';
+    if (m === this.data.previewMode) return;
+    this.setData({ previewMode: m, previewIsLong: m === 'long' && !!this.data.review }, () => this._schedulePreview());
+  },
+
+  generateReview() { this._runReview(false); },
+  refreshReview() { this._runReview(true); },
+
+  async _runReview(force) {
+    if (this.data.revBusy) return;
+    const en = I.isEn();
+    const cur = this._currentReview();
+    if (!cur.payload) {
+      wx.showToast({ title: t('请先选择至少 3 部影片'), icon: 'none' });
+      return;
+    }
+    if (!force && cur.review) {
+      this.setData({ previewMode: 'long', previewIsLong: true }, () => this._schedulePreview());
+      return;
+    }
+    const q = AV.checkReviewQuota(revGet, REV_QUOTA_KEY);
+    if (!q.ok) {
+      this.setData({ revMsg: AV.formatReviewQuotaMsg(q, en), revErr: true });
+      return;
+    }
+    this.setData({ revBusy: true, revMsg: t('正在梳理你的 2026 年度片单与银幕人格…'), revErr: false });
+    try {
+      const res = (await wx.cloud.callFunction({
+        name: 'taste',
+        data: { action: 'annualReview', payload: cur.payload }
+      })).result;
+      if (!res || !res.ok) {
+        const msg = res && res.reason === 'rate_limited'
+          ? t('当前生成人数较多，请稍后再试')
+          : (res && res.message) || t('年度评语生成失败，请稍后重试');
+        throw new Error(msg);
+      }
+      const normalized = AV.normalizeReview(res.review || res.portrait, en);
+      if (!normalized) throw new Error(t('年度评语解析失败，请稍后重试'));
+      AV.writeReviewCache(revGet, revSet, REV_CACHE_KEY, cur.fp, normalized);
+      AV.recordReviewQuota(revGet, revSet, REV_QUOTA_KEY);
+      this.setData({ revBusy: false, revMsg: '', revErr: false, previewMode: 'long' }, () => this.render());
+      wx.showToast({ title: t('已生成年度观影评语'), icon: 'success' });
+    } catch (err) {
+      this.setData({
+        revBusy: false,
+        revMsg: (err && err.message) || t('暂时无法生成年度评语，请稍后重试'),
+        revErr: true
+      });
+    }
+  },
+
+  applyReviewTagline() {
+    const rev = this.data.review;
+    if (!rev || !rev.tagline) return;
+    this._draft.subtitle = String(rev.tagline).slice(0, I.isEn() ? 80 : 36);
+    saveDraft(this._draft);
+    this.render();
+    wx.showToast({ title: t('已填入海报副标题'), icon: 'none' });
+  },
+
   _getCanvasNode() {
     if (this._cvNode) return Promise.resolve(this._cvNode);
     return new Promise(resolve => {
@@ -785,13 +874,10 @@ Page({
     });
   },
 
-  async _renderPoster(isPreview) {
+  async _renderPoster(isPreview, modeOverride) {
     const node = await this._getCanvasNode();
     if (!node) throw new Error('canvas unavailable');
-    node.width = AP.W;
-    node.height = AP.H;
-    const ctx = node.getContext('2d');
-    const { idx } = this._ctx();
+    const { idx, pools } = this._ctx();
     const d = this._draft;
     const en = I.isEn();
     const resolved = d.picks.slice(0, 10).map(it => this._resolve(it, idx)).filter(Boolean);
@@ -819,8 +905,12 @@ Page({
       custom: !!it.custom
     }));
     const bonus = d.bonus.slice(0, 3).map(it => this._resolve(it, idx)).filter(Boolean).map(it => ({ id: it.id, title: it.name }));
+    const curRev = this._currentReview(idx, pools);
+    const review = curRev.review;
+    const reqMode = modeOverride || (review ? this.data.previewMode : 'poster');
+    const mode = review ? reqMode : 'poster';
 
-    AP.draw(ctx, {
+    const opts = {
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
       title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
@@ -832,16 +922,32 @@ Page({
       voted: !!(this._receipt && this._receipt.updatedAt),
       items,
       bonus,
+      review,
       en
-    });
+    };
+
+    const ctx = node.getContext('2d');
+    const h = (mode === 'long' && review && typeof AP.longPosterHeight === 'function')
+      ? AP.longPosterHeight(ctx, opts)
+      : AP.H;
+    node.width = AP.W;
+    node.height = h;
+
+    if (mode === 'review' && review && typeof AP.drawReviewCard === 'function') {
+      AP.drawReviewCard(ctx, opts);
+    } else if (mode === 'long' && review && typeof AP.drawLongPoster === 'function') {
+      AP.drawLongPoster(ctx, opts);
+    } else {
+      AP.draw(ctx, opts);
+    }
 
     return new Promise((resolve, reject) => {
       wx.canvasToTempFilePath({
         canvas: node,
         width: AP.W,
-        height: AP.H,
+        height: h,
         destWidth: isPreview ? 600 : AP.W,
-        destHeight: isPreview ? 800 : AP.H,
+        destHeight: isPreview ? Math.round(h / 2) : h,
         fileType: isPreview ? 'jpg' : 'png',
         quality: isPreview ? 0.88 : 1,
         success: out => resolve(out.tempFilePath),
@@ -857,10 +963,13 @@ Page({
       if (this.data.previewUrl || this.data.previewBusy) this.setData({ previewUrl: '', previewBusy: false });
       return;
     }
+    const rev = this.data.review;
+    const mode = rev ? this.data.previewMode : 'poster';
     const key = JSON.stringify([
       d.picks, d.bonus, d.blurbs, d.layout, d.theme, !!d.unordered,
       d.showRank !== false, d.showBonus !== false, d.showHolder !== false,
-      d.title || '', d.subtitle || '', !!(this._receipt && this._receipt.updatedAt), I.isEn()
+      d.title || '', d.subtitle || '', !!(this._receipt && this._receipt.updatedAt), I.isEn(),
+      mode, rev ? rev.persona : ''
     ]);
     if (key === this._pvKey && this.data.previewUrl) return;
     this._pvKey = key;
@@ -870,7 +979,7 @@ Page({
     this._pvTimer = setTimeout(async () => {
       this._pvTimer = null;
       try {
-        const path = await this._renderPoster(true);
+        const path = await this._renderPoster(true, mode);
         if (seq !== this._pvSeq) return;
         this.setData({ previewUrl: path, previewBusy: false });
       } catch (e) {
@@ -883,20 +992,27 @@ Page({
     if (this.data.previewUrl) wx.previewImage({ urls: [this.data.previewUrl] });
   },
 
-  async exportPoster() {
+  async exportPoster(e) {
     if (this.data.exportBusy || !this._draft.picks.length) return;
+    const rawMode = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.mode;
+    const mode = (rawMode === 'long' || rawMode === 'review') && this.data.review ? rawMode : 'poster';
+    const toastMap = {
+      poster: t('已保存 3:4 十佳海报到相册'),
+      long: t('已保存完整长图到相册'),
+      review: t('已保存 3:4 鉴片签到相册')
+    };
     this.setData({ exportBusy: true });
     wx.showLoading({ title: t('正在绘制海报…'), mask: true });
     try {
-      const path = await this._renderPoster(false);
+      const path = await this._renderPoster(false, mode);
       wx.hideLoading();
       this.setData({ exportBusy: false });
       wx.saveImageToPhotosAlbum({
         filePath: path,
-        success: () => wx.showToast({ title: t('已保存 3:4 高清海报到相册'), icon: 'success' }),
+        success: () => wx.showToast({ title: toastMap[mode], icon: 'success' }),
         fail: () => wx.previewImage({ urls: [path] })
       });
-    } catch (e) {
+    } catch (e2) {
       wx.hideLoading();
       this.setData({ exportBusy: false });
       wx.showToast({ title: t('海报生成失败，请重试'), icon: 'none' });
