@@ -176,7 +176,9 @@
 .sy-st .dot.busy { background: #d49a2a; } .sy-st .dot.error { background: #c2412d; } .sy-st .dot.idle { background: #999; }
 .sy-code { padding: calc(18 * var(--r)) calc(20 * var(--r)); border: calc(2 * var(--r)) dashed var(--line); border-radius: calc(16 * var(--r)); display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--r)); }
 .sy-l { font-size: calc(21.2 * var(--fr)); color: var(--muted); }
-.sy-c { font-size: var(--t-l); font-weight: 600; flex: 1; min-width: calc(300 * var(--r)); word-break: break-all; }
+.sy-retry { color: var(--muted); font-size: var(--t-m); margin-bottom: calc(20 * var(--r)); }
+.sy-c.sy-full { order: 3; flex: 0 0 100%; white-space: normal; overflow-wrap: anywhere; }
+.sy-c { white-space: nowrap; font-size: var(--t-l); font-weight: 600; flex: 1; min-width: calc(300 * var(--r)); word-break: break-all; }
 .sy-ops { display: flex; gap: calc(24 * var(--r)); font-size: var(--t-l); color: var(--muted); text-decoration: underline; }
 .sy-stop { font-size: var(--t-l); color: var(--muted); text-decoration: underline; padding: calc(10 * var(--r)); }
 

@@ -79,6 +79,7 @@ function apply(d) {
 function friendly(m, silent) {
   if (m && typeof m === 'object') m = m.message || m.errMsg || '';
   m = String(m || ''); if (!silent) { try { console.warn('[sync]', m); } catch (e) { } }
+  if (/-504002|functions execute fail/i.test(m)) return '云函数执行失败（psync · -504002），请稍后重试。';
   if (/FUNCTION_NOT_FOUND|-501000|FunctionName/.test(m)) return '云函数 psync 还没部署到当前云环境（需在开发者工具里上传并部署）';
   if (Quota.isQuotaError(m)) return '云同步配额已用完，稍后再试；本机记录已保存';
   if (/-501007|INVALID_ENV|env not exist|-501001/.test(m)) return '云开发环境不可用，请检查环境 ID';
