@@ -101,7 +101,7 @@
 .at-pv-tab.on { background: var(--accent-fill); color: var(--on-accent); }
 
 .at-preview-wrap { position: relative; width: calc(492 * var(--r)); height: calc(656 * var(--r)); margin: calc(6 * var(--r)) auto calc(18 * var(--r)); border-radius: calc(16 * var(--r)); overflow: hidden; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 calc(10 * var(--r)) calc(26 * var(--r)) rgba(0, 0, 0, 0.22); }
-.at-preview-wrap.long { height: auto; min-height: calc(656 * var(--r)); }
+.at-preview-wrap.long { width: 100%; max-width: calc(620 * var(--r)); height: auto; min-height: calc(656 * var(--r)); }
 .at-preview-img { width: 100%; height: 100%; display: block; }
 .at-preview-wrap.long .at-preview-img { height: auto; }
 .at-preview-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: calc(24 * var(--r)); box-sizing: border-box; text-align: center; }
