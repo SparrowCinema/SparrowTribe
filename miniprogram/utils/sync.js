@@ -24,7 +24,18 @@ const state = () => { try { return wx.getStorageSync(KEY) || null; } catch (e) {
 const setState = v => { try { v ? wx.setStorageSync(KEY, v) : wx.removeStorageSync(KEY); } catch (e) { } };
 const emit = () => listeners.forEach(fn => fn());
 const onStatus = fn => { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; };
-const call = data => wx.cloud.callFunction({ name: 'psync', data }).then(r => { Quota.clearBackoff(); return r.result || {}; }).catch(e => { Quota.noteQuotaError(e); throw e; });
+async function call(data) {
+  const started = Quota.generation();
+  try {
+    const r = (await wx.cloud.callFunction({ name: 'psync', data })).result || {};
+    if (!r.ok && Quota.isQuotaError(r)) throw new Error(r.msg || r.errMsg || r.message);
+    if (r.ok && data.action === 'sync') {
+      Quota.clearBackoff(started);
+      plan.flushPending();
+    }
+    return r;
+  } catch (e) { Quota.noteQuotaError(e); throw e; }
+}
 
 function photoB64() {
   const p = W.photo(); if (!p) return '';
@@ -88,27 +99,62 @@ function run() {
     }
     setState(Object.assign({}, st, { rev: r.rev, at: Date.now() }));
     status.state = 'ok'; status.msg = ''; status.at = Date.now(); emit(); return r;
-  }).catch(e => { Quota.noteQuotaError(e); status.state = 'error'; status.msg = friendly(e); emit(); throw e; });
+  }).catch(e => { status.state = 'error'; status.msg = friendly(e); emit(); throw e; });
 }
 // auto=自动同步，退避期内跳过；手动同步不传，仍可试一次
-function sync(auto) { if(clearing)return Promise.resolve(); if (auto && Quota.inBackoff()) return Promise.resolve(null); if (busy) return busy; busy = run().finally(() => { busy = null; if (dirty && !clearing) { dirty = false; clearTimeout(timer); timer = setTimeout(quiet, 1500); } }); return busy; }
+function track(task) {
+  busy = Promise.resolve().then(task).finally(() => {
+    busy = null;
+    if (dirty && !clearing) { dirty = false; clearTimeout(timer); timer = setTimeout(quiet, 1500); }
+  });
+  return busy;
+}
+function sync(auto) {
+  if (clearing) return Promise.resolve();
+  if (auto && Quota.inBackoff()) return Promise.resolve(null);
+  return busy || track(run);
+}
 const quiet = () => sync(true).catch(() => { });
 async function syncBeforeVote() { if (busy) await busy; if (Quota.inBackoff()) return; return sync(true); }
 const OFF = 'sk-sync-off';
 const setOff = v => { try { v ? wx.setStorageSync(OFF, 1) : wx.removeStorageSync(OFF); } catch (e) { } };
 const isOff = () => { try { return !!wx.getStorageSync(OFF); } catch (e) { return false; } };
 // 微信登录：openid 绑定同步码，换手机自动取回；取不到身份退回随机码
-function wxLogin() {
-  return call({ action: 'wx' }).then(r => { if (!r.ok || !r.code) throw new Error(r.msg || 'fail'); setOff(false); setState({ code: r.code, rev: 0, at: 0, wx: 1 }); return sync(); });
+function wxLogin(allowNew = false) {
+  if (busy || clearing) return Promise.reject(new Error('同步中，请稍后再试'));
+  return track(async () => {
+    let r, wxBound = true;
+    try {
+      r = await call({ action: 'wx' });
+      if (!r.ok || !r.code) throw new Error(r.msg || 'fail');
+    } catch (e) {
+      if (!allowNew || Quota.isQuotaError(e)) throw e;
+      wxBound = false;
+      r = await call({ action: 'new' });
+      if (!r.code) throw new Error('fail');
+    }
+    setOff(false); setState({ code: r.code, rev: 0, at: 0, wx: wxBound ? 1 : 0 });
+    return run();
+  });
 }
-function start() {
-  return wxLogin().catch(e => { if (Quota.isQuotaError(e)) throw e; return call({ action: 'new' }).then(r => { if (!r.code) throw new Error('fail'); setOff(false); setState({ code: r.code, rev: 0, at: 0 }); return sync(); }); });
-}
-function join(input) {
-  const code = S.normalize(input); if (!code) return Promise.reject(new Error('bad'));
-  setOff(false); setState({ code, rev: 0, at: 0 });
-  // 把本微信绑定到该同步码
-  return call({ action: 'bind', code }).then(r => { if (r.ok) setState(Object.assign({}, state(), { wx: 1 })); }, e => { if (Quota.isQuotaError(e)) throw e; }).then(() => sync());
+function start() { return wxLogin(true); }
+async function join(input) {
+  const code = S.normalize(input); if (!code) throw new Error('bad');
+  // 等旧档案写完再切换，绑定失败时保留原码、版本、上次同步时间和停止同步设置。
+  if (busy) await busy.catch(() => {});
+  if (busy || clearing) throw new Error('同步中，请稍后再试');
+  return track(async () => {
+    status.state = 'busy'; emit();
+    try {
+      const r = await call({ action: 'bind', code });
+      if (!r.ok || (r.code && r.code !== code)) throw new Error(r.msg || '同步码绑定失败');
+      wx.setStorageSync(KEY, { code, rev: 0, at: 0, wx: 1 });
+      setOff(false);
+    } catch (e) {
+      status.state = 'error'; status.msg = friendly(e); emit(); throw e;
+    }
+    return run();
+  });
 }
 // 扫码连接网站：解析 SPARROW-SYNC:<同步码>，认不出返回 ''
 function fromScan(text) { const m = /SP-[A-Za-z0-9-]+/i.exec(String(text || '')); return m ? (S.normalize(m[0]) || '') : ''; }

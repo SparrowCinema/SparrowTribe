@@ -119,5 +119,6 @@ const Client=require('../shared/taste-client.js');
   Q.clearBackoff();
   if(prevWx===undefined)delete global.wx;else global.wx=prevWx; // 不污染 check-companion 后续检查
 
+  await require('./check-sync-recovery.js')();
   console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches; jsonb key-order same(); -501003 friendly hint; shared plan get + quota backoff.');
 })().catch(e=>{console.error(e);process.exit(1);});

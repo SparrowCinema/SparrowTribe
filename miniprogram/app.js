@@ -33,7 +33,7 @@ try { Page = function (o) {
 }; } catch (e) { }
 
 App({
-  onShow(o) { try { require('./utils/remind.js').syncTmpl(); } catch (e) { } try { require('./utils/addtip.js').scene(o && o.scene); } catch (e) { } }, // 从「我的小程序」打开说明已添加（utils/addtip.js）
+  onShow(o) { plan.flushPending(); try { require('./utils/remind.js').syncTmpl(); } catch (e) { } try { require('./utils/addtip.js').scene(o && o.scene); } catch (e) { } }, // 从「我的小程序」打开说明已添加（utils/addtip.js）
   onHide() { try { require('./utils/stats.js').flush(); } catch (e) { } },
   // full：片库是否完整（本机缓存是往期专题补齐后才写的；往期专题补齐后置为 true）。典藏票根的封版与满贯只在完整时判断
   globalData: { data: LOCAL, source: 'local', raw: LOCAL, full: CACHED, guide: null, loading: !CACHED, loadErr: false },
