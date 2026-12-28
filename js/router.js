@@ -51,6 +51,7 @@ function routeMeta(h){
   if(h.startsWith("film-")){ const f=F[h.slice(5)]; if(f){ t=f.cn+(f.y?" ("+f.y+")":""); d=[f.dir,f.syn?String(f.syn).replace(/\s+/g," ").slice(0,120):""].filter(Boolean).join(" · "); } }
   else if(h.startsWith("person-")){ t=typeof personTitle==="function"?personTitle(h.slice(7)):""; if(t) d=tr("导演")+" · "+t; }
   else if(h.startsWith("prog-")){ const p=PG[h.slice(5)]; if(p){ t=p.name; d=[p.period,p.blurb||p.sub].filter(Boolean).join(" · "); } }
+  else if(h==="top10-2026"){ t=tr("2026 年度十佳票选"); d=tr("生成你的 2026 个人年度十佳海报，并提交参与麻雀观影护照年度十佳观众总榜票选。"); }
   document.title=t?t+" · "+tr("麻雀观影护照"):BASE_TITLE;
   if(md) md.content=d||BASE_DESC;
 }
@@ -74,7 +75,7 @@ function route(){
   main.classList.toggle("prog-scale",h==="programmes"||h.startsWith("prog-")||h.startsWith("events-")); /* 影院地图页不整体缩放：各浏览器（尤其微信内置）对 zoom 下吸顶位置的算法不一致，会让地图和标题条错位悬空 */
   main.parentElement?.classList.toggle("is-schedule",h==="schedule"||h==="gantt");
   const prevTab = lastList;
-  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","guide","festival-map"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h==="festivals"||h.startsWith("festival-")||h.startsWith("recap=")||h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
+  const tab = ["plan","archive","export","about","install","poster-wall","ticket-wall","taste-map","taste-compare","top10-2026","guide","festival-map"].includes(h)||h.startsWith("share=")||h.startsWith("archive=")||h.startsWith("group")||h.startsWith("taste-compare=")||h.startsWith("verify=")||h.startsWith("checkin=")||h==="checkin-host" ? "my" : h==="gantt" ? "schedule" : h==="festivals"||h.startsWith("festival-")||h.startsWith("recap=")||h.startsWith("prog-")||h.startsWith("events-")||h.startsWith("venues-") ? "programmes" : h.startsWith("film-")||h.startsWith("person-") ? null : h;
   document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===(tab||lastList);t.setAttribute("aria-current",on?"page":"false");if(!on)t.classList.remove("tab-anim","tab-nudge");});
   const tbIn=document.querySelector(".tabbar .in");
   if(tbIn&&!tbIn.classList.contains("tb-ready")){void tbIn.offsetWidth;requestAnimationFrame(()=>tbIn.classList.add("tb-ready"));}
@@ -99,6 +100,7 @@ function route(){
   else if(h==="ticket-wall") {if(changing){ticketDraft=null;ticketMode="album";ticketPick=null;ticketExportOpen=false;if(ticketFilmJump)ticketFilmJump=false;else ticketQ.film="";}ticketWallPage();}
   else if(h==="taste-map") { if(window.SparrowTasteReport&&window.SparrowTastePortrait) tasteMapPage(); else { main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载中…")+'</p>'; Promise.all([loadLib("tasteReport"),loadLib("tastePortrait")]).then(()=>{ if((location.hash.slice(1)||"schedule")==="taste-map") tasteMapPage(); }).catch(()=>{ main.innerHTML='<p class="muted" style="padding:40px 0;text-align:center">'+tr("加载失败，请检查网络后刷新")+'</p>'; }); } }
   else if(h==="taste-compare"||h.startsWith("taste-compare=")) tasteComparePage(h.startsWith("taste-compare=")?h.slice(14):"");
+  else if(h==="top10-2026") annualTop10Page();
   else if(h==="guide") guidePage();
   else if(h==="install") installPage();
   else if(h==="export") exportPage();

@@ -213,8 +213,8 @@ function myPage(){const list=selectedRows(),st=planStats(list),next=list.find(s=
  const about=menuLinkHTML('about','关于麻雀观影护照','选片、排片、盖章与典藏票根，一页介绍',LANG==='en'?'about/en.html':'about/');
  const feedback=feedbackHTML().replace('class="guide-card fb-card"','class="menu-disclosure guide-card fb-card"').replace('<summary>影展合作&反馈与纠错</summary>',`<summary class="my-entry">${menuIcon('feedback')}<span class="menu-copy"><b>影展合作&反馈与纠错</b><small>影展合作 · 排片问题与使用建议</small></span><span class="me-go" aria-hidden="true">›</span></summary>`);
  main.innerHTML='<section class="view gut my-dashboard"><div class="my-page-head"><h1 class="sec">我的</h1><p>带着日程出发，带着电影回来。</p></div>'+
- /* 「我的」分三段：护照（默认展开，是这页的主角）→ 我的电影 → 设置与帮助 */
- '<div class="my-menu my-pass">'+passportCollectionHTML()+'</div><h3 class="my-group">'+tr('我的电影')+(LANG==='en'?'':' <small>MY CINEMA</small>')+'</h3><div class="my-menu">'+
+ /* 「我的」分三段：护照（默认展开，是这页的主角）→ 2026 年度十佳票选入口 → 我的电影 → 设置与帮助 */
+ '<div class="my-menu my-pass">'+passportCollectionHTML()+'</div>'+(typeof annualMyEntryHTML==='function'?annualMyEntryHTML():'')+'<h3 class="my-group">'+tr('我的电影')+(LANG==='en'?'':' <small>MY CINEMA</small>')+'</h3><div class="my-menu">'+
  menuRowHTML('plan','个人排片',(planChangeCount()?tr(planChangeCount()+' 场排片有变动')+' · ':'')+(list.length?st.n+' 场 · '+(next?'下一场 '+next.d+' '+wk(next.d)+' '+next.t:'已全部放映'):'按天查看日程 · 自动检查时间冲突')+(archCount()?' · '+tr('档案 '+archCount()+' 份'):''),'data-tab="plan"')+
  (ws=>menuRowHTML('want','想看清单',ws.n?tr(ws.n+' 部')+(ws.fresh?' · '+tr(ws.fresh+' 部有新场次'):ws.live?' · '+tr(ws.live+' 部有场次'):''):'在影片页点「想看」，有新场次时会标出','data-want-list'))(wantStats())+
  menuRowHTML('recap',LANG==='en'?'My festival archive':'我的影展档案',LANG==='en'?'Saved recaps · festival route':'已存的影展总结 · 影展足迹','data-tab="festival-map"')+

@@ -14,7 +14,7 @@ function postJson(path,body,timeoutMs){
  return new Promise((resolve,reject)=>{
   const data=JSON.stringify(body),req=https.request({host:HOST,path,method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','Content-Length':Buffer.byteLength(data)}},res=>{
    let b='';res.setEncoding('utf8');
-   res.on('data',c=>{b+=c;if(b.length>200000)req.destroy(Error('Too large'));});
+   res.on('data',c=>{b+=c;if(b.length>500000)req.destroy(Error('Too large'));});
    res.on('end',()=>{let j=null;try{j=JSON.parse(b);}catch(e){}resolve({status:res.statusCode||0,json:j});});
   });
   req.setTimeout(timeoutMs||8000,()=>req.destroy(Error('timeout')));
@@ -51,7 +51,49 @@ async function saveQuota(openid,prevTs,now){
  catch(e){try{await db.createCollection('ai_portrait_rl');}catch(_){}try{await col.doc(openid).set({data});}catch(_){}}
 }
 
+async function verifyCodeOwner(code){
+ if(!code||typeof code!=='string')return false;
+ const {OPENID}=cloud.getWXContext();
+ if(!OPENID)return false;
+ try{
+  const binding=await cloud.database().collection('psync_bind').doc(OPENID).get();
+  return !!(binding&&binding.data&&binding.data.code===code);
+ }catch(e){return false;}
+}
+
 exports.main=async event=>{try{
+ if(event&&event.action==='annualResults'){
+  const year=Number(event.year)||2026;
+  const code=(event.code&&(await verifyCodeOwner(event.code)))?event.code:null;
+  const r=await postJson('/rest/v1/rpc/st_annual_results',{p_year:year,code},10000);
+  if(r.status>=300||!r.json)return {ok:false,reason:'unavailable'};
+  return r.json;
+ }
+ if(event&&event.action==='annualMine'){
+  const year=Number(event.year)||2026;
+  const okCode=event.code&&(await verifyCodeOwner(event.code));
+  if(!okCode)return {ok:false,reason:'identity'};
+  const r=await postJson('/rest/v1/rpc/st_annual_mine',{code:event.code,p_year:year},8000);
+  if(r.status>=300||!r.json)return {ok:false,reason:'unavailable'};
+  return r.json;
+ }
+ if(event&&event.action==='annualSubmit'){
+  const okCode=event.code&&(await verifyCodeOwner(event.code));
+  if(!okCode)return {ok:false,reason:'identity'};
+  const body={
+   code:event.code,
+   p_year:Number(event.year)||2026,
+   p_unordered:!!event.unordered,
+   p_picks:Array.isArray(event.picks)?event.picks.slice(0,10):[],
+   p_rereleases:Array.isArray(event.rereleases)?event.rereleases.slice(0,10):[],
+   p_bonus:Array.isArray(event.bonus)?event.bonus.slice(0,3):[],
+   p_blurbs:event.blurbs&&typeof event.blurbs==='object'?event.blurbs:{},
+   p_revision:Number(event.revision)||Date.now()
+  };
+  const r=await postJson('/rest/v1/rpc/st_annual_submit',body,10000);
+  if(r.status>=300||!r.json)return {ok:false,reason:'unavailable'};
+  return r.json;
+ }
  if(event&&event.action==='portrait'){
   const p=event.payload&&typeof event.payload==='object'?event.payload:null;
   if(!p||!Array.isArray(p.topFilms)||p.topFilms.length<3)return {ok:false,reason:'too_few_films'};

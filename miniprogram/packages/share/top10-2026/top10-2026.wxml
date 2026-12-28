@@ -1,0 +1,331 @@
+<page-meta background-color="{{pmBg}}" background-color-top="{{pmBg}}" background-color-bottom="{{pmBg}}" root-background-color="{{pmBg}}" background-text-style="{{pmBgt}}" page-style="{{ps}}" />
+<wxs src="../../../utils/l.wxs" module="L" />
+<view class="wrap at-page">
+  <!-- Hero -->
+  <view class="at-hero">
+    <text class="at-kicker mono">SPARROW FILM PASSPORT · 2026 POLL</text>
+    <text class="at-h1">{{L.t(i,'2026 年度十佳票选')}}</text>
+    <text class="at-sub">{{phaseDesc}}</text>
+    <view class="at-pills">
+      <text class="at-pill">{{L.t(i,'封票 2027.01.31 · 开榜 02.02')}}</text>
+      <text wx:if="{{ballotCount !== null}}" class="at-pill">{{L.t(i,'已收到')}} {{ballotCount}} {{L.t(i,'份选票')}}</text>
+      <text wx:if="{{voted}}" class="at-pill on">✓ {{L.t(i,'已参与投票')}}</text>
+    </view>
+  </view>
+
+  <!-- Mode switch when revealed -->
+  <view wx:if="{{phase === 'revealed'}}" class="at-seg">
+    <view class="at-seg-btn {{view === 'results' ? 'on' : ''}}" data-v="results" bindtap="setView">{{L.t(i,'2026 护照年度总榜')}}</view>
+    <view class="at-seg-btn {{view === 'studio' ? 'on' : ''}}" data-v="studio" bindtap="setView">{{L.t(i,'我的个人十佳海报')}}</view>
+  </view>
+
+  <!-- Revealed Community Results -->
+  <block wx:if="{{phase === 'revealed' && view === 'results'}}">
+    <view wx:if="{{resCard}}" class="at-card at-res-card">
+      <view class="at-res-top">
+        <view>
+          <text class="at-kicker mono">{{L.t(i,'你的 2026 开榜个人共振报告')}}</text>
+          <text class="at-res-arch">{{resCard.archetype}}</text>
+        </view>
+        <text class="at-res-pct mono">{{resCard.pct}}%</text>
+      </view>
+      <text class="at-hint">{{resCard.line}}</text>
+      <view wx:if="{{resCard.wolves.length}}" class="at-wolf-wrap">
+        <text class="at-wolf" wx:for="{{resCard.wolves}}" wx:key="index">✦ {{item}}</text>
+      </view>
+      <view wx:if="{{resCard.twins.length}}" class="at-twins">
+        <view class="at-twin" wx:for="{{resCard.twins}}" wx:key="index">
+          <text class="at-twin-t">{{item.head}}</text>
+          <view wx:if="{{item.recs.length}}" class="at-twin-recs">
+            <view class="at-mini-btn {{r.wanted ? 'on' : ''}}" wx:for="{{item.recs}}" wx:for-item="r" wx:key="id" data-id="{{r.id}}" bindtap="toggleWant">{{r.wanted ? '✓ ' : '＋ '}}{{r.name}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view class="at-tabs" scroll-x enable-flex>
+      <view class="at-tab {{lens === 'main' ? 'on' : ''}}" data-l="main" bindtap="setLens">{{L.t(i,'年度总榜（首次公映）')}}</view>
+      <view class="at-tab {{lens === 'rerelease' ? 'on' : ''}}" data-l="rerelease" bindtap="setLens">{{L.t(i,'2026 重映榜（单列）')}}</view>
+      <view class="at-tab {{lens === 'consensus' ? 'on' : ''}}" data-l="consensus" bindtap="setLens">{{L.t(i,'全民共识榜')}}</view>
+      <view class="at-tab {{lens === 'firsts' ? 'on' : ''}}" data-l="firsts" bindtap="setLens">{{L.t(i,'年度挚爱榜')}}</view>
+      <view class="at-tab {{lens === 'bonus' ? 'on' : ''}}" data-l="bonus" bindtap="setLens">{{L.t(i,'特别提及墙')}}</view>
+    </scroll-view>
+
+    <view wx:if="{{chartRows.length}}" class="at-chart">
+      <view class="at-chart-row {{index < 3 ? 'top3' : ''}}" wx:for="{{chartRows}}" wx:key="id" data-id="{{item.id}}" bindtap="openFilm">
+        <text class="at-chart-rk mono">{{item.rkStr}}</text>
+        <image wx:if="{{item.poster}}" class="at-chart-img" src="{{item.poster}}" mode="aspectFill" lazy-load />
+        <view wx:else class="at-chart-img ph"><text>{{item.name}}</text></view>
+        <view class="at-chart-body">
+          <text class="at-chart-name">{{item.name}}</text>
+          <text class="at-chart-meta">{{item.meta}}</text>
+          <text wx:if="{{item.quote}}" class="at-chart-quote">“{{item.quote}}”</text>
+        </view>
+        <view class="at-chart-score">
+          <text class="at-chart-val mono">{{item.val}}</text>
+          <text class="at-chart-unit">{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="at-card at-empty">
+      <text class="at-hint">{{L.t(i,'暂无公开汇总数据，可先切换查看或制作你的个人十佳海报。')}}</text>
+    </view>
+  </block>
+
+  <!-- Voting & Personal Poster Studio -->
+  <block wx:else>
+    <!-- 1. Zero-friction Picker -->
+    <view class="at-card">
+      <view class="at-card-h">
+        <text class="at-h2">{{L.t(i,'挑选 2026 影片')}}</text>
+        <text class="at-hint-s">{{L.t(i,'点海报即入榜')}}</text>
+      </view>
+      <view class="at-search">
+        <input class="at-search-in" type="text" value="{{q}}" placeholder="{{L.t(i,'搜 2026 院线首映、重映或影展片名、导演…')}}" bindinput="onSearch" confirm-type="search" />
+        <text wx:if="{{q}}" class="at-clear-q" bindtap="clearSearch">×</text>
+      </view>
+      <scroll-view wx:if="{{!q}}" class="at-tabs" scroll-x enable-flex>
+        <view class="at-tab {{tab === item.id ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="setTab">{{item.label}}</view>
+      </scroll-view>
+      <text wx:if="{{scopeNote}}" class="at-scope-note">{{scopeNote}}</text>
+      <view class="at-sort-row">
+        <view class="at-sorts">
+          <view class="at-sort-btn {{sort === 'default' ? 'on' : ''}}" data-s="default" bindtap="setSort">{{L.t(i,'推荐')}}</view>
+          <view class="at-sort-btn {{sort === 'early' ? 'on' : ''}}" data-s="early" bindtap="setSort">{{L.t(i,'早→晚')}}</view>
+          <view class="at-sort-btn {{sort === 'late' ? 'on' : ''}}" data-s="late" bindtap="setSort">{{L.t(i,'晚→早')}}</view>
+        </view>
+        <view class="at-sort-btn" bindtap="toggleExpand">{{expanded ? L.t(i,'收起') : L.t(i,'展开全部') + ' (' + gridFilms.length + ')'}}</view>
+      </view>
+
+      <scroll-view wx:if="{{!expanded && gridFilms.length}}" class="at-shelf" scroll-x enable-flex>
+        <view class="at-shelf-grid">
+          <view class="at-poster-item" wx:for="{{gridFilms}}" wx:key="id" data-id="{{item.id}}" bindtap="togglePick">
+            <view class="at-pbox {{item.rk ? 'sel' : ''}}">
+              <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
+              <view wx:else class="at-pph"><text>{{item.name}}</text></view>
+              <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
+              <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
+            </view>
+            <text class="at-pname">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view wx:elif="{{expanded && gridFilms.length}}" class="at-grid-exp">
+        <view class="at-poster-item exp" wx:for="{{gridFilms}}" wx:key="id" data-id="{{item.id}}" bindtap="togglePick">
+          <view class="at-pbox {{item.rk ? 'sel' : ''}}">
+            <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
+            <view wx:else class="at-pph"><text>{{item.name}}</text></view>
+            <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
+            <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
+          </view>
+          <text class="at-pname">{{item.name}}</text>
+        </view>
+      </view>
+      <view wx:else class="at-empty">
+        <text class="at-hint">{{L.t(i,'没有找到匹配的 2026 站内影片，可在下方手动添加至个人海报。')}}</text>
+      </view>
+
+      <!-- Dark contrast status bar -->
+      <view class="at-dockbar">
+        <view class="at-dock-l">
+          <text class="at-dock-cnt mono">{{picksView.length}}/10</text>
+          <text class="at-dock-sub">{{dockSub}}</text>
+        </view>
+        <view class="at-dock-r">
+          <view wx:if="{{picksView.length}}" class="at-dock-btn" bindtap="clearAll">{{L.t(i,'清空')}}</view>
+          <view class="at-dock-btn go" bindtap="scrollToStage">{{L.t(i,'去排位/出图 ↓')}}</view>
+        </view>
+      </view>
+
+      <!-- Manual custom film entry -->
+      <view class="at-fold">
+        <view class="at-fold-h" bindtap="toggleCustomOpen">
+          <text class="at-fold-t">＋ {{L.t(i,'手动添加片库外电影')}}</text>
+          <text class="at-fold-s">{{L.t(i,'仅个人海报')}} {{customOpen ? '▴' : '▾'}}</text>
+        </view>
+        <view wx:if="{{customOpen}}" class="at-fold-b">
+          <input class="at-in" type="text" maxlength="80" value="{{customCn}}" placeholder="{{L.t(i,'输入影片片名（必填）')}}" bindinput="onCustomCn" />
+          <view class="at-in-row">
+            <input class="at-in" type="text" maxlength="60" value="{{customDir}}" placeholder="{{L.t(i,'导演（选填）')}}" bindinput="onCustomDir" />
+            <input class="at-in sm" type="text" maxlength="12" value="{{customY}}" placeholder="{{L.t(i,'年份')}}" bindinput="onCustomY" />
+          </view>
+          <view class="at-sec-btn" hover-class="hv" bindtap="addCustom">{{L.t(i,'加入个人十佳海报')}}</view>
+          <text class="at-hint">{{L.t(i,'总榜仅统计全站 2026 院线与 2026 各影展片单内影片；手动添加的片库外电影只展示在你的个人海报里。')}}</text>
+        </view>
+      </view>
+
+      <!-- Special Mentions (0-3) -->
+      <view class="at-fold">
+        <view class="at-fold-h" bindtap="toggleBonusOpen">
+          <text class="at-fold-t">✦ {{L.t(i,'特别提及（0–3 部，选填）')}}</text>
+          <text class="at-fold-s">{{bonusView.length}}/3 {{bonusOpen ? '▴' : '▾'}}</text>
+        </view>
+        <view wx:if="{{bonusOpen}}" class="at-fold-b">
+          <text class="at-hint">{{L.t(i,'重映经典、短片、遗珠可放在特别提及，不计入主榜加权分。')}}</text>
+          <view wx:if="{{bonusView.length}}" class="at-bonus-chips">
+            <view class="at-bonus-chip" wx:for="{{bonusView}}" wx:key="id">
+              <text>✦ {{item.name}}</text>
+              <text class="at-bx" data-id="{{item.id}}" bindtap="removeBonus">×</text>
+            </view>
+          </view>
+          <input wx:if="{{bonusView.length < 3}}" class="at-in" type="text" value="{{bonusQ}}" placeholder="{{L.t(i,'搜 2026 站内影片加入特别提及…')}}" bindinput="onBonusSearch" />
+          <view wx:if="{{bonusMatches.length}}" class="at-bonus-list">
+            <view class="at-bonus-row" wx:for="{{bonusMatches}}" wx:key="id" data-id="{{item.id}}" bindtap="addBonus">
+              <text>{{item.name}}</text>
+              <text class="at-bonus-add">＋ {{L.t(i,'添加')}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. Rank & Pairwise Duel -->
+    <view class="at-card" id="at-stage">
+      <view class="at-card-h">
+        <text class="at-h2">{{L.t(i,'排位与样式')}}</text>
+        <text class="at-hint-s">{{unordered ? L.t(i,'不分先后') : L.t(i,'15→2 微凸权重')}}</text>
+      </view>
+      <view class="at-tools">
+        <view class="at-tool-btn teal {{picksView.length < 3 ? 'dis' : ''}}" bindtap="openDuel">⚔️ {{L.t(i,'帮我排个序（两两 PK）')}}</view>
+        <view class="at-tool-btn {{unordered ? 'on' : ''}}" bindtap="toggleUnordered">{{L.t(i,'不分先后')}}</view>
+      </view>
+
+      <view wx:if="{{picksView.length}}" class="at-rank-list">
+        <view class="at-rank-row {{index < 3 && !unordered ? 'top3' : ''}}" wx:for="{{picksView}}" wx:key="id">
+          <text class="at-rank-num mono">{{unordered ? '·' : index + 1}}</text>
+          <view class="at-rank-info">
+            <text class="at-rank-name">{{item.name}}</text>
+            <text class="at-rank-meta">{{item.meta}}</text>
+          </view>
+          <view class="at-rank-ops">
+            <view wx:if="{{!unordered}}" class="at-op {{index === 0 ? 'dis' : ''}}" data-idx="{{index}}" bindtap="moveUp">↑</view>
+            <view wx:if="{{!unordered}}" class="at-op {{index === picksView.length - 1 ? 'dis' : ''}}" data-idx="{{index}}" bindtap="moveDown">↓</view>
+            <view class="at-op del" data-idx="{{index}}" bindtap="removePick">×</view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="at-empty">
+        <text class="at-hint">{{L.t(i,'在上方点选影片海报后，这里即可调整 1–10 顺位。')}}</text>
+      </view>
+
+      <!-- Style dock -->
+      <view class="at-dock">
+        <view class="at-dock-tabs">
+          <view class="at-dt {{dockTab === 'layout' ? 'on' : ''}}" data-t="layout" bindtap="setDockTab">{{L.t(i,'版式')}}</view>
+          <view class="at-dt {{dockTab === 'theme' ? 'on' : ''}}" data-t="theme" bindtap="setDockTab">{{L.t(i,'主题')}}</view>
+          <view class="at-dt {{dockTab === 'display' ? 'on' : ''}}" data-t="display" bindtap="setDockTab">{{L.t(i,'显示')}}</view>
+          <view class="at-dt {{dockTab === 'text' ? 'on' : ''}}" data-t="text" bindtap="setDockTab">{{L.t(i,'文案')}}</view>
+        </view>
+        <view class="at-dock-pane">
+          <view wx:if="{{dockTab === 'layout'}}" class="at-choices">
+            <view class="at-ch {{layout === 'tiers' ? 'on' : ''}}" data-v="tiers" bindtap="setLayout">{{L.t(i,'金字塔')}}</view>
+            <view class="at-ch {{layout === 'grid' ? 'on' : ''}}" data-v="grid" bindtap="setLayout">{{L.t(i,'海报墙')}}</view>
+            <view class="at-ch {{layout === 'editorial' ? 'on' : ''}}" data-v="editorial" bindtap="setLayout">{{L.t(i,'影评卡')}}</view>
+          </view>
+          <view wx:elif="{{dockTab === 'theme'}}" class="at-choices cols4">
+            <view class="at-ch {{theme === 'paper' ? 'on' : ''}}" data-v="paper" bindtap="setTheme">{{L.t(i,'暖纸')}}</view>
+            <view class="at-ch {{theme === 'bordeaux' ? 'on' : ''}}" data-v="bordeaux" bindtap="setTheme">{{L.t(i,'酒红')}}</view>
+            <view class="at-ch {{theme === 'noir' ? 'on' : ''}}" data-v="noir" bindtap="setTheme">{{L.t(i,'暗夜')}}</view>
+            <view class="at-ch {{theme === 'archive' ? 'on' : ''}}" data-v="archive" bindtap="setTheme">{{L.t(i,'档案')}}</view>
+          </view>
+          <view wx:elif="{{dockTab === 'display'}}" class="at-toggles">
+            <view class="at-trow" data-k="showRank" bindtap="toggleOpt"><text>{{L.t(i,'显示名次（1–10）')}}</text><text class="at-chk {{showRank ? 'on' : ''}}">{{showRank ? '✓' : ''}}</text></view>
+            <view class="at-trow" data-k="showBonus" bindtap="toggleOpt"><text>{{L.t(i,'底部展示特别提及')}}</text><text class="at-chk {{showBonus ? 'on' : ''}}">{{showBonus ? '✓' : ''}}</text></view>
+            <view class="at-trow" data-k="showHolder" bindtap="toggleOpt"><text>{{L.t(i,'显示护照持有人名')}}</text><text class="at-chk {{showHolder ? 'on' : ''}}">{{showHolder ? '✓' : ''}}</text></view>
+          </view>
+          <view wx:else class="at-texts">
+            <input class="at-in" type="text" maxlength="30" value="{{title}}" placeholder="{{L.t(i,'海报标题（默认：我的 2026 年度十佳）')}}" bindinput="onTitle" />
+            <input class="at-in" type="text" maxlength="36" value="{{subtitle}}" placeholder="{{L.t(i,'一句话年度注脚（选填）')}}" bindinput="onSubtitle" />
+            <input wx:if="{{picksView.length}}" class="at-in" type="text" maxlength="40" value="{{top1Blurb}}" placeholder="{{L.t(i,'给第 1 名写一句推荐语（选填，≤40 字）')}}" bindinput="onTop1Blurb" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. Vote Submission & Poster Export -->
+    <view class="at-card">
+      <view class="at-vote-box">
+        <text class="at-h2">{{voteTitle}}</text>
+        <text class="at-hint">{{voteDesc}}</text>
+        <view wx:if="{{phase === 'voting'}}" class="at-pri-btn {{!canSubmit || busy ? 'dis' : ''}}" hover-class="hv" bindtap="submitBallot">
+          {{busy ? L.t(i,'提交中…') : (voted ? L.t(i,'更新我的 2026 选票') : L.t(i,'提交选票 · 计入护照总榜'))}}
+        </view>
+        <text wx:if="{{statusMsg}}" class="at-status {{statusErr ? 'err' : ''}}">{{statusMsg}}</text>
+      </view>
+
+      <view class="at-btn-row">
+        <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" bindtap="exportPoster">
+          {{exportBusy ? L.t(i,'生成海报中…') : L.t(i,'生成并保存 4:5 高清海报')}}
+        </view>
+        <view class="at-sec-btn {{!picksView.length ? 'dis' : ''}}" hover-class="hv" bindtap="copyText">
+          {{L.t(i,'复制纯文本片单')}}
+        </view>
+      </view>
+
+      <button class="at-share-btn" open-type="share" hover-class="hv">{{L.t(i,'邀请微信好友一起来投 2026 年度十佳')}}</button>
+
+      <view wx:if="{{unwatchedN > 0}}" class="at-nudge" bindtap="markWatched">
+        <text>{{L.t(i,'有')}} {{unwatchedN}} {{L.t(i,'部已选影片尚未标记「看过」')}}</text>
+        <text class="at-nudge-go">{{L.t(i,'顺手存入 2026 护照')}} ›</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- Hidden 2D Canvas for crisp 1200x1500 poster export -->
+  <canvas type="2d" id="at-cv" class="at-off-cv" />
+
+  <!-- Swap Modal (when picking 11th film at 10/10) -->
+  <view wx:if="{{swapModal}}" class="at-mask" bindtap="closeSwap">
+    <view class="at-modal" catchtap="noop">
+      <view class="at-modal-h">
+        <text class="at-h2">{{L.t(i,'已选满 10 部 · 点选要替换的影片')}}</text>
+        <text class="at-mx" bindtap="closeSwap">×</text>
+      </view>
+      <text class="at-hint">{{L.t(i,'将用')}}「{{swapIncomingName}}」{{L.t(i,'替换下方所选位次')}}</text>
+      <view class="at-swap-grid">
+        <view class="at-poster-item exp" wx:for="{{picksView}}" wx:key="id" data-idx="{{index}}" bindtap="confirmSwap">
+          <view class="at-pbox">
+            <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" />
+            <view wx:else class="at-pph"><text>{{item.name}}</text></view>
+            <text class="at-pbadge mono">{{index + 1}}</text>
+          </view>
+          <text class="at-pname">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Pairwise Duel Modal -->
+  <view wx:if="{{duelModal}}" class="at-mask" bindtap="closeDuel">
+    <view class="at-modal" catchtap="noop">
+      <view class="at-modal-h">
+        <text class="at-h2">⚔️ {{L.t(i,'更喜欢哪一部？')}}</text>
+        <text class="at-mx" bindtap="closeDuel">×</text>
+      </view>
+      <view class="at-dprog"><view class="at-dprog-in" style="width:{{duelPct}}%" /></view>
+      <view class="at-dpair">
+        <view class="at-dopt" data-id="{{duelA.id}}" bindtap="pickDuel">
+          <view class="at-pbox">
+            <image wx:if="{{duelA.poster}}" class="at-pimg" src="{{duelA.poster}}" mode="aspectFill" />
+            <view wx:else class="at-pph"><text>{{duelA.name}}</text></view>
+          </view>
+          <text class="at-dname">{{duelA.name}}</text>
+          <text class="at-dmeta">{{duelA.meta}}</text>
+        </view>
+        <view class="at-dopt" data-id="{{duelB.id}}" bindtap="pickDuel">
+          <view class="at-pbox">
+            <image wx:if="{{duelB.poster}}" class="at-pimg" src="{{duelB.poster}}" mode="aspectFill" />
+            <view wx:else class="at-pph"><text>{{duelB.name}}</text></view>
+          </view>
+          <text class="at-dname">{{duelB.name}}</text>
+          <text class="at-dmeta">{{duelB.meta}}</text>
+        </view>
+      </view>
+      <view class="at-dfoot">
+        <text class="at-hint-s">{{duelProgText}}</text>
+        <text wx:if="{{duelCanUndo}}" class="at-undo" bindtap="undoDuel">{{L.t(i,'撤回上一步')}}</text>
+      </view>
+    </view>
+  </view>
+</view>

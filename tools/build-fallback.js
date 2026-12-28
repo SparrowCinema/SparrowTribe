@@ -116,6 +116,33 @@ fs.writeFileSync(path.join(root,'cloudfunctions/plan/psync.js'),head+psync);
 const tasteIds=[...new Set(allFilmIds)].sort(); // 趣味评分登记全部影片，不受兜底精简影响
 fs.writeFileSync(path.join(root,'backend/taste-films.sql'),"-- Allow only real catalogue films. Re-run after adding films.\ninsert into sparrow_taste.films(id) values\n"+tasteIds.map(id=>"('"+id.replace(/'/g,"''")+"')").join(',\n')+"\non conflict do nothing;\n");
 
+// 2026 年度十佳票选（网站与小程序分包共用）：复制到 packages/share/utils（不占主包），并生成 2026 院线首映（main）与重映单列（rerelease）白名单 SQL
+{
+  const shareUtils = path.join(root, 'miniprogram/packages/share/utils');
+  fs.mkdirSync(shareUtils, { recursive: true });
+  fs.writeFileSync(path.join(shareUtils, 'annual-vote.js'), '/* 由 tools/build-fallback.js 从 shared/annual-vote.js 复制，请改 shared/annual-vote.js 后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/annual-vote.js'), 'utf8'));
+  fs.writeFileSync(path.join(shareUtils, 'annual-poster.js'), '/* 由 tools/build-fallback.js 从 shared/annual-poster.js 复制，请改 shared/annual-poster.js 后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8'));
+  const AV = require(path.join(root, 'shared/annual-vote.js'));
+  const full = build({ minimal: false, today: TODAY }).data;
+  const pools = AV.cinemaPools(full.films, full.programmes, 2026);
+  const mainIds = [...pools.mainIds].sort();
+  const reIds = [...pools.rereleaseIds].sort();
+  const rows = mainIds.map(id => "(2026,'" + id.replace(/'/g, "''") + "','main')")
+    .concat(reIds.map(id => "(2026,'" + id.replace(/'/g, "''") + "','rerelease')"));
+  fs.writeFileSync(path.join(root, 'backend/annual-films-2026.sql'),
+    '-- Eligible 2026 mainland China first-run theatrical films (pool=main, regardless of production year)\n' +
+    '-- and 2026 theatrical re-releases (pool=rerelease, tallied separately). Festival films stay poster-only.\n' +
+    '-- Re-run safely after updating cinema-2026.json.\n' +
+    'begin;\n' +
+    'delete from sparrow_annual.films where year = 2026;\n' +
+    'insert into sparrow_annual.films(year, id, pool) values\n' +
+    rows.join(',\n') +
+    '\non conflict (year, id) do update set pool = excluded.pool;\n' +
+    'commit;\n'
+  );
+  console.log('annual-vote/poster copied · 2026 main first-run:', mainIds.length, '· rereleases:', reIds.length);
+}
+
 // 定位：城市中心坐标 data/cities.json 复制给小程序（utils/cities.js），由 utils/locate.js 使用
 fs.writeFileSync(path.join(root, 'miniprogram/utils/cities.js'), '/* 由 tools/build-fallback.js 从 data/cities.json 生成，请勿直接修改。 */\nmodule.exports = ' + JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8')).cities) || {}) + ';\n');
 
