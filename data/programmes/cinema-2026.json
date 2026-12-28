@@ -511,6 +511,8 @@
     {
       "id": "dune-part-three",
       "screeningNotes": {
+        "12/31-13:00-hz-hy-binkang-imax": "激光IMAX 4K",
+        "12/31-18:40-hz-hy-binkang-imax": "激光IMAX 4K",
         "12/31-21:50-hz-xflh-qibao-imax": "跨年特别场",
         "12/31-21:29-hz-hy-binkang-imax": "跨年仪式场，有零点倒计时和特别周边"
       },
@@ -11012,6 +11014,22 @@
       "hz-zy-xiguang",
       "hall-tba",
       "s2h2454zt"
+    ],
+    [
+      "12/31",
+      "13:00",
+      "dune-part-three",
+      "hz-hy-binkang",
+      "imax",
+      "sar00iem3"
+    ],
+    [
+      "12/31",
+      "18:40",
+      "dune-part-three",
+      "hz-hy-binkang",
+      "imax",
+      "s10gl2fmv"
     ]
   ]
 }
