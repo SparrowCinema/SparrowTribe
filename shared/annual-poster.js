@@ -36,13 +36,13 @@
     bordeaux: {
       id: 'bordeaux', name: '酒红特刊', nameEn: 'Bordeaux Special',
       bg: '#4e1a20', card: '#5e232a', ink: '#fbf5e8', muted: '#dfb9b0',
-      line: 'rgba(245,222,188,0.22)', accent: '#e3b868', gold: '#e3b868', badgeBg: '#e3b868', badgeFg: '#351115',
+      line: 'rgba(245,222,188,0.32)', accent: '#e3b868', gold: '#e3b868', badgeBg: '#e3b868', badgeFg: '#351115',
       footBg: '#361015', footFg: '#fbf5e8', footMuted: 'rgba(251,245,232,0.68)', dark: true
     },
     noir: {
       id: 'noir', name: '暗夜银幕', nameEn: 'Cinema Noir',
       bg: '#131110', card: '#1e1b18', ink: '#f5efe5', muted: '#a4998b',
-      line: 'rgba(245,239,229,0.16)', accent: '#e0705e', gold: '#d8b46c', badgeBg: '#d8b46c', badgeFg: '#141210',
+      line: 'rgba(245,239,229,0.24)', accent: '#e0705e', gold: '#d8b46c', badgeBg: '#d8b46c', badgeFg: '#141210',
       footBg: '#0b0a09', footFg: '#f5efe5', footMuted: 'rgba(245,239,229,0.62)', dark: true
     },
     archive: {
@@ -274,20 +274,54 @@
     c.fillStyle = th.card;
     c.fill();
     c.strokeStyle = th.line;
-    c.lineWidth = 1.5;
+    c.lineWidth = 1.6;
     c.stroke();
 
-    const padX = 24, padY = 22;
+    const padX = 24, padY = 20;
     const count = items.length;
-    const rowH = Math.min(62, Math.floor((h - padY * 2) / Math.max(count, 1)));
-    const fs = rowH >= 52 ? 29 : rowH >= 44 ? 26 : rowH >= 36 ? 23 : rowH >= 28 ? 21 : 19;
+    const showHeader = h >= 400 && w >= 340;
+    let bodyY = y + padY;
+    let bodyH = h - padY * 2;
+    if (showHeader) {
+      const en = !!o.en;
+      c.textBaseline = 'middle';
+      c.font = '700 15px ' + MONO;
+      c.fillStyle = th.accent;
+      c.textAlign = 'left';
+      c.fillText(en ? 'BEST 10 INDEX' : '✦ 片单索引', x + padX, y + padY + 8);
+      c.fillStyle = th.muted;
+      c.textAlign = 'right';
+      c.fillText(String(count).padStart(2, '0') + (en ? ' FILMS' : ' 部'), x + w - padX, y + padY + 8);
+      c.strokeStyle = th.line;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(x + padX, y + padY + 24);
+      c.lineTo(x + w - padX, y + padY + 24);
+      c.stroke();
+      bodyY = y + padY + 32;
+      bodyH = h - padY * 2 - 32;
+    }
+
+    const rowH = Math.min(60, Math.floor(bodyH / Math.max(count, 1)));
+    const fs = rowH >= 52 ? 28 : rowH >= 44 ? 25 : rowH >= 36 ? 22 : rowH >= 28 ? 20 : 18;
     const blockH = rowH * count;
-    const topY = y + Math.max(padY, Math.round((h - blockH) / 2));
+    const topY = bodyY + Math.max(0, Math.round((bodyH - blockH) / 2));
     const numW = o.unordered || !o.showRank ? Math.round(fs * 0.85) : Math.round(fs * 1.7);
 
     items.forEach((it, idx) => {
       const cy = topY + idx * rowH + rowH / 2;
       if (cy > y + h - 10) return;
+      if (idx > 0) {
+        c.save();
+        c.globalAlpha = 0.42;
+        c.strokeStyle = th.line;
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(x + padX, topY + idx * rowH);
+        c.lineTo(x + w - padX, topY + idx * rowH);
+        c.stroke();
+        c.restore();
+      }
       c.textAlign = 'left';
       c.textBaseline = 'middle';
       const label = o.unordered || !o.showRank ? '·' : String(idx + 1).padStart(2, '0');
@@ -499,11 +533,18 @@
     c.fillStyle = th.card;
     c.fill();
     c.strokeStyle = th.line;
-    c.lineWidth = 1.2;
+    c.lineWidth = 1.6;
     c.stroke();
 
-    c.textAlign = 'left';
     c.textBaseline = 'middle';
+    const countTag = '+' + String(bonus.length).padStart(2, '0');
+    c.font = '700 18px ' + MONO;
+    c.fillStyle = th.muted;
+    c.textAlign = 'right';
+    c.fillText(countTag, pad + innerW - 22, y + h / 2 + 1);
+    const rw = c.measureText(countTag).width + 24;
+
+    c.textAlign = 'left';
     const lab = en ? 'SPECIAL MENTIONS' : '特别提及';
     c.fillStyle = th.accent;
     c.font = '700 23px ' + MONO;
@@ -513,7 +554,7 @@
     c.fillStyle = th.ink;
     c.font = '500 25px ' + SANS;
     const names = bonus.map(b => b.title || b.cn || b.id).filter(Boolean).join('  /  ');
-    c.fillText(clamp(c, names, innerW - lw - 42, 1)[0] || '', pad + 22 + lw, y + h / 2 + 1);
+    c.fillText(clamp(c, names, innerW - lw - rw - 36, 1)[0] || '', pad + 22 + lw, y + h / 2 + 1);
     c.restore();
     return h;
   }
@@ -528,6 +569,12 @@
     const tx = 60, mid = fy + fh / 2;
     c.fillStyle = th.footBg;
     c.fillRect(0, fy, W, fh);
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(0, fy + 0.75);
+    c.lineTo(W, fy + 0.75);
+    c.stroke();
 
     const Q = long ? 164 : 132;
     const inset = o.qrImg ? 8 : 16;
@@ -615,10 +662,35 @@
     for (let p = 0; p < paras.length; p++) {
       const lines = clamp(c, paras[p], maxW, maxLinesPerPara);
       for (let i = 0; i < lines.length; i++) {
-        if (out.length < maxTotalLines) out.push({ text: lines[i], gapBefore: p > 0 && i === 0 });
+        if (out.length < maxTotalLines) {
+          out.push({ text: lines[i], gapBefore: p > 0 && i === 0, isLast: i === lines.length - 1 });
+        }
       }
     }
     return out;
+  }
+
+  function drawJustifiedLine(c, text, x, y, maxW, justify) {
+    if (!justify || !CJK.test(text)) {
+      c.fillText(text, x, y);
+      return;
+    }
+    const chars = Array.from(text);
+    if (chars.length < 8) {
+      c.fillText(text, x, y);
+      return;
+    }
+    const naturalW = c.measureText(text).width;
+    if (naturalW >= maxW || naturalW < maxW * 0.72) {
+      c.fillText(text, x, y);
+      return;
+    }
+    const extra = Math.min(4.5, (maxW - naturalW) / (chars.length - 1));
+    let cx = x;
+    for (let i = 0; i < chars.length; i++) {
+      c.fillText(chars[i], cx, y);
+      cx += c.measureText(chars[i]).width + extra;
+    }
   }
 
   // Draw the companion 3:4 (1200x1600) Editorial Review & Screen Persona Card (Xiaohongshu dual-image set #2)
@@ -728,7 +800,7 @@
         c.fillStyle = th.ink;
         c.font = '500 23px ' + SERIF;
         const nLines = clamp(c, noteText, rw, 3);
-        nLines.forEach((l, i) => c.fillText(l, rx, y + 162 + i * 32));
+        nLines.forEach((l, i) => drawJustifiedLine(c, l, rx, y + 162 + i * 32, rw, i < nLines.length - 1));
       }
       y += boxH + 30;
     }
@@ -750,13 +822,14 @@
 
     c.fillStyle = th.ink;
     c.font = '400 28px ' + SANS;
-    const sLines = wrapParagraphs(c, rev.summary || '', innerW - 60, 8, 12);
+    const sumW = innerW - 60;
+    const sLines = wrapParagraphs(c, rev.summary || '', sumW, 8, 12);
     let sy = y + 92;
     const lh = 44;
     sLines.forEach(item => {
       if (item.gapBefore) sy += 16;
       if (sy <= y + sumH - 22) {
-        c.fillText(item.text, pad + 30, sy);
+        drawJustifiedLine(c, item.text, pad + 30, sy, sumW, !item.isLast);
         sy += lh;
       }
     });
@@ -779,27 +852,27 @@
   function measureReviewSection(c, o) {
     const rev = (o && o.review) || {};
     const pad = 60, innerW = W - pad * 2;
+    const inPad = 32, textW = innerW - inPad * 2;
     c.save();
     c.font = '900 44px ' + SERIF;
-    const pLines = clamp(c, rev.persona || '', innerW - 60, 2);
-    c.font = '400 25px ' + SANS;
-    const sLines = wrapParagraphs(c, rev.summary || '', innerW - 60, 8, 12);
-    c.font = '500 22px ' + SERIF;
-    const nLines = rev.top1Note ? clamp(c, rev.top1Note, innerW - 60, 2) : [];
+    const pLines = clamp(c, rev.persona || '', textW, 2);
+    c.font = '400 27px ' + SANS;
+    const sLines = wrapParagraphs(c, rev.summary || '', textW, 8, 12);
+    c.font = 'italic 500 23px ' + SERIF;
+    const nLines = rev.top1Note ? clamp(c, rev.top1Note, textW - 36, 3) : [];
     c.restore();
 
-    let h = 54; // kicker + top padding
-    h += Math.max(1, pLines.length) * 54 + 18;
+    let h = 86 + Math.max(1, pLines.length) * 54; // kicker + persona title
     const tags = Array.isArray(rev.tags) ? rev.tags.slice(0, 3) : [];
-    if (tags.length) h += 52;
-    if (nLines.length) h += 20 + nLines.length * 32 + 24;
+    h += tags.length ? 58 : 16;
+    h += 22; // full-width hairline divider
+    if (nLines.length) h += nLines.length * 34 + 26 + 22;
     if (sLines.length) {
-      let sh = 0;
-      sLines.forEach(it => { sh += 39 + (it.gapBefore ? 14 : 0); });
-      h += sh + 18;
+      let sh = 26;
+      sLines.forEach(it => { sh += 42 + (it.gapBefore ? 14 : 0); });
+      h += sh + 6;
     }
-    if (rev.tagline) h += 54;
-    h += 24; // bottom padding inside card
+    h += rev.tagline ? 56 : 18;
     return { cardH: h, pLines, sLines, nLines, tags };
   }
 
@@ -853,12 +926,13 @@
 
     // 2. Seamless Editorial Review Section
     const pad = 60, innerW = W - pad * 2;
+    const inPad = 32, lx = pad + inPad, rxEdge = pad + innerW - inPad, textW = innerW - inPad * 2;
     const ry = topEnd + 10;
     rr(c, pad, ry, innerW, m.cardH, 16);
     c.fillStyle = th.card;
     c.fill();
     c.strokeStyle = th.line;
-    c.lineWidth = 1.5;
+    c.lineWidth = 1.6;
     c.stroke();
 
     // Accent left rule inside review block
@@ -867,12 +941,17 @@
     c.fill();
 
     let y = ry + 42;
-    const lx = pad + 32;
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
     c.fillStyle = th.accent;
     c.font = '700 18px ' + MONO;
     c.fillText(en ? '✦ 2026 SCREEN PERSONA & YEAR-END REVIEW' : '✦ 2026 年度银幕人格与观影评语', lx, y);
+
+    c.textAlign = 'right';
+    c.fillStyle = th.muted;
+    c.font = '700 16px ' + MONO;
+    c.fillText(en ? ('2026 · ' + String(items.length).padStart(2, '0') + ' FILMS') : ('2026 · 年度总评'), rxEdge, y);
+    c.textAlign = 'left';
 
     y += 50;
     c.fillStyle = th.ink;
@@ -886,7 +965,7 @@
       m.tags.forEach(tg => {
         const label = '#' + String(tg).replace(/^#/, '');
         const tw = Math.ceil(c.measureText(label).width) + 28;
-        if (tx + tw > pad + innerW - 24) return;
+        if (tx + tw > rxEdge) return;
         rr(c, tx, y, tw, 38, 19);
         c.fillStyle = th.bg;
         c.fill();
@@ -899,38 +978,74 @@
         tx += tw + 12;
       });
       c.textBaseline = 'alphabetic';
-      y += 56;
+      y += 58;
     } else {
-      y += 14;
+      y += 16;
     }
 
+    // Full-width subtle hairline separating header/tags from commentary body
+    c.save();
+    c.globalAlpha = 0.65;
+    c.strokeStyle = th.line;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(lx, y);
+    c.lineTo(rxEdge, y);
+    c.stroke();
+    c.restore();
+    y += 22;
+
     if (m.nLines.length) {
-      const boxH = m.nLines.length * 32 + 22;
-      rr(c, lx, y, innerW - 60, boxH, 10);
+      const boxH = m.nLines.length * 34 + 26;
+      rr(c, lx, y, textW, boxH, 10);
       c.fillStyle = th.bg;
       c.fill();
+      c.strokeStyle = th.line;
+      c.lineWidth = 1;
+      c.stroke();
       c.fillStyle = th.ink;
-      c.font = 'italic 500 22px ' + SERIF;
-      m.nLines.forEach((l, i) => c.fillText(l, lx + 16, y + 32 + i * 32));
+      c.font = 'italic 500 23px ' + SERIF;
+      m.nLines.forEach((l, i) => drawJustifiedLine(c, l, lx + 18, y + 34 + i * 34, textW - 36, i < m.nLines.length - 1));
       y += boxH + 22;
     }
 
     if (m.sLines.length) {
       c.fillStyle = th.ink;
-      c.font = '400 25px ' + SANS;
-      let sy = y + 24;
+      c.font = '400 27px ' + SANS;
+      let sy = y + 26;
       m.sLines.forEach(it => {
         if (it.gapBefore) sy += 14;
-        c.fillText(it.text, lx, sy);
-        sy += 39;
+        drawJustifiedLine(c, it.text, lx, sy, textW, !it.isLast);
+        sy += 42;
       });
-      y = sy + 8;
+      y = sy + 6;
     }
 
     if (rev.tagline) {
       c.fillStyle = th.accent;
-      c.font = 'italic 700 24px ' + SERIF;
-      c.fillText(clamp(c, '「' + rev.tagline + '」', innerW - 60, 1)[0] || '', lx, y + 18);
+      c.font = 'italic 700 25px ' + SERIF;
+      const qt = clamp(c, '「' + rev.tagline + '」', textW - 40, 1)[0] || '';
+      const qw = c.measureText(qt).width;
+      const qy = y + 22;
+      const ruleY = qy - 8;
+      const leftRuleEnd = W / 2 - qw / 2 - 18;
+      const rightRuleStart = W / 2 + qw / 2 + 18;
+      if (leftRuleEnd > lx + 20) {
+        c.save();
+        c.globalAlpha = 0.55;
+        c.strokeStyle = th.gold;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(lx, ruleY);
+        c.lineTo(leftRuleEnd, ruleY);
+        c.moveTo(rightRuleStart, ruleY);
+        c.lineTo(rxEdge, ruleY);
+        c.stroke();
+        c.restore();
+      }
+      c.textAlign = 'center';
+      c.fillText(qt, W / 2, qy);
+      c.textAlign = 'left';
     }
 
     // 3. Unified Footer + QR
