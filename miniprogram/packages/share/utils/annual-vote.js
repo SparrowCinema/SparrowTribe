@@ -24,6 +24,9 @@
   const MAX_BLURB = 40;
   const CLOSES_AT = '2027-01-31T23:59:59+08:00';
   const REVEALS_AT = '2027-02-02T00:00:00+08:00';
+  const HOME_BANNER_UNTIL = '2027-02-16T23:59:59+08:00';
+  const ARCHIVE_AT = '2027-03-01T00:00:00+08:00';
+  const EXTRA_BROWSE_PROGS = { 2026: ['psiff-2027'] }; // 棕榈泉 2027.01 放映均为 2026 颁奖季新片
   const BONUS_KINDS = ['重映经典', '影展遗珠', '短片', '剧集', '其他'];
 
   function parseMs(v, fallback) {
@@ -35,7 +38,9 @@
     const c = cfg || {};
     const closesAt = parseMs(c.closesAt || c.closes_at || CLOSES_AT, Date.parse(CLOSES_AT));
     const revealsAt = parseMs(c.revealsAt || c.reveals_at || REVEALS_AT, Date.parse(REVEALS_AT));
-    return { year: Number(c.year) || YEAR, closesAt, revealsAt };
+    const homeUntil = parseMs(c.homeUntil || HOME_BANNER_UNTIL, Date.parse(HOME_BANNER_UNTIL));
+    const archiveAt = parseMs(c.archiveAt || ARCHIVE_AT, Date.parse(ARCHIVE_AT));
+    return { year: Number(c.year) || YEAR, closesAt, revealsAt, homeUntil, archiveAt };
   }
 
   function phaseOf(nowMs, cfg) {
@@ -45,6 +50,85 @@
     if (t >= w.revealsAt) return 'revealed';
     if ((cfg && cfg.status === 'closed') || t > w.closesAt) return 'counting';
     return 'voting';
+  }
+
+  // 4-stage entry metadata for home slim banner, programmes magazine cover card, and "Me" progress card
+  function entryMeta(nowMs, opts) {
+    const o = opts || {};
+    const t = typeof nowMs === 'number' && Number.isFinite(nowMs) ? nowMs : Date.now();
+    const w = pollWindow(o);
+    const phase = phaseOf(t, o);
+    const stage = phase === 'revealed' && t >= w.archiveAt ? 'archived' : phase;
+    const voted = !!o.voted;
+    const dismissed = String(o.dismissed || '');
+    const dismissedThis = dismissed === stage || dismissed === 'all';
+
+    if (stage === 'archived') {
+      return {
+        stage: 'archived',
+        badge: '历年榜单档案 · 2026',
+        badgeEn: 'ANNUAL ARCHIVE · 2026',
+        title: '2026 年度十佳',
+        titleEn: 'Best Films of 2026',
+        enKicker: 'BEST FILMS OF 2026 · ARCHIVE',
+        sub: '重温 2026 年度十佳榜单，或继续生成你的年度银幕记忆。',
+        subEn: 'Revisit the 2026 Audience Top 10 or create your personal Best 10 poster.',
+        cta: '收入历年榜单档案 · 查看 →',
+        ctaEn: 'Open 2026 Archive →',
+        banner: '',
+        bannerEn: '',
+        showHomeBanner: false
+      };
+    }
+    if (stage === 'revealed') {
+      return {
+        stage: 'revealed',
+        badge: '2026 年度十佳揭晓',
+        badgeEn: '2026 RESULTS REVEALED',
+        title: '2026 年度十佳',
+        titleEn: 'Best Films of 2026',
+        enKicker: 'BEST FILMS OF 2026',
+        sub: '观众票选年度十佳与重映榜已正式揭晓，查看你的品味共振报告。',
+        subEn: 'The 2026 Audience Top 10 & Re-release Chart are live. See your resonance report.',
+        cta: '查看 2026 年度十佳 →',
+        ctaEn: 'View 2026 Results →',
+        banner: '2026 年度十佳揭晓 · 查看护照观众总榜与个人共振报告',
+        bannerEn: '2026 Best 10 Revealed · Explore the community chart',
+        showHomeBanner: t <= w.homeUntil && !dismissedThis
+      };
+    }
+    if (stage === 'counting') {
+      return {
+        stage: 'counting',
+        badge: '正在计票 · 仍可制作个人海报',
+        badgeEn: 'COUNTING · POSTER OPEN',
+        title: '2026 年度十佳',
+        titleEn: 'Best Films of 2026',
+        enKicker: 'BEST FILMS OF 2026',
+        sub: '2026 年度票选已封票，2 月 2 日正式揭晓，现在仍可制作你的个人海报。',
+        subEn: 'Ballots are being tallied for the Feb 2 reveal. You can still build your poster.',
+        cta: '制作我的十佳 →',
+        ctaEn: 'Make My Best 10 →',
+        banner: '2026 年度十佳正在计票 · 2 月 2 日揭晓，仍可制作个人海报',
+        bannerEn: '2026 Best 10 counting · Reveals Feb 2 · Poster still open',
+        showHomeBanner: !dismissedThis
+      };
+    }
+    return {
+      stage: 'voting',
+      badge: '参与年度十佳票选',
+      badgeEn: 'ANNUAL POLL OPEN',
+      title: '2026 年度十佳',
+      titleEn: 'Best Films of 2026',
+      enKicker: 'BEST FILMS OF 2026',
+      sub: '选出你的十部电影，留住这一年的银幕记忆。',
+      subEn: 'Pick your ten films and keep a magazine poster of your year at the cinema.',
+      cta: '制作我的十佳 →',
+      ctaEn: 'Make My Best 10 →',
+      banner: '2026 年度十佳票选 · 1 分钟生成个人海报并投票',
+      bannerEn: '2026 Best 10 Poll · Build your poster & vote in 1 min',
+      showHomeBanner: !voted && !dismissedThis
+    };
   }
 
   function isEligibleProgramme(prog, year) {
@@ -57,6 +141,8 @@
     if (!prog || !prog.id) return false;
     const y = String(year || YEAR);
     const id = String(prog.id);
+    const extras = EXTRA_BROWSE_PROGS[Number(y)] || [];
+    if (extras.includes(id)) return true;
     const start = String(prog.start || '');
     if (start.startsWith(y + '-')) return true;
     if (!start && id.includes(y)) return true;
@@ -604,9 +690,13 @@
     MAX_BLURB,
     CLOSES_AT,
     REVEALS_AT,
+    HOME_BANNER_UNTIL,
+    ARCHIVE_AT,
+    EXTRA_BROWSE_PROGS,
     BONUS_KINDS,
     pollWindow,
     phaseOf,
+    entryMeta,
     isEligibleProgramme,
     isBrowseProgramme,
     eligibleProgrammes,

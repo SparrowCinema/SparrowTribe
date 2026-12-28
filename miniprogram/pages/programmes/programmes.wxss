@@ -79,3 +79,28 @@
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
 .load-banner { display: flex; flex-direction: column; gap: calc(8 * var(--r)); margin: calc(20 * var(--r)) 0 calc(24 * var(--r)); padding: calc(26 * var(--r)) calc(28 * var(--r)); text-align: center; }
 .load-banner .b { font-size: var(--t-m); font-weight: 700; color: var(--fg); }
+
+/* 2026 年度十佳 · 电影杂志特刊封面入口卡 */
+.at-mag{position:relative;overflow:hidden;display:flex;align-items:center;gap:calc(16 * var(--r));margin:calc(14 * var(--r)) 0 calc(22 * var(--r));padding:calc(24 * var(--r)) calc(24 * var(--r)) calc(24 * var(--r)) calc(26 * var(--r));border-radius:calc(24 * var(--r));background:radial-gradient(circle at 86% 24%,rgba(229,197,126,.16),transparent 46%),linear-gradient(135deg,#561a22 0%,#3a1016 58%,#25090d 100%);color:#f7f1e3;box-shadow:0 calc(14 * var(--r)) calc(30 * var(--r)) calc(-18 * var(--r)) rgba(43,11,16,.72)}
+.at-mag-hv{opacity:.94}
+.at-mag-frame{position:absolute;left:calc(10 * var(--r));right:calc(10 * var(--r));top:calc(10 * var(--r));bottom:calc(10 * var(--r));border:1rpx solid rgba(229,197,126,.28);border-radius:calc(16 * var(--r));pointer-events:none}
+.at-mag-num{flex:none;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:calc(98 * var(--fr));font-weight:900;line-height:.86;letter-spacing:calc(-4 * var(--r));color:#e5c57e;text-shadow:0 calc(4 * var(--r)) calc(14 * var(--r)) rgba(0,0,0,.35);margin-right:calc(2 * var(--r))}
+.at-mag-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(6 * var(--r));position:relative;z-index:1}
+.at-mag-meta{display:flex;flex-wrap:wrap;align-items:center;gap:calc(8 * var(--r))}
+.at-mag-pill{font-size:calc(17 * var(--fr));font-weight:700;padding:calc(2 * var(--r)) calc(10 * var(--r));border-radius:999rpx;background:rgba(229,197,126,.18);border:1rpx solid rgba(229,197,126,.45);color:#f3dca4}
+.at-mag-k{font-size:calc(16 * var(--fr));letter-spacing:calc(1.5 * var(--r));color:rgba(247,241,227,.68)}
+.at-mag-t{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:calc(30 * var(--fr));font-weight:900;line-height:1.18;color:#fbf6ea;letter-spacing:calc(1 * var(--r))}
+.at-mag-s{font-size:calc(19.5 * var(--fr));line-height:1.45;color:rgba(247,241,227,.82)}
+.at-mag-cta{margin-top:calc(4 * var(--r));font-size:calc(21 * var(--fr));font-weight:700;color:#e8ca83}
+.at-mag-fan{position:relative;flex:none;width:calc(172 * var(--r));height:calc(146 * var(--r));margin-left:calc(4 * var(--r))}
+.at-mp{position:absolute;top:calc(12 * var(--r));width:calc(96 * var(--r));height:calc(120 * var(--r));padding:calc(7 * var(--r));box-sizing:border-box;border-radius:calc(6 * var(--r));display:flex;flex-direction:column;gap:calc(4 * var(--r));box-shadow:0 calc(8 * var(--r)) calc(18 * var(--r)) rgba(0,0,0,.45)}
+.at-mp-l{left:0;transform:rotate(-9deg) translateY(calc(4 * var(--r)));background:#191716;border:1rpx solid rgba(229,197,126,.34);color:#f3e8d2;z-index:1}
+.at-mp-r{right:0;transform:rotate(9deg) translateY(calc(4 * var(--r)));background:#182e2c;border:1rpx solid rgba(229,197,126,.34);color:#eef4f1;z-index:2}
+.at-mp-c{left:calc(38 * var(--r));top:calc(6 * var(--r));background:#f7f1e3;border:1rpx solid rgba(122,42,35,.32);color:#261a14;z-index:3}
+.at-mp-h{display:flex;align-items:baseline;justify-content:space-between;line-height:1}
+.at-mp-yr{font-family:Georgia,serif;font-size:calc(13 * var(--r));font-weight:900}
+.at-mp-lb{font-size:calc(10 * var(--r));opacity:.7;letter-spacing:calc(.5 * var(--r))}
+.at-mp-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1.35fr 1fr;gap:calc(3 * var(--r))}
+.at-mp-img{width:100%;height:100%;border-radius:calc(2 * var(--r));background:rgba(128,110,90,.28);display:block}
+.at-mp-lead{grid-column:1 / -1}
+.at-mp-f{height:calc(4 * var(--r));border-top:1rpx solid currentColor;opacity:.3}
