@@ -916,7 +916,10 @@ Page({
     const reqMode = modeOverride || (review ? this.data.previewMode : 'poster');
     const mode = review ? reqMode : 'poster';
 
+    const qrImg = await loadImg('/images/brand/miniprogram-code.jpg');
+    if (!qrImg && !isPreview) throw new Error('Mini program code unavailable');
     const opts = {
+      qrImg,
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
       title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
