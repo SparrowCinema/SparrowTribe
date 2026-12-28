@@ -104,13 +104,13 @@ Page({
         const rows = ms.sort((a, b) => U.relTime(b) - U.relTime(a)).map(f => this.row(f, data, idx, false, p.id, ctx));
         const end = info[p.id].b || 0;
         const yr = Library.progEndYear ? Library.progEndYear(p, end) : '其他';
-        const st = Library.spineStyle ? Library.spineStyle(p.id) : { bg: '#663c58', ink: '#fffaf2' };
+        const st = Library.programmeTheme(p.id);
         const mDate = /^(\d{4})-(\d{2})/.exec(String(p.end || p.start || ''));
         const meta = mDate ? (mDate[1] + '.' + mDate[2]) : (yr !== '其他' ? yr : kind(p));
         const art = abs(p.cardCover || p.cover) || (rows.find(r => r.poster) || {}).poster || '';
         const hasWatched = rows.some(r => { const w = watchedMap[r.id]; return !!(w && !w.del && w.d); });
         full.past[p.id] = rows;
-        past.push({ id: p.id, kind: kind(p), name: p.name, spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, meta, sub: t(rows.length + ' 部'), period: p.period || '', n: rows.length, rows: [], stack: stack(rows), open: false, end, year: yr, bg: st.bg, ink: st.ink, art, ch: (p.name || '')[0] || '', hasWatched });
+        past.push({ id: p.id, kind: kind(p), name: p.name, spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, meta, sub: t(rows.length + ' 部'), period: p.period || '', n: rows.length, rows: [], stack: stack(rows), open: false, end, year: yr, bg: st.bg, ink: st.fg, artPos: st.artPos, art, ch: (p.name || '')[0] || '', hasWatched });
       } else {
         const autoSec = !!q || mine !== 'all';
         const live = ms.filter(f => isLiveIn(f, p)).sort(U.filmOrder(data.shows.filter(s => U.progForShow(s, idx).id === p.id))).map(f => this.row(f, data, idx, true, p.id, ctx));

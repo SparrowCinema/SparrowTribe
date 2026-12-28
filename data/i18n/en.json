@@ -36411,6 +36411,10 @@
     }
   },
   "ui": {
+    "专题展台与水晶玻璃冰箱贴": "Programme showcase and crystal glass magnets",
+    "在「专题」页切换影展，先看几张电影海报。往期影展做成了水晶玻璃冰箱贴，点开就能重温片单。": "Switch festivals in Programmes for a quick look at the posters. Tap a glass magnet to revisit a past programme.",
+    "切换「专题」页顶部的书脊或标签，可以速览片单。点电影海报看影片详情，点专题主视觉进入专题。": "Choose a spine or tab at the top of Programmes to preview its films. Tap a film poster for details or the cover to open the programme.",
+    "左右滑动浏览「往期专题」的冰箱贴。在「专题」页点开影展，在「片目」页点一枚展开片单，再点一次收起。": "Swipe through the magnets under Past programmes. In Programmes, tap to open a festival. In Films, tap to expand or collapse its film list.",
     "票根可以按年、按月成册了": "Yearly and monthly ticket albums",
     "在「时间成册」里按年度或月份翻看票根。跨月的专题也能分册，单月影展保留完整一册。": "Browse tickets by year or month. Programmes spanning several months can also be divided into albums. Single-month festivals stay together.",
     "「全部票根」按月展开时间轴。「时间成册」可按年度或月份浏览，年册还能按月分册。「专题成册」默认展示完整专题，跨月、跨年时可以继续分册。打开一本册子，可更换封面主票或导出本册票根墙。封面选择保存在本机。搜索会跨册查找，清空搜索后返回原册。": "All tickets shows the monthly timeline. By date groups tickets by year or month. A yearbook can be divided into months. Each programme opens in full, with subdivisions available when it spans months or years. Open an album to choose a lead ticket for its cover on this device or export the album wall. Search covers all albums. Clear your search to return.",
@@ -38827,6 +38831,13 @@
     "顶部可切换「专题成册」与「按月时间轴」并记住选择；票根满 24 张且跨 3 个专题后自动成册。点开任意专题册可单独翻看或导出该专题票根墙，顶部搜索框始终跨全册查找。": "Switch between By programme and Timeline at the top (your choice is remembered); at 24+ tickets across 3+ programmes, albums open by default. Open any album to browse or export its wall, while search spans all tickets.",
     "典藏票根默认使用「蜡笔乱涂」": "Crayon scribble is the default ticket style",
     "未选过风格的票根默认使用「蜡笔乱涂」（全画幅强度 55%），可在「手绘风格」随时切回原图或其他风格，已选设置不变。": "Tickets without a saved style default to Crayon scribble (55% in Full-bleed). Switch to Original or other styles anytime; saved choices stay.",
-    "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe."
+    "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe.",
+    "专题展台": "Featured programmes",
+    "片单速览": "Line-up preview",
+    "进入专题": "Explore programme",
+    "浏览片目": "Browse films",
+    "在映专题书脊": "Featured programme spines",
+    "切换专题": "Switch programme",
+    "专题展台与主题色": "Programme showcase & themes"
   }
 }

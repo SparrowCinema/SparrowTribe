@@ -25,12 +25,18 @@ Page({
   build() {
     TB.mark(this);
     const data = app.globalData.data, idx = U.index(data), now = Date.now();
+    const previews = Object.create(null);
     const list = data.programmes.map((p, i) => {
       const { a, b, status } = U.progInfo(p, data, idx, now);
       const shows=Scope.screenings(p,data,idx), up=shows.filter(s=>!U.ended(s,idx)).length;
       const pFilms=Scope.catalogue(p,data,idx,shows);
       const fn = pFilms.length;
-      const st = Library.spineStyle ? Library.spineStyle(p.id) : { bg: '#663c58', ink: '#fffaf2' };
+      if (status !== 'ended') {
+        previews[p.id] = pFilms.filter(f => U.thumb(f)).slice(0, 5).map(f => ({
+          id: f.id, title: (!I.isEn() && (p.filmTitles || {})[f.id]) || f.cn || f.en || '', src: U.thumb(f)
+        }));
+      }
+      const st = Library.programmeTheme(p.id);
       const yr = Library.progEndYear ? Library.progEndYear(p, b || 0) : '其他';
       const mDate = /^(\d{4})-(\d{2})/.exec(String(p.end || p.start || ''));
       const meta = mDate ? (mDate[1] + '.' + mDate[2]) : (yr !== '其他' ? yr : t(p.kind));
@@ -38,7 +44,7 @@ Page({
       const art = abs(p.cardCover || p.cover) || (f0 ? U.thumb(f0) : '');
       return Object.assign({}, p, { cover: abs(p.cover), cardCover: abs(p.cardCover), ord: i, n: shows.length, up, fn, fest: U.isFest(p), status, loc: U.localProg(p, data, idx, status), statusText: t(p.ongoing && status === 'live' ? '常设' : { live: '进行中', soon: '即将开始', ended: '已结束' }[status]), a: a || 0, b: b || 0,
         kt: t(p.kind), pt: t(p.period), stat: p.sub + ' · ' + t(fn + ' 部' + (shows.length ? ' / ' + shows.length + ' 场' : ''))+((p.events||[]).length?' · '+p.events.length+(I.isEn()?' events':' 项活动'):''), goTxt: up ? t(up + ' 场') + (I.isEn() ? ' upcoming ›' : '待放映 ›') : t('专题') + ' ›',
-        spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, year: yr, meta, subCnt: t(fn + ' 部'), bg: st.bg, ink: st.ink, art, ch: (p.name || '')[0] || '' });
+        spineName: Library.spineTitle ? Library.spineTitle(p.name) : p.name, year: yr, meta, subCnt: t(fn + ' 部'), bg: st.bg, ink: st.fg, artPos: st.artPos, art, ch: (p.name || '')[0] || '' });
     });
     const rank = (x, y) => (y.loc - x.loc) || ((y.up > 0) - (x.up > 0)) || (x.a - y.a) || x.ord - y.ord;
     const live = list.filter(p => p.status === 'live').sort(rank), soon = list.filter(p => p.status === 'soon').sort(rank);
@@ -57,7 +63,17 @@ Page({
     }) : [];
     const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
     const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
-    this.setData({ loadState, live, soon, past, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, total: list.length, subline: t('影展、院线新片与艺术影院 · ' + (live.length + soon.length) + ' 个进行中或即将开始'), liveH: t('进行中') + ' ', pastN: t(past.length + ' 个已结束') + ' · ' + t('按书脊横向浏览') });
+    this.stages = live.concat(soon).map(p => ({
+      id:p.id, name:p.name, label:p.spineName, bg:p.bg, ink:p.ink, cover:p.cardCover || p.cover || '',
+      meta:[p.statusText,p.pt,p.subCnt].filter(Boolean).join(' · '), previews:previews[p.id]
+    }));
+    const stage = this.stages.find(s => this.data.stage && this.data.stage.id === s.id) || this.stages[0] || null;
+    const stageTabs = this.stages.map(({id,label}) => ({id,label}));
+    this.setData({ stage, stageTabs, loadState, live, soon, past, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, total: list.length, subline: t('影展、院线新片与艺术影院 · ' + (live.length + soon.length) + ' 个进行中或即将开始'), liveH: t('进行中') + ' ', pastN: t(past.length + ' 个已结束') + ' · ' + t('按书脊横向浏览') });
+  },
+  pickStage(e) {
+    const stage = this.stages.find(s => s.id === e.currentTarget.dataset.id);
+    if (stage) this.setData({ stage });
   },
   retryLoad() { app.loadRemote(); },
   subAll() { U.calSub('all', I.isEn(), t); },

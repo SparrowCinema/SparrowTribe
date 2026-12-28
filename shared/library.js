@@ -206,6 +206,29 @@
   if(name)return en?{title:(h?h+"'s ":'My ')+name+' Poster Wall',sub:'Cinema log'+(lab?' · '+lab:'')}:{title:(h||'我')+'的'+name+'海报墙',sub:'影院观影'+(lab?' · '+lab:'')};
   return en?{title:(lab?lab+' ':'')+'Cinema Poster Wall',sub:(h?h+"'s":'My')+' Film Passport'}:{title:lab+'影院观影海报墙',sub:(h||'我')+'的观影护照'};}
  // 往期专题书脊档案：按专题 id 固定复古馆藏色系，支持跨年分卷与单年分批展开（应对上百个专题）
+const PROG_THEMES={
+  "style-kaleidoscope":{bg:"#6d1f1d",fg:"#fdf8ef",soft:"#ebd5cc",deep:"#3f0e0d",artPos:"66% 52%"},
+  "sundance-2027":{bg:"#0c3082",fg:"#f6f9ff",soft:"#c9dbff",deep:"#06194a",artPos:"50% 50%"},
+  "iffr-2027":{bg:"#e0bd2f",fg:"#191407",soft:"#4a3d0a",deep:"#9c8010",light:true,artPos:"50% 50%"},
+  "psiff-2027":{bg:"#144c49",fg:"#f7f4ec",soft:"#bfe0dc",deep:"#0a2b29",artPos:"50% 50%"},
+  "sparrow-tribe-space":{bg:"#163d2d",fg:"#f6f2e8",soft:"#c2dbc9",deep:"#0b2218",artPos:"50% 54%"},
+  "cinema-2026":{bg:"#243454",fg:"#f5f7fb",soft:"#c8d4ea",deep:"#131d33",artPos:"82% 50%"},
+  "cinema-2027":{bg:"#4e3322",fg:"#fbf6ee",soft:"#e2cfc0",deep:"#2b1a10",artPos:"82% 50%"},
+  "hainan-2026":{bg:"#144963",fg:"#f4f9fc",soft:"#c0dce9",deep:"#092838",artPos:"50% 80%"},
+  "golden-horse-2026":{bg:"#342838",fg:"#fbf5f8",soft:"#e0cfde",deep:"#19111c",artPos:"52% 86%"},
+  "golden-rooster-2026":{bg:"#493c54",fg:"#fdf7f0",soft:"#dfd5e8",deep:"#251d2d",artPos:"74% 48%"},
+  "german-film-2026":{bg:"#354569",fg:"#f5f7fb",soft:"#cbd6ec",deep:"#1c263d",artPos:"75% 50%"},
+  "tiantan-tour-2026":{bg:"#782c22",fg:"#fdf7f0",soft:"#efd2c9",deep:"#42140e",artPos:"92% 78%"},
+  "wutianming-2026":{bg:"#1a4d57",fg:"#f5fafb",soft:"#c0dfe5",deep:"#0b282e",artPos:"56% 78%"},
+  "pingyao-2026":{bg:"#1c4e6b",fg:"#f4f9fc",soft:"#c2ddec",deep:"#0d2a3b",artPos:"50% 62%"},
+  "shanyi-2026":{bg:"#6b5346",fg:"#fdf8f2",soft:"#e7dad0",deep:"#3b2b23",artPos:"82% 50%"}
+};
+function programmeTheme(id){
+  if(PROG_THEMES[id])return PROG_THEMES[id];
+  const st=spineStyle(id);
+  return {bg:st.bg,fg:st.ink||"#fffaf2",soft:"rgba(255,250,242,.8)",deep:"rgba(0,0,0,.35)",artPos:"50% 50%"};
+}
+
  const SPINE_PALETTES=[
   {bg:'#9b4752',ink:'#fffaf2'},
   {bg:'#564882',ink:'#fffaf2'},
@@ -255,5 +278,5 @@
   years.forEach((g,i)=>{g.defOpen=!byYear||i===0||opened<PAST_OPEN_MIN;opened+=g.defOpen?g.items.length:0;});
   return {byYear,years,batchSize};
  }
- const api={indexedContext,showsOf,catalogueFilm,inSection,screeningGroups,matches,honorHit,festList,festHay,FESTS,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
+ const api={indexedContext,showsOf,catalogueFilm,inSection,screeningGroups,matches,honorHit,festList,festHay,FESTS,inProgramme,inCity,status,category,list,has,toggle,DECADES,TRAITS,decadeLabel,yearMatches,traitStatus,matchesTraits,isFestivalWorldPremiere,featuredProgrammes,posterColumns,posterPeriod,posterPeriods,posterEntries,posterPeriodLabel,posterTitle,SPINE_PALETTES,programmeTheme,spineStyle,spineTitle,progEndYear,PAST_YEAR_BATCH,groupPastByYear};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SparrowLibrary=api;
 })(typeof window!=='undefined'?window:this);

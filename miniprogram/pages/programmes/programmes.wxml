@@ -24,6 +24,21 @@
 <view class="wrap">
   <view class="h2">{{L.t(i,'专题')}}</view>
   <view class="sub">{{subline}}</view>
+  <view wx:if="{{stage}}" class="pg-stage" style="background:{{stage.bg}};color:{{stage.ink}}">
+    <scroll-view wx:if="{{stageTabs.length > 1}}" scroll-x class="pg-tabs">
+      <view wx:for="{{stageTabs}}" wx:key="id" class="pg-tab {{item.id === stage.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="pickStage">{{item.label}}</view>
+    </scroll-view>
+    <view data-id="{{stage.id}}" bindtap="open" hover-class="hv">
+      <image wx:if="{{stage.cover}}" class="pg-cover" src="{{stage.cover}}" mode="aspectFill" />
+      <view class="pg-name">{{stage.name}} ›</view>
+      <view class="pg-meta">{{stage.meta}}</view>
+    </view>
+    <view class="pg-films" wx:if="{{stage.previews.length}}">
+      <navigator wx:for="{{stage.previews}}" wx:key="id" url="/pages/film/film?id={{item.id}}" aria-label="{{item.title}}" hover-class="hv">
+        <image src="{{item.src}}" mode="aspectFill" lazy-load />
+      </navigator>
+    </view>
+  </view>
   <!-- 影展日历、影展总结、订阅日历：标题下一排同款小胶囊，不再在顶部放两块大按钮 -->
   <view class="pill-row">
     <navigator class="pill" hover-class="hv" url="/packages/festival/calendar">{{en?'Festival calendar':'影展日历'}} <text>›</text></navigator>
@@ -59,12 +74,12 @@
           <text class="pyear-ar">{{yg.open ? '⌄' : '›'}}</text>
         </view>
         <scroll-view wx:if="{{yg.open}}" scroll-x enable-flex class="pshelf">
-          <view wx:for="{{yg.items}}" wx:for-item="sp" wx:key="id" class="pspine" style="background:{{sp.bg}};color:{{sp.ink}}" data-id="{{sp.id}}" bindtap="open">
+          <view wx:for="{{yg.items}}" wx:for-item="sp" wx:key="id" class="pspine ps-crystal" hover-class="ps-down" hover-start-time="12" hover-stay-time="90" style="background:{{sp.bg}};color:{{sp.ink}}" data-id="{{sp.id}}" bindtap="open">
+            <image wx:if="{{sp.art}}" class="ps-tint" src="{{sp.art}}" mode="scaleToFill" lazy-load aria-hidden="true" />
             <view class="ps-top"><text class="ps-date mono">{{sp.meta}}</text><text class="ps-cnt mono">({{sp.subCnt}})</text></view>
-            <view class="ps-mid"><text class="ps-title {{en ? 'en' : ''}}">{{sp.spineName}}</text></view>
+            <view class="ps-mid"><text class="ps-title {{en ? 'en' : (sp.spineName.length >= 7 ? 'ps-long' : '')}}">{{sp.spineName}}</text></view>
             <view class="ps-art">
-              <view class="ps-fade" style="background:linear-gradient(to bottom,{{sp.bg}},transparent)" />
-              <image wx:if="{{sp.art}}" class="ps-img" src="{{sp.art}}" mode="aspectFill" lazy-load />
+              <image wx:if="{{sp.art}}" class="ps-img" style="object-position:{{sp.artPos}}" src="{{sp.art}}" mode="aspectFill" lazy-load />
               <view wx:else class="ps-ph"><text>{{sp.ch}}</text></view>
             </view>
           </view>

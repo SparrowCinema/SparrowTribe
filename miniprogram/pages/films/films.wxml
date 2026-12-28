@@ -134,12 +134,12 @@
         </view>
         <block wx:if="{{yg.open}}">
           <scroll-view scroll-x enable-flex class="pshelf">
-            <view wx:for="{{yg.items}}" wx:for-item="sp" wx:key="id" class="pspine {{sp.on ? 'on' : ''}}" style="background:{{sp.bg}};color:{{sp.ink}}" data-id="{{sp.id}}" bindtap="togglePast">
+            <view wx:for="{{yg.items}}" wx:for-item="sp" wx:key="id" class="pspine ps-crystal {{sp.on ? 'on' : ''}}" hover-class="ps-down" hover-start-time="12" hover-stay-time="90" style="background:{{sp.bg}};color:{{sp.ink}}" data-id="{{sp.id}}" bindtap="togglePast">
+              <image wx:if="{{sp.art}}" class="ps-tint" src="{{sp.art}}" mode="scaleToFill" lazy-load aria-hidden="true" />
               <view class="ps-top"><text class="ps-date mono">{{sp.meta}}</text><text class="ps-cnt mono">({{sp.sub}})</text></view>
-              <view class="ps-mid"><text class="ps-title {{en ? 'en' : ''}}">{{sp.spineName}}</text></view>
+              <view class="ps-mid"><text class="ps-title {{en ? 'en' : (sp.spineName.length >= 7 ? 'ps-long' : '')}}">{{sp.spineName}}</text></view>
               <view class="ps-art">
-                <view class="ps-fade" style="background:linear-gradient(to bottom,{{sp.bg}},transparent)" />
-                <image wx:if="{{sp.art}}" class="ps-img" src="{{sp.art}}" mode="aspectFill" lazy-load />
+                <image wx:if="{{sp.art}}" class="ps-img" style="object-position:{{sp.artPos}}" src="{{sp.art}}" mode="aspectFill" lazy-load />
                 <view wx:else class="ps-ph"><text>{{sp.ch}}</text></view>
               </view>
             </view>
