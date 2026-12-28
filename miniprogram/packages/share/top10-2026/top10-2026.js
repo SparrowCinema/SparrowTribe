@@ -106,6 +106,8 @@ Page({
     canSubmit: false,
     busy: false,
     exportBusy: false,
+    previewUrl: '',
+    previewBusy: false,
     voteTitle: '',
     voteDesc: '',
     statusMsg: '',
@@ -133,6 +135,11 @@ Page({
     this._userView = false;
     this._swapIncoming = null;
     this._duelSorter = null;
+    this._imgCache = {};
+    this._cvNode = null;
+    this._pvTimer = null;
+    this._pvSeq = 0;
+    this._pvKey = '';
     this.render();
     this.fetchRemote();
     this._offData = app.onData(() => this.render());
@@ -145,6 +152,7 @@ Page({
   },
 
   onUnload() {
+    if (this._pvTimer) { clearTimeout(this._pvTimer); this._pvTimer = null; }
     this.__cfgOff && this.__cfgOff();
     this._offData && this._offData();
     this._offW && this._offW();
@@ -456,6 +464,7 @@ Page({
       resCard,
       chartRows
     });
+    if (view === 'studio') this._schedulePreview();
   },
 
   async fetchRemote() {
@@ -747,86 +756,134 @@ Page({
     wx.setClipboardData({ data: txt });
   },
 
-  exportPoster() {
+  _getCanvasNode() {
+    if (this._cvNode) return Promise.resolve(this._cvNode);
+    return new Promise(resolve => {
+      const q = wx.createSelectorQuery().in(this);
+      q.select('#at-cv').fields({ node: true, size: true }).exec(res => {
+        const node = res && res[0] && res[0].node;
+        if (node) this._cvNode = node;
+        resolve(node || null);
+      });
+    });
+  },
+
+  async _renderPoster(isPreview) {
+    const node = await this._getCanvasNode();
+    if (!node) throw new Error('canvas unavailable');
+    node.width = AP.W;
+    node.height = AP.H;
+    const ctx = node.getContext('2d');
+    const { idx } = this._ctx();
+    const d = this._draft;
+    const en = I.isEn();
+    const resolved = d.picks.slice(0, 10).map(it => this._resolve(it, idx)).filter(Boolean);
+    const cache = this._imgCache || (this._imgCache = {});
+
+    const loadImg = url => {
+      if (!url) return Promise.resolve(null);
+      if (cache[url]) return Promise.resolve(cache[url]);
+      return new Promise(ok => {
+        const im = node.createImage();
+        im.onload = () => { cache[url] = im; ok(im); };
+        im.onerror = () => ok(null);
+        im.src = url;
+      });
+    };
+
+    const imgs = await Promise.all(resolved.map(it => loadImg(it.poster)));
+    const items = resolved.map((it, i) => ({
+      id: it.id,
+      title: it.name,
+      dir: it.dir,
+      y: it.y,
+      img: imgs[i] || null,
+      blurb: (d.blurbs && d.blurbs[it.id]) || '',
+      custom: !!it.custom
+    }));
+    const bonus = d.bonus.slice(0, 3).map(it => this._resolve(it, idx)).filter(Boolean).map(it => ({ id: it.id, title: it.name }));
+
+    AP.draw(ctx, {
+      layout: d.layout || 'tiers',
+      theme: d.theme || 'paper',
+      title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
+      subtitle: d.subtitle || '',
+      holder: d.showHolder !== false ? W.holder() : '',
+      unordered: !!d.unordered,
+      showRank: d.showRank !== false,
+      showBonus: d.showBonus !== false,
+      voted: !!(this._receipt && this._receipt.updatedAt),
+      items,
+      bonus,
+      en
+    });
+
+    return new Promise((resolve, reject) => {
+      wx.canvasToTempFilePath({
+        canvas: node,
+        width: AP.W,
+        height: AP.H,
+        destWidth: isPreview ? 600 : AP.W,
+        destHeight: isPreview ? 800 : AP.H,
+        fileType: isPreview ? 'jpg' : 'png',
+        quality: isPreview ? 0.88 : 1,
+        success: out => resolve(out.tempFilePath),
+        fail: err => reject(err || new Error('export failed'))
+      });
+    });
+  },
+
+  _schedulePreview() {
+    const d = this._draft;
+    if (!d || !d.picks || !d.picks.length) {
+      this._pvKey = '';
+      if (this.data.previewUrl || this.data.previewBusy) this.setData({ previewUrl: '', previewBusy: false });
+      return;
+    }
+    const key = JSON.stringify([
+      d.picks, d.bonus, d.blurbs, d.layout, d.theme, !!d.unordered,
+      d.showRank !== false, d.showBonus !== false, d.showHolder !== false,
+      d.title || '', d.subtitle || '', !!(this._receipt && this._receipt.updatedAt), I.isEn()
+    ]);
+    if (key === this._pvKey && this.data.previewUrl) return;
+    this._pvKey = key;
+    if (this._pvTimer) clearTimeout(this._pvTimer);
+    const seq = ++this._pvSeq;
+    this.setData({ previewBusy: true });
+    this._pvTimer = setTimeout(async () => {
+      this._pvTimer = null;
+      try {
+        const path = await this._renderPoster(true);
+        if (seq !== this._pvSeq) return;
+        this.setData({ previewUrl: path, previewBusy: false });
+      } catch (e) {
+        if (seq === this._pvSeq) this.setData({ previewBusy: false });
+      }
+    }, 160);
+  },
+
+  previewPoster() {
+    if (this.data.previewUrl) wx.previewImage({ urls: [this.data.previewUrl] });
+  },
+
+  async exportPoster() {
     if (this.data.exportBusy || !this._draft.picks.length) return;
     this.setData({ exportBusy: true });
     wx.showLoading({ title: t('正在绘制海报…'), mask: true });
-    const q = wx.createSelectorQuery();
-    q.select('#at-cv').fields({ node: true, size: true }).exec(async res => {
-      try {
-        const node = res && res[0] && res[0].node;
-        if (!node) throw new Error('canvas unavailable');
-        node.width = AP.W;
-        node.height = AP.H;
-        const ctx = node.getContext('2d');
-        const { idx } = this._ctx();
-        const d = this._draft;
-        const en = I.isEn();
-        const resolved = d.picks.slice(0, 10).map(it => this._resolve(it, idx)).filter(Boolean);
-
-        const loadImg = url => new Promise(ok => {
-          if (!url) return ok(null);
-          const im = node.createImage();
-          im.onload = () => ok(im);
-          im.onerror = () => ok(null);
-          im.src = url;
-        });
-
-        const imgs = await Promise.all(resolved.map(it => loadImg(it.poster)));
-        const items = resolved.map((it, i) => ({
-          id: it.id,
-          title: it.name,
-          dir: it.dir,
-          y: it.y,
-          img: imgs[i] || null,
-          blurb: (d.blurbs && d.blurbs[it.id]) || '',
-          custom: !!it.custom
-        }));
-        const bonus = d.bonus.slice(0, 3).map(it => this._resolve(it, idx)).filter(Boolean).map(it => ({ id: it.id, title: it.name }));
-
-        AP.draw(ctx, {
-          layout: d.layout || 'tiers',
-          theme: d.theme || 'paper',
-          title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
-          subtitle: d.subtitle || '',
-          holder: d.showHolder !== false ? W.holder() : '',
-          unordered: !!d.unordered,
-          showRank: d.showRank !== false,
-          showBonus: d.showBonus !== false,
-          voted: !!(this._receipt && this._receipt.updatedAt),
-          items,
-          bonus,
-          en
-        });
-
-        wx.canvasToTempFilePath({
-          canvas: node,
-          width: AP.W,
-          height: AP.H,
-          destWidth: AP.W,
-          destHeight: AP.H,
-          fileType: 'png',
-          success: out => {
-            wx.hideLoading();
-            this.setData({ exportBusy: false });
-            wx.saveImageToPhotosAlbum({
-              filePath: out.tempFilePath,
-              success: () => wx.showToast({ title: t('已保存 3:4 高清海报到相册'), icon: 'success' }),
-              fail: () => wx.previewImage({ urls: [out.tempFilePath] })
-            });
-          },
-          fail: () => {
-            wx.hideLoading();
-            this.setData({ exportBusy: false });
-            wx.showToast({ title: t('海报生成失败，请重试'), icon: 'none' });
-          }
-        });
-      } catch (e) {
-        wx.hideLoading();
-        this.setData({ exportBusy: false });
-        wx.showToast({ title: t('海报生成失败，请重试'), icon: 'none' });
-      }
-    });
+    try {
+      const path = await this._renderPoster(false);
+      wx.hideLoading();
+      this.setData({ exportBusy: false });
+      wx.saveImageToPhotosAlbum({
+        filePath: path,
+        success: () => wx.showToast({ title: t('已保存 3:4 高清海报到相册'), icon: 'success' }),
+        fail: () => wx.previewImage({ urls: [path] })
+      });
+    } catch (e) {
+      wx.hideLoading();
+      this.setData({ exportBusy: false });
+      wx.showToast({ title: t('海报生成失败，请重试'), icon: 'none' });
+    }
   },
 
   toggleWant(e) {

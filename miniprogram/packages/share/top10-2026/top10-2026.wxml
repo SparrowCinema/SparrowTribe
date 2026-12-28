@@ -212,6 +212,14 @@
         <text class="at-hint">{{L.t(i,'在上方点选影片海报后，这里即可调整 1–10 顺位。')}}</text>
       </view>
 
+      <!-- Live 3:4 Poster Preview -->
+      <view wx:if="{{picksView.length}}" class="at-preview-wrap" bindtap="previewPoster">
+        <image wx:if="{{previewUrl}}" class="at-preview-img" src="{{previewUrl}}" mode="aspectFit" />
+        <view wx:else class="at-preview-ph"><text class="at-hint">{{L.t(i,'正在生成 3:4 海报预览…')}}</text></view>
+        <view wx:if="{{previewBusy && previewUrl}}" class="at-preview-busy"><text>{{L.t(i,'更新预览…')}}</text></view>
+        <text wx:if="{{previewUrl}}" class="at-preview-tip">{{L.t(i,'点海报可全屏预览')}}</text>
+      </view>
+
       <!-- Style dock -->
       <view class="at-dock">
         <view class="at-dock-tabs">
