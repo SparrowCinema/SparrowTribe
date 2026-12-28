@@ -158,34 +158,7 @@ function liftProgrammeMagnet(spine){
   anim.onfinish=anim.oncancel=()=>copy.remove();
 }
 
-let pgPastOpen=false, pgPastYearFold={}, pgPastYearLimit={}, pgPastYearFilt="", stagePid="";
-function progStageHTML(open){
-  if(!open||!open.length)return "";
-  const L=window.SparrowLibrary;
-  const feat=open;
-  const cur=feat.find(p=>p.id===stagePid)||feat[0];
-  stagePid=cur.id;
-  const th=progTheme(cur.id);
-  const shows=progShows(cur.id).filter(x=>!F[x.id]?.ev);
-  const hasUpcoming=shows.some(x=>!isPast(x));
-  const films=FestivalStudio.filmsFor(cur);
-  const previews=films.filter(f=>pst(f.id)).slice(0,5);
-  const metaParts=[cur.period,cur.city,films.length?tr(films.length+" 部影片"):"",shows.length?tr(shows.length+" 场放映"):""].filter(Boolean);
-  const thumbs=previews.length?`<div class="sp-stage-strip"><div class="sp-strip-h"><small class="mono">${esc(tr("片单速览"))}</small><button type="button" class="sp-strip-all" data-prog="${esc(cur.id)}">${esc(tr("全部 "+films.length+" 部"))} →</button></div><div class="sp-thumbs">${previews.map(f=>{const t=(LANG!=="en"&&cur.filmTitles?.[f.id])||f.cn;return `<button type="button" class="sp-thumb" aria-label="${esc(t)}" data-film="${esc(f.id)}" title="${esc(t)}">${pimg(f.id,360,'alt="" loading="lazy"')}</button>`;}).join("")}</div></div>`:"";
-  const folioGallery=previews.length?`<div class="sp-folio-gal">${previews.slice(0,4).map(f=>{const t=(LANG!=="en"&&cur.filmTitles?.[f.id])||f.cn;return `<button type="button" class="sp-folio-film" data-film="${esc(f.id)}" title="${esc(t)}">${pimg(f.id,360,'alt="" loading="lazy"')}<span>${esc(t)}</span></button>`;}).join("")}</div>`:"";
-  const leaves=feat.map(q=>{
-    const qt=progTheme(q.id), active=q.id===cur.id;
-    const shortName=L?.spineTitle?L.spineTitle(q.name):q.name;
-    const art=q.cardCover||q.cover||"";
-    const meta=progSpineMeta(q);
-    if(active){
-      return `<div class="sp-leaf is-open${qt.light?" is-light":""}" role="group" aria-label="${esc(q.name)}" style="--lf-bg:${qt.bg};--lf-fg:${qt.fg};--lf-soft:${qt.soft};--lf-deep:${qt.deep}"><button type="button" class="sp-leaf-cover" data-prog="${esc(q.id)}" aria-label="${esc(tr("进入专题")+" · "+q.name)}">${art?`<img src="${esc(art)}"${q.coverPos?` style="object-position:${q.coverPos}"`:""} alt="${esc(q.name)} 主视觉">`:`<span class="sp-leaf-ph"><b>${esc(q.name)}</b><small>${esc(q.en||q.sub||"")}</small></span>`}</button>${folioGallery}<button type="button" class="sp-leaf-bar" data-prog="${esc(q.id)}"><small class="mono">${esc(q.period||meta)}</small><em>${esc(tr("全部 "+films.length+" 部"))} · ${esc(tr("进入专题"))} ›</em></button></div>`;
-    }
-    return `<button type="button" class="sp-leaf${qt.light?" is-light":""}" data-stage-pick="${esc(q.id)}" style="--lf-bg:${qt.bg};--lf-fg:${qt.fg};--lf-soft:${qt.soft};--lf-deep:${qt.deep}" aria-label="${esc(q.name)}">${art?`<span class="sp-leaf-art"><img src="${esc(art)}" style="object-position:${qt.artPos||"50% 50%"}" alt="" loading="lazy"></span>`:""}<span class="sp-leaf-mid"><b class="sp-leaf-title">${esc(shortName)}</b></span><small class="sp-leaf-date mono">${esc(meta)}</small></button>`;
-  }).join("");
-  const mtabs=feat.length>1?`<div class="sp-stage-mtabs" role="group" aria-label="${esc(tr("切换专题"))}">${feat.map(q=>{const qt=progTheme(q.id),on=q.id===cur.id,sn=L?.spineTitle?L.spineTitle(q.name):q.name;return `<button type="button" class="sp-mtab${on?" on":""}" aria-pressed="${on}" data-stage-pick="${esc(q.id)}"><i style="background:${qt.bg}" aria-hidden="true"></i><span>${esc(sn)}</span></button>`;}).join("")}</div>`:"";
-  return `<section class="sp-stage${th.light?" is-light":""}" id="sp-stage" style="--st-bg:${th.bg};--st-fg:${th.fg};--st-soft:${th.soft};--st-deep:${th.deep}" aria-label="${esc(tr("专题展台"))}">${mtabs}<div class="sp-stage-grid"><div class="sp-stage-info"><div class="sp-stage-eye">${statusTag(cur)}<span class="mono">${esc(cur.en||cur.kind||"")}</span></div><h2 class="sp-stage-title">${esc(cur.name)}</h2><p class="sp-stage-meta">${esc(metaParts.join(" · "))}</p>${cur.blurb?`<p class="sp-stage-blurb">${esc(tr(cur.blurb))}</p>`:""}<div class="sp-stage-acts"><button type="button" class="sp-btn-solid" data-prog="${esc(cur.id)}">${esc(tr("进入专题"))}<span aria-hidden="true"> →</span></button>${hasUpcoming?`<button type="button" class="sp-btn-ghost" data-prog-sched="${esc(cur.id)}">${esc(tr("查看排片"))}</button>`:`<button type="button" class="sp-btn-ghost" data-prog-films="${esc(cur.id)}">${esc(tr("浏览片目"))}</button>`}</div>${thumbs}</div><div class="sp-stage-fold" role="group" aria-label="${esc(tr("在映专题书脊"))}">${leaves}</div></div></section>`;
-}
+let pgPastOpen=false, pgPastYearFold={}, pgPastYearLimit={}, pgPastYearFilt="";
 function pastProgsArchiveHTML(past){
   if(!past.length)return "";
   const L=window.SparrowLibrary;
@@ -218,29 +191,6 @@ function pastProgsArchiveHTML(past){
   return `<section class="past-drawer${pgPastOpen?" open":""}" id="pg-past-drawer"><button type="button" class="past-drawer-h" data-pg-past-toggle aria-expanded="${pgPastOpen}"><span class="pd-copy"><b>${esc(tr("往期专题"))}</b><small>${esc(tr(items.length+" 个已结束"))} · ${esc(tr("按书脊横向浏览"))}</small></span>${progMiniSpinesHTML(items)}<span class="fold-btn" aria-hidden="true">${CHEV}</span></button>${inner}</section>`;
 }
 document.addEventListener("click",e=>{
-  const sp=e.target.closest("[data-stage-pick]");
-  if(sp){
-    stagePid=sp.dataset.stagePick;
-    const box=document.getElementById("sp-stage");
-    if(box){
-      const open=progOrdered().filter(p=>progStatus(p)!=="ended");
-      const mobile=sp.classList.contains("sp-mtab"), focused=document.activeElement===sp;
-      const row=mobile?".sp-stage-mtabs":".sp-stage-fold";
-      const left=box.querySelector(row).scrollLeft;
-      box.outerHTML=progStageHTML(open);
-      const stage=document.getElementById("sp-stage");
-      if(!stage)return;
-      const track=stage.querySelector(row), active=track.querySelector(mobile?".sp-mtab.on":".sp-leaf.is-open");
-      track.scrollLeft=left;
-      if(!active)return;
-      // Reveal only this rail's selection, without scrolling the page.
-      const a=active.getBoundingClientRect(), b=track.getBoundingClientRect();
-      track.scrollLeft+=Math.min(0,a.left-b.left)||Math.max(0,a.right-b.right);
-      if(focused)(mobile?active:active.querySelector(".sp-leaf-cover")).focus({preventScroll:true});
-      stage.classList.add("is-switching");
-    }
-    return;
-  }
   const t=e.target.closest("[data-pg-past-toggle]");
   if(t){pgPastOpen=!pgPastOpen;const y=window.scrollY;const box=document.getElementById("pg-past-drawer");if(box){box.outerHTML=pastProgsArchiveHTML(progOrdered().filter(p=>progStatus(p)==="ended"));}else route();window.scrollTo(0,y);return;}
   const yf=e.target.closest("[data-pg-past-yfold]");
@@ -250,18 +200,63 @@ document.addEventListener("click",e=>{
   const pm=e.target.closest("[data-pg-past-more]");
   if(pm){const yr=pm.dataset.pgPastMore;pgPastYearLimit[yr]=(pgPastYearLimit[yr]||12)+24;const y=window.scrollY;const box=document.getElementById("pg-past-drawer");if(box)box.outerHTML=pastProgsArchiveHTML(progOrdered().filter(p=>progStatus(p)==="ended"));window.scrollTo(0,y);}
 });
-function progCardHTML(p){ const n=progShows(p.id).filter(s=>!F[s.id]?.ev).length, fn=FestivalStudio.filmsFor(p).length, th=progTheme(p.id); return `<button class="prog-card pc-${progStatus(p)}" data-prog="${p.id}" style="--pg-accent:${th.bg}">${p.cover?`<img src="${p.cardCover||p.cover}" alt="" loading="lazy">`:""}<span class="pc-body"><small>${statusTag(p)}${esc(p.kind)} · ${esc(p.period)}${p.city?` · ${esc(p.city)}`:""}</small><b>${esc(p.name)}</b><span>${esc(p.sub)} · ${fn} 部${n?` / ${n} 场`:""}</span>${p.blurb?`<span class="pc-blurb">${esc(tr(p.blurb))}</span>`:""}</span><span class="pc-go">专题 ›</span></button>`; }
+function progCardHTML(p){
+  const films=FestivalStudio.filmsFor(p), n=progShows(p.id).filter(s=>!F[s.id]?.ev).length;
+  const cover=p.cardCover||p.cover, id=esc(p.id), name=esc(p.name);
+  const posters=films.filter(f=>pst(f.id)).slice(0,4).map(f=>{
+    const label=esc((LANG!=="en"&&p.filmTitles?.[f.id])||f.cn||f.en||f.id);
+    return `<button type="button" data-film="${esc(f.id)}" aria-label="${label}" title="${label}">${pimg(f.id,360,'alt="" loading="lazy"')}<span>${label}</span></button>`;
+  }).join("");
+  return `<article class="prog-card pc-${progStatus(p)}" style="--pg-accent:${progTheme(p.id).bg}">
+    <button type="button" class="pc-open" data-prog="${id}" aria-label="${esc(tr("进入专题"))} · ${name}">
+      ${cover?`<img class="pc-cover" src="${esc(cover)}" alt="" loading="lazy">`:""}
+      <span class="pc-body"><small>${statusTag(p)}${esc(p.kind)} · ${esc(p.period)}${p.city?` · ${esc(p.city)}`:""}</small><b>${name}</b><span>${esc(p.sub)} · ${films.length} 部${n?` / ${n} 场`:""}</span>${p.blurb?`<span class="pc-blurb">${esc(tr(p.blurb))}</span>`:""}</span>
+      <span class="pc-go">${esc(tr("进入专题"))} ›</span>
+    </button>
+    ${posters?`<details class="pc-preview"><summary aria-label="${esc(tr("片单速览"))} · ${name}">${esc(tr("片单速览"))}</summary><div class="pc-films">${posters}</div></details>`:""}
+  </article>`;
+}
+
+// Native disclosure on touch. Mouse and keyboard can preview in the cover's
+// existing space without moving the other cards. Keep explicit opens on touch.
+function bindProgrammePreviews(root){
+  const desktop=matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+  root.querySelectorAll(".pc-preview").forEach(details=>{
+    const card=details.closest(".prog-card"), open=card.querySelector(".pc-open");
+    let timer;
+    card.addEventListener("pointerenter",e=>{
+      if(e.pointerType!=="mouse"||!desktop.matches)return;
+      timer=setTimeout(()=>{details.open=true;},240);
+    });
+    card.addEventListener("pointerleave",e=>{
+      clearTimeout(timer);
+      if(e.pointerType==="mouse"&&desktop.matches&&!card.matches(":focus-within"))details.open=false;
+    });
+    details.querySelector("summary").addEventListener("click",()=>clearTimeout(timer));
+    open.addEventListener("focus",()=>{
+      if(desktop.matches&&open.matches(":focus-visible"))details.open=true;
+    });
+    card.addEventListener("focusout",e=>{
+      if(desktop.matches&&!card.contains(e.relatedTarget))details.open=false;
+    });
+    card.addEventListener("keydown",e=>{
+      if(e.key!=="Escape"||!details.open)return;
+      clearTimeout(timer);
+      if(details.contains(document.activeElement))details.querySelector("summary").focus({preventScroll:true});
+      details.open=false;
+    });
+  });
+}
 function programmesPage(){
   const all=progOrdered(), live=all.filter(p=>progStatus(p)==="live"), soon=all.filter(p=>progStatus(p)==="soon"), past=all.filter(p=>progStatus(p)==="ended");
-  const open=all.filter(p=>progStatus(p)!=="ended");
   const sec=(t,en,list)=>list.length?`<h3 class="blockh pgl-h">${t} <small>${list.length} · ${en}</small></h3><div class="prog-strip">${list.map(progCardHTML).join("")}</div>`:"";
-  main.innerHTML=`<section class="view gut"><h1 class="sec">专题</h1><p class="sub">影展、院线新片与艺术影院 · ${open.length} 个进行中或即将开始</p>
-    ${progStageHTML(open)}
+  main.innerHTML=`<section class="view gut"><h1 class="sec">专题</h1><p class="sub">影展、院线新片与艺术影院 · ${live.length+soon.length} 个进行中或即将开始</p>
     ${FestivalStudio.nav()}
     ${sec("进行中","NOW ON",live)}${sec("即将开始","COMING UP",soon)}
     ${pastProgsArchiveHTML(past)}
     ${all.length?"":`<div class="g-empty"><b>专题整理中</b><span>新的影展与放映专题会陆续上线</span></div>`}
     ${presentersHTML()}</section>`;
+  bindProgrammePreviews(main);
 }
 function progCardsHTML(){ const all=progOrdered(), open=all.filter(p=>progStatus(p)!=="ended"), past=all.filter(p=>progStatus(p)==="ended");
   return `<div class="prog-strip">${open.map(progCardHTML).join("")}</div>${pastProgsArchiveHTML(past)}`; }

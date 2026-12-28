@@ -150,30 +150,40 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
 }
 
 
-// Exercise both layouts with more than six programmes and expired screenings.
+// One card per open programme, with separate programme and film destinations.
 {
   const core=fs.readFileSync(path.join(root,'js/core.js'),'utf8');
-  const open=Array.from({length:8},(_,i)=>({id:'fest-'+i,name:'Fest '+i,end:'2027-01-01'}));
+  const programmes=Array.from({length:8},(_,i)=>({
+    id:'fest-'+i,name:'Fest '+i,end:'2027-01-01',status:i<4?'live':'soon',
+    filmTitles:{a:'Festival title'},cover:'cover.jpg'
+  }));
   const context=vm.createContext({
-    window:{SparrowLibrary:L},document:{addEventListener(){}},open,
-    esc:x=>x,tr:x=>x,statusTag:()=>'',LANG:'zh',pst:()=>true,pimg:()=>'<img>',
-    F:{event:{ev:true}},isPast:s=>s.past,
-    progShows:id=>[{id:'event'}, {id:'film',past:id!=='fest-7'}],
-    FestivalStudio:{filmsFor:()=>[{id:'film',cn:'Alpha'}]}
+    window:{SparrowLibrary:L},document:{addEventListener(){}},programmes,main:{},
+    esc:x=>x,tr:x=>x,statusTag:()=>'',LANG:'zh',pst:id=>id!=='missing',pimg:()=>'<img>',
+    F:{event:{ev:true}},progShows:()=>[{id:'event'},{id:'a'}],progStatus:p=>p.status,
+    progOrdered:()=>programmes,presentersHTML:()=>'',pastProgsArchiveHTML:()=>'',
+    FestivalStudio:{nav:()=>'<nav></nav>',filmsFor:p=>p.id==='fest-7'?[]:
+      ['missing','a','b','c','d','e'].map(id=>({id,cn:id}))}
   });
   const run=code=>vm.runInContext(code,context);
   run(core.slice(core.indexOf('function progTheme('),core.indexOf('function pastProgsArchiveHTML(')));
-  const first=run('progStageHTML(open)');
-  assert(first.includes('data-prog-films="fest-0"')&&!first.includes('data-prog-sched='));
-  assert.equal((first.match(/data-stage-pick="fest-7"/g)||[]).length,2);
-  const last=run('stagePid="fest-7"; progStageHTML(open)');
-  assert(last.includes('aria-pressed="true" data-stage-pick="fest-7"'));
-  assert(last.includes('data-prog-sched="fest-7"') && last.includes('data-film="film"'));
-  assert(run('progStageHTML(open.slice(0,1))').includes('data-prog-films="fest-0"'));
-  assert.equal(run('progStageHTML([])'),'');
+  run(core.slice(core.indexOf('function progCardHTML('),core.indexOf('function progCardsHTML(')));
   assert.equal(L.programmeTheme('fest-0').bg,L.spineStyle('fest-0').bg);
   const themed=run('progSpineHTML({id:"iffr-2027",name:"IFFR",cover:"test.jpg",end:"2027-01-01"},{active:true})');
   assert(themed.includes('ps-crystal is-light on') && themed.includes('ps-tint'));
   assert(themed.includes('--sp-ink:'+L.programmeTheme('iffr-2027').fg));
-  console.log('PASS: all programme selectors, schedule eligibility, fallback and themed magnets.');
+  const card=run('progCardHTML(programmes[0])');
+  assert.equal((card.match(/data-film=/g)||[]).length,4);
+  assert(card.includes('aria-label="Festival title"') && card.includes('data-film="d"'));
+  assert(!card.includes('data-film="missing"') && !card.includes('data-film="e"'));
+  assert(card.indexOf('</button>') < card.indexOf('data-film='));
+  assert(!run('progCardHTML(programmes[7])').includes('<details'));
+  context.matchMedia=()=>({matches:false});
+  context.main.querySelectorAll=()=>[];
+  const page=run('programmesPage(); main.innerHTML');
+  assert(!page.includes('sp-stage') && page.indexOf('<nav>')<page.indexOf('prog-strip'));
+  for(const p of programmes)assert.equal(page.split('data-prog="'+p.id+'"').length,2);
+  const mp=fs.readFileSync(path.join(root,'miniprogram/pages/programmes/programmes.wxml'),'utf8');
+  assert(!mp.includes('pg-stage') && mp.includes('bindtap="togglePreview"') && mp.includes('wx:for="{{previews}}"'));
+  console.log('PASS: programme cards, four-poster limit, no-poster fallback, mini preview and themed magnets.');
 }
