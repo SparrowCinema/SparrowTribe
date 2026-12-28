@@ -94,7 +94,8 @@ exports.main=async event=>{try{
   if(r.status>=300||!r.json)return {ok:false,reason:'unavailable'};
   return r.json;
  }
- if(event&&event.action==='portrait'){
+ if(event&&(event.action==='portrait'||event.action==='annualReview')){
+  const isAnnual=event.action==='annualReview';
   const p=event.payload&&typeof event.payload==='object'?event.payload:null;
   if(!p||!Array.isArray(p.topFilms)||p.topFilms.length<3)return {ok:false,reason:'too_few_films'};
   const {OPENID}=cloud.getWXContext();
@@ -107,13 +108,19 @@ exports.main=async event=>{try{
   try{
    let clientKey='';
    if(OPENID){try{const cr=require('crypto');if(cr&&typeof cr.createHash==='function')clientKey=cr.createHash('sha256').update('sparrow-portrait:'+OPENID).digest('hex').slice(0,32);}catch(e){}}
-   const reqBody=Object.assign({},p,{action:'taste_portrait'});
+   const reqBody=Object.assign({},p,{action:isAnnual?'annual_top10':'taste_portrait'});
    if(clientKey)reqBody.clientKey=clientKey;
-   const r=await postJson('/functions/v1/smooth-processor',reqBody,22000);
-   if(r.status>=200&&r.status<300&&r.json&&r.json.ok&&r.json.portrait){
+   let r=await postJson('/functions/v1/smooth-processor',reqBody,22000);
+   // Fallback seamlessly to taste_portrait if smooth-processor hasn't deployed annual_top10 yet
+   if(isAnnual&&r.status===400&&r.json&&r.json.reason==='unsupported_action'){
+    r=await postJson('/functions/v1/smooth-processor',Object.assign({},reqBody,{action:'taste_portrait'}),22000);
+   }
+   if(r.status>=200&&r.status<300&&r.json&&r.json.ok&&(r.json.review||r.json.portrait)){
     if(OPENID)await saveQuota(OPENID,quota.ts,Date.now());
     else memHits.set(uid,quota.ts.concat([Date.now()]));
-    return {ok:true,portrait:r.json.portrait,model:r.json.model||''};
+    return isAnnual
+     ? {ok:true,review:r.json.review||r.json.portrait,model:r.json.model||''}
+     : {ok:true,portrait:r.json.portrait,model:r.json.model||''};
    }
    const reason=(r.json&&r.json.reason)||(r.status===429?'rate_limited':'unavailable');
    const out={ok:false,reason};

@@ -552,6 +552,134 @@ async function handleTastePortrait(payload: Record<string, unknown>, apiKey: str
   return jsonResp({ ok: true, portrait, model }, 200, origin);
 }
 
+function buildAnnualTop10Prompt(summaryJson: string, lang: 'zh' | 'en'): string {
+  if (lang === 'en') {
+    return [
+      'You are a sharp, witty film-magazine editor writing a shareable "2026 Screen Persona & Year-End Review" for a cinephile based strictly on their 2026 Best 10 list JSON below.',
+      'Mission:',
+      '- Spot the hidden thread, obsession, or delicious contrast across their picks (especially their #1 film vs the rest, theatrical hits vs festival/re-release/off-catalogue gems, directors, genres, moods, and decade span).',
+      '- Make it memorable, quotable, and fun to share on social media — perceptive like a trusted critic friend, never generic flattery.',
+      'Strict rules:',
+      '1. NEVER invent films, directors, years, or facts absent from the JSON. NEVER use the word "AI".',
+      '2. Avoid clichés ("delicate balance", "rich tapestry", "a testament to", "overall", "based on your list"). Jump straight into vivid observation.',
+      '3. persona: punchy 3–6 word screen persona title (no quotes, no period).',
+      '4. tags: exactly 3 crisp cinephile tags (2–3 words each, no # prefix).',
+      '5. top1Note: 1 sharp sentence (16–32 words) on what putting their #1 film at the top reveals about them (or their signature pick if unordered).',
+      '6. summary: 80–120 words in 1–2 crisp paragraphs naming 2–4 films from the JSON, highlighting a surprising contrast or recurring obsession, ending on a quotable line.',
+      '7. tagline: 1 ultra-quotable subtitle line (6–12 words, max 36 chars if short) suitable as a poster subtitle.',
+      '',
+      'Best 10 JSON:',
+      summaryJson,
+    ].join('\n');
+  }
+  return [
+    '你是一位犀利、风趣、品味老练的电影杂志专栏主编，正在为「麻雀观影护照」的观众撰写一份极有传播度、让人忍不住发朋友圈和小红书的「2026 年度银幕人格与观影评语」。',
+    '请严格基于下方 JSON 里的 2026 年度十佳片单（含排位、#1 榜首、院线首映/重映/影展/手填比例、导演、类型、情绪词与个人短评）来写。',
+    '核心要求：',
+    '- 像一眼看穿老友一样，抓出这份片单里最迷人的**共同母题、隐秘执念或奇妙反差**（例如：第 1 名选了宏大史诗、中段却藏着私密小品；或院线大片与冷门影展片混搭的反差）。',
+    '- 文字要有杂志特刊的画面感和轻微的幽默调侃，犀利但有温度，读完让人觉得「太准了，必须发出去」。',
+    '硬性约束：',
+    '1. 绝对禁止编造 JSON 中不存在的片名、导演、年份或数字；引用片名用中文书名号《》；正文绝对不要出现「AI」「人工智能」字眼，也不要写「处女作」（如有需要请用「首作」）。',
+    '2. 严禁空洞套话与模板腔：禁用「细腻」「独特」「交织」「勾勒」「碰撞」「平衡」「多元」「不难看出」「整体来看」「总的来说」「展现出」「既……又……」「不仅……而且……」。不要以「从你的片单来看」开头，落笔直接切入具体片名或精准判断。',
+    '3. persona：4–10 字的「2026 年度银幕人格」头衔，有反差感或画面感（如「在废土里找浪漫的人」「硬核类型片里的温柔逃兵」），不带引号和句号。',
+    '4. tags：恰好 3 个鲜活的口味标签（每个 3–6 字，不带 # 号）。',
+    '5. top1Note：1 句针对第 1 名（或不分先后时的代表片）的专属判词（24–52 字），点出把这部片放进榜首意味着什么。',
+    '6. summary：95–150 字，分 1–2 段（可用换行分隔），点名片单里 2–4 部具体影片，串起导演/年代/影展或类型反差，结尾留一句干净利落的金句。',
+    '7. tagline：1 句适合直接印在 3:4 年度十佳海报上的副标题金句（10–22 字，不带引号）。',
+    '',
+    '2026 年度十佳片单（JSON）：',
+    summaryJson,
+  ].join('\n');
+}
+
+async function handleAnnualTop10(
+  payload: Record<string, unknown>,
+  apiKey: string,
+  model: string,
+  origin: string | null,
+): Promise<Response> {
+  const lang: 'zh' | 'en' = payload.lang === 'en' ? 'en' : 'zh';
+  const rawFilms = Array.isArray(payload.topFilms) ? payload.topFilms : [];
+  if (rawFilms.length < 3) {
+    return jsonResp({ ok: false, reason: 'too_few_films' }, 400, origin);
+  }
+  const topFilms = rawFilms.slice(0, 10).map((item, idx) => {
+    const x = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
+    const out: Record<string, unknown> = { rk: idx + 1, t: clampStr(x.t, 60) };
+    const y = clampStr(String(x.y || ''), 8); if (y) out.y = y;
+    const d = clampStr(x.d, 36); if (d) out.d = d;
+    const c = clampStr(x.c, 28); if (c) out.c = c;
+    const g = clampStr(x.g, 36); if (g) out.g = g;
+    const pool = clampStr(x.pool, 16); if (pool) out.pool = pool;
+    const blurb = clampStr(x.blurb, 40); if (blurb) out.blurb = blurb;
+    if (Array.isArray(x.m)) {
+      const ms = x.m.map((m) => clampStr(m, 16)).filter(Boolean).slice(0, 3);
+      if (ms.length) out.m = ms;
+    }
+    return out;
+  }).filter((x) => Boolean(x.t));
+
+  if (topFilms.length < 3) {
+    return jsonResp({ ok: false, reason: 'too_few_films' }, 400, origin);
+  }
+
+  const bonus = Array.isArray(payload.bonus)
+    ? payload.bonus.map((b) => clampStr(b, 60)).filter(Boolean).slice(0, 3)
+    : [];
+
+  const summary = {
+    year: 2026,
+    unordered: Boolean(payload.unordered),
+    topFilms,
+    bonus,
+    stats: payload.stats && typeof payload.stats === 'object' ? payload.stats : undefined,
+  };
+  const summaryJson = JSON.stringify(summary);
+  if (summaryJson.length > 10_000) {
+    return jsonResp({ ok: false, reason: 'too_large' }, 413, origin);
+  }
+
+  const schema = {
+    type: 'OBJECT',
+    properties: {
+      persona: { type: 'STRING' },
+      tags: { type: 'ARRAY', items: { type: 'STRING' } },
+      top1Note: { type: 'STRING' },
+      summary: { type: 'STRING' },
+      tagline: { type: 'STRING' },
+    },
+    required: ['persona', 'tags', 'top1Note', 'summary', 'tagline'],
+  };
+
+  const res = await callGemini(
+    apiKey,
+    model,
+    [{ text: buildAnnualTop10Prompt(summaryJson, lang) }],
+    schema,
+    1400,
+    'low',
+  );
+  if (!res.ok) {
+    const body: Record<string, unknown> = { ok: false, reason: res.reason };
+    if (res.upstreamStatus) body.status = res.upstreamStatus;
+    return jsonResp(body, res.status, origin);
+  }
+
+  const parsed = res.data;
+  const rawTags = Array.isArray(parsed.tags) ? parsed.tags : [];
+  const review = {
+    persona: clampStr(parsed.persona, 36),
+    tags: rawTags.map((t) => clampStr(String(t || '').replace(/^#/, ''), 16)).filter(Boolean).slice(0, 3),
+    top1Note: clampStr(parsed.top1Note, 120),
+    summary: clampMultiline(parsed.summary, 520),
+    tagline: clampStr(parsed.tagline, 36),
+  };
+  if (!review.summary || !review.persona) {
+    return jsonResp({ ok: false, reason: 'invalid_response' }, 502, origin);
+  }
+  return jsonResp({ ok: true, review, model }, 200, origin);
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get('origin');
   if (req.method === 'OPTIONS') {
@@ -586,7 +714,7 @@ Deno.serve(async (req: Request) => {
     }
     return await handleTicketOcr(payload, apiKey, model, origin);
   }
-  if (action === 'taste_portrait') {
+  if (action === 'taste_portrait' || action === 'annual_top10') {
     const rawKey = typeof payload.clientKey === 'string' ? payload.clientKey.trim() : '';
     const rlKey = !origin && /^[a-f0-9]{16,64}$/i.test(rawKey)
       ? ('wx:' + rawKey.toLowerCase())
@@ -602,7 +730,9 @@ Deno.serve(async (req: Request) => {
     }
     portraitInFlight.add(rlKey);
     try {
-      const resp = await handleTastePortrait(payload, apiKey, model, origin);
+      const resp = action === 'annual_top10'
+        ? await handleAnnualTop10(payload, apiKey, model, origin)
+        : await handleTastePortrait(payload, apiKey, model, origin);
       if (resp.status >= 200 && resp.status < 300) {
         recordPortraitHit(rlKey);
       }

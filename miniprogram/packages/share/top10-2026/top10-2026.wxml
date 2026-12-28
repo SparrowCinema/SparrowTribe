@@ -212,10 +212,17 @@
         <text class="at-hint">{{L.t(i,'在上方点选影片海报后，这里即可调整 1–10 顺位。')}}</text>
       </view>
 
-      <!-- Live 3:4 Poster Preview -->
-      <view wx:if="{{picksView.length}}" class="at-preview-wrap" bindtap="previewPoster">
-        <image wx:if="{{previewUrl}}" class="at-preview-img" src="{{previewUrl}}" mode="aspectFit" />
-        <view wx:else class="at-preview-ph"><text class="at-hint">{{L.t(i,'正在生成 3:4 海报预览…')}}</text></view>
+      <!-- Preview Mode Switcher (when review exists) -->
+      <view wx:if="{{picksView.length && review}}" class="at-pv-tabs">
+        <view class="at-pv-tab {{previewMode === 'poster' ? 'on' : ''}}" data-m="poster" bindtap="setPreviewMode">{{L.t(i,'3:4 十佳海报')}}</view>
+        <view class="at-pv-tab {{previewMode === 'long' ? 'on' : ''}}" data-m="long" bindtap="setPreviewMode">{{L.t(i,'完整长图')}}</view>
+        <view class="at-pv-tab {{previewMode === 'review' ? 'on' : ''}}" data-m="review" bindtap="setPreviewMode">{{L.t(i,'3:4 鉴片签')}}</view>
+      </view>
+
+      <!-- Live Poster Preview -->
+      <view wx:if="{{picksView.length}}" class="at-preview-wrap {{previewIsLong ? 'long' : ''}}" bindtap="previewPoster">
+        <image wx:if="{{previewUrl}}" class="at-preview-img" src="{{previewUrl}}" mode="{{previewIsLong ? 'widthFix' : 'aspectFit'}}" />
+        <view wx:else class="at-preview-ph"><text class="at-hint">{{L.t(i,'正在生成海报预览…')}}</text></view>
         <view wx:if="{{previewBusy && previewUrl}}" class="at-preview-busy"><text>{{L.t(i,'更新预览…')}}</text></view>
         <text wx:if="{{previewUrl}}" class="at-preview-tip">{{L.t(i,'点海报可全屏预览')}}</text>
       </view>
@@ -254,6 +261,41 @@
       </view>
     </view>
 
+    <!-- 2.5 Year-End Review & Screen Persona -->
+    <view class="at-card at-rev-card">
+      <view class="at-rev-h">
+        <text class="at-h2">✦ {{L.t(i,'2026 年度观影评语与银幕人格')}}</text>
+        <view wx:if="{{review}}" class="at-tool-btn {{revBusy ? 'dis' : ''}}" bindtap="refreshReview">{{revBusy ? L.t(i,'生成中…') : L.t(i,'重新生成')}}</view>
+        <text wx:else class="at-rev-req">{{canGenRev ? L.t(i,'已就绪') : L.t(i,'满 3 部即可生成')}}</text>
+      </view>
+
+      <block wx:if="{{review}}">
+        <text class="at-rev-persona">{{review.persona}}</text>
+        <view wx:if="{{review.tags.length}}" class="at-rev-tags">
+          <text class="at-rev-tag" wx:for="{{review.tags}}" wx:key="*this">#{{item}}</text>
+        </view>
+        <view wx:if="{{review.top1Note}}" class="at-rev-top1">
+          <text class="at-rev-top1-k mono">{{L.t(i,'榜首判词')}}</text>
+          <text class="at-rev-top1-v">{{review.top1Note}}</text>
+        </view>
+        <view class="at-rev-sum">
+          <text class="at-rev-p" wx:for="{{reviewParas}}" wx:key="index">{{item}}</text>
+        </view>
+        <view wx:if="{{review.tagline}}" class="at-rev-quote">
+          <text class="at-rev-qt">「{{review.tagline}}」</text>
+          <view class="at-tool-btn" bindtap="applyReviewTagline">{{L.t(i,'填入海报副标题')}}</view>
+        </view>
+        <text class="at-hint">{{L.t(i,'可在上方切换预览，保存「完整长图」，或保存「3:4 十佳海报 + 3:4 鉴片签」双图发小红书 / 朋友圈。')}}</text>
+      </block>
+      <block wx:else>
+        <text class="at-hint">{{L.t(i,'根据你挑选的 2026 年度片单，自动提炼你的银幕人格、观影关键词、榜首判词与年度总评，可直接合成进完整长图或 3:4 鉴片签。')}}</text>
+        <view class="at-rev-go {{!canGenRev || revBusy ? 'dis' : ''}}" hover-class="hv" bindtap="generateReview">
+          {{revBusy ? L.t(i,'正在生成年度评语…') : L.t(i,'✦ 生成我的年度评语')}}
+        </view>
+      </block>
+      <text wx:if="{{revMsg}}" class="at-status {{revErr ? 'err' : ''}}">{{revMsg}}</text>
+    </view>
+
     <!-- 3. Vote Submission & Poster Export -->
     <view class="at-card">
       <view class="at-vote-box">
@@ -265,8 +307,24 @@
         <text wx:if="{{statusMsg}}" class="at-status {{statusErr ? 'err' : ''}}">{{statusMsg}}</text>
       </view>
 
-      <view class="at-btn-row">
-        <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" bindtap="exportPoster">
+      <view wx:if="{{review}}" class="at-btn-row">
+        <view class="at-sec-btn emph {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" data-mode="long" bindtap="exportPoster">
+          {{exportBusy ? L.t(i,'生成海报中…') : L.t(i,'保存完整长图（十佳 + 评语）')}}
+        </view>
+        <view class="at-btn-pair">
+          <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" data-mode="poster" bindtap="exportPoster">
+            {{L.t(i,'保存 3:4 十佳海报')}}
+          </view>
+          <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" data-mode="review" bindtap="exportPoster">
+            {{L.t(i,'保存 3:4 鉴片签')}}
+          </view>
+        </view>
+        <view class="at-sec-btn {{!picksView.length ? 'dis' : ''}}" hover-class="hv" bindtap="copyText">
+          {{L.t(i,'复制纯文本片单')}}
+        </view>
+      </view>
+      <view wx:else class="at-btn-row">
+        <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" data-mode="poster" bindtap="exportPoster">
           {{exportBusy ? L.t(i,'生成海报中…') : L.t(i,'生成并保存 3:4 高清海报')}}
         </view>
         <view class="at-sec-btn {{!picksView.length ? 'dis' : ''}}" hover-class="hv" bindtap="copyText">

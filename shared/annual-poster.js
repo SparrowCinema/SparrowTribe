@@ -597,7 +597,381 @@
     c.restore();
   }
 
-  const api = { W, H, THEMES, LAYOUTS, draw };
+  // Wrap multiline paragraph text for review card & long poster
+  function wrapParagraphs(c, text, maxW, maxLinesPerPara, maxTotalLines) {
+    const paras = String(text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const out = [];
+    for (let p = 0; p < paras.length; p++) {
+      const lines = clamp(c, paras[p], maxW, maxLinesPerPara);
+      for (let i = 0; i < lines.length; i++) {
+        if (out.length < maxTotalLines) out.push({ text: lines[i], gapBefore: p > 0 && i === 0 });
+      }
+    }
+    return out;
+  }
+
+  function drawReviewFooter(c, fy, th, o, totalH) {
+    const en = !!o.en;
+    const fh = totalH - fy;
+    c.fillStyle = th.footBg;
+    c.fillRect(0, fy, W, fh);
+
+    const Q = 112;
+    const qx = W - 60 - Q;
+    const qy = fy + Math.round((fh - Q) / 2);
+
+    if (o.qrImg || o.qr) {
+      c.fillStyle = '#ffffff';
+      rr(c, qx - 8, qy - 8, Q + 16, Q + 16, 12);
+      c.fill();
+      if (o.qrImg) {
+        c.drawImage(o.qrImg, qx, qy, Q, Q);
+      } else if (o.qr) {
+        const m = o.qr, n = m.length, s = Q / n;
+        c.fillStyle = '#1b140e';
+        for (let r = 0; r < n; r++) {
+          for (let k = 0; k < n; k++) {
+            if (m[r][k]) c.fillRect(qx + k * s, qy + r * s, Math.ceil(s), Math.ceil(s));
+          }
+        }
+      }
+    }
+
+    const tx = 60;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = th.gold;
+    c.font = 'italic 900 30px ' + SERIF;
+    c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, fy + 58);
+
+    c.fillStyle = th.footFg;
+    c.font = '500 21px ' + SANS;
+    c.fillText(en ? '2026 Best 10 · Scan to craft your list & review' : '2026 年度十佳 · 扫码生成你的年度评语与十佳海报', tx, fy + 94);
+
+    c.fillStyle = th.footMuted;
+    c.font = '400 17px ' + MONO;
+    c.fillText('sparrowcinema.org/#top10-2026  ·  2027.01.31 ' + (en ? 'Closes' : '封票') + ' · 02.02 ' + (en ? 'Reveals' : '开榜'), tx, fy + 128);
+  }
+
+  // Draw the companion 3:4 (1200x1600) Editorial Review & Screen Persona Card (Xiaohongshu dual-image set #2)
+  function drawReviewCard(c, o) {
+    const opts = o || {};
+    const th = THEMES[opts.theme] || THEMES.paper;
+    const rev = opts.review || {};
+    const en = !!opts.en;
+    const items = (opts.items || []).slice(0, 10);
+    const top1 = items[0] || null;
+    const pad = 64, innerW = W - pad * 2;
+
+    c.save();
+    c.fillStyle = th.bg;
+    c.fillRect(0, 0, W, H);
+
+    // Top editorial accent bar & subtle inner frame
+    c.fillStyle = th.accent;
+    c.fillRect(0, 0, W, 10);
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    rr(c, 28, 28, W - 56, H - 188, 18);
+    c.stroke();
+
+    // Kicker row
+    let y = 92;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = th.accent;
+    c.font = '700 20px ' + MONO;
+    c.fillText(en ? 'SPARROW FILM PASSPORT · 2026 SCREEN PERSONA' : 'SPARROW FILM PASSPORT · 2026 年度观影鉴片签', pad, y);
+
+    if (opts.holder) {
+      c.textAlign = 'right';
+      c.fillStyle = th.muted;
+      c.font = '500 20px ' + SANS;
+      c.fillText((en ? 'By ' : '观影护照 · ') + String(opts.holder).trim().slice(0, 18), W - pad, y);
+      c.textAlign = 'left';
+    }
+
+    // Oversized serif Persona Title
+    y += 74;
+    c.fillStyle = th.ink;
+    c.font = '900 62px ' + SERIF;
+    const pLines = clamp(c, rev.persona || (en ? '2026 Screen Wanderer' : '2026 银幕漫游者'), innerW, 2);
+    pLines.forEach((l, i) => { c.fillText(l, pad, y + i * 74); });
+    y += (pLines.length - 1) * 74 + 34;
+
+    // 3 taste tags
+    const tags = Array.isArray(rev.tags) ? rev.tags.slice(0, 3) : [];
+    if (tags.length) {
+      let tx = pad;
+      c.font = '600 22px ' + SANS;
+      tags.forEach(tg => {
+        const label = '#' + String(tg).replace(/^#/, '');
+        const tw = Math.ceil(c.measureText(label).width) + 34;
+        if (tx + tw > W - pad) return;
+        rr(c, tx, y, tw, 44, 22);
+        c.fillStyle = th.card;
+        c.fill();
+        c.strokeStyle = th.gold;
+        c.lineWidth = 1.5;
+        c.stroke();
+        c.fillStyle = th.accent;
+        c.textBaseline = 'middle';
+        c.fillText(label, tx + 17, y + 23);
+        tx += tw + 14;
+      });
+      c.textBaseline = 'alphabetic';
+      y += 72;
+    } else {
+      y += 18;
+    }
+
+    // #1 Film spotlight card (when top1 exists)
+    if (top1) {
+      const boxH = 248;
+      rr(c, pad, y, innerW, boxH, 16);
+      c.fillStyle = th.card;
+      c.fill();
+      c.strokeStyle = th.line;
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      const pw = 144, ph = 212;
+      drawPosterCard(c, pad + 18, y + 18, pw, ph, 10, top1, 1, th, { showRank: !opts.unordered, bigNum: false });
+      const rx = pad + 18 + pw + 26;
+      const rw = W - pad - rx - 22;
+
+      c.fillStyle = th.accent;
+      c.font = '700 18px ' + MONO;
+      c.fillText(opts.unordered ? (en ? 'SIGNATURE PICK' : '年度代表之选') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度榜首判词'), rx, y + 48);
+
+      c.fillStyle = th.ink;
+      c.font = '900 34px ' + SERIF;
+      c.fillText(clamp(c, top1.title || '', rw, 1)[0] || '', rx, y + 92);
+
+      const meta = [top1.y, top1.dir].filter(Boolean).join(' · ');
+      if (meta) {
+        c.fillStyle = th.muted;
+        c.font = '500 20px ' + SANS;
+        c.fillText(clamp(c, meta, rw, 1)[0] || '', rx, y + 124);
+      }
+
+      const noteText = rev.top1Note || top1.blurb || '';
+      if (noteText) {
+        c.fillStyle = th.ink;
+        c.font = '500 23px ' + SERIF;
+        const nLines = clamp(c, noteText, rw, 3);
+        nLines.forEach((l, i) => c.fillText(l, rx, y + 162 + i * 32));
+      }
+      y += boxH + 30;
+    }
+
+    // Editorial Summary Card
+    const footY = H - 160;
+    const quoteH = rev.tagline ? 82 : 0;
+    const sumH = Math.max(240, footY - 30 - quoteH - y);
+    rr(c, pad, y, innerW, sumH, 16);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    c.fillStyle = th.gold;
+    c.font = '700 18px ' + MONO;
+    c.fillText(en ? '2026 YEAR-END NOTES' : '✦ 2026 年度观影总评', pad + 30, y + 44);
+
+    c.fillStyle = th.ink;
+    c.font = '400 28px ' + SANS;
+    const sLines = wrapParagraphs(c, rev.summary || '', innerW - 60, 8, 12);
+    let sy = y + 92;
+    const lh = 44;
+    sLines.forEach(item => {
+      if (item.gapBefore) sy += 16;
+      if (sy <= y + sumH - 22) {
+        c.fillText(item.text, pad + 30, sy);
+        sy += lh;
+      }
+    });
+
+    // Bottom tagline quote
+    if (rev.tagline) {
+      const qy = footY - 26 - 30;
+      c.textAlign = 'center';
+      c.fillStyle = th.accent;
+      c.font = 'italic 700 28px ' + SERIF;
+      c.fillText(clamp(c, '「' + rev.tagline + '」', innerW, 1)[0] || '', W / 2, qy);
+      c.textAlign = 'left';
+    }
+
+    drawReviewFooter(c, footY, th, opts, H);
+    c.restore();
+  }
+
+  // Measure height of the seamless single Long Poster (Top 10 + Year-End Review + Unified Footer)
+  function measureReviewSection(c, o) {
+    const rev = (o && o.review) || {};
+    const pad = 60, innerW = W - pad * 2;
+    c.save();
+    c.font = '900 44px ' + SERIF;
+    const pLines = clamp(c, rev.persona || '', innerW - 60, 2);
+    c.font = '400 25px ' + SANS;
+    const sLines = wrapParagraphs(c, rev.summary || '', innerW - 60, 8, 12);
+    c.font = '500 22px ' + SERIF;
+    const nLines = rev.top1Note ? clamp(c, rev.top1Note, innerW - 60, 2) : [];
+    c.restore();
+
+    let h = 54; // kicker + top padding
+    h += Math.max(1, pLines.length) * 54 + 18;
+    const tags = Array.isArray(rev.tags) ? rev.tags.slice(0, 3) : [];
+    if (tags.length) h += 52;
+    if (nLines.length) h += 20 + nLines.length * 32 + 24;
+    if (sLines.length) {
+      let sh = 0;
+      sLines.forEach(it => { sh += 39 + (it.gapBefore ? 14 : 0); });
+      h += sh + 18;
+    }
+    if (rev.tagline) h += 54;
+    h += 24; // bottom padding inside card
+    return { cardH: h, pLines, sLines, nLines, tags };
+  }
+
+  function longPosterHeight(c, o) {
+    const opts = o || {};
+    const rev = opts.review;
+    if (!rev) return H;
+    const m = measureReviewSection(c, opts);
+    // Upper Top 10 section ends at H - 160 (footH = 160), then 18px gap + review card + 26px gap + 160px footer
+    return (H - 160) + 18 + m.cardH + 26 + 160;
+  }
+
+  function drawLongPoster(c, o) {
+    const opts = o || {};
+    if (!opts.review) { draw(c, opts); return; }
+    const th = THEMES[opts.theme] || THEMES.paper;
+    const layout = opts.layout || 'tiers';
+    const items = (opts.items || []).slice(0, 10);
+    const bonus = opts.showBonus === false ? [] : (opts.bonus || []).slice(0, 3);
+    const en = !!opts.en;
+    const rev = opts.review;
+    const m = measureReviewSection(c, opts);
+    const topEnd = H - 160;
+    const totalH = topEnd + 18 + m.cardH + 26 + 160;
+
+    c.save();
+    c.fillStyle = th.bg;
+    c.fillRect(0, 0, W, totalH);
+
+    // 1. Upper Top 10 Poster (identical layout to 3:4 poster)
+    const startY = drawHeader(c, th, opts);
+    const bonusH = bonus.length ? 74 : 0;
+    const contentEndY = topEnd - 22 - bonusH;
+
+    if (!items.length) {
+      c.fillStyle = th.muted;
+      c.font = '500 28px ' + SANS;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(en ? 'Pick films to build your Best 10' : '选择影片，实时生成你的 2026 年度十佳海报', W / 2, (startY + contentEndY) / 2);
+    } else if (layout === 'grid') {
+      drawGrid(c, startY, contentEndY, items, th, opts);
+    } else if (layout === 'editorial') {
+      drawEditorial(c, startY, contentEndY, items, th, opts);
+    } else {
+      drawTiers(c, startY, contentEndY, items, th, opts);
+    }
+
+    if (bonus.length) {
+      drawBonusStrip(c, topEnd - 20 - 56, bonus, th, en);
+    }
+
+    // 2. Seamless Editorial Review Section
+    const pad = 60, innerW = W - pad * 2;
+    const ry = topEnd + 10;
+    rr(c, pad, ry, innerW, m.cardH, 16);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    // Accent left rule inside review block
+    c.fillStyle = th.accent;
+    rr(c, pad, ry + 22, 6, m.cardH - 44, 3);
+    c.fill();
+
+    let y = ry + 42;
+    const lx = pad + 32;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = th.accent;
+    c.font = '700 18px ' + MONO;
+    c.fillText(en ? '✦ 2026 SCREEN PERSONA & YEAR-END REVIEW' : '✦ 2026 年度银幕人格与观影评语', lx, y);
+
+    y += 50;
+    c.fillStyle = th.ink;
+    c.font = '900 44px ' + SERIF;
+    m.pLines.forEach((l, i) => c.fillText(l, lx, y + i * 54));
+    y += Math.max(1, m.pLines.length) * 54 - 6;
+
+    if (m.tags.length) {
+      let tx = lx;
+      c.font = '600 20px ' + SANS;
+      m.tags.forEach(tg => {
+        const label = '#' + String(tg).replace(/^#/, '');
+        const tw = Math.ceil(c.measureText(label).width) + 28;
+        if (tx + tw > pad + innerW - 24) return;
+        rr(c, tx, y, tw, 38, 19);
+        c.fillStyle = th.bg;
+        c.fill();
+        c.strokeStyle = th.gold;
+        c.lineWidth = 1.2;
+        c.stroke();
+        c.fillStyle = th.accent;
+        c.textBaseline = 'middle';
+        c.fillText(label, tx + 14, y + 20);
+        tx += tw + 12;
+      });
+      c.textBaseline = 'alphabetic';
+      y += 56;
+    } else {
+      y += 14;
+    }
+
+    if (m.nLines.length) {
+      const boxH = m.nLines.length * 32 + 22;
+      rr(c, lx, y, innerW - 60, boxH, 10);
+      c.fillStyle = th.bg;
+      c.fill();
+      c.fillStyle = th.ink;
+      c.font = 'italic 500 22px ' + SERIF;
+      m.nLines.forEach((l, i) => c.fillText(l, lx + 16, y + 32 + i * 32));
+      y += boxH + 22;
+    }
+
+    if (m.sLines.length) {
+      c.fillStyle = th.ink;
+      c.font = '400 25px ' + SANS;
+      let sy = y + 24;
+      m.sLines.forEach(it => {
+        if (it.gapBefore) sy += 14;
+        c.fillText(it.text, lx, sy);
+        sy += 39;
+      });
+      y = sy + 8;
+    }
+
+    if (rev.tagline) {
+      c.fillStyle = th.accent;
+      c.font = 'italic 700 24px ' + SERIF;
+      c.fillText(clamp(c, '「' + rev.tagline + '」', innerW - 60, 1)[0] || '', lx, y + 18);
+    }
+
+    // 3. Unified Footer + QR
+    drawReviewFooter(c, totalH - 160, th, opts, totalH);
+    c.restore();
+  }
+
+  const api = { W, H, THEMES, LAYOUTS, draw, drawReviewCard, longPosterHeight, drawLongPoster };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SparrowAnnualPoster = api;
 })(typeof self !== 'undefined' ? self : this);
