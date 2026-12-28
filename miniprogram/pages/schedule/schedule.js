@@ -12,6 +12,7 @@ const TC = require('../../utils/taste-compare.js');
 const W = require('../../utils/watched.js');
 const Growth = require('../../utils/growth.js');
 const AT = require('../../utils/addtip.js');
+const AE = require('../../utils/annual-entry.js');
 const POST_DISMISS_KEY = 'sk-post-dismiss-v1';
 const t = I.tr;
 // 多选：pf / city / vf 是 'all' 或逗号连接的多个 id（同一筛选内为「或」）
@@ -213,7 +214,9 @@ Page({
     if (day !== this._ttDay) { this._ttDay = day; if (this.data.ttLeft) this.setData({ ttLeft: 0 }); }
     const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
     const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
+    const am = AE.meta(I.isEn());
     this.setData({
+      atBanner: { show: am.showBanner, text: am.banner, stage: am.stage },
       loadState,
       city,
       venueGroups,day, days, cols, ticks, H, nowLine, ttHH: 60 * K, ttKey: day, /* 只有换日期才重建时刻表、回到最左；切换密度由 setDense 按影厅定位 */ progs, venues, myToday, justEnded, cities, cityIndex: Math.max(0,cities.findIndex(c=>c.id===city)), venueName: summ(vf, t('全部影院'), i => idx.VN[i] ? vShort(idx.VN[i]) : i, '家影院'), programmeName: summ(pf, t('全部专题'), i => idx.PG[i] ? idx.PG[i].name : i, '个专题'), cityName: summ(city, t('全部城市'), i => t(i), '座城市'),
@@ -231,6 +234,8 @@ Page({
       scrollInto: 'd' + (ds.indexOf(day) > 1 ? ds.indexOf(day) - 1 : 0)
     });
   },
+  toTop10() { wx.navigateTo({ url: '/packages/share/top10-2026/top10-2026' }); },
+  dismissAtBanner() { AE.dismiss((this.data.atBanner && this.data.atBanner.stage) || 'voting'); this.setData({ 'atBanner.show': false }); },
   retryLoad() { app.loadRemote(); },
 
   selectorOptions(type, query) {

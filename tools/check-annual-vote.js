@@ -151,11 +151,43 @@ for (const layout of AP.LAYOUTS.map(l => l.id)) {
   }
 }
 
-// 8. Regression guard: Web annual-top10.js never passes film object to HTML-returning pimgMine()
+// 8. PSIFF 2027 included in 2026 poster browse pool (festival tab only, never leaks into official cinema pools)
+const browseProgs = AV.posterBrowseProgrammes(fullData.programmes, 2026);
+assert(browseProgs.some(p => p.id === 'psiff-2027'), 'psiff-2027 must be included in 2026 poster browse tabs');
+const psiffOnlyFilm = fullData.films.find(f => f.prog === 'psiff-2027' && !pools.mainIds.has(f.id) && !pools.rereleaseIds.has(f.id));
+assert(psiffOnlyFilm, 'psiff-2027 festival-only film remains excluded from official cinema pools');
+
+// 9. 4-stage entryMeta lifecycle (voting -> counting -> revealed -> archived) & home banner auto-hide
+const mVote = AV.entryMeta(Date.parse('2026-12-28T12:00:00+08:00'), { voted: false, dismissed: '' });
+assert.equal(mVote.stage, 'voting');
+assert.equal(mVote.showHomeBanner, true);
+assert.equal(AV.entryMeta(Date.parse('2026-12-28T12:00:00+08:00'), { voted: true }).showHomeBanner, false, 'voted user auto-collapses home banner in voting stage');
+assert.equal(AV.entryMeta(Date.parse('2026-12-28T12:00:00+08:00'), { dismissed: 'voting' }).showHomeBanner, false, 'dismissed user hides home banner');
+
+const mCount = AV.entryMeta(Date.parse('2027-02-01T12:00:00+08:00'), { voted: true, dismissed: '' });
+assert.equal(mCount.stage, 'counting');
+assert.equal(mCount.showHomeBanner, true);
+assert(mCount.badge.includes('正在计票'), 'counting badge mentions 正在计票');
+
+const mRevEarly = AV.entryMeta(Date.parse('2027-02-02T12:00:00+08:00'), { voted: true, dismissed: '' });
+assert.equal(mRevEarly.stage, 'revealed');
+assert.equal(mRevEarly.showHomeBanner, true);
+assert(mRevEarly.badge.includes('揭晓'), 'revealed badge mentions 揭晓');
+
+const mRevLate = AV.entryMeta(Date.parse('2027-02-17T08:00:00+08:00'), { voted: false, dismissed: '' });
+assert.equal(mRevLate.stage, 'revealed');
+assert.equal(mRevLate.showHomeBanner, false, 'home banner auto-hides 2 weeks after reveal');
+
+const mArch = AV.entryMeta(Date.parse('2027-03-02T10:00:00+08:00'), { voted: false, dismissed: '' });
+assert.equal(mArch.stage, 'archived');
+assert.equal(mArch.showHomeBanner, false);
+assert(mArch.badge.includes('档案'), 'archived badge mentions 档案');
+
+// 10. Regression guard: Web annual-top10.js never passes film object to HTML-returning pimgMine()
 const webJs = fs.readFileSync(path.join(root, 'js/annual-top10.js'), 'utf8');
 assert(!/pimgMine\s*\(\s*f\s*\)/.test(webJs), 'js/annual-top10.js must use atPosterUrl() instead of pimgMine(f)');
 
-// 9. Verify miniprogram share subpackage copies are in sync with shared/
+// 11. Verify miniprogram share subpackage copies are in sync with shared/
 const mpVote = path.join(root, 'miniprogram/packages/share/utils/annual-vote.js');
 const mpPoster = path.join(root, 'miniprogram/packages/share/utils/annual-poster.js');
 assert(fs.existsSync(mpVote), 'miniprogram/packages/share/utils/annual-vote.js exists');
@@ -163,4 +195,4 @@ assert(fs.existsSync(mpPoster), 'miniprogram/packages/share/utils/annual-poster.
 assert(fs.readFileSync(mpVote, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-vote.js'), 'utf8')));
 assert(fs.readFileSync(mpPoster, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8')));
 
-console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
+console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, ' + browseProgs.length + ' festival tabs (incl. psiff-2027), 4-stage entries, duel sorter (' + steps + ' taps), poster canvas & MP sync.');

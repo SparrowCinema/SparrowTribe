@@ -991,17 +991,166 @@ function annualTop10Page() {
   atFetchRemote(false);
 }
 
-function annualMyEntryHTML() {
+const AT_BANNER_DISMISS_KEY = 'sparrow-at26-banner-v1';
+
+function atEntryMetaLocal() {
   const receipt = atLoadReceipt();
-  const sub = receipt && receipt.updatedAt
-    ? tr('已提交 2026 选票 · 随时制作个人海报或修改顺位')
-    : tr('2026 内地首次公映主榜 + 重映单列 · 1 分钟生成个人十佳海报');
-  return '<button type="button" class="at-my-card" data-tab="top10-2026">' +
-    '<div><small>' + esc(LANG === 'en' ? '2026 ANNUAL TOP 10 POLL · CLOSES JAN 31 · REVEALS FEB 2' : '2026 ANNUAL TOP 10 POLL · 01.31 封票 · 02.02 开榜') + '</small>' +
-    '<b>' + esc(tr('2026 年度十佳票选 & 个人海报')) + '</b>' +
-    '<span>' + esc(sub) + '</span></div>' +
-    '<span class="me-go" aria-hidden="true">›</span></button>';
+  const voted = !!(receipt && receipt.updatedAt);
+  let dismissed = '';
+  try { dismissed = localStorage.getItem(AT_BANNER_DISMISS_KEY) || ''; } catch (e) {}
+  const t = typeof now === 'function' ? now() : Date.now();
+  if (window.SparrowAnnualVote && typeof window.SparrowAnnualVote.entryMeta === 'function') {
+    return window.SparrowAnnualVote.entryMeta(t, { voted, dismissed });
+  }
+  const closes = Date.parse('2027-01-31T23:59:59+08:00');
+  const reveals = Date.parse('2027-02-02T00:00:00+08:00');
+  const homeUntil = Date.parse('2027-02-16T23:59:59+08:00');
+  const archiveAt = Date.parse('2027-03-01T00:00:00+08:00');
+  const stage = t >= archiveAt ? 'archived' : t >= reveals ? 'revealed' : t > closes ? 'counting' : 'voting';
+  const dis = dismissed === stage || dismissed === 'all';
+  if (stage === 'archived') {
+    return { stage, badge: '历年榜单档案 · 2026', badgeEn: 'ANNUAL ARCHIVE · 2026', title: '2026 年度十佳', titleEn: 'Best Films of 2026', enKicker: 'BEST FILMS OF 2026 · ARCHIVE', sub: '重温 2026 年度十佳榜单，或继续生成你的年度银幕记忆。', subEn: 'Revisit the 2026 Audience Top 10 or create your personal poster.', cta: '收入历年榜单档案 · 查看 →', ctaEn: 'Open 2026 Archive →', banner: '', bannerEn: '', showHomeBanner: false };
+  }
+  if (stage === 'revealed') {
+    return { stage, badge: '2026 年度十佳揭晓', badgeEn: '2026 RESULTS REVEALED', title: '2026 年度十佳', titleEn: 'Best Films of 2026', enKicker: 'BEST FILMS OF 2026', sub: '观众票选年度十佳与重映榜已正式揭晓，查看你的品味共振报告。', subEn: 'The 2026 Audience Top 10 & Re-release Chart are live.', cta: '查看 2026 年度十佳 →', ctaEn: 'View 2026 Results →', banner: '2026 年度十佳揭晓 · 查看护照观众总榜与个人共振报告', bannerEn: '2026 Best 10 Revealed · Explore the community chart', showHomeBanner: t <= homeUntil && !dis };
+  }
+  if (stage === 'counting') {
+    return { stage, badge: '正在计票 · 仍可制作个人海报', badgeEn: 'COUNTING · POSTER OPEN', title: '2026 年度十佳', titleEn: 'Best Films of 2026', enKicker: 'BEST FILMS OF 2026', sub: '2026 年度票选已封票，2 月 2 日正式揭晓，现在仍可制作你的个人海报。', subEn: 'Ballots are being tallied for Feb 2. You can still build your poster.', cta: '制作我的十佳 →', ctaEn: 'Make My Best 10 →', banner: '2026 年度十佳正在计票 · 2 月 2 日揭晓，仍可制作个人海报', bannerEn: '2026 Best 10 counting · Reveals Feb 2 · Poster still open', showHomeBanner: !dis };
+  }
+  return { stage, badge: '参与年度十佳票选', badgeEn: 'ANNUAL POLL OPEN', title: '2026 年度十佳', titleEn: 'Best Films of 2026', enKicker: 'BEST FILMS OF 2026', sub: '选出你的十部电影，留住这一年的银幕记忆。', subEn: 'Pick your ten films and keep a magazine poster of your year at the cinema.', cta: '制作我的十佳 →', ctaEn: 'Make My Best 10 →', banner: '2026 年度十佳票选 · 1 分钟生成个人海报并投票', bannerEn: '2026 Best 10 Poll · Build your poster & vote in 1 min', showHomeBanner: !voted && !dis };
 }
+
+function atSamplePosterUrls(limit) {
+  const out = [];
+  const seen = new Set();
+  const pushFilm = f => {
+    if (!f || !f.id || seen.has(f.id)) return;
+    const u = atPosterUrl(f, false);
+    if (!u) return;
+    seen.add(f.id);
+    out.push(u);
+  };
+  const d = atLoadDraft();
+  (d.picks || []).forEach(it => { if (it && !it.custom && F[it.id]) pushFilm(F[it.id]); });
+  ['dune-part-three', 'the-odyssey', 'marty-supreme', 'sentimental-value-2025', 'project-hail-mary', 'shawshank-redemption', 'the-shining-1980', 'lin-chong-2026'].forEach(id => {
+    if (out.length < limit && F[id]) pushFilm(F[id]);
+  });
+  if (out.length < limit) {
+    FILMS.forEach(f => { if (out.length < limit && f && !f.ev && f.prog === 'cinema-2026') pushFilm(f); });
+  }
+  return out.slice(0, limit);
+}
+
+function atMiniPosterHTML(cls, urls, heading) {
+  const top3 = [0, 1, 2].map(i => urls[i] ? '<img src="' + esc(urls[i]) + '" alt="" loading="lazy">' : '<i></i>').join('');
+  const mid3 = [3, 4, 5].map(i => urls[i] ? '<img src="' + esc(urls[i]) + '" alt="" loading="lazy">' : '<i></i>').join('');
+  return '<span class="at-mp ' + cls + '" aria-hidden="true">' +
+    '<span class="at-mp-bar"></span>' +
+    '<span class="at-mp-hd">' + esc(heading) + '</span>' +
+    '<span class="at-mp-t3">' + top3 + '</span>' +
+    '<span class="at-mp-bot"><span class="at-mp-mini">' + mid3 + '</span><span class="at-mp-lines"><s></s><s></s><s></s><s></s></span></span>' +
+    '<span class="at-mp-ft"><b></b><u></u></span>' +
+  '</span>';
+}
+
+/* 1. 首页（排片页）顶部：紧凑可关闭活动横条 */
+function annualHomeBannerHTML() {
+  const m = atEntryMetaLocal();
+  if (!m.showHomeBanner) return '';
+  const en = LANG === 'en';
+  const txt = en ? m.bannerEn : m.banner;
+  return '<div class="at-home-banner" id="at-home-banner">' +
+    '<button type="button" class="at-hb-go" data-tab="top10-2026">' +
+      '<span class="at-hb-star" aria-hidden="true">✦</span>' +
+      '<span class="at-hb-txt">' + esc(txt) + '</span>' +
+      '<span class="at-hb-arr" aria-hidden="true">›</span>' +
+    '</button>' +
+    '<button type="button" class="at-hb-x" data-at-banner-close="' + esc(m.stage) + '" aria-label="' + esc(tr('关闭提示')) + '">×</button>' +
+  '</div>';
+}
+
+/* 2. 专题页顶部：电影杂志年度特刊封面专属卡片 */
+function annualMagazineCardHTML() {
+  const m = atEntryMetaLocal();
+  const en = LANG === 'en';
+  const urls = atSamplePosterUrls(6);
+  const rot1 = urls.slice(2).concat(urls.slice(0, 2));
+  const rot2 = urls.slice(4).concat(urls.slice(0, 4));
+  return '<button type="button" class="at-mag" data-tab="top10-2026">' +
+    '<div class="at-mag-l">' +
+      '<span class="at-mag-10" aria-hidden="true">10</span>' +
+      '<div class="at-mag-copy">' +
+        '<div class="at-mag-top"><span class="at-mag-en">' + esc(m.enKicker) + '</span><span class="at-mag-pill">' + esc(en ? m.badgeEn : m.badge) + '</span></div>' +
+        '<h2 class="at-mag-title">' + esc(en ? m.titleEn : m.title) + '</h2>' +
+        '<p class="at-mag-sub">' + esc(en ? m.subEn : m.sub) + '</p>' +
+        '<span class="at-mag-cta">' + esc(en ? m.ctaEn : m.cta) + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="at-mag-fan" aria-hidden="true">' +
+      atMiniPosterHTML('p-l', rot1, 'BEST 10 · 2026') +
+      atMiniPosterHTML('p-c', urls, en ? 'My Best 10' : '我的 2026 年度十佳') +
+      atMiniPosterHTML('p-r', rot2, 'SPARROW · 2026') +
+    '</div>' +
+  '</button>';
+}
+
+/* 3. 「我的」页：护照下方个人参与入口，展示个人制作进度 */
+function annualMyEntryHTML() {
+  const m = atEntryMetaLocal();
+  const en = LANG === 'en';
+  const d = atLoadDraft();
+  const receipt = atLoadReceipt();
+  const picksN = (d.picks || []).length;
+  const voted = !!(receipt && receipt.updatedAt);
+  let progLine = '';
+  let pct = Math.min(100, picksN * 10);
+
+  if (m.stage === 'revealed' || m.stage === 'archived') {
+    progLine = voted
+      ? (en ? 'Ballot submitted · View 2026 chart & your resonance report' : '已参与 2026 票选 · 查看年度总榜与你的共振报告')
+      : (en ? '2026 chart is live · Build your personal Best 10 poster' : '2026 年度总榜已揭晓 · 仍可制作个人十佳海报');
+    if (voted) pct = 100;
+  } else if (voted) {
+    const mainN = Array.isArray(receipt.picks) ? receipt.picks.length : 0;
+    progLine = en
+      ? ('✓ Ballot submitted (' + mainN + ' first-run) · ' + picksN + '/10 on poster')
+      : ('✓ 已提交 2026 选票（主榜 ' + mainN + ' 部）· 个人海报 ' + picksN + '/10');
+    pct = Math.max(pct, Math.min(100, mainN * 10));
+  } else if (picksN >= 10) {
+    progLine = en ? '10/10 picked · Ready to export poster & submit ballot' : '已选满 10/10 · 可导出高清海报并提交总榜选票';
+  } else if (picksN > 0) {
+    progLine = en ? ('In progress: ' + picksN + '/10 picked · Continue') : ('制作进度 ' + picksN + '/10 部 · 继续挑选与排位');
+  } else {
+    progLine = en ? 'Not started · Pick 10 films & craft your 4:5 magazine poster' : '尚未开始 · 挑选你的 2026 年度十佳，生成 4:5 杂志海报';
+  }
+
+  const urls = atSamplePosterUrls(6);
+  const miniThumb = '<span class="at-my-thumb" aria-hidden="true">' +
+    '<span class="at-mp-bar"></span>' +
+    '<span class="at-mp-t3" style="padding:3px 3px 0">' + [0, 1, 2].map(i => urls[i] ? '<img src="' + esc(urls[i]) + '" alt="" loading="lazy">' : '<i></i>').join('') + '</span>' +
+    '<span class="at-mp-bot" style="padding:2px 3px 0"><span class="at-mp-mini">' + [3, 4, 5].map(i => urls[i] ? '<img src="' + esc(urls[i]) + '" alt="" loading="lazy">' : '<i></i>').join('') + '</span><span class="at-mp-lines"><s></s><s></s><s></s></span></span>' +
+    '<span class="at-mp-ft" style="height:6px;padding:0 3px"><b style="width:14px"></b><u style="width:4px;height:4px"></u></span>' +
+  '</span>';
+
+  return '<button type="button" class="at-my-card" data-tab="top10-2026">' +
+    '<div class="at-my-body">' +
+      '<div class="at-my-top"><span class="at-my-k">' + esc(m.enKicker) + '</span><span class="at-my-badge">' + esc(en ? m.badgeEn : m.badge) + '</span></div>' +
+      '<b>' + esc(en ? m.titleEn : m.title) + '</b>' +
+      '<span class="at-my-prog-txt">' + esc(progLine) + '</span>' +
+      '<span class="at-my-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+    '</div>' +
+    '<div class="at-my-side">' + miniThumb + '<span class="me-go" aria-hidden="true">›</span></div>' +
+  '</button>';
+}
+
+document.addEventListener('click', e => {
+  const cl = e.target.closest?.('[data-at-banner-close]');
+  if (!cl) return;
+  e.preventDefault();
+  e.stopPropagation();
+  try { localStorage.setItem(AT_BANNER_DISMISS_KEY, cl.dataset.atBannerClose || 'voting'); } catch (err) {}
+  document.getElementById('at-home-banner')?.remove();
+});
 
 let atDragIdx = -1;
 document.addEventListener('dragstart', e => {
