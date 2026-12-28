@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-28",
+  "scope": "2027 IMAX slate additions to cinema-2027.json.",
+  "verifiedRecords": {
+    "star-wars-1977": {
+      "cn": "星球大战",
+      "ratios": [
+        "2.39:1"
+      ],
+      "status": "verified",
+      "checked": "2026-12-28",
+      "sources": [
+        "https://www.imdb.com/title/tt0076759/technical/",
+        "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+      ],
+      "note": "1977年原版采用 Panavision 35mm 变形宽银幕拍摄，院线标准放映画幅 2.39:1。"
+    }
+  }
+}

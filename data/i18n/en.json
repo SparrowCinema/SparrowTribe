@@ -369,7 +369,9 @@
     "路演与映后交流": "Roadshows and post-screening discussions",
     "票面版式": "Ticket layout",
     "经典纸质": "Classic paper",
-    "全画幅典藏": "Full-bleed edition"
+    "全画幅典藏": "Full-bleed edition",
+    "先导海报": "Teaser poster",
+    "50周年重映 · IMAX": "50th Anniversary · IMAX"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -480,7 +482,8 @@
         "Overseas IMAX previews and theatrical release have separate dates. Mainland showtimes await confirmation."
       ],
       "warnings": [],
-      "contentNote": "The film has yet to open. Details of the depiction, age guidance and sensory effects are unverified. The novel involves a parent’s serious illness, children in peril and fantasy threats."
+      "contentNote": "The film has yet to open. Details of the depiction, age guidance and sensory effects are unverified. The novel involves a parent’s serious illness, children in peril and fantasy threats.",
+      "medium": "IMAX (overseas sneak previews from 10 February 2027) · other formats to be announced"
     },
     "josephine-2026": {
       "title": "Josephine",
@@ -34083,6 +34086,470 @@
         "1/1-19:00-hz-xflh-qibao-dolby": "New Year's Day dance party and sing-along",
         "1/1-19:00-hz-mixc-yaao-dolby": "Includes a collectible postcard featuring an exclusive MIXC image"
       }
+    },
+    "children-of-blood-and-bone-2027": {
+      "title": "Children of Blood and Bone",
+      "dir": "Gina Prince-Bythewood",
+      "dirLife": "1969– · United States",
+      "book": "Children of Blood and Bone by Tomi Adeyemi",
+      "release": "North American theatrical release on 15 January 2027 (UK 22 January). Mainland China date to be announced.",
+      "medium": "IMAX (Filmed for IMAX with expanded IMAX aspect ratio sequences) · other formats to be announced",
+      "writers": [
+        "Gina Prince-Bythewood",
+        "Tomi Adeyemi"
+      ],
+      "cast": [
+        "Thuso Mbedu",
+        "Damson Idris",
+        "Amandla Stenberg",
+        "Tosin Cole",
+        "Cynthia Erivo",
+        "Lashana Lynch",
+        "Zackary Momoh",
+        "Richard Mofe-Damijo",
+        "Chiwetel Ejiofor",
+        "Regina King",
+        "Idris Elba",
+        "Viola Davis"
+      ],
+      "syn": "In Orïsha, a West African-inspired fantasy kingdom, magic once pulsed through the land until ruthless King Saran ordered the purge of the maji. Having witnessed her mother's murder, young Zélie grows up in a kingdom stripped of magic and ruled by fear.\n\nWhen a rare chance to restore magic emerges, Zélie joins forces with rogue Princess Amari and her brother Tzain on a perilous quest across Orïsha, pursued relentlessly by Crown Prince Inan, who is determined to eradicate magic for good.",
+      "bio": "Born in New York in 1969, American filmmaker Gina Prince-Bythewood broke out with her writer-director feature debut Love & Basketball (2000), winner of the Independent Spirit Award for Best First Screenplay. She went on to direct The Secret Life of Bees, Beyond the Lights, The Old Guard and the acclaimed historical epic The Woman King (2022).\n\nTaking the helm of Children of Blood and Bone for Paramount Pictures in late 2023, she co-wrote the screenplay with novelist Tomi Adeyemi, bringing physicality, ceremonial weight and grounded ensemble drama to a sweeping West African fantasy world.",
+      "st": "Adapted from Tomi Adeyemi's bestselling 2018 novel, the project was originally optioned by Fox 2000 and later developed at Lucasfilm before Paramount Pictures acquired the rights in 2022 with a guaranteed theatrical release. Gina Prince-Bythewood joined as director and co-screenwriter in December 2023.\n\nThe ensemble brings together Thuso Mbedu, Damson Idris, Amandla Stenberg and Tosin Cole alongside Viola Davis, Idris Elba, Cynthia Erivo, Chiwetel Ejiofor, Regina King, Lashana Lynch and Nollywood icon Richard Mofe-Damijo. Key craft collaborators include cinematographer Polly Morgan, editor Terilyn A. Shropshire and composer Terence Blanchard.\n\nPrincipal photography took place on location in Lagos, Nigeria from February to June 2025 as part of the Filmed for IMAX program, using IMAX-certified cameras including the ARRI Alexa 265 with sequences in IMAX's expanded aspect ratio. On 8 December 2026, the film held a historic world premiere at the National Theatre in Lagos before opening in US cinemas and IMAX on 15 January 2027 (UK 22 January). Mainland China release details remain to be announced.",
+      "editorial": "Set apart from familiar European medieval fantasy templates, Children of Blood and Bone draws its vitality from Yoruba-inspired mythology, real Lagos locations and tactile weapon choreography. Prince-Bythewood already proved in The Woman King that she can anchor large-scale spectacle in fierce emotional stakes, here bolstered by one of the strongest casts of 2027.\n\nBecause the film was Filmed for IMAX with dedicated expanded-ratio sequences, an IMAX screening is the best way to take in the scale of Orïsha and the return of magic.",
+      "highlights": [
+        "Big-screen adaptation of Tomi Adeyemi's bestselling West African-inspired fantasy trilogy opener.",
+        "Directed by Gina Prince-Bythewood (The Woman King), with cinematography by Polly Morgan and score by Terence Blanchard.",
+        "All-star ensemble led by Thuso Mbedu, Viola Davis, Idris Elba, Cynthia Erivo, Chiwetel Ejiofor and Regina King.",
+        "Filmed for IMAX with expanded aspect ratio sequences; made history with its December 2026 world premiere in Lagos."
+      ],
+      "warnings": [
+        "Fantasy violence and weapon combat",
+        "Persecution and parental death",
+        "Oppression and threat of war"
+      ],
+      "contentNote": "Rated PG-13 by the MPA for strong violence (and 12A in Ireland). Contains fantasy combat, persecution and peril. Exact Mainland China cut, flashing lights and volume details remain unverified."
+    },
+    "star-wars-1977": {
+      "title": "Star Wars",
+      "dir": "George Lucas",
+      "dirLife": "1944– · United States",
+      "release": "50th Anniversary global theatrical re-release on 19 February 2027 (original 1977 version). Mainland China date to be announced.",
+      "medium": "IMAX 70mm · Digital IMAX · 70mm · 35mm · 4DX · D-BOX (overseas 50th anniversary formats; Mainland China TBA)",
+      "writers": [
+        "George Lucas"
+      ],
+      "cast": [
+        "Mark Hamill",
+        "Harrison Ford",
+        "Carrie Fisher",
+        "Peter Cushing",
+        "Alec Guinness",
+        "Anthony Daniels",
+        "Kenny Baker",
+        "Peter Mayhew",
+        "David Prowse",
+        "James Earl Jones"
+      ],
+      "syn": "A long time ago in a galaxy far, far away, Princess Leia Organa steals the secret blueprints to the Galactic Empire's planet-destroying Death Star before her ship is captured by Darth Vader. Before she is taken prisoner, Leia hides the plans inside the astromech droid R2-D2, who escapes with C-3PO to the desert planet Tatooine.\n\nThere, farm boy Luke Skywalker discovers Leia's distress call and seeks out the reclusive Jedi Master Obi-Wan Kenobi. Joining forces with smuggler Han Solo and his Wookiee co-pilot Chewbacca aboard the Millennium Falcon, Luke sets out to rescue the princess and join the Rebel Alliance's desperate strike against the Empire.",
+      "bio": "Born in Modesto, California in 1944, George Lucas emerged from the New Hollywood movement with his sci-fi feature debut THX 1138 (1971) and the Oscar-nominated hit American Graffiti (1973). With Star Wars (1977), he launched one of cinema's most enduring cultural phenomena while founding Lucasfilm, Industrial Light & Magic (ILM) and THX, and co-creating the Indiana Jones saga, transforming modern visual effects, sound design and blockbuster filmmaking.",
+      "st": "Released on 25 May 1977 (later subtitled Episode IV – A New Hope), George Lucas's Star Wars turned an $11 million space opera into a landmark cultural and box-office phenomenon. It won six competitive Academy Awards (Art Direction, Costume Design, Film Editing, Original Score, Sound and Visual Effects) plus a Special Achievement Award for Ben Burtt's sound effects work, and was among the first 25 films inducted into the US National Film Registry in 1989.\n\nBlending Akira Kurosawa's The Hidden Fortress, Joseph Campbell's mythic archetypes and Lucas's 'used future' design ethos, the film showcased pioneering motion-control photography from ILM, Gilbert Taylor's cinematography and John Williams's immortal score.\n\nTo kick off the franchise's year-long 50th anniversary celebration, Disney and Lucasfilm announced a global theatrical re-release of the restored original 1977 version beginning 19 February 2027—marking the film's first-ever screenings in IMAX (including IMAX 70mm, Digital IMAX, 70mm, 35mm, 4DX and D-BOX overseas), accompanied by a celebratory Matt Ferguson poster paying homage to the 1977 one-sheet. Mainland China re-release details remain to be announced.",
+      "editorial": "Seeing the original 1977 Star Wars on a giant theatrical screen fifty years on feels less like nostalgia and more like a masterclass in momentum, practical craft and sound. From the Star Destroyer sliding endlessly overhead to the twin suns of Tatooine and the Death Star trench run, every beat was built to command a darkened auditorium.\n\nWith the 50th anniversary marking the film's debut in IMAX—and returning to the original 1977 theatrical version—this is a rare chance to experience the beginning of the saga as a shared theatrical event.",
+      "highlights": [
+        "50th Anniversary global theatrical re-release of the restored original 1977 version—its first-ever IMAX run.",
+        "Winner of six competitive Academy Awards plus a Special Achievement Award for sound design.",
+        "John Williams's iconic score and ILM's tactile practical miniature effects shine on premium giant screens.",
+        "Celebrated with new 50th anniversary key art by Matt Ferguson honoring the original 1977 trapezoid logo."
+      ],
+      "honors": [
+        "获奖｜1978 50th Academy Awards · Best Art Direction, Costume Design, Film Editing, Original Score, Sound & Visual Effects (6 awards)",
+        "获奖｜1978 50th Academy Awards · Special Achievement Award (Ben Burtt · Sound Effects)",
+        "提名｜1978 50th Academy Awards · Best Picture, Best Director, Best Original Screenplay & Best Supporting Actor (Alec Guinness)",
+        "影史评选｜1989 U.S. National Film Registry · Inaugural Selection for Preservation"
+      ],
+      "warnings": [
+        "Sci-fi action and blaster fire",
+        "Planetary destruction and character deaths",
+        "Space battles and explosions"
+      ],
+      "contentNote": "Rated PG by the MPA for sci-fi violence, blaster fights, lightsaber combat, explosions and character deaths. Flashing lights, loudness and local 50th anniversary re-release details remain unverified."
+    },
+    "the-thomas-crown-affair-2027": {
+      "title": "The Thomas Crown Affair",
+      "dir": "Michael B. Jordan",
+      "dirLife": "1987– · United States",
+      "release": "North American theatrical release on 5 March 2027. Mainland China date to be announced.",
+      "medium": "IMAX (Filmed for IMAX, including IMAX 70mm film engagements) · other formats to be announced",
+      "writers": [
+        "Drew Pearce",
+        "Jason Hall",
+        "Leslie Dixon",
+        "Kurt Wimmer"
+      ],
+      "cast": [
+        "Michael B. Jordan",
+        "Adria Arjona",
+        "Kenneth Branagh",
+        "Lily Gladstone",
+        "Danai Gurira",
+        "Pilou Asbæk",
+        "Aiysha Hart"
+      ],
+      "syn": "Billionaire Thomas Crown pulls off the audacious theft of a priceless painting just as another heist goes awry. When sharp insurance investigator Nadia Bennet sets her sights on him, their high-stakes cat-and-mouse pursuit turns into an intoxicating romance.\n\nAmid glamorous art worlds, hidden agendas and razor-sharp mind games, neither hunter nor thief can tell where seduction ends and deception begins.",
+      "bio": "Born in Santa Ana, California in 1987, Michael B. Jordan rose to prominence through Fruitvale Station, the Creed trilogy, Black Panther and Sinners. He made his feature directorial debut with Creed III (2023), becoming the first filmmaker to direct a sports drama with IMAX-certified cameras. The Thomas Crown Affair marks his second feature as director, returning in front of and behind the camera for a passion project nearly a decade in the making.",
+      "st": "A fresh reimagining of Alan R. Trustman's classic romantic heist story—previously adapted in 1968 with Steve McQueen and Faye Dunaway, and in 1999 with Pierce Brosnan and Rene Russo—the new film was first pitched by Michael B. Jordan to MGM in 2016 before moving forward at Amazon MGM Studios under Jordan's Outlier Society and Charles Roven's Atlas Entertainment.\n\nWritten by Drew Pearce and Jason Hall (with screenwriting credit also shared by 1999 writers Leslie Dixon and Kurt Wimmer), the film stars Jordan opposite Adria Arjona as Nadia Bennet, joined by Kenneth Branagh, Lily Gladstone, Danai Gurira, Pilou Asbæk and Aiysha Hart. Behind the camera, Oscar-nominated cinematographer Bradford Young (Arrival) shoots the film alongside editor Joel Negron, with music involvement from Jon Batiste and Joseph Shirley.\n\nFilmed at Elstree Studios in England from July to November 2025, the film is part of the Filmed for IMAX program and set for release on 5 March 2027 in IMAX including IMAX 70mm prints (with Sony Pictures handling select international markets). Runtime is 131 minutes; Mainland China release details are to be announced.",
+      "editorial": "In a franchise-heavy 2027 slate, a sleek, grown-up romantic heist thriller feels like a welcome throwback. Pairing Michael B. Jordan and Adria Arjona with cinematographer Bradford Young and a prestige supporting cast including Kenneth Branagh and Lily Gladstone promises style, tension and screen chemistry in equal measure.\n\nWith a rare IMAX 70mm film rollout confirmed alongside standard and digital IMAX formats, this is one to prioritize on a big screen for texture and atmosphere alone.",
+      "highlights": [
+        "Michael B. Jordan directs and stars as billionaire art thief Thomas Crown in his follow-up to Creed III.",
+        "Adria Arjona, Kenneth Branagh, Lily Gladstone and Danai Gurira headline a sharp, charismatic ensemble.",
+        "Shot by acclaimed cinematographer Bradford Young and slated for Filmed for IMAX and IMAX 70mm engagements.",
+        "Revives the glamorous cat-and-mouse crime romance of the 1968 and 1999 classics for a new era."
+      ],
+      "warnings": [
+        "Action and violence",
+        "Sensuality and brief nudity",
+        "Strong language and smoking"
+      ],
+      "contentNote": "Rated PG-13 by the MPA for violence/action, some sexuality, nudity, strong language and smoking (and M in Australia). Exact Mainland China cut, flashing lights and volume details remain unverified."
+    },
+    "sonic-the-hedgehog-4-2027": {
+      "title": "Sonic the Hedgehog 4",
+      "dir": "Jeff Fowler",
+      "dirLife": "1978– · United States",
+      "book": "Sonic the Hedgehog video game series by Sega",
+      "release": "North American theatrical release on 19 March 2027 (Japan 2 April). Mainland China date to be announced.",
+      "medium": "IMAX (first Sonic film in IMAX) · Dolby Cinema · 4DX · other formats to be announced",
+      "writers": [
+        "John Whittington"
+      ],
+      "cast": [
+        "Jim Carrey",
+        "Ben Schwartz",
+        "Kristen Bell",
+        "Idris Elba",
+        "Keanu Reeves",
+        "Colleen O'Shaughnessey",
+        "James Marsden",
+        "Tika Sumpter",
+        "Lee Majdoub",
+        "Nick Offerman",
+        "Matt Berry",
+        "Richard Ayoade",
+        "Ben Kingsley"
+      ],
+      "syn": "Picking up from the mid-credits cliffhanger of Sonic the Hedgehog 3, Sonic and his friends team up with hammer-wielding childhood friend Amy Rose when the supposedly defeated Dr. Robotnik returns with his formidable mechanical creation, Metal Sonic, threatening to rewrite history itself.\n\nHurtling across eras—from the Middle Ages, the Golden Age of Piracy and the Old West to the Ice Age and far future—Team Sonic, Amy and Shadow must race against time to stop Robotnik's temporal scheme.",
+      "bio": "Born in Normal, Illinois in 1978, animator and filmmaker Jeff Fowler began at Blur Studio and earned an Academy Award nomination for his animated short Gopher Broke (2004). Since 2020 he has directed every installment of Paramount's hit Sonic the Hedgehog film series, steering the fourth entry into time-travel spectacle and its first IMAX release.",
+      "st": "Greenlit in December 2024 ahead of Sonic the Hedgehog 3's release, the fourth chapter draws heavily from the 1993 classic game Sonic CD—introducing both Amy Rose and Metal Sonic alongside time-travel set pieces—while nodding to later titles such as Sonic Heroes and Sonic and the Black Knight. John Whittington writes the screenplay from a story co-crafted with director Jeff Fowler.\n\nBen Schwartz, Colleen O'Shaughnessey, Idris Elba, Keanu Reeves, James Marsden, Tika Sumpter, Lee Majdoub and Jim Carrey all return, joined by Kristen Bell as the voice of Amy Rose plus Nick Offerman, Matt Berry, Richard Ayoade and Ben Kingsley. Cinematographer Brandon Trost and franchise composer Tom Holkenborg (Junkie XL) also return.\n\nShot at Shinfield Studios in the UK between March and May 2026, the film launched its first full trailer on 9 December 2026 to a record 161 million views in 24 hours for a video game adaptation. Paramount releases it on 19 March 2027 in North America (2 April in Japan) as the first Sonic movie in IMAX, Dolby Cinema and 4DX. Mainland China release details remain to be announced.",
+      "editorial": "The Sonic films have stayed remarkably crowd-pleasing by balancing earnest game lore with Jim Carrey's elastic slapstick and lively voice-cast banter. Bringing in Kristen Bell's Amy Rose, Metal Sonic and an era-hopping chase—while keeping Keanu Reeves's Shadow in the mix—gives the fourth chapter its boldest playground yet.\n\nAs the first Sonic entry arriving in IMAX, its high-speed train chases and time-portal set pieces are tailor-made for a breezy spring family outing.",
+      "highlights": [
+        "First film in the Sonic franchise releasing in IMAX, expanding the series into era-hopping time travel.",
+        "Introduces fan favorites Amy Rose (voiced by Kristen Bell) and Metal Sonic, inspired by Sonic CD.",
+        "Jim Carrey returns as Dr. Robotnik alongside Ben Schwartz, Idris Elba and Keanu Reeves.",
+        "Debut trailer drew 161 million views in 24 hours, setting a new record for video game film adaptations."
+      ],
+      "warnings": [],
+      "contentNote": "Based on official trailers and synopsis, the film features fast-paced sci-fi action, robotic battles and slapstick chases. Official rating, runtime, flashing lights and volume details remain unverified prior to release."
+    },
+    "godzilla-x-kong-supernova-2027": {
+      "title": "Godzilla x Kong: Supernova",
+      "dir": "Grant Sputore",
+      "dirLife": "Australia",
+      "writers": [
+        "David Callaham"
+      ],
+      "cast": [
+        "Kaitlyn Dever",
+        "Jack O'Connell",
+        "Dan Stevens",
+        "Sam Neill",
+        "Matthew Modine",
+        "Delroy Lindo",
+        "Alycia Debnam-Carey"
+      ],
+      "syn": "Godzilla and Kong confront a crisis from beyond the stars when crystalline meteors crash to Earth. Rookie Monarch operative Jesse discovers the impacts are only the opening warning of a far deadlier cosmic threat.\n\nAs she pushes her superiors and Titan veterinarian Trapper to unite humanity with Godzilla and Kong, the enemy infects Kong in a bid to destroy Godzilla—leaving Earth on the brink of annihilation.",
+      "bio": "Australian filmmaker Grant Sputore founded production company The Penguin Empire before making his feature directorial debut with the Sundance-premiered sci-fi thriller I Am Mother (2019), starring Hilary Swank. In June 2024 Legendary Pictures tapped him to direct Godzilla x Kong: Supernova, bringing sharper human tension to the Monsterverse's sixth feature.",
+      "st": "Following the $571.9 million global success of Godzilla x Kong: The New Empire (2024), Legendary Pictures and Warner Bros. announced a sixth Monsterverse feature (marking the 40th Godzilla film and 14th King Kong film). David Callaham (Godzilla 2014, Shang-Chi) receives sole screenplay credit, with WGA source-material filings confirming the inclusion of Toho's cosmic nemesis SpaceGodzilla.\n\nDan Stevens reprises his fan-favorite role as Titan vet Trapper, joined by an upgraded dramatic human ensemble featuring Kaitlyn Dever, Jack O'Connell, Sam Neill, Delroy Lindo, Matthew Modine and Alycia Debnam-Carey. Cinematographer Dan Mindel, editor Josh Schaeffer and composer Henry Jackman anchor the technical team.\n\nFilming began in April 2025 on Australia's Gold Coast before moving to Moab (Utah), Mexico City, London and Bangkok. Part of the Filmed for IMAX program, Godzilla x Kong: Supernova opens internationally from 24 March 2027 and in the US on 26 March 2027. Mainland China release details remain to be announced.",
+      "editorial": "Elevating the Monsterverse threat into deep space with SpaceGodzilla—and fracturing the Godzilla-Kong alliance through Kong's infection—gives Supernova higher stakes than a routine rematch. Just as encouraging is the calibre of the new human cast, with Kaitlyn Dever, Jack O'Connell, Sam Neill and Delroy Lindo poised to give the ground-level drama real weight.\n\nAs a Filmed for IMAX titan clash, it belongs on the largest screen and heaviest sound system available.",
+      "highlights": [
+        "Sixth Monsterverse installment, bringing Toho's cosmic foe SpaceGodzilla to Hollywood's big screen.",
+        "Directed by Grant Sputore (I Am Mother) and written by David Callaham, with Dan Mindel and Henry Jackman on craft duties.",
+        "Dan Stevens returns alongside Kaitlyn Dever, Jack O'Connell, Sam Neill, Delroy Lindo and Matthew Modine.",
+        "Filmed across Australia, Utah, Mexico City, London and Bangkok as part of the Filmed for IMAX slate."
+      ],
+      "warnings": [],
+      "contentNote": "Based on official synopsis and teasers, the film contains giant monster combat, cosmic disaster and large-scale destruction. Official rating, runtime, flashing lights and volume details remain unverified.",
+      "release": "US release Mar 26, 2027 (international from Mar 24) · China Mainland date TBA",
+      "medium": "IMAX (Filmed for IMAX) · Other exhibition formats TBA"
+    },
+    "panic-carefully-2027": {
+      "title": "Panic Carefully",
+      "dir": "Sam Esmail",
+      "dirLife": "1977– · United States",
+      "writers": [
+        "Sam Esmail"
+      ],
+      "cast": [
+        "Julia Roberts",
+        "Eddie Redmayne",
+        "Brian Tyree Henry",
+        "Elizabeth Olsen",
+        "Ben Chaplin",
+        "Aidan Gillen",
+        "Joe Alwyn",
+        "Domhnall Gleeson",
+        "Daisy Ridley"
+      ],
+      "syn": "In an interconnected world on edge, a mysterious cyberterrorist wearing a black horse mask threatens the global elite, demanding a purge of the powerful who ignore the vulnerable while plotting to cripple the world economy.\n\nAs the FBI and investigators scramble to contain the escalating crisis, cybersecurity analyst Noah (Julia Roberts) enters a razor-sharp psychological hunt where public sympathy, digital paranoia and hidden traps blur the line between hunter and prey.",
+      "bio": "Born in Hoboken, New Jersey in 1977, American writer-director Sam Esmail made his feature debut with Comet (2014) before creating and directing the acclaimed cyber-thriller series Mr. Robot (2015–2019). Following Homecoming and Netflix's Leave the World Behind (2023), Panic Carefully reunites him with Julia Roberts for an original theatrical paranoid thriller.",
+      "st": "Written and directed by Sam Esmail and widely compared in tone to Mr. Robot crossed with The Silence of the Lambs, Panic Carefully sparked a competitive studio bidding war before Warner Bros. Pictures secured theatrical distribution in December 2024 on a reported $60 million budget, produced with Esmail Corp, Red Om Films and Scott Stuber's Bluegrass 7.\n\nThe stacked ensemble pairs Julia Roberts with Eddie Redmayne, Brian Tyree Henry, Elizabeth Olsen, Ben Chaplin, Aidan Gillen, Joe Alwyn, Domhnall Gleeson and Daisy Ridley. Esmail reassembles longtime cinematographer Tod Campbell alongside editor Barney Pilling and Oscar-winning composer Volker Bertelmann (All Quiet on the Western Front).\n\nFilmed in London starting in January 2025—with Canary Wharf redressed as Manhattan—the film debuted its unsettling horse-mask teaser poster and trailer in December 2026. Warner Bros. releases it in theaters and IMAX on 9 April 2027 (shifted from February 2027); Mainland China release details remain to be announced.",
+      "editorial": "In a 2027 IMAX lineup dominated by sequels and franchises, a $60 million original paranoid thriller from Sam Esmail with an awards-calibre cast stands out immediately. Esmail excels at turning off-kilter framing, creeping sound design and digital-age dread into pure theatrical tension.\n\nBetween Julia Roberts, Eddie Redmayne, Elizabeth Olsen, Brian Tyree Henry and Volker Bertelmann's taut score, this looks like a prime big-screen thriller for fans of 1990s psychological cat-and-mouse classics updated for the cyber era.",
+      "highlights": [
+        "Original theatrical cyber-thriller written and directed by Mr. Robot and Leave the World Behind creator Sam Esmail.",
+        "All-star cast led by Julia Roberts, Eddie Redmayne, Elizabeth Olsen, Brian Tyree Henry, Domhnall Gleeson and Daisy Ridley.",
+        "Longtime DP Tod Campbell and Oscar-winning composer Volker Bertelmann craft an uneasy, high-tension atmosphere.",
+        "Scheduled for Warner Bros. theatrical and IMAX release on 9 April 2027."
+      ],
+      "warnings": [],
+      "contentNote": "Based on official synopsis and teaser trailer, the film involves cyberterrorism, psychological tension and high-stakes pursuit. Official rating, runtime, violence level, flashing lights and volume details remain unverified.",
+      "release": "US release Apr 9, 2027 · China Mainland date TBA",
+      "medium": "IMAX (Filmed for IMAX) · Other exhibition formats TBA"
+    },
+    "star-wars-starfighter-2027": {
+      "title": "Star Wars: Starfighter",
+      "dir": "Shawn Levy",
+      "dirLife": "1968– · Canada / United States",
+      "writers": [
+        "Jonathan Tropper"
+      ],
+      "cast": [
+        "Ryan Gosling",
+        "Flynn Gray",
+        "Amy Adams",
+        "Matt Smith",
+        "Mia Goth",
+        "Aaron Pierre",
+        "Jamael Westman",
+        "Daniel Ings",
+        "Dave Bautista",
+        "Adam Scott",
+        "Simon Bird"
+      ],
+      "syn": "Set five years after The Rise of Skywalker in an unexplored chapter of the galaxy, Starfighter follows Kade Auberon (Ryan Gosling), a jaded rogue pilot who just wants to survive on the margins—until his mysterious past catches up with him.\n\nTasked with protecting teenager Rone Acroline (Flynn Gray) from relentless new pursuers across uncharted worlds and ocean skies, Kade is pulled into a standalone, high-speed galactic adventure with all-new heroes, villains and stakes.",
+      "bio": "Born in Montreal in 1968, Canadian-American filmmaker Shawn Levy founded 21 Laps Entertainment and built a versatile career spanning Night at the Museum, Real Steel, Free Guy, Stranger Things and Deadpool & Wolverine (2024), while also producing Arrival. With Star Wars: Starfighter, he brings a standalone, character-driven adventure to the franchise's 50th anniversary.",
+      "st": "Timed for 28 May 2027 to mark the exact 50th anniversary weekend of the original 1977 Star Wars, Star Wars: Starfighter is directed by Shawn Levy from a script by longtime collaborator Jonathan Tropper (The Adam Project), produced by Levy and Kathleen Kennedy. Intended as a standalone film free of Skywalker Saga homework, it introduces an all-new cast and era.\n\nRyan Gosling headlines as Kade Auberon alongside newcomer Flynn Gray, Amy Adams, Matt Smith, Mia Goth, Aaron Pierre, Jamael Westman, Daniel Ings, Dave Bautista (as alien bartender Derk) and Adam Scott (voicing droid sidekick Ratchet). Oscar-winning Top Gun: Maverick cinematographer Claudio Miranda filmed the movie for IMAX using IMAX-certified cameras and practical 360-degree starship gimbals, while 15-time Oscar nominee Thomas Newman composes an original orchestral score.\n\nShot in the UK and off the coast of Sardinia from August to December 2025, its debut teaser trailer on 30 November 2026 amassed 126 million views in 24 hours—the highest launch in Lucasfilm history. Confirmed for global theatrical release in IMAX and select IMAX 70mm film venues on 28 May 2027; Mainland China dates are to be announced.",
+      "editorial": "What makes Starfighter genuinely exciting is its clean-slate promise: no required lore catch-up, no recycled nostalgia beats—just Ryan Gosling's dry charm, practical ocean-and-aerial dogfights shot by Claudio Miranda, and a fresh orchestral canvas from Thomas Newman.\n\nPaired with the original 1977 Star Wars re-release earlier in the year, Starfighter caps the saga's 50th anniversary with a sleek, IMAX 70mm-ready summer spectacle.",
+      "highlights": [
+        "Standalone 50th-anniversary Star Wars feature set five years after The Rise of Skywalker with zero legacy homework.",
+        "Ryan Gosling leads an all-new cast including Amy Adams, Matt Smith, Mia Goth, Aaron Pierre and Flynn Gray.",
+        "Shot by Top Gun: Maverick DP Claudio Miranda using IMAX-certified cameras, with select IMAX 70mm film prints.",
+        "Original score by Thomas Newman; debut teaser broke Lucasfilm records with 126 million views in 24 hours."
+      ],
+      "warnings": [],
+      "contentNote": "Based on official teasers and synopsis, the film includes high-speed starfighter dogfights, blaster battles, chases and lightsaber combat. Official rating, runtime, flashing lights and volume details remain unverified.",
+      "release": "US release May 28, 2027 · China Mainland date TBA",
+      "medium": "IMAX (Filmed for IMAX; select theaters in IMAX 70mm) · Other exhibition formats TBA"
+    },
+    "shrek-5-2027": {
+      "title": "Shrek 5",
+      "dir": "Walt Dohrn / Conrad Vernon",
+      "dirLife": "1970– / 1968– · United States",
+      "book": "Shrek! by William Steig",
+      "release": "North American theatrical release on 30 June 2027. Mainland China date to be announced.",
+      "medium": "IMAX · other formats to be announced",
+      "writers": [
+        "Michael McCullers"
+      ],
+      "cast": [
+        "Mike Myers",
+        "Eddie Murphy",
+        "Cameron Diaz",
+        "Zendaya",
+        "Skyler Gisondo",
+        "Marcello Hernández",
+        "Conrad Vernon"
+      ],
+      "syn": "Seventeen years after Shrek Forever After, Shrek and Princess Fiona's ogre triplets have grown into opinionated teenagers. Alongside irrepressible best friend Donkey, the family sets off for a brand-new city called 'Further Further Away' on a chaotic fairy-tale adventure.\n\nPacked with irreverent humor, family friction and unexpected scrapes, Shrek 5 sends the beloved swamp crew into a new chapter where raising the next generation of ogres may be their wildest quest yet.",
+      "bio": "Walt Dohrn (born 1970) is a DreamWorks Animation veteran who served as story artist and head of story across the Shrek sequels—also voicing Rumpelstiltskin in Shrek Forever After—before directing the Trolls trilogy.\n\nConrad Vernon (born 1968) co-directed Shrek 2 and has voiced the Gingerbread Man throughout the franchise, alongside directing Monsters vs. Aliens and Madagascar 3. Together, the two series alumni steer Shrek's long-awaited fifth main feature.",
+      "st": "The fifth main installment in DreamWorks Animation's landmark comedy franchise—and the studio's 53rd feature—Shrek 5 arrives 17 years after Shrek Forever After (2010), following up on the Far Far Away tease at the end of Puss in Boots: The Last Wish (2022). Produced by Illumination CEO Chris Meledandri and Gina Shay from a screenplay by Michael McCullers (The Boss Baby), the film reunites the original trio of Mike Myers (Shrek), Eddie Murphy (Donkey) and Cameron Diaz (Fiona).\n\nNew cast additions include Zendaya as teenage daughter Felicia, with Skyler Gisondo and Marcello Hernández voicing sons Farkle and Fergus, while co-director Conrad Vernon reprises the Gingerbread Man. Composer John Powell, who co-scored the original 2001 Shrek, returns as sole composer.\n\nAfter voice recording wrapped in August 2026 and early teasers sparked lively debate over the updated animation style, Universal Pictures set the film for a 30 June 2027 North American theatrical and IMAX release. Mainland China dates remain to be announced.",
+      "editorial": "Shrek defined 2000s mainstream animation with its barbed fairy-tale satire and genuine warmth. Letting the triplets grow up—rather than freezing the characters in amber—gives the returning trio of Myers, Murphy and Diaz a fresh generational comedy dynamic alongside Zendaya.\n\nWith John Powell back on the podium and IMAX screens booked for summer 2027, this is shaping up to be one of the season's biggest all-ages crowd-pleasers.",
+      "highlights": [
+        "First main-line Shrek feature in 17 years, reuniting Mike Myers, Eddie Murphy and Cameron Diaz.",
+        "Zendaya, Skyler Gisondo and Marcello Hernández join as Shrek and Fiona's teenage triplets.",
+        "Co-directed by franchise veterans Walt Dohrn and Conrad Vernon, with original co-composer John Powell returning.",
+        "Slated for North American theatrical and IMAX release on 30 June 2027."
+      ],
+      "warnings": [],
+      "contentNote": "Based on teasers and franchise history, the film features fairy-tale slapstick, family comedy and cartoon peril. Official rating, runtime, flashing lights and volume details remain unverified."
+    },
+    "a-minecraft-movie-squared-2027": {
+      "title": "A Minecraft Movie Squared",
+      "dir": "Jared Hess",
+      "dirLife": "1979– · United States",
+      "book": "Minecraft video game by Mojang Studios",
+      "release": "North American theatrical release on 23 July 2027. Mainland China date to be announced.",
+      "medium": "IMAX · other formats to be announced",
+      "writers": [
+        "Jared Hess",
+        "Chris Galletta"
+      ],
+      "cast": [
+        "Jason Momoa",
+        "Jack Black",
+        "Kirsten Dunst",
+        "Danielle Brooks",
+        "Matt Berry",
+        "Jennifer Coolidge"
+      ],
+      "syn": "Following the blockbuster events of A Minecraft Movie (2025), Steve (Jack Black), Garrett 'The Garbage Man' Garrison (Jason Momoa), Dawn (Danielle Brooks) and friends return to the blocky Overworld as Alex (Kirsten Dunst)—the new owner of Steve's old home—enters the fray.\n\nVenturing deeper into uncharted biomes, mods and absurd hazards, the gang faces a bigger, wilder sandbox adventure where imagination is still the ultimate survival tool.",
+      "bio": "Born in 1979, American filmmaker Jared Hess broke out with the cult comedy Napoleon Dynamite (2004) before directing Nacho Libre and Gentlemen Broncos, and earning an Oscar nomination with Jerusha Hess for the animated short Ninety-Five Senses. After turning A Minecraft Movie (2025) into a global box-office sensation, he returns to direct and co-write the sequel.",
+      "st": "Announced in October 2025 after A Minecraft Movie became one of 2025's biggest global hits, the sequel revealed its official title—A Minecraft Movie Squared—during Minecraft Live on 30 May 2026. Director Jared Hess and co-writer Chris Galletta return for Warner Bros., Legendary Pictures and Mojang Studios.\n\nJason Momoa, Jack Black, Danielle Brooks, Jennifer Coolidge and Matt Berry (taking on an undisclosed new role) all return, joined by Kirsten Dunst as iconic game character Alex. Principal photography kicked off in New Zealand in May 2026 with Game of Thrones cinematographer Fabian Wagner and Oscar-winning Lord of the Rings production designer Grant Major elevating the physical and digital craft.\n\nWarner Bros. Pictures has scheduled A Minecraft Movie Squared for 23 July 2027 in North American cinemas and IMAX. Mainland China release details remain to be announced.",
+      "editorial": "What turned the first Minecraft movie into a runaway theater event was Jared Hess's unapologetically goofy deadpan humor paired with Jack Black and Jason Momoa's infectious commitment. Adding Kirsten Dunst as Alex—plus heavyweight New Zealand craft talent like Grant Major and Fabian Wagner—suggests the sequel is scaling up both its comedy and visual invention.\n\nFor gamers and families alike, expect one of summer 2027's rowdiest big-screen parties.",
+      "highlights": [
+        "Follow-up to the 2025 global blockbuster, bringing back Jared Hess, Jack Black and Jason Momoa.",
+        "Kirsten Dunst joins the cast as iconic Minecraft co-protagonist Alex, alongside Danielle Brooks, Matt Berry and Jennifer Coolidge.",
+        "Filmed in New Zealand with Lord of the Rings production designer Grant Major and DP Fabian Wagner.",
+        "Scheduled for North American theatrical and IMAX release on 23 July 2027."
+      ],
+      "warnings": [],
+      "contentNote": "Based on the first film and official announcements, the movie features fantasy block-world adventure, slapstick humor and mild cartoon action. Official rating, runtime, flashing lights and volume details remain unverified."
+    },
+    "the-simpsons-vs-the-future-2027": {
+      "title": "The Simpsons vs. the Future: The Movie",
+      "dir": "Rob Oliver / Mike B. Anderson",
+      "dirLife": "1977– / 1954– · United States",
+      "book": "The Simpsons created by Matt Groening",
+      "release": "North American theatrical release on 3 September 2027. Mainland China date to be announced.",
+      "medium": "IMAX (Filmed for IMAX, second animated feature in the program) · other formats to be announced",
+      "writers": [
+        "James L. Brooks",
+        "Matt Groening",
+        "Matt Selman",
+        "Jessica Conrad",
+        "Tim Long",
+        "Michael Price"
+      ],
+      "cast": [
+        "Dan Castellaneta",
+        "Julie Kavner",
+        "Nancy Cartwright",
+        "Yeardley Smith"
+      ],
+      "syn": "Twenty years after their first big-screen outing, Homer, Marge, Bart, Lisa and Maggie return to cinemas—only to confront a glimpse of what lies ahead for them, and it isn't pretty.\n\nForced to square off against their own future selves, Springfield's favorite dysfunctional family plunges into a sprawling, satirical animated comedy packed with time-twisting chaos and sharp pop-culture lampoons.",
+      "bio": "Rob Oliver (born 1977) joined The Simpsons straight out of high school in 1996 as a character layout artist and rose to become one of the series' most decorated Emmy-winning directors.\n\nMike B. Anderson is a longtime veteran director of the series with multiple Emmy wins (including for 'Homer's Phobia') who previously served as supervising director on The Simpsons Movie (2007). Together they helm the franchise's long-awaited second theatrical feature.",
+      "st": "Officially announced by Disney and 20th Century Studios in September 2025 after years of stops and starts following the 2007 original, the sequel revealed its official title, creative team and an Avengers: Doomsday-spoofing teaser trailer on 7 December 2026.\n\nSeries veterans Rob Oliver and Mike B. Anderson co-direct from a screenplay by James L. Brooks, Matt Groening, showrunner Matt Selman, Jessica Conrad, Tim Long and Michael Price, with Brooks, Groening, Selman and Richard Sakai producing. Notably, IMAX confirmed the film is part of the Filmed for IMAX program—making it only the second animated feature so designated after Spider-Man: Beyond the Spider-Verse.\n\nMoved from July 2027 to the Labor Day weekend slot on 3 September 2027 in North America, it opens in IMAX and premium large formats. Mainland China release details remain to be announced.",
+      "editorial": "For a series famously memed for 'predicting the future,' pitting the Simpsons directly against their own future selves feels like the smartest possible hook for a 20th-anniversary theatrical comeback. The December 2026 teaser's deadpan parody of superhero tentpoles confirms the writers still know how to puncture blockbuster hype.\n\nSeeing a 2D animated comedy earn the Filmed for IMAX badge adds extra intrigue—expect visual gags built specifically for a huge theatrical frame.",
+      "highlights": [
+        "Long-awaited theatrical sequel arriving 20 years after The Simpsons Movie (2007).",
+        "Written and produced by creator Matt Groening, James L. Brooks and showrunner Matt Selman with veteran series directors.",
+        "Confirmed Filmed for IMAX—only the second animated feature in the program after Beyond the Spider-Verse.",
+        "Opens in North American cinemas and IMAX on 3 September 2027 (Labor Day weekend)."
+      ],
+      "warnings": [],
+      "contentNote": "Based on official teaser material and series tone, the film contains satirical comedy, cartoon slapstick and pop-culture parody. Official rating, runtime, flashing lights and volume details remain unverified."
+    },
+    "the-mummy-book-of-the-dead-2027": {
+      "title": "The Mummy: Book of the Dead",
+      "dir": "Matt Bettinelli-Olpin / Tyler Gillett",
+      "dirLife": "1978– / 1982– · United States",
+      "writers": [
+        "David Coggeshall"
+      ],
+      "cast": [
+        "Brendan Fraser",
+        "Rachel Weisz",
+        "John Hannah",
+        "Arnold Vosloo",
+        "Oded Fehr",
+        "Kevin J. O'Connor",
+        "Michael Johnston",
+        "Numan Acar",
+        "Tara Emad"
+      ],
+      "syn": "Serving as a direct sequel to The Mummy (1999) and The Mummy Returns (2001)—disregarding Tomb of the Dragon Emperor—treasure hunter Rick O'Connell (Brendan Fraser) and Egyptologist Evelyn Carnahan-O'Connell (Rachel Weisz) reunite for a perilous new expedition.\n\nWith the ancient Book of the Dead resurfacing alongside familiar faces including Jonathan Carnahan, Medjai warrior Ardeth Bay, Beni Gabor and undead High Priest Imhotep, the O'Connells must once again outrun ancient Egyptian curses and supernatural dread.",
+      "bio": "Matt Bettinelli-Olpin (born 1978) and Tyler Gillett (born 1982) are American filmmakers and co-founders of the genre collective Radio Silence. Celebrated for blending sharp suspense, dark humor and kinetic set pieces, they co-directed Ready or Not (2019), Scream (2022), Scream VI (2023) and Abigail (2024) before taking on Universal's revival of the Brendan Fraser Mummy saga.",
+      "st": "Following Brendan Fraser's Academy Award triumph for The Whale and enduring fan love for Stephen Sommers's 1999 and 2001 adventures, Universal Pictures officially greenlit a direct legacy sequel directed by Radio Silence's Matt Bettinelli-Olpin and Tyler Gillett from a script by David Coggeshall, with original franchise producer Sean Daniel returning alongside Project X Entertainment.\n\nOver 2026, Universal assembled an extraordinary original-cast reunion: Fraser and Rachel Weisz (returning after skipping the 2008 third film) are joined by John Hannah, Arnold Vosloo as Imhotep, Oded Fehr as Ardeth Bay and Kevin J. O'Connor as Beni, alongside newcomers Michael Johnston, Numan Acar and Tara Emad. Radio Silence's regular cinematographer Brett Jutkiewicz shoots the film.\n\nPrincipal photography commenced in London and Morocco on 7 September 2026. On 15 October 2026, Universal unveiled the official title The Mummy: Book of the Dead and moved the release forward to 15 October 2027 in theaters and IMAX. Mainland China release details remain to be announced.",
+      "editorial": "What kept 1999's The Mummy evergreen wasn't just desert curses and scarabs—it was the sparkling romantic banter between Brendan Fraser and Rachel Weisz, wrapped inside a rollicking pulp adventure. Reuniting nearly the entire original ensemble—including John Hannah, Arnold Vosloo and Oded Fehr—gives Book of the Dead immediate heart.\n\nHanding the reins to Radio Silence, who excel at balancing playful wit with genuine scares, makes this autumn 2027's most irresistible romantic-horror blockbuster comeback.",
+      "highlights": [
+        "Brendan Fraser and Rachel Weisz reunite as Rick and Evelyn O'Connell in a direct sequel to the 1999 and 2001 classics.",
+        "Original favorites Arnold Vosloo (Imhotep), John Hannah, Oded Fehr and Kevin J. O'Connor all return.",
+        "Directed by Radio Silence (Ready or Not, Scream), pairing swashbuckling romance with heightened tomb dread.",
+        "Shot on location in London and Morocco; arriving in North American theaters and IMAX on 15 October 2027."
+      ],
+      "warnings": [],
+      "contentNote": "Based on franchise tone and the directors' genre background, the film is expected to include supernatural horror, tomb peril and action-adventure violence. Official rating, runtime, flashing lights and volume details remain unverified.",
+      "release": "US release Oct 15, 2027 · China Mainland date TBA",
+      "medium": "IMAX · Other exhibition formats TBA"
+    },
+    "frozen-3-2027": {
+      "title": "Frozen III",
+      "dir": "Jennifer Lee / Trent Correy",
+      "dirLife": "1971– · United States / 1985– · Canada",
+      "writers": [
+        "Jennifer Lee"
+      ],
+      "cast": [
+        "Kristen Bell",
+        "Idina Menzel",
+        "Josh Gad",
+        "Jonathan Groff"
+      ],
+      "syn": "Following Anna and Kristoff's royal wedding in Arendelle, a chilling new adversary disrupts the celebration and draws Anna, Elsa, Olaf and Kristoff into a mysterious, wilder icy wonderland.\n\nSetting out to answer lingering mysteries from their magical past, the sisters embark on a sweeping musical adventure that launches a two-part new chapter for Arendelle.",
+      "bio": "Born in Rhode Island in 1971, Jennifer Lee co-wrote and co-directed Disney's Oscar-winning phenomenon Frozen (2013) and its sequel Frozen II (2019), before serving as Chief Creative Officer of Walt Disney Animation Studios from 2018 to 2024. She stepped down from the executive role to return full-time to writing and directing Frozen III.\n\nCanadian director and animator Trent Correy (born 1985) previously directed the Disney shorts Once Upon a Snowman (2020) and the acclaimed centennial tribute Once Upon a Studio (2023), and co-directs Frozen III alongside Lee.",
+      "st": "Produced by Walt Disney Animation Studios, Frozen III continues one of cinema's highest-grossing animated franchises. First unveiled with concept art at D23 in August 2024—where Jennifer Lee noted the story's ambition required both Frozen III and Frozen IV—the project saw Lee return to full-time filmmaking alongside co-director Trent Correy and producer Christina Chen.\n\nCore voice stars Kristen Bell (Anna), Idina Menzel (Elsa), Josh Gad (Olaf) and Jonathan Groff (Kristoff) all reprise their roles, with Oscar-winning songwriters Kristen Anderson-Lopez and Robert Lopez returning to compose new songs. First-look footage debuted at D23 in August 2026, teasing Anna and Kristoff's wedding and a formidable icy villain.\n\nWalt Disney Pictures releases Frozen III over the Thanksgiving corridor on 24 November 2027 in theaters and IMAX. Mainland China release details remain to be announced.",
+      "editorial": "Having Jennifer Lee step back from studio management to write and co-direct Frozen III—reunited with the entire principal voice cast and songwriters Kristen Anderson-Lopez and Robert Lopez—signals Disney is treating Arendelle's return as a true flagship musical event rather than a routine follow-up.\n\nOpening on Thanksgiving eve 2027 in IMAX, it is poised to deliver big-screen orchestral spectacle, new signature songs and the emotional sisterhood at the franchise's core.",
+      "highlights": [
+        "Original Frozen co-creator Jennifer Lee returns to write and co-direct alongside Once Upon a Studio's Trent Correy.",
+        "Kristen Bell, Idina Menzel, Josh Gad and Jonathan Groff reprise their iconic voice roles.",
+        "Songwriters Kristen Anderson-Lopez and Robert Lopez return with all-new musical numbers.",
+        "Launches a two-part story arc with Anna's royal wedding and a mysterious icy adversary; opens 24 November 2027 in IMAX."
+      ],
+      "warnings": [],
+      "contentNote": "Based on franchise history and D23 previews, the film features fantasy adventure, musical drama and mild animated peril. Official rating, runtime, flashing lights and volume details remain unverified.",
+      "release": "US release Nov 24, 2027 · China Mainland date TBA",
+      "medium": "IMAX · Other exhibition formats TBA"
+    },
+    "avengers-secret-wars-2027": {
+      "title": "Avengers: Secret Wars",
+      "dir": "Anthony Russo / Joe Russo",
+      "dirLife": "1970– / 1971– · United States",
+      "book": "Secret Wars by Marvel Comics",
+      "release": "North American theatrical release on 17 December 2027. Mainland China date to be announced.",
+      "medium": "IMAX · other formats to be announced",
+      "writers": [
+        "Stephen McFeely",
+        "Michael Waldron",
+        "Chris McKenna",
+        "Erik Sommers"
+      ],
+      "cast": [
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Pedro Pascal",
+        "Anthony Mackie",
+        "Florence Pugh",
+        "Vanessa Kirby",
+        "Ebon Moss-Bachrach",
+        "Simu Liu",
+        "Hayley Atwell",
+        "Joseph Quinn",
+        "Letitia Wright",
+        "Benedict Cumberbatch",
+        "Sadie Sink",
+        "Paul Bettany",
+        "Samuel L. Jackson",
+        "Tom Holland"
+      ],
+      "syn": "Picking up from the multiversal collapse of Avengers: Doomsday (2026), Victor von Doom—now reigning as God Emperor Doom (Robert Downey Jr.)—has forged the fragments of shattered realities into a single patchwork realm called Battleworld, ruling over heroes and survivors gathered from across the multiverse.\n\nWith memories altered and alliances reshaped, Steve Rogers (Chris Evans)—one of the few who still remembers his former life—stands alongside the Avengers, the Fantastic Four, Spider-Man, Doctor Strange and mutant allies in a final confrontation to overthrow Doom and determine the future of the Marvel Cinematic Universe.",
+      "bio": "American brothers Anthony Russo (born 1970) and Joe Russo (born 1971) rose from acclaimed television comedies (Arrested Development, Community) to define the MCU's Infinity Saga with Captain America: The Winter Soldier, Civil War, Avengers: Infinity War and Avengers: Endgame. Returning through their AGBO banner, they helm both Avengers: Doomsday (2026) and the Multiverse Saga finale Avengers: Secret Wars (2027).",
+      "st": "The 40th feature in the Marvel Cinematic Universe and the culmination of Phase Six and the Multiverse Saga, Avengers: Secret Wars draws from both Jim Shooter's 1984–85 and Jonathan Hickman's 2015–16 Marvel Comics crossovers. Directed by Anthony and Joe Russo from a screenplay by Stephen McFeely, Michael Waldron, Chris McKenna and Erik Sommers, the film is produced by Kevin Feige, Jonathan Schwartz and the Russos, with editors Jeffrey Ford and Matthew Schmidt and franchise composer Alan Silvestri returning.\n\nIts sprawling ensemble unites Robert Downey Jr. and Chris Evans with the Fantastic Four (Pedro Pascal, Vanessa Kirby, Ebon Moss-Bachrach, Joseph Quinn), Tom Holland, Benedict Cumberbatch, Anthony Mackie, Florence Pugh, Simu Liu, Letitia Wright, Hayley Atwell, Sadie Sink, Paul Bettany and Samuel L. Jackson.\n\nFollowing initial footage captured during Avengers: Doomsday, principal photography is slated to begin in January 2027 at Pinewood Studios in England and on location in Spain. Scheduled for North American theatrical and IMAX release on 17 December 2027; Mainland China dates remain to be announced.",
+      "editorial": "Serving as both the grand finale to the Multiverse Saga and a streamlined reset for Marvel's next decade, Secret Wars carries enormous narrative weight. Shifting the arena to Battleworld promises a starkly different visual world and tonal palette from Avengers: Doomsday.\n\nCatching up on Avengers: Doomsday, The Fantastic Four: First Steps and Spider-Man: Brand New Day beforehand will help track the fractured alliances; on release, IMAX remains the premier venue for Alan Silvestri's score and the Russo brothers' large-scale set pieces.",
+      "highlights": [
+        "40th MCU feature and grand finale of Phase Six and the Multiverse Saga, paving the way for a streamlined Marvel era.",
+        "Directed by Anthony and Joe Russo with Endgame co-writer Stephen McFeely and composer Alan Silvestri returning.",
+        "Massive crossover ensemble featuring Robert Downey Jr., Chris Evans, Tom Holland, Benedict Cumberbatch and the Fantastic Four.",
+        "Brings Marvel Comics' iconic Battleworld storyline to theaters and IMAX on 17 December 2027."
+      ],
+      "warnings": [],
+      "contentNote": "Based on franchise history and previous entries, the film is expected to feature intense superhero combat, multiversal peril and character jeopardy. Official rating, runtime, flashing lights and volume details remain unverified."
     }
   },
   "programmes": {
@@ -36749,7 +37216,7 @@
     "点击海报查看影片，向下浏览更多。": "Select a poster to open the film. Scroll down to explore more.",
     "我的海报墙": "My poster wall",
     "看过的影片 · 我的评分": "Watched films · My ratings",
-    "按最近观影排列": "Most recently watched first",
+    "按最近观影排列": "recent first",
     "每排海报": "Posters per row",
     "点击海报查看影片；横向滑动查看整排。": "Select a poster to open the film. Swipe horizontally to see the full row.",
     "海报墙还没有影片": "Your poster wall is empty",
@@ -38826,7 +39293,6 @@
     "个专题册": "albums",
     "全部专题册": "All albums",
     "我的散票集": "Loose tickets",
-    "按最近观影排列": "recent first",
     "跨全册匹配": "across all albums",
     "导出本册票根墙": "Export album wall",
     "票根册支持按专题成册": "Collector tickets grouped by programme",
@@ -38837,6 +39303,7 @@
     "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe.",
     "片单速览": "Line-up preview",
     "进入专题": "Explore programme",
-    "浏览片目": "Browse films"
+    "浏览片目": "Browse films",
+    "灾难": "Disaster"
   }
 }
