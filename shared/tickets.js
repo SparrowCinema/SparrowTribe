@@ -714,52 +714,67 @@ function attachAutographs(rows,cache) {
 // 收藏册缩略图缓存要跟着这些字段变（发号、封版、本场序号、现场认证、满贯、隐藏款、限定、签名）
 const collectSig=row=>[row.issue||0,row.edition,row.showNo||0,row.checkedIn?1:0,row.slam||"",row.hidden?1:0,row.limited?1:0,
   (row.autographs||[]).map(g=>g.name+":"+g.st.reduce((n,s)=>n+s.length,0)).join(",")].join("·");
-// 签名位置：经典版式在海报下半部偏左；全画幅改到上部中央放大（2026-12-27，下半部会压片名），带轻微倾斜
+// 签名位置：经典版式在海报下半部偏左；全画幅避开顶部片名/桂冠与底部片名区，3 位呈倒品字居中，带轻微倾斜
 function autographBoxes(n,x,y,w,h,poster) {
   if (!n) return [];
   if (poster) {
-    if (n===1) return [{x:40,y:118,w:340,h:170,r:-3}];
-    if (n===2) return [{x:26,y:92,w:272,h:136,r:-4},{x:122,y:208,w:272,h:136,r:-2}];
-    return [0,1,2,3].slice(0,n).map(i=>({x:18+(i%2)*188,y:102+Math.floor(i/2)*112,w:196,h:98,r:[-3,-1,-2,-4][i]}));
+    if (n===1) return [{x:68,y:152,w:284,h:142,r:-2.5}];
+    if (n===2) return [{x:34,y:126,w:236,h:118,r:-3.5},{x:150,y:234,w:236,h:118,r:-1.5}];
+    if (n===3) return [{x:24,y:132,w:180,h:90,r:-2.5},{x:216,y:136,w:180,h:90,r:-1},{x:116,y:242,w:188,h:94,r:-2}];
+    return [
+      {x:24,y:132,w:180,h:90,r:-2.5},{x:216,y:136,w:180,h:90,r:-1},
+      {x:24,y:244,w:180,h:90,r:-1.5},{x:216,y:248,w:180,h:90,r:-3}
+    ].slice(0,n);
   }
   if (n===1) return [{x:x+w*.05,y:y+h*.58,w:w*.62,h:w*.31}];
   if (n===2) return [{x:x+w*.03,y:y+h*.64,w:w*.44,h:w*.22},{x:x+w*.38,y:y+h*.74,w:w*.44,h:w*.22}];
   const bw=w*.4,bh=bw/2;
   return [0,1,2,3].slice(0,n).map(i=>({x:x+w*.04+(i%2)*w*.36,y:y+h*.5+Math.floor(i/2)*bh*1.05+(i%2)*bh*.25,w:bw,h:bh}));
 }
-// 描签名：中点二次曲线平滑，笔速慢处粗、快处细；暗影 → 暖金 → 烫印高光三层
+// 描签名：按真实笔画包围盒等比居中归一化（限制最大放大倍率），中点二次曲线平滑，暗影 → 暖金 → 烫印高光三层
 function drawAutographs(surface,record,x,y,w,h,poster) {
   const list=record.autographs||[];if (!list.length) return;
   const boxes=autographBoxes(list.length,x,y,w,h,poster);
   surface.save();surface.lineCap="round";surface.lineJoin="round";
   list.forEach((g,gi)=>{
-    const b=boxes[gi],sx=b.w/1000,sy=b.h/500,lw=Math.max(1.4,b.w/78);
-    surface.save();
-    if (b.r) {surface.translate(b.x+b.w/2,b.y+b.h/2);surface.rotate(b.r*Math.PI/180);surface.translate(-(b.x+b.w/2),-(b.y+b.h/2));}
-    // 全画幅签名背后的暗晕（工艺遮罩里不画）
-    if (poster && surface.__foilMask!==true) {
-      const cx=b.x+b.w/2,cy=b.y+b.h/2,glow=surface.createRadialGradient(cx,cy,4,cx,cy,b.w*.58);
-      glow.addColorStop(0,"rgba(5,8,14,.42)");glow.addColorStop(1,"rgba(5,8,14,0)");
-      surface.save();surface.translate(cx,cy);surface.scale(1,b.h/b.w);surface.translate(-cx,-cy);
-      surface.fillStyle=glow;surface.beginPath();surface.arc(cx,cy,b.w*.58,0,Math.PI*2);surface.fill();surface.restore();
+    const b=boxes[gi];if (!b) return;
+    const lw=Math.min(3.2,Math.max(1.4,b.w/86));
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    for (const st of g.st||[]) for (let i=0;i+1<st.length;i+=2) {
+      if (st[i]<minX) minX=st[i]; if (st[i]>maxX) maxX=st[i];
+      if (st[i+1]<minY) minY=st[i+1]; if (st[i+1]>maxY) maxY=st[i+1];
     }
-    const P=(st,i)=>[b.x+st[i]*sx,b.y+st[i+1]*sy];
+    if (!isFinite(minX)) return;
+    const baseScale=Math.min(b.w/1000,b.h/500);
+    const gw=Math.max(maxX-minX,1),gh=Math.max(maxY-minY,1);
+    const scale=Math.min((b.w*.92)/gw,(b.h*.92)/gh,baseScale*1.55);
+    const gcx=(minX+maxX)/2,gcy=(minY+maxY)/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2;
+    surface.save();
+    if (b.r) {surface.translate(bcx,bcy);surface.rotate(b.r*Math.PI/180);surface.translate(-bcx,-bcy);}
+    const P=(st,i)=>[bcx+(st[i]-gcx)*scale,bcy+(st[i+1]-gcy)*scale];
     // 每一笔拆成若干段：段的起止是相邻两点的中点，控制点是原始点；线宽按这一段的长度（笔速）变化
     const segs=[];
     for (const st of g.st) {
+      if (st.length<2) continue;
       if (st.length<4) {const [px,py]=P(st,0);segs.push({a:[px,py],c:[px,py],e:[px+.1,py],k:1.2});continue;}
       let prev=P(st,0);
       for (let i=2;i<st.length;i+=2) {
         const cur=P(st,i),last=i>=st.length-2,end=last ? cur : [(cur[0]+P(st,i+2)[0])/2,(cur[1]+P(st,i+2)[1])/2];
-        const len=Math.hypot(end[0]-prev[0],end[1]-prev[1])/sx;
+        const len=Math.hypot(end[0]-prev[0],end[1]-prev[1])/scale;
         segs.push({a:prev,c:cur,e:end,k:Math.max(.55,Math.min(1.3,1.35-len/70))});
         prev=end;
       }
     }
     const pass=(style,mul,dx,dy)=>{surface.strokeStyle=style;for (const sg of segs) {surface.lineWidth=lw*sg.k*mul;surface.beginPath();surface.moveTo(sg.a[0]+dx,sg.a[1]+dy);surface.quadraticCurveTo(sg.c[0]+dx,sg.c[1]+dy,sg.e[0]+dx,sg.e[1]+dy);surface.stroke();}};
-    pass("rgba(20,14,8,.45)",1.35,.8,1);
-    pass("#c9a04e",1,0,0);
-    pass(foilGradient(surface,b.x,b.y,b.x+b.w,b.y+b.h,"gold"),.62,-.25,-.3);
+    // 紧贴笔画的柔和暗影（替代大团黑雾，亮/红底不发脏；工艺遮罩里跳过）
+    if (surface.__foilMask!==true) {
+      surface.save();
+      if (poster) {surface.shadowColor="rgba(12,8,4,.52)";surface.shadowBlur=lw*2.1;surface.shadowOffsetY=.6;}
+      pass("rgba(22,15,8,.46)",1.24,.45,.65);
+      surface.restore();
+    }
+    pass("#cfa756",1,0,0);
+    pass(foilGradient(surface,b.x,b.y,b.x+b.w,b.y+b.h,"gold"),.64,-.18,-.22);
     surface.restore();
   });
   surface.restore();

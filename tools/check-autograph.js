@@ -37,18 +37,31 @@ assert(calls.filter(c=>c[0]==='quadraticCurveTo').length>=2,'signature strokes d
 calls.length=0;T.draw(fake(420,864).getContext(),rec,'back',null,{x:0,y:0,w:420,h:864},fake);
 assert(calls.some(c=>c[0]==='fillText'&&/映后签名 · 导演 毕赣、演员 汤唯/.test(c[1][0])),'guest names on back');
 assert(T.badgesOf(rec).some(b=>b.startsWith('嘉宾签名')),'badge');
-// 全画幅版式：签名在海报上部中央放大，避开片名区（y≥430）；经典版式位置不变
+// 全画幅版式：避开顶部片名/桂冠（y≥120）与底部片名区（y+h≤360），3 位倒品字居中；经典版式位置不变
 for (const n of [1,2,3,4]) for (const b of T.autographBoxes(n,0,0,T.W,524,true)) {
+  assert(b.y>=120,'poster autograph clears top title/laurels');
   assert(b.y+b.h<=360,'poster autograph stays above title zone');
-  assert(b.x>=0&&b.x+b.w<=T.W,'poster autograph within ticket width');
+  assert(b.x>=20&&b.x+b.w<=T.W-20,'poster autograph keeps side margins');
 }
-assert(T.autographBoxes(1,0,0,T.W,524,true)[0].w>=320,'single poster autograph enlarged');
+{ const b1=T.autographBoxes(1,0,0,T.W,524,true)[0];
+  assert(b1.w>=260&&b1.w<=300,'single poster autograph balanced width');
+  assert.equal(b1.x+b1.w/2,T.W/2,'single poster autograph centered'); }
+{ const b3=T.autographBoxes(3,0,0,T.W,524,true);
+  assert(b3[0].x+b3[0].w<b3[1].x,'top two autographs do not collide');
+  assert.equal(b3[2].x+b3[2].w/2,T.W/2,'3rd autograph centered in inverted pyramid'); }
 assert.equal(T.autographBoxes(1,24,94,372,330)[0].y,94+330*.58,'classic autograph position unchanged');
-// 全画幅正面绘制带倾斜与暗晕，且不报错
+// 全画幅正面绘制：带倾斜、笔画按包围盒居中归一化（偏角落签名也居中）且不画大团圆形暗晕
 calls.length=0;
 T.draw(fake(420,864).getContext(),{...rec,layout:'poster',autographs:[sig]},'front',null,{x:0,y:0,w:420,h:864},fake);
 assert(calls.some(c=>c[0]==='rotate'),'poster autograph tilted');
 assert(calls.filter(c=>c[0]==='quadraticCurveTo').length>=2,'poster signature strokes drawn');
+{ const cornerSig={name:'偏角签',role:'导演',st:[[20,20,220,120]]};
+  calls.length=0;
+  T.drawAutographs(fake(420,864).getContext(),{autographs:[cornerSig]},0,0,T.W,524,true);
+  const moves=calls.filter(c=>c[0]==='moveTo').map(c=>c[1]);
+  assert(moves.length>0,'corner signature drawn');
+  assert(moves[0][0]>140&&moves[0][0]<280,'off-center signature normalized toward box center');
+  assert(!calls.some(c=>c[0]==='arc'),'no muddy radial blob circle drawn behind autograph'); }
 // 签到 24 小时内（映后当晚）：空结果 5 分钟后再查，不锁 6 小时
 const tonight=[{key:'f4|2026-11-27',filmId:'f4',showId:'s2fkzmu1o',serial:n1,checkedIn:now-2*3600e3}];
 const emptyTonight=T.applyAutograph({},tonight,[n1],[{s:n1,g:[]}],now);
