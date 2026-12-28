@@ -268,7 +268,7 @@
 }
 
 /* ===== 3. 「我的」页：护照下方个人参与入口（显示制作进度） ===== */
-.at-my-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:14px 16px;border:1px solid rgba(142,42,34,.36);border-left:4px solid var(--accent);border-radius:var(--r-m);background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface));color:var(--fg);text-align:left;cursor:pointer;transition:border-color .18s}
+.at-my-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;margin:14px 0;padding:14px 16px;border:1px solid rgba(142,42,34,.36);border-left:4px solid var(--accent);border-radius:var(--r-m);background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface));color:var(--fg);text-align:left;cursor:pointer;transition:border-color .18s}
 .at-my-card:hover{border-color:var(--accent)}
 .at-my-body{min-width:0;flex:1;display:grid;gap:4px}
 .at-my-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}

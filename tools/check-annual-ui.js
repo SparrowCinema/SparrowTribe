@@ -28,6 +28,10 @@ function exercise() {
   atPaintCanvas = atSaveDraft = () => {};
   atDraft = atDefaultDraft();
   atReceipt = false;
+  main.innerHTML = '<section class="my-dashboard"><div class="my-menu my-pass">护照</div>' +
+    annualMyEntryHTML() + '</section>';
+  const gap = get('.at-my-card').getBoundingClientRect().top - get('.my-pass').getBoundingClientRect().bottom;
+  check(gap === 14, 'passport to annual card gap: ' + gap);
   atRender();
   const bonus = get('#at-bonus'), custom = get('#at-custom');
   bonus.open = custom.open = true;
