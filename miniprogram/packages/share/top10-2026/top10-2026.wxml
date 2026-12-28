@@ -259,7 +259,7 @@
 
       <view class="at-btn-row">
         <view class="at-sec-btn {{!picksView.length || exportBusy ? 'dis' : ''}}" hover-class="hv" bindtap="exportPoster">
-          {{exportBusy ? L.t(i,'生成海报中…') : L.t(i,'生成并保存 4:5 高清海报')}}
+          {{exportBusy ? L.t(i,'生成海报中…') : L.t(i,'生成并保存 3:4 高清海报')}}
         </view>
         <view class="at-sec-btn {{!picksView.length ? 'dis' : ''}}" hover-class="hv" bindtap="copyText">
           {{L.t(i,'复制纯文本片单')}}
@@ -275,7 +275,7 @@
     </view>
   </block>
 
-  <!-- Hidden 2D Canvas for crisp 1200x1500 poster export -->
+  <!-- Hidden 2D Canvas for crisp 1200x1600 poster export -->
   <canvas type="2d" id="at-cv" class="at-off-cv" />
 
   <!-- Swap Modal (when picking 11th film at 10/10) -->

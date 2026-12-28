@@ -2,7 +2,7 @@
  * 网站（shared/annual-poster.js，window.SparrowAnnualPoster）与小程序分包
  * （miniprogram/packages/share/utils/annual-poster.js，由 tools/build-fallback.js 复制）共用同一套排版与配色。
  *
- * 画布比例 4:5（1200 × 1500），支持 3 种版式（tiers / grid / editorial）与 4 套主题（paper / bordeaux / noir / archive）。
+ * 画布比例 3:4（1200 × 1600），支持 3 种版式（tiers / grid / editorial）与 4 套主题（paper / bordeaux / noir / archive）。
  *
  * draw(ctx, opts) 的 opts：
  *   layout: 'tiers' | 'grid' | 'editorial'
@@ -20,7 +20,7 @@
   'use strict';
 
   const W = 1200;
-  const H = 1500;
+  const H = 1600;
   const SERIF = '"Noto Serif SC","Songti SC","STSong",Georgia,serif';
   const SANS = '"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif';
   const MONO = '"IBM Plex Mono","SF Mono",Menlo,monospace';
@@ -277,10 +277,10 @@
     c.lineWidth = 1.5;
     c.stroke();
 
-    const padX = 22, padY = 24;
+    const padX = 22, padY = 26;
     const count = items.length;
-    const rowH = Math.min(44, Math.floor((h - padY * 2) / Math.max(count, 1)));
-    const fs = rowH >= 38 ? 22 : rowH >= 32 ? 20 : 18;
+    const rowH = Math.min(48, Math.floor((h - padY * 2) / Math.max(count, 1)));
+    const fs = rowH >= 40 ? 22 : rowH >= 32 ? 20 : 18;
 
     items.forEach((it, idx) => {
       const ry = y + padY + idx * rowH + fs;
@@ -309,20 +309,20 @@
     // Adaptive top row for 1..10 items
     const topCount = Math.min(3, n);
     const gap1 = 18;
-    const w1 = topCount === 1 ? 340 : topCount === 2 ? 360 : Math.floor((innerW - gap1 * 2) / 3);
-    const h1 = Math.min(495, Math.round(w1 * 1.46));
+    const w1 = topCount === 1 ? 350 : topCount === 2 ? 360 : Math.floor((innerW - gap1 * 2) / 3);
+    const h1 = Math.min(516, Math.round(w1 * 1.48));
     const x1Start = topCount < 3 ? Math.round((W - (w1 * topCount + gap1 * (topCount - 1))) / 2) : pad;
 
     for (let i = 0; i < topCount; i++) {
       drawPosterCard(c, x1Start + i * (w1 + gap1), startY, w1, h1, 12, items[i], i + 1, th, { showRank, bigNum: true });
     }
 
-    const restY = startY + h1 + 20;
-    const availH = Math.max(220, endY - restY);
+    const restY = startY + h1 + 22;
+    const availH = Math.max(240, endY - restY);
 
     if (n <= 3) {
       // Show a handsome quote + list card underneath for 1..3 picks
-      drawIndexBlock(c, pad, restY, innerW, Math.min(availH, 240), items, th, o);
+      drawIndexBlock(c, pad, restY, innerW, Math.min(availH, 260), items, th, o);
       return;
     }
 
@@ -344,15 +344,15 @@
     } else {
       const g2 = 14;
       const w2 = Math.floor((leftW - g2 * 2) / 3);
-      const h2 = Math.min(Math.floor((availH - 16) * 0.56), Math.round(w2 * 1.45));
+      const h2 = Math.min(Math.floor((availH - 18) * 0.56), Math.round(w2 * 1.48));
       midItems.forEach((it, i) => {
         drawPosterCard(c, pad + i * (w2 + g2), restY, w2, h2, 10, it, i + 4, th, { showRank, bigNum: false });
       });
 
       const g3 = 12;
-      const row3Y = restY + h2 + 16;
+      const row3Y = restY + h2 + 18;
       const w3 = Math.floor((leftW - g3 * 3) / 4);
-      const h3 = Math.min(availH - h2 - 16, Math.round(w3 * 1.45));
+      const h3 = Math.min(availH - h2 - 18, Math.round(w3 * 1.48));
       botItems.forEach((it, i) => {
         drawPosterCard(c, pad + i * (w3 + g3), row3Y, w3, h3, 8, it, i + 7, th, { showRank, bigNum: false });
       });
@@ -364,9 +364,9 @@
   function drawGrid(c, startY, endY, items, th, o) {
     const pad = 60, innerW = W - pad * 2, availH = endY - startY;
     const showRank = o.showRank !== false && !o.unordered;
-    const cols = 4, gapX = 18, gapY = 18;
+    const cols = 4, gapX = 18, gapY = 20;
     const cw = Math.floor((innerW - gapX * (cols - 1)) / cols);
-    const ch = Math.min(Math.floor((availH - gapY * 2) / 3), Math.round(cw * 1.46));
+    const ch = Math.min(Math.floor((availH - gapY * 2) / 3), Math.round(cw * 1.48));
 
     items.forEach((it, idx) => {
       const col = idx % cols;
@@ -392,7 +392,7 @@
 
     // #1 Hero Card
     const hero = items[0];
-    const heroH = 310;
+    const heroH = 336;
     c.save();
     rr(c, pad, startY, innerW, heroH, 16);
     c.fillStyle = th.card;
@@ -403,7 +403,7 @@
     c.restore();
 
     if (hero) {
-      const pw = 186, ph = 270;
+      const pw = 200, ph = 296;
       drawPosterCard(c, pad + 20, startY + 20, pw, ph, 10, hero, 1, th, { showRank, bigNum: false });
       const tx = pad + 20 + pw + 32;
       const tw = pad + innerW - tx - 26;
@@ -411,40 +411,40 @@
       c.textBaseline = 'alphabetic';
       c.fillStyle = th.accent;
       c.font = '700 18px ' + MONO;
-      c.fillText(o.unordered ? (en ? 'FEATURED PICK' : '年度私心推荐') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度最佳'), tx, startY + 56);
+      c.fillText(o.unordered ? (en ? 'FEATURED PICK' : '年度私心推荐') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度最佳'), tx, startY + 58);
 
       c.fillStyle = th.ink;
       c.font = '900 42px ' + SERIF;
       const tLines = clamp(c, hero.title || '', tw, 2);
-      tLines.forEach((l, i) => c.fillText(l, tx, startY + 108 + i * 52));
+      tLines.forEach((l, i) => c.fillText(l, tx, startY + 112 + i * 52));
 
-      let metaY = startY + 108 + tLines.length * 52 + 2;
+      let metaY = startY + 112 + tLines.length * 52 + 4;
       const meta = [hero.y, hero.dir].filter(Boolean).join(' · ');
       if (meta) {
         c.fillStyle = th.muted;
         c.font = '500 22px ' + SANS;
         c.fillText(clamp(c, meta, tw, 1)[0] || '', tx, metaY);
-        metaY += 36;
+        metaY += 38;
       }
 
       if (hero.blurb) {
         c.fillStyle = th.ink;
         c.font = 'italic 500 24px ' + SERIF;
         const bLines = clamp(c, '“' + hero.blurb + '”', tw, 2);
-        bLines.forEach((l, i) => c.fillText(l, tx, Math.min(startY + heroH - 22, metaY + 12 + i * 34)));
+        bLines.forEach((l, i) => c.fillText(l, tx, Math.min(startY + heroH - 22, metaY + 14 + i * 34)));
       }
     }
 
     // Remaining #2..#10 in 2 crisp columns
     const rest = items.slice(1);
     if (!rest.length) return;
-    const listY = startY + heroH + 22;
-    const availH = Math.max(200, endY - listY);
+    const listY = startY + heroH + 24;
+    const availH = Math.max(220, endY - listY);
     const cols = rest.length <= 4 ? 1 : 2;
-    const gapX = 20, gapY = 12;
+    const gapX = 20, gapY = 14;
     const colW = cols === 1 ? innerW : Math.floor((innerW - gapX) / 2);
     const rowsPerCol = Math.ceil(rest.length / cols);
-    const rowH = Math.min(132, Math.floor((availH - gapY * (rowsPerCol - 1)) / rowsPerCol));
+    const rowH = Math.min(148, Math.floor((availH - gapY * (rowsPerCol - 1)) / rowsPerCol));
 
     rest.forEach((it, idx) => {
       const col = cols === 1 ? 0 : (idx < rowsPerCol ? 0 : 1);

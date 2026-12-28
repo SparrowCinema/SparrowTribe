@@ -811,7 +811,7 @@ Page({
             this.setData({ exportBusy: false });
             wx.saveImageToPhotosAlbum({
               filePath: out.tempFilePath,
-              success: () => wx.showToast({ title: t('已保存 4:5 高清海报到相册'), icon: 'success' }),
+              success: () => wx.showToast({ title: t('已保存 3:4 高清海报到相册'), icon: 'success' }),
               fail: () => wx.previewImage({ urls: [out.tempFilePath] })
             });
           },

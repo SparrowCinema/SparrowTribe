@@ -81,7 +81,7 @@ function meta(en, nowMs) {
   } else if (picksN > 0) {
     progLine = en ? ('In progress: ' + picksN + '/10 picked · Continue') : ('制作进度 ' + picksN + '/10 部 · 继续挑选与排位');
   } else {
-    progLine = en ? 'Not started · Pick films & export your 4:5 Best 10 poster' : '尚未开始 · 挑选你的 2026 年度十佳，生成 4:5 杂志海报';
+    progLine = en ? 'Not started · Pick films & export your 3:4 Best 10 poster' : '尚未开始 · 挑选你的 2026 年度十佳，生成 3:4 杂志海报';
   }
 
   return {

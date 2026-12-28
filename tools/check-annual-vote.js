@@ -133,7 +133,9 @@ while (pair) {
 }
 assert.deepStrictEqual(sorter.state.result, targetOrder);
 
-// 7. Canvas renderer smoke test across all layouts and themes
+// 7. Canvas renderer smoke test across all layouts and themes (3:4 = 1200x1600)
+assert.equal(AP.W, 1200);
+assert.equal(AP.H, 1600);
 const mockCtx = {
   save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, arc() {}, arcTo() {},
   closePath() {}, fill() {}, stroke() {}, clip() {}, fillRect() {}, drawImage() {},
