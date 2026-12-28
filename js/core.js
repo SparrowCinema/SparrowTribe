@@ -101,12 +101,59 @@ function progSpineHTML(p,opts={}){
   const sub=opts.sub||(opts.count!=null?tr(opts.count+" 部"):"");
   const art=p.cardCover||p.cover||opts.art||"";
   const attr=opts.attr||`data-prog="${esc(p.id)}"`;
-  return `<button type="button" class="pspine${opts.active?" on":""}${opts.cls?" "+opts.cls:""}" ${attr} style="--sp-bg:${st.bg};--sp-ink:${st.ink}" aria-label="${esc(p.name+(sub?" · "+sub:""))}"><span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">(${esc(sub)})</span>`:""}</span><span class="ps-mid"><b class="ps-title">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
+  return `<button type="button" class="pspine ps-crystal${opts.active?" on":""}${opts.cls?" "+opts.cls:""}" ${attr} style="--sp-bg:${st.bg};--sp-ink:${st.ink}" aria-label="${esc(p.name+(sub?" · "+sub:""))}">${art?`<img class="ps-tint" src="${esc(art)}" alt="" loading="lazy" aria-hidden="true">`:""}<span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">(${esc(sub)})</span>`:""}</span><span class="ps-mid"><b class="ps-title${title.length>=7?" ps-long":""}">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
 }
 function progMiniSpinesHTML(list){
   const L=window.SparrowLibrary;
   return '<span class="fp-minis" aria-hidden="true">'+list.slice(0,5).map(p=>{const st=L?.spineStyle?L.spineStyle(p.id):{bg:"#663c58"};return `<i style="background:${st.bg}"></i>`;}).join("")+'</span>';
 }
+// Keep the moving highlight local to the hovered magnet. Native horizontal
+// scrolling and keyboard activation still belong to the shelf and buttons.
+document.addEventListener("pointerover",e=>{
+  if(e.pointerType!=="mouse")return;
+  const spine=e.target.closest?.(".ps-crystal");
+  if(!spine||(e.relatedTarget instanceof Node&&spine.contains(e.relatedTarget))||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let frame=0,x,y;
+  function light(ev){
+    x=ev.clientX;y=ev.clientY;
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      const r=spine.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      spine.style.setProperty("--glint-x",((x-r.left)/r.width*100).toFixed(1)+"%");
+      spine.style.setProperty("--glint-y",((y-r.top)/r.height*100).toFixed(1)+"%");
+    });
+  }
+  light(e);
+  spine.addEventListener("pointermove",light,{passive:true});
+  spine.addEventListener("pointerleave",()=>{
+    cancelAnimationFrame(frame);
+    spine.removeEventListener("pointermove",light);
+    spine.style.removeProperty("--glint-x");
+    spine.style.removeProperty("--glint-y");
+  },{once:true});
+});
+
+// A short, non-interactive copy bridges the hash change without delaying it.
+function liftProgrammeMagnet(spine){
+  if(typeof spine.animate!=="function"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=spine.getBoundingClientRect(),copy=spine.cloneNode(true);
+  copy.inert=true;
+  copy.tabIndex=-1;
+  copy.setAttribute("aria-hidden","true");
+  copy.removeAttribute("data-prog");
+  Object.assign(copy.style,{position:"fixed",pointerEvents:"none",zIndex:100,
+    left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",margin:0});
+  document.body.appendChild(copy);
+  const anim=copy.animate([
+    {transform:"scale(.98)",opacity:1},
+    {transform:"translateY(-6px) scale(1.12)",opacity:1,offset:.42},
+    {transform:"translateY(-14px) scale(1.32)",opacity:0}
+  ],{duration:260,easing:"ease-out"});
+  anim.onfinish=anim.oncancel=()=>copy.remove();
+}
+
 let pgPastOpen=false, pgPastYearFold={}, pgPastYearLimit={}, pgPastYearFilt="";
 function pastProgsArchiveHTML(past){
   if(!past.length)return "";

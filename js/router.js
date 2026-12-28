@@ -139,7 +139,10 @@ document.addEventListener("click",e=>{
   }
   else if(t.dataset.vf){ vfilt=t.dataset.vf; const y=window.scrollY; schedule(); window.scrollTo(0,y); }
   else if(t.dataset.pf){ if(location.hash==="#films"){ ffilt=t.dataset.pf; films(); } else { pfilt=t.dataset.pf; vfilt="all"; cityFilt="all"; cityManual(); venueQuery=""; sday=null; schedule(); } }
-  else if(t.dataset.prog) go("prog-"+t.dataset.prog);
+  else if(t.dataset.prog){
+    if(t.classList.contains("ps-crystal"))liftProgrammeMagnet(t);
+    go("prog-"+t.dataset.prog);
+  }
   else if(t.dataset.progSched){ pfilt=t.dataset.progSched; vfilt="all"; cityFilt="all"; cityManual(); venueQuery=""; sday=null; go("schedule"); }
   else if(t.dataset.progJump){ const el=document.getElementById(t.dataset.progJump==="gone"?"pg-gone":"pg-up"); if(el){ if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView({behavior:"smooth",block:"start"}); } else toast("暂无已结束的影片"); }
   else if(t.dataset.progFilms){ ffilt=t.dataset.progFilms; fcity="all"; fyear="all"; freg="all"; flen="all"; fmine="all"; ftrait="all"; fq=""; go("films"); }

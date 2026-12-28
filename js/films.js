@@ -179,7 +179,19 @@ document.addEventListener("click",e=>{
   const pt=e.target.closest("[data-fl-past-toggle]");
   if(pt){flPastOpen=pt.getAttribute("aria-expanded")!=="true";rerenderFilmsList();return;}
   const pk=e.target.closest("[data-fl-past-pick]");
-  if(pk){const id=pk.dataset.flPastPick;if(flPastPick===id){flPastPick="";flPastPickNone=true;}else{flPastPick=id;flPastPickNone=false;}rerenderFilmsList(!!flPastPick);return;}
+  if(pk){
+    const id=pk.dataset.flPastPick;
+    if(flPastPick===id){flPastPick="";flPastPickNone=true;}
+    else{flPastPick=id;flPastPickNone=false;}
+    rerenderFilmsList(!!flPastPick);
+    const picked=document.querySelector("#fl-past-drawer .ps-crystal.on");
+    if(picked)picked.classList.add("picked");
+    if(e.detail===0){
+      const same=[...document.querySelectorAll("#fl-past-drawer [data-fl-past-pick]")].find(el=>el.dataset.flPastPick===id);
+      same?.focus({preventScroll:true});
+    }
+    return;
+  }
   const pc=e.target.closest("[data-fl-past-close]");
   if(pc){flPastPick="";flPastPickNone=true;rerenderFilmsList();return;}
   const yf=e.target.closest("[data-fl-past-yfold]");
