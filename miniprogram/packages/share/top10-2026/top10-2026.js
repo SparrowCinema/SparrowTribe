@@ -12,6 +12,11 @@ const app = getApp();
 const DRAFT_KEY = 'sk-annual-top10-2026-v1';
 const RECEIPT_KEY = 'sk-annual-receipt-2026-v1';
 
+const REV_CACHE_KEY = 'sparrow-annual-review-2026-v1';
+const REV_QUOTA_KEY = 'sparrow-annual-review-rl-v1';
+function revGet(key) { return wx.getStorageSync(key); }
+function revSet(key, value) { wx.setStorageSync(key, value); }
+
 function defaultDraft() {
   return {
     picks: [],
