@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-28",
+  "purpose": "Verified world premiere and post-release metadata evidence for Dune: Part Three (2026).",
+  "verifiedRecords": {
+    "dune-part-three": {
+      "cn": "沙丘3",
+      "status": "verified",
+      "date": "2026-12-02",
+      "festival": null,
+      "festivalEn": null,
+      "kind": "theatrical",
+      "checked": "2026-12-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dune:_Part_Three",
+        "https://www.rottentomatoes.com/m/dune_part_three",
+        "https://www.metacritic.com/movie/dune-part-three/"
+      ],
+      "note": "World premiere held December 2, 2026 at the TCL Chinese Theatre in Los Angeles (postponed by one day due to severe weather), ahead of international openings beginning December 15-16, North American release on December 18, and mainland China release on December 31, 2026."
+    }
+  },
+  "otherChecks": [
+    {
+      "field": "ratings and reception",
+      "notes": "Verified on 2026-12-28: Rotten Tomatoes 77% Tomatometer (360 reviews, Certified Fresh) and 87% Popcornmeter; Metacritic 67 Metascore (61 reviews, Generally Favorable); Douban subject 36787273 has no published rating yet ahead of the Dec 31 mainland China release.",
+      "sources": [
+        "https://www.rottentomatoes.com/m/dune_part_three",
+        "https://www.metacritic.com/movie/dune-part-three/",
+        "https://m.douban.com/movie/subject/36787273/"
+      ]
+    },
+    {
+      "field": "awards and nominations",
+      "notes": "Selected for AFI Top 10 Films of 2026; nominated for 1 Golden Globe (Best Original Score, Hans Zimmer) and 11 Critics Choice Awards (32nd CCA); shortlisted in 5 categories at the 99th Academy Awards (Cinematography, Makeup and Hairstyling, Original Score, Sound, Visual Effects).",
+      "sources": [
+        "https://editorial.rottentomatoes.com/article/2026-afi-winners/",
+        "https://goldenglobes.com/film/dune-part-three/",
+        "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+        "https://press.oscars.org/news/99th-oscarsr-shortlists-12-award-categories-announced"
+      ]
+    },
+    {
+      "field": "MPA and BBFC advisory",
+      "notes": "MPA rated PG-13 for strong violence and bloody images, some strong language and suggestive material; UK BBFC classified 12A.",
+      "sources": [
+        "https://www.metacritic.com/movie/dune-part-three/details/",
+        "https://tvintelligentsia.com/kids/is/dune-part-three-parents-guide/"
+      ]
+    }
+  ]
+}
