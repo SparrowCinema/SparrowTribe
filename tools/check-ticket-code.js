@@ -40,10 +40,12 @@ const readMp=p=>fs.readFileSync(path.join(root,'miniprogram',p),'utf8');
   const page=Object.assign({},def,{data:JSON.parse(JSON.stringify(def.data)),setData(o){for(const k in o){const m=k.match(/^tickets\[(\d+)\]\.(\w+)$/);if(m)this.data.tickets[+m[1]][m[2]]=o[k];else this.data[k]=o[k];}}});
   page.buildMine=()=>{};page.fitHero=()=>{};
   const f=data.films.find(x=>x.id==='avengers-doomsday');assert(f&&f.ticketUrl,'复仇者联盟5 有购票码');
+  const home=data.programmes.find(p=>p.id===f.prog);assert.equal(home.filmTicketShortLink,'#小程序://麻雀映画/WUHek33elQaW6FE','院线新片默认跳转到麻雀映画首页');
+  // 内存副本补一场未来场次，避免原片排期散场后导致测试随日期失效
+  const nextY=new Date().getFullYear()+1;home.end=nextY+'-12-31';const s0=data.shows.find(s=>s.id===f.id);if(s0)data.shows.push(Object.assign({},s0,{year:nextY,d:'12/31',t:'20:00'}));
   const tk=()=>{page.id=f.id;page.build();return page.data.tickets[0];};
   let x=tk();
   const realLink=f.ticketShortLink;assert.equal(realLink,'#小程序://麻雀映画/HCUYTI5VUb7iTOz','复仇者联盟5 已配置跳转链接');
-  const home=data.programmes.find(p=>p.id===f.prog);assert.equal(home.filmTicketShortLink,'#小程序://麻雀映画/WUHek33elQaW6FE','院线新片默认跳转到麻雀映画首页');
   {const k=f.ticketShortLink,hd=home.filmTicketShortLink;delete f.ticketShortLink;delete home.filmTicketShortLink;x=tk();home.filmTicketShortLink=hd;
   if(!f.ticketShortLink){
     assert.equal(x.jump,false);assert.match(x.hint,/^长按识别小程序码购票 · 点击放大/);

@@ -6,7 +6,7 @@ const md=d=>{const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(d||'');return m?(+m[1])+'.'+
 Page({
  data:{i:{},chapters:[],news:[],to:''},
  onLoad(){this.render();},
- render(){const tr=I.tr,data=app.globalData.guide||null;let n=0;
+ render(){const tr=s=>{const r=I.tr(s);return r===s&&I.isEn&&I.isEn()&&G.EN&&G.EN[s]?G.EN[s]:r;},data=app.globalData.guide||null;let n=0;
   this.setData({i:I.dict(),
    news:G.newsFor(data,'mp').map((x,k)=>({k,d:md(x.d),t:tr(x.t),s:tr(x.s)})),
    chapters:G.chaptersFor(data,'mp').map(c=>({id:c.id,t:tr(c.t),items:c.items.map(x=>({n:++n,k:tr(x.k),s:tr(x.s)}))}))});

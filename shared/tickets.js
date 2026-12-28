@@ -2846,7 +2846,7 @@ function drawWall(surface,records,side,images,caption,createCanvas,title,maxWidt
   return layout;
 }
 
-// 座位快捷输入解析与合成（2026-11-28）：数字排、字母排、国际排座文案与
+// 座位快捷输入解析与合成（2026-11-28）：数字排、字母排、国际排座文案与自定义预设
 const SEAT_LETTERS=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ","AA","BB","CC","DD","EE","FF","GG","HH","JJ","KK","LL"];
 const SEAT_PRESETS=[
   {t:"一楼",k:"pre",g:"floor"},

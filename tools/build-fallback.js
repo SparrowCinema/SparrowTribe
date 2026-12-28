@@ -57,9 +57,12 @@ console.log('taste-portrait.js copied');
 // 影展日历的重要日期：data/festival-dates.json 复制给小程序 packages/festival 作兜底（联网后用 getData v3 带回的那份，改日期不用重新上传小程序）
 { const fd = JSON.parse(fs.readFileSync(path.join(root, 'data/festival-dates.json'), 'utf8')); delete fd.note;
   fs.writeFileSync(path.join(root, 'miniprogram/packages/festival/dates.js'), '/* 由 tools/build-fallback.js 从 data/festival-dates.json 生成，请改那个文件后重新运行。 */\nmodule.exports = ' + JSON.stringify(fd) + ';\n'); }
-// 使用指南：shared/guide.js 复制给小程序分包，末尾附 data/guide.json 作离线兜底（联网后用 getData 返回的 guide，改手册不用重新上传小程序）
+// 使用指南：shared/guide.js 复制给小程序分包，末尾附 data/guide.json 与手册专用英文兜底（联网后用 getData 返回的 guide / en，改手册不用重新上传小程序）
 { const gd = JSON.parse(fs.readFileSync(path.join(root, 'data/guide.json'), 'utf8')); delete gd.note;
-  fs.writeFileSync(path.join(root, 'miniprogram/packages/collect/utils/guide.js'), '/* 由 tools/build-fallback.js 从 shared/guide.js 复制并附上 data/guide.json，请改那两个文件后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/guide.js'), 'utf8') + '\nmodule.exports.DATA = ' + JSON.stringify(gd) + ';\n'); }
+  const gEn = {}, addEn = s => { if (typeof s !== 'string' || !s) return; const v = (en.exact && en.exact[s]) || (en.ui && en.ui[s]); if (v) gEn[s] = v; };
+  (gd.news || []).forEach(n => { addEn(n && n.t); addEn(n && n.s); });
+  (gd.chapters || []).forEach(c => { addEn(c && c.t); (c && c.items || []).forEach(it => { addEn(it && it[0]); addEn(it && it[1]); }); });
+  fs.writeFileSync(path.join(root, 'miniprogram/packages/collect/utils/guide.js'), '/* 由 tools/build-fallback.js 从 shared/guide.js 复制并附上 data/guide.json，请改那两个文件后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/guide.js'), 'utf8') + '\nmodule.exports.DATA = ' + JSON.stringify(gd) + ';\nmodule.exports.EN = ' + JSON.stringify(gEn) + ';\n'); }
 // 典藏票根验真二维码（2026-11-22）：vendor/qrcode.js 改成小程序模块放进分包，导出 matrix(text) → 二维布尔数组
 {
   const src = fs.readFileSync(path.join(root, 'vendor/qrcode.js'), 'utf8');
@@ -124,14 +127,13 @@ fs.writeFileSync(path.join(root,'miniprogram/utils/lottie-fx.js'),'/* 由 tools/
 {const fx={};for(const n of require(path.join(root,'shared/lottie-fx.js')).NAMES)fx[n]=JSON.parse(fs.readFileSync(path.join(root,'data/lottie',n+'.json'),'utf8'));
 fs.writeFileSync(path.join(root,'miniprogram/packages/collect/utils/fx-data.js'),'/* 由 tools/build-fallback.js 从 data/lottie/*.json 生成，请改那些文件（或 tools/make-lottie.js）后重新运行。 */\nmodule.exports = '+JSON.stringify(fx)+';\n');}
 
-// 包体积（2026-12-13）：离线英文层的界面词典 ui 只留小程序用得到的词条。ui 是网站和小程序共用的整份词典（约 2300 条），
-// 一大半是网站专用文字；联网时 getData 会带回完整词典并替换这份，这里只在「第一次打开、没网、英文模式」时用。
-// 规则：词条的中文在小程序代码（pages / packages / utils / components / custom-tab-bar 等，含上面复制好的共用代码）、
-// 离线兜底数据 data.js 或云端配置 data/config.json 里出现过才保留。要在小程序里显示新的界面文字，照常写在代码里即可自动保留。
+// 包体积（2026-12-13 / 2026-12-27）：离线英文层的界面词典 ui 只留小程序用得到的词条；
+// 使用指南数据（packages/collect/utils/guide.js）自带 EN 兜底放在 collect 分包里，不计入主包 data/en.js。
+// 联网时 getData 会带回完整词典并替换这份，这里只在「第一次打开、没网、英文模式」时用。
 {
-  const mp = path.join(root, 'miniprogram'), texts = [];
+  const mp = path.join(root, 'miniprogram'), texts = [], skip = new Set([path.join(mp, 'data/en.js'), path.join(mp, 'packages/collect/utils/guide.js')]);
   const walk = d => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n), st = fs.statSync(p);
-    if (st.isDirectory()) walk(p); else if (/\.(js|wxml|wxs|json)$/.test(n) && p !== path.join(mp, 'data/en.js')) texts.push(fs.readFileSync(p, 'utf8')); } };
+    if (st.isDirectory()) walk(p); else if (/\.(js|wxml|wxs|json)$/.test(n) && !skip.has(p)) texts.push(fs.readFileSync(p, 'utf8')); } };
   walk(mp); texts.push(fs.readFileSync(path.join(root, 'data/config.json'), 'utf8'));
   const src = texts.join('\n'), all = Object.keys(en.ui || {}).length;
   for (const k of Object.keys(en.ui || {})) if (!src.includes(k)) delete en.ui[k];

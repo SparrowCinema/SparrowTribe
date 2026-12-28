@@ -8,12 +8,14 @@ function get() {
   if (!cache) { try { cache = new Set(wx.getStorageSync(KEY) || []); } catch (e) { cache = new Set(); } }
   return cache;
 }
+const quota = () => { try { const q = require('./cloudquota.js'); return q && typeof q.inBackoff === 'function' ? q : null; } catch (e) { return null; } };
 function save(push = true) {
   try { wx.setStorageSync(KEY, [...cache]); } catch (e) {}
   // 排片档案馆：本机重新加进排片的场次从档案的「已移出」里去掉，同步时才不会被过滤掉（utils/archstore.js）
   try { require('./archstore.js').release([...cache]); } catch (e) { }
   listeners.forEach(fn => fn(cache));
-  if (push && wx.cloud) wx.cloud.callFunction({ name: 'plan', data: { action: 'set', keys: [...cache] } }).catch(() => {});
+  const Q = push && wx.cloud ? quota() : null;
+  if (push && wx.cloud && !(Q && Q.inBackoff())) wx.cloud.callFunction({ name: 'plan', data: { action: 'set', keys: [...cache] } }).catch(e => { if (Q) Q.noteQuotaError(e); });
 }
 const unremind = k => { try { require('./remind.js').cancel({ kind: 'show', key: k }); } catch (e) { } };
 const unremindMany = keys => {

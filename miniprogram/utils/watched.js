@@ -12,10 +12,12 @@ function all() {
   if (!cache) { try { cache = wx.getStorageSync(KEY) || {}; } catch (e) { cache = {}; } if (typeof cache !== 'object' || Array.isArray(cache)) cache = {}; }
   return cache;
 }
+const quota = () => { try { const q = require('./cloudquota.js'); return q && typeof q.inBackoff === 'function' ? q : null; } catch (e) { return null; } };
 function save(push = true) {
   try { wx.setStorageSync(KEY, cache); } catch (e) { }
   listeners.forEach(fn => fn(cache));
-  if (push && wx.cloud) wx.cloud.callFunction({ name: 'plan', data: { action: 'setWatched', watched: cache } }).catch(() => { });
+  const Q = push && wx.cloud ? quota() : null;
+  if (push && wx.cloud && !(Q && Q.inBackoff())) wx.cloud.callFunction({ name: 'plan', data: { action: 'setWatched', watched: cache } }).catch(e => { if (Q) Q.noteQuotaError(e); });
 }
 const get = id => { const r = all()[id]; return r && !r.del && r.d ? r : null; };
 function build(id, rec) { const o = { d: rec.d, r: rec.r || 0, k: rec.k || '', t: Math.max(Date.now(), Number(rec.t)||0, (Number(all()[id]?.t)||0)+1) }; if (rec.f) o.f = rec.f; Object.assign(o,Taste.cleanFields(rec)); if (Array.isArray(rec.v) && rec.v.length >= 2) o.v = rec.v; return o; }
