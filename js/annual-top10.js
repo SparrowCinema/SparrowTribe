@@ -450,6 +450,7 @@ function atAddCustomFilm(title, dir, year) {
     return;
   }
   d.picks.push(item);
+  document.getElementById('at-custom-form')?.reset();
   atSaveDraft();
   atRender();
   toast(tr('已加入个人海报（片库外影片不计入官方总榜）'));
@@ -484,6 +485,7 @@ function atOpenSwapDialog(incoming) {
       if (idx >= 0 && idx < d.picks.length) {
         d.picks[idx] = incoming;
         if (!incoming.custom) d.bonus = d.bonus.filter(x => x.id !== incoming.id);
+        else document.getElementById('at-custom-form')?.reset();
         atSaveDraft();
         dlg.close();
         atRender();
@@ -530,6 +532,7 @@ function atOpenDuelDialog() {
         '<span class="at-card-img">' + (info.poster ? '<img src="' + esc(info.poster) + '" alt="">' : '<span class="at-card-ph">' + esc(name) + '</span>') + '</span>' +
         '<b>' + esc(name) + '</b>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</button>';
     };
+    const top = dlg.scrollTop;
     dlg.innerHTML =
       '<div class="at-dialog-head"><h3>⚔️ ' + esc(tr('帮我排个序 · 更喜欢哪一部？')) + '</h3>' +
       '<button type="button" class="selector-close" data-at-close aria-label="' + esc(tr('关闭')) + '">×</button></div>' +
@@ -537,6 +540,7 @@ function atOpenDuelDialog() {
       '<div class="at-duel-pair">' + card(a) + card(b) + '</div>' +
       '<div class="at-duel-foot"><span>' + esc(tr('进度约 ' + prog.pct + '%（第 ' + (prog.doneSteps + 1) + ' 轮）')) + '</span>' +
       '<button type="button" class="text-button" data-duel-undo' + (prog.canUndo ? '' : ' disabled') + '>' + esc(tr('撤回上一步')) + '</button></div>';
+    dlg.scrollTop = top;
   }
 
   document.body.appendChild(dlg);
@@ -666,6 +670,20 @@ function atStyleDockHTML(d) {
   '</section>';
 }
 
+function atBonusResultsHTML(d, pools) {
+  const en = LANG === 'en';
+  if (d.bonus.length >= 3 || !atState.bonusQ.trim()) return '';
+  const bq = atState.bonusQ.trim().toLowerCase();
+  const pickedIds = new Set(d.picks.map(x => x.id));
+  const bonusIds = new Set(d.bonus.map(x => x.id));
+  const bonusMatches = FILMS.filter(f => (pools.mainIds.has(f.id) || pools.rereleaseIds.has(f.id)) && !pickedIds.has(f.id) && !bonusIds.has(f.id) && (
+    String(f.cn || '').toLowerCase().includes(bq) || String(f.en || '').toLowerCase().includes(bq) || String(f.dir || '').toLowerCase().includes(bq)
+  )).slice(0, 8);
+  return bonusMatches.map(f =>
+    '<button type="button" class="at-bonus-res" data-at-bonus-add="' + esc(f.id) + '"><span>' + esc(en ? (f.en || f.cn) : f.cn) + '</span><small>＋ ' + esc(tr('添加')) + '</small></button>'
+  ).join('');
+}
+
 function atStudioHTML() {
   const AV = window.SparrowAnnualVote;
   const d = atLoadDraft();
@@ -700,17 +718,6 @@ function atStudioHTML() {
         ? '<p class="at-scope-note">' + esc(tr('影展专题片可自由选入你的个人十佳海报，不计入 2026 院线官方总榜。')) + '</p>'
         : '';
 
-  // Bonus search matches (main + rerelease cinema-2026 pool)
-  let bonusMatches = [];
-  if (atState.bonusQ.trim()) {
-    const bq = atState.bonusQ.trim().toLowerCase();
-    const pickedIds = new Set(d.picks.map(x => x.id));
-    const bonusIds = new Set(d.bonus.map(x => x.id));
-    bonusMatches = FILMS.filter(f => (pools.mainIds.has(f.id) || pools.rereleaseIds.has(f.id)) && !pickedIds.has(f.id) && !bonusIds.has(f.id) && (
-      String(f.cn || '').toLowerCase().includes(bq) || String(f.en || '').toLowerCase().includes(bq) || String(f.dir || '').toLowerCase().includes(bq)
-    )).slice(0, 8);
-  }
-
   const unwatchedN = atUnwatchedPickedCount();
 
   const dockParts = [tr('主榜 ' + official.eligibleCount + ' 部')];
@@ -722,8 +729,9 @@ function atStudioHTML() {
       '<div class="at-panel-head"><h2>' + esc(tr('挑选 2026 影片')) + '</h2><small>' + esc(tr('点海报即入榜 · 再点取消')) + '</small></div>' +
       '<div class="at-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
         '<input type="search" id="at-search" value="' + esc(atState.q) + '" placeholder="' + esc(tr('搜 2026 院线首映、重映或影展片名、导演…')) + '" aria-label="' + esc(tr('搜索影片')) + '">' +
-        (atState.q ? '<button type="button" class="at-clear-q" data-at-clear-q aria-label="' + esc(tr('清除搜索')) + '">×</button>' : '') +
+        '<button type="button" class="at-clear-q" data-at-clear-q aria-label="' + esc(tr('清除搜索')) + '"' + (atState.q ? '' : ' hidden') + '>×</button>' +
       '</div>' +
+      '<div class="at-choices">' +
       (!atState.q ? '<div class="at-tabs" role="group" aria-label="' + esc(tr('片单分类')) + '">' + tabBtns.map(([id, lab]) =>
         '<button type="button" class="at-tab" data-at-tab="' + esc(id) + '" aria-pressed="' + (atState.tab === id) + '">' + esc(lab) + '</button>'
       ).join('') + '</div>' : '') +
@@ -750,6 +758,7 @@ function atStudioHTML() {
               '</span><span class="at-card-name">' + esc(name) + '</span></button>';
           }).join('') + '</div>'
         : '<p class="at-hint" style="text-align:center;padding:24px 0">' + esc(tr('没有找到匹配的影片，可在下方手动添加至个人海报')) + '</p>') +
+      '</div>' +
       '<div class="at-dockbar">' +
         '<div class="at-dock-l"><span class="at-dock-cnt">' + d.picks.length + '/10</span>' +
           '<span class="at-dock-sub">' + esc(dockParts.join(' · ')) + '</span></div>' +
@@ -758,7 +767,7 @@ function atStudioHTML() {
           '<button type="button" class="at-dock-btn go" data-at-jump>' + esc(tr('查看海报 ↓')) + '</button>' +
         '</div>' +
       '</div>' +
-      '<details class="at-fold"><summary><span>＋ ' + esc(tr('手动添加片库外电影')) + '</span><small>' + esc(tr('仅展示于个人海报')) + '</small></summary>' +
+      '<details class="at-fold" id="at-custom"><summary><span>＋ ' + esc(tr('手动添加片库外电影')) + '</span><small>' + esc(tr('仅展示于个人海报')) + '</small></summary>' +
         '<div class="at-fold-body"><form class="at-custom-form" id="at-custom-form">' +
           '<input type="text" class="at-input" name="cn" maxlength="80" placeholder="' + esc(tr('输入影片片名（必填）')) + '" required>' +
           '<div class="at-custom-row"><input type="text" class="at-input" name="dir" maxlength="60" placeholder="' + esc(tr('导演（选填）')) + '">' +
@@ -766,17 +775,15 @@ function atStudioHTML() {
           '<button type="submit" class="secondary-button">' + esc(tr('加入我的个人十佳海报')) + '</button>' +
         '</form><p class="at-hint">' + esc(tr('提示：主榜仅统计 2026 年内地首次公映院线片，2026 重映单列榜单；影展片与手填片仅展示在你的个人海报中。')) + '</p></div>' +
       '</details>' +
-      '<details class="at-fold"><summary><span>✦ ' + esc(tr('特别提及（0–3 部，选填）')) + '</span><small>' + d.bonus.length + '/3</small></summary>' +
+      '<details class="at-fold" id="at-bonus"><summary><span>✦ ' + esc(tr('特别提及（0–3 部，选填）')) + '</span><small>' + d.bonus.length + '/3</small></summary>' +
         '<div class="at-fold-body">' +
           '<p class="at-hint">' + esc(tr('没挤进前十但很想提名的 2026 院线片可放在特别提及，不占主榜分数。')) + '</p>' +
-          (d.bonus.length ? '<div class="at-bonus-chips">' + d.bonus.map(it => {
+          '<div class="at-bonus-chips">' + d.bonus.map(it => {
             const info = atResolveItem(it);
             return '<span class="at-bonus-chip">✦ ' + esc(en ? (info.en || info.cn) : info.cn) + '<button type="button" data-at-bonus-del="' + esc(it.id) + '" aria-label="' + esc(tr('移除')) + '">×</button></span>';
-          }).join('') + '</div>' : '') +
-          (d.bonus.length < 3 ? '<div style="margin-top:8px"><input type="search" id="at-bonus-q" class="at-input" value="' + esc(atState.bonusQ) + '" placeholder="' + esc(tr('搜索 2026 院线片加入特别提及…')) + '"></div>' : '') +
-          (bonusMatches.length ? '<div class="at-bonus-results">' + bonusMatches.map(f =>
-            '<button type="button" class="at-bonus-res" data-at-bonus-add="' + esc(f.id) + '"><span>' + esc(en ? (f.en || f.cn) : f.cn) + '</span><small>＋ ' + esc(tr('添加')) + '</small></button>'
-          ).join('') + '</div>' : '') +
+          }).join('') + '</div>' +
+          '<div style="margin-top:8px"' + (d.bonus.length >= 3 ? ' hidden' : '') + '><input type="search" id="at-bonus-q" class="at-input" value="' + esc(atState.bonusQ) + '" placeholder="' + esc(tr('搜索 2026 院线片加入特别提及…')) + '"></div>' +
+          '<div class="at-bonus-results">' + atBonusResultsHTML(d, pools) + '</div>' +
         '</div>' +
       '</details>' +
     '</section>';
@@ -835,7 +842,7 @@ function atStudioHTML() {
           '</div>' +
           '<span class="at-hint" style="margin:0">' + esc(d.picks.length ? tr('可上下调位或拖拽排序') : tr('从左侧点选海报开始')) + '</span>' +
         '</div>' +
-        (d.picks.length ? '<div class="at-rank-list">' + rankRows + '</div>' : '') +
+        '<div class="at-rank-list">' + rankRows + '</div>' +
       '</div>' +
       atStyleDockHTML(d) +
       '<section class="at-action-card">' +
@@ -957,22 +964,24 @@ function atResultsHTML() {
 // Keep picker positions in this page session, separate from the saved ballot.
 // Use the key attached at render time: click handlers change atState before rendering.
 const atPickerPositions = new Map();
+const atPickerKeys = new WeakMap();
 let atPickerQuery = '';
 function atRememberPicker(node) {
-  const key = node.dataset.atPosition;
+  const key = atPickerKeys.get(node);
   if (!key || !node.isConnected) return;
   atPickerPositions.set(key, { left: node.scrollLeft, top: node.scrollTop });
 }
 function atBindPicker(node, key) {
-  if (!node) return;
-  node.dataset.atPosition = key;
+  if (!node || atPickerKeys.get(node) === key) return;
+  if (!atPickerKeys.has(node)) {
+    node.addEventListener('scroll', () => atRememberPicker(node), { passive: true });
+  }
+  atPickerKeys.set(node, key);
   const saved = atPickerPositions.get(key);
   if (saved) {
     node.scrollLeft = saved.left;
     node.scrollTop = saved.top;
   }
-  // Also remember a scroll followed by navigation away without a studio render.
-  node.addEventListener('scroll', () => atRememberPicker(node), { passive: true });
 }
 function atPickerKey() {
   // Don't retain a list of search terms. Each new query starts at its first result.
@@ -981,15 +990,53 @@ function atPickerKey() {
   return mode + ':' + atState.tab + ':' + atState.sort;
 }
 
+// Keep the live search inputs, forms, disclosure elements and canvas attached.
+// Replacing an open <details> or its focused input dismisses the mobile keyboard.
+function atUpdateStudio(html, studio) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const next = template.content;
+  if (!next.querySelector('.at-studio') ||
+      !!main.querySelector('.at-mode-seg') !== !!next.querySelector('.at-mode-seg')) {
+    main.innerHTML = html;
+    return;
+  }
+  for (const selector of [
+    '.at-hero', '.at-choices', '.at-dockbar', '#at-bonus summary small',
+    '.at-bonus-chips', '.at-bonus-results', '.at-rank-tools', '.at-rank-list',
+    '.at-dock', '.at-action-card'
+  ]) {
+    const current = main.querySelector(selector);
+    const fresh = next.querySelector(selector);
+    if (!current || !fresh) { main.innerHTML = html; return; }
+    if (current.isEqualNode(fresh)) continue;
+    const top = current.scrollTop;
+    current.replaceWith(fresh);
+    if (top) fresh.scrollTop = top;
+  }
+  const search = studio.querySelector('#at-search');
+  if (search.value !== atState.q) search.value = atState.q;
+  studio.querySelector('[data-at-clear-q]').hidden = !atState.q;
+  const bonus = studio.querySelector('#at-bonus-q');
+  bonus.parentElement.hidden = atLoadDraft().bonus.length >= 3;
+  if (bonus.value !== atState.bonusQ) bonus.value = atState.bonusQ;
+}
+
 function atRender() {
-  main.querySelectorAll('[data-at-position]').forEach(atRememberPicker);
+  // A late vote/export response must not replace a page the user navigated to.
+  if (location.hash !== '#top10-2026') return;
+  const view = main.querySelector('.at-view');
+  const studio = main.querySelector('.at-studio');
+  const y = window.scrollY;
+  main.querySelectorAll('.at-tabs, .at-grid').forEach(atRememberPicker);
   if (atState.q !== atPickerQuery) {
     atPickerPositions.delete('search:strip');
     atPickerPositions.delete('search:expanded');
     atPickerQuery = atState.q;
   }
   const focused = document.activeElement;
-  const focusKey = focused?.dataset?.atPick ? 'atPick' : focused?.dataset?.atTab ? 'atTab' : '';
+  const focusKey = focused && view?.contains(focused)
+    ? Object.keys(focused.dataset).find(k => /^at[A-Z]/.test(k)) : null;
   const phase = atPhase();
   const modeSeg = phase === 'revealed'
     ? '<div class="at-mode-seg" role="group" aria-label="' + esc(tr('切换视图')) + '">' +
@@ -998,21 +1045,28 @@ function atRender() {
       '</div>'
     : '';
 
-  main.innerHTML =
-    '<section class="view gut at-view">' +
+  const html =
+    '<section class="view gut at-view" data-at-lang="' + LANG + '">' +
       subBackHTML() +
       atHeroHTML() +
       modeSeg +
       (phase === 'revealed' && atState.view === 'results' ? atResultsHTML() : atStudioHTML()) +
     '</section>';
 
+  if (studio && view.dataset.atLang === LANG) atUpdateStudio(html, studio);
+  else main.innerHTML = html;
+
   atBindPicker(main.querySelector('.at-tabs'), 'tabs');
   atBindPicker(main.querySelector('.at-grid'), atPickerKey());
-  if (focusKey) {
-    const buttons = main.querySelectorAll(focusKey === 'atPick' ? '[data-at-pick]' : '[data-at-tab]');
-    const target = Array.from(buttons).find(el => el.dataset[focusKey] === focused.dataset[focusKey]);
+  if (focusKey && !focused.isConnected) {
+    const target = Array.from(main.querySelectorAll('button, input')).find(el =>
+      el.dataset[focusKey] === focused.dataset[focusKey] && !el.disabled);
     target?.focus({ preventScroll: true });
+    if (target && focused.selectionStart != null) {
+      target.setSelectionRange(focused.selectionStart, focused.selectionEnd);
+    }
   }
+  if (view && window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
 
   const cv = document.getElementById('at-canvas');
   if (cv) atPaintCanvas(cv);
@@ -1075,25 +1129,22 @@ document.addEventListener('drop', e => {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'at-search') {
-    const pos = e.target.selectionStart;
     atState.q = e.target.value;
     atRender();
-    const inp = document.getElementById('at-search');
-    if (inp) { inp.focus({ preventScroll: true }); if (pos != null) inp.setSelectionRange(pos, pos); }
     return;
   }
   if (e.target.id === 'at-bonus-q') {
-    const pos = e.target.selectionStart;
     atState.bonusQ = e.target.value;
-    atRender();
-    const inp = document.getElementById('at-bonus-q');
-    if (inp) { inp.focus({ preventScroll: true }); if (pos != null) inp.setSelectionRange(pos, pos); }
+    const results = main.querySelector('.at-bonus-results');
+    results.innerHTML = atBonusResultsHTML(atLoadDraft(), atPools());
+    results.scrollTop = 0;
     return;
   }
   const fld = e.target.dataset?.atField;
   if (fld) {
     const d = atLoadDraft();
     d[fld] = e.target.value;
+    e.target.defaultValue = e.target.value;
     atSaveDraft();
     const cv = document.getElementById('at-canvas');
     if (cv) atPaintCanvas(cv);
@@ -1103,6 +1154,7 @@ document.addEventListener('input', e => {
   if (bl) {
     const d = atLoadDraft();
     d.blurbs[bl] = e.target.value.slice(0, 40);
+    e.target.defaultValue = e.target.value;
     atSaveDraft();
     const cv = document.getElementById('at-canvas');
     if (cv) atPaintCanvas(cv);
@@ -1114,6 +1166,7 @@ document.addEventListener('change', e => {
   if (opt) {
     const d = atLoadDraft();
     d[opt] = !!e.target.checked;
+    e.target.defaultChecked = e.target.checked;
     atSaveDraft();
     const cv = document.getElementById('at-canvas');
     if (cv) atPaintCanvas(cv);
@@ -1125,7 +1178,6 @@ document.addEventListener('submit', e => {
     e.preventDefault();
     const fd = new FormData(e.target);
     atAddCustomFilm(fd.get('cn'), fd.get('dir'), fd.get('y'));
-    e.target.reset();
   }
 });
 
@@ -1195,7 +1247,6 @@ document.addEventListener('click', e => {
     const d = atLoadDraft(), id = bAdd.dataset.atBonusAdd;
     if (d.bonus.length < 3 && !d.bonus.some(x => x.id === id) && !d.picks.some(x => x.id === id)) {
       d.bonus.push({ id, custom: false });
-      atState.bonusQ = '';
       atSaveDraft(); atRender();
     }
     return;

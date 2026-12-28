@@ -538,7 +538,7 @@ Page({
     const d = this._draft;
     if (d.picks.length >= 10) {
       this._swapIncoming = item;
-      this.setData({ swapModal: true, swapIncomingName: cn, customCn: '', customDir: '', customY: '' });
+      this.setData({ swapModal: true, swapIncomingName: cn });
       return;
     }
     d.picks.push(item);
@@ -555,6 +555,7 @@ Page({
     if (inc && idx >= 0 && idx < this._draft.picks.length) {
       this._draft.picks[idx] = inc;
       if (!inc.custom) this._draft.bonus = this._draft.bonus.filter(x => x.id !== inc.id);
+      else this.setData({ customCn: '', customDir: '', customY: '' });
       saveDraft(this._draft);
     }
     this._swapIncoming = null;
@@ -568,7 +569,7 @@ Page({
     if (d.bonus.length < 3 && !d.bonus.some(x => x.id === id) && !d.picks.some(x => x.id === id)) {
       d.bonus.push({ id, custom: false });
       saveDraft(d);
-      this.setData({ bonusQ: '' }, () => this.render());
+      this.render();
     }
   },
   removeBonus(e) {

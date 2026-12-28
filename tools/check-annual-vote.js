@@ -165,7 +165,7 @@ assert(fs.readFileSync(mpPoster, 'utf8').endsWith(fs.readFileSync(path.join(root
 
 console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
 
-// 10. The studio replaces its markup after every pick. Exercise the actual render
+// 10. Force full replacement to exercise the scroll fallback in the actual render
 // and click handlers with scrollers that, like fresh DOM nodes, always start at 0.
 {
   const vm = require('node:vm');
@@ -175,14 +175,21 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
     addEventListener(k, fn) { this[k] = fn; } });
   const main = {
     set innerHTML(html) {
-      if (this.grid) this.grid.isConnected = this.tabs.isConnected = false;
+      if (this.grid) {
+        this.grid.isConnected = this.tabs.isConnected = false;
+        ctx.window.scrollY = 0;
+      }
       this.tabs = rail(); this.grid = rail();
       this.poster = { dataset:{ atPick:'film' }, focus(options) { this.opts = options; } };
     },
-    querySelectorAll(s) { return s === '[data-at-pick]' ? [this.poster] : this.grid ? [this.tabs, this.grid] : []; },
-    querySelector(s) { return s === '.at-tabs' ? this.tabs : this.grid; }
+    querySelectorAll(s) { return s === 'button, input' ? [this.poster] : this.grid ? [this.tabs, this.grid] : []; },
+    querySelector(s) {
+      if (s === '.at-view' && this.grid) return { contains:()=>true, dataset:{} };
+      return s === '.at-tabs' ? this.tabs : s === '.at-grid' ? this.grid : null;
+    }
   };
-  const ctx = vm.createContext({ document:doc, main, subBackHTML:()=>'' });
+  const ctx = vm.createContext({ document:doc, main, subBackHTML:()=>'', LANG:'zh',
+    location:{ hash:'#top10-2026' }, window:{ scrollY:640, scrollTo(opts) { this.scrollY = opts.top; } } });
   const run = src => vm.runInContext(src, ctx);
   run(webJs);
   run('atPhase=()=>"voting"; atHeroHTML=atStudioHTML=()=>""; atRender()');
@@ -194,6 +201,7 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
   doc.activeElement = main.poster;
   click('pick', 'atPick', 'film');
   assert(main.poster.opts.preventScroll);
+  assert.equal(ctx.window.scrollY,640);
   assert.equal(main.grid.scrollLeft,502);
   click('pick','atPick','film');
   assert.equal(main.grid.scrollLeft,502);
@@ -233,5 +241,28 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
   Object.assign(page.data,patch('b',0));
   assert.equal(page.data.shelf[0].left,0);
   assert.equal(patch('a',0).shelf[0].left,416);
+  page._draft = { picks:[], bonus:[] };
+  page.setData = (patch, cb) => { Object.assign(page.data, patch); if (cb) cb(); };
+  page.render = () => {};
+  page.toggleBonusOpen();
+  page.onBonusSearch({ detail:{ value:'沙丘' } });
+  const tap = id => ({ currentTarget:{ dataset:{ id } } });
+  for (const id of ['a','b','c']) page.addBonus(tap(id));
+  page.removeBonus(tap('b'));
+  assert.equal(page._draft.bonus.length,2);
+  assert(page.data.bonusOpen && page.data.bonusQ === '沙丘');
+  page._draft.picks = Array.from({length:10}, (_,i)=>({id:'film'+i}));
+  page.toggleCustomOpen();
+  page.onCustomCn({ detail:{value:'片名'} });
+  page.addCustom();
+  page.closeSwap();
+  assert(page.data.customOpen && page.data.customCn === '片名');
+  page.addCustom();
+  page.confirmSwap({currentTarget:{dataset:{idx:2}}});
+  assert.equal(page._draft.picks[2].cn,'片名');
+  assert.equal(page.data.customCn,'');
   console.log('PASS: annual picker tab, shelf, expanded grid, search and mini-program positions.');
 }
+
+// Optional browser coverage on runners with Chrome. No account or network required.
+if (fs.existsSync('/usr/bin/google-chrome')) require('./check-annual-ui.js');

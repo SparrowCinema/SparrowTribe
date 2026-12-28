@@ -1,5 +1,5 @@
 /* styles/annual-top10.css — 2026 年度十佳票选与个人海报工作台（浅色 / 暗色均使用全站设计变量） */
-.at-view{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.at-view{overflow-anchor:none;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .at-hero{margin:4px 0 16px;padding:16px 18px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-m);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .at-hero-copy{min-width:0;flex:1 1 280px}
 .at-kicker{display:block;font:600 var(--t-xs) var(--f-mono);letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
@@ -73,6 +73,7 @@
 .at-input{width:100%;box-sizing:border-box;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);font-family:var(--f-body);font-size:16px}
 .at-hint{margin:8px 0 0;font-size:var(--t-xs);line-height:1.55;color:var(--muted)}
 
+.at-bonus-results:empty,.at-bonus-chips:empty,.at-rank-list:empty{display:none}
 .at-bonus-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .at-bonus-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);font-size:var(--t-xs);color:var(--fg)}
 .at-bonus-chip button{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 2px;font-size:var(--t-m);line-height:1}
