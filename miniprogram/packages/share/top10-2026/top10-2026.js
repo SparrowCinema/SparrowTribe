@@ -44,6 +44,7 @@ function loadDraft() {
 
 function saveDraft(d) {
   try { wx.setStorageSync(DRAFT_KEY, d); } catch (e) {}
+  try { require('../../../utils/tabbar.js').touch(); } catch (e) {}
 }
 
 function loadReceipt() {
@@ -52,6 +53,7 @@ function loadReceipt() {
 
 function saveReceipt(r) {
   try { r ? wx.setStorageSync(RECEIPT_KEY, r) : wx.removeStorageSync(RECEIPT_KEY); } catch (e) {}
+  try { require('../../../utils/tabbar.js').touch(); } catch (e) {}
 }
 
 function releaseStamp(f) {

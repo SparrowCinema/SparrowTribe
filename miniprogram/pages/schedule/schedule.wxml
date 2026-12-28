@@ -13,6 +13,10 @@
 <view wx:if="{{notice}}" class="cfg-notice">{{notice}}</view>
 <view wx:if="{{addTip}}" class="add-tip" style="right:{{addTip.r}}px" catchtap="addTipTap"><view class="add-tip-arrow" style="right:{{addTip.a}}px" /><view class="add-tip-cap" aria-hidden="true"><view class="add-tip-dot" /><view class="add-tip-dot" /><view class="add-tip-dot" /></view><view class="home-tip-copy"><text class="home-tip-t">{{addTip.t}}</text><text class="home-tip-s">{{addTip.s}}</text></view><text class="home-tip-x" catchtap="addTipClose" aria-label="{{i.__en?'Close':'关闭'}}">×</text></view>
 <view class="wrap">
+  <view wx:if="{{atBanner.show}}" class="at-home-banner">
+    <view class="at-hb-go" hover-class="hv" bindtap="toTop10"><text class="at-hb-star">✦</text><text class="at-hb-txt">{{atBanner.text}}</text><text class="at-hb-arr">›</text></view>
+    <view class="at-hb-x" hover-class="hv" catchtap="dismissAtBanner" aria-label="{{i.__en?'Close':'关闭'}}">×</view>
+  </view>
   <view wx:if="{{justEnded.length}}" class="je-wrap">
     <view wx:for="{{justEnded}}" wx:key="key" class="je-card">
       <view class="je-copy">

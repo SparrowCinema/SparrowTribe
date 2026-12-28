@@ -6,6 +6,7 @@ const U = require('../../utils/util.js');
 const I = require('../../utils/i18n.js');
 const Library = require('../../utils/library.js');
 const Stats = require('../../utils/stats.js');
+const AE = require('../../utils/annual-entry.js');
 const t = I.tr;
 const app = getApp();
 const SITE = 'https://sparrowcinema.org/';
@@ -61,8 +62,11 @@ Page({
     const booting = app.globalData.source === 'local' && !app.globalData.full && !!data.minimal;
     const loadState = booting ? (app.globalData.loading ? 'loading' : (app.globalData.loadErr ? 'error' : '')) : '';
     const previewId = live.concat(soon).some(p => p.id === this.data.previewId && p.previews.length) ? this.data.previewId : '';
-    this.setData({ previewId, loadState, live, soon, past, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, total: list.length, subline: t('影展、院线新片与艺术影院 · ' + (live.length + soon.length) + ' 个进行中或即将开始'), liveH: t('进行中') + ' ', pastN: t(past.length + ' 个已结束') + ' · ' + t('按书脊横向浏览') });
+    const atMag = AE.meta(I.isEn());
+    const atP = AE.samplePosters(data, idx, f => U.thumb(f));
+    this.setData({ atMag, atP, previewId, loadState, live, soon, past, pastMinis, pastByYear: grouped.byYear, pastYears, pastYearPills, pastYearFilt: curYearFilt, total: list.length, subline: t('影展、院线新片与艺术影院 · ' + (live.length + soon.length) + ' 个进行中或即将开始'), liveH: t('进行中') + ' ', pastN: t(past.length + ' 个已结束') + ' · ' + t('按书脊横向浏览') });
   },
+  toTop10() { wx.navigateTo({ url: '/packages/share/top10-2026/top10-2026' }); },
   togglePreview(e) {
     const id = e.currentTarget.dataset.id;
     this.setData({ previewId: this.data.previewId === id ? '' : id });

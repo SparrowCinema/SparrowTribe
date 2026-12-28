@@ -20,6 +20,7 @@ const G = require('../../utils/growth.js');
 const CFG = require('../../utils/cfg.js');
 const Stats = require('../../utils/stats.js');
 const Arch = require('../../utils/archstore.js');
+const AE = require('../../utils/annual-entry.js');
 const t = I.tr;
 const app = getApp();
 
@@ -216,7 +217,9 @@ Page({
       this.setData({ wantSub: ids.length ? (en ? ids.length + (ids.length === 1 ? ' film' : ' films') + (fresh ? ' · ' + fresh + ' with new screenings' : live ? ' · ' + live + ' now screening' : '') : ids.length + ' 部' + (fresh ? ' · ' + fresh + ' 部有新场次' : live ? ' · ' + live + ' 部有场次' : '')) : t('在影片页点「想看」，有新场次时会标出') }); }
     const goneN = (() => { try { const d = app.globalData.data; return PC.list(d).length; } /* 不在这里 track：app.js 在排片变化、取到数据时已经 track 过；这里每次切到「我的」都遍历全部场次并写两次本机存储 */ catch (e) { return 0; } })(), goneTxt = goneN ? (en ? goneN + (goneN === 1 ? ' screening changed · ' : ' screenings changed · ') : goneN + ' 场排片有变动 · ') : '';
     const archN = Arch.count(), archTxt = archN ? ' · ' + (en ? archN + ' archived plan' + (archN === 1 ? '' : 's') : '档案 ' + archN + ' 份') : '';
-    this.setData({ planSub: goneTxt + (list.length ? (en ? list.length + (list.length === 1 ? ' show' : ' shows') + ' · ' + (next ? 'next ' + md : 'all screened') : list.length + ' 场 · ' + (next ? '下一场 ' + md : '已全部放映')) : t('按天查看日程 · 导出长图 · 导入日历 · 分享')) + archTxt });
+    const atMy = AE.meta(en);
+    const atMyP = AE.samplePosters(data, idx, f => U.thumb(f));
+    this.setData({ atMy, atMyP, planSub: goneTxt + (list.length ? (en ? list.length + (list.length === 1 ? ' show' : ' shows') + ' · ' + (next ? 'next ' + md : 'all screened') : list.length + ' 场 · ' + (next ? '下一场 ' + md : '已全部放映')) : t('按天查看日程 · 导出长图 · 导入日历 · 分享')) + archTxt });
   },
   toPlan(e) { const to = e && e.currentTarget.dataset.to; wx.navigateTo({ url: '/pages/plan/plan' + (to ? '?to=' + to : '') }); },
   showImage(path) {

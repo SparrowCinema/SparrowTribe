@@ -125,11 +125,16 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
   <view class="my-library-links"><view data-mode="planned" bindtap="openLibrary">{{L.t(i,'已加入排片')}} ↗</view><view data-mode="watched" bindtap="openLibrary">{{L.t(i,'已看过')}} ↗</view><view data-mode="qa" bindtap="openLibrary">{{L.t(i,'主创映后场')}} ↗</view><view bindtap="toTasteCompare">{{L.t(i,'口味对比')}} ↗</view></view>
   </view>
  </view>
- <view class="at-my-card" hover-class="hv" bindtap="toTop10">
+ <view wx:if="{{atMy}}" class="at-my-card" hover-class="hv" bindtap="toTop10">
   <view class="at-my-copy">
-   <text class="at-my-k mono">{{i.__en ? '2026 ANNUAL TOP 10 · CLOSES JAN 31 · REVEALS FEB 2' : '2026 ANNUAL TOP 10 · 01.31 封票 · 02.02 开榜'}}</text>
-   <text class="at-my-t">{{L.t(i,'2026 年度十佳票选 & 个人海报')}}</text>
-   <text class="at-my-s">{{L.t(i,'2026 内地首次公映主榜 + 重映单列 · 1 分钟生成个人十佳海报')}}</text>
+   <view class="at-my-top"><text class="at-my-pill">{{atMy.badge}}</text><text class="at-my-k mono">{{atMy.enKicker}}</text></view>
+   <text class="at-my-t">{{atMy.title}}</text>
+   <text class="at-my-s">{{atMy.progLine}}</text>
+   <view class="at-my-bar"><view class="at-my-fill" style="width:{{atMy.progPct}}%" /></view>
+  </view>
+  <view class="at-my-thumb" aria-hidden="true">
+   <view class="at-my-th-h"><text class="at-my-th-yr">2026</text><text class="at-my-th-lb">10</text></view>
+   <view class="at-my-th-g"><image wx:if="{{atMyP[0]}}" class="at-my-th-img at-my-th-lead" src="{{atMyP[0]}}" mode="aspectFill" lazy-load /><image wx:if="{{atMyP[1]}}" class="at-my-th-img" src="{{atMyP[1]}}" mode="aspectFill" lazy-load /><image wx:if="{{atMyP[2]}}" class="at-my-th-img" src="{{atMyP[2]}}" mode="aspectFill" lazy-load /><image wx:if="{{atMyP[3]}}" class="at-my-th-img" src="{{atMyP[3]}}" mode="aspectFill" lazy-load /></view>
   </view>
   <text class="at-my-go">›</text>
  </view>
