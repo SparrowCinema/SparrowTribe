@@ -518,47 +518,56 @@
     return h;
   }
 
-  function drawFooter(c, fy, th, o) {
+  const CARD_FOOT = 180, LONG_FOOT = 220;
+  // Long posters retain the original film section height independent of the card footer.
+  const LONG_TOP_END = H - 160;
+
+  function drawFooter(c, fy, th, o, long = false) {
     const en = !!o.en;
-    const fh = H - fy;
+    const fh = long ? LONG_FOOT : CARD_FOOT;
+    const tx = 60, mid = fy + fh / 2;
     c.fillStyle = th.footBg;
     c.fillRect(0, fy, W, fh);
 
-    const Q = 112;
-    const qx = W - 60 - Q;
-    const qy = fy + Math.round((fh - Q) / 2);
-
+    const Q = long ? 164 : 132;
+    const inset = o.qrImg ? 8 : 16;
+    const qx = W - tx - inset - Q, qy = mid - Q / 2;
     if (o.qrImg || o.qr) {
       c.fillStyle = '#ffffff';
-      rr(c, qx - 8, qy - 8, Q + 16, Q + 16, 12);
+      rr(c, qx - inset, qy - inset, Q + inset * 2, Q + inset * 2, 12);
       c.fill();
       if (o.qrImg) {
         c.drawImage(o.qrImg, qx, qy, Q, Q);
-      } else if (o.qr) {
-        const m = o.qr, n = m.length, s = Q / n;
+      } else {
+        const m = o.qr, n = m.length;
         c.fillStyle = '#1b140e';
         for (let r = 0; r < n; r++) {
+          const y = Math.round(r * Q / n);
           for (let k = 0; k < n; k++) {
-            if (m[r][k]) c.fillRect(qx + k * s, qy + r * s, Math.ceil(s), Math.ceil(s));
+            if (!m[r][k]) continue;
+            const x = Math.round(k * Q / n);
+            c.fillRect(qx + x, qy + y, Math.round((k + 1) * Q / n) - x, Math.round((r + 1) * Q / n) - y);
           }
         }
       }
     }
 
-    const tx = 60;
     c.textAlign = 'left';
-    c.textBaseline = 'alphabetic';
+    c.textBaseline = 'middle';
     c.fillStyle = th.gold;
-    c.font = 'italic 900 30px ' + SERIF;
-    c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, fy + 58);
+    c.font = '900 ' + (long ? 38 : 34) + 'px ' + SERIF;
+    c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, mid - (long ? 45 : 38));
 
     c.fillStyle = th.footFg;
-    c.font = '500 21px ' + SANS;
-    c.fillText(en ? '2026 Audience Top 10 Poll · Join & Vote' : '2026 观众年度十佳票选 · 扫码生成你的十佳并投票', tx, fy + 94);
+    c.font = '500 ' + (long ? 26 : 23) + 'px ' + SANS;
+    const scan = !!(o.qrImg || o.qr);
+    const prompt = en ? (scan ? 'Scan to create your 2026 Top 10' : 'Create your 2026 Top 10')
+                      : (scan ? '扫码生成你的 2026 年度十佳' : '生成你的 2026 年度十佳');
+    c.fillText(prompt, tx, mid + 4);
 
     c.fillStyle = th.footMuted;
-    c.font = '400 17px ' + MONO;
-    c.fillText('sparrowcinema.org/#top10-2026  ·  2027.01.31 ' + (en ? 'Closes' : '封票') + ' · 02.02 ' + (en ? 'Reveals' : '开榜'), tx, fy + 128);
+    c.font = '500 ' + (long ? 20 : 18) + 'px ' + MONO;
+    c.fillText(!scan ? 'sparrowcinema.org/#top10-2026' : en ? 'SPARROWCINEMA.ORG' : 'SPARROW FILM PASSPORT', tx, mid + (long ? 46 : 40));
   }
 
   function draw(c, o) {
@@ -573,8 +582,7 @@
     c.fillRect(0, 0, W, H);
 
     const startY = drawHeader(c, th, opts);
-    const footH = 160;
-    const footY = H - footH;
+    const footY = H - CARD_FOOT;
     const bonusH = bonus.length ? 80 : 0;
     const contentEndY = footY - 20 - bonusH;
 
@@ -611,49 +619,6 @@
       }
     }
     return out;
-  }
-
-  function drawReviewFooter(c, fy, th, o, totalH) {
-    const en = !!o.en;
-    const fh = totalH - fy;
-    c.fillStyle = th.footBg;
-    c.fillRect(0, fy, W, fh);
-
-    const Q = 112;
-    const qx = W - 60 - Q;
-    const qy = fy + Math.round((fh - Q) / 2);
-
-    if (o.qrImg || o.qr) {
-      c.fillStyle = '#ffffff';
-      rr(c, qx - 8, qy - 8, Q + 16, Q + 16, 12);
-      c.fill();
-      if (o.qrImg) {
-        c.drawImage(o.qrImg, qx, qy, Q, Q);
-      } else if (o.qr) {
-        const m = o.qr, n = m.length, s = Q / n;
-        c.fillStyle = '#1b140e';
-        for (let r = 0; r < n; r++) {
-          for (let k = 0; k < n; k++) {
-            if (m[r][k]) c.fillRect(qx + k * s, qy + r * s, Math.ceil(s), Math.ceil(s));
-          }
-        }
-      }
-    }
-
-    const tx = 60;
-    c.textAlign = 'left';
-    c.textBaseline = 'alphabetic';
-    c.fillStyle = th.gold;
-    c.font = 'italic 900 30px ' + SERIF;
-    c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, fy + 58);
-
-    c.fillStyle = th.footFg;
-    c.font = '500 21px ' + SANS;
-    c.fillText(en ? '2026 Best 10 · Scan to craft your list & review' : '2026 年度十佳 · 扫码生成你的年度评语与十佳海报', tx, fy + 94);
-
-    c.fillStyle = th.footMuted;
-    c.font = '400 17px ' + MONO;
-    c.fillText('sparrowcinema.org/#top10-2026  ·  2027.01.31 ' + (en ? 'Closes' : '封票') + ' · 02.02 ' + (en ? 'Reveals' : '开榜'), tx, fy + 128);
   }
 
   // Draw the companion 3:4 (1200x1600) Editorial Review & Screen Persona Card (Xiaohongshu dual-image set #2)
@@ -769,7 +734,7 @@
     }
 
     // Editorial Summary Card
-    const footY = H - 160;
+    const footY = H - CARD_FOOT;
     const quoteH = rev.tagline ? 82 : 0;
     const sumH = Math.max(240, footY - 30 - quoteH - y);
     rr(c, pad, y, innerW, sumH, 16);
@@ -806,7 +771,7 @@
       c.textAlign = 'left';
     }
 
-    drawReviewFooter(c, footY, th, opts, H);
+    drawFooter(c, footY, th, opts);
     c.restore();
   }
 
@@ -843,8 +808,7 @@
     const rev = opts.review;
     if (!rev) return H;
     const m = measureReviewSection(c, opts);
-    // Upper Top 10 section ends at H - 160 (footH = 160), then 18px gap + review card + 26px gap + 160px footer
-    return (H - 160) + 18 + m.cardH + 26 + 160;
+    return LONG_TOP_END + 18 + m.cardH + 26 + LONG_FOOT;
   }
 
   function drawLongPoster(c, o) {
@@ -857,8 +821,8 @@
     const en = !!opts.en;
     const rev = opts.review;
     const m = measureReviewSection(c, opts);
-    const topEnd = H - 160;
-    const totalH = topEnd + 18 + m.cardH + 26 + 160;
+    const topEnd = LONG_TOP_END;
+    const totalH = topEnd + 18 + m.cardH + 26 + LONG_FOOT;
 
     c.save();
     c.fillStyle = th.bg;
@@ -970,7 +934,7 @@
     }
 
     // 3. Unified Footer + QR
-    drawReviewFooter(c, totalH - 160, th, opts, totalH);
+    drawFooter(c, totalH - LONG_FOOT, th, opts, true);
     c.restore();
   }
 
