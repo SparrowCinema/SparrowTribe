@@ -38827,6 +38827,16 @@
     "顶部可切换「专题成册」与「按月时间轴」并记住选择；票根满 24 张且跨 3 个专题后自动成册。点开任意专题册可单独翻看或导出该专题票根墙，顶部搜索框始终跨全册查找。": "Switch between By programme and Timeline at the top (your choice is remembered); at 24+ tickets across 3+ programmes, albums open by default. Open any album to browse or export its wall, while search spans all tickets.",
     "典藏票根默认使用「蜡笔乱涂」": "Crayon scribble is the default ticket style",
     "未选过风格的票根默认使用「蜡笔乱涂」（全画幅强度 55%），可在「手绘风格」随时切回原图或其他风格，已选设置不变。": "Tickets without a saved style default to Crayon scribble (55% in Full-bleed). Switch to Original or other styles anytime; saved choices stay.",
-    "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe."
+    "默认使用「蜡笔乱涂」（全画幅强度 55%）。打开「手绘风格」可切回原图或改选其他 11 种风格，全画幅强度支持 0%–100% 调节。单张拖动滑杆会单独保存，选「跟随收藏册」恢复全册设置。拖动「裁切」调整画面位置。": "Crayon scribble is the default (55% in Full-bleed). Open Artwork style for Original or 11 other styles, with 0%–100% strength in Full-bleed. Adjusting a ticket saves its own style; choose Use album style to follow the book. Drag Crop to reframe.",
+    "专题展台": "Featured programmes",
+    "片单速览": "Line-up preview",
+    "进入专题": "Explore programme",
+    "浏览片目": "Browse films",
+    "在映专题书脊": "Featured programme spines",
+    "切换专题": "Switch programme",
+    "专题展台与主题色": "Programme spine showcase & themes",
+    "「专题」页顶部以书脊手风琴陈列在映与即将开始的专题，点书脊切换主题色并速览片单；点进各专题页也沿用专属馆藏主题色头图。": "The Programmes page opens with an interactive spine accordion of current and upcoming programmes; click a spine to switch theme colour and preview its line-up. Each programme page carries its own archival theme hero.",
+    "网页版专题书脊展台、专属主题色与自托管宋体": "Programme spine showcase, custom themes & self-hosted serif fonts",
+    "网页版「专题」页顶部新增在映专题书脊手风琴展台，可按主题色切换浏览并速览片单；每个专题详情页启用专属馆藏主题色头图；全站标题宋体与等宽数字字体改为自托管子集，国内直连即可呈现一致的纸本印刷质感，桌面宽屏海报墙、个人排片与票根册同步放宽。": "The web Programmes tab now opens with an interactive colour-coded spine showcase and line-up preview, and each programme detail page uses its own archival hero palette. Display serif and monospace numeral fonts are now self-hosted subsets for fast, consistent typography everywhere, alongside wider desktop layouts for poster walls, personal plans, and ticket albums."
   }
 }
