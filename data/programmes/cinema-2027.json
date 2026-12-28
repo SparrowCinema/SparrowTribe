@@ -204,6 +204,9 @@
   },
   {
    "id": "twilight-2008",
+   "screeningNotes": {
+    "1/1-20:20-hz-mixc-yaao-hall-4": "伴手礼：官方海报和票根"
+   },
    "cn": "暮光之城",
    "o": "Twilight",
    "en": "Twilight",
@@ -2285,6 +2288,14 @@
    "hz-mixc-yaao",
    "dolby",
    "s2ro7bmh0"
+  ],
+  [
+   "1/1",
+   "20:20",
+   "twilight-2008",
+   "hz-mixc-yaao",
+   "hall-4",
+   "sfke7e4ho"
   ]
  ]
 }
