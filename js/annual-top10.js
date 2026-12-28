@@ -834,7 +834,7 @@ function atStudioHTML() {
   const rightHTML =
     '<section class="at-stage" id="at-stage" aria-label="' + esc(tr('海报预览与投票提交')) + '">' +
       '<div class="at-canvas-card">' +
-        '<div class="at-canvas-wrap"><canvas id="at-canvas" width="1200" height="1500"></canvas></div>' +
+        '<div class="at-canvas-wrap"><canvas id="at-canvas" width="1200" height="1600"></canvas></div>' +
         '<div class="at-rank-tools">' +
           '<div class="at-rank-tools-l">' +
             '<button type="button" class="at-tool-btn teal" data-at-duel' + (d.picks.length < 3 ? ' disabled' : '') + '>⚔️ ' + esc(tr('帮我排个序（两两 PK）')) + '</button>' +
@@ -1219,7 +1219,7 @@ function annualMyEntryHTML() {
   } else if (picksN > 0) {
     progLine = en ? ('In progress: ' + picksN + '/10 picked · Continue') : ('制作进度 ' + picksN + '/10 部 · 继续挑选与排位');
   } else {
-    progLine = en ? 'Not started · Pick 10 films & craft your 4:5 magazine poster' : '尚未开始 · 挑选你的 2026 年度十佳，生成 4:5 杂志海报';
+    progLine = en ? 'Not started · Pick 10 films & craft your 3:4 magazine poster' : '尚未开始 · 挑选你的 2026 年度十佳，生成 3:4 杂志海报';
   }
 
   const urls = atSamplePosterUrls(6);
