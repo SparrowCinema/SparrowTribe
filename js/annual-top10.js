@@ -954,7 +954,42 @@ function atResultsHTML() {
   '</div>';
 }
 
+// Keep picker positions in this page session, separate from the saved ballot.
+// Use the key attached at render time: click handlers change atState before rendering.
+const atPickerPositions = new Map();
+let atPickerQuery = '';
+function atRememberPicker(node) {
+  const key = node.dataset.atPosition;
+  if (!key || !node.isConnected) return;
+  atPickerPositions.set(key, { left: node.scrollLeft, top: node.scrollTop });
+}
+function atBindPicker(node, key) {
+  if (!node) return;
+  node.dataset.atPosition = key;
+  const saved = atPickerPositions.get(key);
+  if (saved) {
+    node.scrollLeft = saved.left;
+    node.scrollTop = saved.top;
+  }
+  // Also remember a scroll followed by navigation away without a studio render.
+  node.addEventListener('scroll', () => atRememberPicker(node), { passive: true });
+}
+function atPickerKey() {
+  // Don't retain a list of search terms. Each new query starts at its first result.
+  const mode = atState.expanded ? 'expanded' : 'strip';
+  if (atState.q) return 'search:' + mode;
+  return mode + ':' + atState.tab + ':' + atState.sort;
+}
+
 function atRender() {
+  main.querySelectorAll('[data-at-position]').forEach(atRememberPicker);
+  if (atState.q !== atPickerQuery) {
+    atPickerPositions.delete('search:strip');
+    atPickerPositions.delete('search:expanded');
+    atPickerQuery = atState.q;
+  }
+  const focused = document.activeElement;
+  const focusKey = focused?.dataset?.atPick ? 'atPick' : focused?.dataset?.atTab ? 'atTab' : '';
   const phase = atPhase();
   const modeSeg = phase === 'revealed'
     ? '<div class="at-mode-seg" role="group" aria-label="' + esc(tr('切换视图')) + '">' +
@@ -970,6 +1005,14 @@ function atRender() {
       modeSeg +
       (phase === 'revealed' && atState.view === 'results' ? atResultsHTML() : atStudioHTML()) +
     '</section>';
+
+  atBindPicker(main.querySelector('.at-tabs'), 'tabs');
+  atBindPicker(main.querySelector('.at-grid'), atPickerKey());
+  if (focusKey) {
+    const buttons = main.querySelectorAll(focusKey === 'atPick' ? '[data-at-pick]' : '[data-at-tab]');
+    const target = Array.from(buttons).find(el => el.dataset[focusKey] === focused.dataset[focusKey]);
+    target?.focus({ preventScroll: true });
+  }
 
   const cv = document.getElementById('at-canvas');
   if (cv) atPaintCanvas(cv);

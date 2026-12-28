@@ -84,7 +84,7 @@
         <input class="at-search-in" type="text" value="{{q}}" placeholder="{{L.t(i,'搜 2026 院线首映、重映或影展片名、导演…')}}" bindinput="onSearch" confirm-type="search" />
         <text wx:if="{{q}}" class="at-clear-q" bindtap="clearSearch">×</text>
       </view>
-      <scroll-view wx:if="{{!q}}" class="at-tabs" scroll-x enable-flex>
+      <scroll-view wx:if="{{!q}}" class="at-tabs" scroll-x enable-flex scroll-left="{{tabsLeft}}" bindscroll="rememberTabs">
         <view class="at-tab {{tab === item.id ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="setTab">{{item.label}}</view>
       </scroll-view>
       <text wx:if="{{scopeNote}}" class="at-scope-note">{{scopeNote}}</text>
@@ -97,19 +97,22 @@
         <view class="at-sort-btn" bindtap="toggleExpand">{{expanded ? L.t(i,'收起') : L.t(i,'展开全部') + ' (' + gridFilms.length + ')'}}</view>
       </view>
 
-      <scroll-view wx:if="{{!expanded && gridFilms.length}}" class="at-shelf" scroll-x enable-flex>
-        <view class="at-shelf-grid">
-          <view class="at-poster-item" wx:for="{{gridFilms}}" wx:key="id" data-id="{{item.id}}" bindtap="togglePick">
-            <view class="at-pbox {{item.rk ? 'sel' : ''}}">
-              <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
-              <view wx:else class="at-pph"><text>{{item.name}}</text></view>
-              <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
-              <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
+      <block wx:if="{{!expanded && gridFilms.length}}">
+        <scroll-view wx:for="{{shelf}}" wx:for-item="rail" wx:key="key" class="at-shelf" scroll-x enable-flex
+          data-key="{{rail.key}}" scroll-left="{{rail.left}}" bindscroll="rememberShelf">
+          <view class="at-shelf-grid">
+            <view class="at-poster-item" wx:for="{{gridFilms}}" wx:key="id" data-id="{{item.id}}" bindtap="togglePick">
+              <view class="at-pbox {{item.rk ? 'sel' : ''}}">
+                <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
+                <view wx:else class="at-pph"><text>{{item.name}}</text></view>
+                <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
+                <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
+              </view>
+              <text class="at-pname">{{item.name}}</text>
             </view>
-            <text class="at-pname">{{item.name}}</text>
           </view>
-        </view>
-      </scroll-view>
+        </scroll-view>
+      </block>
 
       <view wx:elif="{{expanded && gridFilms.length}}" class="at-grid-exp">
         <view class="at-poster-item exp" wx:for="{{gridFilms}}" wx:key="id" data-id="{{item.id}}" bindtap="togglePick">

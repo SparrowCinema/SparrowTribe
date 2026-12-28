@@ -164,3 +164,74 @@ assert(fs.readFileSync(mpVote, 'utf8').endsWith(fs.readFileSync(path.join(root, 
 assert(fs.readFileSync(mpPoster, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8')));
 
 console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
+
+// 10. The studio replaces its markup after every pick. Exercise the actual render
+// and click handlers with scrollers that, like fresh DOM nodes, always start at 0.
+{
+  const vm = require('node:vm');
+  const events = {};
+  const doc = { addEventListener(k, fn) { events[k] = fn; }, getElementById() { return null; } };
+  const rail = () => ({ isConnected: true, scrollLeft: 0, scrollTop: 0, dataset: {},
+    addEventListener(k, fn) { this[k] = fn; } });
+  const main = {
+    set innerHTML(html) {
+      if (this.grid) this.grid.isConnected = this.tabs.isConnected = false;
+      this.tabs = rail(); this.grid = rail();
+      this.poster = { dataset:{ atPick:'film' }, focus(options) { this.opts = options; } };
+    },
+    querySelectorAll(s) { return s === '[data-at-pick]' ? [this.poster] : this.grid ? [this.tabs, this.grid] : []; },
+    querySelector(s) { return s === '.at-tabs' ? this.tabs : this.grid; }
+  };
+  const ctx = vm.createContext({ document:doc, main, subBackHTML:()=>'' });
+  const run = src => vm.runInContext(src, ctx);
+  run(webJs);
+  run('atPhase=()=>"voting"; atHeroHTML=atStudioHTML=()=>""; atRender()');
+  const click = (attr, field, id) => events.click({ target: {
+    closest: sel => sel === '[data-at-' + attr + ']' ? {dataset:{[field]:id}} : null
+  } });
+  main.tabs.scrollLeft = 711;
+  main.grid.scrollLeft = 502;
+  doc.activeElement = main.poster;
+  click('pick', 'atPick', 'film');
+  assert(main.poster.opts.preventScroll);
+  assert.equal(main.grid.scrollLeft,502);
+  click('pick','atPick','film');
+  assert.equal(main.grid.scrollLeft,502);
+  doc.activeElement = null;
+  click('tab','atTab','pingyao-2026');
+  assert.equal(main.tabs.scrollLeft,711);
+  assert.equal(main.grid.scrollLeft,0);
+  main.grid.scrollLeft = 245;
+  click('expand','atExpand','');
+  main.grid.scrollTop = 604;
+  click('pick','atPick','film');
+  assert.equal(main.grid.scrollTop,604);
+  click('expand','atExpand','');
+  assert.equal(main.grid.scrollLeft,245);
+  click('tab','atTab','main-2026');
+  assert.equal(main.grid.scrollLeft,502);
+  run('atState.q="test";atRender()');
+  assert.equal(main.grid.scrollLeft,0);
+  main.grid.scrollLeft = 83;
+  run('atRender()');
+  assert.equal(main.grid.scrollLeft,83);
+  run('atState.q="";atRender()');
+  assert.equal(main.grid.scrollLeft,502);
+
+  let page;
+  const mp = fs.readFileSync(path.join(root, 'miniprogram/packages/share/top10-2026/top10-2026.js'), 'utf8');
+  vm.runInNewContext(mp, { require:()=>({tr:x=>x,isEn:()=>false}), getApp:()=>({}), Page:def=>{page=def;} });
+  const tabs = [{id:'a',label:'A'},{id:'b',label:'B'}];
+  const patch = (tab,rk) => page.pickerPatch(tab,tabs,[{id:'film',rk}],'','default');
+  Object.assign(page.data,patch('a',0));
+  page.rememberTabs({detail:{scrollLeft:344}});
+  page.rememberShelf({currentTarget:{dataset:{key:page.data.shelf[0].key}},detail:{scrollLeft:416}});
+  const picked = patch('a',1);
+  assert.equal(picked['gridFilms[0].rk'],1);
+  assert(!picked.gridFilms && !picked.tabs);
+  assert.equal(picked.tabsLeft,344);
+  Object.assign(page.data,patch('b',0));
+  assert.equal(page.data.shelf[0].left,0);
+  assert.equal(patch('a',0).shelf[0].left,416);
+  console.log('PASS: annual picker tab, shelf, expanded grid, search and mini-program positions.');
+}

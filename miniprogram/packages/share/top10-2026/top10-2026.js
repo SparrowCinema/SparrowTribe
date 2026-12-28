@@ -73,6 +73,8 @@ Page({
     view: 'studio',
     lens: 'main',
     tabs: [],
+    tabsLeft: 0,
+    shelf: [],
     tab: 'main-2026',
     scopeNote: '',
     sort: 'default',
@@ -182,6 +184,42 @@ Page({
     const f = idx.F[it.id];
     if (!f) return { id: it.id, custom: false, name: it.id, dir: '', y: '', poster: '' };
     return { id: f.id, custom: false, name: en ? (f.en || f.cn) : f.cn, dir: f.dir || '', y: f.y || '', poster: U.thumb(f) };
+  },
+
+  // Native scroll views keep their nodes while picking. Save offsets only on
+  // the page instance, without sending a setData for every scroll event.
+  rememberTabs(e) { this._tabsLeft = Math.max(0, e.detail.scrollLeft); },
+  rememberShelf(e) {
+    const key = e.currentTarget.dataset.key;
+    if (key === this.data.shelf[0]?.key) this._shelfLeft.set(key, Math.max(0, e.detail.scrollLeft));
+  },
+  pickerPatch(tab, tabs, gridFilms, q, sort) {
+    if (!this._shelfLeft) this._shelfLeft = new Map();
+    if (this._pickerQuery !== q) {
+      this._shelfLeft.delete(this._searchKey);
+      this._searchSeq = (this._searchSeq || 0) + 1;
+      this._searchKey = 'search:' + this._searchSeq;
+      this._pickerQuery = q;
+    }
+    const key = q ? this._searchKey : tab + ':' + sort;
+    const patch = { tabsLeft: this._tabsLeft || 0 };
+    if (JSON.stringify(tabs) !== JSON.stringify(this.data.tabs)) patch.tabs = tabs;
+    // Key the single horizontal shelf so switching lists resets even when
+    // the previous and next initial scroll-left bindings both equal zero.
+    const old = this.data.shelf[0], left = this._shelfLeft.get(key) || 0;
+    if (!old || old.key !== key || old.left !== left) {
+      patch.shelf = [{ key, left }];
+    }
+    const prev = this.data.gridFilms;
+    if (prev.length !== gridFilms.length || gridFilms.some((f, i) =>
+      ['id', 'name', 'poster', 'corner'].some(k => f[k] !== prev[i][k]))) {
+      patch.gridFilms = gridFilms;
+    } else {
+      gridFilms.forEach((f, i) => {
+        if (prev[i].rk !== f.rk) patch['gridFilms[' + i + '].rk'] = f.rk;
+      });
+    }
+    return patch;
   },
 
   render() {
@@ -393,10 +431,9 @@ Page({
       ballotCount: this._remote && typeof this._remote.ballotCount === 'number' ? this._remote.ballotCount : null,
       voted,
       view,
-      tabs,
+      ...this.pickerPatch(tab, tabs, gridFilms, q, sort),
       tab,
       scopeNote,
-      gridFilms,
       picksView,
       bonusView,
       bonusMatches,
