@@ -116,6 +116,24 @@ fs.writeFileSync(path.join(root,'cloudfunctions/plan/psync.js'),head+psync);
 const tasteIds=[...new Set(allFilmIds)].sort(); // 趣味评分登记全部影片，不受兜底精简影响
 fs.writeFileSync(path.join(root,'backend/taste-films.sql'),"-- Allow only real catalogue films. Re-run after adding films.\ninsert into sparrow_taste.films(id) values\n"+tasteIds.map(id=>"('"+id.replace(/'/g,"''")+"')").join(',\n')+"\non conflict do nothing;\n");
 
+// 2026 年度十佳票选（网站与小程序分包共用）：复制到 packages/share/utils（不占主包），并生成 2026 合法片库白名单 SQL
+{
+  const shareUtils = path.join(root, 'miniprogram/packages/share/utils');
+  fs.mkdirSync(shareUtils, { recursive: true });
+  fs.writeFileSync(path.join(shareUtils, 'annual-vote.js'), '/* 由 tools/build-fallback.js 从 shared/annual-vote.js 复制，请改 shared/annual-vote.js 后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/annual-vote.js'), 'utf8'));
+  fs.writeFileSync(path.join(shareUtils, 'annual-poster.js'), '/* 由 tools/build-fallback.js 从 shared/annual-poster.js 复制，请改 shared/annual-poster.js 后重新运行。 */\n' + fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8'));
+  const AV = require(path.join(root, 'shared/annual-vote.js'));
+  const full = build({ minimal: false, today: TODAY }).data;
+  const elig2026 = [...AV.eligibleFilmIds(full.films, full.programmes, 2026)].sort();
+  fs.writeFileSync(path.join(root, 'backend/annual-films-2026.sql'),
+    '-- Eligible 2026 cinema + 2026 festival films for Sparrow Annual Top 10 poll. Re-run after adding 2026 films.\n' +
+    'insert into sparrow_annual.films(year, id) values\n' +
+    elig2026.map(id => "(2026,'" + id.replace(/'/g, "''") + "')").join(',\n') +
+    '\non conflict do nothing;\n'
+  );
+  console.log('annual-vote/poster copied · 2026 eligible films:', elig2026.length);
+}
+
 // 定位：城市中心坐标 data/cities.json 复制给小程序（utils/cities.js），由 utils/locate.js 使用
 fs.writeFileSync(path.join(root, 'miniprogram/utils/cities.js'), '/* 由 tools/build-fallback.js 从 data/cities.json 生成，请勿直接修改。 */\nmodule.exports = ' + JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8')).cities) || {}) + ';\n');
 

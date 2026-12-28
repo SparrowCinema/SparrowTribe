@@ -484,3 +484,13 @@
 /* 液态玻璃底栏（custom-tab-bar）浮在页面上：留出它的高度，回到顶部按钮也抬到它上面 */
 page { --tabh: calc(136 * var(--r) + env(safe-area-inset-bottom)); }
 .mp-ver { margin: calc(36 * var(--r)) 0 calc(12 * var(--r)); text-align: center; font-size: var(--t-xs); color: var(--muted); opacity: .72; letter-spacing: calc(1 * var(--r)); }
+
+/* 2026 年度十佳票选入口卡 */
+.at-my-card { display: flex; align-items: center; justify-content: space-between; gap: calc(18 * var(--r)); margin: calc(24 * var(--r)) 0 calc(8 * var(--r)); padding: calc(26 * var(--r)) calc(28 * var(--r)); border: calc(2 * var(--r)) solid var(--accent); border-radius: calc(24 * var(--r)); background: var(--surface); }
+.at-my-card.hv { background: var(--chip); }
+.at-my-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(6 * var(--r)); }
+.at-my-k { font-size: calc(18 * var(--fr)); letter-spacing: calc(1.5 * var(--r)); color: var(--accent); font-weight: 700; }
+.at-my-t { font-size: calc(28 * var(--fr)); font-weight: 800; color: var(--fg); line-height: 1.3; }
+.at-my-s { font-size: calc(21 * var(--fr)); color: var(--muted); line-height: 1.5; }
+.at-my-go { flex: none; font-size: calc(34 * var(--fr)); color: var(--accent); line-height: 1; }
+

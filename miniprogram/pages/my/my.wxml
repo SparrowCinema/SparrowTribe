@@ -125,6 +125,14 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
   <view class="my-library-links"><view data-mode="planned" bindtap="openLibrary">{{L.t(i,'已加入排片')}} ↗</view><view data-mode="watched" bindtap="openLibrary">{{L.t(i,'已看过')}} ↗</view><view data-mode="qa" bindtap="openLibrary">{{L.t(i,'主创映后场')}} ↗</view><view bindtap="toTasteCompare">{{L.t(i,'口味对比')}} ↗</view></view>
   </view>
  </view>
+ <view class="at-my-card" hover-class="hv" bindtap="toTop10">
+  <view class="at-my-copy">
+   <text class="at-my-k mono">{{i.__en ? '2026 ANNUAL TOP 10 · CLOSES JAN 31 · REVEALS FEB 2' : '2026 ANNUAL TOP 10 · 01.31 封票 · 02.02 开榜'}}</text>
+   <text class="at-my-t">{{L.t(i,'2026 年度十佳票选 & 个人海报')}}</text>
+   <text class="at-my-s">{{L.t(i,'1 分钟生成个人年度十佳海报 · 同步投票选出护照总榜')}}</text>
+  </view>
+  <text class="at-my-go">›</text>
+ </view>
  <view class="my-group">{{L.t(i,'我的电影')}} <text wx:if="{{!i.__en}}" class="mono">MY CINEMA</text></view>
  <view class="menu card">
   <view class="me-row" hover-class="hv" bindtap="openLibrary" data-mode="want"><image class="me-ic" src="/images/menu/want.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'想看清单')}}</text><text class="me-s">{{wantSub}}</text></view><text class="me-go">›</text></view>

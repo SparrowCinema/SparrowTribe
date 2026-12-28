@@ -81,4 +81,6 @@ require('child_process').execFileSync(process.execPath, [require('path').join(__
 
 require('./check-mini-studio.js');
 require('./check-mp-cold-start.js');
+require('./check-annual-vote.js');
+
 

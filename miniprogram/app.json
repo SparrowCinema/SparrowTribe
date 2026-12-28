@@ -33,7 +33,8 @@
       "root": "packages/share",
       "name": "share",
       "pages": [
-        "taste-compare/taste-compare"
+        "taste-compare/taste-compare",
+        "top10-2026/top10-2026"
       ]
     }
   ],

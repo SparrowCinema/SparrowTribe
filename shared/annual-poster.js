@@ -1,0 +1,603 @@
+/* 麻雀观影护照 · 2026 年度十佳个人海报画布渲染器（UMD，零 DOM / 零 wx 依赖）
+ * 网站（shared/annual-poster.js，window.SparrowAnnualPoster）与小程序分包
+ * （miniprogram/packages/share/utils/annual-poster.js，由 tools/build-fallback.js 复制）共用同一套排版与配色。
+ *
+ * 画布比例 4:5（1200 × 1500），支持 3 种版式（tiers / grid / editorial）与 4 套主题（paper / bordeaux / noir / archive）。
+ *
+ * draw(ctx, opts) 的 opts：
+ *   layout: 'tiers' | 'grid' | 'editorial'
+ *   theme:  'paper' | 'bordeaux' | 'noir' | 'archive'
+ *   title, subtitle, holder
+ *   unordered: boolean
+ *   showRank: boolean (默认 true)
+ *   voted: boolean (是否已提交计入总榜，画上「2026 观众评委」印记)
+ *   items: [{ id, title, en, dir, y, img, blurb, custom }] (1..10)
+ *   bonus: [{ id, title }] (0..3)
+ *   qr: 二维码布尔矩阵（网站） | qrImg: 小程序码 Image（小程序）
+ *   en: boolean
+ */
+(function (root) {
+  'use strict';
+
+  const W = 1200;
+  const H = 1500;
+  const SERIF = '"Noto Serif SC","Songti SC","STSong",Georgia,serif';
+  const SANS = '"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif';
+  const MONO = '"IBM Plex Mono","SF Mono",Menlo,monospace';
+  const CJK = /[　-〿㐀-鿿＀-￯]/;
+
+  const THEMES = {
+    paper: {
+      id: 'paper', name: '暖纸刊物', nameEn: 'Archival Paper',
+      bg: '#f6efe2', card: '#fbf7ef', ink: '#261d14', muted: '#756653',
+      line: '#ddd0ba', accent: '#8e2a22', gold: '#b58d46', badgeBg: '#261d14', badgeFg: '#fbf7ef',
+      footBg: '#261d14', footFg: '#fbf7ef', footMuted: 'rgba(251,247,239,0.68)', dark: false
+    },
+    bordeaux: {
+      id: 'bordeaux', name: '酒红特刊', nameEn: 'Bordeaux Special',
+      bg: '#4e1a20', card: '#5e232a', ink: '#fbf5e8', muted: '#dfb9b0',
+      line: 'rgba(245,222,188,0.22)', accent: '#e3b868', gold: '#e3b868', badgeBg: '#e3b868', badgeFg: '#351115',
+      footBg: '#361015', footFg: '#fbf5e8', footMuted: 'rgba(251,245,232,0.68)', dark: true
+    },
+    noir: {
+      id: 'noir', name: '暗夜银幕', nameEn: 'Cinema Noir',
+      bg: '#131110', card: '#1e1b18', ink: '#f5efe5', muted: '#a4998b',
+      line: 'rgba(245,239,229,0.16)', accent: '#e0705e', gold: '#d8b46c', badgeBg: '#d8b46c', badgeFg: '#141210',
+      footBg: '#0b0a09', footFg: '#f5efe5', footMuted: 'rgba(245,239,229,0.62)', dark: true
+    },
+    archive: {
+      id: 'archive', name: '胶片档案', nameEn: 'Film Archive',
+      bg: '#ecefe9', card: '#f7f9f5', ink: '#1d2522', muted: '#5d6b65',
+      line: '#ced6cd', accent: '#2c6f6a', gold: '#9b7b3e', badgeBg: '#2c6f6a', badgeFg: '#f7f9f5',
+      footBg: '#1d2522', footFg: '#f7f9f5', footMuted: 'rgba(247,249,245,0.68)', dark: false
+    }
+  };
+
+  const LAYOUTS = [
+    { id: 'tiers', name: '金字塔', nameEn: 'Tiers' },
+    { id: 'grid', name: '海报墙', nameEn: 'Mosaic' },
+    { id: 'editorial', name: '影评卡', nameEn: 'Editorial' }
+  ];
+
+  function rr(c, x, y, w, h, r) {
+    const R = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + R, y);
+    c.arcTo(x + w, y, x + w, y + h, R);
+    c.arcTo(x + w, y + h, x, y + h, R);
+    c.arcTo(x, y + h, x, y, R);
+    c.arcTo(x, y, x + w, y, R);
+    c.closePath();
+  }
+
+  function wrapLines(c, text, maxW) {
+    text = String(text || '').trim();
+    if (!text) return [];
+    const out = [];
+    let line = '';
+    if (!CJK.test(text) && /\s/.test(text)) {
+      text.split(/\s+/).forEach(w => {
+        const next = line ? line + ' ' + w : w;
+        if (c.measureText(next).width > maxW && line) { out.push(line); line = w; }
+        else line = next;
+      });
+    } else {
+      for (const ch of text) {
+        if (c.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; }
+        else line += ch;
+      }
+    }
+    if (line) out.push(line);
+    for (let i = 1; i < out.length; i++) {
+      const m = out[i].match(/^[：:，,、。.！!？?）)」』·]+/);
+      if (m) { out[i - 1] += m[0]; out[i] = out[i].slice(m[0].length); }
+    }
+    return out.filter(Boolean);
+  }
+
+  function clamp(c, text, maxW, maxLines) {
+    const ls = wrapLines(c, text, maxW);
+    if (ls.length <= maxLines) return ls;
+    const cut = ls.slice(0, maxLines);
+    cut[maxLines - 1] = cut[maxLines - 1].replace(/.$/, '') + '…';
+    return cut;
+  }
+
+  function drawCover(c, im, x, y, w, h, r) {
+    c.save();
+    rr(c, x, y, w, h, r);
+    c.clip();
+    const iw0 = im.width || im.naturalWidth || 1;
+    const ih0 = im.height || im.naturalHeight || 1;
+    const s = Math.max(w / iw0, h / ih0);
+    const iw = iw0 * s, ih = ih0 * s;
+    c.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    c.restore();
+  }
+
+  function drawPlaceholder(c, x, y, w, h, r, item, th) {
+    c.save();
+    rr(c, x, y, w, h, r);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 2;
+    c.stroke();
+    c.clip();
+    // Subtle decorative corner line
+    c.fillStyle = th.accent;
+    c.fillRect(x, y, w, Math.max(4, Math.round(h * 0.018)));
+    const title = (item && item.title) || '—';
+    const fs = Math.max(18, Math.min(34, Math.round(w * 0.13)));
+    c.fillStyle = th.ink;
+    c.font = '800 ' + fs + 'px ' + SERIF;
+    c.textAlign = 'center';
+    const lines = clamp(c, title, w - 24, 3);
+    const lh = fs * 1.3;
+    const startY = y + h * 0.5 - ((lines.length - 1) * lh) / 2 + fs * 0.35;
+    lines.forEach((l, i) => c.fillText(l, x + w / 2, startY + i * lh));
+    if (item && (item.dir || item.y)) {
+      c.fillStyle = th.muted;
+      c.font = '500 ' + Math.max(13, Math.round(fs * 0.52)) + 'px ' + SANS;
+      const meta = [item.y, item.dir].filter(Boolean).join(' · ');
+      c.fillText(clamp(c, meta, w - 24, 1)[0] || '', x + w / 2, y + h - 18);
+    }
+    c.restore();
+  }
+
+  function drawPosterCard(c, x, y, w, h, r, item, rankNum, th, opts) {
+    c.save();
+    c.shadowColor = th.dark ? 'rgba(0,0,0,0.45)' : 'rgba(38,29,20,0.16)';
+    c.shadowBlur = 16;
+    c.shadowOffsetY = 6;
+    rr(c, x, y, w, h, r);
+    c.fillStyle = th.card;
+    c.fill();
+    c.restore();
+
+    if (item && item.img) drawCover(c, item.img, x, y, w, h, r);
+    else drawPlaceholder(c, x, y, w, h, r, item, th);
+
+    // Subtle border
+    c.save();
+    rr(c, x, y, w, h, r);
+    c.strokeStyle = th.dark ? 'rgba(255,255,255,0.12)' : 'rgba(38,29,20,0.08)';
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    if (rankNum && opts.showRank) {
+      if (opts.bigNum) {
+        // Editorial large numeral at bottom-left with gradient legibility scrim (Tiers #1-#3)
+        c.clip();
+        const grad = c.createLinearGradient(x, y + h * 0.58, x, y + h);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.72)');
+        c.fillStyle = grad;
+        c.fillRect(x, y + h * 0.58, w, h * 0.42);
+        const fs = Math.round(Math.min(112, w * 0.34));
+        c.font = '900 ' + fs + 'px ' + SERIF;
+        c.fillStyle = '#fffaf0';
+        c.textAlign = 'left';
+        c.textBaseline = 'alphabetic';
+        c.fillText(String(rankNum), x + 16, y + h - 14);
+      } else {
+        // Crisp circular rank badge at top-left
+        const rad = Math.max(16, Math.min(22, Math.round(w * 0.11)));
+        const cx = x + rad + 8, cy = y + rad + 8;
+        c.fillStyle = rankNum <= 3 ? th.accent : th.badgeBg;
+        c.beginPath();
+        c.arc(cx, cy, rad, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.4)';
+        c.lineWidth = 1.5;
+        c.stroke();
+        c.fillStyle = rankNum <= 3 ? '#fffaf0' : th.badgeFg;
+        c.font = '700 ' + Math.round(rad * 0.95) + 'px ' + MONO;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(String(rankNum), cx, cy + 1);
+      }
+    }
+    c.restore();
+  }
+
+  function drawHeader(c, th, o) {
+    const en = !!o.en;
+    // Top ribbon bar
+    c.fillStyle = th.accent;
+    c.fillRect(0, 0, W, 10);
+
+    // Subtle film-sprocket motif for archive theme
+    if (th.id === 'archive') {
+      c.fillStyle = th.line;
+      for (let x = 36; x < W - 36; x += 48) {
+        rr(c, x, 20, 22, 10, 3);
+        c.fill();
+      }
+    }
+
+    const kickerY = th.id === 'archive' ? 66 : 58;
+    c.fillStyle = th.accent;
+    c.font = '700 20px ' + MONO;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillText('SPARROW FILM PASSPORT · 2026 BEST 10', 60, kickerY);
+
+    if (o.voted) {
+      const badge = en ? '2026 VOTER' : '2026 观众评委';
+      c.font = '700 18px ' + SANS;
+      const bw = c.measureText(badge).width + 28;
+      const bx = W - 60 - bw, by = kickerY - 22;
+      rr(c, bx, by, bw, 32, 999);
+      c.fillStyle = th.dark ? 'rgba(227,184,104,0.18)' : 'rgba(142,42,34,0.10)';
+      c.fill();
+      c.strokeStyle = th.accent;
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.fillStyle = th.accent;
+      c.textAlign = 'center';
+      c.fillText(badge, bx + bw / 2, kickerY - 1);
+    }
+
+    const title = String(o.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳')).trim();
+    c.fillStyle = th.ink;
+    c.font = '900 54px ' + SERIF;
+    c.textAlign = 'left';
+    const tLines = clamp(c, title, W - 120, 1);
+    const titleY = kickerY + 64;
+    c.fillText(tLines[0] || '', 60, titleY);
+
+    const subParts = [];
+    if (o.subtitle) subParts.push(String(o.subtitle).trim());
+    if (o.unordered) subParts.push(en ? 'Unordered' : '不分先后');
+    if (o.holder) subParts.push((en ? 'By ' : '观影护照 · ') + String(o.holder).trim());
+    const subY = titleY + 38;
+    if (subParts.length) {
+      c.fillStyle = th.muted;
+      c.font = '500 23px ' + SANS;
+      c.fillText(clamp(c, subParts.join(' · '), W - 120, 1)[0] || '', 60, subY);
+    }
+
+    const lineY = subParts.length ? subY + 22 : titleY + 24;
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(60, lineY);
+    c.lineTo(W - 60, lineY);
+    c.stroke();
+    return lineY + 24;
+  }
+
+  function drawIndexBlock(c, x, y, w, h, items, th, o) {
+    c.save();
+    rr(c, x, y, w, h, 14);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    const padX = 22, padY = 24;
+    const count = items.length;
+    const rowH = Math.min(44, Math.floor((h - padY * 2) / Math.max(count, 1)));
+    const fs = rowH >= 38 ? 22 : rowH >= 32 ? 20 : 18;
+
+    items.forEach((it, idx) => {
+      const ry = y + padY + idx * rowH + fs;
+      if (ry > y + h - 10) return;
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      const label = o.unordered || !o.showRank ? '·' : String(idx + 1).padStart(2, '0');
+      c.fillStyle = idx < 3 && !o.unordered && o.showRank ? th.accent : th.muted;
+      c.font = '700 ' + (fs - 2) + 'px ' + MONO;
+      c.fillText(label, x + padX, ry);
+
+      const tx = x + padX + (o.unordered || !o.showRank ? 22 : 38);
+      c.fillStyle = th.ink;
+      c.font = (idx < 3 ? '700 ' : '500 ') + fs + 'px ' + SANS;
+      const name = it.title || it.cn || it.id || '';
+      c.fillText(clamp(c, name, w - (tx - x) - padX, 1)[0] || '', tx, ry);
+    });
+    c.restore();
+  }
+
+  function drawTiers(c, startY, endY, items, th, o) {
+    const pad = 60, innerW = W - pad * 2;
+    const n = items.length;
+    const showRank = o.showRank !== false && !o.unordered;
+
+    // Adaptive top row for 1..10 items
+    const topCount = Math.min(3, n);
+    const gap1 = 18;
+    const w1 = topCount === 1 ? 340 : topCount === 2 ? 360 : Math.floor((innerW - gap1 * 2) / 3);
+    const h1 = Math.min(495, Math.round(w1 * 1.46));
+    const x1Start = topCount < 3 ? Math.round((W - (w1 * topCount + gap1 * (topCount - 1))) / 2) : pad;
+
+    for (let i = 0; i < topCount; i++) {
+      drawPosterCard(c, x1Start + i * (w1 + gap1), startY, w1, h1, 12, items[i], i + 1, th, { showRank, bigNum: true });
+    }
+
+    const restY = startY + h1 + 20;
+    const availH = Math.max(220, endY - restY);
+
+    if (n <= 3) {
+      // Show a handsome quote + list card underneath for 1..3 picks
+      drawIndexBlock(c, pad, restY, innerW, Math.min(availH, 240), items, th, o);
+      return;
+    }
+
+    // Left 62% holds row 2 (#4-#6) & row 3 (#7-#10); right 38% holds full numbered index
+    const leftW = Math.round(innerW * 0.62);
+    const rightX = pad + leftW + 20;
+    const rightW = innerW - leftW - 20;
+
+    const midItems = items.slice(3, 6);
+    const botItems = items.slice(6, 10);
+
+    if (!botItems.length) {
+      // Only 4..6 items: 3 large cards in mid row
+      const g2 = 14, w2 = Math.floor((leftW - g2 * 2) / 3);
+      const h2 = Math.min(availH, Math.round(w2 * 1.48));
+      midItems.forEach((it, i) => {
+        drawPosterCard(c, pad + i * (w2 + g2), restY, w2, h2, 10, it, i + 4, th, { showRank, bigNum: false });
+      });
+    } else {
+      const g2 = 14;
+      const w2 = Math.floor((leftW - g2 * 2) / 3);
+      const h2 = Math.min(Math.floor((availH - 16) * 0.56), Math.round(w2 * 1.45));
+      midItems.forEach((it, i) => {
+        drawPosterCard(c, pad + i * (w2 + g2), restY, w2, h2, 10, it, i + 4, th, { showRank, bigNum: false });
+      });
+
+      const g3 = 12;
+      const row3Y = restY + h2 + 16;
+      const w3 = Math.floor((leftW - g3 * 3) / 4);
+      const h3 = Math.min(availH - h2 - 16, Math.round(w3 * 1.45));
+      botItems.forEach((it, i) => {
+        drawPosterCard(c, pad + i * (w3 + g3), row3Y, w3, h3, 8, it, i + 7, th, { showRank, bigNum: false });
+      });
+    }
+
+    drawIndexBlock(c, rightX, restY, rightW, availH, items, th, o);
+  }
+
+  function drawGrid(c, startY, endY, items, th, o) {
+    const pad = 60, innerW = W - pad * 2, availH = endY - startY;
+    const showRank = o.showRank !== false && !o.unordered;
+    const cols = 4, gapX = 18, gapY = 18;
+    const cw = Math.floor((innerW - gapX * (cols - 1)) / cols);
+    const ch = Math.min(Math.floor((availH - gapY * 2) / 3), Math.round(cw * 1.46));
+
+    items.forEach((it, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = pad + col * (cw + gapX);
+      const y = startY + row * (ch + gapY);
+      drawPosterCard(c, x, y, cw, ch, 10, it, idx + 1, th, { showRank, bigNum: false });
+    });
+
+    // Place numbered index in bottom-right 2 cells when items <= 10 (row 2, cols 2..3)
+    if (items.length <= 10) {
+      const ix = pad + 2 * (cw + gapX);
+      const iy = startY + 2 * (ch + gapY);
+      const iw = cw * 2 + gapX;
+      drawIndexBlock(c, ix, iy, iw, ch, items, th, o);
+    }
+  }
+
+  function drawEditorial(c, startY, endY, items, th, o) {
+    const pad = 60, innerW = W - pad * 2;
+    const showRank = o.showRank !== false && !o.unordered;
+    const en = !!o.en;
+
+    // #1 Hero Card
+    const hero = items[0];
+    const heroH = 310;
+    c.save();
+    rr(c, pad, startY, innerW, heroH, 16);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.5;
+    c.stroke();
+    c.restore();
+
+    if (hero) {
+      const pw = 186, ph = 270;
+      drawPosterCard(c, pad + 20, startY + 20, pw, ph, 10, hero, 1, th, { showRank, bigNum: false });
+      const tx = pad + 20 + pw + 32;
+      const tw = pad + innerW - tx - 26;
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = th.accent;
+      c.font = '700 18px ' + MONO;
+      c.fillText(o.unordered ? (en ? 'FEATURED PICK' : '年度私心推荐') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度最佳'), tx, startY + 56);
+
+      c.fillStyle = th.ink;
+      c.font = '900 42px ' + SERIF;
+      const tLines = clamp(c, hero.title || '', tw, 2);
+      tLines.forEach((l, i) => c.fillText(l, tx, startY + 108 + i * 52));
+
+      let metaY = startY + 108 + tLines.length * 52 + 2;
+      const meta = [hero.y, hero.dir].filter(Boolean).join(' · ');
+      if (meta) {
+        c.fillStyle = th.muted;
+        c.font = '500 22px ' + SANS;
+        c.fillText(clamp(c, meta, tw, 1)[0] || '', tx, metaY);
+        metaY += 36;
+      }
+
+      if (hero.blurb) {
+        c.fillStyle = th.ink;
+        c.font = 'italic 500 24px ' + SERIF;
+        const bLines = clamp(c, '“' + hero.blurb + '”', tw, 2);
+        bLines.forEach((l, i) => c.fillText(l, tx, Math.min(startY + heroH - 22, metaY + 12 + i * 34)));
+      }
+    }
+
+    // Remaining #2..#10 in 2 crisp columns
+    const rest = items.slice(1);
+    if (!rest.length) return;
+    const listY = startY + heroH + 22;
+    const availH = Math.max(200, endY - listY);
+    const cols = rest.length <= 4 ? 1 : 2;
+    const gapX = 20, gapY = 12;
+    const colW = cols === 1 ? innerW : Math.floor((innerW - gapX) / 2);
+    const rowsPerCol = Math.ceil(rest.length / cols);
+    const rowH = Math.min(132, Math.floor((availH - gapY * (rowsPerCol - 1)) / rowsPerCol));
+
+    rest.forEach((it, idx) => {
+      const col = cols === 1 ? 0 : (idx < rowsPerCol ? 0 : 1);
+      const row = cols === 1 ? idx : (idx < rowsPerCol ? idx : idx - rowsPerCol);
+      const x = pad + col * (colW + gapX);
+      const y = listY + row * (rowH + gapY);
+
+      c.save();
+      rr(c, x, y, colW, rowH, 12);
+      c.fillStyle = th.card;
+      c.fill();
+      c.strokeStyle = th.line;
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.restore();
+
+      const ph = rowH - 18, pw = Math.round(ph * 0.68);
+      drawPosterCard(c, x + 10, y + 9, pw, ph, 6, it, 0, th, { showRank: false });
+
+      const rk = idx + 2;
+      const tx = x + 10 + pw + 16;
+      const tw = x + colW - tx - 14;
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+
+      const rkStr = showRank ? (rk <= 3 ? '(' + rk + ')' : String(rk).padStart(2, '0')) : '·';
+      c.fillStyle = rk <= 3 && showRank ? th.accent : th.muted;
+      c.font = '700 22px ' + MONO;
+      c.fillText(rkStr, tx, y + 36);
+
+      c.fillStyle = th.ink;
+      c.font = '700 24px ' + SANS;
+      const rkW = c.measureText(rkStr).width + 10;
+      c.fillText(clamp(c, it.title || '', tw - rkW, 1)[0] || '', tx + rkW, y + 36);
+
+      const subText = it.blurb ? ('“' + it.blurb + '”') : [it.y, it.dir].filter(Boolean).join(' · ');
+      if (subText && rowH >= 74) {
+        c.fillStyle = th.muted;
+        c.font = (it.blurb ? 'italic 400 ' : '400 ') + '18px ' + SANS;
+        c.fillText(clamp(c, subText, tw, 1)[0] || '', tx, y + 68);
+      }
+    });
+  }
+
+  function drawBonusStrip(c, y, bonus, th, en) {
+    const pad = 60, innerW = W - pad * 2, h = 56;
+    c.save();
+    rr(c, pad, y, innerW, h, 10);
+    c.fillStyle = th.card;
+    c.fill();
+    c.strokeStyle = th.line;
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    const lab = en ? 'SPECIAL MENTIONS' : '特别提及';
+    c.fillStyle = th.accent;
+    c.font = '700 18px ' + MONO;
+    c.fillText('✦ ' + lab, pad + 18, y + h / 2 + 1);
+    const lw = c.measureText('✦ ' + lab).width + 20;
+
+    c.fillStyle = th.ink;
+    c.font = '500 20px ' + SANS;
+    const names = bonus.map(b => b.title || b.cn || b.id).filter(Boolean).join('  /  ');
+    c.fillText(clamp(c, names, innerW - lw - 36, 1)[0] || '', pad + 18 + lw, y + h / 2 + 1);
+    c.restore();
+    return h;
+  }
+
+  function drawFooter(c, fy, th, o) {
+    const en = !!o.en;
+    const fh = H - fy;
+    c.fillStyle = th.footBg;
+    c.fillRect(0, fy, W, fh);
+
+    const Q = 112;
+    const qx = W - 60 - Q;
+    const qy = fy + Math.round((fh - Q) / 2);
+
+    if (o.qrImg || o.qr) {
+      c.fillStyle = '#ffffff';
+      rr(c, qx - 8, qy - 8, Q + 16, Q + 16, 12);
+      c.fill();
+      if (o.qrImg) {
+        c.drawImage(o.qrImg, qx, qy, Q, Q);
+      } else if (o.qr) {
+        const m = o.qr, n = m.length, s = Q / n;
+        c.fillStyle = '#1b140e';
+        for (let r = 0; r < n; r++) {
+          for (let k = 0; k < n; k++) {
+            if (m[r][k]) c.fillRect(qx + k * s, qy + r * s, Math.ceil(s), Math.ceil(s));
+          }
+        }
+      }
+    }
+
+    const tx = 60;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = th.gold;
+    c.font = 'italic 900 30px ' + SERIF;
+    c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, fy + 58);
+
+    c.fillStyle = th.footFg;
+    c.font = '500 21px ' + SANS;
+    c.fillText(en ? '2026 Audience Top 10 Poll · Join & Vote' : '2026 观众年度十佳票选 · 扫码生成你的十佳并投票', tx, fy + 94);
+
+    c.fillStyle = th.footMuted;
+    c.font = '400 17px ' + MONO;
+    c.fillText('sparrowcinema.org/#top10-2026  ·  2027.01.31 ' + (en ? 'Closes' : '封票') + ' · 02.02 ' + (en ? 'Reveals' : '开榜'), tx, fy + 128);
+  }
+
+  function draw(c, o) {
+    const opts = o || {};
+    const th = THEMES[opts.theme] || THEMES.paper;
+    const layout = opts.layout || 'tiers';
+    const items = (opts.items || []).slice(0, 10);
+    const bonus = opts.showBonus === false ? [] : (opts.bonus || []).slice(0, 3);
+
+    c.save();
+    c.fillStyle = th.bg;
+    c.fillRect(0, 0, W, H);
+
+    const startY = drawHeader(c, th, opts);
+    const footH = 160;
+    const footY = H - footH;
+    const bonusH = bonus.length ? 74 : 0;
+    const contentEndY = footY - 22 - bonusH;
+
+    if (!items.length) {
+      c.fillStyle = th.muted;
+      c.font = '500 28px ' + SANS;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(opts.en ? 'Pick films on the left to build your Best 10' : '选择影片，实时生成你的 2026 年度十佳海报', W / 2, (startY + contentEndY) / 2);
+    } else if (layout === 'grid') {
+      drawGrid(c, startY, contentEndY, items, th, opts);
+    } else if (layout === 'editorial') {
+      drawEditorial(c, startY, contentEndY, items, th, opts);
+    } else {
+      drawTiers(c, startY, contentEndY, items, th, opts);
+    }
+
+    if (bonus.length) {
+      drawBonusStrip(c, footY - 20 - 56, bonus, th, !!opts.en);
+    }
+
+    drawFooter(c, footY, th, opts);
+    c.restore();
+  }
+
+  const api = { W, H, THEMES, LAYOUTS, draw };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.SparrowAnnualPoster = api;
+})(typeof self !== 'undefined' ? self : this);
