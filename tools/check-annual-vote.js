@@ -266,3 +266,4 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
 
 // Optional browser coverage on runners with Chrome. No account or network required.
 if (fs.existsSync('/usr/bin/google-chrome')) require('./check-annual-ui.js');
+else console.log('SKIP: annual browser test requires Google Chrome on Linux.');
