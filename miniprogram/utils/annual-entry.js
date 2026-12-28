@@ -123,4 +123,24 @@ function samplePosters(data, idx, thumbFn) {
   return out.slice(0, 6);
 }
 
-module.exports = { meta, dismiss, samplePosters, stageOf };
+function draftSnap() {
+  const raw = readDraft();
+  if (!raw) return {};
+  const hasData = (Array.isArray(raw.picks) && raw.picks.length) || (Array.isArray(raw.bonus) && raw.bonus.length) || raw.title || raw.subtitle || (raw.layout && raw.layout !== 'tiers') || (raw.theme && raw.theme !== 'paper') || raw.unordered;
+  const t = Number.isFinite(+raw.t) && +raw.t > 0 ? +raw.t : (hasData ? 1 : 0);
+  if (!t) return {};
+  const j = Object.assign({}, raw);
+  delete j.t;
+  return { '2026': { j, t } };
+}
+
+function draftApply(merged) {
+  const r = merged && merged['2026'];
+  if (!r) return;
+  const next = r.del
+    ? { picks: [], bonus: [], blurbs: {}, unordered: false, layout: 'tiers', theme: 'paper', showRank: true, showBonus: true, showHolder: true, title: '', subtitle: '', t: r.t }
+    : Object.assign({}, r.j, { t: r.t });
+  try { wx.setStorageSync(DRAFT_KEY, next); } catch (e) {}
+}
+
+module.exports = { meta, dismiss, samplePosters, stageOf, draftSnap, draftApply };

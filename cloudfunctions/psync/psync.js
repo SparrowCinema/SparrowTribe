@@ -267,11 +267,71 @@
     return set;
   }
   function filterPicks(keys, arch) { var o = archOut(arch); return (keys || []).filter(function (k) { return !o[k]; }); }
+  // 年度十佳个人草稿（2026-12-28）：{年份:{j:草稿,t}|{del:1,t}}，按年份取较新者。
+  // 与官方总榜选票（sparrow_annual.ballots）完全独立：编辑草稿自动云同步，仅主动提交选票才影响年度总榜。
+  var AT_YEAR = /^20\d{2}$/, AT_ID = /^[\w-]{1,100}$/, AT_LAYOUT = /^(tiers|grid|editorial)$/, AT_THEME = /^(paper|bordeaux|noir|archive)$/;
+  function cleanATList(arr, maxN) {
+    if (!Array.isArray(arr)) return [];
+    var out = [], seen = {};
+    for (var i = 0; i < arr.length && out.length < maxN; i++) {
+      var x = arr[i];
+      if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !AT_ID.test(x.id) || seen[x.id]) continue;
+      if (x.custom) {
+        var cn = str(x.cn, 80);
+        if (!cn) continue;
+        seen[x.id] = 1;
+        out.push({ id: x.id, custom: true, cn: cn, dir: str(x.dir, 60), y: str(x.y, 12) });
+      } else {
+        seen[x.id] = 1;
+        out.push({ id: x.id, custom: false });
+      }
+    }
+    return out;
+  }
+  function cleanATEntry(r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+    var blurbs = {};
+    if (r.blurbs && typeof r.blurbs === 'object' && !Array.isArray(r.blurbs)) {
+      Object.keys(r.blurbs).slice(0, 20).forEach(function (k) {
+        if (!AT_ID.test(k) || typeof r.blurbs[k] !== 'string') return;
+        var v = r.blurbs[k].trim().slice(0, 40);
+        if (v) blurbs[k] = v;
+      });
+    }
+    return {
+      picks: cleanATList(r.picks, 10),
+      bonus: cleanATList(r.bonus, 3),
+      blurbs: blurbs,
+      unordered: !!r.unordered,
+      layout: AT_LAYOUT.test(String(r.layout || '')) ? r.layout : 'tiers',
+      theme: AT_THEME.test(String(r.theme || '')) ? r.theme : 'paper',
+      showRank: r.showRank !== false,
+      showBonus: r.showBonus !== false,
+      showHolder: r.showHolder !== false,
+      title: str(r.title, 30),
+      subtitle: str(r.subtitle, 36)
+    };
+  }
+  function cleanAT(d) {
+    var out = {}; if (!d || typeof d !== 'object' || Array.isArray(d)) return out;
+    Object.keys(d).slice(0, 20).forEach(function (yr) {
+      var r = d[yr]; if (!AT_YEAR.test(yr) || !r || typeof r !== 'object') return;
+      if (r.del) { out[yr] = { del: 1, t: num(r.t) }; return; }
+      var j = cleanATEntry(r.j); if (j) out[yr] = { j: j, t: num(r.t) };
+    });
+    return out;
+  }
+  function mergeAT(a, b) {
+    a = cleanAT(a); b = cleanAT(b); var out = {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (yr) { var x = a[yr], y = b[yr]; out[yr] = !x ? y : !y ? x : (y.t > x.t ? y : x); });
+    return out;
+  }
   function clean(d) {
-    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {}, arch: {}, fj: {} };
+    var out = { v: 1, watched: {}, holder: { n: '', t: 0 }, photo: { d: '', t: 0 }, picks: { k: [], t: 0 }, want: {}, tix: {}, art: cleanArt(null), pp: {}, notes: {}, arch: {}, fj: {}, at: {} };
     if (!d || typeof d !== 'object') return out;
     out.pp = cleanPP(d.pp);
     out.fj = cleanFJ(d.fj);
+    out.at = cleanAT(d.at);
     out.arch = cleanArch(d.arch);
     out.notes = cleanNotes(d.notes);
     out.tix = cleanTix(d.tix);
@@ -310,7 +370,7 @@
   }
   function merge(a, b) {            // a = 本机，b = 云端；同一项取较新者，时间相同取本机
     a = clean(a); b = clean(b);
-    var out = { v: 1, watched: {}, holder: null, photo: null, picks: null, want: {}, tix: mergeTix(a.tix, b.tix), art: mergeArt(a.art, b.art), pp: mergePP(a.pp, b.pp), notes: mergeNotes(a.notes, b.notes), fj: mergeFJ(a.fj, b.fj) };
+    var out = { v: 1, watched: {}, holder: null, photo: null, picks: null, want: {}, tix: mergeTix(a.tix, b.tix), art: mergeArt(a.art, b.art), pp: mergePP(a.pp, b.pp), notes: mergeNotes(a.notes, b.notes), fj: mergeFJ(a.fj, b.fj), at: mergeAT(a.at, b.at) };
     Object.keys(a.watched).concat(Object.keys(b.watched)).forEach(function (id) {
       var x = a.watched[id], y = b.watched[id]; out.watched[id] = !x ? y : !y ? x : Taste.mergeFields(x,y,y.t>x.t?y:x);
     });
@@ -325,6 +385,6 @@
   // 键序无关比对（避免 Postgres jsonb 重排键序导致重复 mg_push）
   function sk(_,v){if(v&&typeof v==='object'&&!Array.isArray(v)){var o={},ks=Object.keys(v).sort();for(var i=0;i<ks.length;i++)o[ks[i]]=v[ks[i]];return o;}return v;}
   var same=function(a,b){return JSON.stringify(clean(a),sk)===JSON.stringify(clean(b),sk);};
-  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanPoster: cleanPoster, mergePoster: mergePoster, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
+  var api = { newCode: newCode, normalize: normalize, clean: clean, merge: merge, same: same, cleanTix: cleanTix, cleanTixEntry: cleanTixEntry, mergeTix: mergeTix, TIX_KEY: TIX_KEY, cleanPoster: cleanPoster, mergePoster: mergePoster, cleanArt: cleanArt, mergeArt: mergeArt, cleanPP: cleanPP, mergePP: mergePP, cleanFJ: cleanFJ, cleanFJEntry: cleanFJEntry, mergeFJ: mergeFJ, cleanAT: cleanAT, cleanATEntry: cleanATEntry, mergeAT: mergeAT, cleanNotes: cleanNotes, mergeNotes: mergeNotes, cleanArch: cleanArch, cleanArchEntry: cleanArchEntry, mergeArch: mergeArch, archOut: archOut, filterPicks: filterPicks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SparrowSync = api;
 })(typeof window !== 'undefined' ? window : this);
