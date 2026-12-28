@@ -21,6 +21,7 @@ assert.equal(fs.readFileSync(path.join(root,'shared/venue-board.js'),'utf8'),fs.
 assert.equal(fs.readFileSync(path.join(root,'shared/aspect-ratio.js'),'utf8'),fs.readFileSync(path.join(root,'miniprogram/utils/aspect-ratio.js'),'utf8'));
 console.log('PASS: backup round trip, no credentials, merge semantics, deletions, malformed imports, city-scoped selection and JavaScript parsing.');
 
+require('./check-annual-vote.js');
 require('./check-recap.js');
 require('./check-festival-studio.js');
 require('./check-festival-journal-sync.js');
@@ -81,6 +82,4 @@ require('child_process').execFileSync(process.execPath, [require('path').join(__
 
 require('./check-mini-studio.js');
 require('./check-mp-cold-start.js');
-require('./check-annual-vote.js');
-
 
