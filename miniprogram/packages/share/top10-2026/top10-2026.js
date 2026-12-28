@@ -850,9 +850,10 @@ Page({
       this.setData({ revBusy: false, revMsg: '', revErr: false, previewMode: 'long' }, () => this.render());
       wx.showToast({ title: t('已生成年度观影评语'), icon: 'success' });
     } catch (err) {
+      console.warn('[annualReview] taste', err && (err.errCode || err.code) || 'unavailable');
       this.setData({
         revBusy: false,
-        revMsg: (err && err.message) || t('暂时无法生成年度评语，请稍后重试'),
+        revMsg: en ? 'Review unavailable. Your list is unchanged. Please try again later.' : '评语暂时无法生成，已选片单不受影响。请稍后重试。',
         revErr: true
       });
     }
