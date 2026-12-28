@@ -150,7 +150,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
  </view>
  <view class="my-group">{{L.t(i,'设置与帮助')}} <text wx:if="{{!i.__en}}" class="mono">SETTINGS</text></view>
  <view class="menu card">
-  <view class="me-row" hover-class="hv" bindtap="toggleSync"><image class="me-ic" src="/images/menu/sync.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'个人档案云端同步')}}</text><text class="me-s">{{sy.sub || (sy.on ? sy.line : L.t(i,'同步、备份与档案保管'))}}</text></view><text class="me-go {{syncExpanded?'on':''}}">›</text></view>
+  <view class="me-row" hover-class="hv" bindtap="toggleSync"><image class="me-ic" src="/images/menu/sync.svg" mode="aspectFit" /><view class="me-copy"><text class="me-t">{{L.t(i,'个人档案云端同步')}}</text><text wx:if="{{!syncExpanded || !sy.on}}" class="me-s">{{sy.sub || (sy.on ? sy.line : L.t(i,'同步、备份与档案保管'))}}</text></view><text class="me-go {{syncExpanded?'on':''}}">›</text></view>
   <view wx:if="{{syncExpanded}}" class="me-body sync-body">
    <block wx:if="{{sy}}">
     <block wx:if="{{!sy.on}}">
@@ -160,14 +160,18 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
     </block>
     <block wx:else>
       <view class="sy-st"><view class="dot {{sy.state}}" /><text>{{sy.wx ? L.t(i,'微信已登录 · ') : ''}}{{sy.line}}</text></view>
+      <view wx:if="{{sy.state === 'error'}}" class="sy-retry">
+        <text>{{L.t(i,'本机记录仍保留，请稍后重试。')}}</text>
+        <view class="sy-row"><view class="btn" bindtap="syNow">{{L.t(i,'重新同步')}}</view><view class="btn ghost" bindtap="backupProfile">{{L.t(i,'立即备份')}}</view><text class="sy-stop" bindtap="syDetails">{{L.t(i,'查看详情')}}</text></view>
+      </view>
       <view wx:if="{{sy.health && sy.health.codeWarning}}" class="sy-health warn">
         <view class="sy-hc"><text class="sy-ht">{{L.t(i,'尚未确认保存同步码')}}</text><text class="sy-hs">{{L.t(i,'同步码是跨设备找回档案的唯一钥匙，请先复制妥善保存。')}}</text></view>
         <view class="btn ghost sy-hb" bindtap="syMarkSaved">{{L.t(i,'我已保存')}}</view>
       </view>
       <view wx:else class="sy-saved-ok"><view class="dot ok" /><text>{{L.t(i,'已确认保存同步码')}}</text></view>
-      <view class="sy-code"><text class="sy-l">{{L.t(i,'同步码')}}</text><text class="mono sy-c" user-select>{{sy.shown}}</text>
+      <view class="sy-code"><text class="sy-l">{{L.t(i,'同步码')}}</text><text class="mono sy-c {{sy.rev ? 'sy-full' : ''}}" user-select>{{sy.shown}}</text>
         <view class="sy-ops"><text bindtap="syReveal">{{sy.rev ? L.t(i,'隐藏') : L.t(i,'显示')}}</text><text bindtap="syCopy">{{L.t(i,'复制')}}</text></view></view>
-      <view class="sy-row"><view class="btn" hover-class="hv" bindtap="syNow">{{L.t(i,'立即同步')}}</view><view class="btn ghost" hover-class="hv" bindtap="syScan">{{L.t(i,'扫码连接网站')}}</view><text class="sy-stop" bindtap="syStop">{{L.t(i,'停止同步')}}</text></view>
+      <view class="sy-row"><view wx:if="{{sy.state !== 'error'}}" class="btn" hover-class="hv" bindtap="syNow">{{L.t(i,'立即同步')}}</view><view class="btn ghost" hover-class="hv" bindtap="syScan">{{L.t(i,'扫码连接网站')}}</view><text class="sy-stop" bindtap="syStop">{{L.t(i,'停止同步')}}</text></view>
       <view class="nv-box">
         <view class="nv-head"><view><text class="nv-k mono">E2E ENCRYPTED NOTES</text><text class="nv-t">{{L.t(i,'私密笔记端到端加密同步')}}</text></view><text class="nv-st {{sy.hasPass?'on':''}}">{{sy.hasPass?L.t(i,'已开启加密'):L.t(i,'仅本机保存')}}</text></view>
         <text class="nv-d">{{sy.hasPass?L.t(i,'笔记在离开本机前由独立口令 AES-256 加密，云端仅存密文；换设备后输入同一口令即可解密。'):L.t(i,'默认所有个人笔记仅保存在本机、绝不上传云端。设置独立口令后，将以端到端加密形式随同步码跨设备同步。')}}</text>
@@ -178,7 +182,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
     </block>
    </block>
    <view class="care-h">{{L.t(i,'你的档案，由你保管')}}</view>
-   <view wx:if="{{sy.health && sy.health.backupWarning}}" class="sy-health info">
+   <view wx:if="{{sy.state !== 'error' && sy.health && sy.health.backupWarning}}" class="sy-health info">
      <view class="sy-hc"><text class="sy-ht">{{L.t(i,'定期备份提醒')}}</text><text class="sy-hs">{{sy.health.backupReason}}</text></view>
      <view class="btn ghost sy-hb" bindtap="backupProfile">{{L.t(i,'立即备份')}}</view>
    </view>

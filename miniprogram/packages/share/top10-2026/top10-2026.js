@@ -12,6 +12,11 @@ const app = getApp();
 const DRAFT_KEY = 'sk-annual-top10-2026-v1';
 const RECEIPT_KEY = 'sk-annual-receipt-2026-v1';
 
+const REV_CACHE_KEY = 'sparrow-annual-review-2026-v1';
+const REV_QUOTA_KEY = 'sparrow-annual-review-rl-v1';
+function revGet(key) { return wx.getStorageSync(key); }
+function revSet(key, value) { wx.setStorageSync(key, value); }
+
 function defaultDraft() {
   return {
     picks: [],
@@ -845,9 +850,10 @@ Page({
       this.setData({ revBusy: false, revMsg: '', revErr: false, previewMode: 'long' }, () => this.render());
       wx.showToast({ title: t('已生成年度观影评语'), icon: 'success' });
     } catch (err) {
+      console.warn('[annualReview] taste', err && (err.errCode || err.code) || 'unavailable');
       this.setData({
         revBusy: false,
-        revMsg: (err && err.message) || t('暂时无法生成年度评语，请稍后重试'),
+        revMsg: en ? 'Review unavailable. Your list is unchanged. Please try again later.' : '评语暂时无法生成，已选片单不受影响。请稍后重试。',
         revErr: true
       });
     }
@@ -910,7 +916,10 @@ Page({
     const reqMode = modeOverride || (review ? this.data.previewMode : 'poster');
     const mode = review ? reqMode : 'poster';
 
+    const qrImg = await loadImg('/images/brand/miniprogram-code.jpg');
+    if (!qrImg && !isPreview) throw new Error('Mini program code unavailable');
     const opts = {
+      qrImg,
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
       title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),

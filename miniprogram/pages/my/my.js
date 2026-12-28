@@ -140,14 +140,15 @@ Page({
     let line = '';
     if (st && st.code) {
       const ago = st.at ? ((Date.now() - st.at) / 1000 < 60 ? t('刚刚') : Math.round((Date.now() - st.at) / 60000) < 60 ? Math.round((Date.now() - st.at) / 60000) + ' ' + t('分钟前') : new Date(st.at).toLocaleDateString()) : '';
-      line = s.state === 'busy' ? t('同步中…') : s.state === 'error' ? t('同步失败：') + s.msg : t('已同步') + (ago ? ' · ' + ago : '');
+      line = s.state === 'busy' ? t('同步中…') : s.state === 'error' ? t('云端同步暂时失败') : t('已同步') + (ago ? ' · ' + ago : '');
     }
     const wn = Object.keys(W.all()).filter(k => W.all()[k] && !W.all()[k].del && W.all()[k].d).length;
     const health = Notes.health(st && st.code, wn);
     const sub = health.codeWarning ? t('同步码尚未确认保存 · 建议复制保管') : health.backupWarning ? (line ? line + ' · ' + t('建议本地备份') : t('建议导出一次本地备份')) : '';
-    this.setData({ sy: { wx: !!(st && st.wx), on: !!(st && st.code), state: s.state, line, sub, health, hasPass: !!Notes.pass(), notesCount: Notes.activeCount(), lockedCount: Notes.lockedCount(), code: st ? st.code : '', shown: st && st.code ? (rev ? st.code : st.code.slice(0, 7) + '-••••-••••-••••-••••-' + st.code.slice(-4)) : '', rev: !!rev } });
+    this.setData({ sy: { wx: !!(st && st.wx), on: !!(st && st.code), state: s.state, line, sub, detail: s.msg || '', health, hasPass: !!Notes.pass(), notesCount: Notes.activeCount(), lockedCount: Notes.lockedCount(), code: st ? st.code : '', shown: st && st.code ? (rev ? st.code : st.code.slice(0, 7) + '-••••-' + st.code.slice(-4)) : '', rev: !!rev } });
   },
-  syFail(e, load) { if (load) wx.hideLoading(); this.buildSync(); wx.showToast({ title: t('同步失败：') + SY.friendly(e, 1), icon: 'none' }); },
+  syFail(e, load) { if (load) wx.hideLoading(); this.buildSync(); if (load || !this.data.sy.on || this.data.sy.state !== 'error') wx.showModal({ title: t('同步失败'), content: SY.friendly(e, 1), showCancel: false }); },
+  syDetails() { wx.showModal({ title: t('同步详情'), content: this.data.sy.detail || t('请稍后重试'), showCancel: false }); },
   syStart() { wx.showLoading({ title: t('同步中…'), mask: true }); SY.start().then(() => { wx.hideLoading(); this._syShow = true; this.buildSync(); wx.showToast({ title: t('已开启同步，请保存好同步码'), icon: 'none', duration: 2500 }); }).catch(e => this.syFail(e, 1)); },
   syJoin() {
     wx.showModal({ title: t('输入同步码'), editable: true, placeholderText: 'SP-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX', confirmText: t('连接'), success: r => {
