@@ -277,26 +277,29 @@
     c.lineWidth = 1.5;
     c.stroke();
 
-    const padX = 22, padY = 26;
+    const padX = 24, padY = 22;
     const count = items.length;
-    const rowH = Math.min(48, Math.floor((h - padY * 2) / Math.max(count, 1)));
-    const fs = rowH >= 40 ? 22 : rowH >= 32 ? 20 : 18;
+    const rowH = Math.min(62, Math.floor((h - padY * 2) / Math.max(count, 1)));
+    const fs = rowH >= 52 ? 29 : rowH >= 44 ? 26 : rowH >= 36 ? 23 : rowH >= 28 ? 21 : 19;
+    const blockH = rowH * count;
+    const topY = y + Math.max(padY, Math.round((h - blockH) / 2));
+    const numW = o.unordered || !o.showRank ? Math.round(fs * 0.85) : Math.round(fs * 1.7);
 
     items.forEach((it, idx) => {
-      const ry = y + padY + idx * rowH + fs;
-      if (ry > y + h - 10) return;
+      const cy = topY + idx * rowH + rowH / 2;
+      if (cy > y + h - 10) return;
       c.textAlign = 'left';
-      c.textBaseline = 'alphabetic';
+      c.textBaseline = 'middle';
       const label = o.unordered || !o.showRank ? '·' : String(idx + 1).padStart(2, '0');
       c.fillStyle = idx < 3 && !o.unordered && o.showRank ? th.accent : th.muted;
       c.font = '700 ' + (fs - 2) + 'px ' + MONO;
-      c.fillText(label, x + padX, ry);
+      c.fillText(label, x + padX, cy + 1);
 
-      const tx = x + padX + (o.unordered || !o.showRank ? 22 : 38);
+      const tx = x + padX + numW;
       c.fillStyle = th.ink;
       c.font = (idx < 3 ? '700 ' : '500 ') + fs + 'px ' + SANS;
       const name = it.title || it.cn || it.id || '';
-      c.fillText(clamp(c, name, w - (tx - x) - padX, 1)[0] || '', tx, ry);
+      c.fillText(clamp(c, name, w - (tx - x) - padX, 1)[0] || '', tx, cy);
     });
     c.restore();
   }
@@ -490,9 +493,9 @@
   }
 
   function drawBonusStrip(c, y, bonus, th, en) {
-    const pad = 60, innerW = W - pad * 2, h = 56;
+    const pad = 60, innerW = W - pad * 2, h = 64;
     c.save();
-    rr(c, pad, y, innerW, h, 10);
+    rr(c, pad, y, innerW, h, 12);
     c.fillStyle = th.card;
     c.fill();
     c.strokeStyle = th.line;
@@ -503,14 +506,14 @@
     c.textBaseline = 'middle';
     const lab = en ? 'SPECIAL MENTIONS' : '特别提及';
     c.fillStyle = th.accent;
-    c.font = '700 18px ' + MONO;
-    c.fillText('✦ ' + lab, pad + 18, y + h / 2 + 1);
-    const lw = c.measureText('✦ ' + lab).width + 20;
+    c.font = '700 23px ' + MONO;
+    c.fillText('✦ ' + lab, pad + 22, y + h / 2 + 1);
+    const lw = c.measureText('✦ ' + lab).width + 22;
 
     c.fillStyle = th.ink;
-    c.font = '500 20px ' + SANS;
+    c.font = '500 25px ' + SANS;
     const names = bonus.map(b => b.title || b.cn || b.id).filter(Boolean).join('  /  ');
-    c.fillText(clamp(c, names, innerW - lw - 36, 1)[0] || '', pad + 18 + lw, y + h / 2 + 1);
+    c.fillText(clamp(c, names, innerW - lw - 42, 1)[0] || '', pad + 22 + lw, y + h / 2 + 1);
     c.restore();
     return h;
   }
@@ -572,8 +575,8 @@
     const startY = drawHeader(c, th, opts);
     const footH = 160;
     const footY = H - footH;
-    const bonusH = bonus.length ? 74 : 0;
-    const contentEndY = footY - 22 - bonusH;
+    const bonusH = bonus.length ? 80 : 0;
+    const contentEndY = footY - 20 - bonusH;
 
     if (!items.length) {
       c.fillStyle = th.muted;
@@ -590,7 +593,7 @@
     }
 
     if (bonus.length) {
-      drawBonusStrip(c, footY - 20 - 56, bonus, th, !!opts.en);
+      drawBonusStrip(c, footY - 18 - 64, bonus, th, !!opts.en);
     }
 
     drawFooter(c, footY, th, opts);
@@ -863,8 +866,8 @@
 
     // 1. Upper Top 10 Poster (identical layout to 3:4 poster)
     const startY = drawHeader(c, th, opts);
-    const bonusH = bonus.length ? 74 : 0;
-    const contentEndY = topEnd - 22 - bonusH;
+    const bonusH = bonus.length ? 80 : 0;
+    const contentEndY = topEnd - 20 - bonusH;
 
     if (!items.length) {
       c.fillStyle = th.muted;
@@ -881,7 +884,7 @@
     }
 
     if (bonus.length) {
-      drawBonusStrip(c, topEnd - 20 - 56, bonus, th, en);
+      drawBonusStrip(c, topEnd - 18 - 64, bonus, th, en);
     }
 
     // 2. Seamless Editorial Review Section
