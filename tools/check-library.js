@@ -149,3 +149,31 @@ console.log('PASS: poster grid changes monotonically from 5 portrait columns to 
  console.log('PASS: 3-layer past-programme spine archive folding (120-programme multi-year scale + mini-program drawer/spine toggle).');
 }
 
+
+// Exercise both layouts with more than six programmes and expired screenings.
+{
+  const core=fs.readFileSync(path.join(root,'js/core.js'),'utf8');
+  const open=Array.from({length:8},(_,i)=>({id:'fest-'+i,name:'Fest '+i,end:'2027-01-01'}));
+  const context=vm.createContext({
+    window:{SparrowLibrary:L},document:{addEventListener(){}},open,
+    esc:x=>x,tr:x=>x,statusTag:()=>'',LANG:'zh',pst:()=>true,pimg:()=>'<img>',
+    F:{event:{ev:true}},isPast:s=>s.past,
+    progShows:id=>[{id:'event'}, {id:'film',past:id!=='fest-7'}],
+    FestivalStudio:{filmsFor:()=>[{id:'film',cn:'Alpha'}]}
+  });
+  const run=code=>vm.runInContext(code,context);
+  run(core.slice(core.indexOf('function progTheme('),core.indexOf('function pastProgsArchiveHTML(')));
+  const first=run('progStageHTML(open)');
+  assert(first.includes('data-prog-films="fest-0"')&&!first.includes('data-prog-sched='));
+  assert.equal((first.match(/data-stage-pick="fest-7"/g)||[]).length,2);
+  const last=run('stagePid="fest-7"; progStageHTML(open)');
+  assert(last.includes('aria-pressed="true" data-stage-pick="fest-7"'));
+  assert(last.includes('data-prog-sched="fest-7"') && last.includes('data-film="film"'));
+  assert(run('progStageHTML(open.slice(0,1))').includes('data-prog-films="fest-0"'));
+  assert.equal(run('progStageHTML([])'),'');
+  assert.equal(L.programmeTheme('fest-0').bg,L.spineStyle('fest-0').bg);
+  const themed=run('progSpineHTML({id:"iffr-2027",name:"IFFR",cover:"test.jpg",end:"2027-01-01"},{active:true})');
+  assert(themed.includes('ps-crystal is-light on') && themed.includes('ps-tint'));
+  assert(themed.includes('--sp-ink:'+L.programmeTheme('iffr-2027').fg));
+  console.log('PASS: all programme selectors, schedule eligibility, fallback and themed magnets.');
+}

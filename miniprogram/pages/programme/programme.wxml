@@ -2,11 +2,15 @@
 <wxs src="../../utils/l.wxs" module="L" />
 <view wx:if="{{homeTip}}" class="home-tip" catchtap="homeTipGo"><view class="home-tip-arrow" /><text class="home-tip-i">⌂</text><view class="home-tip-copy"><text class="home-tip-t">{{i.__en?'More films & schedules':'更多影片与排片'}}</text><text class="home-tip-s">{{i.__en?'Tap Home at top left':'点左上角「主页」查看'}}</text></view><text class="home-tip-x" catchtap="homeTipClose">×</text></view>
 <view wx:if="{{p}}">
+  <view class="pg-hero" style="background:{{theme.bg}};color:{{theme.fg}}">
   <image wx:if="{{p.cover}}" class="cover" src="{{p.cover}}" mode="widthFix" />
   <view class="wrap">
     <view class="k mono">{{p.en}}</view>
     <view class="h1">{{p.name}}</view>
     <view class="sub"><text class="pst pst-{{p.status}}">{{p.statusText}}</text>{{p.sub}} · {{p.periodT}}</view>
+  </view>
+  </view>
+  <view class="wrap">
     <view class="stats card">
       <view><text class="n mono">{{stats.f}}</text><text class="l">{{L.t(i,'部影片')}}</text></view>
       <view><text class="n mono">{{stats.s}}</text><text class="l">{{L.t(i,'场放映')}}</text></view>

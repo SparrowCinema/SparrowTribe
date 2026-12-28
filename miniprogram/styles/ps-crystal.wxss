@@ -1,0 +1,42 @@
+/* Shared by the two past programme shelves. Keep the artwork inside the glass. */
+.past-drawer-b .pshelf{
+  padding-left:calc(10 * var(--r));padding-right:calc(10 * var(--r));
+  background:repeating-linear-gradient(106deg,transparent 0,transparent 3px,rgba(123,91,54,.022) 3px,rgba(123,91,54,.022) 4px)
+}
+.pspine.ps-crystal{
+  border-radius:calc(21 * var(--r));margin-right:calc(20 * var(--r));
+  box-shadow:0 1px 1px rgba(255,255,255,.6),0 3px 3px rgba(39,27,15,.26),2px 7px 9px -4px rgba(42,25,15,.3);
+  transition:transform .35s cubic-bezier(.22,1.4,.4,1)
+}
+.ps-crystal .ps-tint{
+  pointer-events:none;position:absolute;left:-12%;top:-12%;width:124%;height:124%;
+  filter:blur(14px) saturate(1.7) brightness(.85);opacity:.13
+}
+.ps-crystal .ps-top,.ps-crystal .ps-mid{position:relative;color:inherit;text-shadow:0 1px 2px rgba(15,10,20,.4)}
+.ps-crystal .ps-top{padding-top:calc(22 * var(--r))}
+.ps-crystal .ps-cnt{opacity:.94}
+.ps-crystal .ps-title.ps-long{font-size:calc(21 * var(--fr));letter-spacing:calc(1 * var(--r))}
+.ps-crystal .ps-art{-webkit-mask-image:linear-gradient(transparent,#000 32%);mask-image:linear-gradient(transparent,#000 32%)}
+.ps-crystal .ps-img{transform:scale(1.055)}
+.ps-crystal::before,.ps-crystal::after{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;
+  border-radius:inherit;pointer-events:none
+}
+.ps-crystal::before{
+  background:radial-gradient(ellipse 84% 37% at 3% -10%,rgba(255,255,255,.5),transparent 79%),
+    linear-gradient(154deg,transparent 7%,rgba(255,255,255,.12) 22%,transparent 22.6%),
+    linear-gradient(90deg,rgba(8,17,33,.4),rgba(255,255,255,.25) 4%,transparent 23%,transparent 74%,rgba(18,21,27,.14) 90%,rgba(255,255,255,.2) 96%,rgba(10,18,26,.42));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 1px 0 1px rgba(255,255,255,.8),
+    inset -1px -1px 1px rgba(255,255,255,.6),inset 0 -4px 2px rgba(226,246,255,.42),inset 0 -6px 3px rgba(13,39,55,.27)
+}
+.ps-crystal::after{
+  top:2px;left:3px;right:3px;bottom:5px;border-radius:calc(16 * var(--r));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 1px 0 1px rgba(255,255,255,.2),0 1px 2px rgba(12,26,38,.35);
+  background:radial-gradient(ellipse 75% 25% at 24% 0%,rgba(255,255,255,.18),transparent)
+}
+.pspine.ps-crystal.on{transform:translateY(calc(-8 * var(--r)));box-shadow:0 0 0 calc(3 * var(--r)) var(--surface),0 0 0 calc(6 * var(--r)) var(--accent),0 6px 8px -3px rgba(42,25,15,.4)}
+.pspine.ps-crystal.ps-down{transform:translateY(2px) scale(.978);transition:transform .08s ease-out}
+.ps-crystal.ps-down::after{background:radial-gradient(ellipse 75% 25% at 80% 78%,rgba(255,255,255,.32),transparent)}
+@media (prefers-reduced-motion:reduce){
+  .pspine.ps-crystal,.pspine.ps-crystal.on,.pspine.ps-crystal.ps-down{transform:none;transition:none}
+}

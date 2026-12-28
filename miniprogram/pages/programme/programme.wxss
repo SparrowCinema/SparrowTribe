@@ -148,3 +148,7 @@ page .mood-chips .chip.hv { transform: scale(.96); }
 .pg-st-btn { padding: calc(18 * var(--r)) calc(38 * var(--r)); border-radius: 999px; background: var(--accent-fill, var(--accent)); color: var(--on-accent, #fffaf0); font-size: var(--t-m); font-weight: 600; border: calc(2 * var(--r)) solid transparent; }
 .pg-st-btn.ghost { background: var(--bg); color: var(--fg); border-color: var(--line); }
 
+
+.pg-hero .wrap{padding-top:22rpx;padding-bottom:32rpx}
+.pg-hero .k,.pg-hero .sub,.pg-hero .h1{color:inherit}
+.pg-hero .k{margin-top:0;opacity:.86}
