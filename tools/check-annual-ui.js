@@ -63,10 +63,17 @@ function exercise() {
   click('[data-at-clear-q]');
   check(get('.at-grid').scrollLeft === grid, 'clear query');
   click('[data-at-sort="early"]');
+  check(get('.at-grid').scrollLeft === grid, 'sort strip');
   click('[data-at-expand]');
   get('.at-grid').scrollTop = 240;
   for (const id of ['f10','f11','f12']) click('[data-at-pick="' + id + '"]');
   check(get('.at-grid').scrollTop === 240, 'expanded');
+  click('[data-at-sort="late"]');
+  check(get('.at-grid').scrollTop === 240, 'sort expanded');
+  const dragged = atDraft.picks[0];
+  get('[data-at-row="0"]').dispatchEvent(new DragEvent('dragstart', {bubbles:true, dataTransfer:new DataTransfer()}));
+  get('[data-at-row="2"]').dispatchEvent(new DragEvent('drop', {bubbles:true, cancelable:true}));
+  check(scrollY === y && atDraft.picks[2] === dragged, 'drag rank');
   click('[data-at-down="0"]');
   click('[data-at-up="1"]');
   click('[data-at-unordered]');
@@ -83,7 +90,9 @@ function exercise() {
   click('[data-at-dock="text"]');
   type(get('[data-at-field="title"]'), '我的十佳');
   type(get('[data-at-blurb]'), '推荐');
+  atState.remote = {ballotCount:20};
   atRender();
+  check(document.activeElement === get('[data-at-blurb]') && scrollY === y, 'refresh');
   check(bonus.open && custom.open && title.isConnected && title.value === '手填片名', 'draft');
   for (let i = 13; i <= 20; i++) click('[data-at-pick="f' + i + '"]');
   get('#at-custom-form').requestSubmit();
@@ -92,6 +101,9 @@ function exercise() {
   get('#at-custom-form').requestSubmit();
   click('[data-at-swap-slot="1"]');
   check(!title.value && atDraft.picks[1].custom && bonus.open && custom.open, 'swap');
+  window.confirm = () => true;
+  click('[data-at-clear]');
+  check(!atDraft.picks.length && !atDraft.bonus.length && bonus.open, 'clear');
 }
 
 const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'annual-ui-'));
@@ -103,7 +115,7 @@ try {
     window.onerror = msg => { document.body.textContent = 'FAIL ' + msg; };
     const LANG='zh', watched={}, main=document.querySelector('main'), tr=String, esc=String;
     const subBackHTML=()=>'', watchEntries=()=>[], toast=()=>{};
-    const FILMS=Array.from({length:48}, (_,i)=>({ id:'f'+i, cn:'沙丘'+i, y:2026 }));
+    const FILMS=Array.from({length:48}, (_,i)=>({ id:'f'+i, cn:'沙丘'+i, y:2026, release:'2026-01-'+String(1+i%28).padStart(2,'0') }));
     const F=Object.fromEntries(FILMS.map(f=>[f.id,f]));
     const PG=Object.fromEntries(Array.from({length:12},(_,i)=>['p'+i,{id:'p'+i,name:'电影节'+i,members:Object.keys(F)}]));
     </script>

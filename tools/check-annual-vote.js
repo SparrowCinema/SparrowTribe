@@ -206,6 +206,8 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
   click('pick','atPick','film');
   assert.equal(main.grid.scrollLeft,502);
   doc.activeElement = null;
+  click('sort','atSort','early');
+  assert.equal(main.grid.scrollLeft,502);
   click('tab','atTab','pingyao-2026');
   assert.equal(main.tabs.scrollLeft,711);
   assert.equal(main.grid.scrollLeft,0);
@@ -230,7 +232,7 @@ console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-r
   const mp = fs.readFileSync(path.join(root, 'miniprogram/packages/share/top10-2026/top10-2026.js'), 'utf8');
   vm.runInNewContext(mp, { require:()=>({tr:x=>x,isEn:()=>false}), getApp:()=>({}), Page:def=>{page=def;} });
   const tabs = [{id:'a',label:'A'},{id:'b',label:'B'}];
-  const patch = (tab,rk) => page.pickerPatch(tab,tabs,[{id:'film',rk}],'','default');
+  const patch = (tab,rk) => page.pickerPatch(tab,tabs,[{id:'film',rk}],'');
   Object.assign(page.data,patch('a',0));
   page.rememberTabs({detail:{scrollLeft:344}});
   page.rememberShelf({currentTarget:{dataset:{key:page.data.shelf[0].key}},detail:{scrollLeft:416}});

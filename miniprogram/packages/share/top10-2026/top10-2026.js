@@ -193,7 +193,7 @@ Page({
     const key = e.currentTarget.dataset.key;
     if (key === this.data.shelf[0]?.key) this._shelfLeft.set(key, Math.max(0, e.detail.scrollLeft));
   },
-  pickerPatch(tab, tabs, gridFilms, q, sort) {
+  pickerPatch(tab, tabs, gridFilms, q) {
     if (!this._shelfLeft) this._shelfLeft = new Map();
     if (this._pickerQuery !== q) {
       this._shelfLeft.delete(this._searchKey);
@@ -201,7 +201,7 @@ Page({
       this._searchKey = 'search:' + this._searchSeq;
       this._pickerQuery = q;
     }
-    const key = q ? this._searchKey : tab + ':' + sort;
+    const key = q ? this._searchKey : tab;
     const patch = { tabsLeft: this._tabsLeft || 0 };
     if (JSON.stringify(tabs) !== JSON.stringify(this.data.tabs)) patch.tabs = tabs;
     // Key the single horizontal shelf so switching lists resets even when
@@ -431,7 +431,7 @@ Page({
       ballotCount: this._remote && typeof this._remote.ballotCount === 'number' ? this._remote.ballotCount : null,
       voted,
       view,
-      ...this.pickerPatch(tab, tabs, gridFilms, q, sort),
+      ...this.pickerPatch(tab, tabs, gridFilms, q),
       tab,
       scopeNote,
       picksView,

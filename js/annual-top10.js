@@ -987,7 +987,8 @@ function atPickerKey() {
   // Don't retain a list of search terms. Each new query starts at its first result.
   const mode = atState.expanded ? 'expanded' : 'strip';
   if (atState.q) return 'search:' + mode;
-  return mode + ':' + atState.tab + ':' + atState.sort;
+  // Reordering the same list should not move the scroller.
+  return mode + ':' + atState.tab;
 }
 
 // Keep the live search inputs, forms, disclosure elements and canvas attached.
