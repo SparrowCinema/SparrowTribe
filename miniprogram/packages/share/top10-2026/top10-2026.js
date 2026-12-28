@@ -313,7 +313,7 @@ Page({
           : '';
 
     const rkMap = new Map(d.picks.map((it, i) => [it.id, i + 1]));
-    const gridFilms = list.slice(0, this.data.expanded ? 120 : 40).map(f => {
+    const gridFilms = list.map(f => {
       const seen = !!(wAll[f.id] && !wAll[f.id].del && wAll[f.id].d);
       const isRe = pools.rereleaseIds.has(f.id);
       const isMain = pools.mainIds.has(f.id);
