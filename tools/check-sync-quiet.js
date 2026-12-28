@@ -99,7 +99,26 @@ const Client=require('../shared/taste-client.js');
   assert(/planGet\(\)/.test(watchedSrc),'watched uses shared planGet');
   assert(/sync\(true\)/.test(src)&&/Quota\.inBackoff\(\)/.test(src),'auto sync respects quota backoff');
   assert(/function sync\(auto\)/.test(src),'manual sync remains available during backoff');
+  assert(/inBackoff\(\)/.test(planSrc)&&/noteQuotaError/.test(planSrc),'plan.save honors quota backoff and records quota errors');
+  assert(/inBackoff\(\)/.test(watchedSrc)&&/noteQuotaError/.test(watchedSrc),'watched.save honors quota backoff and records quota errors');
+  // 行为验证：plan/watched 写入命中 -501003 会进入退避，退避期内本地保存照常但不再发云调用
+  let writeCalls=0, failQuota=true;
+  global.wx.cloud.callFunction=async()=>{writeCalls++;if(failQuota)throw new Error('errCode: -501003 exceed request limit');return {result:{}};};
+  delete require.cache[require.resolve('../miniprogram/utils/plan.js')];
+  delete require.cache[require.resolve('../miniprogram/utils/watched.js')];
+  const P=require('../miniprogram/utils/plan.js'), W=require('../miniprogram/utils/watched.js');
+  P.add('2026-12-27-15:00-v1-h1');
+  await new Promise(r=>setTimeout(r,0));
+  assert.equal(writeCalls,1,'plan.add attempts cloud push outside backoff');
+  assert(Q.inBackoff(),'plan.save quota error starts backoff');
+  P.add('2026-12-27-19:00-v1-h2');
+  W.set('f1',{d:'2026-12-27',r:8});
+  await new Promise(r=>setTimeout(r,0));
+  assert.equal(writeCalls,1,'plan/watched skip cloud pushes during backoff');
+  assert(P.get().has('2026-12-27-19:00-v1-h2')&&W.get('f1').r===8,'local plan/watched writes still persist during backoff');
+  Q.clearBackoff();
   if(prevWx===undefined)delete global.wx;else global.wx=prevWx; // 不污染 check-companion 后续检查
 
+  await require('./check-sync-recovery.js')();
   console.log('PASS: sync quiet — 30 community votes → ≤2 profile syncs (was 30); cloud-differs resync capped at 2; queued votes remembered across launches; jsonb key-order same(); -501003 friendly hint; shared plan get + quota backoff.');
 })().catch(e=>{console.error(e);process.exit(1);});

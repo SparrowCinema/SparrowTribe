@@ -19,11 +19,19 @@ if (n !== 2) throw new Error('index.html 里没找到 app.css / app-js 段落');
 // 装过一次的手机永远用第一次下载的旧玻璃包（#894/#895 修好的重影在真机上又出现）。
 { const before = html; html = html.replace(/(s\.src="vendor\/liquid-glass\/lg\.js)(?:\?[^"]*)?(")/, (m, a, b) => a + '?v=' + hash('vendor/liquid-glass/lg.js') + b);
   if (html === before) throw new Error('index.html 里没找到 vendor/liquid-glass/lg.js 的加载代码'); }
+// 票根脚本单独加载。页面与预缓存必须指向同一版本，单改绘制代码也要触发 BUILD 更新。
+const ticketURL = 'shared/tickets.js?v=' + hash('shared/tickets.js');
+function versionTickets(source, name) {
+  const ref = /shared\/tickets\.js(?:\?v=[\w.-]+)?(?=")/g;
+  if ((source.match(ref) || []).length !== 1) throw new Error(name + ' 票根脚本引用数量不符');
+  return source.replace(ref, ticketURL);
+}
+html = versionTickets(html, 'index.html');
 fs.writeFileSync(file, html);
 // 3. 把网站代码版本写进 sw.js：sw.js 内容一变，浏览器就会装新的 service worker，已装到桌面的 App（iOS 常从后台恢复、不重新打开页面）
 //    切回前台时由 js/install.js 的 controllerchange 自动刷新到新版本。只改 BUILD 不改缓存名，海报等运行时缓存不会被清空。
 { const swf = path.join(root, 'sw.js'), build = hash('app.js') + hash('app.css') + hash('index.html').slice(0, 6);
-  const sw = fs.readFileSync(swf, 'utf8'), out = sw.replace(/const BUILD = "[^"]*";/, 'const BUILD = "' + build + '";');
+  const sw = fs.readFileSync(swf, 'utf8'), out = versionTickets(sw, 'sw.js').replace(/const BUILD = "[^"]*";/, 'const BUILD = "' + build + '";');
   if (out === sw && !sw.includes('const BUILD = "' + build + '";')) throw new Error('sw.js 里没找到 const BUILD');
   fs.writeFileSync(swf, out); }
 console.log('合并 ' + files.length + ' 个脚本 → app.js?v=' + hash('app.js') + '（' + Math.round(fs.statSync(path.join(root, 'app.js')).size / 1024) + 'KB）  app.css?v=' + hash('app.css'));
