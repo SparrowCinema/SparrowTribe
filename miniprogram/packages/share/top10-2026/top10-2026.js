@@ -24,7 +24,8 @@ function defaultDraft() {
     showBonus: true,
     showHolder: true,
     title: '',
-    subtitle: ''
+    subtitle: '',
+    t: 0
   };
 }
 
@@ -36,15 +37,18 @@ function loadDraft() {
       if (!Array.isArray(d.picks)) d.picks = [];
       if (!Array.isArray(d.bonus)) d.bonus = [];
       if (!d.blurbs || typeof d.blurbs !== 'object') d.blurbs = {};
+      d.t = Number.isFinite(+d.t) ? +d.t : 0;
       return d;
     }
   } catch (e) {}
   return defaultDraft();
 }
 
-function saveDraft(d) {
+function saveDraft(d, keepTime) {
+  if (d && !keepTime) d.t = Date.now();
   try { wx.setStorageSync(DRAFT_KEY, d); } catch (e) {}
   try { require('../../../utils/tabbar.js').touch(); } catch (e) {}
+  if (!keepTime) { try { Sync.changed && Sync.changed(); } catch (e) {} }
 }
 
 function loadReceipt() {
@@ -144,11 +148,23 @@ Page({
     this.fetchRemote();
     this._offData = app.onData(() => this.render());
     this._offW = W.onChange(() => this.render());
+    this._offSync = Sync.onStatus(() => {
+      if (Sync.status && Sync.status.state !== 'ok') return;
+      const fresh = loadDraft();
+      if ((fresh.t || 0) !== (this._draft && this._draft.t || 0)) {
+        this._draft = fresh;
+        this.render();
+      }
+    });
+    if (Sync.stale && Sync.stale()) Sync.quiet();
   },
 
   onShow() {
     CFG.chrome();
+    const fresh = loadDraft();
+    if ((fresh.t || 0) !== (this._draft && this._draft.t || 0)) this._draft = fresh;
     this.render();
+    if (Sync.stale && Sync.stale()) Sync.quiet();
   },
 
   onUnload() {
@@ -156,6 +172,7 @@ Page({
     this.__cfgOff && this.__cfgOff();
     this._offData && this._offData();
     this._offW && this._offW();
+    this._offSync && this._offSync();
   },
 
   _ctx() {
@@ -479,13 +496,13 @@ Page({
         if (res.mine && Array.isArray(res.mine.picks) && res.mine.picks.length) {
           this._receipt = { updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks, rereleases: res.mine.rereleases || [] };
           saveReceipt(this._receipt);
-          if (!this._draft.picks.length) {
+          if (!this._draft.picks.length && !this._draft.t) {
             const restored = res.mine.picks.concat(res.mine.rereleases || []).slice(0, 10);
             this._draft.picks = restored.map(id => ({ id, custom: false }));
             this._draft.bonus = (res.mine.bonus || []).map(id => ({ id, custom: false }));
             this._draft.unordered = !!res.mine.unordered;
             this._draft.blurbs = Object.assign({}, res.mine.blurbs || {});
-            saveDraft(this._draft);
+            saveDraft(this._draft, true);
           }
         }
         this.render();

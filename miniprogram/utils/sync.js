@@ -10,6 +10,7 @@ const Art = require('./ticket-sketch.js');
 const Notes = require('./notes.js');
 const Arch = require('./archstore.js');
 const FJ = require('./festival-journal.js');
+const AE = require('./annual-entry.js');
 const Quota = require('./cloudquota.js');
 const artRead = k => wx.getStorageSync(k), artWrite = (k, v) => wx.setStorageSync(k, v);
 const KEY = 'sk-sync';
@@ -43,7 +44,7 @@ function photoB64() {
 }
 function snapshot(forCloud) {
   const m = W.meta();
-  return { v: 1, watched: W.all(), holder: { n: W.holder(), t: m.holder || 0 }, photo: { d: photoB64(), t: m.photo || 0 }, picks: { k: [...plan.get()], t: m.picks || 0 }, want: JSON.parse(JSON.stringify(Want.all())), tix: Tix.snapshot(), art: Art.artSnapshot(artRead), pp: JSON.parse(JSON.stringify(MyP.all())), notes: forCloud ? Notes.forCloud() : JSON.parse(JSON.stringify(Notes.all())), arch: JSON.parse(JSON.stringify(Arch.all())), fj: FJ.all() };
+  return { v: 1, watched: W.all(), holder: { n: W.holder(), t: m.holder || 0 }, photo: { d: photoB64(), t: m.photo || 0 }, picks: { k: [...plan.get()], t: m.picks || 0 }, want: JSON.parse(JSON.stringify(Want.all())), tix: Tix.snapshot(), art: Art.artSnapshot(artRead), pp: JSON.parse(JSON.stringify(MyP.all())), notes: forCloud ? Notes.forCloud() : JSON.parse(JSON.stringify(Notes.all())), arch: JSON.parse(JSON.stringify(Arch.all())), fj: FJ.all(), at: AE && AE.draftSnap ? AE.draftSnap() : {} };
 }
 function apply(d) {
   applying = true;
@@ -68,6 +69,7 @@ function apply(d) {
     if (d.art) Art.applyArt(artRead, artWrite, d.art);
     if (d.pp) MyP.replaceAll(S.mergePP(MyP.all(), d.pp)); // 海报同理合并
     if (d.fj) FJ.replaceAll(S.mergeFJ(FJ.all(), d.fj)); // 影展总结：合并而不是覆盖（旧版云函数不认识 fj）
+    if (d.at && AE && AE.draftApply) AE.draftApply(S.mergeAT(AE.draftSnap(), d.at)); // 年度十佳个人草稿同样合并
     if (d.notes) Notes.mergeCloud(d.notes);
     W.setMeta({ holder: d.holder.t, photo: d.photo.t, picks: d.picks.t });
   } finally { applying = false; try { require('./tabbar.js').touch(); } catch (e) { } } // 静默写入不触发 onChange：让标签页下次显示时重建
@@ -166,4 +168,4 @@ function stale() { const st = state(); return !!(st && st.code && !Quota.inBacko
 
 async function restore(value){if(busy)await busy;const next=Backup.restore(snapshot(false),value);apply(next);changed();}
 async function clearCloud(){if(clearing)return;if(busy)await busy;await sync();clearing=true;clearTimeout(timer);try{const st=state();if(!st?.code)throw new Error('No sync code');const empty=Backup.empty(snapshot(true)),r=await call({action:'sync',code:st.code,state:empty});if(!r.ok)throw new Error('Cloud clear failed');stop();}finally{clearing=false;}}
-module.exports = { fromScan, snapshot,restore,clearCloud,state, status, onStatus, sync, quiet, syncBeforeVote, start, join, stop, init, stale, friendly, normalize: S.normalize };
+module.exports = { fromScan, snapshot,restore,clearCloud,state, status, onStatus, sync, quiet, syncBeforeVote, start, join, stop, init, stale, changed, friendly, normalize: S.normalize };

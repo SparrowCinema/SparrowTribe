@@ -40,7 +40,8 @@ function atDefaultDraft() {
     showBonus: true,
     showHolder: true,
     title: '',
-    subtitle: ''
+    subtitle: '',
+    t: 0
   };
 }
 
@@ -53,6 +54,7 @@ function atLoadDraft() {
       if (!Array.isArray(atDraft.picks)) atDraft.picks = [];
       if (!Array.isArray(atDraft.bonus)) atDraft.bonus = [];
       if (!atDraft.blurbs || typeof atDraft.blurbs !== 'object') atDraft.blurbs = {};
+      atDraft.t = Number.isFinite(+atDraft.t) ? +atDraft.t : 0;
       return atDraft;
     }
   } catch (e) {}
@@ -60,8 +62,16 @@ function atLoadDraft() {
   return atDraft;
 }
 
-function atSaveDraft() {
+function atSaveDraft(opts) {
+  if (!atDraft) atLoadDraft();
+  atDraft.t = (opts && typeof opts.t === 'number') ? opts.t : Date.now();
   try { localStorage.setItem(AT_DRAFT_KEY, JSON.stringify(atDraft)); } catch (e) {}
+}
+
+function atReloadDraftFromSync() {
+  atDraft = null;
+  atLoadDraft();
+  if ((location.hash.slice(1) || '') === 'top10-2026' && typeof atRender === 'function') atRender();
 }
 
 function atLoadReceipt() {
@@ -287,13 +297,13 @@ async function atFetchRemote(force) {
       const d = atLoadDraft();
       if (res.mine && Array.isArray(res.mine.picks) && res.mine.picks.length) {
         atSaveReceipt({ updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks, rereleases: res.mine.rereleases || [] });
-        if (!d.picks.length) {
+        if (!d.picks.length && !d.t) {
           const restored = res.mine.picks.concat(res.mine.rereleases || []).slice(0, 10);
           d.picks = restored.map(id => ({ id, custom: false }));
           d.bonus = (res.mine.bonus || []).map(id => ({ id, custom: false }));
           d.unordered = !!res.mine.unordered;
           d.blurbs = Object.assign({}, res.mine.blurbs || {});
-          atSaveDraft();
+          atSaveDraft({ t: 0 });
         }
       }
       if (atPhase() === 'revealed' && !atState._userSwitchedView) {

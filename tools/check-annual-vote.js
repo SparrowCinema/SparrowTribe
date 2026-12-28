@@ -197,7 +197,53 @@ assert(fs.existsSync(mpPoster), 'miniprogram/packages/share/utils/annual-poster.
 assert(fs.readFileSync(mpVote, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-vote.js'), 'utf8')));
 assert(fs.readFileSync(mpPoster, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8')));
 
-console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, ' + browseProgs.length + ' festival tabs (incl. psiff-2027), 4-stage entries, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
+// 11b. Verify full personal Top 10 draft cloud sync (psync.at) & backup/restore across Web & Mini-Program
+const PS = require(path.join(root, 'shared/psync.js'));
+const BK = require(path.join(root, 'shared/profile-backup.js'));
+const draftA = {
+  picks: [
+    { id: 'dune-part-three', custom: false },
+    { id: 'ps27-001', custom: false }, // festival film preserved in personal order
+    { id: 'custom-123', custom: true, cn: '站外私心电影', dir: '某导演', y: '2026' }
+  ],
+  bonus: [{ id: 'the-odyssey', custom: false }],
+  blurbs: { 'dune-part-three': '年度最佳大银幕体验' },
+  unordered: false,
+  layout: 'editorial',
+  theme: 'bordeaux',
+  showRank: true,
+  showBonus: true,
+  showHolder: false,
+  title: '我的 2026 银幕十佳',
+  subtitle: '在影院度过的一年'
+};
+const draftB = Object.assign({}, draftA, {
+  picks: [{ id: 'custom-123', custom: true, cn: '站外私心电影', dir: '某导演', y: '2026' }, { id: 'dune-part-three', custom: false }],
+  layout: 'grid',
+  theme: 'noir'
+});
+const profOld = PS.clean({ at: { '2026': { j: draftA, t: 1000 } } });
+const profNew = PS.clean({ at: { '2026': { j: draftB, t: 2000 } } });
+assert.equal(profOld.at['2026'].j.picks.length, 3);
+assert.equal(profOld.at['2026'].j.picks[2].cn, '站外私心电影');
+assert.equal(profOld.at['2026'].j.layout, 'editorial');
+assert.equal(profOld.at['2026'].j.theme, 'bordeaux');
+const mergedAT = PS.merge(profOld, profNew);
+assert.equal(mergedAT.at['2026'].t, 2000);
+assert.equal(mergedAT.at['2026'].j.layout, 'grid');
+assert.equal(mergedAT.at['2026'].j.theme, 'noir');
+assert.equal(mergedAT.at['2026'].j.picks[0].id, 'custom-123', 'newer cloud draft preserves exact personal order including custom film');
+// Backup encode -> decode -> restore -> empty roundtrip
+const encodedBK = BK.encode(profOld, 3000);
+const decodedBK = BK.decode(encodedBK);
+assert.deepStrictEqual(decodedBK.at, profOld.at);
+const restoredBK = BK.restore(PS.clean({}), encodedBK, 4000);
+assert.equal(restoredBK.at['2026'].t, 4000);
+assert.equal(restoredBK.at['2026'].j.title, '我的 2026 银幕十佳');
+const clearedBK = BK.empty(restoredBK, 5000);
+assert.equal(clearedBK.at['2026'].del, 1);
+
+console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, ' + browseProgs.length + ' festival tabs (incl. psiff-2027), 4-stage entries, full draft psync & backup, duel sorter (' + steps + ' taps), poster canvas & MP sync.');
 
 // 12. Force full replacement to exercise the scroll fallback in the actual render
 // and click handlers with scrollers that, like fresh DOM nodes, always start at 0.
