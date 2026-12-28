@@ -157,8 +157,8 @@ var probe=function(){return new Promise(function(r){var s=document.createElement
 var env={ls:localStorage,ss:sessionStorage,location:location,history:history,probe:probe,fetch:window.fetch?window.fetch.bind(window):function(){return Promise.reject()},standalone:(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true};
 return M.runArrive(env).then(function(v){return v||M.runDepart(env)})["catch"](function(){return null});}catch(e){return null}})();</script>
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sparrow Film Passport · 麻雀观影护照"><meta name="twitter:description" content="Film festival and cinema screening schedules with a personal film passport. 影展专题、艺术影院与院线放映的排片、片目与个人观影日程。"><meta name="twitter:image" content="https://sparrowcinema.org/brand/og-square.jpg">
-<link rel="preload" as="font" type="font/woff2" href="fonts/display-serif.woff2?v=9d6ec541fe" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/mono-num.woff2?v=6de687bcc9" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/display-serif.woff2?v=50c631a5f7" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/mono-num.woff2?v=a4854214e4" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- 网络字体不阻挡首屏：主标题衬线与等宽数字已自托管子集（fonts/display-serif.woff2、mono-num*.woff2），中国大陆直连即生效；Google Fonts 仅作正文无衬线与扩展字重渐进增强 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>

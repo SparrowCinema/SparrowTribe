@@ -87,28 +87,28 @@ function defaultProg(){ const open=progOrdered().filter(p=>progStatus(p)!=="ende
 const statusTag = p => { const st=progStatus(p); return `<i class="pst pst-${st}">${p.ongoing&&st==="live"?"常设":STATUS[st]}</i>`; };
 const progChips = (cur=pfilt) => { const open=progOrdered().filter(p=>progStatus(p)!=="ended"||p.id===cur); return `<div class="filters prog-chips">${[["all","全部专题"],...open.map(p=>[p.id,p.name])].map(([k,n])=>`<button class="fchip" data-pf="${k}" aria-pressed="${cur===k}">${esc(n)}</button>`).join("")}</div>`; };
 const dateSpan = list => { if(!list.length) return ""; const ds=[...new Set(list.map(x=>x.d))]; return ds[0]+" – "+ds[ds.length-1]; };
-/* 专题专属馆藏主题色（2026-12-28）：与纸本档案基调协调，明暗对比均满足 WCAG AA（≥4.5:1）；未单独配置的未来专题按 id 稳定回退到书脊色系。 */
+/* 专题专属馆藏主题色与干净局部裁切焦点（2026-12-28）：与纸本档案基调协调，明暗对比均满足 WCAG AA（≥4.5:1）；artPos 避开横幅大字，保证水晶冰箱贴底图无残字。 */
 const PROG_THEMES={
-  "style-kaleidoscope":{bg:"#6d1f1d",fg:"#fdf8ef",soft:"#ebd5cc",deep:"#3f0e0d"},
-  "sundance-2027":{bg:"#0c3082",fg:"#f6f9ff",soft:"#c9dbff",deep:"#06194a"},
-  "iffr-2027":{bg:"#e0bd2f",fg:"#191407",soft:"#4a3d0a",deep:"#9c8010",light:true},
-  "psiff-2027":{bg:"#144c49",fg:"#f7f4ec",soft:"#bfe0dc",deep:"#0a2b29"},
-  "sparrow-tribe-space":{bg:"#163d2d",fg:"#f6f2e8",soft:"#c2dbc9",deep:"#0b2218"},
-  "cinema-2026":{bg:"#243454",fg:"#f5f7fb",soft:"#c8d4ea",deep:"#131d33"},
-  "cinema-2027":{bg:"#4e3322",fg:"#fbf6ee",soft:"#e2cfc0",deep:"#2b1a10"},
-  "hainan-2026":{bg:"#144963",fg:"#f4f9fc",soft:"#c0dce9",deep:"#092838"},
-  "golden-horse-2026":{bg:"#4d2642",fg:"#fbf5f8",soft:"#e3c8da",deep:"#2b1224"},
-  "golden-rooster-2026":{bg:"#7d2621",fg:"#fdf7f0",soft:"#edd2cd",deep:"#49120f"},
-  "german-film-2026":{bg:"#2b3036",fg:"#f5f3ee",soft:"#cbd1d6",deep:"#15181c"},
-  "tiantan-tour-2026":{bg:"#1e3e6b",fg:"#f5f8fd",soft:"#c5d7f2",deep:"#102340"},
-  "wutianming-2026":{bg:"#7c4327",fg:"#fdf7f0",soft:"#ebd2c3",deep:"#4a2413"},
-  "pingyao-2026":{bg:"#3f5134",fg:"#f7f6ef",soft:"#cfd9c6",deep:"#222d1b"},
-  "shanyi-2026":{bg:"#6e3247",fg:"#fdf6f8",soft:"#e8cbd5",deep:"#3f1927"}
+  "style-kaleidoscope":{bg:"#6d1f1d",fg:"#fdf8ef",soft:"#ebd5cc",deep:"#3f0e0d",artPos:"66% 52%"},
+  "sundance-2027":{bg:"#0c3082",fg:"#f6f9ff",soft:"#c9dbff",deep:"#06194a",artPos:"50% 50%"},
+  "iffr-2027":{bg:"#e0bd2f",fg:"#191407",soft:"#4a3d0a",deep:"#9c8010",light:true,artPos:"50% 50%"},
+  "psiff-2027":{bg:"#144c49",fg:"#f7f4ec",soft:"#bfe0dc",deep:"#0a2b29",artPos:"50% 50%"},
+  "sparrow-tribe-space":{bg:"#163d2d",fg:"#f6f2e8",soft:"#c2dbc9",deep:"#0b2218",artPos:"50% 54%"},
+  "cinema-2026":{bg:"#243454",fg:"#f5f7fb",soft:"#c8d4ea",deep:"#131d33",artPos:"82% 50%"},
+  "cinema-2027":{bg:"#4e3322",fg:"#fbf6ee",soft:"#e2cfc0",deep:"#2b1a10",artPos:"82% 50%"},
+  "hainan-2026":{bg:"#144963",fg:"#f4f9fc",soft:"#c0dce9",deep:"#092838",artPos:"50% 80%"},
+  "golden-horse-2026":{bg:"#342838",fg:"#fbf5f8",soft:"#e0cfde",deep:"#19111c",artPos:"52% 86%"},
+  "golden-rooster-2026":{bg:"#493c54",fg:"#fdf7f0",soft:"#dfd5e8",deep:"#251d2d",artPos:"74% 48%"},
+  "german-film-2026":{bg:"#354569",fg:"#f5f7fb",soft:"#cbd6ec",deep:"#1c263d",artPos:"75% 50%"},
+  "tiantan-tour-2026":{bg:"#782c22",fg:"#fdf7f0",soft:"#efd2c9",deep:"#42140e",artPos:"92% 78%"},
+  "wutianming-2026":{bg:"#1a4d57",fg:"#f5fafb",soft:"#c0dfe5",deep:"#0b282e",artPos:"56% 78%"},
+  "pingyao-2026":{bg:"#1c4e6b",fg:"#f4f9fc",soft:"#c2ddec",deep:"#0d2a3b",artPos:"50% 62%"},
+  "shanyi-2026":{bg:"#6b5346",fg:"#fdf8f2",soft:"#e7dad0",deep:"#3b2b23",artPos:"82% 50%"}
 };
 function progTheme(id){
   if(PROG_THEMES[id])return PROG_THEMES[id];
   const st=window.SparrowLibrary?.spineStyle?window.SparrowLibrary.spineStyle(id):{bg:"#663c58",ink:"#fffaf2"};
-  return {bg:st.bg,fg:st.ink||"#fffaf2",soft:"rgba(255,250,242,.8)",deep:"rgba(0,0,0,.35)"};
+  return {bg:st.bg,fg:st.ink||"#fffaf2",soft:"rgba(255,250,242,.8)",deep:"rgba(0,0,0,.35)",artPos:"50% 50%"};
 }
 function progSpineMeta(p){
   const m=/^(\d{4})-(\d{2})/.exec(String(p.end||p.start||""));
@@ -124,7 +124,8 @@ function progSpineHTML(p,opts={}){
   const sub=opts.sub||(opts.count!=null?tr(opts.count+" 部"):"");
   const art=p.cardCover||p.cover||opts.art||"";
   const attr=opts.attr||`data-prog="${esc(p.id)}"`;
-  return `<button type="button" class="pspine${th.light?" is-light":""}${opts.active?" on":""}${opts.cls?" "+opts.cls:""}" ${attr} style="--sp-bg:${th.bg};--sp-ink:${th.fg}" aria-label="${esc(p.name+(sub?" · "+sub:""))}"><span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">(${esc(sub)})</span>`:""}</span><span class="ps-mid"><b class="ps-title">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
+  const longCls=String(title||"").length>=6?" is-long":"";
+  return `<button type="button" class="pspine${th.light?" is-light":""}${longCls}${opts.active?" on":""}${opts.cls?" "+opts.cls:""}" ${attr} style="--sp-bg:${th.bg};--sp-ink:${th.fg};--sp-deep:${th.deep};--sp-pos:${th.artPos||"50% 50%"}" aria-label="${esc(p.name+(sub?" · "+sub:""))}"><span class="ps-top"><small class="ps-date mono">${esc(meta)}</small>${sub?`<span class="ps-cnt mono">${esc(sub)}</span>`:""}</span><span class="ps-mid"><b class="ps-title">${esc(title)}</b></span><span class="ps-art">${art?`<img src="${esc(art)}" alt="" loading="lazy">`:`<i class="ps-art-ph">${esc(String(title||"")[0]||"")}</i>`}</span></button>`;
 }
 function progMiniSpinesHTML(list){
   return '<span class="fp-minis" aria-hidden="true">'+list.slice(0,5).map(p=>`<i style="background:${progTheme(p.id).bg}"></i>`).join("")+'</span>';
@@ -151,7 +152,7 @@ function progStageHTML(open){
     if(active){
       return `<div class="sp-leaf is-open${qt.light?" is-light":""}" role="tabpanel" style="--lf-bg:${qt.bg};--lf-fg:${qt.fg};--lf-soft:${qt.soft};--lf-deep:${qt.deep}"><button type="button" class="sp-leaf-cover" data-prog="${esc(q.id)}" aria-label="${esc(tr("进入专题")+" · "+q.name)}">${art?`<img src="${esc(art)}"${q.coverPos?` style="object-position:${q.coverPos}"`:""} alt="${esc(q.name)} 主视觉">`:`<span class="sp-leaf-ph"><b>${esc(q.name)}</b><small>${esc(q.en||q.sub||"")}</small></span>`}</button>${folioGallery}<button type="button" class="sp-leaf-bar" data-prog="${esc(q.id)}"><small class="mono">${esc(q.period||meta)}</small><em>${esc(tr("全部 "+films.length+" 部"))} · ${esc(tr("进入专题"))} ›</em></button></div>`;
     }
-    return `<button type="button" class="sp-leaf${qt.light?" is-light":""}" role="tab" aria-selected="false" data-stage-pick="${esc(q.id)}" style="--lf-bg:${qt.bg};--lf-fg:${qt.fg};--lf-soft:${qt.soft};--lf-deep:${qt.deep}" aria-label="${esc(q.name)}">${art?`<span class="sp-leaf-art"><img src="${esc(art)}" alt="" loading="lazy"></span>`:""}<span class="sp-leaf-mid"><b class="sp-leaf-title">${esc(shortName)}</b></span><small class="sp-leaf-date mono">${esc(meta)}</small></button>`;
+    return `<button type="button" class="sp-leaf${qt.light?" is-light":""}" role="tab" aria-selected="false" data-stage-pick="${esc(q.id)}" style="--lf-bg:${qt.bg};--lf-fg:${qt.fg};--lf-soft:${qt.soft};--lf-deep:${qt.deep}" aria-label="${esc(q.name)}">${art?`<span class="sp-leaf-art"><img src="${esc(art)}" style="object-position:${qt.artPos||"50% 50%"}" alt="" loading="lazy"></span>`:""}<span class="sp-leaf-mid"><b class="sp-leaf-title">${esc(shortName)}</b></span><small class="sp-leaf-date mono">${esc(meta)}</small></button>`;
   }).join("");
   const mtabs=feat.length>1?`<div class="sp-stage-mtabs" role="tablist" aria-label="${esc(tr("切换专题"))}">${feat.map(q=>{const qt=progTheme(q.id),on=q.id===cur.id,sn=L?.spineTitle?L.spineTitle(q.name):q.name;return `<button type="button" class="sp-mtab${on?" on":""}" role="tab" aria-selected="${on}" data-stage-pick="${esc(q.id)}"><i style="background:${qt.bg}" aria-hidden="true"></i><span>${esc(sn)}</span></button>`;}).join("")}</div>`:"";
   return `<section class="sp-stage${th.light?" is-light":""}" id="sp-stage" style="--st-bg:${th.bg};--st-fg:${th.fg};--st-soft:${th.soft};--st-deep:${th.deep}" aria-label="${esc(tr("专题展台"))}">${mtabs}<div class="sp-stage-grid"><div class="sp-stage-info"><div class="sp-stage-eye">${statusTag(cur)}<span class="mono">${esc(cur.en||cur.kind||"")}</span></div><h2 class="sp-stage-title">${esc(cur.name)}</h2><p class="sp-stage-meta">${esc(metaParts.join(" · "))}</p>${cur.blurb?`<p class="sp-stage-blurb">${esc(tr(cur.blurb))}</p>`:""}<div class="sp-stage-acts"><button type="button" class="sp-btn-solid" data-prog="${esc(cur.id)}">${esc(tr("进入专题"))}<span aria-hidden="true"> →</span></button>${shows.length?`<button type="button" class="sp-btn-ghost" data-prog-sched="${esc(cur.id)}">${esc(tr("查看排片"))}</button>`:`<button type="button" class="sp-btn-ghost" data-prog-films="${esc(cur.id)}">${esc(tr("浏览片目"))}</button>`}</div>${thumbs}</div><div class="sp-stage-fold" role="tablist" aria-label="${esc(tr("在映专题书脊"))}">${leaves}</div></div></section>`;
