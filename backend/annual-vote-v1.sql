@@ -1,5 +1,9 @@
 -- 麻雀观影护照 · 2026 年度十佳观众票选后端（Supabase PostgreSQL）
 -- Run once in the existing Supabase project's SQL editor (then run backend/annual-films-2026.sql).
+-- 口径（方案 A）：
+--   - pool = 'main'      ：2026 年中国内地首次公映院线片（不按制片年份筛）→ 计入主榜加权总榜
+--   - pool = 'rerelease' ：2026 年内地重映影片 → 重映单列榜单，不与主榜混排
+--   - 影展片与手填片仅展示于用户个人海报，不入库计票
 -- No private passport table is altered. Clients receive aggregates only; ballots and access keys
 -- cannot be read through the Data API. Re-running is safe.
 begin;
@@ -30,22 +34,29 @@ on conflict (year) do update
 create table if not exists sparrow_annual.films(
   year integer not null references sparrow_annual.polls(year) on delete cascade,
   id text not null,
+  pool text not null default 'main' check (pool in ('main', 'rerelease')),
   primary key(year, id)
 );
+alter table sparrow_annual.films add column if not exists pool text not null default 'main';
+alter table sparrow_annual.films drop constraint if exists films_pool_check;
+alter table sparrow_annual.films add constraint films_pool_check check (pool in ('main', 'rerelease'));
 
 create table if not exists sparrow_annual.ballots(
   year integer not null references sparrow_annual.polls(year) on delete cascade,
   voter text not null,
   unordered boolean not null default false,
   picks text[] not null,
+  rereleases text[] not null default '{}',
   bonus text[] not null default '{}',
   blurbs jsonb not null default '{}'::jsonb,
   revision bigint not null default 0 check(revision >= 0),
   updated_at timestamptz not null default now(),
   primary key(year, voter),
   constraint annual_picks_len check (coalesce(array_length(picks, 1), 0) between 3 and 10),
+  constraint annual_rereleases_len check (coalesce(array_length(rereleases, 1), 0) <= 10),
   constraint annual_bonus_len check (coalesce(array_length(bonus, 1), 0) <= 3)
 );
+alter table sparrow_annual.ballots add column if not exists rereleases text[] not null default '{}';
 
 create index if not exists annual_ballots_year on sparrow_annual.ballots(year);
 
@@ -84,6 +95,9 @@ returns numeric language sql immutable as $$
   end;
 $$;
 
+-- Drop older 7-arg signature if re-running after schema upgrade
+drop function if exists public.st_annual_submit(text, integer, boolean, text[], text[], jsonb, bigint);
+
 -- 1. Submit or update a voter's ballot (1 passport sync code = 1 ballot, equal weight)
 create or replace function public.st_annual_submit(
   code text,
@@ -92,7 +106,8 @@ create or replace function public.st_annual_submit(
   p_picks text[],
   p_bonus text[] default '{}',
   p_blurbs jsonb default '{}'::jsonb,
-  p_revision bigint default 0
+  p_revision bigint default 0,
+  p_rereleases text[] default '{}'
 )
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -107,6 +122,7 @@ declare
   v_n integer;
   v_has_whitelist boolean;
   v_clean_picks text[] := '{}';
+  v_clean_re text[] := '{}';
   v_clean_bonus text[] := '{}';
   v_clean_blurbs jsonb := '{}'::jsonb;
   v_id text;
@@ -137,7 +153,6 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended('annual:' || p_year::text || ':' || v_voter, 0));
 
-  -- Rate limiting (salted voter + IP buckets, no raw IP stored)
   foreach v_k in array array[
     'av:' || v_voter || ':' || date_trunc('minute', v_tick)::text,
     'aip:' || v_src || ':' || date_trunc('minute', v_tick)::text,
@@ -158,11 +173,11 @@ begin
 
   select exists(select 1 from sparrow_annual.films f where f.year = p_year) into v_has_whitelist;
 
-  -- Clean & deduplicate picks (max 10)
+  -- Clean & deduplicate main picks (pool = 'main' only, 3..10)
   foreach v_id in array p_picks loop
     if v_id is null or v_id !~ '^[A-Za-z0-9_-]{1,80}$' then continue; end if;
     if v_id = any(v_clean_picks) then continue; end if;
-    if v_has_whitelist and not exists(select 1 from sparrow_annual.films f where f.year = p_year and f.id = v_id) then
+    if v_has_whitelist and not exists(select 1 from sparrow_annual.films f where f.year = p_year and f.id = v_id and f.pool = 'main') then
       continue;
     end if;
     v_clean_picks := array_append(v_clean_picks, v_id);
@@ -173,11 +188,24 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'too_few_picks', 'min', 3);
   end if;
 
-  -- Clean & deduplicate bonus (max 3, disjoint from picks)
+  -- Clean & deduplicate separate re-release votes (pool = 'rerelease' only, 0..10)
+  if p_rereleases is not null then
+    foreach v_id in array p_rereleases loop
+      if v_id is null or v_id !~ '^[A-Za-z0-9_-]{1,80}$' then continue; end if;
+      if v_id = any(v_clean_re) then continue; end if;
+      if v_has_whitelist and not exists(select 1 from sparrow_annual.films f where f.year = p_year and f.id = v_id and f.pool = 'rerelease') then
+        continue;
+      end if;
+      v_clean_re := array_append(v_clean_re, v_id);
+      exit when array_length(v_clean_re, 1) >= 10;
+    end loop;
+  end if;
+
+  -- Clean & deduplicate bonus (max 3, disjoint from picks & rereleases; accepts main or rerelease)
   if p_bonus is not null then
     foreach v_id in array p_bonus loop
       if v_id is null or v_id !~ '^[A-Za-z0-9_-]{1,80}$' then continue; end if;
-      if v_id = any(v_clean_picks) or v_id = any(v_clean_bonus) then continue; end if;
+      if v_id = any(v_clean_picks) or v_id = any(v_clean_re) or v_id = any(v_clean_bonus) then continue; end if;
       if v_has_whitelist and not exists(select 1 from sparrow_annual.films f where f.year = p_year and f.id = v_id) then
         continue;
       end if;
@@ -186,9 +214,9 @@ begin
     end loop;
   end if;
 
-  -- Clean blurbs (only for submitted picks/bonus, max 40 chars each)
+  -- Clean blurbs (only for submitted picks/rereleases/bonus, max 40 chars each)
   if p_blurbs is not null and jsonb_typeof(p_blurbs) = 'object' then
-    foreach v_id in array (v_clean_picks || v_clean_bonus) loop
+    foreach v_id in array (v_clean_picks || v_clean_re || v_clean_bonus) loop
       if p_blurbs ? v_id and jsonb_typeof(p_blurbs->v_id) = 'string' then
         v_blurb := left(btrim(regexp_replace(p_blurbs->>v_id, '\s+', ' ', 'g')), 40);
         if v_blurb <> '' then
@@ -203,11 +231,12 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'stale');
   end if;
 
-  insert into sparrow_annual.ballots as b(year, voter, unordered, picks, bonus, blurbs, revision, updated_at)
-  values(p_year, v_voter, coalesce(p_unordered, false), v_clean_picks, v_clean_bonus, v_clean_blurbs, p_revision, v_tick)
+  insert into sparrow_annual.ballots as b(year, voter, unordered, picks, rereleases, bonus, blurbs, revision, updated_at)
+  values(p_year, v_voter, coalesce(p_unordered, false), v_clean_picks, v_clean_re, v_clean_bonus, v_clean_blurbs, p_revision, v_tick)
   on conflict (year, voter) do update
     set unordered = excluded.unordered,
         picks = excluded.picks,
+        rereleases = excluded.rereleases,
         bonus = excluded.bonus,
         blurbs = excluded.blurbs,
         revision = excluded.revision,
@@ -222,6 +251,7 @@ begin
     'phase', v_phase,
     'ballotCount', v_total,
     'picks', to_jsonb(v_clean_picks),
+    'rereleases', to_jsonb(v_clean_re),
     'bonus', to_jsonb(v_clean_bonus),
     'unordered', coalesce(p_unordered, false),
     'revision', p_revision,
@@ -273,6 +303,7 @@ begin
     'mine', case when found then jsonb_build_object(
       'unordered', v_b.unordered,
       'picks', to_jsonb(v_b.picks),
+      'rereleases', to_jsonb(v_b.rereleases),
       'bonus', to_jsonb(v_b.bonus),
       'blurbs', v_b.blurbs,
       'revision', v_b.revision,
@@ -282,7 +313,7 @@ begin
 end;
 $$;
 
--- 3. Read poll status (blind during voting/counting; full multi-lens aggregates + anonymous Taste Twins after reveal)
+-- 3. Read poll status (blind during voting/counting; full main + separate rerelease aggregates + anonymous Taste Twins after reveal)
 create or replace function public.st_annual_results(p_year integer default 2026, code text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -294,6 +325,7 @@ declare
   v_voter text := null;
   v_mine jsonb := null;
   v_films jsonb := '[]'::jsonb;
+  v_rereleases jsonb := '[]'::jsonb;
   v_twins jsonb := '[]'::jsonb;
   v_b sparrow_annual.ballots;
 begin
@@ -313,6 +345,7 @@ begin
       v_mine := jsonb_build_object(
         'unordered', v_b.unordered,
         'picks', to_jsonb(v_b.picks),
+        'rereleases', to_jsonb(v_b.rereleases),
         'bonus', to_jsonb(v_b.bonus),
         'blurbs', v_b.blurbs,
         'revision', v_b.revision,
@@ -335,7 +368,7 @@ begin
     );
   end if;
 
-  -- Revealed: aggregate equal-weight convex scores, voter counts, #1 counts, top3 counts, bonus counts & blurbs
+  -- Revealed: Main Chart (2026 mainland first-run) + Special Mentions
   with pick_rows as (
     select
       u.film_id as id,
@@ -406,7 +439,34 @@ begin
   into v_films
   from combined c;
 
-  -- Compute Top 3 anonymous Taste Twins via cosine similarity when the voter submitted a ballot
+  -- Separate Re-release Chart (2026 重映单列)
+  with re_rows as (
+    select
+      u.film_id as id,
+      nullif(btrim(coalesce(b.blurbs->>u.film_id, '')), '') as blurb
+    from sparrow_annual.ballots b
+    cross join lateral unnest(b.rereleases) as u(film_id)
+    where b.year = p_year
+  )
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id', r.id,
+      'voters', r.voters,
+      'blurbs', to_jsonb(coalesce(r.r_blurbs, '{}'::text[]))
+    )
+    order by r.voters desc, r.id asc
+  ), '[]'::jsonb)
+  into v_rereleases
+  from (
+    select
+      id,
+      count(*)::integer as voters,
+      (array_agg(distinct blurb) filter (where blurb is not null))[1:8] as r_blurbs
+    from re_rows
+    group by id
+  ) r;
+
+  -- Compute Top 3 anonymous Taste Twins via cosine similarity on main picks
   if v_voter is not null and v_mine is not null then
     with my_vec as (
       select
@@ -466,6 +526,7 @@ begin
     'revealsAt', v_poll.reveals_at,
     'ballotCount', v_total,
     'films', v_films,
+    'rereleases', v_rereleases,
     'mine', v_mine,
     'twins', v_twins
   );
@@ -474,10 +535,10 @@ $$;
 
 revoke all on function sparrow_annual.resolve_phase(sparrow_annual.polls, timestamptz) from public, anon, authenticated;
 revoke all on function sparrow_annual.slot_weight(integer, integer, boolean) from public, anon, authenticated;
-revoke all on function public.st_annual_submit(text, integer, boolean, text[], text[], jsonb, bigint) from public, anon, authenticated;
+revoke all on function public.st_annual_submit(text, integer, boolean, text[], text[], jsonb, bigint, text[]) from public, anon, authenticated;
 revoke all on function public.st_annual_mine(text, integer) from public, anon, authenticated;
 revoke all on function public.st_annual_results(integer, text) from public, anon, authenticated;
-grant execute on function public.st_annual_submit(text, integer, boolean, text[], text[], jsonb, bigint) to anon, authenticated;
+grant execute on function public.st_annual_submit(text, integer, boolean, text[], text[], jsonb, bigint, text[]) to anon, authenticated;
 grant execute on function public.st_annual_mine(text, integer) to anon, authenticated;
 grant execute on function public.st_annual_results(integer, text) to anon, authenticated;
 

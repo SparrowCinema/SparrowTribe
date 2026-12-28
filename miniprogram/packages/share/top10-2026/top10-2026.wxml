@@ -44,7 +44,8 @@
     </view>
 
     <scroll-view class="at-tabs" scroll-x enable-flex>
-      <view class="at-tab {{lens === 'main' ? 'on' : ''}}" data-l="main" bindtap="setLens">{{L.t(i,'年度总榜（加权分）')}}</view>
+      <view class="at-tab {{lens === 'main' ? 'on' : ''}}" data-l="main" bindtap="setLens">{{L.t(i,'年度总榜（首次公映）')}}</view>
+      <view class="at-tab {{lens === 'rerelease' ? 'on' : ''}}" data-l="rerelease" bindtap="setLens">{{L.t(i,'2026 重映榜（单列）')}}</view>
       <view class="at-tab {{lens === 'consensus' ? 'on' : ''}}" data-l="consensus" bindtap="setLens">{{L.t(i,'全民共识榜')}}</view>
       <view class="at-tab {{lens === 'firsts' ? 'on' : ''}}" data-l="firsts" bindtap="setLens">{{L.t(i,'年度挚爱榜')}}</view>
       <view class="at-tab {{lens === 'bonus' ? 'on' : ''}}" data-l="bonus" bindtap="setLens">{{L.t(i,'特别提及墙')}}</view>
@@ -80,12 +81,13 @@
         <text class="at-hint-s">{{L.t(i,'点海报即入榜')}}</text>
       </view>
       <view class="at-search">
-        <input class="at-search-in" type="text" value="{{q}}" placeholder="{{L.t(i,'搜 2026 院线或影展片名、导演…')}}" bindinput="onSearch" confirm-type="search" />
+        <input class="at-search-in" type="text" value="{{q}}" placeholder="{{L.t(i,'搜 2026 院线首映、重映或影展片名、导演…')}}" bindinput="onSearch" confirm-type="search" />
         <text wx:if="{{q}}" class="at-clear-q" bindtap="clearSearch">×</text>
       </view>
       <scroll-view wx:if="{{!q}}" class="at-tabs" scroll-x enable-flex>
         <view class="at-tab {{tab === item.id ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="setTab">{{item.label}}</view>
       </scroll-view>
+      <text wx:if="{{scopeNote}}" class="at-scope-note">{{scopeNote}}</text>
       <view class="at-sort-row">
         <view class="at-sorts">
           <view class="at-sort-btn {{sort === 'default' ? 'on' : ''}}" data-s="default" bindtap="setSort">{{L.t(i,'推荐')}}</view>
@@ -102,7 +104,7 @@
               <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
               <view wx:else class="at-pph"><text>{{item.name}}</text></view>
               <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
-              <text wx:if="{{item.seen}}" class="at-pseen">{{L.t(i,'已看')}}</text>
+              <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
             </view>
             <text class="at-pname">{{item.name}}</text>
           </view>
@@ -115,7 +117,7 @@
             <image wx:if="{{item.poster}}" class="at-pimg" src="{{item.poster}}" mode="aspectFill" lazy-load />
             <view wx:else class="at-pph"><text>{{item.name}}</text></view>
             <text wx:if="{{item.rk}}" class="at-pbadge mono">{{unordered ? '✓' : item.rk}}</text>
-            <text wx:if="{{item.seen}}" class="at-pseen">{{L.t(i,'已看')}}</text>
+            <text wx:if="{{item.corner}}" class="at-pseen">{{item.corner}}</text>
           </view>
           <text class="at-pname">{{item.name}}</text>
         </view>

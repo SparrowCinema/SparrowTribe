@@ -3,12 +3,13 @@
  * 网站（shared/annual-vote.js，window.SparrowAnnualVote）、小程序分包（miniprogram/packages/share/utils/annual-vote.js）
  * 与 Node 校验脚本共用同一套权重、资格口径、多维榜单、两两 PK 排序与开榜个人共振算法。
  *
- * 规则口径（2026 年度）：
- * - 权重：微凸阶梯 [15, 12, 10, 8, 7, 6, 5, 4, 3, 2]（满票 72 分）；所有有效选票一视同仁（×1.0）。
- * - 残缺票：3–10 部有效影片即可交票，按前 k 格实得分计，不拉伸总分。
- * - 不分先后：所选 k 部平分前 k 格总分（10 部每部 7.2 分）。
+ * 规则口径（2026 年度 · 方案 A）：
+ * - 主榜（2026 院线年度十佳）：只统计 2026 年中国内地首次公映的院线片（不按制片年份筛选，如 2026 年首次内地公映的经典修复片同样计入主榜）。
+ * - 重映单列（2026 重映榜）：2026 年内地重映影片（含 2025.12 跨年重映）单独统计成重映榜，不与主榜混排。
+ * - 影展片与手填片：2026 各影展专题片单与观众手动输入的片库外影片，仅展示在个人十佳海报中，不计入官方总榜。
+ * - 权重：主榜 1–10 名采用微凸阶梯 [15, 12, 10, 8, 7, 6, 5, 4, 3, 2]（满票 72 分）；所有有效选票一视同仁（×1.0）。
+ * - 残缺票：主榜满 3–10 部有效影片即可交票，按前 k 格实得分计，不拉伸总分；支持「不分先后」均分模式。
  * - 特别提及（0–3 部）：不计入主榜分，单列特别提及墙并作最末位平分打破项。
- * - 资格：总榜统计全站 2026 院线 + 2026 各影展专题片单内影片；观众手动添加的片库外影片仅展示于个人海报。
  * - 时间：2027-01-31 23:59:59 (+08:00) 封票；2027-02-02 00:00:00 (+08:00) 统一开榜（投票期只公开参与人数）。
  */
 (function (root) {
@@ -19,10 +20,11 @@
   const MIN_PICKS = 3;
   const MAX_PICKS = 10;
   const MAX_BONUS = 3;
+  const MAX_RERELEASES = 10;
   const MAX_BLURB = 40;
   const CLOSES_AT = '2027-01-31T23:59:59+08:00';
   const REVEALS_AT = '2027-02-02T00:00:00+08:00';
-  const BONUS_KINDS = ['重映经典', '剧集', '短片', '影展遗珠', '其他'];
+  const BONUS_KINDS = ['重映经典', '影展遗珠', '短片', '剧集', '其他'];
 
   function parseMs(v, fallback) {
     const t = typeof v === 'number' ? v : Date.parse(String(v || ''));
@@ -48,6 +50,12 @@
   function isEligibleProgramme(prog, year) {
     if (!prog || !prog.id) return false;
     const y = String(year || YEAR);
+    return String(prog.id) === 'cinema-' + y;
+  }
+
+  function isBrowseProgramme(prog, year) {
+    if (!prog || !prog.id) return false;
+    const y = String(year || YEAR);
     const id = String(prog.id);
     const start = String(prog.start || '');
     if (start.startsWith(y + '-')) return true;
@@ -59,24 +67,68 @@
     return (programmes || []).filter(p => isEligibleProgramme(p, year));
   }
 
-  function eligibleFilmIds(films, programmes, year) {
-    const eligProgs = eligibleProgrammes(programmes, year);
-    const progIds = new Set(eligProgs.map(p => p.id));
+  function posterBrowseProgrammes(programmes, year) {
+    const y = String(year || YEAR);
+    return (programmes || []).filter(p => isBrowseProgramme(p, y) && String(p.id) !== 'cinema-' + y);
+  }
+
+  // Classify a film in cinema-<year> as:
+  //   'main'        — first mainland China theatrical release in <year> (any production year)
+  //   'rerelease'   — mainland China theatrical re-release in <year> (incl. cross-year 跨年重映)
+  //   'poster_only' — non-<year> release or festival/non-theatrical film (personal poster only)
+  function classifyCinemaFilm(film, year) {
+    if (!film || !film.id || film.ev || film.custom) return 'poster_only';
+    const y = Number(year) || YEAR;
+    const rel = String(film.releaseZh || film.release || '').trim();
+    const ver = String(film.version || '').trim();
+    // Ignore parenthetical secondary notes like （10月17日重映） or （2019年4月24日首映）
+    const mainRel = rel.replace(/[（(][^）)]*[）)]/g, '').trim();
+    const isFirstMention = /首次公映/.test(mainRel);
+    const isRerelease = !isFirstMention && (/重映/.test(mainRel) || ver === '重映');
+    const mYear = mainRel.match(/^(\d{4})年/);
+    const relYear = mYear ? Number(mYear[1]) : 0;
+
+    if (isRerelease && (relYear === y || (relYear === y - 1 && /跨年重映/.test(mainRel)))) {
+      return 'rerelease';
+    }
+    if (!isRerelease && relYear === y) {
+      return 'main';
+    }
+    return 'poster_only';
+  }
+
+  function cinemaPools(films, programmes, year) {
+    const y = Number(year) || YEAR;
+    const cinemaId = 'cinema-' + y;
+    const prog = (programmes || []).find(p => p && p.id === cinemaId) || null;
     const memberIds = new Set();
-    eligProgs.forEach(p => {
-      if (p.sections && typeof p.sections === 'object') {
-        Object.keys(p.sections).forEach(id => memberIds.add(id));
+    if (prog) {
+      if (prog.sections && typeof prog.sections === 'object') {
+        Object.keys(prog.sections).forEach(id => memberIds.add(id));
       }
-      if (Array.isArray(p.members)) {
-        p.members.forEach(id => memberIds.add(id));
+      if (Array.isArray(prog.members)) {
+        prog.members.forEach(id => memberIds.add(id));
       }
-    });
-    const out = new Set();
+    }
+    const mainIds = new Set();
+    const rereleaseIds = new Set();
     (films || []).forEach(f => {
       if (!f || !f.id || f.ev || f.custom) return;
-      if (progIds.has(f.prog) || memberIds.has(f.id)) out.add(f.id);
+      const inCinema = f.prog === cinemaId || memberIds.has(f.id);
+      if (!inCinema) return;
+      const cls = classifyCinemaFilm(f, y);
+      if (cls === 'main') mainIds.add(f.id);
+      else if (cls === 'rerelease') rereleaseIds.add(f.id);
     });
-    return out;
+    return { mainIds, rereleaseIds };
+  }
+
+  function eligibleFilmIds(films, programmes, year) {
+    return cinemaPools(films, programmes, year).mainIds;
+  }
+
+  function rereleaseFilmIds(films, programmes, year) {
+    return cinemaPools(films, programmes, year).rereleaseIds;
   }
 
   function slotPoints(count, unordered) {
@@ -112,24 +164,40 @@
     return { id, custom: false };
   }
 
-  function extractOfficialBallot(draft, eligibleSet) {
+  function extractOfficialBallot(draft, mainSet, rereleaseSet) {
     const d = draft || {};
-    const hasSet = eligibleSet && typeof eligibleSet.has === 'function';
-    const isOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(id) && (!hasSet || eligibleSet.has(id));
+    const hasMain = mainSet && typeof mainSet.has === 'function';
+    const hasRe = rereleaseSet && typeof rereleaseSet.has === 'function';
+    const validId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(id);
+    const isMain = id => validId(id) && (!hasMain || mainSet.has(id));
+    const isRe = id => validId(id) && hasRe && rereleaseSet.has(id);
+
     const picks = [];
-    const seen = new Set();
+    const seenMain = new Set();
+    const rereleases = [];
+    const seenRe = new Set();
     let customCount = 0;
-    let ineligibleCatalogCount = 0;
+    let festivalOrOtherCount = 0;
 
     for (const raw of (d.picks || [])) {
       const it = normalizeItem(raw);
       if (!it) continue;
       if (it.custom) { customCount++; continue; }
-      if (!isOk(it.id)) { ineligibleCatalogCount++; continue; }
-      if (seen.has(it.id)) continue;
-      seen.add(it.id);
-      picks.push(it.id);
-      if (picks.length >= MAX_PICKS) break;
+      if (isMain(it.id)) {
+        if (!seenMain.has(it.id) && picks.length < MAX_PICKS) {
+          seenMain.add(it.id);
+          picks.push(it.id);
+        }
+        continue;
+      }
+      if (isRe(it.id)) {
+        if (!seenRe.has(it.id) && rereleases.length < MAX_RERELEASES) {
+          seenRe.add(it.id);
+          rereleases.push(it.id);
+        }
+        continue;
+      }
+      festivalOrOtherCount++;
     }
 
     const bonus = [];
@@ -137,7 +205,8 @@
     for (const raw of (d.bonus || [])) {
       const it = normalizeItem(raw);
       if (!it || it.custom) continue;
-      if (!isOk(it.id) || seen.has(it.id) || seenBonus.has(it.id)) continue;
+      if (!isMain(it.id) && !isRe(it.id)) continue;
+      if (seenMain.has(it.id) || seenRe.has(it.id) || seenBonus.has(it.id)) continue;
       seenBonus.add(it.id);
       bonus.push(it.id);
       if (bonus.length >= MAX_BONUS) break;
@@ -145,7 +214,7 @@
 
     const blurbs = {};
     const rawBlurbs = d.blurbs && typeof d.blurbs === 'object' ? d.blurbs : {};
-    const allowedBlurbs = new Set(picks.concat(bonus));
+    const allowedBlurbs = new Set(picks.concat(rereleases, bonus));
     allowedBlurbs.forEach(id => {
       const txt = cleanBlurb(rawBlurbs[id]);
       if (txt) blurbs[id] = txt;
@@ -154,12 +223,14 @@
     return {
       unordered: !!d.unordered,
       picks,
+      rereleases,
       bonus,
       blurbs,
       eligibleCount: picks.length,
+      rereleaseCount: rereleases.length,
       customCount,
-      ineligibleCatalogCount,
-      posterOnlyCount: customCount + ineligibleCatalogCount,
+      festivalCount: festivalOrOtherCount,
+      posterOnlyCount: customCount + festivalOrOtherCount,
       canSubmit: picks.length >= MIN_PICKS
     };
   }
@@ -188,6 +259,7 @@
     const minWatched = Number(o.minWatched) > 0 ? Number(o.minWatched) : 10;
     const minGemVotes = Number(o.minGemVotes) > 0 ? Number(o.minGemVotes) : 3;
     const map = new Map();
+    const reMap = new Map();
     const ensure = id => {
       if (!map.has(id)) {
         map.set(id, {
@@ -196,6 +268,12 @@
         });
       }
       return map.get(id);
+    };
+    const ensureRe = id => {
+      if (!reMap.has(id)) {
+        reMap.set(id, { id, voters: 0, blurbs: [] });
+      }
+      return reMap.get(id);
     };
 
     let validBallots = 0;
@@ -230,10 +308,22 @@
         if (qt && row.blurbs.length < 12 && !row.blurbs.includes(qt)) row.blurbs.push(qt);
       });
 
+      const seenRe = new Set();
+      for (const rawR of (b.rereleases || [])) {
+        const rid = typeof rawR === 'string' ? rawR : (rawR && rawR.id);
+        if (!rid || seenRe.has(rid)) continue;
+        seenRe.add(rid);
+        const row = ensureRe(rid);
+        row.voters += 1;
+        const qt = cleanBlurb(bBlurbs[rid]);
+        if (qt && row.blurbs.length < 10 && !row.blurbs.includes(qt)) row.blurbs.push(qt);
+        if (seenRe.size >= MAX_RERELEASES) break;
+      }
+
       const seenBonus = new Set();
       for (const rawB of (b.bonus || [])) {
         const bid = typeof rawB === 'string' ? rawB : (rawB && rawB.id);
-        if (!bid || seen.has(bid) || seenBonus.has(bid)) continue;
+        if (!bid || seen.has(bid) || seenRe.has(bid) || seenBonus.has(bid)) continue;
         seenBonus.add(bid);
         const row = ensure(bid);
         row.bonus += 1;
@@ -292,11 +382,16 @@
       ),
       (a, b) => a.bonus === b.bonus
     );
+    const byRerelease = assignRanks(
+      Array.from(reMap.values()).filter(r => r.voters > 0).sort((a, b) => b.voters - a.voters || a.id.localeCompare(b.id)),
+      (a, b) => a.voters === b.voters
+    );
 
     return {
       totalBallots: validBallots,
       totalFilms: byMain.length,
       byMain,
+      byRerelease,
       byConsensus,
       byFirsts,
       byHiddenGem,
@@ -377,11 +472,9 @@
     return out.sort((a, b) => b.pct - a.pct || b.sharedCount - a.sharedCount).slice(0, limit || 3);
   }
 
-  // Merge-sort pairwise duel state machine with undo & progress estimation
   function createDuelSorter(ids) {
     const list = Array.from(new Set((ids || []).filter(Boolean)));
     const n = list.length;
-    // Upper-bound comparison estimate for merge sort of n items: sum_{i=1..n} ceil(log2(i))
     let estTotal = 0;
     for (let i = 2; i <= n; i++) estTotal += Math.ceil(Math.log2(i));
     const history = [];
@@ -507,6 +600,7 @@
     MIN_PICKS,
     MAX_PICKS,
     MAX_BONUS,
+    MAX_RERELEASES,
     MAX_BLURB,
     CLOSES_AT,
     REVEALS_AT,
@@ -514,8 +608,13 @@
     pollWindow,
     phaseOf,
     isEligibleProgramme,
+    isBrowseProgramme,
     eligibleProgrammes,
+    posterBrowseProgrammes,
+    classifyCinemaFilm,
+    cinemaPools,
     eligibleFilmIds,
+    rereleaseFilmIds,
     slotPoints,
     cleanBlurb,
     normalizeItem,

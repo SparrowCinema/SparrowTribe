@@ -73,7 +73,8 @@ Page({
     view: 'studio',
     lens: 'main',
     tabs: [],
-    tab: 'cinema-2026',
+    tab: 'main-2026',
+    scopeNote: '',
     sort: 'default',
     q: '',
     expanded: false,
@@ -150,9 +151,21 @@ Page({
     const idx = U.index(data);
     const films = (data.films || []).filter(f => f && !f.ev);
     const progs = data.programmes || [];
-    const eligSet = AV.eligibleFilmIds(films, progs, 2026);
-    const eligProgs = AV.eligibleProgrammes(progs, 2026).slice().sort((a, b) => (a.id === 'cinema-2026' ? -1 : b.id === 'cinema-2026' ? 1 : 0));
-    return { data, idx, films, progs, eligSet, eligProgs };
+    const pools = AV.cinemaPools(films, progs, 2026);
+    const festProgs = AV.posterBrowseProgrammes(progs, 2026);
+    const browseSet = new Set();
+    pools.mainIds.forEach(id => browseSet.add(id));
+    pools.rereleaseIds.forEach(id => browseSet.add(id));
+    const festPidSet = new Set(festProgs.map(p => p.id));
+    const festMem = new Set();
+    festProgs.forEach(p => {
+      if (p.sections && typeof p.sections === 'object') Object.keys(p.sections).forEach(id => festMem.add(id));
+      if (Array.isArray(p.members)) p.members.forEach(id => festMem.add(id));
+    });
+    films.forEach(f => {
+      if (festPidSet.has(f.prog) || festMem.has(f.id)) browseSet.add(f.id);
+    });
+    return { data, idx, films, progs, pools, festProgs, browseSet };
   },
 
   _phase() {
@@ -172,54 +185,69 @@ Page({
   },
 
   render() {
-    const { idx, films, eligSet, eligProgs } = this._ctx();
+    const { idx, films, pools, festProgs, browseSet } = this._ctx();
     const d = this._draft || loadDraft();
     const en = I.isEn();
     const phase = this._phase();
     const wAll = W.all();
 
-    const watchedElig = films
-      .filter(f => eligSet.has(f.id) && wAll[f.id] && !wAll[f.id].del && wAll[f.id].d)
-      .sort((a, b) => (Number(wAll[b.id].r) || 0) - (Number(wAll[a.id].r) || 0) || String(wAll[b.id].d || '').localeCompare(String(wAll[a.id].d || '')));
+    const watchedBrowse = films
+      .filter(f => browseSet.has(f.id) && wAll[f.id] && !wAll[f.id].del && wAll[f.id].d)
+      .sort((a, b) => {
+        const ka = pools.mainIds.has(a.id) ? 2 : pools.rereleaseIds.has(a.id) ? 1 : 0;
+        const kb = pools.mainIds.has(b.id) ? 2 : pools.rereleaseIds.has(b.id) ? 1 : 0;
+        if (ka !== kb) return kb - ka;
+        return (Number(wAll[b.id].r) || 0) - (Number(wAll[a.id].r) || 0) || String(wAll[b.id].d || '').localeCompare(String(wAll[a.id].d || ''));
+      });
 
-    const tabs = [];
-    if (watchedElig.length) tabs.push({ id: 'watched', label: t('我的已看') + ' (' + watchedElig.length + ')' });
-    eligProgs.forEach(p => {
-      const label = p.id === 'cinema-2026' ? t('2026 院线') : (en && p.en ? p.en : p.name.replace(/^2026/, ''));
+    const tabs = [
+      { id: 'main-2026', label: t('2026 院线首映') + ' (' + pools.mainIds.size + ')' },
+      { id: 'rerelease-2026', label: t('2026 重映单列') + ' (' + pools.rereleaseIds.size + ')' }
+    ];
+    if (watchedBrowse.length) tabs.push({ id: 'watched', label: t('我的已看') + ' (' + watchedBrowse.length + ')' });
+    festProgs.forEach(p => {
+      const label = en && p.en ? p.en : p.name.replace(/^2026/, '');
       tabs.push({ id: p.id, label });
     });
 
     let tab = this.data.tab;
-    if (tab === 'watched' && !watchedElig.length) tab = (eligProgs[0] && eligProgs[0].id) || 'cinema-2026';
-    if (!tabs.some(x => x.id === tab) && tabs.length) tab = tabs[0].id;
+    if (tab === 'watched' && !watchedBrowse.length) tab = 'main-2026';
+    if (!tabs.some(x => x.id === tab)) tab = 'main-2026';
 
     const q = String(this.data.q || '').trim().toLowerCase();
     let list = [];
     if (q) {
-      list = films.filter(f => eligSet.has(f.id) && (
+      list = films.filter(f => browseSet.has(f.id) && (
         String(f.cn || '').toLowerCase().includes(q) ||
         String(f.en || '').toLowerCase().includes(q) ||
         String(f.o || '').toLowerCase().includes(q) ||
         String(f.dir || '').toLowerCase().includes(q)
       ));
+    } else if (tab === 'main-2026') {
+      list = films.filter(f => pools.mainIds.has(f.id));
+    } else if (tab === 'rerelease-2026') {
+      list = films.filter(f => pools.rereleaseIds.has(f.id));
     } else if (tab === 'watched') {
-      list = watchedElig;
+      list = watchedBrowse;
     } else {
       const p = idx.PG && idx.PG[tab];
       if (p) {
         const mem = new Set(Array.isArray(p.members) ? p.members : []);
         const secs = p.sections && typeof p.sections === 'object' ? p.sections : {};
-        list = films.filter(f => eligSet.has(f.id) && (f.prog === p.id || mem.has(f.id) || Object.prototype.hasOwnProperty.call(secs, f.id)));
-      } else {
-        list = films.filter(f => eligSet.has(f.id));
+        list = films.filter(f => f.prog === p.id || mem.has(f.id) || Object.prototype.hasOwnProperty.call(secs, f.id));
       }
     }
 
     const sort = this.data.sort;
     if (sort === 'early') list = list.slice().sort((a, b) => (releaseStamp(a) || 99999999) - (releaseStamp(b) || 99999999));
     else if (sort === 'late') list = list.slice().sort((a, b) => releaseStamp(b) - releaseStamp(a));
-    else if (tab !== 'watched' && !q) {
+    else if (tab !== 'watched') {
       list = list.slice().sort((a, b) => {
+        if (q) {
+          const ka = pools.mainIds.has(a.id) ? 2 : pools.rereleaseIds.has(a.id) ? 1 : 0;
+          const kb = pools.mainIds.has(b.id) ? 2 : pools.rereleaseIds.has(b.id) ? 1 : 0;
+          if (ka !== kb) return kb - ka;
+        }
         const wa = wAll[a.id] && !wAll[a.id].del && wAll[a.id].d ? 1 : 0;
         const wb = wAll[b.id] && !wAll[b.id].del && wAll[b.id].d ? 1 : 0;
         if (wa !== wb) return wb - wa;
@@ -227,22 +255,46 @@ Page({
       });
     }
 
-    const rkMap = new Map(d.picks.map((it, i) => [it.id, i + 1]));
-    const gridFilms = list.slice(0, this.data.expanded ? 120 : 40).map(f => ({
-      id: f.id,
-      name: en ? (f.en || f.cn) : f.cn,
-      poster: U.thumb(f),
-      rk: rkMap.get(f.id) || 0,
-      seen: !!(wAll[f.id] && !wAll[f.id].del && wAll[f.id].d)
-    }));
+    const isFestTab = !q && tab !== 'main-2026' && tab !== 'rerelease-2026' && tab !== 'watched';
+    const scopeNote = q
+      ? ''
+      : tab === 'rerelease-2026'
+        ? t('2026 年内地重映影片不计入首次公映主榜，将自动汇总进开榜后的「2026 重映榜（单列）」。')
+        : isFestTab
+          ? t('影展专题片可自由选入你的个人十佳海报，不计入 2026 院线官方总榜。')
+          : '';
 
-    const pts = AV.slotPoints(d.picks.length, d.unordered);
-    const picksView = d.picks.map((it, i) => {
+    const rkMap = new Map(d.picks.map((it, i) => [it.id, i + 1]));
+    const gridFilms = list.slice(0, this.data.expanded ? 120 : 40).map(f => {
+      const seen = !!(wAll[f.id] && !wAll[f.id].del && wAll[f.id].d);
+      const isRe = pools.rereleaseIds.has(f.id);
+      const isMain = pools.mainIds.has(f.id);
+      const corner = seen ? t('已看') : isRe ? t('重映') : (!isMain && q ? t('仅海报') : '');
+      return {
+        id: f.id,
+        name: en ? (f.en || f.cn) : f.cn,
+        poster: U.thumb(f),
+        rk: rkMap.get(f.id) || 0,
+        corner
+      };
+    });
+
+    const official = AV.extractOfficialBallot(d, pools.mainIds, pools.rereleaseIds);
+    const mainPts = AV.slotPoints(official.picks.length, d.unordered);
+    const mainIdxMap = new Map(official.picks.map((id, i) => [id, i]));
+
+    const picksView = d.picks.map(it => {
       const info = this._resolve(it, idx);
-      const meta = it.custom
-        ? t('仅个人海报')
-        : [(d.unordered ? t('均分') : '+' + (pts[i] || 0) + ' ' + t('分')), info.dir].filter(Boolean).join(' · ');
-      return Object.assign(info, { meta });
+      let tag = '';
+      if (!it.custom && mainIdxMap.has(it.id)) {
+        const pts = mainPts[mainIdxMap.get(it.id)] || 0;
+        tag = d.unordered ? t('主榜均分') : ('+' + pts + ' ' + t('分'));
+      } else if (!it.custom && pools.rereleaseIds.has(it.id)) {
+        tag = t('重映单列');
+      } else {
+        tag = it.custom ? t('仅个人海报') : t('影展 · 仅个人海报');
+      }
+      return Object.assign(info, { meta: [tag, info.dir].filter(Boolean).join(' · ') });
     });
 
     const bonusView = d.bonus.map(it => this._resolve(it, idx)).filter(Boolean);
@@ -251,20 +303,19 @@ Page({
     if (bq && d.bonus.length < 3) {
       const pSet = new Set(d.picks.map(x => x.id));
       const bSet = new Set(d.bonus.map(x => x.id));
-      bonusMatches = films.filter(f => eligSet.has(f.id) && !pSet.has(f.id) && !bSet.has(f.id) && (
+      bonusMatches = films.filter(f => (pools.mainIds.has(f.id) || pools.rereleaseIds.has(f.id)) && !pSet.has(f.id) && !bSet.has(f.id) && (
         String(f.cn || '').toLowerCase().includes(bq) || String(f.en || '').toLowerCase().includes(bq) || String(f.dir || '').toLowerCase().includes(bq)
       )).slice(0, 6).map(f => ({ id: f.id, name: en ? (f.en || f.cn) : f.cn }));
     }
 
-    const official = AV.extractOfficialBallot(d, eligSet);
     const voted = !!(this._receipt && this._receipt.updatedAt);
-    const unwatchedN = d.picks.filter(it => it && !it.custom && eligSet.has(it.id) && (!wAll[it.id] || wAll[it.id].del || !wAll[it.id].d)).length;
+    const unwatchedN = d.picks.filter(it => it && !it.custom && idx.F[it.id] && (!wAll[it.id] || wAll[it.id].del || !wAll[it.id].d)).length;
 
     const phaseDesc = phase === 'revealed'
-      ? t('2026 观众年度十佳已揭晓')
+      ? t('2026 观众年度十佳（内地首次公映）与重映单列榜已揭晓')
       : phase === 'counting'
         ? t('投票已于 2027.01.31 截止 · 计票中，2027.02.02 统一开榜')
-        : t('选出你的 2026 年度十佳：生成高清个人海报，同时提交计入麻雀观影护照年度总榜。');
+        : t('主榜统计 2026 年内地首次公映院线片（不按制片年份筛）；2026 重映单列；影展片与手填片仅进个人海报。');
 
     const voteTitle = phase === 'voting'
       ? (voted ? t('已计入 2026 观众总榜 · 封票前可更新') : t('提交参与 2026 观影护照年度十佳投票'))
@@ -274,24 +325,29 @@ Page({
 
     const voteDesc = phase === 'voting'
       ? (official.canSubmit
-          ? t('将按当前顺位提交 ') + official.eligibleCount + t(' 部站内 2026 影片（所有有效选票一视同仁）。投票期不公开排名，2027.02.02 统一开榜。')
-          : t('还差 ') + (3 - official.eligibleCount) + t(' 部 2026 站内片库影片即可提交总榜（满 3–10 部即可交票）。'))
+          ? t('主榜将提交 ') + official.eligibleCount + t(' 部 2026 内地首次公映院线片（所有有效选票一视同仁）') + (official.rereleaseCount ? t('，另含 ') + official.rereleaseCount + t(' 部重映单列') : '') + t('。2027.02.02 统一开榜。')
+          : t('主榜还差 ') + (3 - official.eligibleCount) + t(' 部 2026 内地首次公映院线片即可提交（满 3–10 部即可交票）。'))
       : t('个人年度十佳海报随时可继续编辑与保存。');
+
+    const dockParts = [t('主榜 ') + official.eligibleCount + t(' 部')];
+    if (official.rereleaseCount) dockParts.push(t('重映 ') + official.rereleaseCount + t(' 部'));
+    if (official.posterOnlyCount) dockParts.push(t('仅海报 ') + official.posterOnlyCount + t(' 部'));
 
     const top1Id = d.picks[0] ? d.picks[0].id : '';
     const view = phase === 'revealed' && !this._userView ? 'results' : this.data.view;
 
-    // Revealed results computation
     let resCard = null;
     let chartRows = [];
-    if (phase === 'revealed' && this._remote && Array.isArray(this._remote.films)) {
-      const raw = this._remote.films;
+    if (phase === 'revealed' && this._remote) {
+      const raw = Array.isArray(this._remote.films) ? this._remote.films : [];
+      const rawRe = Array.isArray(this._remote.rereleases) ? this._remote.rereleases : [];
       const byMain = raw.filter(x => x.voters > 0).slice().sort((a, b) => b.score - a.score || b.firsts - a.firsts || b.top3 - a.top3 || b.voters - a.voters);
+      const byRe = rawRe.filter(x => x.voters > 0).slice().sort((a, b) => b.voters - a.voters);
       const byConsensus = raw.filter(x => x.voters > 0).slice().sort((a, b) => b.voters - a.voters || b.score - a.score);
       const byFirsts = raw.filter(x => x.firsts > 0).slice().sort((a, b) => b.firsts - a.firsts || b.top3 - a.top3 || b.score - a.score);
       const byBonus = raw.filter(x => x.bonus > 0).slice().sort((a, b) => b.bonus - a.bonus || b.voters - a.voters);
       const lens = this.data.lens;
-      const active = lens === 'consensus' ? byConsensus : lens === 'firsts' ? byFirsts : lens === 'bonus' ? byBonus : byMain;
+      const active = lens === 'rerelease' ? byRe : lens === 'consensus' ? byConsensus : lens === 'firsts' ? byFirsts : lens === 'bonus' ? byBonus : byMain;
       chartRows = active.slice(0, 30).map((r, i) => {
         const f = idx.F[r.id];
         return {
@@ -299,10 +355,10 @@ Page({
           rkStr: String(i + 1).padStart(2, '0'),
           name: f ? (en ? (f.en || f.cn) : f.cn) : r.id,
           poster: f ? U.thumb(f) : '',
-          meta: [f && f.dir, r.voters + t(' 人选入'), r.firsts ? r.firsts + t(' 次 #1') : ''].filter(Boolean).join(' · '),
+          meta: [f && f.dir, r.voters ? r.voters + t(' 人选入') : '', r.firsts ? r.firsts + t(' 次 #1') : ''].filter(Boolean).join(' · '),
           quote: Array.isArray(r.blurbs) && r.blurbs[0] ? r.blurbs[0] : '',
-          val: lens === 'consensus' ? r.voters : lens === 'firsts' ? r.firsts : lens === 'bonus' ? r.bonus : r.score,
-          unit: lens === 'consensus' ? t('人票选') : lens === 'firsts' ? t('次第一') : lens === 'bonus' ? t('次提及') : t('分')
+          val: lens === 'rerelease' || lens === 'consensus' ? r.voters : lens === 'firsts' ? r.firsts : lens === 'bonus' ? r.bonus : r.score,
+          unit: lens === 'rerelease' || lens === 'consensus' ? t('人票选') : lens === 'firsts' ? t('次第一') : lens === 'bonus' ? t('次提及') : t('分')
         };
       });
 
@@ -324,7 +380,7 @@ Page({
         resCard = {
           pct: res.pct,
           archetype: en ? res.archetypeEn : res.archetype,
-          line: t('你的年度十佳与全站观众总榜 Top 10 命中 ') + res.matched + t(' 部。'),
+          line: t('你的主榜十佳与全站 2026 首次公映总榜 Top 10 命中 ') + res.matched + t(' 部。'),
           wolves,
           twins
         };
@@ -339,11 +395,12 @@ Page({
       view,
       tabs,
       tab,
+      scopeNote,
       gridFilms,
       picksView,
       bonusView,
       bonusMatches,
-      dockSub: t('站内有效 ') + official.eligibleCount + t(' 部') + (official.customCount ? ' · ' + t('自填 ') + official.customCount + t(' 部') : ''),
+      dockSub: dockParts.join(' · '),
       unordered: !!d.unordered,
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
@@ -372,10 +429,11 @@ Page({
       if (res && res.ok) {
         this._remote = res;
         if (res.mine && Array.isArray(res.mine.picks) && res.mine.picks.length) {
-          this._receipt = { updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks };
+          this._receipt = { updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks, rereleases: res.mine.rereleases || [] };
           saveReceipt(this._receipt);
           if (!this._draft.picks.length) {
-            this._draft.picks = res.mine.picks.map(id => ({ id, custom: false }));
+            const restored = res.mine.picks.concat(res.mine.rereleases || []).slice(0, 10);
+            this._draft.picks = restored.map(id => ({ id, custom: false }));
             this._draft.bonus = (res.mine.bonus || []).map(id => ({ id, custom: false }));
             this._draft.unordered = !!res.mine.unordered;
             this._draft.blurbs = Object.assign({}, res.mine.blurbs || {});
@@ -528,7 +586,6 @@ Page({
     saveDraft(this._draft);
   },
 
-  // Pairwise Duel Sorter
   openDuel() {
     if (this._draft.picks.length < 3) return;
     const ids = this._draft.picks.map(x => x.id);
@@ -570,10 +627,10 @@ Page({
 
   async submitBallot() {
     if (this.data.busy || !this.data.canSubmit) return;
-    const { eligSet } = this._ctx();
-    const official = AV.extractOfficialBallot(this._draft, eligSet);
+    const { pools } = this._ctx();
+    const official = AV.extractOfficialBallot(this._draft, pools.mainIds, pools.rereleaseIds);
     if (!official.canSubmit) {
-      wx.showToast({ title: t('至少选择 3 部 2026 站内片库影片'), icon: 'none' });
+      wx.showToast({ title: t('主榜至少选择 3 部 2026 内地首次公映院线片'), icon: 'none' });
       return;
     }
     this.setData({ busy: true, statusMsg: t('正在提交选票…'), statusErr: false });
@@ -594,6 +651,7 @@ Page({
           year: 2026,
           unordered: official.unordered,
           picks: official.picks,
+          rereleases: official.rereleases,
           bonus: official.bonus,
           blurbs: official.blurbs,
           revision: rev
@@ -603,7 +661,7 @@ Page({
         const msg = res && res.reason === 'closed' ? t('投票已截止') : res && res.reason === 'rate_limited' ? t('操作太频繁，请稍后再试') : t('提交失败，请稍后重试');
         throw new Error(msg);
       }
-      this._receipt = { updatedAt: res.updatedAt || new Date().toISOString(), revision: rev, picks: res.picks || official.picks };
+      this._receipt = { updatedAt: res.updatedAt || new Date().toISOString(), revision: rev, picks: res.picks || official.picks, rereleases: res.rereleases || official.rereleases };
       saveReceipt(this._receipt);
       this._remote = Object.assign({}, this._remote || { ok: true, phase: 'voting' }, { ballotCount: res.ballotCount });
       this.setData({
@@ -623,7 +681,7 @@ Page({
   },
 
   markWatched() {
-    const { eligSet } = this._ctx();
+    const { idx } = this._ctx();
     const wAll = W.all();
     const nowD = new Date();
     const iso = nowD.getFullYear() === 2026
@@ -631,7 +689,7 @@ Page({
       : '2026-12-31';
     let added = 0;
     this._draft.picks.forEach(it => {
-      if (!it || it.custom || !eligSet.has(it.id)) return;
+      if (!it || it.custom || !idx.F[it.id]) return;
       if (!wAll[it.id] || wAll[it.id].del || !wAll[it.id].d) {
         W.mark(it.id, iso);
         added++;

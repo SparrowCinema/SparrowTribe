@@ -1,4 +1,4 @@
-// tools/check-annual-vote.js — 验证 2026 年度十佳票选引擎、画布渲染器、资格口径与小程序同步副本
+// tools/check-annual-vote.js — 验证 2026 年度十佳票选引擎（方案 A：2026 内地首次公映主榜 + 重映单列 + 影展仅个人海报）
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -22,53 +22,85 @@ assert.equal(AV.phaseOf(Date.parse('2027-01-31T23:59:59+08:00')), 'voting');
 assert.equal(AV.phaseOf(Date.parse('2027-02-01T00:00:01+08:00')), 'counting');
 assert.equal(AV.phaseOf(Date.parse('2027-02-02T00:00:00+08:00')), 'revealed');
 
-// 3. 2026 eligibility: includes 2026 cinema + 2026 festivals, excludes 2027 & events & custom
+// 3. Option A eligibility:
+//    - mainIds: 2026 mainland first theatrical releases ONLY (any production year!)
+//    - rereleaseIds: 2026 mainland theatrical re-releases (separate chart)
+//    - festival films, 2025 releases, 2027 releases stay poster-only
 const fullData = require('./full-data.js');
-const elig = AV.eligibleFilmIds(fullData.films, fullData.programmes, 2026);
-assert(elig.size > 300, '2026 eligible pool should cover 2026 cinema + 2026 festivals, got ' + elig.size);
-const progs2026 = AV.eligibleProgrammes(fullData.programmes, 2026).map(p => p.id);
-assert(progs2026.includes('cinema-2026'), 'cinema-2026 must be eligible');
-assert(progs2026.includes('golden-horse-2026'), 'golden-horse-2026 must be eligible');
-assert(progs2026.includes('style-kaleidoscope'), 'style-kaleidoscope must be eligible');
-assert(!progs2026.includes('cinema-2027'), 'cinema-2027 must be excluded');
-assert(!progs2026.includes('sundance-2027'), 'sundance-2027 must be excluded');
+const pools = AV.cinemaPools(fullData.films, fullData.programmes, 2026);
+assert(pools.mainIds.size >= 80, '2026 mainland first-run main pool should have >=80 films, got ' + pools.mainIds.size);
+assert(pools.rereleaseIds.size >= 5, '2026 re-release pool should have >=5 films, got ' + pools.rereleaseIds.size);
 
-// 4. Official ballot extraction: custom films stay poster-only, >=3 eligible films required
-const sampleIds = [...elig].slice(0, 6);
+// Classic films with 2026 mainland FIRST theatrical release MUST be in mainIds (not filtered by production year!)
+assert(pools.mainIds.has('shawshank-redemption'), '1994 Shawshank (2026 mainland first release) must be in main');
+assert(pools.mainIds.has('the-shining-1980'), '1980 The Shining (2026 mainland first release) must be in main');
+assert(pools.mainIds.has('john-wick'), '2014 John Wick (2026 mainland first release) must be in main');
+assert(pools.mainIds.has('jaws-1975'), '1975 Jaws (2026 50th anniv mainland first release) must be in main');
+assert(pools.mainIds.has('three-kingdoms-luoyang'), '2026 first release later re-screened in Oct must be in main');
+
+// Re-releases MUST be separated into rereleaseIds, never mainIds
+for (const reId of ['legend-of-1900', 'dune-2021', 'dune-part-two', 'la-la-land-2016', 'avengers-endgame', 'robot-dreams']) {
+  assert(pools.rereleaseIds.has(reId), reId + ' must be in rereleaseIds');
+  assert(!pools.mainIds.has(reId), reId + ' must NOT be in mainIds');
+}
+
+// 2025 / 2027 / non-theatrical / festival-only films must be excluded from both official pools
+assert(!pools.mainIds.has('witness-for-the-prosecution'), '2025 release must NOT be in 2026 main');
+assert(!pools.mainIds.has('royal-tramp-1992'), '2025 release must NOT be in 2026 main');
+assert(!pools.mainIds.has('gr26-002'), '2027 release must NOT be in 2026 main');
+assert(!pools.mainIds.has('swordsman-2'), 'unscheduled classic must NOT be in 2026 main');
+const festOnlyFilm = fullData.films.find(f => f.prog === 'golden-horse-2026' && !pools.mainIds.has(f.id) && !pools.rereleaseIds.has(f.id));
+assert(festOnlyFilm, 'festival-only film exists and is excluded from official pools');
+
+// 4. Official ballot extraction splits main, rereleases, and poster-only cleanly
+const mainSample = [...pools.mainIds].slice(0, 4);
+const reSample = [...pools.rereleaseIds][0];
 const draft = {
   picks: [
-    { id: sampleIds[0], custom: false },
+    { id: mainSample[0], custom: false },
+    { id: reSample, custom: false },
+    { id: festOnlyFilm.id, custom: false },
     { id: 'custom-xyz', custom: true, cn: '站外私心电影' },
-    { id: sampleIds[1], custom: false },
-    { id: sampleIds[2], custom: false },
-    { id: sampleIds[0], custom: false } // duplicate ignored
+    { id: mainSample[1], custom: false },
+    { id: mainSample[2], custom: false },
+    { id: mainSample[0], custom: false } // duplicate ignored
   ],
-  bonus: [{ id: sampleIds[3], custom: false }, { id: sampleIds[0], custom: false }], // overlap with picks ignored
+  bonus: [{ id: mainSample[3], custom: false }, { id: mainSample[0], custom: false }],
   unordered: false,
-  blurbs: { [sampleIds[0]]: '年度大银幕震撼！', 'custom-xyz': 'should be dropped' }
+  blurbs: { [mainSample[0]]: '年度大银幕震撼！', [reSample]: '重映依然动人', [festOnlyFilm.id]: 'drop fest', 'custom-xyz': 'drop custom' }
 };
-const official = AV.extractOfficialBallot(draft, elig);
+const official = AV.extractOfficialBallot(draft, pools.mainIds, pools.rereleaseIds);
 assert.equal(official.canSubmit, true);
-assert.deepStrictEqual(official.picks, [sampleIds[0], sampleIds[1], sampleIds[2]]);
-assert.deepStrictEqual(official.bonus, [sampleIds[3]]);
+assert.deepStrictEqual(official.picks, [mainSample[0], mainSample[1], mainSample[2]]);
+assert.deepStrictEqual(official.rereleases, [reSample]);
+assert.deepStrictEqual(official.bonus, [mainSample[3]]);
+assert.equal(official.festivalCount, 1);
 assert.equal(official.customCount, 1);
-assert.deepStrictEqual(official.blurbs, { [sampleIds[0]]: '年度大银幕震撼！' });
+assert.equal(official.posterOnlyCount, 2);
+assert.deepStrictEqual(official.blurbs, { [mainSample[0]]: '年度大银幕震撼！', [reSample]: '重映依然动人' });
 
-const tooShort = AV.extractOfficialBallot({ picks: [{ id: sampleIds[0] }, { id: 'custom-1', custom: true, cn: 'A' }, { id: sampleIds[1] }] }, elig);
+// 2 main + 2 rerelease + 1 festival does NOT meet main 3-film minimum
+const tooShort = AV.extractOfficialBallot({
+  picks: [{ id: mainSample[0] }, { id: mainSample[1] }, { id: reSample }, { id: festOnlyFilm.id }]
+}, pools.mainIds, pools.rereleaseIds);
 assert.equal(tooShort.canSubmit, false);
 assert.equal(tooShort.eligibleCount, 2);
+assert.equal(tooShort.rereleaseCount, 1);
 
-// 5. Equal-weight tally, tie-breakers, resonance, lone wolf & taste twins
+// 5. Equal-weight tally (including separate byRerelease), tie-breakers, resonance, lone wolf & taste twins
 const ballots = [
-  { picks: ['a', 'b', 'c', 'd'], bonus: ['z'], unordered: false, blurbs: { a: '神作' } },
-  { picks: ['b', 'a', 'e'], bonus: ['z'], unordered: false },
-  { picks: ['a', 'c', 'f'], unordered: true }, // flat mean of [15,12,10] = 12.3333 each
+  { picks: ['a', 'b', 'c', 'd'], rereleases: ['re1'], bonus: ['z'], unordered: false, blurbs: { a: '神作', re1: '经典重映' } },
+  { picks: ['b', 'a', 'e'], rereleases: ['re1', 're2'], bonus: ['z'], unordered: false },
+  { picks: ['a', 'c', 'f'], unordered: true },
   { picks: ['x', 'y'], unordered: false } // <3 picks ignored
 ];
 const res = AV.tally(ballots, { a: 20, b: 20, c: 12 });
 assert.equal(res.totalBallots, 3);
-assert.equal(res.byMain[0].id, 'a'); // 15 + 12 + 12.3333 = 39.33
-assert.equal(res.byMain[1].id, 'b'); // 12 + 15 = 27
+assert.equal(res.byMain[0].id, 'a');
+assert.equal(res.byMain[1].id, 'b');
+assert.equal(res.byRerelease[0].id, 're1');
+assert.equal(res.byRerelease[0].voters, 2);
+assert.equal(res.byRerelease[1].id, 're2');
 assert.equal(res.byBonus[0].id, 'z');
 assert.equal(res.byBonus[0].bonus, 2);
 
@@ -91,8 +123,8 @@ while (pair) {
   const [x, y] = pair;
   const winner = targetOrder.indexOf(x) < targetOrder.indexOf(y) ? x : y;
   if (steps === 3) {
-    sorter.pick(winner === x ? y : x); // deliberate wrong click
-    pair = sorter.undo(); // undo restores previous pair
+    sorter.pick(winner === x ? y : x);
+    pair = sorter.undo();
     assert.deepStrictEqual(pair, [x, y], 'undo restores exact pair');
   }
   pair = sorter.pick(winner);
@@ -101,7 +133,7 @@ while (pair) {
 }
 assert.deepStrictEqual(sorter.state.result, targetOrder);
 
-// 7. Canvas renderer smoke test across all layouts and themes with mock 2D context
+// 7. Canvas renderer smoke test across all layouts and themes
 const mockCtx = {
   save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, arc() {}, arcTo() {},
   closePath() {}, fill() {}, stroke() {}, clip() {}, fillRect() {}, drawImage() {},
@@ -119,7 +151,11 @@ for (const layout of AP.LAYOUTS.map(l => l.id)) {
   }
 }
 
-// 8. Verify miniprogram share subpackage copies are in sync with shared/
+// 8. Regression guard: Web annual-top10.js never passes film object to HTML-returning pimgMine()
+const webJs = fs.readFileSync(path.join(root, 'js/annual-top10.js'), 'utf8');
+assert(!/pimgMine\s*\(\s*f\s*\)/.test(webJs), 'js/annual-top10.js must use atPosterUrl() instead of pimgMine(f)');
+
+// 9. Verify miniprogram share subpackage copies are in sync with shared/
 const mpVote = path.join(root, 'miniprogram/packages/share/utils/annual-vote.js');
 const mpPoster = path.join(root, 'miniprogram/packages/share/utils/annual-poster.js');
 assert(fs.existsSync(mpVote), 'miniprogram/packages/share/utils/annual-vote.js exists');
@@ -127,4 +163,4 @@ assert(fs.existsSync(mpPoster), 'miniprogram/packages/share/utils/annual-poster.
 assert(fs.readFileSync(mpVote, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-vote.js'), 'utf8')));
 assert(fs.readFileSync(mpPoster, 'utf8').endsWith(fs.readFileSync(path.join(root, 'shared/annual-poster.js'), 'utf8')));
 
-console.log('PASS: annual Top 10 engine, 2026 eligibility (' + elig.size + ' films), duel sorter (' + steps + ' taps), poster canvas & MP sync.');
+console.log('PASS: annual Top 10 Option A — ' + pools.mainIds.size + ' first-run main + ' + pools.rereleaseIds.size + ' re-releases, duel sorter (' + steps + ' taps), poster canvas & MP sync.');

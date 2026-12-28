@@ -105,6 +105,8 @@
 .at-rank-title{display:block;font:600 var(--t-s)/1.35 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .at-rank-meta{display:flex;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--muted);margin-top:2px}
 .at-tag-custom{padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--fg);font-size:10px}
+.at-tag-re{padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--teal) 15%,var(--surface));color:var(--teal);font-size:10px;font-weight:600}
+.at-scope-note{margin:0 0 8px;padding:7px 10px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);font-size:var(--t-xs);color:var(--muted);line-height:1.5}
 .at-rank-ops{display:flex;align-items:center;gap:3px;flex:none}
 .at-ic-btn{width:28px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--fg);font:600 var(--t-s)/1 var(--f-mono);cursor:pointer;display:grid;place-items:center}
 .at-ic-btn:disabled{opacity:.3;cursor:not-allowed}

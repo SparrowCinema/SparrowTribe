@@ -129,7 +129,7 @@ ONE STAMP</text><text class="fp-open-icon">↗</text></view>
   <view class="at-my-copy">
    <text class="at-my-k mono">{{i.__en ? '2026 ANNUAL TOP 10 · CLOSES JAN 31 · REVEALS FEB 2' : '2026 ANNUAL TOP 10 · 01.31 封票 · 02.02 开榜'}}</text>
    <text class="at-my-t">{{L.t(i,'2026 年度十佳票选 & 个人海报')}}</text>
-   <text class="at-my-s">{{L.t(i,'1 分钟生成个人年度十佳海报 · 同步投票选出护照总榜')}}</text>
+   <text class="at-my-s">{{L.t(i,'2026 内地首次公映主榜 + 重映单列 · 1 分钟生成个人十佳海报')}}</text>
   </view>
   <text class="at-my-go">›</text>
  </view>

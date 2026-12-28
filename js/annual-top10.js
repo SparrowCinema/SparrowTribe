@@ -1,5 +1,8 @@
 /* js/annual-top10.js — 2026 年度十佳票选与个人海报工作台（路由 #top10-2026）。
-   融合零注册快速海报墙选片 + 4:5 所见即所得画布 + 两两 PK 排序 + 麻雀观影护照 2026 观众总榜投票与开榜共振报告。 */
+   方案 A 口径：
+   - 主榜：仅统计 2026 年中国内地首次公映院线片（不按制片年份筛）；
+   - 重映单列：2026 年内地重映影片单独计票成重映榜；
+   - 影展片与手填片：保留选片与海报展示，仅进个人十佳海报，不计入官方总榜。 */
 const AT_DRAFT_KEY = 'sparrow-annual-top10-2026-v1';
 const AT_RECEIPT_KEY = 'sparrow-annual-receipt-2026-v1';
 
@@ -7,18 +10,18 @@ let atDraft = null;
 let atReceipt = null;
 let atState = {
   view: 'studio',       // 'studio' | 'results'
-  tab: 'cinema-2026',   // 'watched' | programme id
+  tab: 'main-2026',     // 'main-2026' | 'rerelease-2026' | 'watched' | festival prog id
   sort: 'default',      // 'default' | 'early' | 'late'
   q: '',
   expanded: false,
   dockTab: 'layout',    // 'layout' | 'theme' | 'display' | 'text'
-  swapIdx: -1,          // click-to-swap index in rank list
+  swapIdx: -1,
   bonusQ: '',
-  lens: 'main',         // 'main' | 'consensus' | 'firsts' | 'bonus'
+  lens: 'main',         // 'main' | 'rerelease' | 'consensus' | 'firsts' | 'bonus'
   busy: false,
   msg: '',
   msgErr: false,
-  remote: null,         // { phase, ballotCount, closesAt, revealsAt, films, mine, twins }
+  remote: null,
   remoteLoadedAt: 0,
   exportBusy: false
 };
@@ -27,9 +30,9 @@ let atRenderSeq = 0;
 
 function atDefaultDraft() {
   return {
-    picks: [],       // [{ id, custom?, cn?, dir?, y? }]
-    bonus: [],       // [{ id }]
-    blurbs: {},      // { [id]: string }
+    picks: [],
+    bonus: [],
+    blurbs: {},
     unordered: false,
     layout: 'tiers',
     theme: 'paper',
@@ -72,18 +75,34 @@ function atSaveReceipt(r) {
   try { r ? localStorage.setItem(AT_RECEIPT_KEY, JSON.stringify(r)) : localStorage.removeItem(AT_RECEIPT_KEY); } catch (e) {}
 }
 
-function atEligibleSet() {
+function atPools() {
   const AV = window.SparrowAnnualVote;
-  if (!AV) return new Set();
-  return AV.eligibleFilmIds(FILMS, PROGRAMMES, 2026);
+  if (!AV) return { mainIds: new Set(), rereleaseIds: new Set() };
+  return AV.cinemaPools(FILMS, PROGRAMMES, 2026);
 }
 
-function atEligibleProgs() {
+function atBrowseProgs() {
   const AV = window.SparrowAnnualVote;
   if (!AV) return [];
-  const list = AV.eligibleProgrammes(PROGRAMMES, 2026);
-  // Put cinema-2026 first so cold-start audiences immediately see familiar 2026 cinema releases
-  return list.slice().sort((a, b) => (a.id === 'cinema-2026' ? -1 : b.id === 'cinema-2026' ? 1 : 0));
+  return AV.posterBrowseProgrammes(PROGRAMMES, 2026);
+}
+
+function atBrowseFilmSet(pools) {
+  const out = new Set();
+  pools.mainIds.forEach(id => out.add(id));
+  pools.rereleaseIds.forEach(id => out.add(id));
+  const progs = atBrowseProgs();
+  const pidSet = new Set(progs.map(p => p.id));
+  const memIds = new Set();
+  progs.forEach(p => {
+    if (p.sections && typeof p.sections === 'object') Object.keys(p.sections).forEach(id => memIds.add(id));
+    if (Array.isArray(p.members)) p.members.forEach(id => memIds.add(id));
+  });
+  FILMS.forEach(f => {
+    if (!f || !f.id || f.ev) return;
+    if (pidSet.has(f.prog) || memIds.has(f.id)) out.add(f.id);
+  });
+  return out;
 }
 
 function atPhase() {
@@ -131,37 +150,44 @@ function atReleaseStamp(f) {
   return Number(f.y) ? Number(f.y) * 10000 : 0;
 }
 
-function atWatchedEligible() {
-  const elig = atEligibleSet();
+function atWatchedBrowse(pools) {
+  const browse = atBrowseFilmSet(pools);
   return watchEntries()
-    .filter(e => elig.has(e.id))
-    .sort((a, b) => (Number(b.rec.r) || 0) - (Number(a.rec.r) || 0) || String(b.rec.d || '').localeCompare(String(a.rec.d || '')))
+    .filter(e => browse.has(e.id))
+    .sort((a, b) => {
+      // Main first-run films first, then re-releases, then festival films
+      const ka = pools.mainIds.has(a.id) ? 2 : pools.rereleaseIds.has(a.id) ? 1 : 0;
+      const kb = pools.mainIds.has(b.id) ? 2 : pools.rereleaseIds.has(b.id) ? 1 : 0;
+      if (ka !== kb) return kb - ka;
+      return (Number(b.rec.r) || 0) - (Number(a.rec.r) || 0) || String(b.rec.d || '').localeCompare(String(a.rec.d || ''));
+    })
     .map(e => e.f);
 }
 
-function atFilmsForTab(tabId, q, sort) {
-  const elig = atEligibleSet();
+function atFilmsForTab(tabId, q, sort, pools) {
   const qNorm = String(q || '').trim().toLowerCase();
   let list = [];
   if (qNorm) {
-    // Searching searches across ALL eligible 2026 films so users never get stuck in one tab
-    list = FILMS.filter(f => elig.has(f.id) && (
+    const browse = atBrowseFilmSet(pools);
+    list = FILMS.filter(f => browse.has(f.id) && (
       String(f.cn || '').toLowerCase().includes(qNorm) ||
       String(f.en || '').toLowerCase().includes(qNorm) ||
       String(f.o || '').toLowerCase().includes(qNorm) ||
       String(f.dir || '').toLowerCase().includes(qNorm) ||
       String(f.dirO || '').toLowerCase().includes(qNorm)
     ));
+  } else if (tabId === 'main-2026') {
+    list = FILMS.filter(f => pools.mainIds.has(f.id));
+  } else if (tabId === 'rerelease-2026') {
+    list = FILMS.filter(f => pools.rereleaseIds.has(f.id));
   } else if (tabId === 'watched') {
-    list = atWatchedEligible();
+    list = atWatchedBrowse(pools);
   } else {
     const p = PG[tabId];
     if (p) {
       const mem = new Set(Array.isArray(p.members) ? p.members : []);
       const secs = p.sections && typeof p.sections === 'object' ? p.sections : {};
-      list = FILMS.filter(f => elig.has(f.id) && (f.prog === p.id || mem.has(f.id) || Object.prototype.hasOwnProperty.call(secs, f.id)));
-    } else {
-      list = FILMS.filter(f => elig.has(f.id));
+      list = FILMS.filter(f => !f.ev && (f.prog === p.id || mem.has(f.id) || Object.prototype.hasOwnProperty.call(secs, f.id)));
     }
   }
 
@@ -169,9 +195,13 @@ function atFilmsForTab(tabId, q, sort) {
     list = list.slice().sort((a, b) => (atReleaseStamp(a) || 99999999) - (atReleaseStamp(b) || 99999999));
   } else if (sort === 'late') {
     list = list.slice().sort((a, b) => atReleaseStamp(b) - atReleaseStamp(a));
-  } else if (tabId !== 'watched' && !qNorm) {
-    // Bubble user's watched films gently to the top if they have any, keeping default order for others
+  } else if (tabId !== 'watched') {
     list = list.slice().sort((a, b) => {
+      if (qNorm) {
+        const ka = pools.mainIds.has(a.id) ? 2 : pools.rereleaseIds.has(a.id) ? 1 : 0;
+        const kb = pools.mainIds.has(b.id) ? 2 : pools.rereleaseIds.has(b.id) ? 1 : 0;
+        if (ka !== kb) return kb - ka;
+      }
       const wa = watched[a.id] && !watched[a.id].del && watched[a.id].d ? 1 : 0;
       const wb = watched[b.id] && !watched[b.id].del && watched[b.id].d ? 1 : 0;
       if (wa !== wb) return wb - wa;
@@ -254,12 +284,12 @@ async function atFetchRemote(force) {
     if (res && res.ok) {
       atState.remote = res;
       atState.remoteLoadedAt = Date.now();
-      // If user already submitted on another device and local draft is empty, hydrate local draft
       const d = atLoadDraft();
       if (res.mine && Array.isArray(res.mine.picks) && res.mine.picks.length) {
-        atSaveReceipt({ updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks });
+        atSaveReceipt({ updatedAt: res.mine.updatedAt, revision: res.mine.revision, picks: res.mine.picks, rereleases: res.mine.rereleases || [] });
         if (!d.picks.length) {
-          d.picks = res.mine.picks.map(id => ({ id, custom: false }));
+          const restored = res.mine.picks.concat(res.mine.rereleases || []).slice(0, 10);
+          d.picks = restored.map(id => ({ id, custom: false }));
           d.bonus = (res.mine.bonus || []).map(id => ({ id, custom: false }));
           d.unordered = !!res.mine.unordered;
           d.blurbs = Object.assign({}, res.mine.blurbs || {});
@@ -271,9 +301,7 @@ async function atFetchRemote(force) {
       }
       if ((location.hash.slice(1) || '') === 'top10-2026') atRender();
     }
-  } catch (e) {
-    // Offline or SQL not yet deployed: keep studio fully functional locally
-  }
+  } catch (e) {}
   return atState.remote;
 }
 
@@ -298,9 +326,10 @@ async function atSubmitBallot() {
     return;
   }
   const d = atLoadDraft();
-  const official = AV.extractOfficialBallot(d, atEligibleSet());
+  const pools = atPools();
+  const official = AV.extractOfficialBallot(d, pools.mainIds, pools.rereleaseIds);
   if (!official.canSubmit) {
-    toast(tr('请至少选择 3 部 2026 站内片库影片后提交'));
+    toast(tr('请至少选择 3 部 2026 年内地首次公映院线片后提交'));
     return;
   }
   atState.busy = true;
@@ -315,6 +344,7 @@ async function atSubmitBallot() {
       p_year: 2026,
       p_unordered: official.unordered,
       p_picks: official.picks,
+      p_rereleases: official.rereleases,
       p_bonus: official.bonus,
       p_blurbs: official.blurbs,
       p_revision: rev
@@ -322,18 +352,33 @@ async function atSubmitBallot() {
     if (!res || !res.ok) {
       const map = {
         closed: tr('投票已截止，无法再修改选票'),
-        too_few_picks: tr('至少需要 3 部 2026 站内片库影片才可计入总榜'),
+        too_few_picks: tr('主榜至少需要 3 部 2026 年内地首次公映院线片'),
         rate_limited: tr('操作太频繁，请稍后再试'),
         no_passport: tr('观影护照云端同步尚未就绪，请重试')
       };
       throw new Error(map[res && res.reason] || tr('提交失败，请稍后重试'));
     }
-    atSaveReceipt({ updatedAt: res.updatedAt || new Date().toISOString(), revision: rev, picks: res.picks || official.picks, ballotCount: res.ballotCount });
+    atSaveReceipt({
+      updatedAt: res.updatedAt || new Date().toISOString(),
+      revision: rev,
+      picks: res.picks || official.picks,
+      rereleases: res.rereleases || official.rereleases,
+      ballotCount: res.ballotCount
+    });
+    const minePayload = {
+      unordered: official.unordered,
+      picks: res.picks || official.picks,
+      rereleases: res.rereleases || official.rereleases,
+      bonus: res.bonus || official.bonus,
+      blurbs: official.blurbs,
+      revision: rev,
+      updatedAt: res.updatedAt
+    };
     if (atState.remote) {
       atState.remote.ballotCount = res.ballotCount;
-      atState.remote.mine = { unordered: official.unordered, picks: res.picks || official.picks, bonus: res.bonus || official.bonus, blurbs: official.blurbs, revision: rev, updatedAt: res.updatedAt };
+      atState.remote.mine = minePayload;
     } else {
-      atState.remote = { ok: true, phase: 'voting', ballotCount: res.ballotCount, mine: { unordered: official.unordered, picks: res.picks || official.picks, bonus: res.bonus || official.bonus, blurbs: official.blurbs, revision: rev, updatedAt: res.updatedAt } };
+      atState.remote = { ok: true, phase: 'voting', ballotCount: res.ballotCount, mine: minePayload };
     }
     atState.msg = tr('已提交选票！你是第 ' + (res.ballotCount || 1) + ' 位 2026 年度评委，封票前可随时修改。');
     atState.msgErr = false;
@@ -349,13 +394,12 @@ async function atSubmitBallot() {
 
 function atMarkPickedWatched() {
   const d = atLoadDraft();
-  const elig = atEligibleSet();
   const today = isoOf(new Date(now()));
   const stampDate = today.startsWith('2026-') ? today : '2026-12-31';
   const t = Date.now();
   let added = 0;
   d.picks.forEach(it => {
-    if (!it || it.custom || !elig.has(it.id)) return;
+    if (!it || it.custom || !F[it.id]) return;
     if (!watched[it.id] || watched[it.id].del || !watched[it.id].d) {
       watched[it.id] = { d: stampDate, r: 0, k: '', t };
       added++;
@@ -373,8 +417,7 @@ function atMarkPickedWatched() {
 
 function atUnwatchedPickedCount() {
   const d = atLoadDraft();
-  const elig = atEligibleSet();
-  return d.picks.filter(it => it && !it.custom && elig.has(it.id) && (!watched[it.id] || watched[it.id].del || !watched[it.id].d)).length;
+  return d.picks.filter(it => it && !it.custom && F[it.id] && (!watched[it.id] || watched[it.id].del || !watched[it.id].d)).length;
 }
 
 function atToggleFilm(id) {
@@ -392,7 +435,6 @@ function atToggleFilm(id) {
     return;
   }
   d.picks.push({ id, custom: false });
-  // Remove from bonus if promoted to main Top 10
   d.bonus = d.bonus.filter(x => x.id !== id);
   atSaveDraft();
   atRender();
@@ -520,7 +562,6 @@ async function atExportPosterPNG() {
     const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
     if (!blob) throw new Error('export failed');
     const url = URL.createObjectURL(blob);
-    // Use existing image sheet helper if present (best for iOS/WeChat long-press save), else download directly
     if (typeof showImgSheet === 'function' && /iPhone|iPad|MicroMessenger/i.test(navigator.userAgent)) {
       showImgSheet(url, 'sparrow-best10-2026.png', tr('我的 2026 年度十佳'));
     } else {
@@ -558,10 +599,10 @@ function atHeroHTML() {
   const cnt = atState.remote && typeof atState.remote.ballotCount === 'number' ? atState.remote.ballotCount : null;
   const receipt = atLoadReceipt();
   const phaseText = phase === 'revealed'
-    ? tr('2026 观众年度十佳已揭晓')
+    ? tr('2026 观众年度十佳（内地首次公映）与重映单列榜已揭晓')
     : phase === 'counting'
       ? tr('投票已于 2027.01.31 截止 · 计票中，2027.02.02 统一开榜')
-      : tr('选出你的 2026 年度十佳：一键生成高清个人海报，同时提交计入麻雀观影护照 2026 观众总榜。');
+      : tr('主榜统计 2026 年内地首次公映院线片（不按制片年份筛）；2026 重映单列；影展片与手填片仅展示于你的个人海报。');
 
   return '<header class="at-hero">' +
     '<div class="at-hero-copy">' +
@@ -629,48 +670,64 @@ function atStudioHTML() {
   const AV = window.SparrowAnnualVote;
   const d = atLoadDraft();
   const en = LANG === 'en';
-  const elig = atEligibleSet();
-  const progs = atEligibleProgs();
-  const watchedList = atWatchedEligible();
+  const pools = atPools();
+  const festProgs = atBrowseProgs();
+  const watchedList = atWatchedBrowse(pools);
   const phase = atPhase();
-  const official = AV.extractOfficialBallot(d, elig);
+  const official = AV.extractOfficialBallot(d, pools.mainIds, pools.rereleaseIds);
   const receipt = atLoadReceipt();
 
-  if (atState.tab === 'watched' && !watchedList.length) atState.tab = (progs[0] && progs[0].id) || 'cinema-2026';
-  const films = atFilmsForTab(atState.tab, atState.q, atState.sort);
+  if (atState.tab === 'watched' && !watchedList.length) atState.tab = 'main-2026';
+  const films = atFilmsForTab(atState.tab, atState.q, atState.sort, pools);
   const rankMap = new Map(d.picks.map((it, idx) => [it.id, idx + 1]));
 
-  const tabBtns = [];
+  const tabBtns = [
+    ['main-2026', tr('2026 院线首映') + ' (' + pools.mainIds.size + ')'],
+    ['rerelease-2026', tr('2026 重映单列') + ' (' + pools.rereleaseIds.size + ')']
+  ];
   if (watchedList.length) tabBtns.push(['watched', tr('我的已看') + ' (' + watchedList.length + ')']);
-  progs.forEach(p => {
-    const short = p.id === 'cinema-2026' ? tr('2026 院线') : (en && p.en ? p.en : p.name.replace(/^2026/, ''));
+  festProgs.forEach(p => {
+    const short = en && p.en ? p.en : p.name.replace(/^2026/, '');
     tabBtns.push([p.id, short]);
   });
 
-  // Bonus search matches
+  const isFestTab = !atState.q && atState.tab !== 'main-2026' && atState.tab !== 'rerelease-2026' && atState.tab !== 'watched';
+  const scopeNote = atState.q
+    ? ''
+    : atState.tab === 'rerelease-2026'
+      ? '<p class="at-scope-note">' + esc(tr('2026 年内地重映影片不计入首次公映主榜，将自动汇总进开榜后的「2026 重映榜（单列）」。')) + '</p>'
+      : isFestTab
+        ? '<p class="at-scope-note">' + esc(tr('影展专题片可自由选入你的个人十佳海报，不计入 2026 院线官方总榜。')) + '</p>'
+        : '';
+
+  // Bonus search matches (main + rerelease cinema-2026 pool)
   let bonusMatches = [];
   if (atState.bonusQ.trim()) {
     const bq = atState.bonusQ.trim().toLowerCase();
     const pickedIds = new Set(d.picks.map(x => x.id));
     const bonusIds = new Set(d.bonus.map(x => x.id));
-    bonusMatches = FILMS.filter(f => elig.has(f.id) && !pickedIds.has(f.id) && !bonusIds.has(f.id) && (
+    bonusMatches = FILMS.filter(f => (pools.mainIds.has(f.id) || pools.rereleaseIds.has(f.id)) && !pickedIds.has(f.id) && !bonusIds.has(f.id) && (
       String(f.cn || '').toLowerCase().includes(bq) || String(f.en || '').toLowerCase().includes(bq) || String(f.dir || '').toLowerCase().includes(bq)
     )).slice(0, 8);
   }
 
   const unwatchedN = atUnwatchedPickedCount();
 
-  // Left picker column
+  const dockParts = [tr('主榜 ' + official.eligibleCount + ' 部')];
+  if (official.rereleaseCount) dockParts.push(tr('重映 ' + official.rereleaseCount + ' 部'));
+  if (official.posterOnlyCount) dockParts.push(tr('仅海报 ' + official.posterOnlyCount + ' 部'));
+
   const leftHTML =
     '<section class="at-panel" aria-label="' + esc(tr('选片工作台')) + '">' +
       '<div class="at-panel-head"><h2>' + esc(tr('挑选 2026 影片')) + '</h2><small>' + esc(tr('点海报即入榜 · 再点取消')) + '</small></div>' +
       '<div class="at-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-        '<input type="search" id="at-search" value="' + esc(atState.q) + '" placeholder="' + esc(tr('搜 2026 院线或影展片名、导演…')) + '" aria-label="' + esc(tr('搜索影片')) + '">' +
+        '<input type="search" id="at-search" value="' + esc(atState.q) + '" placeholder="' + esc(tr('搜 2026 院线首映、重映或影展片名、导演…')) + '" aria-label="' + esc(tr('搜索影片')) + '">' +
         (atState.q ? '<button type="button" class="at-clear-q" data-at-clear-q aria-label="' + esc(tr('清除搜索')) + '">×</button>' : '') +
       '</div>' +
       (!atState.q ? '<div class="at-tabs" role="group" aria-label="' + esc(tr('片单分类')) + '">' + tabBtns.map(([id, lab]) =>
         '<button type="button" class="at-tab" data-at-tab="' + esc(id) + '" aria-pressed="' + (atState.tab === id) + '">' + esc(lab) + '</button>'
       ).join('') + '</div>' : '') +
+      scopeNote +
       '<div class="at-sort-row"><div class="at-sorts">' +
         [['default', tr('推荐顺序')], ['early', tr('上映由早到晚')], ['late', tr('上映由晚到早')]].map(([k, lab]) =>
           '<button type="button" class="at-sort-btn" data-at-sort="' + k + '" aria-pressed="' + (atState.sort === k) + '">' + esc(lab) + '</button>'
@@ -681,18 +738,21 @@ function atStudioHTML() {
             const rk = rankMap.get(f.id) || 0;
             const img = atPosterUrl(f, false);
             const seen = !!(watched[f.id] && !watched[f.id].del && watched[f.id].d);
+            const isRe = pools.rereleaseIds.has(f.id);
+            const isMain = pools.mainIds.has(f.id);
             const name = en ? (f.en || f.cn) : f.cn;
+            const cornerTag = seen ? tr('已看') : isRe ? tr('重映') : (!isMain && atState.q ? tr('仅海报') : '');
             return '<button type="button" class="at-card" data-at-pick="' + esc(f.id) + '" aria-pressed="' + (rk > 0) + '">' +
               '<span class="at-card-img">' +
                 (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="at-card-ph">' + esc(name) + '</span>') +
                 (rk ? '<span class="at-card-badge">' + (d.unordered ? '✓' : rk) + '</span>' : '') +
-                (seen ? '<span class="at-card-seen">' + esc(tr('已看')) + '</span>' : '') +
+                (cornerTag ? '<span class="at-card-seen">' + esc(cornerTag) + '</span>' : '') +
               '</span><span class="at-card-name">' + esc(name) + '</span></button>';
           }).join('') + '</div>'
-        : '<p class="at-hint" style="text-align:center;padding:24px 0">' + esc(tr('没有找到匹配的 2026 片库影片，可在下方手动添加至个人海报')) + '</p>') +
+        : '<p class="at-hint" style="text-align:center;padding:24px 0">' + esc(tr('没有找到匹配的影片，可在下方手动添加至个人海报')) + '</p>') +
       '<div class="at-dockbar">' +
         '<div class="at-dock-l"><span class="at-dock-cnt">' + d.picks.length + '/10</span>' +
-          '<span class="at-dock-sub">' + esc(tr('站内有效 ' + official.eligibleCount + ' 部') + (official.customCount ? ' · ' + tr('自填 ' + official.customCount + ' 部') : '')) + '</span></div>' +
+          '<span class="at-dock-sub">' + esc(dockParts.join(' · ')) + '</span></div>' +
         '<div class="at-dock-r">' +
           (d.picks.length ? '<button type="button" class="at-dock-btn" data-at-clear>' + esc(tr('清空')) + '</button>' : '') +
           '<button type="button" class="at-dock-btn go" data-at-jump>' + esc(tr('查看海报 ↓')) + '</button>' +
@@ -704,16 +764,16 @@ function atStudioHTML() {
           '<div class="at-custom-row"><input type="text" class="at-input" name="dir" maxlength="60" placeholder="' + esc(tr('导演（选填）')) + '">' +
           '<input type="text" class="at-input" name="y" maxlength="12" placeholder="' + esc(tr('年份')) + '"></div>' +
           '<button type="submit" class="secondary-button">' + esc(tr('加入我的个人十佳海报')) + '</button>' +
-        '</form><p class="at-hint">' + esc(tr('提示：总榜仅统计全站 2026 院线与 2026 各影展片单内影片；手动添加的片库外电影将保留在你的个人海报中。')) + '</p></div>' +
+        '</form><p class="at-hint">' + esc(tr('提示：主榜仅统计 2026 年内地首次公映院线片，2026 重映单列榜单；影展片与手填片仅展示在你的个人海报中。')) + '</p></div>' +
       '</details>' +
       '<details class="at-fold"><summary><span>✦ ' + esc(tr('特别提及（0–3 部，选填）')) + '</span><small>' + d.bonus.length + '/3</small></summary>' +
         '<div class="at-fold-body">' +
-          '<p class="at-hint">' + esc(tr('重映经典、短片、遗珠可放在特别提及，不占十佳正榜名额，也不计入主榜加权分。')) + '</p>' +
+          '<p class="at-hint">' + esc(tr('没挤进前十但很想提名的 2026 院线片可放在特别提及，不占主榜分数。')) + '</p>' +
           (d.bonus.length ? '<div class="at-bonus-chips">' + d.bonus.map(it => {
             const info = atResolveItem(it);
             return '<span class="at-bonus-chip">✦ ' + esc(en ? (info.en || info.cn) : info.cn) + '<button type="button" data-at-bonus-del="' + esc(it.id) + '" aria-label="' + esc(tr('移除')) + '">×</button></span>';
           }).join('') + '</div>' : '') +
-          (d.bonus.length < 3 ? '<div style="margin-top:8px"><input type="search" id="at-bonus-q" class="at-input" value="' + esc(atState.bonusQ) + '" placeholder="' + esc(tr('搜索 2026 站内影片加入特别提及…')) + '"></div>' : '') +
+          (d.bonus.length < 3 ? '<div style="margin-top:8px"><input type="search" id="at-bonus-q" class="at-input" value="' + esc(atState.bonusQ) + '" placeholder="' + esc(tr('搜索 2026 院线片加入特别提及…')) + '"></div>' : '') +
           (bonusMatches.length ? '<div class="at-bonus-results">' + bonusMatches.map(f =>
             '<button type="button" class="at-bonus-res" data-at-bonus-add="' + esc(f.id) + '"><span>' + esc(en ? (f.en || f.cn) : f.cn) + '</span><small>＋ ' + esc(tr('添加')) + '</small></button>'
           ).join('') + '</div>' : '') +
@@ -721,21 +781,28 @@ function atStudioHTML() {
       '</details>' +
     '</section>';
 
-  // Right stage column
+  // Main-pool official slot points for display
+  const mainPts = AV.slotPoints(official.picks.length, d.unordered);
+  const mainIdxMap = new Map(official.picks.map((id, i) => [id, i]));
+
   const rankRows = d.picks.map((it, idx) => {
     const info = atResolveItem(it);
     const name = en ? (info.en || info.cn) : info.cn;
-    const pts = AV.slotPoints(d.picks.length, d.unordered)[idx] || 0;
-    const isSrc = atState.swapIdx === idx;
-    return '<div class="at-rank-item' + (idx < 3 && !d.unordered ? ' top3' : '') + (isSrc ? ' swap-src' : '') + '" draggable="true" data-at-row="' + idx + '">' +
+    const isMain = !it.custom && mainIdxMap.has(it.id);
+    const isRe = !it.custom && pools.rereleaseIds.has(it.id);
+    let badgeTag = '';
+    if (isMain) {
+      const pts = mainPts[mainIdxMap.get(it.id)] || 0;
+      badgeTag = '<span class="mono">' + (d.unordered ? tr('主榜均分') : ('+' + pts + ' ' + tr('分'))) + '</span>';
+    } else if (isRe) {
+      badgeTag = '<span class="at-tag-re">' + esc(tr('重映单列')) + '</span>';
+    } else {
+      badgeTag = '<span class="at-tag-custom">' + esc(it.custom ? tr('仅个人海报') : tr('影展 · 仅个人海报')) + '</span>';
+    }
+    return '<div class="at-rank-item' + (idx < 3 && !d.unordered ? ' top3' : '') + '" draggable="true" data-at-row="' + idx + '">' +
       '<span class="at-rank-num">' + (d.unordered ? '·' : (idx + 1)) + '</span>' +
       '<div class="at-rank-info"><span class="at-rank-title">' + esc(name) + '</span>' +
-        '<div class="at-rank-meta">' +
-          (it.custom
-            ? '<span class="at-tag-custom">' + esc(tr('仅个人海报')) + '</span>'
-            : '<span class="mono">' + (d.unordered ? tr('均分') : ('+' + pts + ' ' + tr('分'))) + '</span>') +
-          (info.dir ? '<span>' + esc(info.dir) + '</span>' : '') +
-        '</div>' +
+        '<div class="at-rank-meta">' + badgeTag + (info.dir ? '<span>' + esc(info.dir) + '</span>' : '') + '</div>' +
       '</div>' +
       '<div class="at-rank-ops">' +
         (!d.unordered ? '<button type="button" class="at-ic-btn" data-at-up="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="' + esc(tr('上移')) + '">↑</button>' : '') +
@@ -753,8 +820,8 @@ function atStudioHTML() {
 
   const voteDesc = phase === 'voting'
     ? (official.canSubmit
-        ? tr('将按当前顺位提交 ' + official.eligibleCount + ' 部站内 2026 影片（权重 15→2，所有有效选票一视同仁）。投票期不公开具体排名，2027.02.02 统一开榜。')
-        : tr('还差 ' + (3 - official.eligibleCount) + ' 部 2026 站内片库影片即可提交总榜（满 3–10 部即可交票；未满也可先导出个人海报）。'))
+        ? tr('主榜将提交 ' + official.eligibleCount + ' 部 2026 内地首次公映院线片（权重 15→2，所有有效选票一视同仁）' + (official.rereleaseCount ? '，另含 ' + official.rereleaseCount + ' 部重映单列' : '') + '。投票期不公开排名，2027.02.02 统一开榜。')
+        : tr('主榜还差 ' + (3 - official.eligibleCount) + ' 部 2026 内地首次公映院线片即可提交（满 3–10 部即可交票；未满也可先导出个人海报）。'))
     : tr('个人年度十佳海报随时可继续编辑和导出。');
 
   const rightHTML =
@@ -801,23 +868,23 @@ function atResultsHTML() {
   const en = LANG === 'en';
   const rem = atState.remote;
   const films = (rem && Array.isArray(rem.films)) ? rem.films : [];
+  const rereleases = (rem && Array.isArray(rem.rereleases)) ? rem.rereleases : [];
 
-  if (!films.length) {
+  if (!films.length && !rereleases.length) {
     return '<section class="at-panel" style="text-align:center;padding:36px 18px">' +
       '<h2 style="margin:0 0 8px">' + esc(tr('2026 观影护照年度十佳正在汇票中')) + '</h2>' +
       '<p class="at-hint">' + esc(tr('暂无公开汇总数据，你仍可切换到「我的个人十佳海报」制作并导出分享图。')) + '</p>' +
     '</section>';
   }
 
-  // Sort lenses
   const byMain = films.filter(x => x.voters > 0).slice().sort((a, b) => b.score - a.score || b.firsts - a.firsts || b.top3 - a.top3 || b.voters - a.voters || b.bonus - a.bonus);
   const byConsensus = films.filter(x => x.voters > 0).slice().sort((a, b) => b.voters - a.voters || b.score - a.score);
   const byFirsts = films.filter(x => x.firsts > 0).slice().sort((a, b) => b.firsts - a.firsts || b.top3 - a.top3 || b.score - a.score);
   const byBonus = films.filter(x => x.bonus > 0).slice().sort((a, b) => b.bonus - a.bonus || b.voters - a.voters);
+  const byRe = rereleases.filter(x => x.voters > 0).slice().sort((a, b) => b.voters - a.voters);
 
-  const activeList = atState.lens === 'consensus' ? byConsensus : atState.lens === 'firsts' ? byFirsts : atState.lens === 'bonus' ? byBonus : byMain;
+  const activeList = atState.lens === 'rerelease' ? byRe : atState.lens === 'consensus' ? byConsensus : atState.lens === 'firsts' ? byFirsts : atState.lens === 'bonus' ? byBonus : byMain;
 
-  // Personal Resonance card if user submitted a ballot
   let personalHTML = '';
   const mine = rem && rem.mine;
   if (mine && Array.isArray(mine.picks) && mine.picks.length) {
@@ -828,7 +895,7 @@ function atResultsHTML() {
       '<div class="at-res-top"><div><small class="at-kicker" style="margin-bottom:2px">' + esc(tr('你的 2026 开榜个人共振报告')) + '</small>' +
       '<div class="at-res-arch">' + esc(en ? res.archetypeEn : res.archetype) + '</div></div>' +
       '<div class="at-res-pct">' + res.pct + '%</div></div>' +
-      '<p class="at-hint" style="margin:0">' + esc(tr('你的年度十佳与全站观众总榜 Top 10 命中 ' + res.matched + ' 部。')) + '</p>' +
+      '<p class="at-hint" style="margin:0">' + esc(tr('你的主榜十佳与全站 2026 首次公映总榜 Top 10 命中 ' + res.matched + ' 部。')) + '</p>' +
       (wolves.length ? '<div class="at-wolf-list">' + wolves.map(w => {
         const f = F[w.id];
         const title = f ? (en ? (f.en || f.cn) : f.cn) : w.id;
@@ -847,9 +914,10 @@ function atResultsHTML() {
   }
 
   const lenses = [
-    ['main', tr('年度总榜（加权分）')],
-    ['consensus', tr('全民共识榜（最多人选）')],
-    ['firsts', tr('年度挚爱榜（最多第 1）')],
+    ['main', tr('年度总榜（首次公映）')],
+    ['rerelease', tr('2026 重映榜（单列）')],
+    ['consensus', tr('全民共识榜')],
+    ['firsts', tr('年度挚爱榜')],
     ['bonus', tr('特别提及墙')]
   ];
 
@@ -858,7 +926,7 @@ function atResultsHTML() {
     const name = f ? (en ? (f.en || f.cn) : f.cn) : row.id;
     const img = f ? atPosterUrl(f, false) : '';
     const quote = Array.isArray(row.blurbs) && row.blurbs[0] ? row.blurbs[0] : '';
-    const metric = atState.lens === 'consensus'
+    const metric = atState.lens === 'rerelease' || atState.lens === 'consensus'
       ? ('<strong>' + row.voters + '</strong><small>' + esc(tr('人票选')) + '</small>')
       : atState.lens === 'firsts'
         ? ('<strong>' + row.firsts + '</strong><small>' + esc(tr('次第一')) + '</small>')
@@ -870,7 +938,7 @@ function atResultsHTML() {
       '<span class="at-chart-rk">' + String(idx + 1).padStart(2, '0') + '</span>' +
       '<span class="at-chart-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '</span>' +
       '<div class="at-chart-body"><b>' + esc(name) + (f && f.version ? ' <small class="edition">' + esc(f.version) + '</small>' : '') + '</b>' +
-        '<div class="at-chart-meta">' + esc([f && f.dir, row.voters + tr(' 人选入'), row.firsts ? row.firsts + tr(' 次 #1') : ''].filter(Boolean).join(' · ')) + '</div>' +
+        '<div class="at-chart-meta">' + esc([f && f.dir, row.voters ? row.voters + tr(' 人选入') : '', row.firsts ? row.firsts + tr(' 次 #1') : ''].filter(Boolean).join(' · ')) + '</div>' +
         (quote ? '<p class="at-chart-quote">“' + esc(quote) + '”</p>' : '') +
       '</div>' +
       '<div class="at-chart-score">' + metric + '</div>' +
@@ -882,7 +950,7 @@ function atResultsHTML() {
     '<div class="at-lens-tabs">' + lenses.map(([k, lab]) =>
       '<button type="button" class="at-tab" data-at-lens="' + k + '" aria-pressed="' + (atState.lens === k) + '">' + esc(lab) + '</button>'
     ).join('') + '</div>' +
-    '<div class="at-chart-list">' + rowsHTML + '</div>' +
+    (rowsHTML ? '<div class="at-chart-list">' + rowsHTML + '</div>' : '<p class="at-hint" style="text-align:center;padding:24px 0">' + esc(tr('该分榜暂无上榜影片')) + '</p>') +
   '</div>';
 }
 
@@ -927,7 +995,7 @@ function annualMyEntryHTML() {
   const receipt = atLoadReceipt();
   const sub = receipt && receipt.updatedAt
     ? tr('已提交 2026 选票 · 随时制作个人海报或修改顺位')
-    : tr('1 分钟生成你的 2026 个人十佳海报 · 同步投票选出护照年度总榜');
+    : tr('2026 内地首次公映主榜 + 重映单列 · 1 分钟生成个人十佳海报');
   return '<button type="button" class="at-my-card" data-tab="top10-2026">' +
     '<div><small>' + esc(LANG === 'en' ? '2026 ANNUAL TOP 10 POLL · CLOSES JAN 31 · REVEALS FEB 2' : '2026 ANNUAL TOP 10 POLL · 01.31 封票 · 02.02 开榜') + '</small>' +
     '<b>' + esc(tr('2026 年度十佳票选 & 个人海报')) + '</b>' +
@@ -935,7 +1003,6 @@ function annualMyEntryHTML() {
     '<span class="me-go" aria-hidden="true">›</span></button>';
 }
 
-// Delegated interactions for #top10-2026
 let atDragIdx = -1;
 document.addEventListener('dragstart', e => {
   const row = e.target.closest?.('[data-at-row]');

@@ -85,6 +85,7 @@ exports.main=async event=>{try{
    p_year:Number(event.year)||2026,
    p_unordered:!!event.unordered,
    p_picks:Array.isArray(event.picks)?event.picks.slice(0,10):[],
+   p_rereleases:Array.isArray(event.rereleases)?event.rereleases.slice(0,10):[],
    p_bonus:Array.isArray(event.bonus)?event.bonus.slice(0,3):[],
    p_blurbs:event.blurbs&&typeof event.blurbs==='object'?event.blurbs:{},
    p_revision:Number(event.revision)||Date.now()

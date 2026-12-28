@@ -397,7 +397,15 @@
     "全民共识榜": "Consensus",
     "年度挚爱榜（最多第 1）": "Most #1 Votes",
     "年度挚爱榜": "Most #1s",
-    "特别提及墙": "Special Mentions Wall"
+    "特别提及墙": "Special Mentions Wall",
+    "2026 院线首映": "2026 First-Run",
+    "2026 重映单列": "2026 Re-releases",
+    "重映单列": "Re-release chart",
+    "重映": "Re-release",
+    "仅海报": "Poster only",
+    "影展 · 仅个人海报": "Festival · Poster only",
+    "年度总榜（首次公映）": "Main Top 10 (First-Run)",
+    "2026 重映榜（单列）": "2026 Re-release Chart"
   },
   "_readme": "English layer for the site. films/programmes/venues overlay data fields when ?lang=en; ui is the zh→en dictionary used by tr(). Missing entries fall back to the Chinese text.",
   "films": {
@@ -39345,6 +39353,13 @@
     "顺手存入我的 2026 观影护照": "Save to My 2026 Passport",
     "手动添加片库外电影": "Add Off-Catalogue Film",
     "查看海报 ↓": "Preview Poster ↓",
-    "已参与投票": "Ballot Submitted"
+    "已参与投票": "Ballot Submitted",
+    "在「我的」打开「2026 年度十佳票选」，不用提前标记已看，直接从 2026 院线首映、重映与影展海报墙挑片，支持两两 PK 排序、不分先后与手动补充片库外电影；一键导出 4:5 个人十佳海报并提交投票。主榜只统计 2026 年内地首次公映院线片（不按制片年份筛，1–10 名按 15→2 微凸权重计分，所有有效选票一视同仁），2026 重映单列成重映榜，影展片与手填片仅展示于个人海报；2027.01.31 封票，02.02 统一开榜。": "Open \"2026 Best 10 Poll\" in Me to pick films directly from 2026 cinema & festival posters—no prior watch log needed. Export a 4:5 personal poster and vote in the community poll: the Main Top 10 counts 2026 mainland China first-run theatrical releases only (regardless of production year, convex 15→2 weights, equal ballot weight), 2026 re-releases have a dedicated chart, and festival/custom films appear on your personal poster only. Closes Jan 31, 2027; reveals Feb 2, 2027.",
+    "在「我的」进入「2026 年度十佳票选」，直接浏览海报墙点选影片（满 10 部可一键替换），支持两两 PK 排序、不分先后和 0–3 部特别提及，实时生成「金字塔 / 海报墙 / 影评卡」4:5 高清个人海报。官方主榜只统计 2026 年中国内地首次公映的院线片（不按制片年份筛选，满 3–10 部即可交票），2026 年内地重映影片单列为「2026 重映榜」，2026 各影展片单与手动添加的片库外影片仅展示在你的个人海报中；所有有效选票一视同仁，投票期只公开参与人数，2027 年 1 月 31 日封票、2 月 2 日统一开榜。": "Open \"2026 Best 10 Poll\" in Me to pick films directly from 2026 posters (tap to swap at 10/10), sort with Pairwise Duel or Unordered mode, add 0–3 Special Mentions, and export a 4:5 poster (Tiers / Mosaic / Editorial). The Official Main Top 10 includes only films with their first mainland China theatrical release in 2026 (regardless of production year; 3–10 picks required). 2026 mainland re-releases are tallied separately in the 2026 Re-release Chart, while festival titles and manual off-catalogue entries appear on your personal poster only. All valid ballots carry equal weight; rankings stay hidden until the Feb 2, 2027 reveal (closes Jan 31, 2027).",
+    "2026 内地首次公映主榜 + 重映单列 · 1 分钟生成个人十佳海报": "2026 First-Run Main Poll + Re-release Chart · Build your Best 10 poster",
+    "主榜统计 2026 年内地首次公映院线片（不按制片年份筛）；2026 重映单列；影展片与手填片仅展示于你的个人海报。": "Main poll counts 2026 mainland first-run theatrical releases (any production year); re-releases tallied separately; festival & custom picks appear on your personal poster only.",
+    "主榜统计 2026 年内地首次公映院线片（不按制片年份筛）；2026 重映单列；影展片与手填片仅进个人海报。": "Main poll counts 2026 mainland first-run releases (any production year); re-releases separate; festival & custom picks stay poster-only.",
+    "2026 年内地重映影片不计入首次公映主榜，将自动汇总进开榜后的「2026 重映榜（单列）」。": "2026 mainland re-releases are tallied separately in the 2026 Re-release Chart rather than the first-run Main Top 10.",
+    "影展专题片可自由选入你的个人十佳海报，不计入 2026 院线官方总榜。": "Festival titles can be freely added to your personal Best 10 poster; they are excluded from the 2026 theatrical Main Top 10."
   }
 }
