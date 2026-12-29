@@ -3,14 +3,18 @@
  * 网站（shared/annual-poster.js，window.SparrowAnnualPoster）与小程序分包
  * （miniprogram/packages/share/utils/annual-poster.js，由 tools/build-fallback.js 复制）共用同一套排版与配色。
  *
- * 画布比例 3:4（1200 × 1600），支持 3 种版式（tiers / grid / editorial）与 4 套主题（paper / bordeaux / noir / archive）。
+ * 画布比例 3:4（1200 × 1600），支持 3 种版式（tiers / grid / editorial）、
+ * 8 套主题（paper / bordeaux / noir / archive / specimen / portra / cinestill / dither）与
+ * 6 档表面肌理（auto / grain / halftone / dither / ribbed / clean）。
  *
  * draw(ctx, opts) 的 opts：
  *   layout: 'tiers' | 'grid' | 'editorial'
- *   theme:  'paper' | 'bordeaux' | 'noir' | 'archive'
+ *   theme:  'paper' | 'bordeaux' | 'noir' | 'archive' | 'specimen' | 'portra' | 'cinestill' | 'dither'
+ *   surface: 'auto' | 'grain' | 'halftone' | 'dither' | 'ribbed' | 'clean'
  *   title, subtitle, holder
  *   unordered: boolean
  *   showRank: boolean (默认 true)
+ *   showSwatches: boolean (默认 true，长图与鉴片签展示胶片色票 / 密度阶梯条)
  *   voted: boolean (是否已提交计入总榜，画上「2026 观众评委」印记)
  *   items: [{ id, title, en, dir, y, img, blurb, custom }] (1..10)
  *   bonus: [{ id, title }] (0..3)
@@ -29,30 +33,89 @@
 
   const THEMES = {
     paper: {
-      id: 'paper', name: '暖纸刊物', nameEn: 'Archival Paper',
+      id: 'paper', name: '暖纸刊物', short: '暖纸', nameEn: 'Archival Paper', shortEn: 'Paper',
       bg: '#f6efe2', card: '#fbf7ef', ink: '#261d14', muted: '#756653',
       line: '#ddd0ba', accent: '#8e2a22', gold: '#b58d46', badgeBg: '#261d14', badgeFg: '#fbf7ef',
-      footBg: '#261d14', footFg: '#fbf7ef', footMuted: 'rgba(251,247,239,0.68)', dark: false
+      footBg: '#261d14', footFg: '#fbf7ef', footMuted: 'rgba(251,247,239,0.68)', dark: false,
+      defaultSurface: 'grain',
+      swatches: ['#f6efe2', '#e8dcc6', '#c9a66b', '#8e2a22', '#52201b', '#261d14'],
+      glow: ['rgba(181,141,70,0.12)', 'rgba(142,42,34,0.08)']
     },
     bordeaux: {
-      id: 'bordeaux', name: '酒红特刊', nameEn: 'Bordeaux Special',
+      id: 'bordeaux', name: '酒红特刊', short: '酒红', nameEn: 'Bordeaux Special', shortEn: 'Bordeaux',
       bg: '#4e1a20', card: '#5e232a', ink: '#fbf5e8', muted: '#dfb9b0',
       line: 'rgba(245,222,188,0.32)', accent: '#e3b868', gold: '#e3b868', badgeBg: '#e3b868', badgeFg: '#351115',
-      footBg: '#361015', footFg: '#fbf5e8', footMuted: 'rgba(251,245,232,0.68)', dark: true
+      footBg: '#361015', footFg: '#fbf5e8', footMuted: 'rgba(251,245,232,0.68)', dark: true,
+      defaultSurface: 'grain',
+      swatches: ['#fbf5e8', '#e3b868', '#c66a58', '#7e2a33', '#4e1a20', '#2b0b10'],
+      glow: ['rgba(227,184,104,0.16)', 'rgba(165,58,64,0.28)']
     },
     noir: {
-      id: 'noir', name: '暗夜银幕', nameEn: 'Cinema Noir',
+      id: 'noir', name: '暗夜银幕', short: '暗夜', nameEn: 'Cinema Noir', shortEn: 'Noir',
       bg: '#131110', card: '#1e1b18', ink: '#f5efe5', muted: '#a4998b',
       line: 'rgba(245,239,229,0.24)', accent: '#e0705e', gold: '#d8b46c', badgeBg: '#d8b46c', badgeFg: '#141210',
-      footBg: '#0b0a09', footFg: '#f5efe5', footMuted: 'rgba(245,239,229,0.62)', dark: true
+      footBg: '#0b0a09', footFg: '#f5efe5', footMuted: 'rgba(245,239,229,0.62)', dark: true,
+      defaultSurface: 'grain',
+      swatches: ['#f5efe5', '#d8b46c', '#e0705e', '#4d3a32', '#1e1b18', '#0b0a09'],
+      glow: ['rgba(224,112,94,0.14)', 'rgba(216,180,108,0.11)']
     },
     archive: {
-      id: 'archive', name: '胶片档案', nameEn: 'Film Archive',
+      id: 'archive', name: '胶片档案', short: '档案', nameEn: 'Film Archive', shortEn: 'Archive',
       bg: '#ecefe9', card: '#f7f9f5', ink: '#1d2522', muted: '#5d6b65',
       line: '#ced6cd', accent: '#2c6f6a', gold: '#9b7b3e', badgeBg: '#2c6f6a', badgeFg: '#f7f9f5',
-      footBg: '#1d2522', footFg: '#f7f9f5', footMuted: 'rgba(247,249,245,0.68)', dark: false
+      footBg: '#1d2522', footFg: '#f7f9f5', footMuted: 'rgba(247,249,245,0.68)', dark: false,
+      defaultSurface: 'grain',
+      swatches: ['#f7f9f5', '#ced6cd', '#789e98', '#2c6f6a', '#2e423e', '#1d2522'],
+      glow: ['rgba(44,111,106,0.10)', 'rgba(155,123,62,0.08)']
+    },
+    specimen: {
+      id: 'specimen', name: '印刷标本', short: '标本', nameEn: 'Print Specimen', shortEn: 'Specimen',
+      bg: '#f4f2ed', card: '#faf8f4', ink: '#1a1a19', muted: '#6b675f',
+      line: '#dcd7cd', accent: '#d84a28', gold: '#1a1a19', badgeBg: '#1a1a19', badgeFg: '#faf8f4',
+      footBg: '#1a1a19', footFg: '#f4f2ed', footBrand: '#f27858', footMuted: 'rgba(244,242,237,0.68)', dark: false,
+      defaultSurface: 'halftone',
+      specimenInk: '#d84a28',
+      swatches: ['#f4f2ed', '#f1cfc4', '#eb9e8a', '#e16f52', '#d84a28', '#1a1a19'],
+      glow: ['rgba(216,74,40,0.12)', 'rgba(26,26,25,0.05)']
+    },
+    portra: {
+      id: 'portra', name: 'Portra 400', short: 'Portra', nameEn: 'Portra 400', shortEn: 'Portra',
+      bg: '#f4eee4', card: '#faf6ef', ink: '#3d3431', muted: '#7a6c63',
+      line: '#dfd4c4', accent: '#c96d51', gold: '#8b9b6c', badgeBg: '#3d3431', badgeFg: '#faf6ef',
+      footBg: '#3d3431', footFg: '#f4eee4', footBrand: '#f7dcae', footMuted: 'rgba(244,238,228,0.70)', dark: false,
+      defaultSurface: 'grain',
+      swatches: ['#f4eee4', '#bcd0d6', '#a1af82', '#f7dcae', '#e2a68e', '#3d3431'],
+      glow: ['rgba(247,220,174,0.34)', 'rgba(188,208,214,0.22)']
+    },
+    cinestill: {
+      id: 'cinestill', name: '800T 夜色', short: '800T', nameEn: 'CineStill 800T', shortEn: '800T',
+      bg: '#0d2329', card: '#142f37', ink: '#f1e6d3', muted: '#8fb1bc',
+      line: 'rgba(241,230,211,0.22)', accent: '#e5432d', gold: '#ffd48f', badgeBg: '#ffd48f', badgeFg: '#0a1a1f',
+      footBg: '#071317', footFg: '#f1e6d3', footBrand: '#ffd48f', footMuted: 'rgba(241,230,211,0.64)', dark: true,
+      defaultSurface: 'ribbed',
+      swatches: ['#f1e6d3', '#ffd48f', '#e5432d', '#16313b', '#0d2329', '#04080a'],
+      glow: ['rgba(229,67,45,0.24)', 'rgba(255,212,143,0.16)']
+    },
+    dither: {
+      id: 'dither', name: '暗房版画', short: '暗房', nameEn: 'Darkroom Dither', shortEn: 'Dither',
+      bg: '#090b14', card: '#121524', ink: '#fff0dc', muted: '#c4cbe2',
+      line: 'rgba(255,240,220,0.22)', accent: '#ff8f2b', gold: '#e8382c', badgeBg: '#fff0dc', badgeFg: '#090b14',
+      footBg: '#05060b', footFg: '#fff0dc', footBrand: '#ff8f2b', footMuted: 'rgba(255,240,220,0.62)', dark: true,
+      defaultSurface: 'dither',
+      swatches: ['#fff0dc', '#ff8f2b', '#e8382c', '#1f48ff', '#121524', '#07080f'],
+      glow: ['rgba(31,72,255,0.28)', 'rgba(232,56,44,0.24)'],
+      ditherStops: ['#1f48ff', '#e8382c', '#ff8f2b']
     }
   };
+
+  const SURFACES = [
+    { id: 'auto', name: '主题默认', short: '默认', nameEn: 'Theme Default', shortEn: 'Auto' },
+    { id: 'grain', name: '胶片颗粒', short: '颗粒', nameEn: 'Film Grain', shortEn: 'Grain' },
+    { id: 'halftone', name: '印刷网点', short: '网点', nameEn: 'Halftone', shortEn: 'Halftone' },
+    { id: 'dither', name: '暗房抖动', short: '抖动', nameEn: 'Dither', shortEn: 'Dither' },
+    { id: 'ribbed', name: '长虹折射', short: '长虹', nameEn: 'Ribbed Glass', shortEn: 'Ribbed' },
+    { id: 'clean', name: '素净平涂', short: '素净', nameEn: 'Clean Flat', shortEn: 'Clean' }
+  ];
 
   const LAYOUTS = [
     { id: 'tiers', name: '金字塔', nameEn: 'Tiers' },
@@ -202,10 +265,313 @@
     c.restore();
   }
 
+  const BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5]
+  ];
+
+  function makeRand(seed) {
+    let s = (seed >>> 0) || 1;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function resolveSurface(th, o) {
+    const req = o && o.surface;
+    if (req && req !== 'auto' && SURFACES.some(s => s.id === req)) return req;
+    return (th && th.defaultSurface) || 'grain';
+  }
+
+  function hexToRgba(hex, alpha) {
+    const h = String(hex || '#000000').replace('#', '');
+    if (h.length !== 6) return 'rgba(0,0,0,' + alpha + ')';
+    const r = parseInt(h.slice(0, 2), 16) || 0;
+    const g = parseInt(h.slice(2, 4), 16) || 0;
+    const b = parseInt(h.slice(4, 6), 16) || 0;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function drawSurface(c, w, h, th, o) {
+    const surface = resolveSurface(th, o);
+    c.save();
+    c.fillStyle = th.bg;
+    c.fillRect(0, 0, w, h);
+
+    if (surface === 'clean') {
+      c.restore();
+      return;
+    }
+
+    // 1. Subtle atmospheric light wash (keeps center paper/dark ground calm and legible)
+    const g0 = (th.glow && th.glow[0]) || (th.dark ? 'rgba(255,255,255,0.06)' : 'rgba(142,42,34,0.06)');
+    const g1 = (th.glow && th.glow[1]) || (th.dark ? 'rgba(227,184,104,0.06)' : 'rgba(181,141,70,0.05)');
+    if (typeof c.createRadialGradient === 'function') {
+      const rg1 = c.createRadialGradient(w * 0.88, h * 0.08, 20, w * 0.88, h * 0.08, w * 0.65);
+      rg1.addColorStop(0, g0);
+      rg1.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = rg1;
+      c.fillRect(0, 0, w, Math.min(h, 900));
+
+      const rg2 = c.createRadialGradient(w * 0.14, h * 0.78, 20, w * 0.14, h * 0.78, w * 0.62);
+      rg2.addColorStop(0, g1);
+      rg2.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = rg2;
+      c.fillRect(0, Math.max(0, h - 1050), w, Math.min(h, 1050));
+    } else {
+      const lg = c.createLinearGradient(0, 0, w, h);
+      lg.addColorStop(0, g0);
+      lg.addColorStop(0.55, 'rgba(0,0,0,0)');
+      lg.addColorStop(1, g1);
+      c.fillStyle = lg;
+      c.fillRect(0, 0, w, h);
+    }
+
+    // 2. Signature surface treatment
+    if (surface === 'ribbed') {
+      // Fluted / ribbed vertical optical glass columns ("Every edge, gently bent.")
+      const colW = 28;
+      const hi = th.dark ? 'rgba(255,250,242,0.085)' : 'rgba(255,255,255,0.48)';
+      const lo = th.dark ? 'rgba(0,0,0,0.22)' : 'rgba(38,29,20,0.065)';
+      const mid = th.dark ? 'rgba(255,255,255,0.015)' : 'rgba(255,255,255,0.08)';
+      for (let x = 0; x < w; x += colW) {
+        const g = c.createLinearGradient(x, 0, x + colW, 0);
+        g.addColorStop(0, hi);
+        g.addColorStop(0.18, mid);
+        g.addColorStop(0.76, 'rgba(0,0,0,0)');
+        g.addColorStop(1, lo);
+        c.fillStyle = g;
+        c.fillRect(x, 0, colW, h);
+      }
+      // Subtle angled refraction sheen across top band
+      const band = c.createLinearGradient(0, 0, w * 0.85, 320);
+      band.addColorStop(0, 'rgba(0,0,0,0)');
+      band.addColorStop(0.45, g0);
+      band.addColorStop(0.75, g1);
+      band.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = band;
+      c.fillRect(0, 0, w, 340);
+    } else if (surface === 'halftone') {
+      // Risograph halftone dot screen along top-right header arc & lower framing band
+      const step = 14;
+      const dotHex = th.specimenInk || th.accent;
+      c.fillStyle = hexToRgba(dotHex, th.dark ? 0.28 : 0.20);
+      c.beginPath();
+      for (let row = 0; row * step < 300; row++) {
+        const y = 18 + row * step;
+        const off = (row % 2) * (step / 2);
+        for (let x = w * 0.44 + off; x < w - 12; x += step) {
+          const dx = (w - x) / (w * 0.56);
+          const dy = y / 300;
+          const density = Math.max(0, 1 - Math.sqrt(dx * dx * 0.9 + dy * dy * 1.15));
+          if (density <= 0.08) continue;
+          const rad = 0.8 + density * 3.8;
+          c.moveTo(x + rad, y);
+          c.arc(x, y, rad, 0, Math.PI * 2);
+        }
+      }
+      const botTop = Math.max(360, h - 420);
+      for (let row = 0; botTop + row * step < h - 180; row++) {
+        const y = botTop + row * step;
+        const off = (row % 2) * (step / 2);
+        const tY = (y - botTop) / Math.max(1, h - 180 - botTop);
+        for (let x = 14 + off; x < w - 14; x += step) {
+          const edge = Math.abs((x / w) - 0.5) * 0.45;
+          const density = Math.max(0, tY * 0.85 - 0.15 + edge * 0.35);
+          if (density <= 0.12) continue;
+          const rad = 0.7 + Math.min(1, density) * 3.0;
+          c.moveTo(x + rad, y);
+          c.arc(x, y, rad, 0, Math.PI * 2);
+        }
+      }
+      c.fill();
+    } else if (surface === 'dither') {
+      // 4x4 Bayer ordered dithering gradient ribbon at top & lower framing bands
+      const cell = 7;
+      const stops = th.ditherStops || [th.accent, th.gold];
+      const topH = 224;
+      for (let gy = 0; gy < Math.ceil(topH / cell); gy++) {
+        const py = 10 + gy * cell;
+        const vy = 1 - gy / Math.ceil(topH / cell);
+        for (let gx = 0; gx < Math.ceil(w / cell); gx++) {
+          const px = gx * cell;
+          const vx = gx / Math.ceil(w / cell);
+          const wave = 0.5 + 0.5 * Math.sin(vx * Math.PI * 1.4 - 0.5);
+          const intensity = Math.max(0, vy * (0.45 + 0.55 * wave) - 0.08);
+          const thr = (BAYER4[gy & 3][gx & 3] + 0.5) / 16;
+          if (intensity > thr) {
+            const pick = stops[Math.min(stops.length - 1, Math.floor(vx * stops.length))];
+            const leftFade = vx < 0.58 ? 0.68 : 1;
+            c.fillStyle = hexToRgba(pick, (th.dark ? 0.32 : 0.19) * leftFade);
+            c.fillRect(px, py, cell - 1, cell - 1);
+          }
+        }
+      }
+      const botStart = Math.max(400, h - 370);
+      const botRows = Math.ceil(160 / cell);
+      for (let gy = 0; gy < botRows; gy++) {
+        const py = botStart + gy * cell;
+        const vy = gy / botRows;
+        for (let gx = 0; gx < Math.ceil(w / cell); gx++) {
+          const px = gx * cell;
+          const vx = gx / Math.ceil(w / cell);
+          const wave = 0.5 + 0.5 * Math.cos(vx * Math.PI * 1.5);
+          const intensity = Math.max(0, vy * (0.38 + 0.42 * wave) - 0.12);
+          const thr = (BAYER4[gy & 3][gx & 3] + 0.5) / 16;
+          if (intensity > thr) {
+            const pick = stops[Math.min(stops.length - 1, Math.floor((1 - vx) * stops.length))];
+            c.fillStyle = hexToRgba(pick, th.dark ? 0.30 : 0.17);
+            c.fillRect(px, py, cell - 1, cell - 1);
+          }
+        }
+      }
+    }
+
+    // 3. Subtle organic film-grain micro-speckles (stronger on 'grain', light finish on others)
+    const rand = makeRand(th.id.charCodeAt(0) * 997 + Math.round(h));
+    const count = surface === 'grain' ? 2200 : 750;
+    const darkSpeck = th.dark ? 'rgba(0,0,0,0.22)' : 'rgba(38,29,20,0.065)';
+    const lightSpeck = th.dark ? 'rgba(255,248,236,0.075)' : 'rgba(255,255,255,0.26)';
+    c.fillStyle = darkSpeck;
+    for (let i = 0; i < count; i++) {
+      const sx = rand() * w;
+      const sy = rand() * h;
+      const sz = rand() < 0.78 ? 2 : 3;
+      c.fillRect(sx, sy, sz, sz);
+    }
+    c.fillStyle = lightSpeck;
+    for (let i = 0; i < Math.floor(count * 0.55); i++) {
+      const sx = rand() * w;
+      const sy = rand() * h;
+      c.fillRect(sx, sy, 2, 2);
+    }
+    c.restore();
+  }
+
+  function drawPaletteStrip(c, x, y, w, th, o) {
+    const en = !!o.en;
+    const surface = resolveSurface(th, o);
+    const h = 76;
+    c.save();
+
+    if (th.id === 'specimen') {
+      // Swiss Print Specimen 5-step single-ink density ladder (10% -> 90%)
+      c.textBaseline = 'alphabetic';
+      c.font = '700 13px ' + MONO;
+      c.fillStyle = th.muted;
+      c.textAlign = 'left';
+      c.fillText(en ? 'INK DENSITY · LIGHT → HEAVY' : '油墨密度 · 10% → 90%', x, y + 12);
+      c.textAlign = 'right';
+      c.fillText('INK ' + String(th.specimenInk || th.accent).toUpperCase(), x + w, y + 12);
+      c.textAlign = 'left';
+
+      const steps = [0.12, 0.30, 0.50, 0.72, 0.94];
+      const labels = ['10%', '30%', '50%', '70%', '90%'];
+      const gap = 8;
+      const sw = (w - gap * (steps.length - 1)) / steps.length;
+      const sy = y + 22, sh = 46;
+      const inkHex = th.specimenInk || th.accent;
+      steps.forEach((alpha, idx) => {
+        const sx = x + idx * (sw + gap);
+        c.save();
+        rr(c, sx, sy, sw, sh, 8);
+        c.fillStyle = th.bg;
+        c.fill();
+        c.clip();
+        c.fillStyle = hexToRgba(inkHex, alpha);
+        c.fillRect(sx, sy, sw, sh);
+        if (surface === 'halftone' || surface === 'dither') {
+          c.fillStyle = hexToRgba(inkHex, Math.min(0.95, alpha + 0.18));
+          const sp = 8;
+          for (let py = sy + 4; py < sy + sh; py += sp) {
+            for (let px = sx + 4; px < sx + sw; px += sp) {
+              const r = 0.8 + alpha * 2.1;
+              c.beginPath();
+              c.arc(px, py, r, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+        }
+        c.restore();
+
+        rr(c, sx, sy, sw, sh, 8);
+        c.strokeStyle = th.line;
+        c.lineWidth = 1;
+        c.stroke();
+
+        // Corner-pinned percentage badge
+        rr(c, sx + 7, sy + sh - 22, 38, 16, 4);
+        c.fillStyle = alpha > 0.55 ? 'rgba(250,248,244,0.92)' : 'rgba(26,26,25,0.82)';
+        c.fill();
+        c.fillStyle = alpha > 0.55 ? '#1a1a19' : '#faf8f4';
+        c.font = '700 11px ' + MONO;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(labels[idx], sx + 26, sy + sh - 13.5);
+      });
+    } else {
+      // Director's Lookbook 6-swatch film palette strip with centered monospace hex codes
+      const swatches = Array.isArray(th.swatches) && th.swatches.length ? th.swatches.slice(0, 6) : [th.bg, th.card, th.line, th.gold, th.accent, th.ink];
+      c.textBaseline = 'alphabetic';
+      c.font = '700 13px ' + MONO;
+      c.fillStyle = th.muted;
+      c.textAlign = 'left';
+      c.fillText(en ? 'FILM PALETTE · COLOURS' : '胶片色票 · COLOURS', x, y + 12);
+      c.textAlign = 'right';
+      const sfObj = SURFACES.find(s => s.id === surface);
+      const sfLab = sfObj ? (en ? sfObj.shortEn : sfObj.name).toUpperCase() : '';
+      c.fillText((en ? th.nameEn : th.name) + (sfLab ? ' · ' + sfLab : ''), x + w, y + 12);
+      c.textAlign = 'left';
+
+      const gap = 10;
+      const sw = (w - gap * (swatches.length - 1)) / swatches.length;
+      const sy = y + 20, sh = 32;
+      swatches.forEach((hex, idx) => {
+        const sx = x + idx * (sw + gap);
+        c.save();
+        rr(c, sx, sy, sw, sh, 6);
+        c.fillStyle = hex;
+        c.fill();
+        c.strokeStyle = th.dark ? 'rgba(255,255,255,0.16)' : 'rgba(38,29,20,0.14)';
+        c.lineWidth = 1;
+        c.stroke();
+        c.restore();
+
+        c.fillStyle = th.muted;
+        c.font = '600 12px ' + MONO;
+        c.textAlign = 'center';
+        c.textBaseline = 'alphabetic';
+        c.fillText(String(hex).toUpperCase(), sx + sw / 2, sy + sh + 18);
+      });
+    }
+    c.restore();
+    return h;
+  }
+
   function drawHeader(c, th, o) {
     const en = !!o.en;
-    // Top ribbon bar
-    c.fillStyle = th.accent;
+    const surface = resolveSurface(th, o);
+    // Top ribbon bar (CineStill gets tungsten-red halation gradient bar)
+    if (th.id === 'cinestill') {
+      const topG = c.createLinearGradient(0, 0, W, 0);
+      topG.addColorStop(0, '#16313b');
+      topG.addColorStop(0.45, '#e5432d');
+      topG.addColorStop(1, '#ffd48f');
+      c.fillStyle = topG;
+    } else if (th.id === 'dither') {
+      const topG = c.createLinearGradient(0, 0, W, 0);
+      topG.addColorStop(0, '#1f48ff');
+      topG.addColorStop(0.5, '#e8382c');
+      topG.addColorStop(1, '#ff8f2b');
+      c.fillStyle = topG;
+    } else {
+      c.fillStyle = th.accent;
+    }
     c.fillRect(0, 0, W, 10);
 
     // Subtle film-sprocket motif for archive theme
@@ -222,13 +588,21 @@
     c.font = '700 20px ' + MONO;
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
-    c.fillText('SPARROW FILM PASSPORT · 2026 BEST 10', 60, kickerY);
+    const kickerText = th.id === 'specimen'
+      ? 'SPARROW SPECIMEN · 2026 / 10'
+      : th.id === 'portra'
+        ? "SPARROW LOOKBOOK · PORTRA 400 · FIG.26"
+        : th.id === 'cinestill'
+          ? 'SPARROW LOOKBOOK · CINESTILL 800T · 2026'
+          : 'SPARROW FILM PASSPORT · 2026 BEST 10';
+    c.fillText(kickerText, 60, kickerY);
 
+    let rightEdge = W - 60;
     if (o.voted) {
       const badge = en ? '2026 VOTER' : '2026 观众评委';
       c.font = '700 18px ' + SANS;
       const bw = c.measureText(badge).width + 28;
-      const bx = W - 60 - bw, by = kickerY - 22;
+      const bx = rightEdge - bw, by = kickerY - 22;
       rr(c, bx, by, bw, 32, 999);
       c.fillStyle = th.dark ? 'rgba(227,184,104,0.18)' : 'rgba(142,42,34,0.10)';
       c.fill();
@@ -238,15 +612,46 @@
       c.fillStyle = th.accent;
       c.textAlign = 'center';
       c.fillText(badge, bx + bw / 2, kickerY - 1);
+      rightEdge = bx - 12;
+    }
+
+    // Specimen pill tag showing active surface technique
+    if (th.id === 'specimen') {
+      const sfObj = SURFACES.find(s => s.id === surface);
+      const pill = (sfObj ? sfObj.shortEn : 'HALFTONE').toUpperCase();
+      c.font = '700 15px ' + MONO;
+      const pw = c.measureText(pill).width + 22;
+      const px = rightEdge - pw, py = kickerY - 20;
+      rr(c, px, py, pw, 28, 999);
+      c.fillStyle = th.card;
+      c.fill();
+      c.strokeStyle = th.line;
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.fillStyle = th.muted;
+      c.textAlign = 'center';
+      c.fillText(pill, px + pw / 2, kickerY - 1);
     }
 
     const title = String(o.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳')).trim();
+    const showSerifNum = th.id === 'portra' || th.id === 'specimen';
+    const titleMaxW = showSerifNum ? W - 230 : W - 120;
     c.fillStyle = th.ink;
     c.font = '900 54px ' + SERIF;
     c.textAlign = 'left';
-    const tLines = clamp(c, title, W - 120, 1);
+    const tLines = clamp(c, title, titleMaxW, 1);
     const titleY = kickerY + 64;
     c.fillText(tLines[0] || '', 60, titleY);
+
+    if (showSerifNum) {
+      c.save();
+      c.textAlign = 'right';
+      c.fillStyle = th.accent;
+      c.font = '400 76px ' + SERIF;
+      c.globalAlpha = 0.88;
+      c.fillText('26', W - 60, titleY + 12);
+      c.restore();
+    }
 
     const subParts = [];
     if (o.subtitle) subParts.push(String(o.subtitle).trim());
@@ -256,7 +661,7 @@
     if (subParts.length) {
       c.fillStyle = th.muted;
       c.font = '500 23px ' + SANS;
-      c.fillText(clamp(c, subParts.join(' · '), W - 120, 1)[0] || '', 60, subY);
+      c.fillText(clamp(c, subParts.join(' · '), showSerifNum ? W - 220 : W - 120, 1)[0] || '', 60, subY);
     }
 
     const lineY = subParts.length ? subY + 22 : titleY + 24;
@@ -570,12 +975,22 @@
     const tx = 60, mid = fy + fh / 2;
     c.fillStyle = th.footBg;
     c.fillRect(0, fy, W, fh);
-    c.strokeStyle = th.line;
-    c.lineWidth = 1.5;
-    c.beginPath();
-    c.moveTo(0, fy + 0.75);
-    c.lineTo(W, fy + 0.75);
-    c.stroke();
+
+    // Sleek 6-color film stock calibration seam along top of footer
+    if (o.showSwatches !== false && Array.isArray(th.swatches) && th.swatches.length) {
+      const sw = W / th.swatches.length;
+      th.swatches.forEach((hex, idx) => {
+        c.fillStyle = hex;
+        c.fillRect(Math.round(idx * sw), fy, Math.ceil(sw) + 1, 6);
+      });
+    } else {
+      c.strokeStyle = th.line;
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(0, fy + 0.75);
+      c.lineTo(W, fy + 0.75);
+      c.stroke();
+    }
 
     const Q = long ? 164 : 132;
     const inset = o.qrImg ? 8 : 16;
@@ -602,7 +1017,7 @@
 
     c.textAlign = 'left';
     c.textBaseline = 'middle';
-    c.fillStyle = th.gold;
+    c.fillStyle = th.footBrand || th.gold;
     c.font = '900 ' + (long ? 38 : 34) + 'px ' + SERIF;
     c.fillText(en ? 'Sparrow Film Passport' : '麻雀观影护照', tx, mid - (long ? 45 : 38));
 
@@ -626,8 +1041,7 @@
     const bonus = opts.showBonus === false ? [] : (opts.bonus || []).slice(0, 3);
 
     c.save();
-    c.fillStyle = th.bg;
-    c.fillRect(0, 0, W, H);
+    drawSurface(c, W, H, th, opts);
 
     const startY = drawHeader(c, th, opts);
     const footY = H - CARD_FOOT;
@@ -705,11 +1119,24 @@
     const pad = 64, innerW = W - pad * 2;
 
     c.save();
-    c.fillStyle = th.bg;
-    c.fillRect(0, 0, W, H);
+    drawSurface(c, W, H, th, opts);
 
     // Top editorial accent bar & subtle inner frame
-    c.fillStyle = th.accent;
+    if (th.id === 'cinestill') {
+      const topG = c.createLinearGradient(0, 0, W, 0);
+      topG.addColorStop(0, '#16313b');
+      topG.addColorStop(0.45, '#e5432d');
+      topG.addColorStop(1, '#ffd48f');
+      c.fillStyle = topG;
+    } else if (th.id === 'dither') {
+      const topG = c.createLinearGradient(0, 0, W, 0);
+      topG.addColorStop(0, '#1f48ff');
+      topG.addColorStop(0.5, '#e8382c');
+      topG.addColorStop(1, '#ff8f2b');
+      c.fillStyle = topG;
+    } else {
+      c.fillStyle = th.accent;
+    }
     c.fillRect(0, 0, W, 10);
     c.strokeStyle = th.line;
     c.lineWidth = 1.5;
@@ -761,14 +1188,14 @@
         tx += tw + 14;
       });
       c.textBaseline = 'alphabetic';
-      y += 72;
+      y += 66;
     } else {
       y += 18;
     }
 
     // #1 Film spotlight card (when top1 exists)
     if (top1) {
-      const boxH = 248;
+      const boxH = 240;
       rr(c, pad, y, innerW, boxH, 16);
       c.fillStyle = th.card;
       c.fill();
@@ -776,24 +1203,24 @@
       c.lineWidth = 1.5;
       c.stroke();
 
-      const pw = 144, ph = 212;
+      const pw = 138, ph = 204;
       drawPosterCard(c, pad + 18, y + 18, pw, ph, 10, top1, 1, th, { showRank: !opts.unordered, bigNum: false });
       const rx = pad + 18 + pw + 26;
       const rw = W - pad - rx - 22;
 
       c.fillStyle = th.accent;
       c.font = '700 18px ' + MONO;
-      c.fillText(opts.unordered ? (en ? 'SIGNATURE PICK' : '年度代表之选') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度榜首判词'), rx, y + 48);
+      c.fillText(opts.unordered ? (en ? 'SIGNATURE PICK' : '年度代表之选') : (en ? 'NO. 01 · FILM OF THE YEAR' : 'NO. 01 · 年度榜首判词'), rx, y + 46);
 
       c.fillStyle = th.ink;
       c.font = '900 34px ' + SERIF;
-      c.fillText(clamp(c, top1.title || '', rw, 1)[0] || '', rx, y + 92);
+      c.fillText(clamp(c, top1.title || '', rw, 1)[0] || '', rx, y + 88);
 
       const meta = [top1.y, top1.dir].filter(Boolean).join(' · ');
       if (meta) {
         c.fillStyle = th.muted;
         c.font = '500 20px ' + SANS;
-        c.fillText(clamp(c, meta, rw, 1)[0] || '', rx, y + 124);
+        c.fillText(clamp(c, meta, rw, 1)[0] || '', rx, y + 120);
       }
 
       const noteText = rev.top1Note || top1.blurb || '';
@@ -801,15 +1228,21 @@
         c.fillStyle = th.ink;
         c.font = '500 23px ' + SERIF;
         const nLines = clamp(c, noteText, rw, 3);
-        nLines.forEach((l, i) => drawJustifiedLine(c, l, rx, y + 162 + i * 32, rw, i < nLines.length - 1));
+        nLines.forEach((l, i) => drawJustifiedLine(c, l, rx, y + 156 + i * 31, rw, i < nLines.length - 1));
       }
-      y += boxH + 30;
+      y += boxH + 24;
+    }
+
+    // Optional Film Palette / Specimen Density Strip
+    if (opts.showSwatches !== false) {
+      drawPaletteStrip(c, pad, y, innerW, th, opts);
+      y += 90;
     }
 
     // Editorial Summary Card
     const footY = H - CARD_FOOT;
-    const quoteH = rev.tagline ? 82 : 0;
-    const sumH = Math.max(240, footY - 30 - quoteH - y);
+    const quoteH = rev.tagline ? 78 : 0;
+    const sumH = Math.max(220, footY - 26 - quoteH - y);
     rr(c, pad, y, innerW, sumH, 16);
     c.fillStyle = th.card;
     c.fill();
@@ -819,17 +1252,17 @@
 
     c.fillStyle = th.gold;
     c.font = '700 18px ' + MONO;
-    c.fillText(en ? '2026 YEAR-END NOTES' : '✦ 2026 年度观影总评', pad + 30, y + 44);
+    c.fillText(en ? '2026 YEAR-END NOTES' : '✦ 2026 年度观影总评', pad + 30, y + 42);
 
     c.fillStyle = th.ink;
-    c.font = '400 28px ' + SANS;
+    c.font = '400 27px ' + SANS;
     const sumW = innerW - 60;
     const sLines = wrapParagraphs(c, rev.summary || '', sumW, 8, 12);
-    let sy = y + 92;
-    const lh = 44;
+    let sy = y + 86;
+    const lh = 42;
     sLines.forEach(item => {
-      if (item.gapBefore) sy += 16;
-      if (sy <= y + sumH - 22) {
+      if (item.gapBefore) sy += 14;
+      if (sy <= y + sumH - 20) {
         drawJustifiedLine(c, item.text, pad + 30, sy, sumW, !item.isLast);
         sy += lh;
       }
@@ -837,7 +1270,7 @@
 
     // Bottom tagline quote
     if (rev.tagline) {
-      const qy = footY - 26 - 30;
+      const qy = footY - 24 - 28;
       c.textAlign = 'center';
       c.fillStyle = th.accent;
       c.font = 'italic 700 28px ' + SERIF;
@@ -852,6 +1285,7 @@
   // Measure height of the seamless single Long Poster (Top 10 + Year-End Review + Unified Footer)
   function measureReviewSection(c, o) {
     const rev = (o && o.review) || {};
+    const showSwatches = !o || o.showSwatches !== false;
     const pad = 60, innerW = W - pad * 2;
     const inPad = 32, textW = innerW - inPad * 2;
     c.save();
@@ -866,6 +1300,7 @@
     let h = 86 + Math.max(1, pLines.length) * 54; // kicker + persona title
     const tags = Array.isArray(rev.tags) ? rev.tags.slice(0, 3) : [];
     h += tags.length ? 58 : 16;
+    if (showSwatches) h += 92; // Film Palette / Specimen Density Strip
     h += 22; // full-width hairline divider
     if (nLines.length) h += nLines.length * 34 + 26 + 22;
     if (sLines.length) {
@@ -874,7 +1309,7 @@
       h += sh + 6;
     }
     h += rev.tagline ? 56 : 18;
-    return { cardH: h, pLines, sLines, nLines, tags };
+    return { cardH: h, pLines, sLines, nLines, tags, showSwatches };
   }
 
   function longPosterHeight(c, o) {
@@ -899,8 +1334,7 @@
     const totalH = topEnd + 18 + m.cardH + 26 + LONG_FOOT;
 
     c.save();
-    c.fillStyle = th.bg;
-    c.fillRect(0, 0, W, totalH);
+    drawSurface(c, W, totalH, th, opts);
 
     // 1. Upper Top 10 Poster (identical layout to 3:4 poster)
     const startY = drawHeader(c, th, opts);
@@ -984,6 +1418,12 @@
       y += 16;
     }
 
+    // Film Palette / Specimen Density Strip bridging header and commentary
+    if (m.showSwatches) {
+      drawPaletteStrip(c, lx, y, textW, th, opts);
+      y += 92;
+    }
+
     // Full-width subtle hairline separating header/tags from commentary body
     c.save();
     c.globalAlpha = 0.65;
@@ -1054,7 +1494,7 @@
     c.restore();
   }
 
-  const api = { W, H, THEMES, LAYOUTS, draw, drawReviewCard, longPosterHeight, drawLongPoster };
+  const api = { W, H, THEMES, SURFACES, LAYOUTS, draw, drawReviewCard, longPosterHeight, drawLongPoster };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SparrowAnnualPoster = api;
 })(typeof self !== 'undefined' ? self : this);

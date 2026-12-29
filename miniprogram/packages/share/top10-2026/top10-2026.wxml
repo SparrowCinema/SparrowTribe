@@ -241,16 +241,30 @@
             <view class="at-ch {{layout === 'grid' ? 'on' : ''}}" data-v="grid" bindtap="setLayout">{{L.t(i,'海报墙')}}</view>
             <view class="at-ch {{layout === 'editorial' ? 'on' : ''}}" data-v="editorial" bindtap="setLayout">{{L.t(i,'影评卡')}}</view>
           </view>
-          <view wx:elif="{{dockTab === 'theme'}}" class="at-choices cols4">
-            <view class="at-ch {{theme === 'paper' ? 'on' : ''}}" data-v="paper" bindtap="setTheme">{{L.t(i,'暖纸')}}</view>
-            <view class="at-ch {{theme === 'bordeaux' ? 'on' : ''}}" data-v="bordeaux" bindtap="setTheme">{{L.t(i,'酒红')}}</view>
-            <view class="at-ch {{theme === 'noir' ? 'on' : ''}}" data-v="noir" bindtap="setTheme">{{L.t(i,'暗夜')}}</view>
-            <view class="at-ch {{theme === 'archive' ? 'on' : ''}}" data-v="archive" bindtap="setTheme">{{L.t(i,'档案')}}</view>
+          <view wx:elif="{{dockTab === 'theme'}}" class="at-theme-pane">
+            <view class="at-themes-grid">
+              <view class="at-th-card {{theme === item.id ? 'on' : ''}}" wx:for="{{themeList}}" wx:key="id" data-v="{{item.id}}" bindtap="setTheme">
+                <view class="at-th-sw" style="background:{{item.bg}};">
+                  <view class="at-th-dots">
+                    <view class="at-th-dot" wx:for="{{item.dots}}" wx:for-item="c" wx:key="*this" style="background:{{c}};" />
+                  </view>
+                  <view class="at-th-acc" style="background:{{item.accent}};" />
+                </view>
+                <text class="at-th-name">{{item.name}}</text>
+              </view>
+            </view>
+            <view class="at-sf-bar">
+              <text class="at-sf-lbl">{{L.t(i,'表面肌理')}}</text>
+              <view class="at-sf-pills">
+                <view class="at-sf-pill {{surface === item.id ? 'on' : ''}}" wx:for="{{surfaceList}}" wx:key="id" data-v="{{item.id}}" bindtap="setSurface">{{item.name}}</view>
+              </view>
+            </view>
           </view>
           <view wx:elif="{{dockTab === 'display'}}" class="at-toggles">
             <view class="at-trow" data-k="showRank" bindtap="toggleOpt"><text>{{L.t(i,'显示名次（1–10）')}}</text><text class="at-chk {{showRank ? 'on' : ''}}">{{showRank ? '✓' : ''}}</text></view>
             <view class="at-trow" data-k="showBonus" bindtap="toggleOpt"><text>{{L.t(i,'底部展示特别提及')}}</text><text class="at-chk {{showBonus ? 'on' : ''}}">{{showBonus ? '✓' : ''}}</text></view>
             <view class="at-trow" data-k="showHolder" bindtap="toggleOpt"><text>{{L.t(i,'显示护照持有人名')}}</text><text class="at-chk {{showHolder ? 'on' : ''}}">{{showHolder ? '✓' : ''}}</text></view>
+            <view class="at-trow" data-k="showSwatches" bindtap="toggleOpt"><text>{{L.t(i,'显示胶片色票与油墨密度条')}}</text><text class="at-chk {{showSwatches ? 'on' : ''}}">{{showSwatches ? '✓' : ''}}</text></view>
           </view>
           <view wx:else class="at-texts">
             <input class="at-in" type="text" maxlength="30" value="{{title}}" placeholder="{{L.t(i,'海报标题（默认：我的 2026 年度十佳）')}}" bindinput="onTitle" />
@@ -269,7 +283,23 @@
         <text wx:else class="at-rev-req">{{canGenRev ? L.t(i,'已就绪') : L.t(i,'满 3 部即可生成')}}</text>
       </view>
 
-      <block wx:if="{{review}}">
+      <view wx:if="{{revBusy}}" class="at-think-stage">
+        <view class="at-think-glow" />
+        <view class="at-think-nodes">
+          <view class="at-think-node {{item.cls}}" wx:for="{{thinkNodes}}" wx:key="idx">
+            <text class="at-think-dot">{{item.mark}}</text>
+            <text class="at-think-txt">{{item.label}}</text>
+          </view>
+        </view>
+        <view class="at-think-center">
+          <text class="at-think-spark">✦</text>
+          <text class="at-think-status">{{thinkStatus}}</text>
+        </view>
+        <view class="at-think-rail">
+          <view class="at-think-seg {{item.cls}}" wx:for="{{thinkNodes}}" wx:key="idx" />
+        </view>
+      </view>
+      <block wx:elif="{{review}}">
         <text class="at-rev-persona">{{review.persona}}</text>
         <view wx:if="{{review.tags.length}}" class="at-rev-tags">
           <text class="at-rev-tag" wx:for="{{review.tags}}" wx:key="*this">#{{item}}</text>
@@ -290,10 +320,10 @@
       <block wx:else>
         <text class="at-hint">{{L.t(i,'根据你挑选的 2026 年度片单，自动提炼你的银幕人格、观影关键词、榜首判词与年度总评，可直接合成进完整长图或 3:4 鉴片签。')}}</text>
         <view class="at-rev-go {{!canGenRev || revBusy ? 'dis' : ''}}" hover-class="hv" bindtap="generateReview">
-          {{revBusy ? L.t(i,'正在生成年度评语…') : L.t(i,'✦ 生成我的年度评语')}}
+          {{L.t(i,'✦ 生成我的年度评语')}}
         </view>
       </block>
-      <text wx:if="{{revMsg}}" class="at-status {{revErr ? 'err' : ''}}">{{revMsg}}</text>
+      <text wx:if="{{revMsg && !revBusy}}" class="at-status {{revErr ? 'err' : ''}}">{{revMsg}}</text>
     </view>
 
     <!-- 3. Vote Submission & Poster Export -->

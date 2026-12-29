@@ -269,7 +269,7 @@
   function filterPicks(keys, arch) { var o = archOut(arch); return (keys || []).filter(function (k) { return !o[k]; }); }
   // 年度十佳个人草稿（2026-12-28）：{年份:{j:草稿,t}|{del:1,t}}，按年份取较新者。
   // 与官方总榜选票（sparrow_annual.ballots）完全独立：编辑草稿自动云同步，仅主动提交选票才影响年度总榜。
-  var AT_YEAR = /^20\d{2}$/, AT_ID = /^[\w-]{1,100}$/, AT_LAYOUT = /^(tiers|grid|editorial)$/, AT_THEME = /^(paper|bordeaux|noir|archive)$/;
+  var AT_YEAR = /^20\d{2}$/, AT_ID = /^[\w-]{1,100}$/, AT_LAYOUT = /^(tiers|grid|editorial)$/, AT_THEME = /^(paper|bordeaux|noir|archive|specimen|portra|cinestill|dither)$/, AT_SURFACE = /^(auto|grain|halftone|dither|ribbed|clean)$/;
   function cleanATList(arr, maxN) {
     if (!Array.isArray(arr)) return [];
     var out = [], seen = {};
@@ -305,9 +305,11 @@
       unordered: !!r.unordered,
       layout: AT_LAYOUT.test(String(r.layout || '')) ? r.layout : 'tiers',
       theme: AT_THEME.test(String(r.theme || '')) ? r.theme : 'paper',
+      surface: AT_SURFACE.test(String(r.surface || '')) ? r.surface : 'auto',
       showRank: r.showRank !== false,
       showBonus: r.showBonus !== false,
       showHolder: r.showHolder !== false,
+      showSwatches: r.showSwatches !== false,
       title: str(r.title, 30),
       subtitle: str(r.subtitle, 36)
     };

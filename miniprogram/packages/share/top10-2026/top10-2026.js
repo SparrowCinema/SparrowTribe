@@ -17,6 +17,13 @@ const REV_QUOTA_KEY = 'sparrow-annual-review-rl-v1';
 function revGet(key) { return wx.getStorageSync(key); }
 function revSet(key, value) { wx.setStorageSync(key, value); }
 
+const THINK_STEPS = [
+  { zh: '梳理十佳片单', en: 'Reading your Best 10', centerZh: '正在梳理你的 2026 片单…', centerEn: 'Reading your 2026 picks…' },
+  { zh: '捕捉情绪与母题', en: 'Tracing motifs & moods', centerZh: '正在捕捉影像脉络…', centerEn: 'Tracing recurring motifs…' },
+  { zh: '凝练银幕人格', en: 'Shaping screen persona', centerZh: '正在凝练年度银幕人格…', centerEn: 'Shaping your screen persona…' },
+  { zh: '落笔年度评语', en: 'Writing year-end notes', centerZh: '即将落笔成章…', centerEn: 'Converging into notes…' }
+];
+
 function defaultDraft() {
   return {
     picks: [],
@@ -25,9 +32,11 @@ function defaultDraft() {
     unordered: false,
     layout: 'tiers',
     theme: 'paper',
+    surface: 'auto',
     showRank: true,
     showBonus: true,
     showHolder: true,
+    showSwatches: true,
     title: '',
     subtitle: '',
     t: 0
@@ -101,9 +110,13 @@ Page({
     dockTab: 'layout',
     layout: 'tiers',
     theme: 'paper',
+    surface: 'auto',
+    themeList: [],
+    surfaceList: [],
     showRank: true,
     showBonus: true,
     showHolder: true,
+    showSwatches: true,
     title: '',
     subtitle: '',
     top1Blurb: '',
@@ -123,6 +136,9 @@ Page({
     reviewParas: [],
     canGenRev: false,
     revBusy: false,
+    revStep: 0,
+    thinkNodes: [],
+    thinkStatus: '',
     revMsg: '',
     revErr: false,
     voteTitle: '',
@@ -155,6 +171,7 @@ Page({
     this._imgCache = {};
     this._cvNode = null;
     this._pvTimer = null;
+    this._revTimer = null;
     this._pvSeq = 0;
     this._pvKey = '';
     this.render();
@@ -182,6 +199,7 @@ Page({
 
   onUnload() {
     if (this._pvTimer) { clearTimeout(this._pvTimer); this._pvTimer = null; }
+    if (this._revTimer) { clearInterval(this._revTimer); this._revTimer = null; }
     this.__cfgOff && this.__cfgOff();
     this._offData && this._offData();
     this._offW && this._offW();
@@ -469,6 +487,17 @@ Page({
     const review = curRev.review;
     const reviewParas = review && review.summary ? String(review.summary).split(/\n+/).filter(Boolean) : [];
     const activePvMode = review ? this.data.previewMode : 'poster';
+    const themeList = Object.values(AP.THEMES || {}).map(th => ({
+      id: th.id,
+      name: en ? (th.shortEn || th.nameEn) : (th.short || th.name),
+      bg: th.bg,
+      accent: th.accent,
+      dots: (th.swatches || [th.accent, th.gold]).slice(0, 3)
+    }));
+    const surfaceList = (AP.SURFACES || []).map(sf => ({
+      id: sf.id,
+      name: en ? sf.shortEn : sf.short
+    }));
 
     this.setData({
       phase,
@@ -486,9 +515,13 @@ Page({
       unordered: !!d.unordered,
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
+      surface: d.surface || 'auto',
+      themeList,
+      surfaceList,
       showRank: d.showRank !== false,
       showBonus: d.showBonus !== false,
       showHolder: d.showHolder !== false,
+      showSwatches: d.showSwatches !== false,
       title: d.title || '',
       subtitle: d.subtitle || '',
       top1Blurb: top1Id ? ((d.blurbs && d.blurbs[top1Id]) || '') : '',
@@ -664,6 +697,7 @@ Page({
   toggleUnordered() { this._draft.unordered = !this._draft.unordered; saveDraft(this._draft); this.render(); },
   setLayout(e) { this._draft.layout = e.currentTarget.dataset.v; saveDraft(this._draft); this.render(); },
   setTheme(e) { this._draft.theme = e.currentTarget.dataset.v; saveDraft(this._draft); this.render(); },
+  setSurface(e) { this._draft.surface = e.currentTarget.dataset.v; saveDraft(this._draft); this.render(); },
   toggleOpt(e) { const k = e.currentTarget.dataset.k; this._draft[k] = !(this._draft[k] !== false); saveDraft(this._draft); this.render(); },
   onTitle(e) { this._draft.title = e.detail.value; saveDraft(this._draft); },
   onSubtitle(e) { this._draft.subtitle = e.detail.value; saveDraft(this._draft); },
@@ -814,6 +848,35 @@ Page({
   generateReview() { this._runReview(false); },
   refreshReview() { this._runReview(true); },
 
+  _buildThinkData(step, en) {
+    const idx = Math.max(0, Math.min(THINK_STEPS.length - 1, step | 0));
+    const thinkNodes = THINK_STEPS.map((st, i) => ({
+      idx: i,
+      cls: i < idx ? 'done' : (i === idx ? 'active' : ''),
+      mark: i < idx ? '✓' : (i === idx ? '●' : '○'),
+      label: en ? st.en : st.zh
+    }));
+    const cur = THINK_STEPS[idx] || THINK_STEPS[0];
+    return { revStep: idx, thinkNodes, thinkStatus: en ? cur.centerEn : cur.centerZh };
+  },
+
+  _startThinkSteps(en) {
+    this._stopThinkSteps();
+    let step = 0;
+    this.setData(this._buildThinkData(0, en));
+    this._revTimer = setInterval(() => {
+      if (!this.data.revBusy) { this._stopThinkSteps(); return; }
+      if (step < THINK_STEPS.length - 1) {
+        step++;
+        this.setData(this._buildThinkData(step, en));
+      }
+    }, 1500);
+  },
+
+  _stopThinkSteps() {
+    if (this._revTimer) { clearInterval(this._revTimer); this._revTimer = null; }
+  },
+
   async _runReview(force) {
     if (this.data.revBusy) return;
     const en = I.isEn();
@@ -831,7 +894,8 @@ Page({
       this.setData({ revMsg: AV.formatReviewQuotaMsg(q, en), revErr: true });
       return;
     }
-    this.setData({ revBusy: true, revMsg: t('正在梳理你的 2026 年度片单与银幕人格…'), revErr: false });
+    this.setData(Object.assign({ revBusy: true, revMsg: '', revErr: false }, this._buildThinkData(0, en)));
+    this._startThinkSteps(en);
     try {
       const res = (await wx.cloud.callFunction({
         name: 'taste',
@@ -847,10 +911,12 @@ Page({
       if (!normalized) throw new Error(t('年度评语解析失败，请稍后重试'));
       AV.writeReviewCache(revGet, revSet, REV_CACHE_KEY, cur.fp, normalized);
       AV.recordReviewQuota(revGet, revSet, REV_QUOTA_KEY);
+      this._stopThinkSteps();
       this.setData({ revBusy: false, revMsg: '', revErr: false, previewMode: 'long' }, () => this.render());
       wx.showToast({ title: t('已生成年度观影评语'), icon: 'success' });
     } catch (err) {
       console.warn('[annualReview] taste', err && (err.errCode || err.code) || 'unavailable');
+      this._stopThinkSteps();
       this.setData({
         revBusy: false,
         revMsg: en ? 'Review unavailable. Your list is unchanged. Please try again later.' : '评语暂时无法生成，已选片单不受影响。请稍后重试。',
@@ -922,12 +988,14 @@ Page({
       qrImg,
       layout: d.layout || 'tiers',
       theme: d.theme || 'paper',
+      surface: d.surface || 'auto',
       title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
       subtitle: d.subtitle || '',
       holder: d.showHolder !== false ? W.holder() : '',
       unordered: !!d.unordered,
       showRank: d.showRank !== false,
       showBonus: d.showBonus !== false,
+      showSwatches: d.showSwatches !== false,
       voted: !!(this._receipt && this._receipt.updatedAt),
       items,
       bonus,
@@ -975,8 +1043,8 @@ Page({
     const rev = this.data.review;
     const mode = rev ? this.data.previewMode : 'poster';
     const key = JSON.stringify([
-      d.picks, d.bonus, d.blurbs, d.layout, d.theme, !!d.unordered,
-      d.showRank !== false, d.showBonus !== false, d.showHolder !== false,
+      d.picks, d.bonus, d.blurbs, d.layout, d.theme, d.surface || 'auto', !!d.unordered,
+      d.showRank !== false, d.showBonus !== false, d.showHolder !== false, d.showSwatches !== false,
       d.title || '', d.subtitle || '', !!(this._receipt && this._receipt.updatedAt), I.isEn(),
       mode, rev ? rev.persona : ''
     ]);

@@ -133,9 +133,11 @@ while (pair) {
 }
 assert.deepStrictEqual(sorter.state.result, targetOrder);
 
-// 7. Canvas renderer smoke test across all layouts and themes (3:4 = 1200x1600)
+// 7. Canvas renderer smoke test across all layouts, 8 themes, and 6 surfaces (3:4 = 1200x1600)
 assert.equal(AP.W, 1200);
 assert.equal(AP.H, 1600);
+assert.equal(Object.keys(AP.THEMES).length, 8, 'expected 8 poster themes');
+assert(Array.isArray(AP.SURFACES) && AP.SURFACES.length === 6, 'expected 6 poster surface options');
 const mockCtx = {
   save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, arc() {}, arcTo() {},
   closePath() {}, fill() {}, stroke() {}, clip() {}, fillRect() {}, drawImage() {},
@@ -145,12 +147,18 @@ const mockCtx = {
 for (const layout of AP.LAYOUTS.map(l => l.id)) {
   for (const theme of Object.keys(AP.THEMES)) {
     AP.draw(mockCtx, {
-      layout, theme, title: '我的 2026 年度十佳', subtitle: '大银幕的一年',
-      voted: true, showRank: true, showBonus: true,
+      layout, theme, surface: 'auto', title: '我的 2026 年度十佳', subtitle: '大银幕的一年',
+      voted: true, showRank: true, showBonus: true, showSwatches: true,
       items: [{ id: 'a', title: '测试影片', dir: '导演', y: '2026', blurb: '真好看' }],
       bonus: [{ id: 'z', title: '特别提及片' }]
     });
   }
+}
+for (const sf of AP.SURFACES.map(s => s.id)) {
+  AP.draw(mockCtx, {
+    layout: 'tiers', theme: 'specimen', surface: sf, showSwatches: sf !== 'clean',
+    title: '我的 2026 年度十佳', items: [{ id: 'a', title: '测试影片', dir: '导演', y: '2026' }]
+  });
 }
 
 // 8. PSIFF 2027 included in 2026 poster browse pool (festival tab only, never leaks into official cinema pools)
@@ -211,16 +219,20 @@ const draftA = {
   unordered: false,
   layout: 'editorial',
   theme: 'bordeaux',
+  surface: 'grain',
   showRank: true,
   showBonus: true,
   showHolder: false,
+  showSwatches: true,
   title: '我的 2026 银幕十佳',
   subtitle: '在影院度过的一年'
 };
 const draftB = Object.assign({}, draftA, {
   picks: [{ id: 'custom-123', custom: true, cn: '站外私心电影', dir: '某导演', y: '2026' }, { id: 'dune-part-three', custom: false }],
   layout: 'grid',
-  theme: 'noir'
+  theme: 'cinestill',
+  surface: 'ribbed',
+  showSwatches: false
 });
 const profOld = PS.clean({ at: { '2026': { j: draftA, t: 1000 } } });
 const profNew = PS.clean({ at: { '2026': { j: draftB, t: 2000 } } });
@@ -228,10 +240,14 @@ assert.equal(profOld.at['2026'].j.picks.length, 3);
 assert.equal(profOld.at['2026'].j.picks[2].cn, '站外私心电影');
 assert.equal(profOld.at['2026'].j.layout, 'editorial');
 assert.equal(profOld.at['2026'].j.theme, 'bordeaux');
+assert.equal(profOld.at['2026'].j.surface, 'grain');
+assert.equal(profOld.at['2026'].j.showSwatches, true);
 const mergedAT = PS.merge(profOld, profNew);
 assert.equal(mergedAT.at['2026'].t, 2000);
 assert.equal(mergedAT.at['2026'].j.layout, 'grid');
-assert.equal(mergedAT.at['2026'].j.theme, 'noir');
+assert.equal(mergedAT.at['2026'].j.theme, 'cinestill');
+assert.equal(mergedAT.at['2026'].j.surface, 'ribbed');
+assert.equal(mergedAT.at['2026'].j.showSwatches, false);
 assert.equal(mergedAT.at['2026'].j.picks[0].id, 'custom-123', 'newer cloud draft preserves exact personal order including custom film');
 // Backup encode -> decode -> restore -> empty roundtrip
 const encodedBK = BK.encode(profOld, 3000);
