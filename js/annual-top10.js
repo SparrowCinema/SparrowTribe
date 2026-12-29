@@ -25,6 +25,7 @@ let atState = {
   msg: '',
   msgErr: false,
   revBusy: false,
+  revStep: 0,
   revMsg: '',
   revErr: false,
   remote: null,
@@ -33,6 +34,7 @@ let atState = {
 };
 const atImgCache = new Map();
 let atRenderSeq = 0;
+let atRevTimer = null;
 
 function atDefaultDraft() {
   return {
@@ -42,9 +44,11 @@ function atDefaultDraft() {
     unordered: false,
     layout: 'tiers',
     theme: 'paper',
+    surface: 'auto',
     showRank: true,
     showBonus: true,
     showHolder: true,
+    showSwatches: true,
     title: '',
     subtitle: '',
     t: 0
@@ -287,6 +291,70 @@ async function atCallReviewEndpoint(payload) {
   return r;
 }
 
+const AT_THINK_STEPS = [
+  { zh: '梳理十佳片单', en: 'Reading your Best 10', centerZh: '正在梳理你的 2026 片单…', centerEn: 'Reading your 2026 picks…' },
+  { zh: '捕捉情绪与母题', en: 'Tracing motifs & moods', centerZh: '正在捕捉影像脉络…', centerEn: 'Tracing recurring motifs…' },
+  { zh: '凝练银幕人格', en: 'Shaping screen persona', centerZh: '正在凝练年度银幕人格…', centerEn: 'Shaping your screen persona…' },
+  { zh: '落笔年度评语', en: 'Writing year-end notes', centerZh: '即将落笔成章…', centerEn: 'Converging into notes…' }
+];
+
+function atSyncThinkDOM() {
+  const stage = document.querySelector('.at-think-stage');
+  if (!stage) return;
+  const step = Math.max(0, Math.min(AT_THINK_STEPS.length - 1, atState.revStep || 0));
+  const en = LANG === 'en';
+  const cur = AT_THINK_STEPS[step];
+  const center = stage.querySelector('.at-think-status');
+  if (center) center.textContent = en ? cur.centerEn : cur.centerZh;
+  stage.querySelectorAll('.at-think-node').forEach((el, idx) => {
+    el.classList.toggle('done', idx < step);
+    el.classList.toggle('active', idx === step);
+  });
+  stage.querySelectorAll('.at-think-dots i').forEach((el, idx) => {
+    el.classList.toggle('on', idx <= step);
+  });
+}
+
+function atStartRevSteps() {
+  atStopRevSteps();
+  atState.revStep = 0;
+  atRevTimer = setInterval(() => {
+    if (!atState.revBusy) { atStopRevSteps(); return; }
+    if (atState.revStep < AT_THINK_STEPS.length - 1) {
+      atState.revStep++;
+      atSyncThinkDOM();
+    }
+  }, 1750);
+}
+
+function atStopRevSteps() {
+  if (atRevTimer) { clearInterval(atRevTimer); atRevTimer = null; }
+}
+
+function atThinkStageHTML() {
+  const en = LANG === 'en';
+  const step = Math.max(0, Math.min(AT_THINK_STEPS.length - 1, atState.revStep || 0));
+  const cur = AT_THINK_STEPS[step];
+  const sparks = Array.from({ length: 14 }, (_, i) => '<i class="at-spark s' + i + '"></i>').join('');
+  const nodes = AT_THINK_STEPS.map((st, idx) =>
+    '<span class="at-think-node n' + idx + (idx < step ? ' done' : idx === step ? ' active' : '') + '">' +
+      '<em class="at-think-ic">' + (idx < step ? '✓' : '✦') + '</em>' +
+      '<span>' + esc(en ? st.en : st.zh) + '</span>' +
+    '</span>'
+  ).join('');
+  const dots = AT_THINK_STEPS.map((_, idx) => '<i' + (idx <= step ? ' class="on"' : '') + '></i>').join('');
+  return '<div class="at-think-stage" role="status" aria-live="polite">' +
+    '<div class="at-think-glow" aria-hidden="true"></div>' +
+    '<div class="at-think-sparks" aria-hidden="true">' + sparks + '</div>' +
+    '<div class="at-think-nodes">' + nodes + '</div>' +
+    '<div class="at-think-core">' +
+      '<span class="at-think-kicker">SPARROW ARCHIVE · 2026</span>' +
+      '<strong class="at-think-status">' + esc(en ? cur.centerEn : cur.centerZh) + '</strong>' +
+    '</div>' +
+    '<div class="at-think-dots" aria-hidden="true">' + dots + '</div>' +
+  '</div>';
+}
+
 async function atGenerateReview(force) {
   const AV = window.SparrowAnnualVote;
   if (!AV || atState.revBusy) return;
@@ -309,8 +377,9 @@ async function atGenerateReview(force) {
     return;
   }
   atState.revBusy = true;
-  atState.revMsg = tr('正在梳理你的 2026 年度片单与银幕人格…');
+  atState.revMsg = '';
   atState.revErr = false;
+  atStartRevSteps();
   atRender();
   try {
     const r = await atCallReviewEndpoint(cur.payload);
@@ -332,6 +401,7 @@ async function atGenerateReview(force) {
     atState.revMsg = (err && err.message) || tr('暂时无法生成年度评语，请稍后重试');
     atState.revErr = true;
   } finally {
+    atStopRevSteps();
     atState.revBusy = false;
     atRender();
   }
@@ -382,12 +452,14 @@ async function atPaintCanvas(canvasEl, overrideOpts) {
   const opts = Object.assign({
     layout: d.layout || 'tiers',
     theme: d.theme || 'paper',
+    surface: d.surface || 'auto',
     title: d.title || (en ? 'My Best 10 of 2026' : '我的 2026 年度十佳'),
     subtitle: d.subtitle || '',
     holder,
     unordered: !!d.unordered,
     showRank: d.showRank !== false,
     showBonus: d.showBonus !== false,
+    showSwatches: d.showSwatches !== false,
     voted: !!(receipt && receipt.updatedAt),
     items,
     bonus,
@@ -801,16 +873,34 @@ function atStyleDockHTML(d) {
       (wf[l.id] || '') + '<span>' + esc(en ? l.nameEn : l.name) + '</span></button>'
     ).join('') + '</div>';
   } else if (atState.dockTab === 'theme') {
-    pane = '<div class="at-choice-grid cols4">' + Object.values(AP.THEMES).map(th =>
-      '<button type="button" class="at-choice" data-at-theme="' + th.id + '" aria-pressed="' + (d.theme === th.id) + '">' +
-      '<span class="at-swatch" style="background:' + th.bg + '"><span style="background:' + th.accent + '"></span></span>' +
-      '<span>' + esc(en ? th.nameEn : th.name) + '</span></button>'
-    ).join('') + '</div>';
+    const curSf = d.surface || 'auto';
+    pane = '<div class="at-choice-grid cols4">' + Object.values(AP.THEMES).map(th => {
+      const dots = (th.swatches || [th.accent, th.gold]).slice(0, 3);
+      const sfCls = ' sf-' + (th.defaultSurface || 'grain');
+      return '<button type="button" class="at-choice" data-at-theme="' + th.id + '" aria-pressed="' + (d.theme === th.id) + '">' +
+        '<span class="at-swatch' + sfCls + '" style="background:' + th.bg + '">' +
+          '<i class="at-sw-dots">' + dots.map(c => '<em style="background:' + c + '"></em>').join('') + '</i>' +
+          '<span style="background:' + th.accent + '"></span>' +
+        '</span>' +
+        '<span>' + esc(en ? th.nameEn : th.name) + '</span></button>';
+    }).join('') + '</div>' +
+    (Array.isArray(AP.SURFACES)
+      ? '<div class="at-surface-bar">' +
+          '<span class="at-surface-lab">' + esc(tr('表面肌理')) + '</span>' +
+          '<div class="at-surface-pills" role="group" aria-label="' + esc(tr('表面肌理')) + '">' +
+            AP.SURFACES.map(sf =>
+              '<button type="button" class="at-sf-pill" data-at-surface="' + sf.id + '" aria-pressed="' + (curSf === sf.id) + '">' +
+              esc(en ? sf.shortEn : sf.short) + '</button>'
+            ).join('') +
+          '</div>' +
+        '</div>'
+      : '');
   } else if (atState.dockTab === 'display') {
     pane = '<div class="at-toggles">' +
       '<label class="at-toggle-row"><span>' + esc(tr('在海报上显示名次（1–10）')) + '</span><input type="checkbox" data-at-opt="showRank"' + (d.showRank !== false ? ' checked' : '') + '></label>' +
       '<label class="at-toggle-row"><span>' + esc(tr('在海报底部展示「特别提及」')) + '</span><input type="checkbox" data-at-opt="showBonus"' + (d.showBonus !== false ? ' checked' : '') + '></label>' +
       '<label class="at-toggle-row"><span>' + esc(tr('显示护照持有人署名')) + '</span><input type="checkbox" data-at-opt="showHolder"' + (d.showHolder !== false ? ' checked' : '') + '></label>' +
+      '<label class="at-toggle-row"><span>' + esc(tr('显示胶片色票与油墨密度条')) + '</span><input type="checkbox" data-at-opt="showSwatches"' + (d.showSwatches !== false ? ' checked' : '') + '></label>' +
     '</div>';
   } else {
     const top1 = d.picks[0] ? atResolveItem(d.picks[0]) : null;
@@ -998,26 +1088,28 @@ function atStudioHTML() {
         ? '<button type="button" class="at-tool-btn" data-at-rev-regen' + (atState.revBusy ? ' disabled' : '') + '>' + esc(atState.revBusy ? tr('生成中…') : tr('重新生成')) + '</button>'
         : '<span class="at-rev-req">' + esc(canGenRev ? tr('已就绪') : tr('满 3 部即可生成')) + '</span>') +
     '</div>' +
-    (rev
-      ? '<div class="at-rev-body">' +
-          '<div class="at-rev-persona">' + esc(rev.persona) + '</div>' +
-          (rev.tags && rev.tags.length
-            ? '<div class="at-rev-tags">' + rev.tags.map(tg => '<span class="at-rev-tag">#' + esc(tg) + '</span>').join('') + '</div>'
-            : '') +
-          (rev.top1Note ? '<div class="at-rev-top1"><b>' + esc(tr('榜首判词')) + '</b><span>' + esc(rev.top1Note) + '</span></div>' : '') +
-          '<div class="at-rev-sum">' + String(rev.summary || '').split(/\n+/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
-          (rev.tagline
-            ? '<div class="at-rev-quote"><span>「' + esc(rev.tagline) + '」</span>' +
-              '<button type="button" class="at-tool-btn" data-at-rev-tagline>' + esc(tr('填入海报副标题')) + '</button></div>'
-            : '') +
-          '<p class="at-hint" style="margin:0">' + esc(tr('可在上方切换预览，导出「完整长图」，或导出「3:4 十佳海报 + 3:4 鉴片签」双图发小红书 / 朋友圈。')) + '</p>' +
-        '</div>'
-      : '<div class="at-rev-empty">' +
-          '<p class="at-hint" style="margin:0">' + esc(tr('根据你挑选的 2026 年度片单，自动提炼你的银幕人格、观影关键词、榜首判词与年度总评，可直接合成进完整长图或 3:4 鉴片签。')) + '</p>' +
-          '<button type="button" class="at-rev-go" data-at-rev-gen' + (!canGenRev || atState.revBusy ? ' disabled' : '') + '>' +
-            esc(atState.revBusy ? tr('正在生成年度评语…') : tr('✦ 生成我的年度评语')) +
-          '</button>' +
-        '</div>') +
+    (atState.revBusy
+      ? atThinkStageHTML()
+      : rev
+        ? '<div class="at-rev-body">' +
+            '<div class="at-rev-persona">' + esc(rev.persona) + '</div>' +
+            (rev.tags && rev.tags.length
+              ? '<div class="at-rev-tags">' + rev.tags.map(tg => '<span class="at-rev-tag">#' + esc(tg) + '</span>').join('') + '</div>'
+              : '') +
+            (rev.top1Note ? '<div class="at-rev-top1"><b>' + esc(tr('榜首判词')) + '</b><span>' + esc(rev.top1Note) + '</span></div>' : '') +
+            '<div class="at-rev-sum">' + String(rev.summary || '').split(/\n+/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+            (rev.tagline
+              ? '<div class="at-rev-quote"><span>「' + esc(rev.tagline) + '」</span>' +
+                '<button type="button" class="at-tool-btn" data-at-rev-tagline>' + esc(tr('填入海报副标题')) + '</button></div>'
+              : '') +
+            '<p class="at-hint" style="margin:0">' + esc(tr('可在上方切换预览，导出「完整长图」，或导出「3:4 十佳海报 + 3:4 鉴片签」双图发小红书 / 朋友圈。')) + '</p>' +
+          '</div>'
+        : '<div class="at-rev-empty">' +
+            '<p class="at-hint" style="margin:0">' + esc(tr('根据你挑选的 2026 年度片单，自动提炼你的银幕人格、观影关键词、榜首判词与年度总评，可直接合成进完整长图或 3:4 鉴片签。')) + '</p>' +
+            '<button type="button" class="at-rev-go" data-at-rev-gen' + (!canGenRev || atState.revBusy ? ' disabled' : '') + '>' +
+              esc(atState.revBusy ? tr('正在生成年度评语…') : tr('✦ 生成我的年度评语')) +
+            '</button>' +
+          '</div>') +
     (atState.revMsg ? '<p class="at-status-msg' + (atState.revErr ? ' err' : '') + '" role="status">' + esc(atState.revMsg) + '</p>' : '') +
   '</section>';
 
@@ -1606,6 +1698,9 @@ document.addEventListener('click', e => {
 
   const th = t.closest('[data-at-theme]');
   if (th) { const d = atLoadDraft(); d.theme = th.dataset.atTheme; atSaveDraft(); atRender(); return; }
+
+  const sf = t.closest('[data-at-surface]');
+  if (sf) { const d = atLoadDraft(); d.surface = sf.dataset.atSurface; atSaveDraft(); atRender(); return; }
 
   const bAdd = t.closest('[data-at-bonus-add]');
   if (bAdd) {
