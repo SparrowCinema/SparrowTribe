@@ -605,8 +605,24 @@
           "label": "杜比海报"
         },
         {
+          "url": "posters/dune-part-three-4dx.jpg",
+          "label": "4DX海报"
+        },
+        {
           "url": "posters/dune-part-three-eclipse.jpg",
           "label": "插画海报"
+        },
+        {
+          "url": "posters/dune-part-three-art-paul.jpg",
+          "label": "艺术海报（保罗）"
+        },
+        {
+          "url": "posters/dune-part-three-art-alia.jpg",
+          "label": "艺术海报（阿莉娅）"
+        },
+        {
+          "url": "posters/dune-part-three-art-sanctum.jpg",
+          "label": "艺术海报（神殿）"
         }
       ],
       "warnings": [
