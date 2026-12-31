@@ -249,7 +249,8 @@ function detailPart(data, i, en = true) {
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 // 首屏只带进行中、常设和 SOON_DAYS 天内开始的专题；更晚开始的专题和往期一样放进 past，由小程序在后台用 {v:2, prog} 补齐（先沿用本机缓存）。
 // 2026-12-17 导入圣丹斯 2027 全部 590 场后旧版英文首屏到 1012KB（上限 960KB），一个多月后才开始的影展不必挤在首屏。
-const SOON_DAYS = 21;
+// 12/31 起圣丹斯进入三周窗口，v2 英文首屏达 1040KB。两周以外的专题沿用后台分批加载。
+const SOON_DAYS = 14;
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const activeIds = data => { const t = todayBJ(), soon = addDays(t, SOON_DAYS); return new Set((data.programmes || []).filter(p => p.ongoing || !p.end || (p.end >= t && (!p.start || p.start <= soon))).map(p => p.id)); };
 // 片目搜索影展名（2026-12-01）：honors 是长文、不进首屏，另给一份「年份 影展名」清单 fx 供搜索（规则与 shared/library.js 的 festList 一致）

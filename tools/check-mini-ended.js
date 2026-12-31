@@ -16,7 +16,15 @@ for(const id of ids){detail.id=id;detail.build();assert.equal(detail.data.f.ende
 // An unscheduled film without the flag remains pending; a genuine future show wins over an old flag.
 for(const id of ids)data.films.find(f=>f.id===id).ended=true;
 const sample=data.films.find(f=>ids.includes(f.id));data.shows=data.shows.filter(s=>s.id!==sample.id);sample.ended=false;programme.build();assert(programme.data.films.some(f=>f.id===sample.id));detail.id=sample.id;detail.build();assert.equal(detail.data.f.ended,false);assert.equal(detail.data.cnt,'0 场');
-sample.ended=true;const v=data.venues[0];data.shows.push({id:sample.id,p:'cinema-2026',d:'12/30',t:'23:59',v:v.id,h:v.halls[0].id});programme.build();assert(programme.data.films.some(f=>f.id===sample.id),'real upcoming screenings must remain visible');
+sample.ended=true;const v=data.venues[0];data.shows.push({id:sample.id,p:'cinema-2026',d:'12/30',t:'23:59',v:v.id,h:v.halls[0].id});
+// Keep the simulated screening in the future even after the 2026 programme ends.
+const originalNow=Date.now;
+try {
+  Date.now=()=>new Date(2026,11,30,12,0).getTime();
+  programme.build();assert(programme.data.films.some(f=>f.id===sample.id),'real upcoming screenings must remain visible');
+} finally {
+  Date.now=originalNow;
+}
 // The cloud response's slim form must preserve this lightweight classification field.
 const cloud=fs.readFileSync(path.join(root,'cloudfunctions/getData/index.js'),'utf8'),start=cloud.indexOf('const HEAVY ='),end=cloud.indexOf('// 诊断模式',start),ctx=vm.createContext({});
 vm.runInContext(cloud.slice(start,end)+'\nthis.result=slim({films:[{id:"archived",ended:true,syn:"plot"}],shows:[]});',ctx);assert.equal(ctx.result.films[0].ended,true);

@@ -3429,6 +3429,11 @@
           "id": "imax",
           "short": "激光IMAX厅",
           "name": "激光IMAX厅"
+        },
+        {
+          "id": "hall-tba",
+          "short": "影厅待定",
+          "name": "影厅待定"
         }
       ],
       "city": "杭州",
